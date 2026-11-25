@@ -1,0 +1,398 @@
+% Included by monograph/main.tex.  Uses its notation and normalization.
+\section{Quantum comparison, sources, and formal couplings}
+\label{sec:comparison-repairs}
+
+We retain the existing notation: $\hat{s}=s+\hbar s_1+\hbar^2s_2+\cdots$
+is the differential on renormalized local operators;
+$\hat{s}_L=\QBV+\{I[L],-\}_L+\hbar\Delta_L$ is its scale-$L$
+representative (with $\QBV$ replaced by $\QBV+\delta$ after dressing);
+$\Ttwist$ is the observable transfer, whose classical term is
+$\iota_\infty^*$; $\Marg$ and $\ff$ are the marginal superpotential space
+and flavour Lie algebra of Theorem~\ref{thm:def}.
+Subscripts on $\mathcal O_n$ and $F_n$ below denote coefficients of
+$\hbar^n$, not a different normalization of fields or operators.
+
+\subsection{The source normalization and non-closed insertions}
+\label{subsec:source-repair}
+
+With the convention $\mathcal S_L(I)=\exp(I[L]/\hbar)$, the observable
+normalized to have classical term $\mathcal O$ is
+\begin{align}
+\mathcal O_R[L]
+ &=\hbar\frac{\dd}{\dd J}\mathcal S_{L;I}(J\mathcal O)\Big|_{J=0}
+ =\hbar\mathcal S_L(I)^{-1}
+       \frac{\dd}{\dd J}\mathcal S_L(I+J\mathcal O)\Big|_{J=0}
+ \nonumber\\
+ &=\hbar\ee^{-I[L]/\hbar}\ee^{I[L]/\hbar}
+       \frac{1}{\hbar}\partial_J I[L;I+J\mathcal O]\Big|_{J=0}
+ =\partial_J I[L;I+J\mathcal O]\Big|_{J=0}.
+\label{eq:bogoliubov-corrected}
+\end{align}
+Thus the first two expressions in~\eqref{eq:bogoliubov} require the
+displayed factor $\hbar$; the effective-action derivative and the
+insertion formula~\eqref{eq:opcut} retain their original normalization.
+
+An arbitrary cochain is not a QME-preserving first-order deformation
+over a source algebra with zero differential.  If $\mathcal O_R[L]$
+has degree $k$ and statistical parity $|\mathcal O|$, take $J$ of
+degree $-k$ and the same statistical parity.  The coefficient of $J$ in the
+QME of $I[L]+J\mathcal O_R[L]$ is
+$(-1)^{|\mathcal O|}J\hat{s}_L\mathcal O_R[L]$.  It vanishes only for a cocycle.
+The following construction incorporates every cochain using the sources
+$J,J'$ already used in the source-linear Ward identity.  Give $J'$ degree
+$-k-1$ and statistical parity $|\mathcal O|+1$, and take
+\begin{gather}
+\mathbb A=\C[J,J']/(J^2,JJ',(J')^2),\qquad
+d_{\mathbb A}J=0,\quad d_{\mathbb A}J'=(-1)^{|\mathcal O|+1}J,
+\label{eq:dg-source-pair}\\
+I[L;J,J']=I[L]+J\mathcal O_R[L]
+                  +J'\hat{s}_L\mathcal O_R[L].
+\label{eq:dg-source-action}
+\end{gather}
+The signs use statistical parity, as in Section~\ref{subsec:bg-bv};
+cohomological degree and statistical parity need not coincide.
+The coefficient ideal of $J,J'$ has square zero, so no source-quadratic
+antibracket occurs.  Using the Koszul rule and $\hat{s}_L^2=0$, the
+entire source-dependent QME defect is
+\begin{align*}
+ &(d_{\mathbb A}+\hat{s}_L)
+    \big(J\mathcal O_R[L]+J'\hat{s}_L\mathcal O_R[L]\big)\\
+ &\qquad=(-1)^{|\mathcal O|}J\hat{s}_L\mathcal O_R[L]
+       +(-1)^{|\mathcal O|+1}J\hat{s}_L\mathcal O_R[L]
+       +(-1)^{|\mathcal O|+1}J'\hat{s}_L^2\mathcal O_R[L]=0.
+\end{align*}
+Applying transfer over this differential graded base therefore transports
+both the cochain and its differential.  For smeared local insertions,
+$\mathcal O_R[L]$ includes the arbitrary compactly supported test
+function and all allowed source counterterms.  The construction does
+not require an insertion to be classically or quantum mechanically closed.
+
+There is also a direct finite-scale verification, independent of source
+notation.  Differentiate the pushforward of $\exp(I[L]/\hbar)$ and use
+\eqref{eq:pushQME}:
+\begin{align}
+\widetilde{\mathcal O}_R[L]\ee^{\widetilde I[L]/\hbar}
+ &=\iota^*\ee^{\hbar\dP{H_L}}
+       \big(\mathcal O_R[L]\ee^{I[L]/\hbar}\big),
+\label{eq:operator-push-corrected}\\
+\big(\hat{s}^{\mathrm{hol}}_L\widetilde{\mathcal O}_R[L]\big)
+       \ee^{\widetilde I[L]/\hbar}
+ &=(\dbar+\hbar\Dhol_L)\,
+       \iota^*\ee^{\hbar\dP{H_L}}
+           \big(\mathcal O_R[L]\ee^{I[L]/\hbar}\big)\nonumber\\
+ &=\iota^*\ee^{\hbar\dP{H_L}}
+       (\QBV+\delta+\hbar\Delta_L)
+           \big(\mathcal O_R[L]\ee^{I[L]/\hbar}\big)\nonumber\\
+ &=\iota^*\ee^{\hbar\dP{H_L}}
+       \big((\hat{s}^{\mathrm{phys}}_L\mathcal O_R[L])
+                         \ee^{I[L]/\hbar}\big).
+\label{eq:operator-push-chain-corrected}
+\end{align}
+The first and last equalities use the bulk QME.  This proves the cochain
+identity for non-closed insertions as well as closed observables.
+
+\paragraph{Locality and the scope of the source statement.}
+Equations~\eqref{eq:operator-push-corrected}--\eqref{eq:operator-push-chain-corrected}
+are exact at finite cutoff or scale.  Their local renormalized versions
+use the source-dependent renormalization and parametrix locality of
+Theorem~\ref{thm:ct} and Proposition~\ref{prop:local}; they do not follow
+from bulk renormalizability alone.  Fix a finite set of finite-jet
+insertions and a source order.  The source variables are external
+parameters, so there are no source propagators.  Source-linear local
+counterterms give operator mixing; higher source coefficients give
+contact counterterms.  Such terms are allowed on both sides of the
+comparison.  Consequently the comparison itself does not require a
+separate assertion that every possible holomorphic source insertion is
+counterterm free.
+
+The support statement is made for parametrix representatives.  A heat
+kernel at $L>0$ has Gaussian tails, and its convolution does not preserve
+literal compact support.  For compact, disjoint insertion supports,
+at fixed loop order, field arity and source order only finitely many
+vertices can occur in a connected graph.  A sufficiently small properly
+supported parametrix then has no chain of edges connecting the separated
+supports.  This proves compatibility with the disjoint-support
+factorization maps, order by order; it does not assert multiplicativity
+of an ordinary pointwise product of heat-scale representatives.
+
+\subsection{What a filtered comparison proves at every loop order}
+\label{subsec:filtered-repair}
+
+\begin{proposition}[Completed comparison and coefficient identities]
+\label{prop:completed-comparison}
+Assume a pair of renormalized theories and their source extensions are
+related by the local transfer constructed in Sections~\ref{sec:transfer}
+and~\ref{sec:main}.  Complete the observable complexes in the formal
+couplings and in nonnegative powers of $\hbar$, and assume the
+classical local transfer $\iota_\infty^*$ is a quasi-isomorphism on the
+chosen observable complex.  Then the transferred observable map is a
+quasi-isomorphism of the completed quantum complexes and induces
+\eqref{eq:Phi-r-iso} on all pages $\BPS_r$, $r\geq1$.
+At the level of raw differential coefficients one has, exactly,
+\begin{align}
+\iota_\infty^*s_1^{\mathrm{phys}}
+       -s_1^{\mathrm{hol}}\iota_\infty^*
+ &=\shol\big([\hbar]\Ttwist\big)
+       -\big([\hbar]\Ttwist\big)s,
+\label{eq:comparison-first-coefficient}\\
+\iota_\infty^*s_2^{\mathrm{phys}}
+       -s_2^{\mathrm{hol}}\iota_\infty^*
+ &=\shol\big([\hbar^2]\Ttwist\big)
+       -\big([\hbar^2]\Ttwist\big)s
+       +s_1^{\mathrm{hol}}\big([\hbar]\Ttwist\big)
+       -\big([\hbar]\Ttwist\big)s_1^{\mathrm{phys}}.
+\label{eq:comparison-second-coefficient}
+\end{align}
+Here $[\hbar^n]$ means extraction of the existing formal-series
+coefficient.  In particular, equality of higher-page differentials
+does not by itself imply equality of the operators $s_n$ under the
+classical map alone.
+\end{proposition}
+
+\begin{proof}
+Equation~\eqref{eq:operator-push-chain-corrected}, the dressing identity
+and the interval transport give
+$\Ttwist\hat{s}^{\mathrm{phys}}=\hat{s}^{\mathrm{hol}}\Ttwist$.
+Its coefficients of $1,\hbar,\hbar^2$ are
+\begin{align*}
+\iota_\infty^*s&=\shol\iota_\infty^*,\\
+\iota_\infty^*s_1^{\mathrm{phys}}
+ +([\hbar]\Ttwist)s
+ &=\shol([\hbar]\Ttwist)
+   +s_1^{\mathrm{hol}}\iota_\infty^*,\\
+\iota_\infty^*s_2^{\mathrm{phys}}
+ +([\hbar]\Ttwist)s_1^{\mathrm{phys}}
+ +([\hbar^2]\Ttwist)s
+ &=\shol([\hbar^2]\Ttwist)
+   +s_1^{\mathrm{hol}}([\hbar]\Ttwist)
+   +s_2^{\mathrm{hol}}\iota_\infty^*.
+\end{align*}
+These are the asserted identities.
+
+For the quasi-isomorphism, take the mapping cone of this cochain map.
+The mapping cone is the complex of a target cochain together with a
+source cochain shifted by one degree; its differential records both
+original differentials and the comparison map.  Its reduction modulo
+$\hbar$ is acyclic because $\iota_\infty^*$ is a quasi-isomorphism.
+Given a closed formal cochain in the cone, its constant coefficient is
+therefore a classical boundary.  Subtract the differential of a lift
+of that primitive.  The remainder is divisible by $\hbar$ and remains
+closed.  Repeat on its coefficient of $\hbar$, then $\hbar^2$, and so
+on.  The successive primitives have strictly increasing $\hbar$ order,
+so their sum exists in the stated completion; its differential is the
+original cocycle.  Thus the cone is acyclic over $\C[[\hbar]]$.
+The associated graded cohomology map is $\iota_\infty^*$; taking the
+cohomology of the page map repeatedly gives every later page map.
+No assertion about strong convergence of a spectral sequence is needed
+for this coefficientwise proof of the completed quasi-isomorphism.
+\end{proof}
+
+The page maps are fixed by the specified classical identification.
+An identification of the completed quantum cohomology can still change
+by a finite mixing equal to the identity modulo $\hbar$.
+In particular, the conjugation law~\eqref{eq:amwi-conj} is the appropriate
+notion of scheme independence.  A graph-by-graph equality in a specified
+split prescription is a stronger additional statement and requires its
+own vertex and contraction identities.
+
+\subsection{Classical exactness and the recursive quantum primitive}
+\label{subsec:exactness-repair}
+
+\begin{proposition}[Exact completion and its obstruction for a specified lift]
+\label{prop:exact-completion}
+If a classical cocycle $\mathcal O_0$ has an exact image under
+$\iota_\infty^*$, there exists a quantum-exact completion with that
+classical term.  For a specified quantum cocycle
+$\mathcal O(\hbar)=\mathcal O_0+\hbar\mathcal O_1+
+\hbar^2\mathcal O_2+\cdots$, exactness is equivalent to the existence
+of a compatible sequence of solutions
+\begin{align}
+sF_0&=\mathcal O_0,\nonumber\\
+sF_1&=\mathcal O_1-s_1F_0,\nonumber\\
+sF_2&=\mathcal O_2-s_1F_1-s_2F_0,\nonumber\\
+sF_n&=\mathcal O_n-\sum_{r=1}^{n}s_rF_{n-r}
+\qquad(n\geq1).
+\label{eq:primitive-recursion}
+\end{align}
+At each stage the right-hand side is $s$-closed.  Its classical
+cohomology class must vanish for the chosen lower-order primitives to
+extend.  Classical exactness alone imposes only the first equation.
+\end{proposition}
+
+\begin{proof}
+The classical quasi-isomorphism gives
+$[\mathcal O_0]=0$ and hence $\mathcal O_0=sF_0$.
+The observable $\hat{s}F_0$ is closed because $\hat{s}^2=0$, exact by
+construction, and has constant coefficient $\mathcal O_0$.  This proves
+existence of an exact completion.
+
+For a specified lift, expand
+\begin{align*}
+\hat{s}(F_0+\hbar F_1+\hbar^2F_2+\cdots)
+  &=sF_0+\hbar(sF_1+s_1F_0)\\
+  &\quad+\hbar^2(sF_2+s_1F_1+s_2F_0)+\cdots.
+\end{align*}
+Coefficientwise equality to $\mathcal O(\hbar)$ gives
+\eqref{eq:primitive-recursion}.  Nilpotence and closedness give
+\begin{gather*}
+s^2=0,\qquad ss_1+s_1s=0,\qquad
+ss_2+s_2s+s_1^2=0,\\
+s\mathcal O_0=0,\qquad
+s\mathcal O_1+s_1\mathcal O_0=0,\qquad
+s\mathcal O_2+s_1\mathcal O_1+s_2\mathcal O_0=0.
+\end{gather*}
+At the first two nontrivial orders the closure checks are
+\begin{align*}
+s(\mathcal O_1-s_1F_0)
+ &=-s_1\mathcal O_0+s_1sF_0=0,\\
+s(\mathcal O_2-s_1F_1-s_2F_0)
+ &=-s_1\mathcal O_1-s_2\mathcal O_0
+       +s_1sF_1+s_2sF_0+s_1^2F_0\\
+ &=-s_1(sF_1+s_1F_0)-s_2sF_0
+       +s_1sF_1+s_2sF_0+s_1^2F_0=0.
+\end{align*}
+At order $n$, the uncorrected residual after choosing
+$F_0,\ldots,F_{n-1}$ starts at $\hbar^n$.  Its image under $\hat{s}$
+vanishes, so its coefficient of $\hbar^n$ is $s$-closed.  A solution
+$F_n$ exists exactly when its class vanishes.  If solutions exist at
+all orders, the $\hbar$-adically convergent sum of the $F_n$ is the
+required quantum primitive.
+\end{proof}
+
+For a concrete counterexample to automatic exactness of a specified
+lift, take a free ungauged chiral multiplet with $W=\Wb=0$ and its
+holomorphic zero-form letter $\gamma_I$.  On normal-ordered free
+holomorphic letter polynomials, the reduced differential is zero:
+there are no interaction vertices producing $s_n$, and the free BV
+pairing pairs complementary Dolbeault degrees, not two zero-form
+letters.  The operator $\hbar\gamma_I$ is closed and non-exact although
+its classical term is zero.  More generally, if
+$\mathcal O_0=sF_0$, then
+\[
+\mathcal O(\hbar)-\hat{s}F_0\in\hbar\Obs^q,
+\qquad
+\hat{s}\big(\mathcal O(\hbar)-\hat{s}F_0\big)=0.
+\]
+The cohomology class can therefore be nonzero and divisible by $\hbar$.
+Accordingly, Theorem~\ref{thm:obs}(3) asserts existence of an exact
+completion, not exactness of every renormalization with that classical
+term.  No conclusion about an arbitrary long-multiplet anomalous
+dimension follows from classical exactness alone.
+
+\subsection{The linear deformation quotient is a tangent space}
+\label{subsec:formal-coupling-repair}
+
+The quotient $\Marg/(\ff\cdot\Wb)$ in~\eqref{eq:def-cohom} is the
+first-order deformation space at the chosen classical superpotential.
+It does not give independent, canonically defined coordinates for every
+coefficient of a formal family.  Formal flavour transformations
+$\gamma\mapsto\exp(\hbar m)\gamma$, together with the inverse dual
+transformation on $\beta$, preserve the BV pairing and act by
+\begin{align}
+\exp(\hbar m)\cdot
+  (\Wb+\hbar\Wb_1+\hbar^2\Wb_2+\cdots)
+ &=\Wb+\hbar(\Wb_1+m\cdot\Wb)\nonumber\\
+ &\quad+\hbar^2\big(\Wb_2+m\cdot\Wb_1
+                    +\tfrac12m^2\cdot\Wb\big)+\cdots.
+\label{eq:formal-flavour-action}
+\end{align}
+An element of the stabilizer $m\cdot\Wb=0$ leaves the first coefficient
+unchanged but acts nontrivially on the second through
+$m\cdot\Wb_1$.  This action need not lie in $\ff\cdot\Wb$.
+
+\begin{example}[An exact stabilizer counterexample in the existing three-adjoint model]
+Use Example~\ref{ex:n4-def-cohom}, with $\fg=\mathfrak{sl}_N$,
+$N\geq3$, and the stated $\mathcal N=4$ superpotential.  Its flavour
+orbit tangent is $\ff\cdot\Wb=\C\Wb$.  The substitution
+\[
+\gamma_1\longmapsto\ee^{\hbar}\gamma_1,\qquad
+\gamma_2\longmapsto\ee^{-\hbar}\gamma_2,\qquad
+\gamma_3\longmapsto\gamma_3
+\]
+fixes $\Wb$ exactly, because every summand in
+$\varepsilon^{ijk}\tr(\gamma_i\gamma_j\gamma_k)$ contains each flavour
+once.  It sends
+\begin{align*}
+\Wb+\hbar\tr(\gamma_1^3)
+ &\longmapsto\Wb+\hbar\ee^{3\hbar}\tr(\gamma_1^3)\\
+ &=\Wb+\hbar\tr(\gamma_1^3)
+       +3\hbar^2\tr(\gamma_1^3)
+       +\tfrac92\hbar^3\tr(\gamma_1^3)+\cdots.
+\end{align*}
+Thus equivalent formal superpotentials have second coefficients
+differing by $3\tr(\gamma_1^3)$.  This is not a multiple of $\Wb$:
+setting $\gamma_2=\gamma_3=0$ kills $\Wb$, whereas
+$\gamma_1=\operatorname{diag}(1,1,-2,0,\ldots,0)$ gives
+$\tr(\gamma_1^3)=1+1-8=-6$.
+The example does not impose the full $\SU(3)$ flavour symmetry; it
+tests the unsymmetrized uniqueness assertion.
+\end{example}
+
+The comparison theorem therefore yields the existence of
+$\Wb(\hbar)$.  Its ambiguity includes the action of the formal flavour
+group $\exp(\hbar\ff[[\hbar]])$, together with BV homotopies; it is not
+coefficientwise uniqueness in a fixed linear quotient.  At a fixed
+order, after a lower-order identification has been chosen, the next
+discrepancy is a class in the stated $H^0$.  Changing that lower-order
+identification can change later discrepancy classes, as the example
+shows.
+
+\begin{corollary}[Formal rigidity when the admissible tangent space vanishes]
+\label{cor:formal-rigidity-corrected}
+Within the massless marginal admissible sector of Theorem~\ref{thm:def},
+if $(\Marg/(\ff\cdot\Wb))^F=0$, every transferred quantization under
+consideration is homotopic to the direct holomorphic quantization with
+the original $\Wb$.  Equivalently, one can choose the comparison with
+$\Wb(\hbar)=\Wb$.  This is a statement about equivalence classes;
+raw coefficients in an arbitrary physical subtraction prescription
+need not be literally equal.
+\end{corollary}
+
+\begin{proof}
+Suppose an identification has been made through order $\hbar^{n-1}$.
+The order-$n$ discrepancy is an $s_{\mathrm{hol}}$-closed degree-zero
+local functional.  Vanishing of the displayed $H^0$ makes it
+$s_{\mathrm{hol}}$-exact.  A degree-$(-1)$ local generator at order
+$\hbar^n$ cancels it by the homotopy equation
+$\partial_t I_t[L]=-\hat{s}_{t,L}J_t[L]$ without changing earlier
+orders.  Repeating for $n=1,2,\ldots$ gives a convergent formal sequence
+of homotopies.  No new superpotential coefficient is needed.
+\end{proof}
+
+\subsection{The physical theorem obtained after matching quantizations}
+\label{subsec:physical-comparison-scope}
+
+The input to a physical comparison is a quantization satisfying the
+physical Ward identities, followed by restriction to the chosen
+supercharge.  Existence of a solution of the fixed-$\xi_0$ QME alone
+does not prove that this solution extends to all supersymmetry ghosts.
+Conversely, once a full physical quantization and a compatible ghost
+restriction have been constructed, the local transfer applies to that
+restriction and gives the following precise conclusion:
+\begin{gather}
+\big(\Obs^q_{\mathrm{phys}},\hat{s}^{\mathrm{phys}}\big)
+ \quad\text{and}\quad
+\big(\Obs^q_{\mathrm{hol}}(\Wb(\hbar)),
+                       \hat{s}^{\mathrm{hol}}(\Wb(\hbar))\big)
+\quad\text{are related by the completed comparison},\nonumber\\
+d_r^{\mathrm{phys}}
+ =\Ttwistr{r}^{-1}\,
+      d_r^{\mathrm{hol}}(\Wb(\hbar))\,
+          \Ttwistr{r}\qquad(r\geq1).
+\label{eq:physical-comparison-precise}
+\end{gather}
+This uses the local transfer and the admissible deformation computation;
+it does not use an unproved extension from the fixed supercharge to the
+full supersymmetry algebra.  If the invariant $H^0$ vanishes,
+Corollary~\ref{cor:formal-rigidity-corrected} fixes $\Wb$ up to the stated
+equivalence.  If it does not vanish, finite coupling matching is part
+of the theorem's data.  Omitting that matching would compare different
+renormalized theories.
+
+Finally, equality of the total physical gauge-BRST-plus-supercharge
+complex with the supercharge complex on physical gauge-invariant
+operators is a separate, relative-BRST statement.  It requires the
+appropriate gauge-BRST resolution and its cohomology hypotheses.
+The observable transfer does not remove those hypotheses, and a
+quasi-isomorphism of unrestricted BV observables should not be silently
+identified with this physical relative complex.

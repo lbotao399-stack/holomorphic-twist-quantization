@@ -1,0 +1,366 @@
+% Included by monograph/main.tex.  No field or propagator normalization changes.
+\section{Finite-jet holomorphic sources and finite source redefinitions}
+\label{sec:source-realization}
+
+The operators $\mathcal O_a$, sources $J_a$, coefficient maps
+$\mathcal T_{\mathrm{twist}}^{(n)}$, and the right inverse
+$\pi_\infty^*$ retain their meanings in the source construction and
+Proposition~\ref{thm:intertwine}.  Here $J_a(x)$ includes its smooth
+compactly supported test function.  The coefficients $Z_n$ below are
+the coefficients of the existing formal operator change $dZ_I$.
+
+\subsection{Checking the holomorphic finiteness theorem against sources}
+
+\begin{proposition}[Finite-jet holomorphic insertion graphs]
+\label{prop:hol-source-finite}
+Take finitely many polynomial insertions in the zero-form letters
+$(\ghc,\ghb,\gamma,\beta)$ and finitely many of their holomorphic
+derivatives.  Smear each insertion with a smooth compactly supported
+test density.  Use the Dolbeault heat-kernel propagator $\Phol(\eps,L)$,
+with $L>0$, and compactly supported switching functions at the
+interaction vertices.  At every fixed graph, the source-dependent
+weight has a limit as $\eps\downarrow0$, as a distribution in the test
+data, without singular source counterterms.  The assertion applies at
+every fixed source order and perturbative order.  It places no bound
+on the number of $\ghb$ or $\beta$ factors at a source vertex.
+\end{proposition}
+
+\begin{proof}
+Expand the polynomial insertions into monomials and polarize the
+remaining external fields into smooth test fields.  In each Wick
+contraction, a holomorphic derivative on a contracted letter acts on
+that edge's propagator.  A derivative on an uncontracted letter remains
+on its smooth external test field.  At the two ends of an edge,
+translation invariance gives, for any nonnegative integers $r,s$,
+\[
+ (\partial_{x,+\dot a})^r(\partial_{y,+\dot a})^s
+       \Phol(\eps,L)(x-y)
+   =(-1)^s(\partial_{x,+\dot a})^{r+s}
+       \Phol(\eps,L)(x-y).
+\]
+Apply this equality in both holomorphic directions.  Thus every term
+is a constant tensor contraction times a graph with a finite
+holomorphic derivative decoration on each edge.  The remaining
+coefficient is a smooth compactly supported differential form on the
+product of vertex positions.  At a zero-form source the test density
+selects exactly the zero-form component of each inserted letter;
+it does not insert an antiholomorphic derivative into a propagator.
+Derivatives on a switching function or source test function still
+give smooth compactly supported forms.
+
+These are precisely the decorated graphs and test forms of
+\cite[Definition~3, Remark~2, Theorem~5 and Corollary~4]{Wang}.
+That theorem has no vertex-valence bound and allows every finite
+holomorphic derivative decoration.  It proves convergence of every
+connected graph without a self-loop.  A self-loop vanishes already
+at positive cutoff: the Dolbeault propagator has an antiholomorphic
+coordinate-difference numerator, and holomorphic derivatives never
+remove that factor before restriction to the diagonal.  This is also
+the self-loop statement in~\cite[\S2.3]{Wang}.  Disconnected weights
+factor into connected weights with the prescribed Koszul sign.
+At fixed perturbative and source order there are finitely many terms,
+which proves the claim.
+\end{proof}
+
+This proposition concerns distributional convergence of smeared
+insertions.  It does not identify different insertion points and
+evaluate the resulting distribution on a diagonal.  Such a pullback
+is a different operation.  It also does not imply a vanishing quantum
+operator differential.  The boundary operations of
+\cite[Theorem~6]{Wang} are local holomorphic differential operators:
+they vanish on non-Laman collapse graphs, and on a Laman graph their
+derivative order is the total edge decoration plus the number of edges
+minus one.  These finite boundary terms supply precisely the possible
+quantum corrections on insertions.  Removing all switching functions
+is an infrared limit and is not needed for this local ultraviolet
+statement.
+
+\subsection{Why the cutoff source coefficients are finite-jet local}
+
+\begin{lemma}[Finite jets of the shrinking-kernel pushforward]
+\label{lem:shrinking-source-jets}
+Consider a fixed coefficient of the cutoff pushforward in
+\eqref{eq:cutoff-push}, with local finite-jet bare vertices, including
+a fixed number of source vertices.  Suppose the cutoff coefficients
+have power--logarithm asymptotic expansions with finitely many negative
+powers.  Then every finite part of a connected
+$H_\eps=(h\otimes\id)K_\eps$ graph is a finite-jet local functional.
+In particular, whenever the summed cutoff coefficient has a limit,
+that limit is finite-jet local.  The statement permits cancellations
+of divergent coefficients between different graphs.
+\end{lemma}
+
+\begin{proof}
+Use the existing graph notation $E,V$ for edge and vertex counts.
+Let $d$ count derivatives on internal heat kernels, and consider one
+cutoff coefficient $\eps^{-p}(\log\eps)^q$.  Here $p$ is its finite
+power exponent and $q$ its nonnegative logarithm exponent.  Choose the
+position $x_0$ of one vertex as centre and put
+$x_v=x_0+\sqrt\eps\,y_v$ at every other vertex, with $y_0=0$.
+The exact four-dimensional heat scaling and each differentiated
+edge give respectively $\eps^{-2}$ and the additional factor
+$\eps^{-1/2}$ per derivative.  The relative-position Jacobian is
+$\eps^{2(V-1)}$.  The graph is therefore exactly an integral with
+overall coefficient
+\[
+ \eps^{-2(E-V+1)-d/2-p}(\log\eps)^q
+\]
+and a product of derivatives of $H_1(y_{h(e)}-y_{t(e)})$ against
+$\Phi(x_0,x_0+\sqrt\eps y_1,\ldots)$, where $\Phi$ is the smooth
+compactly supported coefficient formed from source tests, switching
+functions and external fields.  The graph is connected, so its
+quadratic Gaussian form is positive definite in the relative
+coordinates.  The absolute value of the differentiated kernel product
+is bounded by $C(1+|y|)^d\exp(-c|y|^2)$, with $c>0$ independent
+of $\eps$.  Tensor and Koszul coefficients are constant and do not
+affect this bound.
+
+For a Taylor order $N$, let the multi-index $\alpha$ run over all
+$4(V-1)$ relative real coordinates.  Taylor's formula with its exact
+integral remainder is
+\begin{align*}
+ &\Phi(x_0,x_0+\sqrt\eps y_1,\ldots)\\
+ &=\sum_{|\alpha|\le N}
+   \frac{\eps^{|\alpha|/2}y^\alpha}{\alpha!}
+       (\partial_{\mathrm{rel}}^\alpha\Phi)(x_0,x_0,\ldots)
+       +R_N,\\
+ R_N&=(N+1)\eps^{(N+1)/2}
+       \sum_{|\alpha|=N+1}\frac{y^\alpha}{\alpha!}
+       \int_0^1(1-u)^N
+       (\partial_{\mathrm{rel}}^\alpha\Phi)
+          (x_0,x_0+u\sqrt\eps y_1,\ldots)\,\dd u.
+\end{align*}
+Integrating the absolute remainder against the Gaussian bounds it by
+\[
+ C_\Phi\,
+ \eps^{(N+1)/2-2(E-V+1)-d/2-p}
+       (1+|\log\eps|)^q.
+\]
+Choose $N+1>4(E-V+1)+d+2p$.  This bound tends to zero.
+Every remaining term is a Gaussian moment multiplying
+$\int\dd^4x_0\,
+(\partial_{\mathrm{rel}}^\alpha\Phi)(x_0,x_0,\ldots)$.
+It depends only on the displayed finite diagonal jet.  Extracting the
+coefficient of $\eps^0(\log\eps)^0$, or taking a limit after cancellation
+of the divergent powers and logarithms, therefore leaves a finite
+linear combination of local jets.  Taylor-expanding a power--logarithm
+coefficient to the necessary order gives the same conclusion; its
+remainder is chosen smaller than the finite power loss just estimated.
+At source-linear order, move derivatives of the compactly supported
+source onto the other local factors by integration by parts.  The
+result has the form $\int\dd^4x\,J_a(x)\mathcal O_a'(x)$ with a
+finite-jet operator density, so the conclusion is a local map on
+operator densities, not only on smeared functionals.
+
+At fixed loop order $\ell$, external arity $m$ and number $r$ of
+source vertices, there are finitely many relevant graphs.  For
+classical bulk vertices of valence at least three and source valences
+$m_a$, the elementary count is
+\[
+ 2E+m\ge3V_{\mathrm{bulk}}+\sum_{a=1}^r m_a,
+ \qquad
+ \ell\ge E-V_{\mathrm{bulk}}-r+1,
+\]
+\[
+ V_{\mathrm{bulk}}
+ \le2\ell+m-2+\sum_{a=1}^r(2-m_a)
+ \le2\ell+m-2+2r.
+\]
+Positive-loop vertices are likewise bounded by the total loop order.
+Thus a common finite Taylor order works at each fixed perturbative
+coefficient.  The case $V=1$ has no relative integral and is already
+local.  This proves the assertion for the connected source coefficient
+of the logarithm as well as for a single graph.
+\end{proof}
+
+\paragraph{Dressing has the same finite-jet property.}
+The operator $\Xi_\eps$ of~\eqref{eq:uL-def} has the exact expansion
+\begin{align*}
+ \Xi_\eps
+ &=\id-\sum_{j=0}^{N}
+       \frac{(-1)^j\eps^{j+1}}{(j+1)!}
+                  D^j\delta\Qstd\\
+ &\quad-\frac{(-1)^{N+1}}{(N+1)!}
+     \int_0^\eps(\eps-u)^{N+1}\ee^{-uD}
+                 D^{N+1}\delta\Qstd\,\dd u.
+\end{align*}
+Applied to a smooth test field, the $C^k$ norm of the last line is at
+most $\eps^{N+2}/(N+2)!$ times the $C^k$ norm of
+$D^{N+1}\delta\Qstd$ applied to that field.  This uses the ordinary
+supremum-norm bound for the flat heat semigroup, also after constant
+coefficient derivatives.  Increasing $N$ past the finite pole order
+makes the remainder vanish, including its logarithm factors.  Thus
+every finite cross-term of $\Xi_\eps^*$ with bare counterterms is a
+finite-jet local source term.  This argument applies coefficientwise
+to polynomial vertices and proves the source version of the locality
+step in Corollary~\ref{cor:agreement}.
+
+\paragraph{Gauge transport uses local family renormalization.}
+There is a distinct input at the gauge step: the local renormalization
+theorem for the family kernels~\eqref{eq:family-kernels}, over the
+finite source algebra.  Assuming precisely this input as in
+Theorem~\ref{thm:path}, its source-linear transport has finite-jet
+local coefficients.  Here is the induction, including non-closed
+sources.  At the first unsolved loop order, the local obstruction is
+$O_t+\dd t\,O'_t$ with
+\[
+ (s+d_{\mathbb A})O_t=0,\qquad
+ \partial_tO_t=(s+d_{\mathbb A})O'_t,\qquad O_0=0.
+\]
+The source differential is the one in
+\eqref{eq:dg-source-pair}, or its finite-source version; in these
+identities $s$ includes the fixed classical source interaction.  The explicit
+correction satisfies
+\[
+ (s+d_{\mathbb A})\int_0^tO'_u\,\dd u=O_t,
+ \qquad
+ \partial_t\int_0^tO'_u\,\dd u=O'_t.
+\]
+Subtracting it removes both components of the obstruction.
+The family has a fixed Laplacian and polynomial finite-order
+gauge-fixing operators.  At each fixed perturbative coefficient its
+finite graph set therefore has a uniform derivative bound on local
+counterterms for $t\in[0,1]$.  Integration in $t$ integrates their
+coefficients and does not introduce a spacetime integral kernel.
+The induction remains linear in a square-zero source.  It gives local
+endpoint maps on all source cochains, with their chain identities
+encoded by the source differential.  The same reasoning transports
+already specified higher-source coefficients.  Consequently the local
+family-renormalization hypothesis already used for path lifting,
+together with the shrinking-kernel lemma and the dressing expansion,
+supplies finite-jet locality for the full source transfer.  The
+finite-cutoff identity~\eqref{eq:homotopy} alone would not supply that
+renormalization hypothesis.
+
+The classical section $\pi_\infty^*$ is local when constructed by the
+classical tree recursion from constant $h$ and finite-order local
+vertices: at fixed field arity and formal coupling order, each tree
+uses finitely many compositions of finite-order differential
+operators.  A formal sum over all orders is understood in the same
+completion as the rest of the transfer.
+
+\subsection{An explicit finite source realization}
+
+\begin{proposition}[Adaptation by source precomposition]
+\label{prop:finite-source-realization}
+Choose finite operator sectors, with all allowed mixing partners
+and the sectors reached by the differential included, on which the
+coefficients of $\Ttwist$ and the classical
+right inverse $\pi_\infty^*$ are local maps and
+$\iota_\infty^*\pi_\infty^*=\id$.  The sectors may be fixed by bounds
+on engineering dimension, jet order and the stated quantum numbers;
+they must be preserved by the maps used below.  Work coefficientwise
+in the formal couplings.  Then the formal linear correction of
+Proposition~\ref{thm:intertwine} has an explicit realization by finite
+local source terms.  This realization requires no extension to the
+ordinary bulk St\"uckelberg--Petermann group.
+\end{proposition}
+
+\begin{proof}
+Write $dZ_I=\id+\sum_{n\ge1}\hbar^n Z_n$ and $Z_0=\id$.
+Define, at every $n\ge1$,
+\begin{equation}
+ Z_n=-\pi_\infty^*\sum_{k=1}^n
+                    \mathcal T_{\mathrm{twist}}^{(k)}Z_{n-k}.
+\label{eq:source-recursive-inverse}
+\end{equation}
+The first two steps and their cancellations are
+\begin{align*}
+ Z_1&=-\pi_\infty^*\mathcal T_{\mathrm{twist}}^{(1)},\\
+ Z_2&=-\pi_\infty^*\mathcal T_{\mathrm{twist}}^{(2)}
+       +\pi_\infty^*\mathcal T_{\mathrm{twist}}^{(1)}
+          \pi_\infty^*\mathcal T_{\mathrm{twist}}^{(1)},\\
+ \iota_\infty^*Z_1+\mathcal T_{\mathrm{twist}}^{(1)}
+   &=-\mathcal T_{\mathrm{twist}}^{(1)}
+       +\mathcal T_{\mathrm{twist}}^{(1)}=0,\\
+ \iota_\infty^*Z_2+\mathcal T_{\mathrm{twist}}^{(1)}Z_1
+          +\mathcal T_{\mathrm{twist}}^{(2)}
+   &=-\mathcal T_{\mathrm{twist}}^{(2)}
+       +\mathcal T_{\mathrm{twist}}^{(1)}\pi_\infty^*
+                         \mathcal T_{\mathrm{twist}}^{(1)}\\
+   &\quad-\mathcal T_{\mathrm{twist}}^{(1)}\pi_\infty^*
+                         \mathcal T_{\mathrm{twist}}^{(1)}
+       +\mathcal T_{\mathrm{twist}}^{(2)}=0.
+\end{align*}
+At order $n$, the coefficient is
+\[
+ [\hbar^n](\Ttwist dZ_I)
+  =\iota_\infty^*Z_n+
+      \sum_{k=1}^n\mathcal T_{\mathrm{twist}}^{(k)}Z_{n-k}=0.
+\]
+Hence $\Ttwist dZ_I=\iota_\infty^*$ exactly.  Formal invertibility
+follows from its identity constant term; for example,
+\[
+ (dZ_I)^{-1}=\id-\hbar Z_1+
+        \hbar^2(Z_1^2-Z_2)+O(\hbar^3).
+\]
+
+For each $\mathcal O_a$, add to the already renormalized source input
+the finite local term
+\begin{equation}
+ \sum_{n\ge1}\hbar^n\sum_a\int\dd^4x\,
+             J_a(x)\,(Z_n\mathcal O_a)(x).
+\label{eq:finite-source-action}
+\end{equation}
+This formula is the construction, not an integrability assertion about
+a bulk renormalization map.  All its terms are local by the hypothesis
+on the coefficient maps and by~\eqref{eq:source-recursive-inverse}.
+On a finite basis, expand
+$dZ_I\mathcal O_a=\sum_b(dZ_I)^b{}_a\mathcal O_b$.
+Equation~\eqref{eq:finite-source-action} is exactly the precomposition
+of the entire source-dependent renormalized action with
+\[
+ J_b(x)\longmapsto\sum_aJ_a(x)(dZ_I)^b{}_a.
+\]
+This substitution preserves the source ideal and leaves the source-free
+bulk action unchanged.  It also substitutes into every pre-existing
+quadratic and higher source coefficient.  Thus their contact terms
+are transported automatically.  At any fixed source order this is a
+finite sum.  More generally, if a coefficient of $dZ_I$ is a local
+finite-order differential operator, integration by parts makes the
+same substitution with its formal adjoint on the source; compact
+support is preserved and there is no boundary term.
+
+The new renormalized insertion is $(dZ_I\mathcal O_a)_R[L]$.  Its
+differential on operator labels is the conjugate
+$(dZ_I)^{-1}\hat s^{\mathrm{phys}}dZ_I$.  The chain identity gives
+\begin{align*}
+ \iota_\infty^*(dZ_I)^{-1}\hat s^{\mathrm{phys}}dZ_I
+  &=\Ttwist\hat s^{\mathrm{phys}}dZ_I\\
+  &=\hat s^{\mathrm{hol}}\Ttwist dZ_I
+   =\hat s^{\mathrm{hol}}\iota_\infty^*.
+\end{align*}
+For a non-closed operator, attach the square-zero pair of
+\eqref{eq:dg-source-pair} and use
+$J_a dZ_I\mathcal O_a+J'_a\hat s^{\mathrm{phys}}dZ_I\mathcal O_a$.
+The two source-linear terms in the extended QME cancel by the explicit
+parity calculation of Appendix~\ref{subsec:source-repair}.
+If a higher source extension with a source differential has already
+been specified, conjugate that differential by the same invertible
+source substitution.  Its square remains zero and its extended QME
+is preserved.  No new source-integrability condition arises from this
+change of basis.
+\end{proof}
+
+\paragraph{The precise hypothesis is local source renormalization.}
+Identifying the local cutoff coefficients with the effective RG family also uses Theorem~\ref{thm:cutoff} and the local renormalization/reconstruction theorem over the source algebra. Weak distributional convergence or finite-part extraction alone does not justify passing through a singular holomorphic RG operator.
+The proposition removes the demand that an operator-basis change be
+the derivative of an ordinary bulk scheme.  It does not turn an
+arbitrary map between effective observables into a local map on
+operator densities.  A heat-scale transfer with nonlocal kernels
+cannot be inserted in~\eqref{eq:finite-source-action} as a local
+counterterm.  Lemma~\ref{lem:shrinking-source-jets}, the dressing
+expansion and the local gauge-family induction establish the required
+local coefficients under the stated source-renormalization hypotheses.
+The displayed recursion and source substitution then prove realization.
+If a chosen finite sector is
+not preserved, it must be enlarged; projection back to that sector
+does not prove the exact identity.  Preserving gauge-relative
+conditions, specified symmetries or dimension bounds additionally
+requires both coefficient maps to preserve those conditions.
+
+The holomorphic finiteness proposition proves that arbitrary finite
+holomorphic derivative order is not an extra ultraviolet obstruction
+on the direct holomorphic side.  Source precomposition still does not
+construct a missing interacting product extension from source-linear
+data alone.

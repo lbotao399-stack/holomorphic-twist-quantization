@@ -3,11 +3,13 @@
 Copy of the Stage 12 engine (stage12/phys.py) with THREE adjoint chiral multiplets and the N=4 superpotentials
     W = tr Phi_1 [Phi_2, Phi_3],   Wbar = tr Phibar_1 [Phibar_2, Phibar_3],
 twisted at xi0 = (1,0), in BV form on colour-ordered momentum modes, gauge Psi = tr c'(d.V + iD).
-Per mode: 12 vector and 3 x 8 chiral fields and their antifields (72 coordinates).  Every interaction coefficient
-is solved from the cubic master equation (solve_couplings): the gauge and gauge-matter couplings as in Stage 12
+Per mode: 12 vector and 3 x 8 chiral fields and their antifields (72 coordinates).  Relative interaction coefficients
+are constrained by the cubic master equation (solve_couplings): the gauge and gauge-matter structures as in Stage 12
 (flavour symmetric), the superpotential as the nullspace combination whose F-terms are those of W (resp. Wbar).
-The overall superpotential couplings y, ybar are free (total_cubic(..., y, ybar)); N=4 is y = ybar = sqrt(2) g up
-to normalization, a relation fixed only by the quartic master equation, which the engine does not use.
+The overall superpotential couplings y, ybar are free (total_cubic(..., y, ybar)).
+Enhanced N=4 supersymmetry imposes additional coupling relations after conventions
+are matched. Neither the cubic nor the quartic N=1 master equation fixes them.
+See stage22/physical-quantization-and-ghosts.tex for the full-SUSY scope.
 Chiral block of flavour f (f = 1, 2, 3) starts at 12 + 8 (f - 1):  phi, psi1, psi2, F, phib, psib1, psib2, Fb.
 """
 import sys, os
@@ -310,3 +312,4 @@ def self_propagator(S, Se, DG, p):
 def to_poly(p):
     """uniform polynomial coefficients"""
     return {m: (c if isinstance(c, Poly) else Poly.const(c)) for m, c in p.items() if c}
+

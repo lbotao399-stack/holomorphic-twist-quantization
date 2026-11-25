@@ -1,5 +1,7 @@
 # Operators and sources
 
+> **Stage 22 correction.** The current local-source hypotheses, completion proof, statistical-parity signs and quantum-exactness recursion are in [quantum-comparison-repairs.tex](../stage22/quantum-comparison-repairs.tex). The historical source-finiteness claim below is not a proof for arbitrary composite insertions.
+
 Composite operators are treated as part of an enlarged action: sources are formal parameters, and the renormalization of operators is the renormalization of the source-dependent action. Every statement of *Regularized transfer* is linear over a pro-nilpotent graded base ring, so it applies verbatim. This note spells out what that gives.
 
 ## 1. The enlarged action
@@ -44,15 +46,15 @@ So the operator with all its mixing counterterms is transferred at the cutoff, a
 1. The transfer is a quasi-isomorphism from the observables of the physical theory at $\xi_0$ to those of $\tau(I)$, at every scale, compatible with the flow, with the filtration by powers of $\hbar$ and with the base ring. Modulo $\hbar$ and on local representatives it is $\rho$.
 2. Consequently the spectral sequences of the $\hbar$-filtration agree from $E_1$ on: $E_1$ is the classical cohomology of local operators (the holomorphic, or semi-chiral, operators), and $d_1,d_2,\dots$ are the loop corrections to the supercharge.
 3. Let $O$ be a classical cocycle. Any two renormalizations of $O$ in the physical theory (different schemes, finite counterterms, mixings) have transfers that differ by an exact observable plus $\hbar$ times a cocycle. In cohomology the only freedom is a finite, upper-triangular, $\hbar$-dependent mixing among classes.
-4. Operators whose classical image under $\rho$ is exact have exact transfers. Their renormalization constants and anomalous dimensions do not appear on the holomorphic side.
+4. An operator whose classical image is exact admits a choice of quantum-exact completion. A specified quantum lift need not have an exact transfer: its primitive must solve the order-by-order obstruction equations in Stage 22.
 
-*Proof.* (1) Theorem A over $\mathbb C[J]/J^2$ with $J$ of either parity, and Lemma 1 of *Torsors and existence* for functionals that are not translation invariant. (2) follows because the map is filtered and a quasi-isomorphism modulo $\hbar$. (3) Two source-extended quantizations with the same reduction modulo $\mathfrak m$ differ, at the first order in $\hbar$ where they differ, by a class in $H^0$ of the deformation complex over $\mathbb A$, which for $\mathbb C[J]/J^2$ is the cohomology of local operators. (4) is (1). $\square$
+*Proof.* (1) Theorem A over $\mathbb C[J]/J^2$ with $J$ of either parity, and Lemma 1 of *Torsors and existence* for functionals that are not translation invariant. (2) follows because the map is filtered and a quasi-isomorphism modulo $\hbar$. (3) Two source-extended quantizations with the same reduction modulo $\mathfrak m$ differ, at the first order in $\hbar$ where they differ, by a class in $H^0$ of the deformation complex over $\mathbb A$, which for $\mathbb C[J]/J^2$ is the cohomology of local operators. (4) requires the corrected completion/obstruction argument in Stage 22; it does not follow for an arbitrary quantum lift from (1). $\square$
 
 **Products.** Over $\mathbb C[J_1,J_2]/(J_1^2,J_2^2)$ the coefficient of $J_1J_2$ is the renormalized product with its contact terms, and Theorem A(4) gives its transfer. For disjoint supports the pushforward edges $\kappa_Lh'$ between the two operators are Gaussians of width $\sqrt L$ and vanish as $L\downarrow0$, so the transfer is compatible with the factorization product. I state this; the estimate is not written out.
 
 ## 3. What happens to the counterterms
 
-On the holomorphic side the source vertices can carry several $\beta$ or $B$ legs, so graphs with more than one loop occur. Two cited results say they need no counterterm: Williams, Thm 3.4, at one loop, and Wang, *Feynman graph integrals on $\mathbb C^d$* (arXiv:2401.08113), for all graphs built from holomorphic vertices and the $\bar\partial^*$ propagator. I have not re-derived either, and I have not checked the hypotheses of the second against sources with arbitrary derivative structure.
+On the holomorphic side the source vertices can carry several $\beta$ or $B$ legs, so graphs with more than one loop occur. Two cited results say they need no counterterm: Williams, Thm 3.4, at one loop, and Wang, *Feynman graph integrals on $\mathbb C^d$* (arXiv:2401.08113), for all graphs built from holomorphic vertices and the $\bar\partial^*$ propagator. Stage 22 now checks Wang v4, Theorem 5 and Corollary 4 explicitly for finite smeared BPS-letter insertions with arbitrary finite holomorphic derivative order and compact bulk switching functions; see [source-realization-note.tex](../stage22/source-realization-note.tex). This establishes distributional UV convergence for those graphs, not a diagonal pullback defining a coincident product.
 
 On the physical side each of the following is a class of counterterms, and each is exact in the twisted complex:
 
@@ -72,10 +74,11 @@ The anomaly of a charged chiral multiplet (Stage 6) is the instance of Theorem D
 
 ## Proof boundary
 
-Proved: the formulas of §§1–2 and Theorem D, as consequences of Theorem A over a base ring.
+Current status: the finite-cutoff formulas in §§1–2 are algebraic. The quantum quasi-isomorphism additionally uses compatible local source renormalization and complete filtrations. Theorem D(4) has been corrected above; see Stage 22 for the full argument.
 
 Stated without a written estimate: compatibility with the factorization product.
 
 Cited: the all-loop finiteness on the holomorphic side.
 
 Not done: an explicit $d_1$ on a named composite operator of a gauge theory; the table of §3 beyond the reasons given (no loop computation of a specific counterterm and its primitive).
+

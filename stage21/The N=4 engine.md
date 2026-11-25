@@ -4,13 +4,15 @@ N=4 super-Yang–Mills in N=1 language, twisted at $\xi_0$, in the BV form of St
 $$W=y\operatorname{tr}\Phi_1[\Phi_2,\Phi_3],\qquad \bar W=\bar y\operatorname{tr}\bar\Phi_1[\bar\Phi_2,\bar\Phi_3].$$
 Per momentum mode there are $12+3\times8$ fields and their antifields, 72 coordinates. Gauge $\Psi=\operatorname{tr}c'(\partial\cdot V+iD)$; split gauge $G_{\rm split}=\iota\bar\partial^*p+q^2h'$ for the graphs, as in Stages 17–20.
 
+> **Stage 22 correction.** These are historical cubic-engine checks. The revised monograph states the representation, quartic/source and homotopy-identification hypotheses explicitly; see [Stage 22](../stage22/README.md).
+
 ## 1. The engine (`phys.py`)
 
 A copy of `stage12/phys.py` with three flavour blocks (`chiral1..3`). Everything is solved from the cubic master equation $\{S_2,S_3\}=0$:
 
 - **Gauge and gauge–matter couplings.** As in Stage 12, flavour symmetric. The gauge–matter structures are summed over flavours, and the solution space is one-dimensional.
 - **Superpotentials.** The candidates are the twelve structures $\operatorname{tr}(F_a\phi_b\phi_c)$ and $\epsilon^{\alpha\beta}\operatorname{tr}(\phi_a\psi_{b\alpha}\psi_{c\beta})$, one per ordered triple of distinct flavours. The master equation leaves a 2-dimensional space of solutions, one per cyclic word $\operatorname{tr}\phi_1\phi_2\phi_3$, $\operatorname{tr}\phi_1\phi_3\phi_2$. The engine takes the combination whose F-terms are $\epsilon_{abc}\operatorname{tr}(F_a\phi_b\phi_c)$, i.e. $F_a\,\partial W/\partial\phi_a$ for $W=\operatorname{tr}\phi_1[\phi_2,\phi_3]$. The Yukawa terms then come out as $\epsilon_{abc}\,\epsilon^{\alpha\beta}\operatorname{tr}(\phi_a\psi_{b\alpha}\psi_{c\beta})$, all coefficients $\pm1$.
-- **Free couplings.** $y,\bar y$ are free. The N=4 value ($y=\bar y\propto g$) is fixed only by the quartic master equation, which the engine does not use. Every check below holds for all $y,\bar y$; it was run at $y=\bar y=1$.
+- **Free couplings.** $y,\bar y$ are free. Neither the cubic nor the quartic master equation for the manifest N=1 algebra fixes the enhanced N=4 relation between these couplings and the gauge coupling. That relation follows from the additional supersymmetry transformations. The historical checks were run at $y=\bar y=1$; this alone is not a proof for every coupling. Stage 22 keeps formal coupling markers in its stated cubic identities.
 
 `common3.py` makes the Stage 12/17 machinery (numerical modes, projectors, line operators) run on this engine.
 
@@ -32,7 +34,7 @@ A copy of `stage12/phys.py` with three flavour blocks (`chiral1..3`). Everything
 | (B2) with $W$ off | holds | holds |
 | (B2) with $W$ on | fails only through $\phi\psi_1\psi_2$ | fails only through $\phi_a\psi_{1b}\psi_{2c}$ |
 
-So Theorems B and C (bare graphs; no counterterms and no finite corrections with $W$ off) and the charge argument for $W$ apply to the N=4 matter content term by term, not only by the field-type argument of the Stage 20 note.
+These checks supply component evidence for the conditional graph theorems. Their unrestricted-momentum, representation, quartic and source scope must be checked separately. Stage 22 upgrades specified cubic identities to exact symbolic polynomials; the full enhanced-supersymmetry physical existence theorem is independent of this census.
 
 ## 3. Graphs
 
@@ -63,3 +65,4 @@ Control (`w_loops3_control.py`): the same triangle with the BRST vertex $\bar\ph
 - **Quartic vertices.** These are the F-term potential $|\partial W|^2$ (absent here, since $F$ is kept), the D-term and the seagulls. They are not in the engine; their charges ($\chi\ge0$) are read off the action.
 - **The N=4 value of $y$.** Not imposed, since nothing above depends on it.
 - **Two loops.** No two-loop graph in the N=4 content was evaluated.
+

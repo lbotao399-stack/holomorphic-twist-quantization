@@ -1,5 +1,7 @@
 # Torsors and existence: proofs of H3 and H1, and Theorems A–C
 
+> **Stage 22 correction.** The current existence proof starts with the full extended physical BRST algebra and only then restricts to the chosen supercharge. The former chiral-only anomaly argument below does not replace that full theorem. Formal coupling ambiguity is a formal flavour/BV equivalence with a tangent quotient, not independent quotient coordinates at every loop order. See [Stage 22](../stage22/README.md).
+
 Notation of *Regularized transfer*. $Z=e^{I/\hbar}$. For an order-$n$ quantization the **obstruction** is defined by $(Q+\hbar\Delta_L)Z=\hbar^n\,O[L]\,Z$ modulo $\hbar^{n+1}Z$, and a **first-order deformation** is $J[L]$ with $(Q+\hbar\Delta_L)(JZ)=0$ and $(JZ)[L']=e^{\hbar\partial_P}(JZ)[L]$. By Costello's theory both are the tree-level flow of local functionals $O\in\mathcal O^1_{\rm loc}$, $J\in\mathcal O^0_{\rm loc}$, closed for $s=Q+\{I_{\rm cl},\cdot\}$; lifts to order $n+1$ exist iff $[O]=0$ and then form a torsor for the deformation complex ${\rm Def}=(\mathcal O_{\rm loc},s)$.
 
 ## 1. H3: the transfer respects torsors and obstructions
@@ -70,3 +72,4 @@ Update (Stage 9): hypothesis (S) is settled, see `stage9/Deformation cohomology 
 Not proved: the vanishing of the classes $j_n$ when $H^0\ne0$; the injectivity of $j$ beyond the cited statement and the single-trace computation.
 
 **On (S).** Filter ${\rm Def}_{\rm hol}$ by the number $b$ of legs of type $B,\beta$; the differential is $\delta_0+\{\bar W,\cdot\}$, where $\delta_0$ preserves $b$ and the second term lowers it. For $R$-charges strictly between $0$ and $2$ every field has weight above one except $A$, and a hand count, not machine-checked, gives as admissible degree-zero functionals: with $b=0$, the cubic functions of $\gamma$ of weight four and the gauge terms of Stage 5; with $b=1$, the terms of the shape of the action. So (S) reduces to the rigidity of the pair ($\mathfrak g$, its action on $\mathcal R$) inside the local complex, the analogue with matter of the Stage 5 computation. That computation is not done.
+

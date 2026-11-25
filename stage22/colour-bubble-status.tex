@@ -1,0 +1,126 @@
+\subsection{The quadratic colour tensors of cubic marked bubbles}
+\label{subsec:quadratic-colour-bubbles}
+
+The following argument concerns two cubic vertices from the pure gauge
+and gauge--matter sectors, with $W=\Wb=0$.  It upgrades the finite marked
+bubble calculation from one adjoint colour routing to arbitrary matter
+representation for these sectors and the component-engine vertex
+coefficients.  It does not use a general assertion that a contractible
+multiplet has zero loop contribution.
+
+Every pure gauge cubic vertex carries one Lie bracket.  Every
+gauge--matter cubic vertex has one adjoint slot, one $\mathcal R$ slot,
+and one $\mathcal R^*$ slot, with colour coefficient
+$(t_A)^I{}_J=\ii\rho_A{}^I{}_J$ in the manuscript's existing
+representation convention.  The fixed factors of $\ii$ are included
+in the scalar vertex coefficients below.  These statements continue to hold after the gauge
+fermion shift.  The free heat kernel, contact contraction and
+holomorphic contraction preserve these representation types: an
+adjoint leg contracts with an adjoint leg, and a matter leg with a
+dual matter leg.  Their remaining matrices depend on field species
+and momentum but not on the representation.  Consequently the
+complete internal colour sum of a two-vertex, two-edge bubble has,
+for each fixed pair of external field species, exactly one of the
+following colour tensors:
+\[
+\begin{array}{c|c|c}
+\text{vertices}&\text{external legs}&\text{colour tensor}\\ \hline
+\text{pure gauge, pure gauge}&\mathfrak g,\mathfrak g
+ &\operatorname{tr}_{\mathrm{ad}}(\rho_A\rho_B)\\
+\text{gauge--matter, gauge--matter}&\mathfrak g,\mathfrak g
+ &\operatorname{tr}_{\mathcal R}(\rho_A\rho_B)\\
+\text{gauge--matter, gauge--matter}&\mathcal R,\mathcal R^*
+ &\kappa^{AB}(\rho_A\rho_B)^I{}_J .
+\end{array}
+\]
+Here $\kappa^{AB}$ is the inverse of the invariant gauge pairing
+already used in the adjoint propagator.  Signs from the dual
+representation and the BV ordering multiply the scalar coefficient
+of the indicated tensor.  They do not supply another colour tensor.
+In the closed matter case reversing the order gives the same trace.
+In the open matter case reversing the order gives the same contracted
+endomorphism after interchanging $A,B$, since $\kappa^{AB}$ is
+symmetric.  No irreducibility assumption on $\mathcal R$ is needed.
+A mixed pair consisting of one pure gauge vertex and one
+gauge--matter vertex cannot form this bubble: the latter has only
+one adjoint leg, whereas two adjoint legs would be required.
+
+Thus, in each of the three rows separately, the colour tensor
+multiplies a scalar polynomial determined by the field species,
+the eight independent loop and external momentum components, and
+the chiral homotopy parameter $t$.  That polynomial is independent
+of $\mathfrak g$ and $\mathcal R$.  It suffices to evaluate each row
+on one nonzero component of its colour tensor, provided that the
+\emph{complete} internal colour sum is performed and the three rows
+are not added to one another.
+
+\paragraph{A nonzero reference component in each row.}
+Take the four matrix units $E_p{}^q$ of $\mathfrak{gl}(2)$, with
+$p,q\in\{1,2\}$, trace pairing and dual units $E_q{}^p$.  The external
+colours are $E_1{}^2$ and $E_2{}^1$, and the matter representation is
+the adjoint representation.  The central generator decouples from
+every commutator vertex.  The pure gauge and closed matter tensors
+both evaluate to the nonzero value
+\[
+\operatorname{tr}_{\mathrm{ad}}
+  (\operatorname{ad}E_1{}^2\operatorname{ad}E_2{}^1)=4.
+\]
+For the open matter tensor, direct multiplication gives
+\[
+\begin{aligned}
+\sum_{p,q=1}^2[E_p{}^q,[E_q{}^p,X]]
+ &=\sum_{p,q=1}^2\bigl(
+ E_p{}^q E_q{}^pX-E_p{}^q XE_q{}^p
+ -E_q{}^p XE_p{}^q+XE_q{}^p E_p{}^q\bigr)\\
+ &=2X-\operatorname{tr}(X)\mathbf1_2
+       -\operatorname{tr}(X)\mathbf1_2+2X\\
+ &=4X-2\operatorname{tr}(X)\mathbf1_2,\\
+\operatorname{tr}\left(E_2{}^1
+ \sum_{p,q=1}^2[E_p{}^q,[E_q{}^p,E_1{}^2]]\right)&=4.
+\end{aligned}
+\]
+All three reference evaluations are checked by
+\path{stage22/colour-bubble-check.py}.
+
+\paragraph{The complete contraction certificate.}
+The same script constructs the two cubic vertices at
+$(-k_1,k_2,p_1)$ and $(k_1,-k_2,-p_1)$, with $k_2=k_1-p_1$.
+For the first internal line it sums over all four pairs
+$(E_p{}^q,E_q{}^p)$, and independently over the same four pairs
+for the second internal line.  Hence all $16$ internal colour assignments
+are included; no planar or selected-routing restriction is made.
+The external legs are left unprojected.  Pure gauge vertices and
+gauge--matter vertices are contracted separately.  The latter
+answer is separated into external gauge and external matter legs
+before testing zero.
+
+For each of the three rows, for each placement of the marked heat
+edge, and with either the contact or holomorphic remaining edge,
+the resulting polynomial is identically zero.  These are $12$
+independent zero checks over all eight momentum components and
+$t$; they use no on-shell condition or numerical momentum sample.
+All six corresponding standard-gauge controls are nonzero.
+Their numbers of surviving field monomials are respectively
+$16$, $16$, and $2$ for the three rows, for either placement of
+the marked edge.  The exact outputs are recorded in
+\texttt{stage22/colour-bubble-check.json}.
+
+Since the nonzero reference colour factors are $4$, division by
+$4$ shows that each representation-independent scalar polynomial
+vanishes.  The cubic gauge and gauge--matter marked bubbles
+therefore vanish for arbitrary $\mathcal R$, with the fixed engine
+vertex coefficients and the checked homotopy family.  Independent
+overall couplings in the pure gauge and gauge--matter sectors do
+not change this conclusion: each separately tested sector contains
+two vertices from the same sector.
+
+This establishes the quadratic-colour reduction for the stated
+cubic bubbles.  It does not identify the full interacting engine
+action with the manuscript action, nor does it address quartic
+graphs, arbitrary composite-source vertices, higher-loop colour
+tensors, or full supersymmetry ghosts.  The superpotential sectors
+are not included in this colour certificate.  In particular the
+statements about at most one cohomological $\mathcal B$ or $\beta$
+leg and about an absence of an acyclic remainder retain their
+$W=0$ scope, even though the separate cubic master-equation check
+includes $W$.

@@ -1,0 +1,165 @@
+% Suggested insertion after the split-Wick subsection, or in the audit appendix.
+\subsection{A direct free-action certificate and an explicit change of chiral splitting}
+\label{subsec:direct-split-certificate}
+
+The free splitting can be checked in the displayed physical conventions
+without importing the normalization of a component engine.
+\texttt{stage22/homotopy-bridge-manuscript.py} constructs the quadratic
+action directly from~\eqref{eq:sigma-def}, \eqref{eq:L-vec},
+\eqref{eq:L-mat}, and~\eqref{eq:L-bv-xi}, with
+$\Psi_\xi=\int\dd^4x\,\ghc'_A(\partial^\mu V_\mu{}^A+\ii D^A)$.
+The input coefficients include the displayed $\sqrt2$, $\ii$, and signs;
+none is determined by fitting a master-equation residual.  The code's
+quadratic algebra uses the opposite convention for the antibracket, so
+it is supplied with minus the displayed action.  Its derivation is then
+exactly the manuscript's $\{S,-\}$.
+
+Keeping all four Fourier variables independent, it verifies the classical
+master equation for arbitrary chiral $\xi^a$, and then specializes to
+$\xi_0{}^a=\delta^a{}_-$.  The constant inverse of the zero-momentum
+complex is precisely~\eqref{eq:h0-chiral} and~\eqref{eq:h0-vector}.
+For example, it gives
+\[
+\begin{aligned}
+h^*\bar\lambda_{\dot+}{}^A
+ &=\tfrac{\ii}{2}V_0{}^A-\tfrac12 V_3{}^A
+ =-\tfrac12 V_{+\dot+}{}^A,\\
+h^*\bar\lambda_{\dot-}{}^A
+ &=-\tfrac12 V_1{}^A+\tfrac{\ii}{2}V_2{}^A
+ =-\tfrac12 V_{+\dot-}{}^A,\\
+h^*D^A&=-\lambda_+{}^A,
+\qquad h^*B'_A=\ghc'_A.
+\end{aligned}
+\]
+The nonzero dual entries are retained in the certificate.  The
+homological perturbation series terminates after one term in the chiral
+sector and two in the vector sector, with $h$ unchanged.  The calculation
+checks the full momentum-dependent identities~\eqref{eq:split-sdr},
+BV self-adjointness, constant nondegenerate induced pairing, and the
+two free Dolbeault modules.  In particular, the reduced differential
+depends only on
+\[
+k_{-\dot+}=\ii q_1-q_2,
+\qquad k_{-\dot-}=q_0-\ii q_3,
+\]
+and the compressed gauge depends only on their holomorphic counterparts.
+It also checks both gauge-path segments as polynomial identities in all
+momenta and in the path parameter.  This supplies a direct certificate
+for Theorem~\ref{thm:split} and Lemma~\ref{lem:gauges} in the actual
+manuscript conventions, including the vector multiplet.
+
+\paragraph{A concrete local canonical comparison.}
+The chiral homotopy belongs to the following family in the same physical
+coordinates:
+\begin{equation}\label{eq:chiral-h-family}
+\begin{aligned}
+h_t^*F^I&=-(1-t)\bar F^{\ddagger I}
+                  -\tfrac{\ii t}{\sqrt2}\psi_+{}^I,\\
+h_t^*\bar F_I&=-(1-t)F^\ddagger_I,
+&h_t^*\psi^{\ddagger+}{}_I&=\tfrac{\ii t}{\sqrt2}F^\ddagger_I,\\
+h_t^*\psi_-{}^I&=\tfrac{\ii}{\sqrt2}\phi^I,
+&h_t^*\phi^\ddagger_I&=\tfrac{\ii}{\sqrt2}\psi^{\ddagger-}{}_I.
+\end{aligned}
+\end{equation}
+All unlisted entries vanish.  The displayed manuscript homotopy is
+$t=2/3$.  At every $t$ the following field redefinition gives an explicit
+comparison with that endpoint:
+\begin{equation}\label{eq:chiral-canonical-comparison}
+\begin{aligned}
+R_{\mathrm{fld}}(t)^*\psi_+{}^I
+ &=\psi_+{}^I+(t-\tfrac23)
+       (\psi_+{}^I+\ii\sqrt2\bar F^{\ddagger I}),\\
+R_{\mathrm{fld}}(t)^*\bar F^{\ddagger I}
+ &=\bar F^{\ddagger I}+(t-\tfrac23)
+       (-\bar F^{\ddagger I}+\tfrac{\ii}{\sqrt2}\psi_+{}^I),\\
+R_{\mathrm{fld}}(t)^*\bar F_I
+ &=\bar F_I+(t-\tfrac23)
+       (\bar F_I+\ii\sqrt2\psi^{\ddagger+}{}_I),\\
+R_{\mathrm{fld}}(t)^*\psi^{\ddagger+}{}_I
+ &=\psi^{\ddagger+}{}_I+(t-\tfrac23)
+       (-\psi^{\ddagger+}{}_I+\tfrac{\ii}{\sqrt2}\bar F_I).
+\end{aligned}
+\end{equation}
+It acts identically on every other coordinate.  The coefficient of
+$t-2/3$ in this transformation squares to zero.  For instance, applying
+it twice to $\psi_+{}^I$ gives
+\[
+(\psi_+{}^I+\ii\sqrt2\bar F^{\ddagger I})
++\ii\sqrt2(-\bar F^{\ddagger I}
+                 +\tfrac{\ii}{\sqrt2}\psi_+{}^I)=0.
+\]
+The inverse is obtained by reversing the sign of $t-2/3$.
+Direct calculation with~\eqref{eq:antibracket-def} shows that this
+transformation is canonical.  Its infinitesimal Hamiltonian is the local
+functional
+\[
+\int\dd^4x\,
+\left(\bar F^{\ddagger I}-\tfrac{\ii}{\sqrt2}\psi_+{}^I\right)
+\left(\bar F_I+\ii\sqrt2\psi^{\ddagger+}{}_I\right).
+\]
+The two possible BV self-contractions have coefficients $-1$ and $+1$,
+whose sum is zero.  Hence its BV divergence vanishes.
+
+The direct physical-action calculation verifies, for unrestricted
+momenta and $t$, that $R_{\mathrm{fld}}(t)^*$ commutes with
+$\QBV+\delta$, intertwines $h^*$ with $h_t^*$, and transports the
+inclusion, projection, and split gauge.  It is a constant matrix, so
+no inverse derivative or nonlocal field redefinition enters this
+comparison.  In particular it is stronger than a statement that the
+two acyclic complexes happen to have the same cohomology.
+
+At finite $0<\eps<L$, covariance of Wick contraction gives
+\begin{equation}\label{eq:canonical-wick-comparison}
+R_{\mathrm{fld}}(t)^*
+\left(\ee^{\hbar\dP{P^{\mathrm{split}}_{2/3}(\eps,L)}}
+      \ee^{I/\hbar}\right)
+=\ee^{\hbar\dP{P^{\mathrm{split}}_t(\eps,L)}}
+      \ee^{R_{\mathrm{fld}}(t)^*I/\hbar}.
+\end{equation}
+Here the subscript denotes the homotopy parameter in
+\eqref{eq:chiral-h-family}.  With a source, the same identity sends
+$I+J\mathcal O$ to
+$R_{\mathrm{fld}}(t)^*I+J R_{\mathrm{fld}}(t)^*\mathcal O$.
+Thus the interaction and the source must be transformed together.
+Equation~\eqref{eq:canonical-wick-comparison} does not identify two raw
+graph expansions with their vertices and sources held fixed.
+
+\paragraph{The finite cubic identities do not depend on this chiral choice.}
+In the original component-engine coordinates the same contraction
+parameter occurs as
+\[
+\begin{aligned}
+h_t(\texttt{F})&=-t\,\texttt{psi1}+(1-t)\,\texttt{Fb\^{}+},\\
+h_t(\texttt{Fb})&=(1-t)\,\texttt{F\^{}+},
+&h_t(\texttt{psi1\^{}+})&=t\,\texttt{F\^{}+}.
+\end{aligned}
+\]
+The original engine takes $t=1/2$.  Matching its displayed zero-momentum
+differential to the manuscript's fixes the manuscript value to $t=2/3$;
+no choice of additional field normalization is made here.
+\texttt{stage22/homotopy-bridge-check.py} leaves $t$ independent of all
+eight loop and external momentum components and uses independent formal
+markers for the gauge--matter, $W$, and $\Wb$ cubic vertices.  In both the
+$40$- and $72$-coordinate engines it verifies identically:
+the cubic master equation, including $W$; at $W=0$, the statements
+that a holomorphic cubic vertex has at most one $\mathcal B$ or $\beta$
+leg, that a cubic vertex with a cohomological $\mathcal B$ or $\beta$
+leg has no acyclic remainder, and that $\Wb$ has no such leg; and
+the vanishing of both marked
+heat-kernel--contact and marked heat-kernel--holomorphic bubbles, for
+each placement of the marked edge.  Projected vertices and one-leg
+components are checked to be nonzero where required; both standard-gauge
+bubble controls remain nonzero.
+
+These results close the previously untested free-action convention
+comparison and remove this particular chiral homotopy parameter from
+the finite cubic vanishing tests.  They do not supply a complete
+interacting convention map between the engines and
+\eqref{eq:L-vec}--\eqref{eq:L-bv-xi} or the arbitrary renormalized
+composite-source graph identities.  The separate complete-colour
+calculation in Section~\ref{subsec:quadratic-colour-bubbles} establishes
+the three quadratic colour structures of the gauge and gauge--matter
+cubic bubbles for every matter representation at $W=\Wb=0$;
+superpotential and higher-loop colour tensors are outside its scope.
+The classical quartic sector is established separately by Proposition~\ref{prop:quartic-vertex-check}.  Those requirements remain distinct
+from the free theorem and from the tested cubic identities.

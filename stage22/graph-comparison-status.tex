@@ -1,0 +1,135 @@
+% Evidence ledger for the revised monograph. No new field normalization.
+\section{Scope of the Component Certificates and Remaining Identifications}
+\label{sec:graph-comparison-status}
+
+The statements below distinguish a proof from an exact calculation in a
+specified component engine.  This distinction is needed because the
+regularized transfer theorem and a pointwise equality of individual
+component graphs are different assertions.
+
+\subsection{What is established by the revised arguments}
+
+\begin{enumerate}[leftmargin=*]
+\item Under the assumptions of Theorem~\ref{thm:physical-existence-full},
+the full physical theory admits a perturbative quantization satisfying
+the extended quantum master equation.  The input is the established
+extended-BRST anomaly classification and its all-order anomaly theorem,
+not the split-gauge graph census.  The coefficient-algebra restriction of
+Proposition~\ref{prop:rigid-ghost-restriction} then retains the chosen
+nilpotent supercharge.  For the actual $\mathcal N=4$ couplings, the
+full-supersymmetry statement uses the separate result in
+Corollary~\ref{cor:n4-full-existence}.
+\item The finite-cutoff Wick identities specify the observable
+pushforward.  Once compatible local source renormalizations and the
+classical local quasi-isomorphism are supplied, the completed argument in
+Proposition~\ref{prop:completed-comparison} proves the quantum
+quasi-isomorphism.  A bare heat-kernel identity is not by itself a proof
+that an arbitrary source prescription has these properties.
+\item Proposition~\ref{prop:exact-completion} constructs an exact quantum
+completion of a classically exact operator.  A prescribed completion
+requires the obstruction conditions in~\eqref{eq:primitive-recursion}.
+The counterexample there rules out the stronger assertion about every
+quantum lift.
+\item The admissible $H^0$ describes infinitesimal coupling ambiguity.
+The finite ambiguity includes the formal flavour action in
+\eqref{eq:formal-flavour-action}.  Under the vanishing invariant $H^0$
+hypothesis, Corollary~\ref{cor:formal-rigidity-corrected} gives an
+all-order choice of equivalent quantization with the original
+$\Wb$.  It does not identify every raw subtraction prescription.
+\end{enumerate}
+
+\subsection{Reproducible exact checks}
+
+The new checks use rational and Gaussian-rational coefficients and exact
+polynomials.  They do not use a numerical tolerance.  In particular,
+\texttt{check\_symbolic\_vertices.py} keeps all four loop-momentum
+components and all four external-momentum components independent.  Its
+two formal coupling markers distinguish the gauge/matter and
+antichiral-superpotential cubic vertices.  These markers are not
+additional momenta.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{5.7cm}p{8.7cm}@{}}
+\toprule
+Certificate & Exact scope and result \\
+\midrule
+\texttt{check\_split\_wick.py}: manuscript chiral sector &
+All $16\times16=256$ ordered coordinate pairs; the three nonzero
+unordered $h$-contractions in Section~\ref{subsec:split-wick-rules},
+their reversed-order signs, and the field-parity factor in $\Delta$. \\
+\texttt{check\_split\_wick.py}: existing free engines &
+The split-block identities hold as polynomial matrices.  In the
+$40$-coordinate engine the full cubic vertex has $225$ terms with no
+contact endpoint, $252$ with one, and none with two or three. \\
+\texttt{homotopy-bridge-\allowbreak{}manuscript.py} &
+Direct reconstruction of both manuscript free multiplets: full-momentum
+CME, the displayed $h$, polynomial SDR and BV identities, the
+Dolbeault modules and compressed gauge, and both entire gauge-path
+segments. No field normalization is changed. \\
+\texttt{homotopy-bridge-check.py} &
+The chiral homotopy family, its explicit local canonical comparison,
+and the cubic adjoint B-projection and marked-bubble checks with eight
+momentum components, one homotopy parameter and three coupling markers
+kept independent. Both engines pass. \\
+\texttt{symbolic\_vertices\_1.json} &
+$40$-coordinate adjoint engine: $22$ vanishing polynomial identities,
+including the three separate cubic CME identities, the projected
+(B1)/(B2) identities, and four marked bubble identities. \\
+\texttt{symbolic\_vertices\_3.json} &
+$72$-coordinate three-adjoint engine: the same $22$ identities.
+The gauge/matter vertex has $867$ terms and each superpotential
+vertex has $54$ terms in the tested colour routing. \\
+Nonzero controls &
+Holomorphic and single-B projections remain nonzero in both engines.
+Replacing the split bubble line by the standard propagator leaves
+$18$ field monomials in the one-adjoint engine and $22$ in the
+three-adjoint engine, for each of the two marked-edge positions. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each bubble check sums its internal field and antifield species before
+testing the polynomial.  It does not assert that each component summand
+vanishes.  The external bubble legs are unprojected.  Both the
+heat/contact and heat/holomorphic choices, and both marked-edge
+positions, are included.  The calculation fixes the colour-ordered
+triangle and reverse routing used by the upstream engines; it is not a
+classification of all representation tensors. A separate complete-colour certificate, \texttt{colour-bubble-check.py}, sums all $16$ internal matrix-unit assignments, separates pure gauge, closed matter and open matter sectors, and gives $12$ zero split channels with $6$ nonzero standard-gauge controls. Section~\ref{subsec:quadratic-colour-bubbles} proves that their three nonzero reference colour factors, each equal to $4$, establish the corresponding gauge/matter bubble identities for arbitrary $\cR$ in the checked engine family.
+
+\subsection{What a complete graph certificate must still identify}
+
+\paragraph{The contraction used in the calculation.}
+The diagonal entries $1/2$ and $2/3$ of $h d_0$ computed in
+Section~\ref{subsec:split-wick-rules} rule out identifying the existing
+engine homotopy with the displayed manuscript homotopy by a diagonal
+field rescaling alone.  The new direct-action certificate verifies the free manuscript splitting independently, and the explicit chiral family gives a local canonical comparison. The symbolic family checks also establish the stated cubic engine cancellations at both chiral homotopy parameters. A complete interacting identification must still account for the full action, vector conventions and sources.  Independence of quantum
+cohomology under a proved gauge homotopy would not imply equality of
+individual graph weights.  In particular, a numerical share such as
+$1/6$ assigned to a component triangle is attached to its stated
+splitting.
+
+\paragraph{Representation and vertex scope.}
+The complete-colour argument now covers the three quadratic gauge/matter tensors of cubic marked bubbles for arbitrary representations, with the engine coefficients and homotopy family held fixed. It does not identify the full interacting manuscript action or the superpotential and composite-source tensors. The quartic sector has a separate analytic proof.  Proposition~\ref{prop:quartic-vertex-check} now proves the classical quartic endpoint, projection and tadpole identities directly in the manuscript conventions for every representation. The remaining cubic hypotheses of
+Theorems~\ref{thm:bridge-bare}, \ref{thm:bcount}, and
+\ref{thm:chiral-W} must hold with the same contraction and all relevant
+colour tensors.  The cubic $\mathcal N=1$ master equation does not
+determine the enhanced $\mathcal N=4$ relation between the gauge and
+superpotential couplings.
+
+\paragraph{Source and physical symmetry scope.}
+An arbitrary composite source can contain several B-type or contact
+endpoints; the bulk counting proof cannot treat it as an ordinary cubic
+interaction.  Proposition~\ref{prop:hol-source-finite} proves the direct holomorphic smeared-source convergence. Lemma~\ref{lem:shrinking-source-jets} and Proposition~\ref{prop:finite-source-realization} prove finite-jet locality and explicit source adaptation under the local family-renormalization input and stated finite power--logarithm cutoff asymptotics. Coincident products still require their specified contact prescription.  The
+relative BRST and filtration assumptions of Appendix~B of~\cite{LLC}
+are also retained.  Full physical supersymmetry alone does not impose
+every additional flavour or $R$-current Ward identity used to restrict
+the admissible deformation complex.
+
+The completed quantum-complex and BPS-page comparison of Proposition~\ref{prop:completed-comparison} uses the local transfer, compatible source renormalization, coupling matching and classical quasi-isomorphism. It does not use the stronger raw-graph assertions of Theorems~\ref{thm:bridge-bare} and~\ref{thm:bcount}. The relative-BRST and admissible-symmetry assumptions remain part of that comparison.
+
+Thus the revised component theorems expose their finite tensor
+hypotheses, and the new programs strengthen several of those hypotheses
+to exact polynomial checks in the two existing engines.  No universal
+all-representation, all-source graph theorem is inferred from a finite
+rational sample or from the coordinate counts alone.

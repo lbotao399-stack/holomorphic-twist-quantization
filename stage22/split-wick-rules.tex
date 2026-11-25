@@ -1,0 +1,282 @@
+% Included in monograph/main.tex immediately after the split-propagator lemma.
+% Uses only notation and normalizations already fixed in the monograph.
+\subsection{The split gauge as explicit Wick-contraction rules}
+\label{subsec:split-wick-rules}
+
+The word ``split'' specifies a propagator on the same BV fields and antifields.
+The data are the already defined inclusion $\iota$, projection $\pi$, constant
+homotopy $h$, Laplacian $D$, and heat kernel $K_t$; no change of field
+normalization is made.  The interaction vertices remain the gauge-fixed
+vertices of~\eqref{eq:L-vec}--\eqref{eq:L-bv-xi}.  In particular, antifield
+vertices and the vertices proportional to the selected supersymmetry ghost
+are part of the Feynman rules.
+
+\paragraph{What changes on an internal line.}
+On a Fourier mode $q_\mu$, the proper-time integral in the acyclic block is
+exactly
+\begin{align}
+\int_\eps^L q^2 h\,\ee^{-tq^2}\dd t
+ &= -h\int_\eps^L\frac{\dd}{\dd t}\ee^{-tq^2}\dd t\nonumber\\
+ &= h\big(\ee^{-\eps q^2}-\ee^{-Lq^2}\big).
+\label{eq:split-acyclic-line}
+\end{align}
+Thus this block has no $1/q^2$ pole.  For the holomorphic block, the same
+integration leaves
+\[
+\iota\dbar^*\pi\,\frac{\ee^{-\eps q^2}-\ee^{-Lq^2}}{q^2},
+\]
+where the scalar quotient is interpreted by its continuous value $L-\eps$
+at $q^2=0$.  The two blocks have zero mixed propagator.  Equivalently,
+\[
+\begin{aligned}
+\Pi\Qsplit(\id-\Pi)&=0,
+& (\id-\Pi)\Qsplit\Pi&=0,\\
+\Pi\Qsplit\Pi&=\iota\dbar^*\pi,
+& (\id-\Pi)\Qsplit(\id-\Pi)&=Dh.
+\end{aligned}
+\]
+These are polynomial matrix identities, not on-shell identities requiring
+$q^2=0$.
+
+In position space the second term of~\eqref{eq:Psplit} is
+\begin{equation}\label{eq:split-gaussian-difference}
+(h\otimes\id)(K_\eps-K_L)(x,y)
+=\left(
+\frac{\ee^{-|x-y|^2/(4\eps)}}{(4\pi\eps)^2}
+-\frac{\ee^{-|x-y|^2/(4L)}}{(4\pi L)^2}
+\right)(h\otimes\id)K_0.
+\end{equation}
+For fixed $L>0$, its ultraviolet limit is
+\[
+\left(\delta^{(4)}(x-y)
+-\frac{\ee^{-|x-y|^2/(4L)}}{(4\pi L)^2}\right)(h\otimes\id)K_0.
+\]
+Consequently \emph{$h$ is ultralocal, but the finite-$L$ acyclic propagator
+is not supported only on $x=y$}.  The Gaussian second term must be retained
+in finite-scale Feynman graphs.
+
+\paragraph{Actual component contractions, with the signs fixed.}
+The field--antifield derivative expression compatible with the flipped
+antibracket~\eqref{eq:antibracket-def} is
+\begin{equation}\label{eq:split-delta-parity}
+\Delta_L=-\sum_\Lambda(-1)^{|\varphi^\Lambda|}
+\int\dd^4x\,\dd^4y\,
+\frac{\ee^{-|x-y|^2/(4L)}}{(4\pi L)^2}
+\frac{\delta_l}{\delta\varphi^\ddagger_\Lambda(y)}
+\frac{\delta_l}{\delta\varphi^\Lambda(x)}.
+\end{equation}
+The parity factor is necessary: both
+$\{\phi^I,\phi^\ddagger_J\}=-\delta^I{}_J$ and
+$\{\psi_-{}^I,\psi^{\ddagger-}{}_J\}=-\delta^I{}_J$ must hold.
+Extend the coordinate homotopy $h^*$ by the odd Leibniz rule.  In this
+coordinate convention the corresponding Wick contraction is
+\begin{equation}\label{eq:split-wick-from-h}
+\dP{H_L}=-\frac12\big(h^*\Delta_L+\Delta_L h^*\big),
+\qquad H_L=(h\otimes\id)K_L.
+\end{equation}
+This is also the signed contraction implemented in the component engines;
+it prevents a field--antifield sign from being inferred from the ungraded
+matrix product alone.
+
+For the chiral homotopy~\eqref{eq:h0-chiral}, there are precisely three
+unordered nonzero component pairs.  Their coefficients, after removing the
+common scalar heat factor, are
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+First coordinate & Second coordinate & Wick coefficient \\
+\midrule
+$F^I$ & $\bar F_J$ & $-\frac13\delta^I{}_J$ \\
+$F^I$ & $\psi^{\ddagger+}{}_J$ & $\frac{\ii\sqrt2}{3}\delta^I{}_J$ \\
+$\psi_-{}^I$ & $\phi^\ddagger_J$ & $\frac{\ii}{\sqrt2}\delta^I{}_J$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Reversing the last pair changes its sign; reversing either of the first
+two pairs does not.  For example, displaying the contraction coefficient
+at one point before restoring its scalar heat kernel,
+\begin{align*}
+h^*(F^I\bar F_J)
+ &=-\tfrac13\bar F^{\ddagger I}\bar F_J
+   -\tfrac{\ii\sqrt2}{3}\psi_+{}^I\bar F_J
+   -\tfrac13F^I F^\ddagger_J,\\
+-\tfrac12\Delta\big(h^*(F^I\bar F_J)\big)
+ &=-\tfrac12\left(\tfrac13\delta^I{}_J
+                         +\tfrac13\delta^I{}_J\right)
+ =-\tfrac13\delta^I{}_J,\\[2pt]
+h^*(F^I\psi^{\ddagger+}{}_J)
+ &=-\tfrac13\bar F^{\ddagger I}\psi^{\ddagger+}{}_J
+   -\tfrac{\ii\sqrt2}{3}\psi_+{}^I\psi^{\ddagger+}{}_J
+   +\tfrac{\ii\sqrt2}{3}F^I F^\ddagger_J,\\
+-\tfrac12\Delta\big(h^*(F^I\psi^{\ddagger+}{}_J)\big)
+ &=-\tfrac12\left(-\tfrac{\ii\sqrt2}{3}\delta^I{}_J
+                         -\tfrac{\ii\sqrt2}{3}\delta^I{}_J\right)
+ =\tfrac{\ii\sqrt2}{3}\delta^I{}_J,\\[2pt]
+h^*(\psi_-{}^I\phi^\ddagger_J)
+ &=\tfrac{\ii}{\sqrt2}\phi^I\phi^\ddagger_J
+   -\tfrac{\ii}{\sqrt2}\psi_-{}^I\psi^{\ddagger-}{}_J,\\
+-\tfrac12\Delta\big(h^*(\psi_-{}^I\phi^\ddagger_J)\big)
+ &=-\tfrac12\left(-\tfrac{\ii}{\sqrt2}\delta^I{}_J
+                         -\tfrac{\ii}{\sqrt2}\delta^I{}_J\right)
+ =\tfrac{\ii}{\sqrt2}\delta^I{}_J.
+\end{align*}
+Here $\Delta$ is the fibrewise derivative expression
+in~\eqref{eq:split-delta-parity}; only its scalar heat kernel is suppressed
+in these coefficient calculations.
+For instance the full regulated propagator gives
+\begin{equation}\label{eq:split-F-Fbar}
+\hbar\dP{P^{\mathrm{split}}(\eps,L)}
+ \big(F^I(x)\bar F_J(y)\big)
+=-\frac{\hbar}{3}\delta^I{}_J
+\left(
+\frac{\ee^{-|x-y|^2/(4\eps)}}{(4\pi\eps)^2}
+-\frac{\ee^{-|x-y|^2/(4L)}}{(4\pi L)^2}
+\right).
+\end{equation}
+This is a contraction in the \emph{twisted} split BV theory.  Its
+$-1/3$ coefficient must not be replaced by the $-1$ coefficient of the
+untwisted auxiliary-field elimination in Example~\ref{ex:sdr-concrete}(a).
+The complementary part of $\bar F$ is mixed with an antifield in the
+twisted theory.  Indeed, the two entries above give the exact cancellation
+\[
+\dP{(h\otimes\id)K_0}
+\left(F^I\left(\tfrac23\bar F_J
+                 -\tfrac{\ii\sqrt2}{3}\psi^{\ddagger+}{}_J\right)\right)
+=\left(-\tfrac29+\tfrac29\right)\delta^I{}_J=0,
+\]
+as required for a projected holomorphic leg.
+Furthermore $\phi^I$ and $V_{+\dot a}{}^A$ have no split propagator with
+any coordinate: their holomorphic projections and the relevant columns of
+$h^*$ vanish.  A contractible partner such as $\psi_-{}^I$ instead contracts
+with $\phi^\ddagger_J$, as shown in the table.  This explains why it is
+essential to include the BV antifields rather than retain only the usual
+field--field propagators.
+
+\paragraph{Vertices, symmetry factors, and an explicit tree.}
+At $0<\eps<L$, expand the same regulated interaction $I$ using
+\begin{equation}\label{eq:split-wick-expansion}
+\ee^{\hbar\dP{P^{\mathrm{split}}(\eps,L)}}\ee^{I/\hbar}
+=\sum_{k,v\geq0}\frac{\hbar^{k-v}}{k!\,v!}
+  \big(\dP{P^{\mathrm{split}}(\eps,L)}\big)^k I^v.
+\end{equation}
+Every vertex is an actual monomial of $I$, including its displayed
+coefficient; every edge is one contraction $\hbar P^{\mathrm{split}}$;
+permuting odd coordinates gives the Koszul sign; $k!$ and $v!$ account for
+the order of identical contraction and vertex operations.  The logarithm
+in $W(P,I)$ selects connected graphs.  Multiplication by its outside
+$\hbar$ gives $\hbar^{E-V+1}$ for a connected graph with classical
+vertices.  Counterterm vertices are inserted with their own powers of
+$\hbar$ when the renormalized theory requires them.
+
+As a concrete one-edge term, take the vertices already present
+in~\eqref{eq:L-pot}, $F^I\partial_I W(\phi)$ at $x$ and
+$\bar F_J\partial^J\Wb(\bar\phi)$ at $y$.  Contract only their displayed
+$F,\bar F$ legs.  Their contribution to the connected effective action is
+\begin{align}
+-\frac13\int\dd^4x\,\dd^4y\,
+\partial_I W(\phi(x))\partial^I\Wb(\bar\phi(y))
+\left(
+\frac{\ee^{-|x-y|^2/(4\eps)}}{(4\pi\eps)^2}
+-\frac{\ee^{-|x-y|^2/(4L)}}{(4\pi L)^2}
+\right).
+\label{eq:split-one-contact-tree}
+\end{align}
+The coefficient follows directly from
+$\hbar\times(\hbar^{-2})\times\hbar\times(-1/3)=-1/3$:
+the first $\hbar$ is outside the logarithm, the two vertices supply
+$\hbar^{-2}$, and the edge supplies $\hbar$.
+This is one specified Wick term before restricting external fields; it
+is not the full transferred scalar potential.  In particular, cubic
+$W$ has $\partial_I W(\iota_\infty^*\phi)=\partial_I W(0)=0$.
+
+Only after restricting vertices to the holomorphic block does one use
+the three holomorphic vertex types, with exactly the coefficients
+of~\eqref{eq:Ihol}:
+\[
+-\tfrac g2 C^A{}_{BC}\ghb^{\mathrm{form}}_A\mathcal A^B\mathcal A^C,
+\qquad
+-\ii g\mathcal A^A(t_A)^J{}_I\gamma_J\beta^I,
+\qquad \Wb(\gamma).
+\]
+Their paired lines are $\mathcal A$--$\mathcal B$ and
+$\gamma$--$\beta$, with the Dolbeault degrees and the
+$\dbar^*$ operation fixed by~\eqref{eq:Ehol-def} and~\eqref{eq:Ihol}.
+Replacing every physical vertex by these vertices before checking the
+acyclic terms would assume the desired quantum comparison.
+
+\paragraph{Exactly when the Gaussian line becomes a contact line.}
+The scale-$L$ BV pushforward adds contractions with $H_L$.  Constant
+coefficient even Wick operators commute, so already at finite cutoffs
+\begin{align}
+H_L+P^{\mathrm{split}}(\eps,L)
+ &=(h\otimes\id)K_L+(\iota\otimes\iota)\Phol(\eps,L)
+                     +(h\otimes\id)(K_\eps-K_L)\nonumber\\
+ &=(\iota\otimes\iota)\Phol(\eps,L)+(h\otimes\id)K_\eps.
+\label{eq:split-contact-after-push}
+\end{align}
+This gives~\eqref{eq:pushflow} by exponentiation and pullback along
+$\iota$.  The additional $H_L$ tree replaces the bracket of Gaussians
+in~\eqref{eq:split-one-contact-tree} by its first Gaussian.  Its
+distributional limit is the local term
+\[
+-\frac13\int\dd^4x\,
+\partial_I W(\phi(x))\partial^I\Wb(\bar\phi(x)).
+\]
+Thus a tree of the completed acyclic contractions identifies its vertex
+positions, without a Green's-function denominator.  This statement alone
+does not make loops finite: contracting a local insertion
+$F^I(x)\bar F_J(x)$ with $H_\eps$ produces
+$-\hbar\delta^I{}_J/[3(4\pi\eps)^2]$.  Cancellations from the actual
+vertices, or a prescription for renormalized composite insertions, are
+additional requirements.  Ultralocality is not a substitute for that
+proof.
+
+\paragraph{What is independently checked.}
+The script \texttt{stage22/check\_split\_wick.py} checks all $256$
+ordered pairs of chiral coordinates in the manuscript normalization,
+including the parity-sensitive BV Laplacian and the three coefficients
+above.  It also verifies the free split-block identities as polynomials
+in unrestricted momentum variables in the repository's existing engines.
+For the $40$-coordinate cubic engine, with both $W$ and $\Wb$ present,
+the exact symbolic-momentum vertex census gives $225$ monomials with no
+contact-type leg, $252$ with one, and zero with two or three; the free
+twisted differential annihilates the complete cubic vertex identically
+at those symbolic momenta.  These
+polynomial checks improve on evaluation at a fixed rational momentum;
+they do not by themselves prove the loop cancellation identities, the
+classification of counterterms, or a result for all representations.
+
+There is a further, independently testable distinction between the
+engine and the displayed component homotopy.  The engine has
+$d_0(\texttt{psi1})=-\texttt{F}$ and
+$h(\texttt{F})=(-\texttt{psi1}+\texttt{Fb\^{}+})/2$, hence the
+coefficient of \texttt{psi1} in $h d_0(\texttt{psi1})$ is $1/2$.
+In the manuscript convention the corresponding calculation is
+\[
+h^*d_0\psi_+{}^I
+=\ii\sqrt2\,h^*F^I
+=\tfrac23\psi_+{}^I-\tfrac{\ii\sqrt2}{3}\bar F^{\ddagger I}.
+\]
+Its diagonal coefficient is $2/3$.  A diagonal rescaling of coordinates
+conjugates $h d_0$ and preserves each of its diagonal coefficients.
+Therefore these two displayed splittings are not identified by merely
+rescaling each named field and its conjugate antifield.  Moore--Penrose
+inversion depends on the chosen coordinate inner product; it is not
+covariant under an arbitrary nonunitary field redefinition.  A comparison
+of the two splittings is required before importing the engine's individual
+graph weights into the manuscript convention.  The checks above certify
+the component formulas and the engine identities separately and record
+this distinction explicitly.
+
+
+The additional script \texttt{stage22/homotopy-bridge-manuscript.py}
+closes the free-level identification directly: it reconstructs the
+manuscript's own free action, verifies its CME and the displayed $h$,
+and checks the full-momentum SDR and both gauge-path segments without
+using an engine normalization map.  A polynomial family also connects
+the two chiral homotopy parameters by a local BV canonical
+transformation.  The corresponding cubic engine identities hold with
+the homotopy parameter and independent couplings kept symbolic; see
+Appendix~\ref{sec:graph-comparison-status}.  These additions do not
+identify all interacting vertices and composite-source prescriptions
+between the two component conventions.
