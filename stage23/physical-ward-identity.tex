@@ -1,0 +1,364 @@
+\subsection{The normalized physical supercharge and the local current Ward identity}
+\label{subsec:physical-current}
+
+The coefficient of the selected rigid ghost and the coefficient of loop
+order are different operations.  Retain the constant ghost $\epsilon$ for
+$Q_-$ through physical renormalization and write, in the notation of
+\cite[Appendix~B]{LLC},
+\[
+ \mathbf D(\epsilon)=D_0+\epsilon D_1+\epsilon^2D_2+\cdots.
+\]
+The first three coefficients of $\mathbf D(\epsilon)^2=0$ are
+\begin{equation}\label{eq:physical-ghost-coefficients}
+ D_0^2=0,\qquad D_0D_1+D_1D_0=0,\qquad
+ D_1^2+D_0D_2+D_2D_0=0.
+\end{equation}
+Consequently $Q_\hbar[\mathcal O]:=[D_1\mathcal O]$ is a well-defined
+square-zero operator on $P:=H^0(D_0)$.  Indeed,
+$D_1(D_0F)=-D_0(D_1F)$ and, for $D_0\mathcal O=0$,
+$D_1^2\mathcal O=-D_0(D_2\mathcal O)$.  Here $P$ is the
+relative physical BRST module of Appendix~B: constant-gauge invariant
+operators independent of the undifferentiated gauge ghost, with the
+stated finite-rank and boundedness hypotheses.  Its equations-of-motion
+quotient is implemented by the antifields.
+
+There is an additional physical identification to make.  A square-zero
+source differential alone does not specify a normalized Noether current.
+Let $j_-^\mu$ denote the current of the already normalized generator
+$Q_-$, with sign fixed in the present $\ee^{+S/\hbar}$ convention by
+\begin{equation}\label{eq:physical-current-sign}
+ \int\dd^4x\,\epsilon(x)(Q_-\varphi^\Lambda(x))
+ \frac{\delta_lS_{\mathrm{phys}}}{\delta\varphi^\Lambda(x)}
+ =\int\dd^4x\,(\partial_\mu\epsilon(x))j_-^\mu(x).
+\end{equation}
+The test function is compactly supported.  This is the Noether
+integration-by-parts definition; it makes no change to the field or
+supercharge normalization.
+
+\begin{lemma}[Construction of the single-current Ward normalization]
+\label{lem:physical-current-localization}
+Work on $\RR^4$ with compactly supported sources, at a fixed finite
+composite-source order.  Assume that the constant-ghost source master
+Ward identity holds off shell for arbitrary fields, antifields and
+sources.  Assume the local quantum action principle for the first
+breaking of its localized version, after retaining gauge-fixing double
+insertions and equation-of-motion contacts.  Finally, assume that the
+allowed current and mixed current/source counterterms contain the local
+divergence primitives below with their prescribed dimension and symmetry
+conditions.  Then the Ward identity with one supercurrent insertion can
+be imposed recursively, without changing the constant-ghost identity.
+\end{lemma}
+
+\begin{proof}
+At the first residual loop order $n$, locality gives a finite-jet
+functional linear in the localized parameter,
+\[
+ \mathcal A^{(n)}(\epsilon,J)
+ =\int\dd^4x\sum_{|\alpha|\le N}
+       (\partial^\alpha\epsilon)B_{n,\alpha}.
+\]
+Here $\alpha$ is a spacetime derivative multi-index and $B_{n,\alpha}$
+are local residual coefficients.  The constant-parameter source
+identity implies $\int B_{n,0}=0$ for arbitrary compactly supported
+fields and sources.  The null-Lagrangian theorem
+\cite[Theorem~4.1]{BBH} therefore gives a finite-jet primitive
+$B_{n,0}=\partial_\mu C_n^\mu$.  The primitive can be constructed by
+scaling the field/source jets and a finite number of integrations by
+parts; it uses no inverse spacetime differential operator.
+
+For each $\alpha\ne0$, choose $\mu(\alpha)$ with
+$\alpha_{\mu(\alpha)}>0$, and let $e_\mu$ be the unit derivative
+multi-index.  The complete integration-by-parts expression is
+\begin{equation}\label{eq:current-local-primitive}
+\begin{aligned}
+ \mathcal A^{(n)}(\epsilon,J)
+ &=\int\dd^4x\,(\partial_\mu\epsilon)K_n^\mu,\\
+ K_n^\mu&=-C_n^\mu+
+ \sum_{\substack{\alpha\ne0\\\mu(\alpha)=\mu}}
+ (-1)^{|\alpha|-1}\partial^{\alpha-e_\mu}B_{n,\alpha}.
+\end{aligned}
+\end{equation}
+Define the residual as the left-hand side minus the right-hand side of
+\eqref{eq:physical-current-ward}.  Adding $\hbar^nK_n^\mu$ to the
+current prescription, including its source-dependent contact part,
+changes the residual by
+$-\hbar^n\int(\partial_\mu\epsilon)K_n^\mu$ and cancels it.
+The correction vanishes for constant $\epsilon$.  Iterating proves the
+claim.  The local quantum-action-principle input is the locality of the
+first Ward breaking~\cite{BD,Froeb}, not a general assertion that
+arbitrary anomalies vanish.  The off-shell constant-ghost identity and
+admissibility of its primitive are used essentially.
+\end{proof}
+
+The lemma concerns one current insertion and the stipulated source
+order.  It does not impose local supersymmetry or prove all background
+current Ward identities.  The coefficients of the current and its
+contact terms are ordinary physical matching data, obtained by this
+local induction; they are not fixed by a desired holomorphic $Q_n$.
+
+\begin{proposition}[Identification with the physical Noether supercharge]
+\label{prop:physical-noether-identification}
+Fix an anomaly-free extended physical quantization as in
+Theorem~\ref{thm:physical-existence-full}, the normalization of its rigid
+generators, and the relative-BRST hypotheses above.  Under the local QAP
+and admissible-current-primitive hypotheses of
+Lemma~\ref{lem:physical-current-localization}, construct the joint
+current/composite Ward prescription by that lemma.
+For homogeneous insertions at mutually separated points and a test
+function constant near each insertion, its physical-BRST form is
+\begin{equation}\label{eq:physical-current-ward}
+\begin{aligned}
+ &-\int\dd^4x\,(\partial_\mu\epsilon(x))
+ \left\langle j_{-,R}^\mu(x)
+     \mathcal O_{1,R}(x_1)\cdots\mathcal O_{r,R}(x_r)\right\rangle\\
+ &\quad=\hbar\sum_{i=1}^r
+ (-1)^{\sum_{j<i}|\mathcal O_j|}\epsilon(x_i)
+ \left\langle\mathcal O_{1,R}(x_1)\cdots
+ (D_1\mathcal O_i)_R(x_i)\cdots\mathcal O_{r,R}(x_r)\right\rangle.
+\end{aligned}
+\end{equation}
+Then $Q_\hbar=[D_1]$ on $P$ is exactly the action of the renormalized
+physical Noether supercharge $Q_-$.  A local gauge-family comparison
+including these sources and preserving their Ward identity transports
+this identification between standard and split gauge.
+\end{proposition}
+
+\begin{proof}
+Localize the rigid ghosts in the extended Slavnov--Taylor identity,
+differentiate once in the selected ghost and once in a composite
+source, and use the same renormalized source map as in
+Proposition~\ref{prop:amwi_op}.  The source coefficient is then $D_1$.
+The current is the coefficient of the derivative of the local ghost.
+The gauge-fixing double insertions and the equation-of-motion contact
+terms must be included before passing to physical BRST classes.  This
+is the local-current construction of~\cite[\S3]{RS2001}, together with
+the BRST-cohomological ghost expansion in~\cite[\S3.2--3.3]{RSS2001}.
+
+The sign and factor of $\hbar$ in~\eqref{eq:physical-current-ward}
+follow from~\eqref{eq:physical-current-sign} and
+$0=\langle Q_-(\prod_i\mathcal O_i)\rangle+
+\hbar^{-1}\langle(Q_-S)\prod_i\mathcal O_i\rangle$, with the odd
+Leibniz signs and the local test function inserted.  Taking the test
+function to be one near a single insertion and zero near the others
+identifies $D_1\mathcal O$ with the outward current flux
+$\hbar^{-1}\int_{\partial B}\dd\Sigma_\mu\,
+j_{-,R}^\mu\mathcal O_R$ in physical correlation functions.  This is
+the charge action with the fixed normalization.  Derivatives of delta
+contacts for jet operators integrate to zero because the test function
+is constant near the insertion.  Equation~\eqref{eq:physical-ghost-coefficients}
+proves that the action is independent of the physical representative and
+squares to zero.  A Ward-preserving source comparison intertwines these
+identities, proving the last assertion.
+\end{proof}
+
+The local QAP and admissible-primitive hypotheses are analytic/source
+inputs beyond a bulk QME with constant ghosts.  The localized construction
+in~\cite[eqs.~(3.11)--(3.19)]{RS2001} includes gauge-fixing double
+insertions.  It does not automatically select the finite current and
+mixed current/composite counterterms in the manuscript's regulator.
+Those terms can be computed using ordinary source/current graphs and
+transported by a local source-compatible gauge-family comparison; the
+desired marked $Q_n$ need not be supplied as input.
+
+For example, the interacting standard gauge is supersymmetric only
+modulo BRST-exact terms.  Directly from~\eqref{eq:gf-susy-review},
+\[
+\begin{aligned}
+ Q_-(\partial^\mu V_\mu^A+\ii D^A)
+ &=-(\sigma^\mu)_{-\dot c}\partial_\mu\bar\lambda^{\dot cA}
+   +(\sigma^\mu)_{-\dot c}(\nabla_\mu\bar\lambda^{\dot c})^A\\
+ &=g(\sigma^\mu)_{-\dot c}C^A{}_{BC}
+           V_\mu^B\bar\lambda^{\dot cC},\\
+ Q_-\Psi_\xi
+ &=-g\int\dd^4x\,\ghc'_A(\sigma^\mu)_{-\dot c}C^A{}_{BC}
+           V_\mu^B\bar\lambda^{\dot cC}.
+\end{aligned}
+\]
+The last sign uses that $\ghc'$ is odd.  In the convention with
+gauge-fixing term $s_{\mathrm{BRST}}\Psi_\xi$,
+$Q_-(s_{\mathrm{BRST}}\Psi_\xi)
+=-s_{\mathrm{BRST}}(Q_-\Psi_\xi)$.  Reversing the sign assigned to
+the gauge-fixing term reverses the breaking as well and leaves its
+BRST exactness unchanged.  Conservation on physical BRST classes does
+not assert strict conservation on every gauge-fixed Fock-space field.
+
+\begin{proposition}[The holomorphic shortcut on actual physical BRST classes]
+\label{prop:physical-shortcut-brst}
+In each preserved bounded finite-rank relative operator sector, assume a
+classical local BRST strong deformation retraction onto ghost-number-zero
+cohomology.  Require its inclusion and projection to preserve
+$\mathrm{gh}$ and $J_L$, and its homotopy to have shifts $(-1,0)$ in
+these two gradings.  Let
+$(\iota_{\mathrm{BRST}},\pi_{\mathrm{BRST}},h_{\mathrm{BRST}})$
+be its quantum extension for $D_0$; it is constructed from
+$D_0-D_0|_{\hbar=0}$ by the $\hbar$-adic HPL.  Its target is a fixed
+free presentation of $P=H^0(D_0)$ with zero differential.
+
+Suppose the ordinary source comparison supplies the total-twisted
+cochain transfer $\mathcal T_{\mathrm{twist},\hbar}$ and a matched
+quantum section $\pi_{\infty,\hbar}^*$ on this relative sector, with
+$\mathcal T_{\mathrm{twist},\hbar}\pi_{\infty,\hbar}^*=1$ and
+$\hat s^{\mathrm{phys}}\pi_{\infty,\hbar}^*
+=\pi_{\infty,\hbar}^*\hat s^{\mathrm{hol}}$.
+Then the following finite-in-$J_L$ perturbation gives an exact
+contraction of the total physical differential onto its physical charge:
+\begin{equation}\label{eq:physical-brst-transfer}
+\begin{aligned}
+ \iota_{\mathrm{BRST},\infty}
+ &=\left(1+h_{\mathrm{BRST}}\sum_{k\ge1}D_k\right)^{-1}
+         \iota_{\mathrm{BRST}},\\
+ \pi_{\mathrm{BRST},\infty}
+ &=\pi_{\mathrm{BRST}}
+       \left(1+\sum_{k\ge1}D_kh_{\mathrm{BRST}}\right)^{-1},\\
+ h_{\mathrm{BRST},\infty}
+ &=h_{\mathrm{BRST}}
+       \left(1+\sum_{k\ge1}D_kh_{\mathrm{BRST}}\right)^{-1},\\
+ Q_\hbar&=\pi_{\mathrm{BRST}}D_1\iota_{\mathrm{BRST}}.
+\end{aligned}
+\end{equation}
+In the chosen physical basis its loop coefficients are
+\begin{equation}\label{eq:physical-charge-coefficients}
+ Q_n=\sum_{a+b+c=n}
+ \pi_{\mathrm{BRST}}^{(a)}(D_1)^{(b)}
+ \iota_{\mathrm{BRST}}^{(c)},
+\end{equation}
+where superscripts in parentheses mean loop coefficients.  In particular,
+they include quantum BRST representative corrections.
+
+For every holomorphic cochain $\mathcal O$, the actual physical class is
+$\pi_{\mathrm{BRST},\infty}\pi_{\infty,\hbar}^*\mathcal O\in P$,
+and a $D_0$-closed local representative is
+$\iota_{\mathrm{BRST}}\pi_{\mathrm{BRST},\infty}
+\pi_{\infty,\hbar}^*\mathcal O$.  Its charge variation is computed
+by the holomorphic differential, with the following explicit
+BRST-exact representative discrepancy:
+\begin{equation}\label{eq:physical-closed-representative}
+\begin{aligned}
+ &D_1\iota_{\mathrm{BRST}}\pi_{\mathrm{BRST},\infty}
+       \pi_{\infty,\hbar}^*\mathcal O
+ -\iota_{\mathrm{BRST}}\pi_{\mathrm{BRST},\infty}
+       \pi_{\infty,\hbar}^*\hat s^{\mathrm{hol}}\mathcal O\\
+ &\quad=D_0h_{\mathrm{BRST}}D_1\iota_{\mathrm{BRST}}
+       \pi_{\mathrm{BRST},\infty}\pi_{\infty,\hbar}^*\mathcal O.
+\end{aligned}
+\end{equation}
+Under Proposition~\ref{prop:physical-noether-identification}, this is
+the normalized physical Noether action before taking $Q_-$-cohomology.
+\end{proposition}
+
+\begin{proof}
+The first, $\hbar$-adic HPL uses only the ordinary source coefficient
+$D_0$, starting from the specified classical BRST contraction.  Its
+transferred differential raises ghost number by one and is therefore
+zero on the ghost-number-zero target.  This constructs its quantum
+contraction without using a desired supercharge matrix as input.
+
+For the second perturbation, the shifts in~\cite[Appendix~B]{LLC} are
+$D_k:(J_L,\mathrm{gh})\mapsto(J_L-k/2,\mathrm{gh}+1-k)$.
+The homotopy preserves $J_L$, so each perturbation lowers a bounded
+$J_L$ and the series~\eqref{eq:physical-brst-transfer} terminate in that
+direction.  A differential-transfer term with $n$ factors
+$D_{a_1},\ldots,D_{a_n}$ and $n-1$ homotopies has ghost shift
+\[
+ \sum_{j=1}^n(1-a_j)-(n-1)=1-\sum_{j=1}^n a_j.
+\]
+Only $n=1,a_1=1$ can act on $P$, proving the last line of
+\eqref{eq:physical-brst-transfer} and then
+\eqref{eq:physical-charge-coefficients} by coefficient extraction.
+
+The composite cochain identity is
+\[
+ Q_\hbar\pi_{\mathrm{BRST},\infty}\pi_{\infty,\hbar}^*
+ =\pi_{\mathrm{BRST},\infty}\hat s^{\mathrm{phys}}
+       \pi_{\infty,\hbar}^*
+ =\pi_{\mathrm{BRST},\infty}\pi_{\infty,\hbar}^*
+       \hat s^{\mathrm{hol}}.
+\]
+Its representative is $D_0$-closed since
+$D_0\iota_{\mathrm{BRST}}=0$.  Finally,
+\[
+\begin{aligned}
+ D_1\iota_{\mathrm{BRST}}-\iota_{\mathrm{BRST}}Q_\hbar
+ &=(1-\iota_{\mathrm{BRST}}\pi_{\mathrm{BRST}})
+            D_1\iota_{\mathrm{BRST}}\\
+ &=(D_0h_{\mathrm{BRST}}+h_{\mathrm{BRST}}D_0)
+            D_1\iota_{\mathrm{BRST}}\\
+ &=D_0h_{\mathrm{BRST}}D_1\iota_{\mathrm{BRST}},
+\end{aligned}
+\]
+using $D_0D_1\iota_{\mathrm{BRST}}=-D_1D_0\iota_{\mathrm{BRST}}=0$.
+This proves~\eqref{eq:physical-closed-representative}.
+\end{proof}
+
+The perturbed BRST projection is essential even at tree level.  On one
+component of the free soldering relation,
+\[
+ D_0V_{+\dot a}=\partial_{+\dot a}\ghc,\qquad
+ D_1V_{+\dot a}=-2\bar\lambda_{\dot a},\qquad
+ h_{\mathrm{BRST}}(\partial_{+\dot a}\ghc)=V_{+\dot a},
+\]
+one has $\pi_{\mathrm{BRST}}(\partial_{+\dot a}\ghc)=0$, whereas
+\[
+ \pi_{\mathrm{BRST},\infty}(\partial_{+\dot a}\ghc)
+ =\pi_{\mathrm{BRST}}(\partial_{+\dot a}\ghc-D_1V_{+\dot a})
+ =2\bar\lambda_{\dot a}.
+\]
+An unqualified instruction to pass a general twisted cochain to BRST
+cohomology would miss precisely this physical gaugino.
+
+\begin{remark}[Raw loop coefficients and spectral-sequence pages]
+\label{rem:raw-loop-versus-page}
+The antifield-letter graph bound concerns the specified holomorphic or
+adapted source prescription.  Even with the physical current fixed, a
+finite change of composite-source basis gives
+$\widetilde Q_\hbar=(dZ_I)^{-1}Q_\hbar dZ_I$.
+For a concrete algebraic check using the Konishi class, take two adjoint
+chirals with $W=\Wb=0$ and scalar charges $r_I=\tfrac12$.
+Their mixed $R$--gauge coefficient is
+$1+2(\tfrac12-1)=0$.  In a prescription with the stated graph bound,
+use the two renormalized physical source labels obtained by the
+BRST-composed comparison above, including their quantum representative
+corrections.  Their classical labels are the displayed Konishi and
+gaugino-bilinear expressions, and the action on these labels is
+\[
+ Q_\hbar(\bar\phi_I\hat\psi_+{}^I)
+ =\hbar\frac{\ii\sqrt2g^2}{16\pi^2}
+       \tr_\cR(\bar\lambda_{\dot a}\bar\lambda^{\dot a}).
+\]
+Rescale only this physical source by $(1-\hbar g^2)^{-1}$ and keep its
+displayed image fixed.  This local finite change preserves the
+dimensions, charges, classical limit and letter count, but gives
+\[
+ \widetilde Q_\hbar(\bar\phi_I\hat\psi_+{}^I)
+ =\sum_{n\ge1}\hbar^n\frac{\ii\sqrt2g^{2n}}{16\pi^2}
+       \tr_\cR(\bar\lambda_{\dot a}\bar\lambda^{\dot a}).
+\]
+Thus raw coefficient truncation is not a statement in every physical
+source scheme.  This calculation uses the existing Konishi class,
+not a new evaluation of its Feynman amplitude.
+
+Moreover, for a lift $\mathcal O_0+\hbar\mathcal O_1+\cdots$, the
+order-$r$ page representative is
+\[
+ \sum_{j=1}^r s_j\mathcal O_{r-j},\qquad
+ s\mathcal O_k=-\sum_{j=1}^k s_j\mathcal O_{k-j}\quad(k<r),
+\]
+with the appropriate previous-page quotient.  It is not generally
+$s_r\mathcal O_0$.  An exact test complex has degree-zero basis $x,a$
+and degree-one basis $b,y$, with
+\[
+ sa=b,\quad sx=sb=sy=0,\qquad
+ s_1x=b,\quad s_1a=y,\quad s_1b=s_1y=0.
+\]
+Then $(s+\hbar s_1)^2=0$, $d_1[x]=[b]=0$, and
+\[
+ (s+\hbar s_1)(x-\hbar a)
+ =\hbar b-\hbar b-\hbar^2y=-\hbar^2y,
+ \qquad d_2[x]=-[y]\ne0,
+\]
+although every raw $s_{n\ge2}$ vanishes.  A bound on higher pages needs
+control of the correction operators in addition to a raw graph bound.
+The exact algebra and the independent convention audit are recorded in
+\path{stage23/physical-ward-identity.md} and
+\path{stage23/check_ward_algebra.py}.
+\end{remark}

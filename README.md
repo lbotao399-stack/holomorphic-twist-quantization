@@ -2,19 +2,27 @@
 
 Four-dimensional supersymmetric gauge theory on flat space, perturbation theory, and heat-kernel BV quantization. This repository develops the physical-to-holomorphic comparison and its component calculations.
 
-## Current revision: Stage 22
+## Current revision: Stage 23
 
-The current monograph separates **full physical quantization**, **restriction to the chosen supercharge**, and **comparison with direct holomorphic quantization**. The new [Stage 22 guide](stage22/README.md) gives the proof repairs and reproducible exact checks. Stages 1–21 preserve the historical calculations; their broadest claims must be read with the corrections in Stage 22.
+The [Stage 23 guide](stage23/README.md) strengthens the comparison into a constructive calculation of the **original physical supercharge**. Ordinary source graphs determine the quantum operator matching; the local current Ward identity and quantum BRST reduction identify the resulting action with the normalized physical `Q_-`. The source now gives exact matching formulas through three loops and an independent component certificate in the author's action conventions. The [Stage 22 guide](stage22/README.md) records the preceding existence, locality and comparison repairs. Earlier broad claims must be read with these corrections.
+
+This revision updates the English notes, scripts and LaTeX source. The compiled PDFs remain the Stage 22 versions.
 
 | Material | Location |
 |---|---|
-| Revised monograph | [monograph/main.pdf](monograph/main.pdf), [LaTeX source](monograph/main.tex); the root [Proof of Holomorphic Twist.pdf](Proof%20of%20Holomorphic%20Twist.pdf) is the same PDF |
+| Current monograph source | [monograph/main.tex](monograph/main.tex), including the Stage 23 theorem and physical Ward construction |
+| Constructive physical calculation theorem | [stage23/physical-shortcut-theorem.md](stage23/physical-shortcut-theorem.md) |
+| Physical Noether charge, BRST reduction and source conventions | [stage23/physical-ward-identity.md](stage23/physical-ward-identity.md) |
+| Direct physical action and complete-colour certificate | [stage23/manuscript_cubic_certificate.tex](stage23/manuscript_cubic_certificate.tex), [exact output](stage23/manuscript_cubic_source_colour.json) |
+| Konishi triangle from the original component action | [stage23/manuscript_konishi.md](stage23/manuscript_konishi.md), [exact output](stage23/manuscript_konishi.json) |
+| Whole-path one-loop comparison and full raw component witnesses | [stage23/standard-gauge-q1-path.md](stage23/standard-gauge-q1-path.md) |
+| Previously compiled monograph | [monograph/main.pdf](monograph/main.pdf); the root [Proof of Holomorphic Twist.pdf](Proof%20of%20Holomorphic%20Twist.pdf) is the same Stage 22 PDF |
 | Explicit split propagator and component Wick rules | [stage22/split-wick-rules.tex](stage22/split-wick-rules.tex), included in Chapter 4 |
 | Full physical existence and other SUSY ghosts | [stage22/physical-quantization-and-ghosts.tex](stage22/physical-quantization-and-ghosts.tex) and [references/assumptions](stage22/physical-quantization-notes.md) |
 | Source, quantum-exactness and formal-moduli repairs | [stage22/quantum-comparison-repairs.tex](stage22/quantum-comparison-repairs.tex) |
 | Certificate scope and remaining identifications | [stage22/graph-comparison-status.tex](stage22/graph-comparison-status.tex) |
 | Earlier modular paper and first write-up | `paper/`, `article/`; these remain historical versions |
-| Derivations and machine checks | `stage1/` through `stage22/`; see [Layout](#layout) |
+| Derivations and machine checks | `stage1/` through `stage23/`; see [Layout](#layout) |
 | Component one-loop diagrams | `stage20/feynarts/`, `stage20/q1-diagrams.html` |
 | Three adjoint chiral multiplets | [stage21/The N=4 engine.md](stage21/The%20N%3D4%20engine.md) |
 
@@ -31,6 +39,8 @@ Rigid SUSY and translation ghosts are coefficient variables with a Chevalley–E
 ### Comparison and observables
 
 The comparison uses field dressing, gauge transport and the finite-scale Gaussian BV pushforward. For compatible local source extensions on completed, `hbar`-torsion-free modules, the classical local quasi-isomorphism lifts to a quantum quasi-isomorphism and to isomorphisms of the BPS spectral-sequence pages. Coincident products require their contact-source renormalizations. The relative BRST assumptions of Appendix B of the author's [arXiv:2611.24160](https://arxiv.org/abs/2611.24160) are retained.
+
+Stage 23 makes the construction operational: the comparison is first differentiated on the ordinary source action, without inserting an unknown composite Ward variation. A matched quantum cochain section gives an exact equality on completed original BV operators. Composing with the separately constructed quantum BRST transfer gives an equality for the physical Noether supercharge on physical operator classes, before taking supersymmetry cohomology. A prescribed original source basis retains its finite matching terms and, where present, the explicit contractible-sector remainder. The total-BV coefficients `s_n`, the physical coefficients `Q_n`, and the page differentials `d_n` are distinguished.
 
 The massless marginal admissible deformation complex controls coupling matching. Its `H^0` is the **tangent quotient** of marginal antichiral superpotentials by flavour rotations. Higher coefficients are subject to the full formal flavour action; they are not independent canonical elements of this tangent quotient. If the relevant invariant `H^0` vanishes, one can choose the equivalent direct quantization with the original antichiral superpotential. Additional flavour or R-current Ward identities must be justified separately from full physical SUSY existence.
 
@@ -53,7 +63,13 @@ The new subsection gives the full Wick expansion, field/antifield signs, all thr
 
 ## What the new computations certify
 
-The new tests use exact Gaussian rationals and multivariate polynomials, with all eight loop/external momentum components independent:
+The direct Stage 23 action certificate uses exact `Q(i,sqrt(2))` coefficients and all eight loop/external momentum components independently. It reconstructs the action from its displayed densities, independently verifies all 40 quadratic variations, and passes **41 zero polynomial identities**: four cubic CME sectors, 21 projection identities, four marked bubble identities and 12 complete-colour bubble channels. Its 477 cubic monomials satisfy the contact-endpoint bound. The complete colour and representation-type arguments establish the stated finite identities for arbitrary matter representations at the specified values of `W`. Both source-confirmed transcription errors are retained as negative controls: their matter-CME residuals have 138 and 24 monomials before the final zero residual.
+
+Stage 23 also proves the entire two-segment gauge-path comparison for all 16 letter pairs in the historical Stage 12 engine. It uses the exact degree bound from the two ordinary propagators, rather than inferring an identity from numerical gauge samples. The raw `b,b` answer is stored with all eight external momentum components, its retained projection and every homotopy primitive. These data exhibit the source-dependent terms that the projected holomorphic computation does not retain.
+
+The independent Konishi triangle calculation uses the literal manuscript action and free propagators, with twelve symbolic momentum components and the full internal colour sum. It obtains the total-BV two-background coefficient `i sqrt(2) g^2/(32 pi^2)` multiplying `tr_R((partial_+ c) bar_lambda)`, and the free-cohomology coefficient `i sqrt(2) g^2/(16 pi^2)` multiplying `tr_R(bar_lambda bar_lambda)`. All 512 interval-sign identities and six direct Wick-factor comparisons pass; the power-divergent and `log(3/2)` coefficients vanish. The note retains the distinction between this computed contribution and the complete physical charge in a specified source/current prescription.
+
+The preceding Stage 22 tests use exact Gaussian rationals and multivariate polynomials:
 
 - Both the 40-coordinate and 72-coordinate cubic adjoint engines pass **22 zero polynomial identities**, including separate cubic CME identities, B-projection identities, and both placements of marked heat/contact and heat/holomorphic bubbles.
 - The external bubble legs are unprojected. Formal markers keep gauge/matter and antichiral-superpotential couplings distinct.
@@ -61,9 +77,9 @@ The new tests use exact Gaussian rationals and multivariate polynomials, with al
 - The manuscript chiral Wick check covers all 256 ordered coordinate pairs, including statistical parity signs.
 - A direct reconstruction of both manuscript free multiplets checks the full momentum-dependent SDR, BV pairing, Dolbeault reduction and both gauge-path segments. The chiral homotopy family has exact polynomial certificates with eight momentum components, its parameter and three formal coupling markers.
 
-The bulk graph-counting theorem is proved **under explicit vertex, colour, endpoint and marked-bubble hypotheses**. The programs establish several of these identities for the existing cubic adjoint engines. The classical quartic action is now checked analytically for every representation: it has no acyclic propagator endpoints or BV tadpoles, and every projected quartic graph with at most one marked heat line vanishes. The complete-colour calculation now also covers the three quadratic gauge/matter bubble tensors for arbitrary representations in the checked engine family: 16 internal colour assignments, 12 split zero identities and 6 nonzero standard controls. Superpotential tensors, the complete interacting convention map and arbitrary composite-source endpoint identities retain their separate scope. These stronger raw-graph claims are not inputs to the completed quantum-complex and BPS-page comparison.
+The bulk graph-counting theorem is proved **under explicit vertex, colour, endpoint and marked-bubble hypotheses**. The classical quartic action is checked analytically for every representation: it has no acyclic propagator endpoints or BV tadpoles, and every projected quartic graph with at most one marked heat line vanishes. Stage 23 supplies the independent direct-action cubic and marked-bubble identities, including the representation-type proof for antichiral-superpotential bubbles at `W=0`. Arbitrary composite-source endpoint identities retain their separate scope. These stronger raw-graph claims are not inputs to the completed quantum-complex and BPS-page comparison.
 
-There is also a concrete difference between the original engine and manuscript homotopies: a diagonal entry of `h d0` is `1/2` in the engine and `2/3` in the manuscript. Diagonal field rescaling cannot identify them. The new direct-action program verifies the manuscript free SDR and both gauge-path segments independently, without changing its normalization. An explicit local canonical chiral family and its symbolic cubic checks also pass in both engines, with three independent coupling markers. The full interacting field-convention/source identification remains necessary before importing individual graph weights.
+There is a concrete difference between the original engine and manuscript homotopies: a diagonal entry of `h d0` is `1/2` in the engine and `2/3` in the manuscript. Diagonal field rescaling cannot identify them. Stage 22 verifies the manuscript free SDR and both gauge-path segments independently; Stage 23 now checks the stated cubic identities directly with that same manuscript contraction. Importing individual historical graph weights still requires their convention/source comparison.
 
 ## Existing calculations and limits
 
@@ -96,12 +112,14 @@ The revised monograph distinguishes symbolic polynomial identities from exact ev
 | `stage19/` | `Split gauge and standard gauge.md` | `gauge_path_classes.py` (one-loop classes of $Q_1$ at five points of the path standard gauge -> split gauge) |
 | `stage20/` | `N=4 and the chiral superpotential.md` (W settled by the charge chi), `Konishi graphs.md`, `q1-diagrams.html` | `chiral_superpotential.py`, `wheels_with_W.py`, `w_balance.py`, `w_graph_check.py` (the chiral superpotential), `diagrams_psi_DDphib.py`, `konishi_amplitudes.py`, `konishi_engine_noderiv.py` (the one-loop graphs of Q_1 of tr psi_+ D D phib and of the Konishi operator, per graph), `feynarts/` (FeynArts models and drawings) |
 | `stage21/` | `The N=4 engine.md` | `phys.py` (three adjoint chiral multiplets, W = tr Phi_1[Phi_2,Phi_3] and its conjugate, relative component coefficients constrained by the master equation), `common3.py`, `facts3.py` (charges, lines, the facts (T), (3), (B1), (B2)), `graphs3.py` (Q_1 on all 64 letter pairs, split gauge against holomorphic, W on/off/charged deleted), `w_loops3.py` (W loops with free legs) |
+| `stage22/` | `README.md`, existence, source locality, split Wick and comparison repairs | Exact free-action, cubic-engine and contact checks; see the Stage 22 guide |
+| `stage23/` | `README.md`, constructive physical calculation theorem, localized current identity, original-action Konishi coefficient | `manuscript_cubic.py`, `manuscript_konishi.py`, `standard_gauge_q1_path.py`, `check_ward_algebra.py` |
 | `paper/` | earlier `main.pdf` (source `main.tex`, `sec1.tex`–`sec10.tex`, `appendix.tex`, `biblio.tex`) | |
 | `article/` | previous version: `main.pdf` (source `main.tex`, `s1.tex`–`s9.tex`) | |
 
 Each script runs from its own folder with `python3 <name>.py` (Python 3 with sympy) and writes a JSON log beside it. Engines: `stage1/bvlin.py` (free theories, symbolic momenta), `stage2/superpoly.py` (exact graded polynomials), `stage4/color.py` and `stage4/sym.py` (matrix-valued fields, master-equation solver), `stage6/ring.py` (polynomial coefficients). Conventions: Euclidean, two-component spinors, $\sigma^\mu=(\vec\sigma,i)$, weight $e^{I/\hbar}$; the historical engines constrain relative component coefficients from the master equation after fixing their kinetic and reference-vertex conventions. Independent gauge/superpotential couplings remain free; enhanced N=4 relations are an additional symmetry requirement. The direct Stage 22 free certificate instead reconstructs the literal manuscript action without fitting its coefficients.
 
-Current proof repairs and exact symbolic certificates are in [stage22/README.md](stage22/README.md).
+The current physical calculation theorem and direct-action certificates are in [stage23/README.md](stage23/README.md); the preceding proof repairs are in [stage22/README.md](stage22/README.md).
 
 ### Running the code
 

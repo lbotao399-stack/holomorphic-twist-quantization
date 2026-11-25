@@ -1,0 +1,198 @@
+\subsection{Direct cubic certificates in the physical action's conventions}
+\label{subsec:manuscript-cubic-certificate}
+
+The finite identities can be checked directly from
+\eqref{eq:L-vec}--\eqref{eq:L-bv-xi}, without identifying the action with
+the older component engine.  The program
+\texttt{stage23/manuscript\_cubic.py} transcribes these densities with
+$\xi^a=(0,1)$, the displayed sigma matrices and spinor index order,
+antifields on the right, and the gauge fermion~\eqref{eq:gauge}.
+It uses the manuscript's own $\mathcal M$, $h$, $\iota\pi$ and
+$\iota\dbar^*\pi$, reconstructed from its quadratic action.  No cubic
+coefficient is determined by solving the master equation.
+
+\paragraph{Two source transcription errors detected by the certificate.}
+The source-compatible connections and ordered antichiral Yukawa term are
+\[
+\begin{aligned}
+(\nabla_\mu\phi)^I
+ &=\partial_\mu\phi^I-\ii g V_\mu{}^A(t_A)^I{}_J\phi^J,\\
+(\nabla_\mu\bar\phi)_I
+ &=\partial_\mu\bar\phi_I+\ii g V_\mu{}^A\bar\phi_J(t_A)^J{}_I,\\
+\mathcal L_{\mathrm{mat}}\big|_{\bar\lambda\bar\psi\phi}
+ &=+\ii\sqrt2\,g\,\bar\psi_{\dot aJ}(t_A)^J{}_I
+                      \bar\lambda^{\dot aA}\phi^I.
+\end{aligned}
+\]
+The first two signs follow independently from
+$s_{\mathrm{BRST}}\phi=\ii g\ghc^A t_A\phi$ and
+$s_{\mathrm{BRST}}V_\mu{}^A
+=\partial_\mu\ghc^A+g C^A{}_{BC}V_\mu{}^B\ghc^C$:
+the previously printed plus connection on $\phi$ gives the exact defect
+\[
+\begin{aligned}
+&s_{\mathrm{BRST}}
+  \left(\partial_\mu\phi^I+\ii g V_\mu{}^A(t_A)^I{}_J\phi^J\right)\\
+&\quad-\ii g\ghc^A(t_A)^I{}_J
+  \left(\partial_\mu\phi^J+\ii g V_\mu{}^B(t_B)^J{}_K\phi^K\right)
+ =2\ii g(\partial_\mu\ghc^A)(t_A)^I{}_J\phi^J.
+\end{aligned}
+\]
+The Yukawa sign follows from the $Q_-$ variation of
+$-\phi^I(\nabla_{+\dot a}\bar\psi^{\dot a})_I/\sqrt2$ in
+the source's canonical generator~\eqref{eq:Psi-tw}~\cite{LLC}, using
+$Q_-V_{+\dot a}{}^A=-2\bar\lambda_{\dot a}{}^A$ and the exact
+Grassmann identity
+\[
+\begin{aligned}
+\bar\lambda_{\dot a}\bar\psi^{\dot a}
+ &=\bar\lambda_{\dot+}\bar\psi_{\dot-}
+   -\bar\lambda_{\dot-}\bar\psi_{\dot+}\\
+ &=-\bar\psi_{\dot-}\bar\lambda_{\dot+}
+   +\bar\psi_{\dot+}\bar\lambda_{\dot-}
+ =\bar\psi_{\dot a}\bar\lambda^{\dot a}.
+\end{aligned}
+\]
+These are sign repairs in the same physical normalization.  With both
+old signs retained, the cubic matter master equation has $138$
+nonzero field monomials and $368$ polynomial coefficient terms.
+Repairing only the connections leaves $24$ monomials and $44$
+coefficient terms; this residual is exactly twice the variation of
+the old ordered antichiral Yukawa term.  Repairing its sign makes
+the residual zero.  Both complete nonzero sparse residuals are
+retained as reproducible negative controls.
+
+\begin{proposition}[Direct physical cubic identities]
+\label{prop:manuscript-cubic-identities}
+For the source-compatible physical action, with the free splitting
+of Theorem~\ref{thm:split}, the following finite component identities
+hold at unrestricted momenta.
+\begin{enumerate}[label=(\arabic*)]
+\item The cubic master equation
+$(\QBV+\delta)I^{(3)}=0$ holds in each of the pure gauge,
+gauge--matter, $W$, and $\Wb$ sectors separately.
+\item At $W=0$, the cohomologically projected cubic vertices have
+at most one $\mathcal B$ or $\beta$ leg.  A cubic vertex with one
+such cohomological leg has no acyclic remainder on its other two
+legs.  The $\Wb$ vertex has no such leg.
+\item Each cubic monomial has at most one endpoint of a nonzero
+$h$-contraction.  This assertion also includes the $W$ sector.
+\item At $W=0$, every two-cubic-vertex bubble with one marked heat
+edge and either an $h$-edge or an $\iota\dbar^*\pi$-edge vanishes
+after summing internal component species, for either placement of
+the marked edge and with the external legs left unprojected.
+\end{enumerate}
+These statements hold for arbitrary finite-dimensional matter
+representation $\cR$ and invariant cubic superpotential tensors,
+with the restrictions on $W$ specified above.  The assertion is
+about the indicated cubic vertices and two-vertex bubbles; it
+does not include arbitrary composite-source vertices.
+\end{proposition}
+
+\begin{proof}
+\textbf{Exact arithmetic and free-action comparison.}
+All coefficients are polynomials over $\mathbb Q(\ii,\sqrt2)$ in
+eight independent momentum components and independent formal
+coupling markers for the gauge, $W$ and $\Wb$ sectors.
+The code represents an element of $\mathbb Q(\ii,\sqrt2)$ as two
+Gaussian rational coefficients and multiplies with $\sqrt2^2=2$.
+It reconstructs the quadratic action independently in the
+matrix-valued-field algebra and checks all $40$ variations against
+the manuscript free differential.  This verifies the antifield
+ordering, physical antibracket sign and gauge-fermion shift used
+in the cubic calculation.  The free matrices also pass the SDR,
+side-condition and isotropic-projector checks.
+
+\textbf{The cubic colour reduction.}
+Each pure gauge cubic term carries the Lie bracket tensor.  Each
+gauge--matter cubic term carries one representation generator;
+its three slots have types $(\fg,\cR,\cR^*)$.  Each superpotential
+vertex carries its symmetric cubic tensor.  The free matrices act
+on component species and as the identity on representation
+indices, so every linear cubic identity factors through this one
+tensor in its sector.  Its remaining coefficient is independent
+of the representation.
+
+The tested reference uses matrix units with colours
+$(E_1{}^2,E_3{}^1,E_2{}^3)$ at the three ordered momentum slots.
+Both relevant tensor components are nonzero:
+\[
+\begin{aligned}
+\operatorname{tr}\left(E_1{}^2[E_3{}^1,E_2{}^3]\right)&=-1,\\
+\operatorname{tr}\left(E_1{}^2
+ (E_3{}^1E_2{}^3+E_2{}^3E_3{}^1)\right)&=1.
+\end{aligned}
+\]
+The first also evaluates the adjoint representation generator;
+the fixed factors relating $t_A$ and $\rho_A=-\ii t_A$ remain in
+the scalar coefficients.  Consequently the zero reference
+polynomial determines the zero coefficient of the universal
+cubic tensor.  This gives arbitrary $\cR$ and arbitrary symmetric
+superpotential tensor, rather than identifying that tensor with
+an adjoint trace in the general theory.
+
+The exact checks comprise four cubic master-equation identities,
+$21$ projector identities for the two gauge sectors and $\Wb$,
+and the endpoint count on all $477$ nonzero reference cubic
+monomials.  The latter counts are
+\[
+\begin{array}{c|rrr}
+ &0\text{ contact endpoints}&1\text{ contact endpoint}&2\text{ or more}\\ \hline
+\text{pure gauge}&93&162&0\\
+\text{gauge--matter}&126&78&0\\
+W&0&9&0\\
+\Wb&6&3&0.
+\end{array}
+\]
+The projected pure gauge, gauge--matter and $\Wb$ vertices have
+respectively $231$, $162$ and $12$ nonzero reference monomials;
+the required one-$\mathcal B$ or one-$\beta$ components are also
+nonzero.  Thus the projector identities do not follow from an
+identically zero projected vertex.
+
+\textbf{Marked bubbles.}
+The program first verifies all four marked heat/contact or
+heat/holomorphic identities at the selected routing, keeping all
+eight momentum components and independent gauge and
+superpotential couplings.  It then repeats the gauge and
+gauge--matter calculation with the complete $16$-assignment
+internal $\mathfrak{gl}(2)$ colour sum of
+Section~\ref{subsec:quadratic-colour-bubbles}.  The pure gauge,
+closed matter and open matter sectors remain separate.  All
+$12$ split channels vanish.  The three quadratic reference
+colour factors are $4,4,4$, so the unique-tensor argument in that
+section proves the assertion for arbitrary $\cR$ with the
+direct physical action's coefficients.  All six standard-gauge
+controls are nonzero, with $16$, $16$ and $2$ field monomials
+in the three sectors for either marked-edge placement.
+
+The $\Wb$ sectors require no extra colour calculation.
+Every $\Wb$ leg has type $\cR^*$, whereas a gauge--matter vertex
+has precisely one $\cR$ leg, one $\cR^*$ leg and one adjoint leg.
+The heat, contact and holomorphic contractions pair $\cR$ only
+with $\cR^*$, and adjoint only with adjoint.  Two internal edges
+from a $\Wb$ vertex therefore cannot attach to another $\Wb$
+vertex, to a gauge--matter vertex or to a pure gauge vertex.
+The preservation of these representation types by every free
+matrix and the stated types of every cubic monomial are checked
+separately in the program.  This proves the $\Wb$ bubble
+vanishing at $W=0$ for all representations.
+
+The scalar heat factors and proper-time integrals multiply these
+zero component polynomials.  Hence no momentum integration or
+cutoff limit is needed for the stated vanishing.  In particular
+the argument applies to the actual finite-cutoff acyclic kernel
+$(h\otimes1)(K_\eps-K_L)$; it does not replace that kernel by
+a diagonal delta distribution at finite $L$.
+\end{proof}
+
+The complete positive certificate is
+\path{stage23/manuscript_cubic_source_colour.json}:
+$41$ zero polynomial identities, all $40$ independent quadratic
+variation checks, the contact-endpoint and representation-type
+checks, and the nonzero controls.  This removes the old
+engine-to-action convention comparison from these finite
+statements.  A theorem about arbitrary source insertions or
+all-loop physical $Q_n$ still needs its renormalized observable
+transfer and source hypotheses; those do not follow merely
+from the finite certificate above.
