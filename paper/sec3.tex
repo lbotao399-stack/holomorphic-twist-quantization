@@ -1,0 +1,138 @@
+\section{The twisted theory and its free splitting}\label{sec:split}
+
+This section contains the structure of the free twisted theory on which the transfer is built: a gauge fixing operator that commutes with the linearized supercharge, and a strong deformation retraction onto the holomorphic fields with a constant contracting homotopy.
+
+\subsection{A gauge compatible with the supercharge}
+In Lorenz--Feynman gauge the gauge fixing operator does not commute with $\delta$. We use instead the gauge fermion
+\begin{equation}\label{eq:gauge}
+\Psi=\tr c'\big(\partial\!\cdot\!V+iD\big),
+\end{equation}
+with no term quadratic in the Nakanishi--Lautrup field. In the gauge-fixed frame the quadratic action of the fields has an invertible Hessian $H_0$, and the gauge fixing operator $\QGF$ vanishes on fields and maps antifields to fields by $D\,H_0^{-1}$; the propagator $\QGF\int_\eps^Le^{-tD}dt$ is then $H_0^{-1}(e^{-\eps D}-e^{-LD})$ on antifields.
+
+\begin{proposition}[supersymmetric gauge]\label{prop:gauge}
+The gauge fixing operator $\QGF$ of \eqref{eq:gauge} is a Lorentz-invariant differential operator of order two with $(\QGF)^2=0$, $[Q,\QGF]=D$ and
+\begin{equation}\label{eq:A2}
+[\delta,\QGF]=\delta\,\QGF+\QGF\delta=0 .
+\end{equation}
+Consequently:
+\begin{enumerate}
+\item $\QGF$ is a gauge fixing operator for $(\sE,Q)$ and for $(\sE,Q+\delta)$, with the same Laplacian $D$, the same heat kernel and the same propagator;
+\item $(\delta\,\QGF)^2=0$.
+\end{enumerate}
+For chiral multiplets the standard gauge fixing operator already satisfies \eqref{eq:A2}. In Lorenz--Feynman gauge \eqref{eq:A2} fails. The gauge fermions $\Psi_t=\tr c'(\partial\!\cdot\!V+it\,D-\tfrac{1-t^2}2B')$, $t\in[0,1]$, connect the Lorenz--Feynman gauge to \eqref{eq:gauge} through gauge fixing operators.
+\end{proposition}
+\begin{proof}
+With the gauge fermion $\tr c'(\partial\!\cdot\!V+\kappa D-\tfrac a2B')$ the twist adds to the gauge-fixed Hessian a field--field term proportional to $(\kappa-i)\,c'\,\xi_0\sigma^\mu\partial_\mu\lamb$, which vanishes exactly at $\kappa=i$; and $D\,H_0^{-1}$ is a differential operator exactly at $a=0$, the auxiliary field $D$ supplying the Feynman smearing. The identities are polynomial identities between explicit matrices in momentum space and were verified symbolically (\script{stage1/check\_a.py}). Item 1 follows from \eqref{eq:A2}, and $(\delta\QGF)^2=-\delta^2(\QGF)^2=0$.
+\end{proof}
+Item 2 has the following meaning. The interaction $I^{(2)}+I^{(\ge3)}$ contains a quadratic vertex, and $\xi_0$ is a number, not a formal parameter, so Theorem~\ref{thm:ct} does not apply literally. But a chain of two vertices $I^{(2)}$ joined by a propagator contains $\delta\,\QGF\delta$, which vanishes by \eqref{eq:A2}; so $I^{(2)}$ occurs at most once on every line of a Feynman graph, and the flow of $I^{(2)}+I^{(\ge3)}$ is well defined. Proposition~\ref{prop:dressing} makes this precise.
+
+\subsection{The splitting}
+\begin{theorem}[splitting of the twisted free complex]\label{thm:split}
+For each multiplet there are differential operators with constant coefficients $\iota:\Ehol\to\sE$, $p:\sE\to\Ehol$ and a \emph{constant matrix} $h:\sE\to\sE$ of degree $-1$ such that
+\begin{enumerate}
+\item $\iota$ and $p$ are cochain maps between $(\Ehol,\dbar)$ and $(\sE,Q+\delta)$, and $(\iota,p,h)$ is a strong deformation retraction \eqref{eq:sdr}:
+\[
+p\,\iota=1,\qquad (Q+\delta)h+h(Q+\delta)=1-\iota p,\qquad h^2=0,\qquad h\,\iota=0,\qquad p\,h=0 ;
+\]
+\item $\iota p$ is self-adjoint for the BV pairing, $h$ is self-adjoint in the sense of a gauge fixing operator, and the pairing induced on $\Ehol$ by $\iota$ is the pairing of the holomorphic theory;
+\item $(\Ehol,\dbar)$ is a sum of Dolbeault complexes,
+\begin{align*}
+&\Omega^{0,\bullet}(\C^2,\fg)[1]\oplus\Omega^{2,\bullet}(\C^2,\fg^*)&&\text{for a vector multiplet},\\
+&\Omega^{0,\bullet}(\C^2,\cR^\vee)\oplus\Omega^{2,\bullet}(\C^2,\cR)[1]&&\text{for a chiral multiplet};
+\end{align*}
+\item the compression of the gauge fixing operator of Proposition~\ref{prop:gauge} is $p\,\QGF\iota=\dbar^*$.
+\end{enumerate}
+We write $\Eac=\ker p$, so that $\sE=\iota(\Ehol)\oplus\Eac$ as complexes.
+\end{theorem}
+\begin{proof}
+Let $d_0$ be the part of $Q+\delta$ of order zero in the derivatives: the supersymmetry transformations into auxiliary fields, the algebraic equations of motion of the auxiliary fields, and the trivial pair $(c',B')$. It is a differential on the fibre of $E$, with a contracting homotopy $h_0$ onto a complement of its acyclic part; we take the Moore--Penrose inverse. The homological perturbation lemma \cite{Crainic}, applied to the perturbation $Q+\delta-d_0$, produces a strong deformation retraction of $(\sE,Q+\delta)$; its series terminates after finitely many terms. One finds four contractible two-term complexes for a chiral multiplet and eight for a vector multiplet, and a complement of rank eight in each case, on which the induced differential is linear in the antiholomorphic derivatives $\dbar_i$ alone and is the sum of two Dolbeault complexes with no map between them. The contracting homotopy $h$ given by the perturbation lemma, a priori a differential operator, turns out to be of order zero: a constant matrix. Items 1--4 are then polynomial identities in the momentum between explicit matrices, verified symbolically for the chiral and the vector multiplet (\script{stage1/check\_bc.py}); the complexes for general $\fg$ and $\cR$ are these tensored with $\fg$ and $\cR$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+\node[draw,rounded corners=3pt,minimum width=6.3cm,minimum height=3.3cm] (E) at (0,0) {};
+\node[anchor=north west,font=\footnotesize] at (E.north west) {$(\sE,\,Q+\delta)$};
+\node[draw,rounded corners=2pt,align=center,minimum width=2.5cm,minimum height=1.7cm,fill=black!5] (H) at (-1.55,-0.25) {$\iota(\Ehol)$};
+\node[draw,rounded corners=2pt,align=center,minimum width=2.5cm,minimum height=1.7cm] (A) at (1.55,-0.25) {$\Eac=\ker p$\\[2pt]\footnotesize contractible pairs};
+\draw[->] (A.north east) ++(-0.5,0) arc (160:-70:0.38) node[pos=0.25,above right=-1pt] {$h$};
+\node[draw,rounded corners=3pt,align=center,minimum width=5.4cm,minimum height=3.3cm] (Hol) at (8.2,0) {};
+\node[anchor=north west,font=\footnotesize] at (Hol.north west) {$(\Ehol,\,\dbar)$};
+\node[align=center] at (8.2,-0.1) {$\Omega^{0,0}\xrightarrow{\ \dbar\ }\Omega^{0,1}\xrightarrow{\ \dbar\ }\Omega^{0,2}$\\[6pt]$\Omega^{2,0}\xrightarrow{\ \dbar\ }\Omega^{2,1}\xrightarrow{\ \dbar\ }\Omega^{2,2}$};
+\draw[->] ($(Hol.west)+(0,0.45)$) -- node[above] {$\iota$} ($(E.east)+(0,0.45)$);
+\draw[->] ($(E.east)+(0,-0.45)$) -- node[below] {$p$} ($(Hol.west)+(0,-0.45)$);
+\end{tikzpicture}
+\caption{The strong deformation retraction of Theorem~\ref{thm:split}. The twisted free complex is the sum of a copy of the Dolbeault complexes of the holomorphic fields and a contractible complex, on which the contracting homotopy $h$ is a constant matrix. The maps $\iota$ and $p$ are differential operators.}\label{fig:split}
+\end{figure}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\multicolumn{2}{c}{vector multiplet} & \multicolumn{2}{c}{chiral multiplet}\\
+\cmidrule(r){1-2}\cmidrule(l){3-4}
+holomorphic field & physical field & holomorphic field & physical field\\
+\midrule
+$A^{0,0}$ & $c$ & $\gamma^{0,0}$ & $\phib$\\
+$A^{0,1}$ & $V_1+iV_2,\ V_3-iV_4$ & $\gamma^{0,1}$ & $\psib_{\dot1},\ \psib_{\dot2}$\\
+$A^{0,2}$ & $\lambda_2$ & $\gamma^{0,2}$ & $\Fb-\psi_1^+$\\
+$B^{2,0}$ & $\lambda_2^+$ & $\beta^{2,0}$ & $\psi_1+\Fb^+$\\
+$B^{2,1}$ & $V_1^+-iV_2^+,\ V_3^++iV_4^+$ & $\beta^{2,1}$ & $\psib^+_{\dot1},\ \psib^+_{\dot2}$\\
+$B^{2,2}$ & $c^+$ & $\beta^{2,2}$ & $\phib^+$\\
+\bottomrule
+\end{tabular}
+\caption{Leading components of the generators of $\iota(\Ehol)$, up to normalization and terms with derivatives. The field $B^{2,0}$ of holomorphic BF theory is the antifield of a gaugino component, and $\beta^{2,0}$ is the combination $\psi_1+\Fb^+$ of a matter fermion and an antifield. Precise coefficients for the letters are in Table~\ref{tab:dict}.}\label{tab:components}
+\end{table}
+
+The essential point is that $h$ is a constant matrix: the contractible fields are auxiliary in the strict sense, and eliminating them, classically or by a Gaussian integral, is an ultralocal operation. With a contracting homotopy involving $1/D$ the transfer would be non-local.
+
+\subsection{Three gauge fixing operators}
+\begin{lemma}\label{lem:gauges}
+Let $\QGF$ be as in Proposition~\ref{prop:gauge} and put
+\[
+\Qmid=\iota p\,\QGF\,\iota p+(1-\iota p)\,\QGF\,(1-\iota p),\qquad \Qsplit=\iota\,\dbar^*p+D\,h .
+\]
+\begin{enumerate}
+\item $\QGF$, $\Qmid$ and $\Qsplit$ are gauge fixing operators of $(\sE,Q+\delta)$ with the same Laplacian $D$.
+\item $[\QGF,\Qmid]=0$ and $[\Qmid,\Qsplit]=0$. Hence the straight segments from $\QGF$ to $\Qmid$ and from $\Qmid$ to $\Qsplit$ consist of gauge fixing operators.
+\item In the gauge $\Qsplit$ the propagator is
+\begin{equation}\label{eq:Psplit}
+P^{\mathrm{split}}(\eps,L)=(\iota\otimes\iota)\,\Phol(\eps,L)+(h\otimes1)\,(K_\eps-K_L) .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For $\Qsplit$: $[Q+\delta,\iota\dbar^*p]=\iota[\dbar,\dbar^*]p=D\,\iota p$ and $[Q+\delta,Dh]=D(1-\iota p)$, so the commutator is $D$; and $(\Qsplit)^2=\iota(\dbar^*)^2p+D\,(\iota\dbar^*p\,h+h\,\iota\dbar^*p)+D^2h^2=0$ by \eqref{eq:sdr}. For $\Qmid$ the commutator is $D$ because $\iota p$ commutes with $Q+\delta$ and with $D$. The remaining identities, $(\Qmid)^2=0$, self-adjointness, and item 2, are polynomial matrix identities verified symbolically (\script{stage1/check\_bc.py}). If two gauge fixing operators $G_0,G_1$ anticommute, then $((1-t)G_0+tG_1)^2=t(1-t)[G_0,G_1]=0$ and the commutator with $Q+\delta$ is $D$ for all $t$. Item 3: $\int_\eps^LD\,e^{-tD}dt=e^{-\eps D}-e^{-LD}$, and $(\iota\dbar^*p\otimes1)K_t=(\iota\otimes\iota)(\dbar^*\otimes1)\Khol_t$ because $\iota p$ is self-adjoint.
+\end{proof}
+For the vector multiplet $\QGF$ and $\Qsplit$ do not anticommute, and there is no path of gauge fixing operators between them that is polynomial of degree two in the path parameter; this is why the path has two legs. By \eqref{eq:Psplit}, in the gauge $\Qsplit$ no propagator joins $\Ehol$ to $\Eac$, and the propagator of the contractible fields is the constant matrix $h$ times a difference of heat kernels.
+
+\subsection{The classical transfer}
+\begin{proposition}[the classical twist]\label{prop:classical}
+Let $r_i\in(0,2)$. The homotopy transfer of the twisted classical theory $(\sE,Q+\delta,I^{(\ge3)})$ along $(\iota,p,h)$ is the holomorphic theory: the sum over trees with vertices $I^{(\ge3)}$ and edges $(h\otimes1)K_{\mathrm{Id}}$, restricted to $\Ehol$, is the functional $\Ihol$ of \eqref{eq:Ihol}. Only the trees with a single cubic vertex contribute, and the chiral superpotential $W$ drops out.
+\end{proposition}
+\begin{proof}
+The edges are ultralocal, so each tree is a local functional. The maps $\iota$, $h$ and the interaction are translation invariant, equivariant for the twisted rotations and homogeneous for the gradings of \S\ref{sec:adm}, so the transferred interaction is an admissible functional of degree zero on $\Ehol$. By Lemma~\ref{lem:enum} such a functional has at most three legs. Hence the trees with two or more vertices, which have at least four legs, cancel in each arity, and the transferred interaction is $\iota^*I^{(3)}$, the restriction of the cubic vertices. By the same lemma it is a sum of terms of the types $BAA$, $\beta A\gamma$ and $\gamma\gamma\gamma$. It satisfies the classical master equation with $\dbar$, and its components on the letters are read off from the BRST transformations $s\,c=\tfrac12[c,c]$, $s\,\phib=c\cdot\phib$ and from the coupling $\Fb\,\partial\Wb/\partial\phib$. The terms linear in derivatives of the master equation determine all other components in terms of these (this is the computation in the proofs of Lemma~\ref{lem:rigid} and Theorem~\ref{thm:def}), which gives \eqref{eq:Ihol}. The chiral superpotential enters $I^{(3)}$ through $F\,\partial W/\partial\phi$ and $\psi\psi\,\partial^2W$; the fields $\phi$, $\psi_2$, $F$ restrict to zero on $\Ehol$, and $\psi_1\psi_1$ does not occur.
+\end{proof}
+The cancellation of the trees with two vertices and the resulting functional were also computed directly, through arity four, for pure super Yang--Mills theory with matrix-valued fields, for adjoint matter with a cubic superpotential ($\mathcal N=4$ in $\mathcal N=1$ form), and for charged matter in a background vector multiplet (\script{stage4}, \script{stage6}, \script{stage7}).
+
+\subsection{Symmetries, gradings and the admissible class}\label{sec:adm}
+Three additive gradings act on both sides: the twisted degree; the charge of the centre $U(1)$ of the twisted rotations; and the \emph{weight} $\mathrm{wt}=\Delta+\tfrac R2+\mathrm{gh}-R$, where $\Delta$ is the canonical dimension, for which the classical action is homogeneous. Their values on the holomorphic fields are in Table~\ref{tab:gradings}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+ & $A^{0,q}$ & $B^{2,p}$ & $\gamma_i^{0,q}$ & $\beta_i^{2,p}$\\
+\midrule
+twisted degree & $1-q$ & $-p$ & $r_i-q$ & $1-p-r_i$\\
+weight & $1$ & $2$ & $1+\tfrac{r_i}2$ & $2-\tfrac{r_i}2$\\
+$U(1)$ charge & $q$ & $p-2$ & $q-r_i$ & $p-2+r_i$\\
+\bottomrule
+\end{tabular}
+\caption{Gradings of the holomorphic fields. A derivative has weight $1$, degree $0$, and charge $+1$ if antiholomorphic, $-1$ if holomorphic.}\label{tab:gradings}
+\end{table}
+
+\begin{definition}\label{def:adm}
+A local functional of twisted degree $k$ is \emph{admissible} if it is translation invariant, invariant under the rigid action of the gauge group and under the twisted rotations $U(2)$, and of weight $4+k$. A theory is admissible if its effective interactions are invariant in the same sense, of degree zero, and homogeneous of weight $4$ up to powers of $\log L$; couplings of positive dimension are treated as formal parameters with weights. $\Oloc^{\mathrm{adm}}\subset\Oloc$ denotes the subcomplex of admissible functionals.
+\end{definition}
+All maps constructed below are homogeneous and equivariant, so every statement holds with or without the restriction to admissible theories, and by the remark after Theorem~\ref{thm:obstruction} the obstruction theory of admissible theories is governed by $(\Oloc^{\mathrm{adm}},s)$. Rigid gauge invariance loses nothing: a constant gauge transformation acts on the obstruction--deformation complex by $[s,\partial/\partial c_0]$, with $c_0$ the constant mode of the ghost, hence trivially on cohomology, and the group is compact.

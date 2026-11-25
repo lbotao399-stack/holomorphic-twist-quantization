@@ -1,0 +1,71 @@
+\appendix
+\section{Machine verification}\label{app:checks}
+All programs use exact arithmetic over the Gaussian rationals. Identities between operators of order at most two are tested on all monomials of degree at most two, which determines them. The programs accompany the paper; each runs in its folder and writes a log beside it.
+\begin{center}\small
+\begin{tabular}{@{}p{5.4cm}p{10.0cm}@{}}
+\toprule
+program & what it establishes\\
+\midrule
+\script{stage1/check\_a.py}, \script{check\_bc.py} & Proposition~\ref{prop:gauge}; Theorem~\ref{thm:split}; Lemma~\ref{lem:gauges}\\
+\script{stage2/check\_ops.py} & the identities \eqref{eq:uL}, \eqref{eq:step1}, \eqref{eq:step2} of Proposition~\ref{prop:dressing}; their failure in Lorenz--Feynman gauge\\
+\script{stage3/check\_push.py} & Proposition~\ref{prop:push}\\
+\script{stage4/check\_sym.py}, \script{stage7/check\_n4.py} & the physical interaction solved from the master equation; the classical transfer of Proposition~\ref{prop:classical}\\
+\script{stage6/konishi.py}, \script{integrate.py} & one-loop anomaly of a charged chiral multiplet in the physical and in the holomorphic theory: equal, $4X/16\pi^2$; the part $(c,V,V)$ is the standard $\frac1{24\pi^2}$\\
+\script{stage8/check\_paths.py}, \script{check\_homotopy.py} & Lemma~\ref{lem:family}; formula \eqref{eq:homotopy} on random data\\
+\script{stage9/check\_S.py} & Lemma~\ref{lem:enum}; Table~\ref{tab:S}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}\small
+\begin{tabular}{@{}p{5.4cm}p{10.0cm}@{}}
+\toprule
+program & what it establishes\\
+\midrule
+\script{stage10/wheel.py}, \script{tables.py} & the numerator identity \eqref{eq:numerator} for all pairs of letters; Table~\ref{tab:rules}\\
+\script{stage10/dictionary.py} & Table~\ref{tab:dict} and the brackets of the physical letters\\
+\script{stage10/anomaly\_check.py}, \script{stage11/anomaly\_species.py} & the wheel with three interaction vertices, resolved by species: $\mp\frac1{32\pi^2}$ per flavour and orientation\\
+\script{stage11/konishi\_direct.py}, \script{integrate\_direct.py}, \script{check\_class.py} & Proposition~\ref{prop:konishi}: the operator wheels on both sides, the sign conventions of the defect, \eqref{eq:QW} and the identity for the class\\
+\script{stage12/phys.py}, \script{integrals.py}, \script{entries.py}, \script{compare.py} & Proposition~\ref{prop:allentries}: the full physical theory at one loop, every entry on both sides, Ward identities, counterterms, derivatives, comparison with Theorem~\ref{thm:physoneloop}\\
+\script{stage13/check\_parametrix.py} & Proposition~\ref{prop:local} with independent kernels on $\iota(\Ehol)$ and $\Eac$\\
+\script{stage13/check\_gauge\_piece.py} & Lemma~\ref{lem:rigid} from structure constants: $\mathfrak{sl}_2$, $\mathfrak{sl}_2\oplus\mathfrak{sl}_2$, $\mathfrak{sl}_3$, $\mathfrak{so}_5$, and a reductive control\\
+\script{stage14/check\_bracket\_form.py} & Corollary~\ref{cor:rules} and the table of Theorem~\ref{thm:physoneloop} as planar antibrackets $\{sX,sY\}$; the change of letters\\
+\script{stage15/kernel\_h.py}, \script{linear\_map.py} & Proposition~\ref{prop:connection}: $h^*$, $\iota^*$ and $p^*$ on every coordinate of the chiral and vector multiplets\\
+\script{stage15/check\_nilpotency.py} & $s\,s_1+s_1s=0$ on words of up to three letters with derivatives; $s_1^2\ne0$ on triples\\
+\script{stage15/bootstrap\_Q2.py}, \script{moments\_Q2.py} & Proposition~\ref{prop:twoloop}: the two-loop coefficients and first moments forced by nilpotency\\
+\script{stage15/check\_Qn.py}, \script{check\_Qn\_more.py}, \script{tables\_Qn.py} & Theorem~\ref{thm:sn}: nilpotency through order $\hbar^5$; tables of the chain brackets\\
+\script{stage16/compare\_fan\_kernel.py}, \script{fan\_measure.py} & Theorem~\ref{thm:sn}: the kernel of \cite{LLC} as the flat measure on $R_n$; the Kirchhoff map\\
+\script{stage16/fan\_wick.py}, \script{fan\_wick\_n3.py}, \script{fan\_wick\_n4.py}, \script{kite\_wick.py} & Theorem~\ref{thm:sn}: letters and signs of the fan by component contraction through four loops; the other two-loop graph vanishes\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The programs and the notes that accompany them were written with an earlier notation. The correspondence is:
+\begin{center}\small
+\begin{tabular}{@{}ll@{\qquad\qquad}ll@{}}
+\toprule
+programs and notes & this paper & programs and notes & this paper\\
+\midrule
+$G_\xi$, $G_{\mathrm{mid}}$, $G_{\mathrm{split}}$ & $\QGF$, $\Qmid$, $\Qsplit$ & $\iota'$, $\pi'$, $h'$, $\Pi$ & $\iota$, $p$, $h$, $\iota p$\\
+$Q_s$, $M_s$; $q$ & $\delta$; $I^{(2)}$ & $Q_{\mathrm{tw}}$ & $Q+\delta$\\
+$\kappa_L$, $C_{\eps,L}$ & $e^{-LD}$, $\int_\eps^Le^{-tD}dt$ & $\Upsilon_L$ & $u_L^*$\\
+$R_t$, $\Delta^{\dot G}_L$ & $P'_t$, $\dP{\dot K_L}$ & $R\,e^{\hbar\kappa_L\partial_{h'}}$ & $\iota^*e^{\hbar\dP{H_L}}$\\
+$\rho$, $\sigma$ & $\iota_\infty^*$ (on letters $\iota^*$), $p^*$ & $Q_0$, $Q_1$ & $s$, $s_1$\\
+$\Pi(\cdot,\cdot)$, $\mathsf T_\Pi$ & antibracket of letters, $\{sX,sY\}$ & $f$ & $\Fzz$\\
+$v_i$, $w_i$ & $k_i$, $\bar k_i$ & $c'$, $B$ & $c'$, $B'$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Conventions}\label{app:conv}
+Euclidean signature; two-component spinors with $\sigma^\mu=(\vec\sigma,i)$ and $\bar\sigma^\mu=(-\vec\sigma,i)$; weight $e^{S/\hbar}$; gauge fields rescaled so that the coupling $g$ appears in front of the gauge action. The antifield of a field $\varphi$ is $\varphi^+$. The free actions and the linearized supersymmetry transformations, with coefficients solved from the classical master equation, are
+\begin{align*}
+&\text{chiral:}&&\partial_\mu\phib\,\partial_\mu\phi+i\,\psib\bar\sigma^\mu\partial_\mu\psi+\Fb F,\\
+&&&\delta\phi=\xi\psi,\quad \delta\psi=\xi F,\quad \delta\psib=i\,\bar\sigma^\mu\xi\,\partial_\mu\phib,\quad \delta\Fb=-i\,(\bar\sigma^\mu\xi)\,\partial_\mu\psib;\\
+&\text{vector:}&&\tfrac14F_{\mu\nu}F_{\mu\nu}+i\,\lamb\bar\sigma^\mu\partial_\mu\lambda-\tfrac12D^2,\\
+&&&\delta V_\mu=\xi\sigma^\mu\lamb,\quad \delta\lambda=-iF_{\mu\nu}\sigma^{\mu\nu}\xi+D\,\xi,\quad \delta D=i\,\xi\sigma^\mu\partial_\mu\lamb .
+\end{align*}
+The complex structure defined by $\xi_0=(1,0)$: for a momentum $q$ the antiholomorphic components are the two components of $\bar\sigma^\mu q_\mu\,\xi_0$,
+\[
+\bar k_1=-q_3+iq_4,\quad \bar k_2=-(q_1+iq_2),\quad k_1=-(q_3+iq_4),\quad k_2=-(q_1-iq_2),\quad q^2=k_1\bar k_1+k_2\bar k_2 ,
+\]
+and $\partial_i$, $\dbar_i$ are the derivations with symbols $k_i$, $\bar k_i$. The holomorphic components of the gauge field are $\mathcal V_1=i(V_3+iV_4)$ and $\mathcal V_2=i(V_1-iV_2)$. The ghost of the paper is normalized by $s\,c=c^2$ for matrix-valued fields. In the direct computations of \S\ref{sec:direct} the regulator constant $\log\tfrac32$ arises from the parameter integrals of the triangle with one marked edge.

@@ -1,0 +1,63 @@
+\section{Scope and limits}\label{sec:limits}
+
+\paragraph{Status of the statements.} \emph{Proved here}, with every algebraic identity checked by machine in exact arithmetic: Propositions~\ref{prop:split}--\ref{prop:push}, \ref{prop:local} and \ref{prop:H3}, Corollary~\ref{cor:fact}, Lemmas~\ref{lem:path}, \ref{lem:rho}, \ref{lem:oneloop}, \ref{lem:enum}, \ref{lem:gauge}, Theorems~\ref{thm:path}, \ref{thm:A}, \ref{thm:B}, \ref{thm:C}, \ref{thm:D} and the integral in Theorem~\ref{thm:Q1}, given the inputs below. \emph{Computed}: Table~\ref{tab:S}; the numerator identity \eqref{eq:numerator} and Table~\ref{tab:rules}; Table~\ref{tab:dict}; Propositions~\ref{prop:direct} and \ref{prop:allentries}. \emph{Cited and not re-derived}: Inputs~\ref{in:ct} and \ref{in:tor} from \cite{Costello,CG2}; the one-loop finiteness and the anomaly formula of \cite{Williams}; the all-loop finiteness of \cite{Wang}, used only with sources; Brandt's classification \cite{Brandt}, used only in Proposition~\ref{prop:equivariant}; the equivalence of the heat-kernel and parametrix formulations of a theory \cite{Costello,CG2}; Whitehead's second lemma.
+
+\paragraph{What is claimed.} For a renormalizable off-shell $\mathcal N=1$ gauge theory with semisimple gauge algebra, $R$-charges in $(0,2)$ and $d_\cR=0$, and relative to Inputs~\ref{in:ct}, \ref{in:tor} and the cited finiteness results, the following holds to all orders in $\hbar$. Every quantization of the physical theory compatible with $Q$, defined with a cutoff and all its counterterms, is carried by the transfer $\tau$, which consists of explicit operators at every finite scale and at finite cutoff, to a quantization of the holomorphic theory; this quantization is homotopic to the direct one with $\Wb$ replaced by $\Wb(\hbar)$, a finite renormalization of the antichiral couplings along $\mathrm{Marg}/\ff\cdot\Wb$ which is absent in the cases of Corollary~\ref{cor:exact}; and the same holds with sources, so that the complexes of local operators with their loop filtrations are quasi-isomorphic. This is the statement that quantization commutes with the twist, in perturbation theory. ``Homotopic'' means equal up to a BV-exact term at every scale: the equality appropriate to renormalized theories, which are defined up to such terms and up to finite renormalizations.
+
+The two steps that an earlier version only sketched are now written out: the locality of the pushed-forward family is Proposition~\ref{prop:local}, with the compatibility with supports and factorization products as Corollary~\ref{cor:fact}; and the pure-gauge part of the deformation cohomology for a general semisimple algebra is Lemma~\ref{lem:gauge}, a consequence of the rigidity of semisimple Lie algebras. The proof has not been checked by a second reader. Independently of the proof, the statement was tested at one loop wherever both sides can be computed: the anomaly, and every entry of $Q_1$ (Propositions~\ref{prop:direct}, \ref{prop:allentries}).
+
+\paragraph{Limits.}
+\begin{itemize}
+\item Perturbation theory on flat space with constant coefficients. Nothing is said about instantons, curved backgrounds or boundaries.
+\item One nilpotent supercharge. For a theory with extended supersymmetry only the supercharges of an $\mathcal N=1$ subalgebra realized off shell are covered.
+\item Theorem~\ref{thm:S} is proved for semisimple $\fg$ and $R$-charges in $(0,2)$, by a hand count, Lemma~\ref{lem:gauge} and a representation-theoretic argument; the machine computations, for matrix-valued fields and from structure constants, are checks. Abelian factors add charge deformations and a class in $H^{-1}$.
+\item The counterterms along the gauge paths exist and are fixed order by order by an explicit formula, but are not computed. No divergent counterterm of the action was computed together with its primitive in the twisted complex; the finite counterterms of the composite operators in Propositions~\ref{prop:direct} and \ref{prop:allentries} are explicit.
+\item $Q_1^{\rm phys}$ is derived through the transfer and confirmed by direct one-loop computations in the physical theory: the Konishi operator in closed form (Proposition~\ref{prop:direct}), and every entry of the table, with up to two derivatives on the letters, for matrix-valued fields with one adjoint multiplet (Proposition~\ref{prop:allentries}). Its prefactor is tied to the standard chiral anomaly; no comparison with a superspace computation or with \cite{BGKWWY} was made. The passage from the letter complex with ghost to gauge-invariant operators with covariant derivatives and gauginos is the standard one and is not written out.
+\item $Q_2$ and higher corrections are not computed. On the holomorphic side they come from two-loop graphs with source vertices.
+\item The compatibility of the transfer with the factorization product is proved for the pushforward (Corollary~\ref{cor:fact}) and is immediate for the dressing; for the change of gauge it rests on the cited construction of \cite{CG2} for families of theories.
+\end{itemize}
+
+\appendix
+\section{Machine checks}\label{app:checks}
+All scripts use exact Gaussian-rational arithmetic; identities of operators of order at most two are tested on all monomials of degree at most two, which determines them.
+\begin{center}\small
+\begin{tabular}{@{}p{5.3cm}p{9.7cm}@{}}
+\toprule
+script & what it establishes\\
+\midrule
+\script{stage1/check\_a,bc.py} & the half-supersymmetric gauge; the splitting of Proposition~\ref{prop:split}; the paths of gauge fixing operators\\
+\script{stage2/check\_ops.py} & the three identities of Proposition~\ref{prop:dress}; they fail in Lorenz--Feynman gauge\\
+\script{stage3/check\_push.py} & Proposition~\ref{prop:push}\\
+\script{stage4/check\_sym.py}, \script{stage7/check\_n4.py} & the physical interaction solved from the master equation; the reduced theory \eqref{eq:Ihol}\\
+\script{stage6/konishi.py}, \script{integrate.py} & one-loop anomaly of a charged chiral multiplet computed in the physical and in the holomorphic theory: equal, $4X/16\pi^2$; the part $(c,V,V)$ is the standard $\frac1{24\pi^2}$\\
+\script{stage8/check\_paths.py}, \script{check\_homotopy.py} & Lemma~\ref{lem:path}; formula \eqref{eq:homotopy} on random bare data\\
+\script{stage9/check\_S.py} & Lemma~\ref{lem:enum}; Table~\ref{tab:S}\\
+\script{stage10/wheel.py} & the numerator identity \eqref{eq:numerator} for all pairs of letters; Table~\ref{tab:rules}\\
+\script{stage10/dictionary.py} & Table~\ref{tab:dict} and the pairings\\
+\script{stage10/anomaly\_check.py}, \script{stage11/anomaly\_species.py} & the three-vertex wheel with legs $(c,A^{0,1},A^{0,1})$ by the method of Theorem~\ref{thm:Q1}, resolved by species: $\mp\frac1{32\pi^2}$ per flavour and orientation, equal to the Stage~6 result\\
+\script{stage11/konishi\_direct.py}, \script{integrate\_direct.py} & Proposition~\ref{prop:direct}: the operator wheels in the physical and in the holomorphic theory, and the comparison with the transfer\\
+\script{stage11/check\_class.py} & sign conventions of the one-loop defect; the gaugino sources the closed operator; \eqref{eq:QW} and the identity for the class\\
+\script{stage13/check\_parametrix.py} & Proposition~\ref{prop:local}: the pushforward with independent kernels on $\Ehol$ and $\Eac$\\
+\script{stage13/check\_gauge\_piece.py} & Lemma~\ref{lem:gauge} from structure constants: $\mathfrak{sl}_2$, $\mathfrak{sl}_2\oplus\mathfrak{sl}_2$, $\mathfrak{sl}_3$, $\mathfrak{so}_5$, and a reductive control\\
+\script{stage12/phys.py}, \script{integrals.py} & the full physical theory at one loop: couplings from the master equation, symbolic momenta, closed forms of the parameter integrals\\
+\script{stage12/entries.py}, \script{compare.py} & Proposition~\ref{prop:allentries}: every entry on both sides, Ward identities, counterterms, dressing terms, derivatives; comparison with Theorem~\ref{thm:Q1phys}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{Costello} K.~Costello, \emph{Renormalization and Effective Field Theory}, Mathematical Surveys and Monographs 170, American Mathematical Society, 2011.
+\bibitem{CG2} K.~Costello and O.~Gwilliam, \emph{Factorization Algebras in Quantum Field Theory}, Volume 2, Cambridge University Press, 2021.
+\bibitem{Williams} B.~R.~Williams, \emph{Renormalization for holomorphic field theories}, Commun.\ Math.\ Phys.\ 374 (2020), arXiv:1809.02661.
+\bibitem{Wang} M.~Wang, \emph{Feynman graph integrals on $\mathbb C^d$}, arXiv:2401.08113.
+\bibitem{BGKWWY} K.~Budzik, D.~Gaiotto, J.~Kulp, B.~R.~Williams, J.~Wu and M.~Yu, \emph{Semi-chiral operators in 4d $\mathcal N=1$ gauge theories}, arXiv:2306.01039.
+\bibitem{BGKWY} K.~Budzik, D.~Gaiotto, J.~Kulp, J.~Wu and M.~Yu, \emph{Feynman diagrams in four-dimensional holomorphic theories and the Operatope}, JHEP 07 (2023) 127, arXiv:2207.14321.
+\bibitem{Brandt} F.~Brandt, \emph{Extended BRST cohomology, consistent deformations and anomalies of four-dimensional supersymmetric gauge theories}, arXiv:hep-th/0212070.
+\bibitem{BBH} G.~Barnich, F.~Brandt and M.~Henneaux, \emph{Local BRST cohomology in gauge theories}, Phys.\ Rept.\ 338 (2000), arXiv:hep-th/0002245.
+\bibitem{MPW} N.~Maggiore, O.~Piguet and S.~Wolf, \emph{Algebraic renormalization of $N=1$ supersymmetric gauge theories}, arXiv:hep-th/9507045.
+\bibitem{Konishi} K.~Konishi, \emph{Anomalous supersymmetry transformation of some composite operators in SQCD}, Phys.\ Lett.\ B 135 (1984) 439.
+\bibitem{CostelloNotes} K.~Costello, \emph{Notes on supersymmetric and holomorphic field theories in dimensions 2 and 4}, arXiv:1111.4234.
+\bibitem{ESW} C.~Elliott, P.~Safronov and B.~R.~Williams, \emph{A taxonomy of twists of supersymmetric Yang--Mills theory}, arXiv:2002.10517.
+\bibitem{SW} I.~Saberi and B.~R.~Williams, \emph{Twisted characters and holomorphic symmetries}, arXiv:1906.04221.
+\bibitem{Weibel} C.~A.~Weibel, \emph{An Introduction to Homological Algebra}, Cambridge University Press, 1994.
+\end{thebibliography}

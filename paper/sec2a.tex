@@ -1,0 +1,114 @@
+\section{Background and notation}\label{sec:background}
+
+This section reviews what is used: Costello's renormalized BV formalism (\S\S\ref{sec:freeBV}--\ref{sec:obsback}), its formulation in the language of Euclidean pAQFT (\S\ref{sec:paqft}), homotopy transfer (\S\ref{sec:htt}), and the two classical theories (\S\S\ref{sec:physbackground}--\ref{sec:holbackground}). We follow the notation of \cite{Costello,CG2} throughout and add as few symbols as possible; Table~\ref{tab:notation} at the end of the section lists them. Everything takes place on flat Euclidean $\RR^4$, all structures are translation invariant, and the weight of the functional integral is $e^{S/\hbar}$.
+
+\subsection{Free BV theories and functionals}\label{sec:freeBV}
+A \emph{free BV theory} \cite[\S7.2]{CG2} consists of a graded vector bundle $E$ on $\RR^4$, with space of smooth sections $\sE$ (the \emph{fields}; $\sE_c$ denotes those with compact support); a differential operator $Q:\sE\to\sE$ of degree $1$ with $Q^2=0$, making $(\sE,Q)$ an elliptic complex; and a fibrewise non-degenerate pairing $\langle-,-\rangle$ on $E$ of degree $-1$, graded antisymmetric, for which $Q$ is skew self-adjoint. In this paper $E$ is a trivial bundle and $Q$ has constant coefficients. The degree is the ghost number, later the twisted degree of \S\ref{sec:physbackground}. In pAQFT, $\sE$ is the configuration space extended by ghosts and antifields.
+
+The space of \emph{functionals} $\sO(\sE)$ consists of formal power series on $\sE_c$, $F=\sum_kF_k$ with $F_k$ a symmetric $k$-linear continuous functional; functionals are taken modulo constants. $\Oloc(\sE)\subset\sO(\sE)$ is the subspace of \emph{local functionals}, integrals over $\RR^4$ of polynomials in the fields and finitely many of their derivatives. In pAQFT these are $\mathcal F$ and $\mathcal F_{\mathrm{loc}}$. The pairing induces the \emph{antibracket} $\{-,-\}$ of degree $1$, defined whenever one of the two functionals is local.
+
+A linear operator $A$ on $\sE$ (a differential operator with constant coefficients, or a convolution operator) acts on $\sO(\sE)$ as a derivation, denoted by the same letter. An invertible even operator $u$ acts by pullback, $(u^*F)(\varphi)=F(u\varphi)$, and
+\begin{equation}\label{eq:conj}
+u^*\,A\,(u^*)^{-1}=u^{-1}Au\qquad\text{as derivations of }\sO(\sE).
+\end{equation}
+
+A \emph{classical interaction} is a local functional $I\in\Oloc(\sE)$ of degree $0$ satisfying the classical master equation
+\[
+QI+\tfrac12\{I,I\}=0 .
+\]
+The action is $S(\varphi)=\tfrac12\langle\varphi,Q\varphi\rangle+I(\varphi)$. The \emph{classical BV operator} is
+\begin{equation}\label{eq:s}
+s=Q+\{I,-\},\qquad s^2=0 ,
+\end{equation}
+and $(\Oloc(\sE),s)$ is the \emph{obstruction--deformation complex} of the classical theory \cite[\S7.5]{CG2}: closed elements of degree $0$ are first-order deformations of $I$, exact ones are trivial deformations, and classes of degree $1$ are potential anomalies.
+
+\subsection{Gauge fixing, heat kernel, propagator}\label{sec:gf}
+A \emph{gauge fixing operator} is a differential operator $\QGF:\sE\to\sE$ of degree $-1$, self-adjoint for the pairing, with $(\QGF)^2=0$, such that $D=[Q,\QGF]$ is a generalized Laplacian. (Brackets of operators are graded commutators.) Throughout this paper
+\[
+D=[Q,\QGF]=-\sum_{\mu=1}^4\partial_\mu^2
+\]
+is the scalar Laplacian acting on every component. Let $K_0\in E\otimes E$ be the constant tensor inverse to the pairing. The kernel of the identity operator is $K_{\mathrm{Id}}=\delta^{(4)}(x-y)\,K_0$, and the \emph{heat kernel} and the \emph{propagator} are
+\[
+K_L(x,y)=\frac{e^{-|x-y|^2/4L}}{(4\pi L)^2}\,K_0\in\sE\otimes\sE,\qquad
+P(\eps,L)=\int_\eps^L(\QGF\otimes1)\,K_t\,dt ,\qquad 0<\eps<L .
+\]
+Thus $K_L$ is the kernel of $e^{-LD}$ and $P(\eps,L)$ that of $\QGF\int_\eps^Le^{-tD}dt$.
+
+For a symmetric element $P$ of (a completion of) $\sE\otimes\sE$, $\dP P$ denotes the differential operator of order two on $\sO(\sE)$ given by contraction with $P$ \cite[\S7.2.7]{CG2}. For a linear operator $A$ on $\sE$,
+\begin{equation}\label{eq:AdP}
+[A,\dP P]=\dP{AP},\qquad AP:=(A\otimes1+1\otimes A)P .
+\end{equation}
+The \emph{scale $L$ BV Laplacian} and bracket are
+\[
+\Delta_L=\dP{K_L},\qquad \{F,G\}_L=\Delta_L(FG)-(\Delta_LF)\,G-(-1)^{|F|}F\,\Delta_LG .
+\]
+As $L\to0$ the bracket $\{-,-\}_L$ tends to the antibracket, while $\Delta_L$ has no limit on local functionals. Since $QP(\eps,L)=K_\eps-K_L$, equation \eqref{eq:AdP} gives the basic identity
+\begin{equation}\label{eq:QdP}
+[Q,\dP{P(\eps,L)}]=\Delta_\eps-\Delta_L .
+\end{equation}
+All contraction operators commute with each other.
+
+\subsection{Effective interactions and renormalization}\label{sec:eff}
+For a functional $I\in\sO(\sE)[[\hbar]]$ the \emph{renormalization group flow} is
+\[
+W(P,I)=\hbar\log\big(e^{\hbar\dP P}e^{I/\hbar}\big),
+\]
+the sum over connected Feynman graphs with vertices from $I$ and edges $P$.
+
+\begin{definition}[\cite{Costello}, Chapter 5; \cite{CG2}, \S7.2]\label{def:theory}
+A \emph{theory} on the free BV theory $(\sE,Q,\langle-,-\rangle)$ with gauge fixing operator $\QGF$ is a family of \emph{effective interactions} $I[L]\in\sO(\sE)[[\hbar]]$, $L>0$, of degree $0$, such that
+\begin{enumerate}
+\item (flow) $I[L]=W\big(P(\eps,L),I[\eps]\big)$ for all $0<\eps<L$;
+\item (quantum master equation) $(Q+\hbar\Delta_L)\,e^{I[L]/\hbar}=0$, that is,
+$QI[L]+\tfrac12\{I[L],I[L]\}_L+\hbar\Delta_LI[L]=0$;
+\item (locality) $I[L]$ has an asymptotic expansion in local functionals as $L\to0$.
+\end{enumerate}
+It is a \emph{quantization} of the classical interaction $I$ if $I[L]\to I$ modulo $\hbar$ as $L\to0$. A theory \emph{modulo $\hbar^{n+1}$} is defined in the same way with $I[L]\in\sO(\sE)[\hbar]/\hbar^{n+1}$.
+\end{definition}
+By \eqref{eq:QdP},
+\begin{equation}\label{eq:QMEflow}
+(Q+\hbar\Delta_L)\,e^{\hbar\dP{P(\eps,L)}}=e^{\hbar\dP{P(\eps,L)}}\,(Q+\hbar\Delta_\eps),
+\end{equation}
+so the quantum master equation at one scale implies it at all scales. The operator
+\begin{equation}\label{eq:shat}
+\hat s_L=Q+\{I[L],-\}_L+\hbar\Delta_L,\qquad \hat s_L(F)\,e^{I[L]/\hbar}=(Q+\hbar\Delta_L)\big(F\,e^{I[L]/\hbar}\big),
+\end{equation}
+is the \emph{quantum BV operator} at scale $L$; it squares to zero and reduces to the tree-level form of $s$ modulo $\hbar$.
+
+Theories are constructed from local functionals by renormalization. A \emph{renormalization scheme} is a choice of a space of ``purely singular'' functions of $\eps$ complementary to those with a limit at $\eps=0$.
+
+\begin{theorem}[Costello \cite{Costello}, Chapter 2; \cite{CG2}, \S7.2]\label{thm:ct}
+Fix a renormalization scheme. For every $I\in\Oloc(\sE)[[\hbar]]$, at least cubic modulo $\hbar$ and modulo a nilpotent ideal of parameters, there is a unique series of local, purely singular \emph{counterterms} $I^{CT}(\eps)\in\Oloc(\sE)[[\hbar]]$ such that
+\[
+I[L]=\lim_{\eps\to0}\,W\big(P(\eps,L),\,I-I^{CT}(\eps)\big)
+\]
+exists. The family $\{I[L]\}$ satisfies the flow and locality conditions of Definition~\ref{def:theory}, and every such family arises in this way from a unique $I$. The construction works over any nilpotent or pro-nilpotent graded base ring, and for every edge kernel of the form $(\text{differential operator})\times t^k\times(\text{heat kernel})$ integrated over $t\in[\eps,L]$.
+\end{theorem}
+We call $I^B(\eps)=I-I^{CT}(\eps)$ the \emph{bare interaction} and $I[\eps,L]=W(P(\eps,L),I^B(\eps))$ the \emph{regularized theory}; see Figure~\ref{fig:scales}. The quantum master equation is \emph{not} automatic: it is a condition on $I$, discussed in \S\ref{sec:obstruction}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+\draw[->] (0,0)--(12.4,0) node[right] {scale};
+\foreach \x/\l in {0/0,2.6/\eps,8.6/L}{\draw (\x,0.12)--(\x,-0.12) node[below] {$\l$};}
+\draw[very thick,->] (2.6,0.55)--(8.6,0.55) node[midway,above] {flow $\;e^{\hbar\dP{P(\eps,L)}}$};
+\node[align=center,font=\footnotesize] at (2.6,-1.1) {bare interaction\\ $I^B(\eps)=I-I^{CT}(\eps)$\\ operator $Q+\hbar\Delta_\eps$};
+\node[align=center,font=\footnotesize] at (8.6,-1.1) {effective interaction\\ $I[L]=\lim_{\eps\to0}I[\eps,L]$\\ operator $Q+\hbar\Delta_L$};
+\node[align=center,font=\footnotesize] at (0.1,1.05) {local\\ functional $I$};
+\draw[dashed,->] (1.0,1.0) to[bend left=20] (2.5,0.2);
+\node[font=\footnotesize] at (11.1,0.55) {$L\to\infty$: infrared};
+\end{tikzpicture}
+\caption{Scales. The propagator $P(\eps,L)$ contains the modes of proper time between $\eps$ and $L$. The quantum master equation at scale $L$ involves the smooth kernel $K_L$; the flow intertwines the operators $Q+\hbar\Delta_\eps$ and $Q+\hbar\Delta_L$, equation \eqref{eq:QMEflow}.}\label{fig:scales}
+\end{figure}
+
+\subsection{Parametrices and the locality axiom}\label{sec:parametrix}
+The same notion has an equivalent formulation \cite[\S7.2]{CG2} in which scales are replaced by parametrices. We use it only where supports matter (Proposition~\ref{prop:local}). A \emph{parametrix} is a symmetric distributional section $\Phi$ of $E\boxtimes E$ on $\RR^4\times\RR^4$, of degree $1$ and with proper support, such that $(D\otimes1)\Phi-K_{\mathrm{Id}}$ is smooth. Its propagator, kernel and BV Laplacian are
+\[
+P(\Phi)=\tfrac12\big(\QGF\otimes1+1\otimes\QGF\big)\Phi,\qquad K_\Phi=K_{\mathrm{Id}}-QP(\Phi)\ \ \text{(smooth)},\qquad \Delta_\Phi=\dP{K_\Phi}.
+\]
+\begin{definition}[\cite{CG2}, Definition 7.2.9.1]\label{def:theoryPhi}
+A theory in parametrix form is a family $I[\Phi]\in\sO(\sE)[[\hbar]]$, one for each parametrix, of functionals with smooth first derivative and proper support, such that $I[\Phi]=W(P(\Phi)-P(\Psi),I[\Psi])$ for all $\Phi,\Psi$; $(Q+\hbar\Delta_\Phi)e^{I[\Phi]/\hbar}=0$; and the \emph{locality axiom} holds: the component $I_{i,k}[\Phi]$ of order $\hbar^i$ and arity $k$ is supported on the $k$-tuples of points lying pairwise in $\Supp(\Phi)^{3i+k}$, the $(3i+k)$-fold composite of the relation $\Supp(\Phi)\subset\RR^4\times\RR^4$.
+\end{definition}
+As remarked in \cite{CG2}, any bound of the form $\Supp(\Phi)^{c(i,k)}$ defines the same notion: what matters is that the support of $I_{i,k}[\Phi]$ shrinks to the small diagonal as $\Supp(\Phi)$ shrinks to the diagonal. The heat kernel gives the parametrix $\Phi_L=\int_0^LK_t\,dt$ (without proper support), for which $P(\Phi_L)=P(0,L)$ and $K_{\Phi_L}=K_L$, and the two formulations are related by $I[L]=W(P(0,L)-P(\Phi),I[\Phi])$; their equivalence, under which the asymptotic locality of Definition~\ref{def:theory} becomes the locality axiom, is part of the cited foundations \cite{Costello}, \cite[\S7.2]{CG2}.
+
+A \emph{scalar parametrix} is one of the form $\Phi=\varphi(x-y)\,K_0$ with $D\varphi=\delta^{(4)}-k$ and $k$ smooth with compact support. Then $P(\Phi)=(\QGF\otimes1)\,\varphi K_0$ and $K_\Phi=k\,K_0$. All explicit formulas of this paper are written for the heat kernel, $k=$ the Gaussian $K_L$; they hold for every scalar parametrix with $e^{-LD}$ replaced by convolution with $k$.

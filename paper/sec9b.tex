@@ -1,0 +1,103 @@
+\subsection{Direct computations in the physical theory}\label{sec:direct}
+Theorem~\ref{thm:physoneloop} obtains $s_1^{\mathrm{phys}}$ through the transfer. We have also computed it directly, in the physical theory with all component fields and the cutoff: first for the Konishi operator in a background vector multiplet, where the answer can be written in closed form, then for every entry of the table with a dynamical gauge multiplet.
+
+\paragraph{The one-loop defect.} Let $O$ be a local operator that is closed at the classical level, coupled to a source $\eta$ of the opposite parity. The bare functional $I+\eta\,O$ solves the classical master equation, but inside a loop the brackets $\{I,\eta O\}_\eps$ and $\tfrac12\{I,I\}_\eps$ differ from their values at $\eps=0$. The $\eta$-linear part of the resulting one-loop failure of the quantum master equation, with two external legs $B$ and $C$, is a sum of triangles with the three vertices $\eta O$, $I_B$, $I_C$,
+\begin{equation}\label{eq:defect}
+\Theta=\int\!\frac{d^4q}{(2\pi)^4}\sum_{(X,Y,Z)\ \mathrm{cyclic}}N_{XYZ}(q)\,\big(e^{-\eps q^2}-1\big)\int_\eps^L\!e^{-t(q+p_X)^2}dt\int_\eps^L\!e^{-t'(q+p_X+p_Y)^2}dt' ,
+\end{equation}
+one term for each position of the \emph{marked edge} carrying $e^{-\eps q^2}-1$, the other two edges carrying propagators. An ordering and its reverse are the same graphs with the loop momentum reversed, so the sum is over the three cyclic orderings only. For an odd source, $\Theta=-\eta\,s_1O$. In Euclidean BV-pAQFT (\S\ref{sec:paqft}), $\Theta$ is the $\eps\to0$ source-linear anomaly of the master Ward identity (Proposition~\ref{prop:amwi_op}) for Bogoliubov's bare composite field $O_R$ ($Z_\eps=\mathrm{id}$ at one loop since $\Theta$ is ultraviolet finite); modifying the operator renormalization by a finite Stückelberg--Petermann map $dZ_I=\mathrm{id}+\hbar\,Z_1\in\mathcal R$ shifts $s_1O$ by $(s\circ Z_1-Z_1\circ s)O$, which reduces to $s(Z_1O)$ on $s$-closed operators.
+
+\paragraph{The Konishi operator.} The setting is a chiral multiplet of unit charge in a background abelian vector multiplet $(c,V_\mu,\lambda,\lamb,D)$, twisted by $\xi_0$, in the gauge of Proposition~\ref{prop:gauge}. The cubic couplings are solved from the master equation, which has a one-dimensional solution space. The operator
+\[
+O=\phib\,(\psi_1+\Fb^+)
+\]
+is closed, and it is exactly what the background gaugino multiplies: $I\ni-i\,\lambda_2\,O$. So the Konishi operator is the operator sourced by the gaugino of a flavour vector multiplet, and since $\iota^*\lambda_2\propto A^{0,2}$ the computation below is the component $(A^{0,2};c,c)$ of the anomaly cocycle whose component $(c;A^{0,1},A^{0,1})$ is the chiral anomaly. The operator $s_1O$ has twisted degree two and weight four, and the only background fields of degree one are $c$ and $\lamb$: the two external legs are ghosts or gauginos.
+
+\begin{proposition}[direct computation of the Konishi anomaly]\label{prop:konishi}
+In the limit $\eps/L\to0$ the bilinear part of $s_1O$ is local, with no logarithm and no regulator-dependent constant, and
+\begin{equation}\label{eq:directresult}
+s_1\big(\phib\,\psi_1\big)=-\frac{i}{16\pi^2}\,\partial_ac\;\lamb_{\dot a}
+=\frac1{8\pi^2}\,\epsilon^{\dot\alpha\dot\beta}\lamb_{\dot\alpha}\lamb_{\dot\beta}+s\Big[\frac{i}{16\pi^2}\,\mathcal V_a\lamb_{\dot a}\Big],
+\end{equation}
+where $\mathcal V_1=i(V_3+iV_4)$ and $\mathcal V_2=i(V_1-iV_2)$ are the holomorphic components of the gauge field,
+\begin{equation}\label{eq:QW}
+s\,\mathcal V_1=-\partial_1c-2i\,\lamb_{\dot2},\qquad s\,\mathcal V_2=-\partial_2c+2i\,\lamb_{\dot1},
+\end{equation}
+and the ghost is normalized by $s\,c=c^2$. For matter in a representation $\cR$ with gauge coupling $g$ both expressions are multiplied by $g^2$ and traced over $\cR$. The class of $s_1(\phib^I\psi_{1I})$ is therefore \eqref{eq:konishiphys}, with the same sign.
+\end{proposition}
+\begin{proof}[Computation]
+The numerators $N$ are exact polynomials in the loop and external momenta, obtained by Wick contraction (\script{stage11/konishi\_direct.py}). Only graphs with one ghost leg and one gaugino leg occur (Figure~\ref{fig:konishi}): the operator, the Yukawa vertex $\phi\,\lamb\,\psib$, and a BRST vertex $\psi^+c\,\psi$ attached through the marked edge. A graph with two gaugino legs would need a contraction of $\psib$ with $\phi$; there is none with two ghost legs; and the term $\phib\,\Fb^+$ of $O$ does not contribute. The local part reduces to three integrals $\int_1^\infty\!\!\int_1^\infty u^iv^j[(1+u+v)^{-n}-(u+v)^{-n}]\,du\,dv$ with $i+j=n-2$, which converge, so there is no $\log(\eps/L)$; each ordering is rational (\script{integrate\_direct.py}). The result is the first expression in \eqref{eq:directresult}. The second equality follows from \eqref{eq:QW}, $s\,\lamb=0$ and $\partial_ac\,\lamb_{\dot a}=-s(\mathcal V_a\lamb_{\dot a})+2i\,\epsilon^{\dot\alpha\dot\beta}\lamb_{\dot\alpha}\lamb_{\dot\beta}$; the resulting identity for $\Theta$, polarized on the two legs, was verified together with the sign conventions entering $\Theta=-\eta\,s_1O$ (\script{check\_class.py}).
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+\node[draw,rounded corners=2pt,minimum width=2.6cm,minimum height=0.7cm] (O) at (0,0) {$\eta\ \phib\,(\psi_1+\Fb^+)$};
+\node[circle,fill=black,inner sep=1.6pt] (Y) at (-1.6,2.2) {};
+\node[circle,fill=black,inner sep=1.6pt] (B) at (1.6,2.2) {};
+\draw (O.north west)--(Y) node[midway,left,font=\footnotesize] {$\phib\ \text{---}\ \phi$};
+\draw (Y)--(B) node[midway,above,font=\footnotesize] {$\psib\ \text{---}\ \psi$};
+\draw[very thick,dashed] (B)--(O.north east) node[midway,right,font=\footnotesize] {$\psi^+\ \text{---}\ \psi_1$};
+\draw (Y)--(-2.7,3.1) node[above] {$\lamb$};
+\draw (B)--(2.7,3.1) node[above] {$c$};
+\node[font=\footnotesize,left] at (-1.75,2.2) {Yukawa};
+\node[font=\footnotesize,right] at (1.75,2.2) {BRST};
+\node[align=left,text width=6.6cm,font=\footnotesize] at (8.2,1.4) {Solid edges: propagators $\int_\eps^Le^{-tk^2}dt$ times the numerator of the gauge $\QGF$.\\[3pt] Dashed edge: the marked edge $e^{-\eps k^2}-1$, pairing a field with its antifield.\\[3pt] The same wheel on the holomorphic side has two ghost legs.};
+\end{tikzpicture}
+\caption{The graph that gives the Konishi anomaly in the physical theory: the operator, the Yukawa vertex and a BRST vertex, with one ghost and one gaugino leg. The marked edge takes each of the three positions.}\label{fig:konishi}
+\end{figure}
+
+\paragraph{Reading.} Because the heat-kernel cutoff breaks gauge covariance, the bare composite operator acquires a non-covariant defect in the master Ward identity; the finite Stückelberg--Petermann operator renormalization $dZ_I^{(1)}(O)=-\frac{i}{16\pi^2}\mathcal V_a\lamb_{\dot a}$ restores gauge invariance on Bogoliubov's interacting field and turns its one-loop supercharge into the gauge-invariant gaugino bilinear. The same wheel on the holomorphic side (vertices restricted to $\Ehol$, gauge $\dbar^*$, same program) has two ghost legs instead, and the terms $\phib\psi_1$ and $\phib\Fb^+$ of $O$ contribute one half each. After restriction to holomorphic backgrounds, $\lamb_{\dot1}\mapsto-\tfrac i2\partial_2c$ and $\lamb_{\dot2}\mapsto\tfrac i2\partial_1c$, the three values of the defect, polarized on the legs $B$, $C$,
+\[
+\text{physical, direct}\;=\;\text{holomorphic, direct}\;=\;\text{transfer, \eqref{eq:konishiphys}}\;=\;\frac1{16\pi^2}\,\eta\;\epsilon^{ij}\,\partial_ic_B\,\partial_jc_C ,
+\]
+agree. This is Proposition~\ref{prop:paqft_allloop} at one loop on an operator, with different graphs on the two sides, and an independent check of the prefactor of Theorem~\ref{thm:oneloop} and of the signs and factors of Table~\ref{tab:dict}.
+
+\paragraph{All entries, with a dynamical gauge multiplet.} The full physical theory is now super Yang--Mills theory with one adjoint chiral multiplet and cubic superpotentials $W$, $\Wb$, with matrix-valued fields, twisted by $\xi_0$, in the gauge of Proposition~\ref{prop:gauge}. There are forty field components per momentum mode: $V_\mu$, $\lambda$, $\lamb$, $D$, $c$, $c'$, $B'$, $\phi$, $\psi$, $F$, $\phib$, $\psib$, $\Fb$ and their antifields. The $28$ cubic coefficients are solved from the master equation, and a colour-ordered cubic vertex in the gauge-fixed frame has $468$ terms. For letters $X,Y$ put $O=p^*(Y)\,R\,p^*(X)$, with the closed representatives of Table~\ref{tab:dict}, antifields included, and a spectator $R$ that fixes the colour ordering. Write $h_a$ and $(\iota p)_a$ for $h$ and $\iota p$ acting on the $a$-th external leg, and
+\[
+h^{(2)}=\tfrac12\big(h_1+h_2+(\iota p)_1h_2+h_1(\iota p)_2\big),\qquad [Q+\delta,\,h^{(2)}]=1-(\iota p)_1(\iota p)_2 ,
+\]
+for the contracting homotopy on two legs.
+
+\begin{proposition}[all entries, directly]\label{prop:allentries}
+For each of the sixteen ordered pairs of letters, and for letters carrying up to two holomorphic derivatives:
+\begin{enumerate}
+\item At two external legs the one-loop supercharge on the bare operator $O$ is the sum \eqref{eq:defect} of the triangles through $O$ and two cubic vertices, with every field in the loop. Bubbles with a quartic vertex do not occur; the defect with a single external leg vanishes identically; there is no term of order $1/\eps$ and no logarithm of $\eps/L$.
+\item The result $\Theta$ satisfies the Ward identity $(Q+\delta)\Theta=0$ exactly, separately for its rational part and for the part multiplying the regulator constant $\log\tfrac32$.
+\item Its class, obtained by applying $\iota^*$ to the external legs at external momenta with $\bar k=0$, is $n\cdot\tfrac12\epsilon^{ij}p'_ip''_j$ on pairs of letters, with the constants $n$ of the holomorphic computation; with derivatives on the letters it is $n\,\epsilon^{ij}p'_ip''_j$ times the integral over the segment of \eqref{eq:Q1}. The part multiplying $\log\tfrac32$ has no class. Converted with Table~\ref{tab:dict}, the sixteen results are the table of Theorem~\ref{thm:physoneloop}, with $\lambda$ read from the classical $s\,\psi_1$.
+\item $\Theta=(\iota p)_1(\iota p)_2\,\Theta+(Q+\delta)\big(h^{(2)}\Theta\big)$: the finite Stückelberg--Petermann operator-mixing counterterm of $O$ that removes all $\log\tfrac32$ regulator terms and antifield legs to align Bogoliubov's physical interacting field with the transferred representative is $h^{(2)}\Theta$.
+\item The one-loop terms produced by the non-linear completions of the letters, $p_\infty^*=p^*-h^{(2)}s^{(2)}p^*+\dots$ and $\iota_\infty^*=\iota^*-(\iota^*\otimes\iota^*)\,s^{(2)}h+\dots$, where $s^{(2)}$ is the part of $s$ quadratic in the fields, vanish identically at two external legs. Switching on the chiral superpotential $W$ changes no class.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[Computation]
+Loop and external momenta are symbolic. The marked edge is evaluated as a bracket and each propagator as a bracket with $\QGF$ applied to one side, which is the operator $\dP P$ on products of two factors with one leg each on the edge (checked against the definition). For a numerator monomial the scale-invariant part of the Gaussian integral pairs $2m$ contracted momenta with the $m$-th order of the exponential; its parameter integrals are $\int_1^\infty\!\!\int_1^\infty t^iu^j[(1+t+u)^{-m}-(t+u)^{-m}]$ with $i+j=m-2$ and $\int_1^\infty\!\!\int_1^\infty t^iu^j(1+t+u)^{-m}$ with $i+j\le m-3$, which converge and have closed forms, rational combinations of $1$ and $\log\tfrac32$ (\script{stage12/integrals.py}; confirmed numerically). Item~4 is the identity $[Q+\delta,h^{(2)}]=1-(\iota p)_1(\iota p)_2$ applied to the closed $\Theta$. Programs: \script{entries.py} in the modes \script{class}, \script{raw}, \script{deriv}, and \script{compare.py}.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lccccc}
+\toprule
+pair of letters & components of $\Theta$ & with antifield leg & with $\log\tfrac32$ & terms & components of $h^{(2)}\Theta$\\
+\midrule
+$c\,\Fzz$, $\Fzz c$ & 7 & 0 & 7 & 16 & $8+12$\\
+$\phib\,\Fzz$, $\Fzz\phib$ & 6 & 0 & 6 & 24 & $8+8$\\
+$\phib\,\psi_1$, $\psi_1\,\phib$ & 4 & 0 & 4 & 8 & $8+8$\\
+$\Fzz\psi_1$, $\psi_1\Fzz$ & 13 & 6 & 10 & 72 & $16+16$\\
+$\psi_1\,\psi_1$ & 6 & 0 & 4 & 32 & $8+8$\\
+$\Fzz\Fzz$ & 34 & 8 & 30 & 496 & $24+24$\\
+\bottomrule
+\end{tabular}
+\caption{Size of the physical answer before reduction. External legs $c,\lamb,\phib,\psi_1,V_\mu$ and the antifields $\lambda_2^+,\Fb^+$ occur, and most components depend on the regulator through $\log\tfrac32$. The last column counts the components of the finite Stückelberg--Petermann operator counterterm $h^{(2)}\Theta$, rational part plus $\log\tfrac32$ part. The cohomology class has between one and four terms.}\label{tab:sizes}
+\end{table}
+
+\begin{proposition}[invariance under $\mathcal R$]\label{prop:scheme}
+The bilinear symbol of $s_1$ on pairs of letters, modulo $s$-exact terms, is invariant under the Stückelberg--Petermann renormalization group $\mathcal R$: it is independent of the renormalization scheme, of finite counterterms of the action (in the class of Corollary~\ref{cor:exact}), and of finite renormalizations and mixings $dZ_I$ of the composite operators.
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{prop:amwi_op}(2), a finite operator-mixing map $dZ_I=\mathrm{id}+\hbar\,Z_1$ (operator mixing and regulator-dependent constants included) and scheme-preserving action counterterms change $s_1$ by $[s,Z_1]$. First, the divergent counterterms $Z_\eps(I+J\,O)$ cancel out of the class: the one-loop defect of the bare operator is already finite (Proposition~\ref{prop:allentries}(1)), so singular counterterm contributions cancel among themselves up to exact terms. Second, the part $[Q+\delta,Z_1]$ of the change is exact on closed operators. Third, a term $[s^{(2)},Z'_1]$ with $Z'_1$ mixing a pair of letters into a single field would alter the bilinear symbol; however, no single field carries the weight, twisted degree and $U(2)$ quantum numbers of a pair of letters, and the defect with a single external leg vanishes (Proposition~\ref{prop:allentries}(1)).
+\end{proof}
+So one table exists although the physical computation depends on many choices, and it is what both computations give.
+
+\paragraph{Normalization.} The prefactor $1/16\pi^2$ is tied to the textbook chiral anomaly in two further ways. (i) The anomaly of a charged chiral multiplet in a background vector multiplet, computed with all physical fields by \eqref{eq:defect} with three background legs (\script{stage6}), needs four families of graphs and regulator constants $\log\tfrac32$ that cancel only in the sum. Restricted to holomorphic backgrounds and polarized on the two gauge legs it is $4X/16\pi^2$, with $X=\epsilon^{ij}\epsilon^{kl}\,c\,\partial_iA^B_{k}\,\partial_jA^C_{l}$, exactly the value of the holomorphic wheel. Its part with legs $(c,V,V)$ is one third of it and is the polarization of $\frac1{24\pi^2}\epsilon^{\mu\nu\rho\sigma}c\,\partial_\mu V_\nu\partial_\rho V_\sigma$, the standard consistent anomaly of a Weyl fermion. (ii) The wheel with three interaction vertices and legs $(c,A^{0,1},A^{0,1})$, evaluated by the method of the proof of Theorem~\ref{thm:oneloop} and resolved by the species in the loop (\script{stage11/anomaly\_species.py}), gives $\mp\frac1{32\pi^2}\epsilon^{kl}\epsilon^{ij}\,c\,\partial_iA^B_k\,\partial_jA^C_l$ for one flavour and one orientation, one third of it from each placement of the heat kernel, with no logarithm; the gauge multiplet contributes zero. This is the non-zero coefficient used in Lemma~\ref{lem:direct}.
+
+\paragraph{What is not checked directly.} Gauge algebras other than matrix algebras and matter other than one adjoint multiplet, for which the kinematic coefficients are the same and the colour factors are those of Theorem~\ref{thm:oneloop}; the non-planar part, which is the same triangle with another colour factor; letters with three or more derivatives; the terms of $s_1O$ with three or more external legs, which complete the bilinear terms covariantly; and the second correction $s_2$.

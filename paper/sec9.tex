@@ -1,0 +1,81 @@
+\section{The one-loop supercharge of the physical theory}\label{sec:physoneloop}
+
+\subsection{The dictionary between letters}\label{sec:dictionary}
+On linear functionals the transfer $\iota_\infty^*$ reduces to $\iota^*$, the restriction of a coordinate function on $\sE$ to $\Ehol$, and its homotopy inverse is $p^*$, the pullback along $p$. Since $p$ is a cochain map, $p^*$ sends a coordinate of $\Ehol$ to a combination of physical fields and antifields that is closed for $Q+\delta$: the images of the letters are closed at the free level. Table~\ref{tab:dict} lists them, computed symbolically from the twisted complexes (\script{stage10/dictionary.py}).
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llll}
+\toprule
+holomorphic letter & $\iota^*$ of a physical field & closed representative $p^*$ & on shell\\
+\midrule
+$c$ & $\iota^*c$ & $c$ & $c$\\
+$\gamma$ & $\iota^*\phib$ & $\phib$ & $\phib$\\
+$\beta$ & $-2\,\iota^*\psi_1=-2\,\iota^*\Fb^+$ & $-(\psi_1+\Fb^+)$ & $-\psi_1$\\
+$b$ & $-i\,\iota^*\lambda_2^+$ & $-i\,(\lambda_2^++\Fzz)$ & $-i\,\Fzz$\\
+$\partial_1c,\ \partial_2c$ & $-2i\,\iota^*\lamb_{\dot2},\ \ 2i\,\iota^*\lamb_{\dot1}$ & & $-2i\,\lamb_{\dot2},\ \ 2i\,\lamb_{\dot1}$\\
+\bottomrule
+\end{tabular}
+\caption{The dictionary. $\Fzz=\tfrac12\big[\partial_1(V_1-iV_2)-\partial_2(V_3+iV_4)\big]$ is the linearized $(2,0)$ component of the field strength. The ghost is normalized by $s\,c=c^2$. Other fields that enter the cohomology are $\iota^*\lambda_2\propto A^{0,2}$, $\iota^*V_\mu$, and $\iota^*D=\iota^*\lambda_1^+\propto\partial^*\!A^{0,1}$; the fields $\phi,\psi_2,F,\lambda_1,c',B'$ restrict to zero.}\label{tab:dict}
+\end{table}
+
+Three points deserve comment.
+\begin{itemize}
+\item \emph{Antifields.} The closed representative of $\beta$ is $\psi_1+\Fb^+$ up to normalization: $\psi_1$ alone is not closed off shell, because $(Q+\delta)\psi_1=-F$, while $F=(Q+\delta)\Fb^+$ up to the superpotential term. Likewise $b$ is represented by $\lambda_2^++\Fzz$: the antifield of the gaugino completes the field strength. An on-shell statement about a physical operator is a statement about the class of any such completion; in the last column the antifields are dropped. The on-shell letter $\psi_1$ corresponds to twice the class $\iota^*\psi_1$.
+\item \emph{The gaugino.} $\iota^*\lamb_{\dot\alpha}$ is a holomorphic derivative of the ghost: $\lamb$ and $\partial c$ differ by the differential of the holomorphic components of the gauge field, see \eqref{eq:QW} below. On gauge-invariant operators this replaces every $\partial_ic$ by a gaugino and every $\partial_i$ by a covariant derivative, modulo exact terms.
+\item \emph{The antibracket.} As on the holomorphic side, the antibracket of the physical letters is not the BV bracket of the fields but is induced by it: if $\gamma^{0,2}$ denotes the top component of the field whose lowest component is $\gamma$, then $\{\gamma,\beta\}$ is the BV bracket of $p^*\gamma^{0,2}$ and $p^*\beta$. Computed in the physical complexes, with the ghost normalized by $s\,c=c^2$,
+\[
+\{\iota^*\phib,\ \iota^*\psi_1\}=-\tfrac12,\qquad \{c,\ \iota^*\lambda_2^+\}=i .
+\]
+This fixes the normalizations of Table~\ref{tab:dict}; for the on-shell letters, $\{\phib,\psi_1\}=-1$ and $\{c,\Fzz\}=i$.
+\end{itemize}
+
+\subsection{The theorem}
+\begin{theorem}[one-loop supercharge of the physical theory]\label{thm:physoneloop}
+Let $I$ be a quantization of the physical theory twisted by $\xi_0$, with semisimple $\fg$ and $\tr_\cR(x^3)=0$, in the class of Corollary~\ref{cor:exact}. On the classical cohomology of local operators the one-loop correction to the supercharge is
+\[
+s_1^{\mathrm{phys}}=p^*\circ s_1\circ\iota^*\qquad\text{on letters},
+\]
+with $s_1$ given by Theorem~\ref{thm:oneloop}. Explicitly: on the on-shell letters $c^A$, $\phib^I$, $\psi_{1I}$, $\Fzz_A$ and their holomorphic derivatives, $s_1^{\mathrm{phys}}$ is given by formula \eqref{eq:Q1} with the antibracket
+\begin{equation}\label{eq:physbracket}
+\{c^A,\Fzz_B\}=i\,\delta^A_B,\qquad\{\phib^I,\psi_{1J}\}=-\delta^I_J ,
+\end{equation}
+and with $s$ the classical action of the supercharge on these letters,
+\[
+s\,c=\tfrac12[c,c],\qquad s\,\phib=c\cdot\phib,\qquad s\,\psi_1=c\cdot\psi_1-\frac{\partial\Wb}{\partial\phib},\qquad s\,\Fzz=[c,\Fzz]-i\,\mu(\phib,\psi_1).
+\]
+For matrix-valued fields, with $\Wb=\tfrac\lambda3\tr\phib^3$ normalized by $s\,\psi_1=[c,\psi_1]-\lambda\,\phib^2$, the rules of Corollary~\ref{cor:rules} become
+\begin{center}
+\begin{tabular}{ll@{\qquad}ll}
+\toprule
+$XY$ & $E_1E_2$ & $XY$ & $E_1E_2$\\
+\midrule
+$\phib\,\psi_1$, $\ \psi_1\,\phib$ & $-\,c\,c$ & $\Fzz\,\Fzz$ & $-i\,c\,\Fzz+i\,\Fzz c-\phib\,\psi_1+\psi_1\,\phib$\\
+$c\,\Fzz$, $\ \Fzz c$ & $-i\,c\,c$ & $\Fzz\psi_1$, $\ \psi_1\Fzz$ & $-i\,(c\,\psi_1+\psi_1\,c)+i\lambda\,\phib\,\phib$\\
+$\phib\,\Fzz$, $\ \Fzz\phib$ & $-i\,c\,\phib+i\,\phib\,c$ & $\psi_1\,\psi_1$ & $\lambda\,(-c\,\phib+\phib\,c)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+with the same prefactor $N/16\pi^2$ and the same integral over the segment.
+\end{theorem}
+\begin{proof}
+Proposition~\ref{prop:paqft_allloop} at $n=1$ identifies $d_1^{\mathrm{phys}}$ with $(\iota_\infty^*)^{-1}\circ d_1^{\mathrm{hol}}(\Wb)\circ\iota_\infty^*$, where on letters $\iota_\infty^*$ reduces to $\iota^*$ with homotopy inverse $p^*$, and $d_1^{\mathrm{hol}}(\Wb)$ is induced by $s_1$ of Theorem~\ref{thm:oneloop}. Formula \eqref{eq:Q1} is covariant under linear changes of the letters when the antibracket and $s$ are transformed along. Inserting Table~\ref{tab:dict}, that is $\gamma=\phib$, $\beta=-\psi_1$, $b=-i\,\Fzz$, gives \eqref{eq:physbracket}, the stated differential, and the table (\script{stage14/check\_bracket\_form.py}).
+\end{proof}
+
+\begin{remark}
+A shift $\Wb\mapsto\Wb+\hbar\,\Wb_1$ changes the differential at order $\hbar$ by the bracket with $\Wb_1$, a term of the form of $s$ with another superpotential. So when $\Marg/\ff\cdot\Wb\ne0$, $s_1^{\mathrm{phys}}$ is determined up to such a term, which is fixed by the renormalization conditions on the antichiral couplings. In the class of Corollary~\ref{cor:exact} there is no such freedom.
+\end{remark}
+
+\subsection{The Konishi anomaly and other examples}
+For matter in a representation $\cR$, \eqref{eq:konishi} and Table~\ref{tab:dict} give, with the gauge coupling $g$ restored,
+\begin{equation}\label{eq:konishiphys}
+s_1\big(\phib^I\psi_{1I}\big)=-\frac1{32\pi^2}\,\epsilon^{ij}\tr_\cR(\partial_ic\,\partial_jc)\ \simeq\ \frac{g^2}{8\pi^2}\,\epsilon^{\dot\alpha\dot\beta}\tr_\cR\big(\lamb_{\dot\alpha}\lamb_{\dot\beta}\big),
+\qquad s\big(\phib^I\psi_{1I}\big)=-\phib^I\frac{\partial\Wb}{\partial\phib^I} ,
+\end{equation}
+where $\simeq$ is equality of classes. This is the Konishi anomaly \cite{Konishi}: the supercharge maps the fermionic component of the Konishi multiplet to the superpotential term plus the gaugino bilinear, here with coefficient $g^2/8\pi^2$ in the conventions of Appendix~\ref{app:conv} (Euclidean signature, gauge fields rescaled by $g$). It is confirmed by a direct computation in the physical theory in Proposition~\ref{prop:konishi}, and its normalization is fixed relative to the standard chiral anomaly; we have not matched it against a superspace convention.
+
+For the gauge multiplet the rule for $\Fzz\Fzz$ gives
+\[
+s_1\tr\big(\Fzz\Fzz\big)\ \propto\ \epsilon^{ij}\Big[-i\tr\big(\partial_ic\,\partial_j\Fzz\big)+i\tr\big(\partial_i\Fzz\,\partial_jc\big)-\tr\big(\partial_i\phib\,\partial_j\psi_1\big)+\tr\big(\partial_i\psi_1\,\partial_j\phib\big)\Big],
+\]
+a gaugino contracted with a covariant derivative of the field strength, and a matter bilinear with two derivatives; and the rule $\psi_1\psi_1\mapsto\lambda(-c\,\phib+\phib\,c)$ shows that with a superpotential the square of the matter fermion acquires a gaugino term proportional to the third derivative of $\Wb$.

@@ -1,0 +1,134 @@
+\section{The deformation cohomology with matter}\label{sec:S}
+
+Theorem~\ref{thm:C} reduces the comparison to $H^0(\Def^{\rm adm}_{\rm hol})$. This section computes it.
+
+\subsection{Gradings and the marginal complex}
+Let $r_i\in(0,2)$ be the $R$-charge of the chiral multiplet $\Phi_i$, with $\Wb$ of charge $2$. The three additive gradings on the components of the holomorphic fields are
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+ & $A^{0,q}$ & $B^{2,p}$ & $\gamma_i^{0,q}$ & $\beta_i^{2,p}$\\
+\midrule
+twisted degree & $1-q$ & $-p$ & $r_i-q$ & $1-p-r_i$\\
+weight $w$ & $1$ & $2$ & $1+\tfrac{r_i}2$ & $2-\tfrac{r_i}2$\\
+$U(1)'$ charge & $q$ & $p-2$ & $q-r_i$ & $p-2+r_i$\\
+\bottomrule
+\end{tabular}
+\end{center}
+and a momentum has weight $1$, degree $0$ and charge $\pm1$ ($+$ for antiholomorphic $w$, $-$ for holomorphic $v$). A functional of degree $k$ is admissible if it has weight $4+k$, charge $0$, and is $SU(2)'$-invariant.
+
+\begin{lemma}[enumeration]\label{lem:enum}
+With $n_B,n_\beta,n_v$ the numbers of legs $B$, $\beta$ and of holomorphic derivatives, and $a_i=1+r_i/2$, an admissible functional of degree $k\in\{-1,0,1\}$ satisfies
+\[
+4n_B+n_\beta+2n_v+\sum_{\gamma\ \mathrm{legs}}a_i+\sum_{\beta\ \mathrm{legs}}(3-a_i)=4 .
+\]
+Hence in degree $-1$ the types are $BA$ and $\beta\gamma$; in degree $0$ they are $B\,\dbar A$, $BAA$, $(\partial^*\!A)^2$, $\beta\,\dbar\gamma$, $\beta A\gamma$ and $\gamma\gamma\gamma$, with $\beta$ and $\gamma$ of equal $R$-charge in the bilinear terms.
+\end{lemma}
+\begin{proof}
+Subtract the charge condition from the weight condition. Each term on the left is positive, $a_i\in(1,2)$, and $n_B=1$ excludes everything else.
+\end{proof}
+The enumeration was also done by machine for $r=\tfrac23,\tfrac12,\tfrac45$ (\script{stage9/check\_S.py}, Part 1).
+
+\subsection{The pure-gauge piece}
+\begin{lemma}[rigidity of the bracket]\label{lem:gauge}
+Let $\fg$ be a finite-dimensional complex Lie algebra, $Z=\operatorname{End}_\fg(\fg)$ its centroid, and $C_{\rm g}$ the complex of admissible functionals with one leg $B$ and no matter leg, with the differential induced by the bracket with $\int\langle B,\dbar A+\tfrac12[A,A]\rangle$. Then
+\[
+H^{-1}(C_{\rm g})\cong\{m\in Z:\ m\,[\fg,\fg]=0\},\qquad
+H^{0}(C_{\rm g})\cong Z^2(\fg,\fg)^{\fg}\big/\{m\circ[\ ,\ ]:\ m\in Z\},
+\]
+where $Z^2(\fg,\fg)$ is the space of Chevalley--Eilenberg two-cocycles of $\fg$ with values in the adjoint module. Both vanish if $\fg$ is semisimple.
+\end{lemma}
+\begin{proof}
+\emph{Vector fields.} Write $A=c+A_k\theta^k+a\,\theta^1\theta^2$ with $\theta^k=d\bar z^k$; $c$ and $a$ are odd, $A_k$ even. A functional with one leg $B$ is $F_X=\int\langle B,X(A)\rangle$ for a $\fg$-valued local expression $X$, a vector field on the space of $A$, and $\{F_X,F_Y\}=\pm F_{[X,Y]}$. The action is $F_Q$ with
+\[
+Qc=\tfrac12[c,c],\qquad QA_k=-\partial_{\bar k}c+[c,A_k],\qquad Qa=\epsilon^{kl}\partial_{\bar k}A_l+[c,a]+\tfrac12\epsilon^{kl}[A_k,A_l],
+\]
+where $[x,y]^a=f^a{}_{bc}x^by^c$ in this order for all parities; $Q^2=0$. So $C_{\rm g}$ is the complex of admissible vector fields with differential $[Q,\cdot]$.
+
+\emph{Enumeration.} By Lemma~\ref{lem:enum} and rigid invariance, the cochains of degree $-1$ are the even vector fields
+\[
+E_m:\quad c\mapsto m_0c,\qquad A_k\mapsto m_1A_k,\qquad a\mapsto m_2a,\qquad m_0,m_1,m_2\in Z,
+\]
+and those of degree $0$ are the odd vector fields
+\begin{align*}
+Xc&=\tfrac12T_{00}(c,c),\qquad XA_k=-K_0\,\partial_{\bar k}c+T_{01}(c,A_k),\\
+Xa&=K_1\,\epsilon^{kl}\partial_{\bar k}A_l+T_{02}(c,a)+\tfrac12\epsilon^{kl}T_{11}(A_k,A_l),
+\end{align*}
+with $K_0,K_1\in Z$, $T_{00},T_{11}\in\operatorname{Hom}_\fg(\Lambda^2\fg,\fg)$ and $T_{01},T_{02}\in\operatorname{Hom}_\fg(\fg\otimes\fg,\fg)$: the weight leaves room for one $\dbar$ or for two fields, the $U(2)'$-invariant contractions of the form indices are the ones written, and $\epsilon^{kl}T(A_k,A_l)$ and $T(c,c)$ see only the antisymmetric part of $T$. No assumption on $\fg$ has been made.
+
+\emph{The image.} Elements of $Z$ commute with all $\operatorname{ad}_x$, so $m[x,y]=[mx,y]=[x,my]$. A direct computation shows that $[Q,E_m]$ is the vector field $X$ with
+\[
+K_0=m_1-m_0,\qquad K_1=m_2-m_1,\qquad T_{00}=T_{01}=T_{02}=-m_0[\ ,\ ],\qquad T_{11}=(m_2-2m_1)[\ ,\ ].
+\]
+Hence $[Q,E_m]=0$ if and only if $m_0=m_1=m_2$ and $m_0[\ ,\ ]=0$, which is the statement on $H^{-1}$.
+
+\emph{The kernel.} Compute $[Q,X]=QX+XQ$ on $c$, $A_k$, $a$, with $Q$ and $X$ prolonged to derivatives. The terms containing one derivative are, on $A_k$ and on $a$,
+\begin{align*}
+&T_{01}(c,\partial_{\bar k}c)-T_{00}(\partial_{\bar k}c,c)\qquad\text{and}\\
+&\epsilon^{kl}\Big((K_1-K_0)[\partial_{\bar k}c,A_l]+T_{01}(\partial_{\bar k}c,A_l)-T_{11}(\partial_{\bar k}c,A_l)\Big)
++\epsilon^{kl}\Big(T_{01}(c,\partial_{\bar k}A_l)-T_{02}(c,\partial_{\bar k}A_l)\Big);
+\end{align*}
+the terms with $K_0$ on $A_k$ cancel because $[\partial c,c]=[c,\partial c]$ for odd elements, and second derivatives of $c$ drop out against $\epsilon^{kl}$. The fields and their first derivatives are independent variables, so these expressions vanish if and only if, as bilinear maps on $\fg$,
+\[
+T_{01}=T_{02}=T_{00}=:t,\qquad T_{11}=t+(K_1-K_0)[\ ,\ ].
+\]
+Given this, $X$ is the sum of its part with derivatives, of the quadratic vector field $\tfrac12t(A,A)$ of the superfield $A$, and of $\tfrac12(K_1-K_0)\epsilon^{kl}[A_k,A_l]\,\partial/\partial a$. The terms of $[Q,X]$ without derivatives are then the commutator of $\tfrac12[A,A]$ with $\tfrac12t(A,A)$, which is the Chevalley--Eilenberg coboundary $\delta t$ evaluated on $A$ in $\fg\otimes\Lambda(\theta)$ and vanishes if and only if $\delta t=0$ (its component on $c$ alone is $\delta t(c,c,c)$, which determines $\delta t$), plus $(K_1-K_0)\big(\epsilon^{kl}[[c,A_k],A_l]-\tfrac12\epsilon^{kl}[c,[A_k,A_l]]\big)=0$ by the Jacobi identity. So the closed elements are parametrized by $(K_0,K_1,t)\in Z\times Z\times Z^2(\fg,\fg)^\fg$, and the image is $\{(m_1-m_0,\,m_2-m_1,\,-m_0[\ ,\ ])\}$: the statement on $H^0$.
+
+\emph{Semisimple $\fg$.} Then $[\fg,\fg]=\fg$, so $H^{-1}=0$. By Whitehead's second lemma \cite[\S7.8]{Weibel} $H^2(\fg,\fg)=0$, so an invariant cocycle $t$ is a coboundary $\delta u$, $u\in\operatorname{Hom}(\fg,\fg)$; $\delta$ is $\fg$-equivariant and $\fg$-modules are completely reducible, so $u$ can be taken invariant, $u\in Z$, and then $\delta u=u\circ[\ ,\ ]$. Hence $H^0=0$.
+\end{proof}
+The lemma says that the pure-gauge part of the comparison is controlled by deformations of the Lie bracket, and semisimple Lie algebras are rigid. The whole computation was repeated by machine from structure constants alone, the invariant maps being found by linear algebra and not assumed, for $\mathfrak{sl}_2$, $\mathfrak{sl}_2\oplus\mathfrak{sl}_2$, $\mathfrak{sl}_3$ (where $\operatorname{Hom}_\fg(\fg\otimes\fg,\fg)$ contains the symmetric invariant) and $\mathfrak{so}_5$: in each case $\dim\ker=2\dim Z+\dim Z^2(\fg,\fg)^\fg$ and $H^{-1}=H^0=0$; for the reductive algebra $\mathfrak{sl}_2\oplus\mathfrak u_1$ one finds $H^{-1}$ of dimension one, as the lemma predicts (\script{stage13/check\_gauge\_piece.py}).
+
+\subsection{The theorem}
+Let $\ff=\operatorname{End}_\fg(\cR)^{R}$ be the complexified flavour algebra commuting with the $R$-charge, and $\mathrm{Marg}$ the space of $\fg$-invariant cubic polynomials on $\cR^\vee$ of $R$-charge $2$, the marginal antichiral superpotentials. $\ff$ acts on $\mathrm{Marg}$.
+
+\begin{theorem}[deformation cohomology]\label{thm:S}
+Let $\fg$ be semisimple and $r_i\in(0,2)$. Then
+\[
+H^{-1}(\Def^{\rm adm}_{\rm hol})\cong\{m\in\ff:\ m\cdot\Wb=0\},\qquad
+H^{0}(\Def^{\rm adm}_{\rm hol})\cong\mathrm{Marg}\big/\,\ff\cdot\Wb .
+\]
+In particular every class in $H^0$ is a marginal deformation of the antichiral superpotential. If a compact flavour group $F$ preserving $\Wb$ is imposed, $H^0=(\mathrm{Marg}/\ff\cdot\Wb)^F$.
+\end{theorem}
+\begin{proof}
+The differential $\delta=\{S_{\rm hol},\cdot\}$ does not increase $n_B$, and at $n_B=0$ it does not increase $n_\beta$; the only term lowering $n_\beta$ is $\{\Wb,\cdot\}$. By Lemma~\ref{lem:enum} the complex in degrees $-1,0$ has three graded pieces.
+
+\emph{(a) $n_B=1$: pure gauge.} This piece is the complex $C_{\rm g}$ of Lemma~\ref{lem:gauge}, so $H^{-1}=H^0=0$ for semisimple $\fg$. The machine computations for matrix-valued fields (Stage~5, and the first row of Table~\ref{tab:S}: $\delta$ injective on the three generators $\int B^{2,p}A^{0,2-p}$, kernel of dimension three on the nine functionals of degree zero) are instances of it.
+
+\emph{(b) $n_B=0$, $n_\beta=1$: bilinears $\int\langle\beta,\Phi\gamma\rangle$}, with $\Phi=m$ in degree $-1$ and $\Phi=k\,\dbar+t(A)$ in degree $0$; here $m,k$ are flavour matrices and $t\in\operatorname{Hom}_\fg(\fg\otimes\cR,\cR)$, all allowed to depend on the form degree. The closed elements of degree $-1$ are the $N_m=\int\langle\beta,m\gamma\rangle$ with $m\in\ff$ independent of the form degree. In degree $0$, the terms with two ghosts require $t(c)\rho(c)+\rho(c)t(c)=t(c^2)$ for the components $t$ multiplying the ghost; for an intertwiner the left side is $2t(c^2)$, so $t$ vanishes on $[\fg,\fg]=\fg$. The terms with $\dbar c$ and $\dbar A^{0,1}$ then express the remaining components of $t$ through $k$, as (flavour matrix)$\cdot\rho$, and the closed elements are exactly the images of the $\int\langle\beta^{2,p},m_p\gamma^{0,2-p}\rangle$. So this piece has $H^0=0$ and $H^{-1}\cong\ff$.
+
+\emph{(c) $n_B=n_\beta=0$: functions of $(A,\gamma)$.} In degree $-1$ there is nothing; in degree $0$ the functional $(\partial^*\!A)^2$ is not closed and the closed cubic functionals of $\gamma$ are the $(0,2)$-parts of the polynomials in $\mathrm{Marg}$.
+
+The long exact sequences of the two filtrations give $H^0\cong\operatorname{coker}\big(H^{-1}_{(b)}\to H^0_{(c)}\big)$ and $H^{-1}\cong\ker$ of the same map, which is $N_m\mapsto\{\Wb,N_m\}=m\cdot\Wb$.
+\end{proof}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lcccccc}
+\toprule
+theory & $\dim C^{-1}$ & $\dim C^0$ & $\operatorname{rk}\delta|_{C^{-1}}$ & $\dim\ker\delta|_{C^0}$ & $H^{-1}$ & $H^0$\\
+\midrule
+pure gauge & 3 & 9 & 3 & 3 & 0 & 0\\
+adjoint, $n_f=1$, $\Wb=0$ & 6 & 25 & 5 & 6 & 1 & 1\\
+adjoint, $n_f=1$, $\Wb=\tr\gamma^3$ & 6 & 25 & 6 & 6 & 0 & 0\\
+left module, $n_f=1$ & 6 & 25 & 5 & 5 & 1 & 0\\
+adjoint, $n_f=2$, $\Wb=0$ & 15 & 81 & 11 & 15 & 4 & 4\\
+adjoint, $n_f=2$, $\Wb=\tr\gamma_1^3+\tr\gamma_2^3$ & 15 & 81 & 15 & 15 & 0 & 0\\
+adjoint, $n_f=2$, $\Wb=\tr\gamma_1\gamma_1\gamma_2$ & 15 & 81 & 14 & 15 & 1 & 1\\
+left module, $n_f=2$ & 15 & 81 & 11 & 11 & 4 & 0\\
+adjoint, $n_f=3$, $\Wb=0$ & 30 & 189 & 21 & 32 & 9 & 11\\
+adjoint, $n_f=3$, $\Wb=\epsilon^{ijk}\tr\gamma_i\gamma_j\gamma_k$ & 30 & 189 & 22 & 32 & 8 & 10\\
+adjoint, $n_f=3$, $\Wb=\epsilon\gamma\gamma\gamma+\tr\gamma_1^3$ & 30 & 189 & 25 & 32 & 5 & 7\\
+\bottomrule
+\end{tabular}
+\caption{Machine computation of the admissible complex for matrix-valued fields, single-trace functionals (\script{stage9/check\_S.py}). In every row $H^{-1}$ and $H^0$ equal the prediction of Theorem~\ref{thm:S}, computed independently by tensor algebra, and the kernel on $C^0$ is exactly $\delta(C^{-1})$ plus the closed cubic functions of $\gamma$. ``Left module'' is matter on which the gauge field acts by left multiplication only.}\label{tab:S}
+\end{table}
+
+The computation behind Table~\ref{tab:S} is direct: the holomorphic theory is written in components on momentum modes with matrix-valued fields, its interaction is \emph{solved} from the master equation (the gauge vertex is unique; the left and right actions on matter are each unique and the quartic equation fixes their normalization), and the differential is evaluated in exact arithmetic on all $U(2)'$-invariant structures of the types of Lemma~\ref{lem:enum}. For three adjoint flavours and $\Wb=\epsilon\gamma\gamma\gamma$, the twist of $\mathcal N=4$, one finds $H^{-1}=\mathfrak{sl}_3$ and $H^0$ of dimension ten, the symmetric cubic tensors; with the $SU(3)$ flavour symmetry imposed $H^0=0$.
+
+\begin{remark}
+For an Abelian factor part (b) has $H^0\cong\operatorname{Hom}(\fg/[\fg,\fg],\ff)$: deformations of the charges. They are not superpotential deformations; Theorem~\ref{thm:S} is stated for semisimple $\fg$.
+\end{remark}
+
+\begin{corollary}\label{cor:exact}
+In the setting of Theorems~\ref{thm:C} and \ref{thm:S}, ``quantize then twist'' equals ``twist then quantize'' exactly, in the sense of \eqref{eq:exact}, whenever $(\mathrm{Marg}/\ff\cdot\Wb)^F=0$: for pure super Yang--Mills, for $\mathcal N=4$ with its $SU(3)$ symmetry, and for any superpotential whose complexified flavour orbit is open in $\mathrm{Marg}$. Otherwise the two agree up to a formal redefinition $\Wb\mapsto\Wb(\hbar)$ along $\mathrm{Marg}/\ff\cdot\Wb$, the classical space of antichiral couplings modulo field redefinitions.
+\end{corollary}

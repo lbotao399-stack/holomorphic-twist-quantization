@@ -1,0 +1,173 @@
+\subsection{Pushforward: integrating out the contractible fields}\label{sec:push}
+We now work with the free theory $(\sE,Q+\delta)$ in the gauge $\Qsplit=\iota\,\dbar^*p+D\,h$ of Lemma~\ref{lem:gauges}, and apply the BV pushforward of Lemma~\ref{lem:pushfd} with the heat kernel in place of the inverse of the pairing.
+
+\begin{proposition}[pushforward]\label{prop:push}
+Let $H_L=(h\otimes1)\,K_L$. For all $0<\eps<L$,
+\begin{align}
+\iota^*\,e^{\hbar\dP{H_L}}\;e^{\hbar\dP{P^{\mathrm{split}}(\eps,L)}}&=e^{\hbar\dP{\Phol(\eps,L)}}\;\iota^*\,e^{\hbar\dP{H_\eps}},\label{eq:pushflow}\\
+\iota^*\,e^{\hbar\dP{H_L}}\,\big(Q+\delta+\hbar\Delta_L\big)&=\big(\dbar+\hbar\Dhol_L\big)\,\iota^*\,e^{\hbar\dP{H_L}}.\label{eq:pushQME}
+\end{align}
+Hence, if $\{I[L]\}$ satisfies the flow and the quantum master equation on $(\sE,Q+\delta)$ in the gauge $\Qsplit$, then
+\[
+\widetilde I[L]=\hbar\log\Big(\iota^*\,e^{\hbar\dP{H_L}}\,e^{I[L]/\hbar}\Big)
+\]
+satisfies the flow and the quantum master equation on $(\Ehol,\dbar)$ in the gauge $\dbar^*$, with the scalar heat kernel. Modulo $\hbar$ it is the classical transfer of \S\ref{sec:htt}.
+\end{proposition}
+\begin{proof}
+As in the proof of Lemma~\ref{lem:pushfd}, $[Q+\delta,\dP{H_L}]=\Delta_L-\dP{(\iota\otimes\iota)\Khol_L}$, because $(Q+\delta)H_L=((1-\iota p)\otimes1)K_L$ and $(\iota p\otimes1)K_L=(\iota\otimes\iota)\Khol_L$; this gives \eqref{eq:pushQME}. By \eqref{eq:Psplit},
+\[
+H_L+P^{\mathrm{split}}(\eps,L)=H_\eps+(\iota\otimes\iota)\,\Phol(\eps,L),
+\]
+and restriction to $\Ehol$ turns the contraction with $(\iota\otimes\iota)\Phol$ into the contraction with $\Phol$; this gives \eqref{eq:pushflow}.
+\end{proof}
+The identities were verified on explicit matrices (\script{stage3/check\_push.py}). The kernel $H_L$ is the propagator of the contractible fields from the scale $L$ to infinity, $(h\otimes1)(K_L-K_\infty)$: the pushforward integrates out the contractible fields at all scales above $L$ (Figure~\ref{fig:push}). It is a constant matrix times a Gaussian of width $\sqrt L$, so nothing diverges, in the ultraviolet or in the infrared, and nothing is renormalized again. This is where the constancy of $h$ is essential: with a gauge fixing operator on $\Eac$ not divisible by $D$ the propagator to infinite scale would be long-range.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,
+ v/.style={circle,draw,fill=black!12,inner sep=2.2pt},leg/.style={thin}]
+\node[v] (a) at (0,0) {}; \node[v] (b) at (2.2,0.8) {}; \node[v] (c) at (2.2,-0.8) {}; \node[v] (d) at (4.4,0) {};
+\draw[very thick,dashed] (a)--(b) node[midway,above left=-2pt] {$H_L$};
+\draw[very thick,dashed] (a)--(c);
+\draw[very thick,dashed] (b)--(d);
+\draw[very thick,dashed] (c)--(d) node[midway,below right=-2pt] {$H_L$};
+\draw[leg] (a)--(-0.9,0.6); \draw[leg] (a)--(-0.9,-0.6);
+\draw[leg] (d)--(5.3,0.6); \draw[leg] (d)--(5.3,-0.6);
+\draw[leg] (b)--(2.2,1.6); \draw[leg] (c)--(2.2,-1.6);
+\node[font=\footnotesize] at (-1.35,0) {$\iota$};
+\node[font=\footnotesize] at (5.75,0) {$\iota$};
+\node[align=left,text width=6.3cm,font=\footnotesize] at (10,0) {Vertices: the effective interaction $I[L]$ in the gauge $\Qsplit$.\\[3pt] Dashed edges: $H_L=(h\otimes1)K_L$, a constant matrix times the heat kernel.\\[3pt] External legs: holomorphic fields, inserted through $\iota$.};
+\end{tikzpicture}
+\caption{The pushforward $\iota^*e^{\hbar\dP{H_L}}$ of Proposition~\ref{prop:push}: all graphs whose internal edges are $H_L$ and whose external legs lie in $\Ehol$.}\label{fig:push}
+\end{figure}
+
+\subsection{Locality of the pushforward}\label{sec:locality}
+Proposition~\ref{prop:push} gives the flow and the master equation of the pushed-forward family. That it is again a theory, that is, local at small scales, is a statement about supports, and it is cleanest in the parametrix form of \S\ref{sec:parametrix}. We use from Theorem~\ref{thm:split}: $p\,\iota=1$; $(\iota p)h=h(\iota p)=0$; $\iota p$ is self-adjoint; and $(h\otimes1)K_{\mathrm{Id}}=(1\otimes h)K_{\mathrm{Id}}$.
+
+\begin{proposition}[the pushforward of a theory is a theory]\label{prop:local}
+Let $\{I[\Phi]\}$ be a theory on $(\sE,Q+\delta)$ in the gauge $\Qsplit$, in parametrix form. For a parametrix $\Phi$ put
+\[
+H_\Phi=(h\otimes1)K_{\mathrm{Id}}-\big(1-\iota p\otimes\iota p\big)P(\Phi),\qquad \Phi^{\mathrm{hol}}=(p\otimes p)\,\Phi .
+\]
+\begin{enumerate}
+\item $\Phi^{\mathrm{hol}}$ is a parametrix of $(\Ehol,\dbar)$ in the gauge $\dbar^*$, with $(\iota\otimes\iota)P(\Phi^{\mathrm{hol}})=(\iota p\otimes\iota p)P(\Phi)$ and $(\iota\otimes\iota)K_{\Phi^{\mathrm{hol}}}=(\iota p\otimes\iota p)K_\Phi$. Every parametrix of $\Ehol$ is of this form, with $\Supp\Phi$ inside any given neighbourhood of its support.
+\item $H_\Phi$ is a smooth kernel supported in $\Supp\Phi$, and $(Q+\delta)H_\Phi=(1-\iota p\otimes\iota p)K_\Phi$.
+\item $\widetilde I[\Phi^{\mathrm{hol}}]=\hbar\log\big(\iota^*e^{\hbar\dP{H_\Phi}}e^{I[\Phi]/\hbar}\big)$ depends only on $\Phi^{\mathrm{hol}}$, satisfies the flow and the quantum master equation of $(\Ehol,\dbar)$ in the gauge $\dbar^*$, has smooth first derivative and proper support, and
+\[
+\Supp\,\widetilde I_{i,k}[\Phi^{\mathrm{hol}}]\ \subset\ \big\{(x_1,\dots,x_k):\ (x_r,x_s)\in\Supp(\Phi)^{9i+4k}\ \text{for all}\ r,s\big\}.
+\]
+Hence $\{\widetilde I[\Phi^{\mathrm{hol}}]\}$ is a theory on $\Ehol$ in the sense of Definition~\ref{def:theoryPhi}, and a quantization of the classical transfer of $I$ if $\{I[\Phi]\}$ is a quantization of $I$.
+\item For a scalar parametrix, $H_\Phi=k\,(h\otimes1)K_0$. For the heat kernel this is $H_L$, and $\widetilde I$ is the family of Proposition~\ref{prop:push}.
+\end{enumerate}
+Everything is linear over a nilpotent or pro-nilpotent graded base ring.
+\end{proposition}
+\begin{proof}
+(1) $p$ is a differential operator with constant coefficients commuting with $D$, so $(D\otimes1)\Phi^{\mathrm{hol}}-(p\otimes p)K_{\mathrm{Id}}$ is smooth, and $(p\otimes p)K_{\mathrm{Id}}=\Khol_{\mathrm{Id}}$. Since $p\,\Qsplit=\dbar^*p$, $P(\Phi^{\mathrm{hol}})=(p\otimes p)P(\Phi)$; apply $\iota\otimes\iota$. The statement on the kernels follows from $K_\Phi=K_{\mathrm{Id}}-(Q+\delta)P(\Phi)$, $(Q+\delta)\iota=\iota\dbar$ and $(\iota p\otimes\iota p)K_{\mathrm{Id}}=(\iota\otimes\iota)\Khol_{\mathrm{Id}}$. Conversely, let $\Psi$ be a parametrix of $\Ehol$, $\varphi K_0$ a scalar parametrix of $\sE$, and $f$ a function with proper support equal to one near the diagonal. Then
+\[
+\Phi=(\iota\otimes\iota)\Psi+\tfrac12\big((1-\iota p)\otimes1+1\otimes(1-\iota p)\big)(f\varphi K_0)
+\]
+is a parametrix of $\sE$ with $\Phi^{\mathrm{hol}}=\Psi$, because $p\,(1-\iota p)=0$ and $D(f\varphi)-\delta^{(4)}$ is smooth, $\varphi$ being smooth off the diagonal.
+
+(2) Write $S=K_{\mathrm{Id}}-(D\otimes1)\Phi$, a smooth kernel, and $G=\iota\,\dbar^*p$, so that $\Qsplit=G+Dh$ and $(\iota p)G=G(\iota p)=G$. Then
+\[
+\big(1-\iota p\otimes\iota p\big)P(\Phi)=\tfrac12\big(G\otimes(1-\iota p)+(1-\iota p)\otimes G\big)\Phi+(h\otimes1)K_{\mathrm{Id}}-\tfrac12\big((h\otimes1)S+(1\otimes h)S^{\mathrm t}\big),
+\]
+so $H_\Phi=-\tfrac12\big(G\otimes(1-\iota p)+(1-\iota p)\otimes G\big)\Phi+\text{smooth}$. By the symmetry of $\Phi$,
+\[
+(D\otimes1+1\otimes D)\,\big(G\otimes(1-\iota p)\big)\Phi=2\,\big(G\otimes(1-\iota p)\big)K_{\mathrm{Id}}-\text{smooth},
+\]
+and $(G\otimes(1-\iota p))K_{\mathrm{Id}}=(G(1-\iota p)\otimes1)K_{\mathrm{Id}}=0$ because $\iota p$ is self-adjoint and $p\,(1-\iota p)=0$. The operator $D\otimes1+1\otimes D$ is elliptic on $\RR^4\times\RR^4$, so $(G\otimes(1-\iota p))\Phi$ is smooth, and hence so is $H_\Phi$. Its support lies in that of $\Phi$, which contains the diagonal. Next, $(Q+\delta)K_{\mathrm{Id}}=0$ gives $(Q+\delta)(h\otimes1)K_{\mathrm{Id}}=((1-\iota p)\otimes1)K_{\mathrm{Id}}=(1-\iota p\otimes\iota p)K_{\mathrm{Id}}$; with $(Q+\delta)P(\Phi)=K_{\mathrm{Id}}-K_\Phi$ and $[Q+\delta,\iota p]=0$,
+\[
+(Q+\delta)H_\Phi=\big(1-\iota p\otimes\iota p\big)K_{\mathrm{Id}}-\big(1-\iota p\otimes\iota p\big)\big(K_{\mathrm{Id}}-K_\Phi\big)=\big(1-\iota p\otimes\iota p\big)K_\Phi .
+\]
+
+(3) By (1), $H_\Phi+P(\Phi)=(h\otimes1)K_{\mathrm{Id}}+(\iota\otimes\iota)P(\Phi^{\mathrm{hol}})$. Hence for two parametrices $\Phi,\Psi$
+\[
+\iota^*e^{\hbar\dP{H_\Phi}}\,e^{\hbar\dP{P(\Phi)-P(\Psi)}}=\iota^*e^{\hbar\dP{(\iota\otimes\iota)(P(\Phi^{\mathrm{hol}})-P(\Psi^{\mathrm{hol}}))}}\,e^{\hbar\dP{H_\Psi}}=e^{\hbar\dP{P(\Phi^{\mathrm{hol}})-P(\Psi^{\mathrm{hol}})}}\,\iota^*e^{\hbar\dP{H_\Psi}} .
+\]
+This is the flow, and for $\Phi^{\mathrm{hol}}=\Psi^{\mathrm{hol}}$ it shows that $\widetilde I$ depends only on $\Phi^{\mathrm{hol}}$. By (2) and \eqref{eq:AdP}, $e^{\hbar\dP{H_\Phi}}(Q+\delta+\hbar\Delta_\Phi)=(Q+\delta+\hbar\dP{(\iota p\otimes\iota p)K_\Phi})\,e^{\hbar\dP{H_\Phi}}$, and $\iota^*(Q+\delta+\hbar\dP{(\iota p\otimes\iota p)K_\Phi})=(\dbar+\hbar\Delta_{\Phi^{\mathrm{hol}}})\,\iota^*$ by (1): this is the master equation. Contraction with a smooth kernel of proper support and restriction along the differential operator $\iota$ preserve smooth first derivatives and proper supports.
+
+For the support (Figure~\ref{fig:support}), $\widetilde I_{i,k}$ is a finite sum over connected graphs with vertices $I_{i_v,k_v}[\Phi]$ and edges $H_\Phi$. Two external legs are joined by a path in the graph; a vertex on it contributes a factor $\Supp(\Phi)^{3i_v+k_v}$ and an edge a factor $\Supp(\Phi)$, so the two points lie in $\Supp(\Phi)^N$ with $N\le\sum_v(3i_v+k_v)+E$. With $V$ vertices and $E$ edges, $\sum_vk_v=k+2E$ and $\sum_vi_v=i-(E-V+1)$, so $N\le3i+k+3(V-1)$. Functionals are taken modulo constants, so every vertex has $k_v\ge1$, and a vertex with $i_v=0$ has $k_v\ge3$. With $V_0$ vertices of the second kind and $V_1$ others, $k+2E\ge3V_0+V_1$ and $i\ge V_1+(E-V+1)$ give $V\le2i+k-2$, hence $N\le9i+4k$.
+
+Modulo $\hbar$, $\widetilde I[\Phi^{\mathrm{hol}}]$ is the sum of the trees of $I$ with edges $H_\Phi+P(\Phi)=(h\otimes1)K_{\mathrm{Id}}+(\iota\otimes\iota)P(\Phi^{\mathrm{hol}})$, restricted to $\Ehol$. Cutting a tree along the edges of the second kind, it is a tree with propagator $P(\Phi^{\mathrm{hol}})$ whose vertices are the trees of $I$ with the ultralocal edge $(h\otimes1)K_{\mathrm{Id}}$, restricted to $\Ehol$: the tree-level flow of the classical transfer.
+
+(4) For $\Phi=\varphi K_0$, $(G\otimes(1-\iota p))(\varphi K_0)=(G(1-\iota p)\otimes1)(\varphi K_0)=0$, so $(1-\iota p\otimes\iota p)P(\Phi)=(h\otimes1)(D\varphi)K_0=(\delta^{(4)}-k)(h\otimes1)K_0$. Every step is linear over the base ring.
+\end{proof}
+The identities of the proof were also checked mode by mode with independent kernels on $\iota(\Ehol)$ and $\Eac$ (\script{stage13/check\_parametrix.py}). The kernel of the pushforward is thus the ultralocal contraction with $h$ minus the part of the propagator not internal to $\Ehol$; at the scale of the heat kernel it is the Gaussian $H_L$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\footnotesize,
+ blob/.style={draw,circle,fill=black!10,minimum size=9mm,inner sep=0pt}]
+\node[blob] (v1) at (0,0) {$v_1$}; \node[blob] (v2) at (3,0) {$v_2$}; \node[blob] (v3) at (6,0) {$v_3$};
+\draw[very thick,dashed] (v1)--(v2) node[midway,above] {$H_\Phi$};
+\draw[very thick,dashed] (v2)--(v3) node[midway,above] {$H_\Phi$};
+\draw (v1)--(-1.3,0) node[left] {$x_r$};
+\draw (v3)--(7.3,0) node[right] {$x_s$};
+\draw (v2)--(3,-1.0);
+\draw (v1)--(-0.6,-0.95); \draw (v3)--(6.6,-0.95);
+\node at (0,0.85) {$\Supp(\Phi)^{3i_{1}+k_{1}}$};
+\node at (3,0.85) {$\Supp(\Phi)^{3i_{2}+k_{2}}$};
+\node at (6,0.85) {$\Supp(\Phi)^{3i_{3}+k_{3}}$};
+\node at (1.5,-0.4) {$\Supp(\Phi)$};
+\node at (4.5,-0.4) {$\Supp(\Phi)$};
+\end{tikzpicture}
+\caption{The support argument. Two external points of a connected graph are joined by a chain of vertices of the original theory, each of which keeps its legs within $\Supp(\Phi)^{3i_v+k_v}$ by the locality axiom, and of edges $H_\Phi$ supported in $\Supp(\Phi)$. Counting vertices and loops bounds the length of the chain by $9i+4k$.}\label{fig:support}
+\end{figure}
+
+\begin{corollary}[observables, supports, products]\label{cor:fact}
+For an observable $O$ of the theory in the gauge $\Qsplit$ define $\widetilde O$ by the pushforward over $\C[J]/J^2$,
+\[
+\widetilde I[\Phi^{\mathrm{hol}}]+J\,\widetilde O[\Phi^{\mathrm{hol}}]=\hbar\log\Big(\iota^*e^{\hbar\dP{H_\Phi}}\,e^{(I[\Phi]+J\,O[\Phi])/\hbar}\Big).
+\]
+Then $O\mapsto\widetilde O$ is a cochain map from the observables on $\sE$ to those on $\Ehol$; it maps observables supported on an open set $U$ to observables supported on $U$; and for observables $O,O'$ supported on disjoint open sets it maps the factorization product $O\cdot O'$ to $\widetilde O\cdot\widetilde O'$. So the pushforward is a map of prefactorization algebras $\Obs^q_{\sE}\to\Obs^q_{\Ehol}$.
+\end{corollary}
+\begin{proof}
+The first statement is Proposition~\ref{prop:local} over $\C[J]/J^2$. For the supports: $\widetilde O_{i,k}[\Phi^{\mathrm{hol}}]$ is a finite sum of connected graphs with one vertex $O_{r,m}[\Phi]$, vertices of $I[\Phi]$ and edges $H_\Phi$, so by the same counting, now with one vertex of arbitrary valence, its support lies within $\Supp(\Phi)^{12i+4k}$ of the support of the components $O_{r,m}[\Phi]$ involved, which for small $\Phi$ lie in a compact subset of $U^m$ \cite[Definition 8.4.0.1]{CG2}. For the product: by the proof of \cite[Theorem 8.5.1.1]{CG2}, for each $(i,k)$ and all sufficiently small $\Phi$ the component $(i,k)$ of the product is that of the product of functionals $O[\Phi]\,O'[\Phi]$. In $\iota^*e^{\hbar\dP{H_\Phi}}\big(O[\Phi]\,O'[\Phi]\,e^{I[\Phi]/\hbar}\big)$ a connected graph containing both $O$ and $O'$ joins a point of a compact subset of $U$ to a point of a compact subset of the other open set by at most $12i+4k+9$ steps in $\Supp(\Phi)$, which is impossible for small $\Phi$; the remaining graphs give $\widetilde O[\Phi^{\mathrm{hol}}]\,\widetilde O'[\Phi^{\mathrm{hol}}]$. Both sides satisfy the flow, so they agree for all parametrices.
+\end{proof}
+
+\subsection{The transfer}\label{sec:tau}
+\begin{definition}\label{def:tau}
+The \emph{transfer}
+\[
+\tau:\ \sT^{(n)}_{\QGF}\big(\sE,\ I^{(2)}+I^{(\ge3)}\big)\ \longrightarrow\ \sT^{(n)}_{\dbar^*}\big(\Ehol,\ \Ihol\big),\qquad n\le\infty,
+\]
+from quantizations of the physical theory twisted by $\xi_0$, in the gauge of Proposition~\ref{prop:gauge}, to quantizations of the holomorphic theory in the gauge $\dbar^*$, is the composite of
+\begin{enumerate}
+\item the dressing $I[L]\mapsto u_L^*(I[L]-I^{(2)})$ of Proposition~\ref{prop:dressing};
+\item the transport of Theorem~\ref{thm:path} along the two straight paths $\QGF\to\Qmid\to\Qsplit$ of Lemma~\ref{lem:gauges};
+\item the pushforward $I[L]\mapsto\hbar\log\big(\iota^*e^{\hbar\dP{H_L}}e^{I[L]/\hbar}\big)$ of Propositions~\ref{prop:push} and \ref{prop:local}.
+\end{enumerate}
+\end{definition}
+Steps 1 and 3 are maps of simplicial sets. Step 2 is a zig-zag of weak equivalences through the simplicial set of theories over the path, so $\tau$ is a morphism in the homotopy category of simplicial sets; in particular it is a well-defined map on homotopy classes of quantizations. That the target is the holomorphic theory is Proposition~\ref{prop:classical}.
+
+\begin{theorem}[the transfer at finite cutoff]\label{thm:cutoff}
+Let $I^B(\eps)=I^{(2)}+I^{(\ge3)}-I^{CT}(\eps)$ be the bare interaction of a quantization of the physical theory at $\xi_0$, and $I[\eps,L]$ the regularized theory.
+\begin{enumerate}
+\item \textup{(Dressing.)} $u_\eps^*\big(I^{(\ge3)}-I^{CT}(\eps)\big)$ is a bare interaction of the twisted theory, and its regularized theory is $u_L^*(I[\eps,L]-I^{(2)})$, exactly, for all $0<\eps<L$.
+\item \textup{(Change of gauge.)} Along each leg of the path, the regularized weights of a $t$-independent bare interaction satisfy \eqref{eq:marked}: their $t$-derivative is the sum of a term exact for $Q+\delta+\hbar\Delta_L$, generated by the graphs with one marked edge, of the term $\hbar L\,\dP{\dot K_L}$, and of terms supported at the cutoff.
+\item \textup{(Pushforward.)} If $I[\eps,L]=W(P^{\mathrm{split}}(\eps,L),I^B(\eps))$ is a regularized theory in the gauge $\Qsplit$, then
+\[
+\hbar\log\Big(\iota^*e^{\hbar\dP{H_L}}e^{I[\eps,L]/\hbar}\Big)=W\Big(\Phol(\eps,L),\ \hbar\log\big(\iota^*e^{\hbar\dP{H_\eps}}e^{I^B(\eps)/\hbar}\big)\Big)
+\]
+for all $0<\eps<L$. The bare interaction transferred at the scale $\eps$, which contains every counterterm of the theory on $\sE$, flows with the holomorphic propagator to the transfer of the regularized theory, and its limit $\eps\to0$ exists with no further counterterm.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) is \eqref{eq:barecut}; (2) is Proposition~\ref{prop:homotopy}; (3) is \eqref{eq:pushflow} applied to $e^{I^B(\eps)/\hbar}$, and the limit exists because the left side has a limit.
+\end{proof}
+\begin{corollary}[pushforward of regularized and renormalized $S$-matrices]\label{cor:Smatrix}
+For every $V\in\sO(\sE)[[\hbar]]$ and $0<\eps<L$, the regularized $S$-matrices of $(\sE,Q+\delta)$ in the gauge $\Qsplit$ and of $(\Ehol,\dbar)$ in the gauge $\dbar^*$ satisfy
+\[
+\iota^*e^{\hbar\dP{H_L}}\;\mathcal S^{\mathrm{split}}_{\eps,L}(V)=\mathcal S^{\mathrm{hol}}_{\eps,L}\big(\widetilde V_\eps\big),\qquad e^{\widetilde V_\eps/\hbar}=\iota^*e^{\hbar\dP{H_\eps}}e^{V/\hbar},
+\]
+and $\iota^*e^{\hbar\dP{H_L}}$ intertwines $Q+\delta+\hbar\Delta_L$ with $\dbar+\hbar\Dhol_L$. Passing to $\eps\to0$ in a fixed renormalization scheme, for every local interaction $\mathcal V\in\Oloc(\sE)\otimes\mathbb A[[\hbar]]$ (at least cubic modulo $\hbar$ and the maximal ideal of $\mathbb A$) there is a unique local functional $\tau_{\mathrm{push}}(\mathcal V)\in\Oloc(\Ehol)\otimes\mathbb A[[\hbar]]$ with $\tau_{\mathrm{push}}(\mathcal V)\equiv\iota_\infty^*(\mathcal V)\pmod\hbar$ such that the renormalized $S$-matrices satisfy
+\[
+\iota^*e^{\hbar\dP{H_L}}\;\mathcal S^{\mathrm{split}}_L(\mathcal V)=\mathcal S^{\mathrm{hol}}_L\big(\tau_{\mathrm{push}}(\mathcal V)\big),
+\]
+and the master Ward identity holds on the right if it holds on the left.
+\end{corollary}
+\begin{proof}
+The finite-$\eps$ statement is \eqref{eq:pushflow} and \eqref{eq:pushQME}. Setting $V=Z_\eps^{\mathrm{split}}(\mathcal V)$ and taking $\eps\to0$, Proposition~\ref{prop:local}(3) ensures that the pushed-forward family satisfies the flow and the locality axiom on $\Ehol$; Theorem~\ref{thm:ct} on $\Ehol$ then identifies it with $\mathcal S^{\mathrm{hol}}_L(\tau_{\mathrm{push}}(\mathcal V))$ for a unique local functional $\tau_{\mathrm{push}}(\mathcal V)$ reducing to the classical tree transfer modulo $\hbar$.
+\end{proof}
+Together with Corollary~\ref{cor:agreement} this expresses the first and last steps of the transfer both at finite cutoff and after taking $\eps\to0$ on renormalized $S$-matrices and their Stückelberg--Petermann coordinates.

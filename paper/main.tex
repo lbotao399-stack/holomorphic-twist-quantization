@@ -1,0 +1,100 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,decorations.pathmorphing,decorations.markings,patterns,shapes.geometric}
+\setlist{itemsep=2pt,topsep=4pt}
+\captionsetup{font=small,labelfont=bf}
+\numberwithin{equation}{section}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.85}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem*{maintheorem}{Main Theorem}
+
+% ---- notation: Costello / Costello--Gwilliam
+\newcommand{\sE}{\mathscr E}
+\newcommand{\sO}{\mathscr O}
+\newcommand{\Oloc}{\mathscr O_{\mathrm{loc}}}
+\newcommand{\sT}{\mathscr T}
+\newcommand{\QGF}{Q^{\mathrm{GF}}}
+\newcommand{\Obs}{\mathrm{Obs}}
+\newcommand{\dP}[1]{\partial_{#1}}
+\newcommand{\eps}{\varepsilon}
+% ---- the two theories
+\newcommand{\Ehol}{\sE_{\mathrm{hol}}}
+\newcommand{\Eac}{\sE_{\mathrm{ac}}}
+\newcommand{\Ihol}{I_{\mathrm{hol}}}
+\newcommand{\Phol}{P^{\mathrm{hol}}}
+\newcommand{\Khol}{K^{\mathrm{hol}}}
+\newcommand{\Dhol}{\Delta^{\mathrm{hol}}}
+\newcommand{\shol}{s_{\mathrm{hol}}}
+\newcommand{\Qmid}{Q^{\mathrm{GF}}_{\mathrm{mid}}}
+\newcommand{\Qsplit}{Q^{\mathrm{GF}}_{\mathrm{split}}}
+\newcommand{\dbar}{\bar\partial}
+\newcommand{\Fzz}{F^{2,0}}
+\newcommand{\fg}{\mathfrak g}
+\newcommand{\ff}{\mathfrak f}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Wb}{\overline W}
+\newcommand{\phib}{\bar\phi}
+\newcommand{\lamb}{\bar\lambda}
+\newcommand{\psib}{\bar\psi}
+\newcommand{\Fb}{\bar F}
+\newcommand{\Marg}{\mathsf M}
+\newcommand{\script}[1]{\texttt{#1}}
+\newcommand{\Supp}{\operatorname{Supp}}
+
+\title{\textbf{Proof of Holomorphic Twist}}
+\author{}
+\date{19 November 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.2cm}
+
+\begin{abstract}
+\noindent We prove that, in perturbation theory on flat Euclidean space, quantization commutes with the holomorphic twist of four-dimensional $\mathcal N=1$ supersymmetric gauge theories. The statement is formulated in Costello's renormalized Batalin--Vilkovisky formalism and in Euclidean BV perturbative algebraic quantum field theory (pAQFT). In the physical theory, twisted by a nilpotent supercharge, removing the ultraviolet cutoff $\eps\to0$ requires a Stückelberg--Petermann counterterm map $Z_\eps\in\mathcal R$ at all loop orders; the resulting renormalized $S$-matrix $\mathcal S_L(I)$ obeys the master Ward identity, while Bogoliubov's interacting composite fields experience loop-corrected supersymmetry transformations governed by the source-linear anomalous master Ward identity. On $\C^2$, the twisted theory is holomorphic BF theory coupled to $\beta\gamma$ systems with the antichiral superpotential, whose renormalized $S$-matrix in the gauge $\dbar^*$ exists at $\eps\to0$ with $Z_\eps=\mathrm{id}$ and terminates at one loop. We construct a transfer between regularized theories at finite cutoff and every scale $L>0$ that descends at $\eps\to0$ to a weak equivalence of renormalized theories: an explicit linear field redefinition realizing perturbative agreement for the linearized supercharge; a homotopy along a path of gauge fixing operators compensated by Stückelberg--Petermann counterterms; and a BV pushforward along a strong deformation retraction onto Dolbeault complexes whose contracting homotopy is a constant matrix. Consequences: (i) a quantization of the physical theory satisfying the master Ward identity exists to all orders if and only if the cubic gauge anomaly of the matter representation vanishes; (ii) every physical renormalization scheme and counterterm ambiguity in $\mathcal R$ maps to a BV-exact canonical transformation modulo the zeroth deformation cohomology group, which we compute to be the space of marginal antichiral superpotentials modulo flavour rotations, reducing the scheme comparison to a finite renormalization $\Wb\mapsto\Wb(\hbar)$ of the antichiral couplings that vanishes when that quotient is trivial; (iii) the transfer induces a $\hbar$-filtered quasi-isomorphism between the nets of Bogoliubov's interacting observables, identifying at every loop order $n\ge1$ the anomalous supersymmetry differentials $s_n$ on the spectral sequence of local operators. As an application we obtain a closed simplex-integral formula for the one-loop supercharge $s_1$ on all local operators and transport it to the physical theory, recovering the Konishi anomaly as the simplest instance. Every entry of the resulting table is confirmed by a direct one-loop computation in the physical theory with all component fields, where explicit finite Stückelberg--Petermann operator counterterms remove the regulator-dependent terms. Beyond one loop we show that, in an adapted operator-mixing scheme, the classical twist map intertwines the loop corrections $s_n$ of the physical and holomorphic theories for every $n$; that the map sets the holomorphic gauge connection to zero exactly, so that covariant derivatives become ordinary ones; that the two-loop correction is forced by nilpotency; and we propose and test a closed formula for the planar $n$-loop correction. Algebraic identities are verified by computer in exact arithmetic, and the status of every statement (proved, computed, cited) is recorded.
+\end{abstract}
+
+{\small\tableofcontents}
+
+\input{sec1}
+\input{sec2a}
+\input{sec2b}
+\input{sec2c}
+\input{sec3}
+\input{sec4a}
+\input{sec4b}
+\input{sec5}
+\input{sec6}
+\input{sec7}
+\input{sec8}
+\input{sec9}
+\input{sec9b}
+\input{sec10a}
+\input{sec10}
+\input{appendix}
+\input{biblio}
+
+\end{document}

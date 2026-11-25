@@ -1,0 +1,245 @@
+<title>Q₁ of ψ₊D₊D₊φ̄</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: one reading column; FeynArts plates printed on white sit in a two-up grid that stacks on phones. */
+:root {
+  --paper: #f7f8fa;
+  --ink: #1d2433;
+  --muted: #5b6478;
+  --rule: #d6dae3;
+  --panel: #ffffff;
+  --plate: #ffffff;
+  --marked: #265b97;
+  --no: #b03030;
+  --reg-a: #dbe6f3;
+  --reg-b: #e9e1f1;
+  --reg-c: #dcefe6;
+  --reg-edge: #2b3550;
+  --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-math: "STIX Two Text", "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12161f; --ink: #e5e8ef; --muted: #9aa3b5; --rule: #2c3343; --panel: #181d28; --plate: #f4f5f7;
+    --marked: #8fb4e3; --no: #ec7b7b; --reg-a: #233650; --reg-b: #3a2f4d; --reg-c: #1f3d33; --reg-edge: #c4cbe0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12161f; --ink: #e5e8ef; --muted: #9aa3b5; --rule: #2c3343; --panel: #181d28; --plate: #f4f5f7;
+  --marked: #8fb4e3; --no: #ec7b7b; --reg-a: #233650; --reg-b: #3a2f4d; --reg-c: #1f3d33; --reg-edge: #c4cbe0;
+  color-scheme: dark;
+}
+body { background: var(--paper); color: var(--ink); font: 16px/1.6 var(--font-body); }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font: 600 2rem/1.2 var(--font-body); margin: 0 0 .4rem; text-wrap: balance; }
+h2 { font: 600 1.25rem/1.3 var(--font-body); margin: 2.6rem 0 .6rem; text-wrap: balance; }
+h3 { font: 600 1rem/1.3 var(--font-body); margin: 1.4rem 0 .4rem; }
+p, li { max-width: 68ch; }
+.lede { color: var(--muted); max-width: 70ch; }
+.m { font-family: var(--font-math); font-size: 1.08em; }
+.mono { font-family: var(--font-mono); font-size: .86em; }
+.eq { font-family: var(--font-math); font-size: 1.12rem; background: var(--panel); border: 1px solid var(--rule);
+  border-radius: 6px; padding: .9rem 1rem; overflow-x: auto; line-height: 1.8; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 720px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+figure { margin: 0; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: .7rem .8rem .9rem;
+  min-width: 0; display: flex; flex-direction: column; gap: .55rem; }
+.plate { background: var(--plate); border-radius: 4px; padding: .4rem .5rem; }
+.plate img { width: 100%; height: auto; display: block; }
+figcaption { font-size: .92rem; color: var(--muted); }
+figcaption b { color: var(--ink); font-weight: 600; }
+figcaption .no { color: var(--no); font-weight: 600; }
+.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .1rem .7rem; font-size: .9rem; margin: 0; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; font-family: var(--font-math); font-size: 1.02rem; }
+.legend { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; font-size: .9rem; color: var(--muted); margin: .4rem 0 1rem; }
+.legend span { display: inline-flex; align-items: center; gap: .45rem; }
+.sw { width: 28px; height: 0; border-top: 3.5px solid var(--marked); display: inline-block; }
+.sw.f { border-top: 2px solid var(--ink); }
+.sw.s { border-top: 2px dashed var(--ink); }
+.sw.g { border-top: 3px dotted var(--ink); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; font-size: .95rem; min-width: 560px; }
+th, td { border-bottom: 1px solid var(--rule); padding: .45rem .7rem; text-align: left; vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: .85rem; letter-spacing: .02em; }
+td.num { font-variant-numeric: tabular-nums; font-family: var(--font-math); }
+.note { border-left: 3px solid var(--rule); padding-left: .9rem; color: var(--muted); }
+ul, ol { padding-left: 1.3rem; }
+ol li { margin-bottom: .45rem; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 1.2rem; align-items: start; margin-top: 1rem; }
+@media (max-width: 720px) { .split { grid-template-columns: minmax(0, 1fr); } }
+.region svg { width: 100%; height: auto; display: block; }
+.region text { font-family: var(--font-math); fill: var(--ink); font-size: 15px; }
+.region .small { font-size: 13px; fill: var(--muted); }
+.region .ra { fill: var(--reg-a); } .region .rb { fill: var(--reg-b); } .region .rc { fill: var(--reg-c); }
+.region .edge { stroke: var(--reg-edge); stroke-width: 1.6; fill: none; }
+.region .cut { stroke: var(--reg-edge); stroke-width: 1; fill: none; stroke-dasharray: 4 3; }
+.region .pt { fill: var(--reg-edge); }
+.verdict { display: inline-block; font-size: .74rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  padding: 0 .4rem; border-radius: 3px; border: 1px solid var(--no); color: var(--no); margin-right: .3rem; }
+</style>
+
+<div class="wrap">
+  <h1>Q₁ of <span class="m">ψ₊ D₊₍ȧ D₊ḃ₎ φ̄</span></h1>
+  <p class="lede">The one-loop supersymmetry anomaly of this operator, computed from Feynman graphs of the original N=1 gauge theory, with the graphs generated and drawn by FeynArts. The page covers the answer, the four graphs and their amplitudes, why no other graph contributes, and why the chiral superpotential drops out. Planar part, adjoint letters, κ = g²N/16π².</p>
+
+  <h2>The answer</h2>
+  <div class="eq">
+    Q₁ tr(ψ₊ D<sub>ȧ</sub>D<sub>ḃ</sub> φ̄) = κ ε<sup>ċḋ</sup> tr[ ⅓ D<sub>ȧ</sub>D<sub>ḃ</sub>λ̄<sub>ċ</sub> λ̄<sub>ḋ</sub> + ½ (D<sub>ȧ</sub>λ̄<sub>ċ</sub> D<sub>ḃ</sub>λ̄<sub>ḋ</sub> + D<sub>ḃ</sub>λ̄<sub>ċ</sub> D<sub>ȧ</sub>λ̄<sub>ḋ</sub>) + λ̄<sub>ċ</sub> D<sub>ȧ</sub>D<sub>ḃ</sub> λ̄<sub>ḋ</sub> ]
+  </div>
+  <p>Here D<sub>ȧ</sub> = D<sub>+ȧ</sub>, the right side is symmetrized in ȧḃ, and it holds modulo the gaugino equation D<sub>+</sub><sup>ȧ</sup>λ̄<sub>ȧ</sub> ≈ 0 and Q₀-exact terms. It is the second Taylor coefficient of one statement, with the two letters at holomorphic points z₀, z₁:</p>
+  <div class="eq">
+    Q₁ tr(ψ₊(z₀) φ̄(z₁)) = 4κ ∫<sub>0≤x≤y≤1</sub> dx dy ε<sup>ċḋ</sup> tr[ λ̄<sub>ċ</sub>(z<sub>x</sub>) λ̄<sub>ḋ</sub>(z<sub>y</sub>) ],&nbsp;&nbsp; z<sub>s</sub> = (1−s) z₀ + s z₁ .
+  </div>
+  <p>At z₀ = z₁ this is the Konishi anomaly, Q₁ tr(ψ₊φ̄) = 2κ ε<sup>ċḋ</sup> tr λ̄<sub>ċ</sub>λ̄<sub>ḋ</sub> = (g²N/8π²) ε<sup>ċḋ</sup> tr λ̄<sub>ċ</sub>λ̄<sub>ḋ</sub>. The same four graphs compute both.</p>
+
+  <h2>The four graphs</h2>
+  <p>Gauge: the split gauge of the original theory, with its full field content and vertices and the same heat kernel as the standard supersymmetric gauge. There the original theory needs no counterterms at any loop order, so Q₁ is the sum of the one-loop graphs with exactly one line replaced by the heat kernel (the marked line). All 25 × 25 pairs of physical cubic vertices and all three positions of the marked line were evaluated with the full vertex. Four graphs are non-zero.</p>
+  <p>FeynArts 3.12 drew them. Its model file lists the split-gauge lines and BRST vertices that the engine finds for these fields. For the process 𝒪 → c c with exactly one heat-kernel line, FeynArts generates these four graphs, each twice (once per ordering of the two outgoing ghosts), and no others.</p>
+  <div class="legend">
+    <span><i class="sw"></i>marked line: the heat kernel, pairing a field with its antifield</span>
+    <span><i class="sw f"></i>fermionic line</span>
+    <span><i class="sw s"></i>bosonic line</span>
+    <span><i class="sw g"></i>ghost c, read as the gaugino</span>
+  </div>
+  <p>Each line carries the name of the field it ends on at each end, so every vertex can be read off from its three legs.</p>
+
+  <div class="grid">
+    <figure>
+      <div class="plate"><img src="fig/konishi_A1.svg" alt="Graph A1. Triangle: operator O, vertex I1 above, vertex I2 below. Marked line from O's psi_1 to I1's psi_1-plus; line psi_1 to psi-bar from I1 to I2; line psi-bar-plus to phi-bar from I2 back to O. Ghosts c with momenta k and k-prime leave I1 and I2."></div>
+      <figcaption><b>A₁. Marked line on the ψ₊ side, through ψ₁.</b> The heat kernel joins the letter ψ₊ = ψ₁ + F̄⁺ of 𝒪, through its ψ₁ component, to ψ₁⁺.</figcaption>
+      <dl class="facts"><dt>vertices</dt><dd>I₁ = ψ₁⁺[ψ₁, c], &nbsp;I₂ = ψ̄⁺[ψ̄, c]</dd><dt>region</dt><dd>½ · T<sub>A</sub></dd><dt>Konishi</dt><dd>⅙ of the total</dd></dl>
+    </figure>
+    <figure>
+      <div class="plate"><img src="fig/konishi_A2.svg" alt="Graph A2. Marked line from O's F-bar-plus to I1's F-bar; line F-bar-plus to psi-bar from I1 to I2; line psi-bar-plus to phi-bar from I2 back to O."></div>
+      <figcaption><b>A₂. Marked line on the ψ₊ side, through F̄⁺.</b> The same as A₁ through the antifield component F̄⁺ of the letter. A₁ and A₂ are the two halves of one holomorphic graph.</figcaption>
+      <dl class="facts"><dt>vertices</dt><dd>I₁ = F̄⁺[F̄, c], &nbsp;I₂ = ψ̄⁺[ψ̄, c]</dd><dt>region</dt><dd>½ · T<sub>A</sub></dd><dt>Konishi</dt><dd>⅙ of the total</dd></dl>
+    </figure>
+    <figure>
+      <div class="plate"><img src="fig/konishi_B.svg" alt="Graph B. Line psi to psi-bar from O to I1; marked line psi-bar-plus to psi-bar between I1 and I2; line psi-bar-plus to phi-bar from I2 back to O."></div>
+      <figcaption><b>B. Marked line between the vertices.</b> The heat kernel joins ψ̄⁺ at I₁ to ψ̄ at I₂. The physical fermion line ψ ψ̄ closes the loop through the twisted line ψ̄⁺ φ̄.</figcaption>
+      <dl class="facts"><dt>vertices</dt><dd>I₁ = I₂ = ψ̄⁺[ψ̄, c]</dd><dt>region</dt><dd>T<sub>B</sub></dd><dt>Konishi</dt><dd>⅓ of the total</dd></dl>
+    </figure>
+    <figure>
+      <div class="plate"><img src="fig/konishi_C.svg" alt="Graph C. Line psi to psi-bar from O to I1; line psi-bar-plus to phi-bar from I1 to I2; marked line from O's phi-bar to I2's phi-bar-plus."></div>
+      <figcaption><b>C. Marked line on the φ̄ side.</b> The heat kernel joins the letter φ̄ of 𝒪 to φ̄⁺. The derivatives D D act on this letter.</figcaption>
+      <dl class="facts"><dt>vertices</dt><dd>I₁ = ψ̄⁺[ψ̄, c], &nbsp;I₂ = φ̄⁺[φ̄, c]</dd><dt>region</dt><dd>T<sub>C</sub></dd><dt>Konishi</dt><dd>⅓ of the total</dd></dl>
+    </figure>
+  </div>
+
+  <h3>Reading the graphs</h3>
+  <ul>
+    <li><b>The loop is the antichiral multiplet.</b> In the twist, φ̄, ψ̄<sub>ȧ</sub>, F̄ are the 0-, 1- and 2-form components of one field γ, and ψ₁ + F̄⁺, ψ̄<sup>+ȧ</sup>, φ̄⁺ those of its partner β. Every line is a β–γ line. That is why a propagator joins φ̄ to the antifield ψ̄⁺: the twisted differential maps ψ̄ to ∂̄φ̄, so both sit in one Dolbeault complex.</li>
+    <li><b>The vertices are BRST vertices</b> X⁺[X, c] with X ∈ {ψ₁, F̄, ψ̄, φ̄} and coupling g f<sup>abc</sup>. They are the components of the holomorphic vertex β[c, γ]: β₀[c, γ₂] is I₁ of A₁ and A₂; β₁[c, γ₁] is I₂ of A₁ and A₂, both vertices of B, and I₁ of C; β₂[c, γ₀] is I₂ of C. Once the marked line is placed, form degree fixes which component sits where.</li>
+    <li><b>The outputs are the gaugino.</b> λ̄<sub>ȧ</sub> and ∂<sub>+ȧ</sub>c differ by a Q₀-exact term built from A<sub>+ȧ</sub>: ∂<sub>+1̇</sub>c ≈ −2i λ̄<sub>2̇</sub>, ∂<sub>+2̇</sub>c ≈ 2i λ̄<sub>1̇</sub>. Each output ghost carries one derivative from the ε contraction, so the pair is λ̄λ̄.</li>
+  </ul>
+
+  <h2>Amplitudes and their simplification</h2>
+  <p>Label the triangle 𝒪 –e₁– I₁ –e₂– I₂ –e₃– 𝒪, with ψ₊ on e₁ and φ̄ (with its derivatives) on e₃, and outgoing ghosts with holomorphic momenta k at I₁ and k′ at I₂. With Schwinger times t₁, t₂, t₃ on the lines, the graph Γ with marked line m is</p>
+  <div class="eq">
+    Γ<sub>m</sub> = κ C<sub>Γ</sub> ε(k,k′) ∫<sub>t<sub>m</sub> &lt; ε &lt; t<sub>e</sub></sub> ∏<sub>e≠m</sub> dt<sub>e</sub> &nbsp;N<sub>m</sub> / U² &nbsp;· (q₃)<sub>ȧ</sub>(q₃)<sub>ḃ</sub> .
+  </div>
+  <p>C<sub>Γ</sub> is the product of the two BRST vertex factors and the letter coefficient (½ for A₁ and for A₂, from ψ₊ = ψ₁ + F̄⁺). U = t₁ + t₂ + t₃. The q's are the currents on the lines at the saddle point of the loop momentum, and (q₃)<sub>ȧ</sub>(q₃)<sub>ḃ</sub> is the derivative insertion on φ̄. The marked line carries the heat kernel at small time: in the engine's regularization the marked line is e<sup>−εk²</sup> − 1 and the other lines are propagators cut off at ε, so t<sub>m</sub> &lt; ε &lt; t<sub>e</sub>.</p>
+  <ol>
+    <li><b>Split gauge.</b> Each physical line is one component of the holomorphic propagator ∂̄*K, or the heat kernel. The vertex numerators collapse to ε of two currents: N<sub>e₁</sub> = ε(q₃, q₂), N<sub>e₃</sub> = ε(q₁, q₂), N<sub>e₂</sub> = ε(q₁, q₃), each divided by ε(k,k′).</li>
+    <li><b>Loop momentum.</b> The Gaussian integral sets the currents to the Kirchhoff currents of the triangle with resistances t: q₁ = (1−α)k + βk′, q₃ = αk + (1−β)k′, q₂ = −αk + βk′.</li>
+    <li><b>Kirchhoff map.</b> t₁ = τ/β, t₃ = τ/α, t₂ = τμ/(αβ) with μ = 1 − α − β, so (α, β, μ) are barycentric coordinates and N<sub>e₁</sub> = α, N<sub>e₃</sub> = β, N<sub>e₂</sub> = μ. With the marked time held fixed, N<sub>m</sub> dt dt / U² = dα dβ exactly, for each of the three positions (checked symbolically).</li>
+    <li><b>Region.</b> The marked line has the smallest Schwinger time, and the smallest time belongs to the smallest barycentric coordinate. So each graph is the flat integral over one of the three triangles that the centroid cuts from the simplex: the one where its own coordinate is smallest. In the segment variables x = α, y = 1 − β these are the triangles in the figure.</li>
+    <li><b>Sum.</b> T<sub>A</sub> ∪ T<sub>B</sub> ∪ T<sub>C</sub> is the whole region 0 ≤ x ≤ y ≤ 1 with flat measure: the segment formula above. The insertion becomes (q₃)<sub>ȧ</sub> = x k<sub>ȧ</sub> + y k′<sub>ȧ</sub>, the Taylor weight of φ̄(z₁) seen from the two output points z<sub>x</sub>, z<sub>y</sub>.</li>
+    <li><b>Letters.</b> ε(k,k′) and the remaining powers of k, k′ become derivatives of the two ghosts, and ∂c becomes λ̄ by the rule above.</li>
+  </ol>
+
+  <div class="split">
+    <figure class="region">
+      <svg viewBox="0 0 330 290" role="img" aria-label="The region 0 ≤ x ≤ y ≤ 1 in the (x, y) plane, cut from its centroid (1/3, 2/3) into three triangles: T_A on the edge x = 0, T_C on the edge y = 1, T_B on the diagonal x = y.">
+        <polygon class="ra" points="70,250 70,40 140,110"></polygon>
+        <polygon class="rc" points="70,40 280,40 140,110"></polygon>
+        <polygon class="rb" points="70,250 280,40 140,110"></polygon>
+        <polygon class="edge" points="70,250 70,40 280,40"></polygon>
+        <line class="cut" x1="70" y1="250" x2="140" y2="110"></line>
+        <line class="cut" x1="280" y1="40" x2="140" y2="110"></line>
+        <line class="cut" x1="70" y1="40" x2="140" y2="110"></line>
+        <circle class="pt" cx="140" cy="110" r="3.2"></circle>
+        <text x="80" y="150">T<tspan font-size="11" dy="4">A</tspan></text>
+        <text x="158" y="72">T<tspan font-size="11" dy="4">C</tspan></text>
+        <text x="158" y="148">T<tspan font-size="11" dy="4">B</tspan></text>
+        <text x="148" y="106" class="small">(⅓, ⅔)</text>
+        <text x="20" y="266" class="small">(0, 0)</text>
+        <text x="20" y="36" class="small">(0, 1)</text>
+        <text x="258" y="28" class="small">(1, 1)</text>
+        <text x="40" y="150">y</text>
+        <text x="170" y="26">x</text>
+      </svg>
+    </figure>
+    <div>
+      <p>Each triangle has area ⅙, a third of the whole, which gives the Konishi shares ⅙, ⅙, ⅓, ⅓. The triangles also read physically. T<sub>A</sub> lies on x = 0, where the first gaugino sits at the ψ₊ letter; A₁ and A₂ have their marked line there. T<sub>C</sub> lies on y = 1, where the second gaugino sits at the φ̄ letter (graph C). T<sub>B</sub> lies on the diagonal x = y, where the two gauginos coincide; B has its marked line between the vertices.</p>
+      <p>The split among graphs depends on the regularization; the sum does not. With the marked line at the top of the Schwinger range (t<sub>m</sub> = L and the others below), each graph would instead be the kite where its coordinate is largest.</p>
+    </div>
+  </div>
+
+  <h3>Each graph, checked against the engine</h3>
+  <p>The table gives each graph's fraction of the coefficients of k², kk′, k′² in the component ȧḃ = 1̇1̇ (k² stands for (k<sub>+1̇</sub>)²), and of the Konishi anomaly. These are the moments ∫x², ∫2xy, ∫y² and the area of each triangle. For all three components ȧḃ and for tr ψ₊φ̄, the engine's class of each graph equals −½ ε(k,k′) × (½ for A₁, A₂) × the integral over its triangle, exactly.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>graph</th><th>marked line</th><th>region</th><th>k²</th><th>kk′</th><th>k′²</th><th>tr ψ₊φ̄</th></tr></thead>
+      <tbody>
+        <tr><td>A₁</td><td>ψ₁ – ψ₁⁺</td><td>½ T<sub>A</sub></td><td class="num">1/54</td><td class="num">7/162</td><td class="num">19/162</td><td class="num">1/6</td></tr>
+        <tr><td>A₂</td><td>F̄⁺ – F̄</td><td>½ T<sub>A</sub></td><td class="num">1/54</td><td class="num">7/162</td><td class="num">19/162</td><td class="num">1/6</td></tr>
+        <tr><td>B</td><td>ψ̄⁺ – ψ̄</td><td>T<sub>B</sub></td><td class="num">13/27</td><td class="num">31/81</td><td class="num">19/81</td><td class="num">1/3</td></tr>
+        <tr><td>C</td><td>φ̄ – φ̄⁺</td><td>T<sub>C</sub></td><td class="num">13/27</td><td class="num">43/81</td><td class="num">43/81</td><td class="num">1/3</td></tr>
+        <tr><td><b>sum</b></td><td></td><td>0 ≤ x ≤ y ≤ 1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>In physical letters, for the Konishi operator: A₁ and A₂ give ⅓κ ε<sup>ċḋ</sup> tr λ̄<sub>ċ</sub>λ̄<sub>ḋ</sub> each, B and C give ⅔κ each, total 2κ. The per-graph λ̄ forms for the three derivative components are in <span class="mono">stage20/konishi_amplitudes.json</span>.</p>
+
+  <h2>Why only these graphs</h2>
+  <div class="grid">
+    <figure>
+      <div class="plate"><img src="fig/excluded_A_contraction.svg" alt="Excluded graph (a): the gauge field A_{+a} of the covariant derivative in O runs on the marked line to the vertex A-plus [A, c]; that vertex's own A_{+a} line, from I1 to I2, is crossed out in red."></div>
+      <figcaption><span class="verdict">zero</span><b>(a) Contracting A₊ȧ from the covariant derivative.</b> No line of the split gauge ends on A₊ȧ: it is not a cohomology field (ΠA₊ȧ = 0), not a contact type, and G<sub>split</sub>A₊ȧ = 0. Only the marked line reaches it, pairing it with A⁺, which occurs in one vertex only, A⁺[A, c]. That vertex's own A₊ȧ then has nowhere to go <span class="no">✗</span>. The graph is zero for every operator and at every loop.</figcaption>
+    </figure>
+    <figure>
+      <div class="plate"><img src="fig/excluded_box.svg" alt="Excluded graph (b): a box with the operator, three vertices, two outgoing ghosts c and an outgoing gauge field A_{+a}, which is crossed out in red."></div>
+      <figcaption><span class="verdict">zero</span><b>(b) A box with an outgoing A.</b> A one-loop graph whose outputs are letters contributes only if it has E = 2V − 3 lines, counting 𝒪 as a vertex: the triangle has 3 = 3, the box 4 ≠ 5. An outgoing A₊ȧ is not a letter at all, since ΠA₊ȧ = 0 <span class="no">✗</span>. The gauge field of the other chirality, the 1-form partner of c, passes the count, but it is the Q₀-partner of ∂̄c and drops out of the class.</figcaption>
+    </figure>
+  </div>
+  <ul>
+    <li><b>Checked by graphs.</b> One- and two-loop fan graphs of the original theory with A₊ȧ among the letters are zero. In the standard gauge ⟨A₊ȧA₋ḃ⟩ ≠ 0 and graph (a) is non-zero. There it changes the representative of Q₁𝒪, not its class; the classes agree along an explicit path of gauges.</li>
+    <li><b>Where the [A, ·] of the output comes from.</b> The answer is written with covariant derivatives, but no graph produces their A-terms. In Q₀-cohomology D₊ȧ and ∂₊ȧ agree, because A₊ȧ is paired with λ̄ by the contact homotopy. So the class fixes the output up to its A-completion, and gauge covariance fixes that completion. The Konishi case has no derivative on the output and needs none.</li>
+    <li><b>Other graphs.</b> Two-to-one graphs (both letters into one vertex) have E = 2 ≠ 1, and their numerators vanish identically, in the standard gauge too. Every quartic vertex contains A₊ȧ. Of the 625 pairs of cubic vertex structures, only the four above are non-zero, as form degree predicts. Superpotential vertices drop out by the charge below.</li>
+  </ul>
+
+  <h2>The chiral superpotential</h2>
+  <p>N=4 needs the chiral superpotential W as well as W̄. The open question was whether W loops produce counterterms or corrections to the master equation that reach Q<sub>n</sub>, for instance through a tadpole. They do not, at any loop. The argument is a charge:</p>
+  <div class="eq">χ = #φ + #ψ₂ − #φ⁺ − #ψ₂⁺</div>
+  <ul>
+    <li><b>Vertices.</b> Every term of the gauge-fixed cubic vertex, with W and W̄ on (477 terms), has χ ≥ 0. The W terms Fφφ and φψ₁ψ₂ have χ = 2. The only charge-0 terms that contain a charged field are φ⁺[φ, c] and ψ₂⁺[ψ₂, c]. The quartic vertices have χ = 0 or 1.</li>
+    <li><b>Lines.</b> Every line of the split gauge is neutral. The only charged pairs are φ⁺–ψ₂ (contact) and φ–φ⁺, ψ₂–ψ₂⁺ (heat kernel), checked on all 40 × 40 pairs of coordinates. In the standard gauge this fails, since ⟨φ φ̄⟩ ≠ 0.</li>
+    <li><b>External legs.</b> Projected to cohomology, φ, ψ₂ and ψ₂⁺ vanish. φ⁺ survives with χ = −1, on the 1-form part of γ, and never on a letter. The letters of 𝒪 carry no charge.</li>
+    <li><b>Consequence.</b> In any graph the vertex charges add up to the external charge, which is ≤ 0. So every vertex has χ = 0 and no W vertex occurs. Counterterms and master-equation corrections that depend on W have χ ≥ 2. They may exist, but they live in a sector that no graph with cohomology legs can enter, tadpoles included. That sector is acyclic (φ → ψ₂ and ψ₂⁺ → φ⁺ are trivial pairs), so the corrections can be chosen inside it. Q<sub>n</sub> on cohomology, at every loop, is the same with W on or off.</li>
+    <li><b>Graph check.</b> The four graphs with W on: unchanged. With every vertex term containing φ, ψ₂, φ⁺ or ψ₂⁺ deleted: unchanged. One-loop bubbles with a W vertex and all legs free: zero.</li>
+  </ul>
+  <h3>N=4, checked in its own engine</h3>
+  <p>A three-flavour version of the engine carries three adjoint chiral multiplets with W = tr Φ₁[Φ₂, Φ₃] and W̄ = tr Φ̄₁[Φ̄₂, Φ̄₃]: 72 coordinates per momentum mode, every coupling solved from the master equation. The master equation leaves one superpotential per cyclic word; the N=4 one is picked out by its F-terms.</p>
+  <ul>
+    <li><b>Structure.</b> 975 vertex terms with charges 0, 1, 2 only, and every W term has χ = 2. Split-gauge lines are neutral and flavour-diagonal. The facts behind the bridge, (T), (3), (B1), and (B2) with W off, hold term by term.</li>
+    <li><b>Q₁.</b> On all 64 ordered pairs of the letters c, b, γ<sub>f</sub>, β<sub>f</sub>, the original theory equals the holomorphic theory with W on, with W off, and with W on and every charged term deleted. This was checked with no derivative and with ∂₁, ∂₂ or ∂₁² on the second letter (256 cases), and includes the W̄-dependent outputs β₁β₂ → c γ₃ and b β₁ → γ₂γ₃. Each flavour's Konishi pair gives the one-flavour anomaly.</li>
+    <li><b>W loops.</b> Every one-loop graph with a W vertex and all external legs free vanishes identically: bubbles, and triangles with the heat kernel on any line. A control with an ordinary vertex in place of W does not vanish. Beyond one loop the charge argument covers it.</li>
+  </ul>
+
+  <h2>Why Q₁ is well defined here</h2>
+  <p>Q<sub>n</sub> is defined by the renormalized Ward identity, ŝ(𝒪<sub>R</sub>) = (ŝ𝒪)<sub>R</sub>. Counterterms and finite renormalizations change it by a conjugation, and gauges are related the same way. So "the" Q<sub>n</sub> of the original theory exists once a scheme is fixed, while its cohomology and the loop order at which a class lifts do not depend on the choice.</p>
+  <ul>
+    <li><b>The split gauge fixes the scheme canonically.</b> A counting of b/β-type letters shows that every graph containing a contractible field is a tree. So with W off there are no divergences, no counterterms and no finite corrections to the master equation at any loop. With W on, the charge χ keeps every W-dependent correction away from Q<sub>n</sub>. The graphs above are the whole computation.</li>
+    <li><b>No anomalous transformation of single letters.</b> On one letter Q<sub>n</sub> = 0 for every n ≥ 1, including the letters ψ₊ = ψ₁ + F̄⁺ and f₊₊ + λ₂⁺ that contain antifields. The anomaly lives on pairs of letters. In other gauges or schemes single fields acquire corrections (field renormalizations, mixing with antifields); those are the conjugation and drop out of every invariant statement.</li>
+    <li><b>Antifields still appear.</b> They are in the closed letter ψ₁ + F̄⁺ (graph A₂) and in every vertex, the BRST couplings X⁺[X, c].</li>
+    <li><b>In the standard supersymmetric gauge</b> the same class comes out. The raw graphs carry more components and regulator-dependent log(3/2) terms, and are related to these by an explicit transport along a path of gauges.</li>
+  </ul>
+  <p class="note">Computed with an exact-arithmetic BV engine for N=1 super-Yang–Mills with one adjoint chiral multiplet and cubic superpotentials W and W̄: full cubic vertex from the master equation, cutoff heat-kernel regularization, symbolic momenta. Figures: FeynArts 3.12, model files <span class="mono">KonishiBV.mod</span> and <span class="mono">KonishiExcluded.mod</span>, restyled in Mathematica. Normalizations follow the project's conventions (κ = g²N/16π², planar).</p>
+</div>

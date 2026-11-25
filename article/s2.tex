@@ -1,0 +1,77 @@
+\section{Setting}\label{sec:setting}
+
+\subsection{Effective BV theories}\label{sec:costello}
+We use Costello's formalism \cite{Costello,CG2} on flat Euclidean $\mathbb R^4$ with constant coefficients and weight $e^{I/\hbar}$. A free BV theory is a graded space of fields $\cE$ with a differential $Q$ and an odd pairing; $\cO(\cE)$ denotes formal power series on Schwartz fields and $\Oloc\subset\cO(\cE)$ the local functionals. A \emph{gauge fixing operator} is an odd self-adjoint operator $G$ with $G^2=0$ and $[Q,G]=q^2$, the scalar Laplacian in momentum space. Write
+\[
+\kappa_L=e^{-Lq^2},\qquad C_{\eps,L}=\int_\eps^L\kappa_l\,dl=\frac{\kappa_\eps-\kappa_L}{q^2},\qquad P_{\eps,L}=G\,C_{\eps,L}.
+\]
+For a matrix $X$ acting on linear functionals, $\dP X$ denotes the second-order contraction operator on $\cO(\cE)$ whose kernel is $X$ applied to the BV kernel. Its parity is opposite to that of $X$; $\Delta_L=\dP{\kappa_L}$ is the BV Laplacian at scale $L$, $\dP{P_{\eps,L}}$ the propagator contraction, and
+\begin{equation}\label{eq:QdP}
+[Q,\dP X]=\dP{[M,X]},\qquad [Q,\dP{P_{\eps,L}}]=\Delta_\eps-\Delta_L ,
+\end{equation}
+where $M$ is the matrix of $Q$ and brackets are graded commutators. All contraction operators graded-commute.
+
+A \emph{regularized theory} is a bare weight $Z^B(\eps)=e^{I^B(\eps)/\hbar}$ together with its flow
+\[
+Z[\eps,L]=e^{\hbar\dP{P_{\eps,L}}}Z^B(\eps),\qquad (Q+\hbar\Delta_L)Z[\eps,L]=e^{\hbar\dP{P_{\eps,L}}}\,(Q+\hbar\Delta_\eps)Z^B(\eps).
+\]
+A \emph{quantization} of a classical interaction $I_{\rm cl}\in\Oloc$ is a family $I[L]=\lim_{\eps\to0}\hbar\log Z[\eps,L]$ obtained from $I^B(\eps)=I_{\rm cl}-I^{CT}(\eps)$ with local counterterms, such that $(Q+\hbar\Delta_L)e^{I[L]/\hbar}=0$ for all $L$. Quantizations in a fixed gauge form a simplicial set $\cQ$, with truncations $\cQ^{(n)}$ modulo $\hbar^{n+1}$; a one-simplex is a family over $\Omega^*([0,1])$. We use the following results of \cite{Costello,CG2} as foundations and do not re-derive them.
+
+\begin{inputthm}[counterterms]\label{in:ct}
+For a renormalization scheme and every $I\in\Oloc[[\hbar]]$, cubic modulo $\hbar$ and modulo a nilpotent ideal of parameters, there are unique local counterterms such that the limit $\eps\to0$ of the flow exists; the limit is asymptotically local as $L\to0$. This holds for edge kernels of the form (differential operator)$\,\times\,l^k\times$(Gaussian), over any nilpotent or pro-nilpotent graded base ring.
+\end{inputthm}
+
+\begin{inputthm}[obstructions and torsors]\label{in:tor}
+If a family satisfies the master equation modulo $\hbar^{n+1}$, its failure at order $n+1$ is the tree-level flow of a local functional $O\in\Oloc$ of degree one, closed for $s=Q+\{I_{\rm cl},\cdot\}$. A lift to order $n+1$ exists iff $[O]=0$ in $H^1(\Def)$, $\Def=(\Oloc,s)$, and the lifts form a torsor for $\Def$: the maps $\cQ^{(n+1)}\to\cQ^{(n)}$ are fibrations whose non-empty fibres have $\pi_k=H^{-k}(\Def)$. In the renormalizable class $\Def$ may be replaced by its marginal part \cite[Thm 9.3.4.1]{CG2}.
+\end{inputthm}
+
+\paragraph{Parametrix form.} The same notion has an equivalent formulation \cite[\S7.2]{CG2} in which scales are replaced by parametrices; we use it for the questions of locality and support. A \emph{parametrix} is a symmetric distributional kernel $\Phi$ on $\mathbb R^4\times\mathbb R^4$ with values in $\cE\otimes\cE$ and proper support, such that $([Q,G]\otimes1)\Phi-K_{\rm Id}$ is smooth, where $K_{\rm Id}$ is the kernel of the identity for the BV pairing. Its propagator and its BV kernel are
+\[
+P(\Phi)=\tfrac12\,(G\otimes1+1\otimes G)\,\Phi,\qquad K_\Phi=K_{\rm Id}-QP(\Phi)\quad\text{(smooth)},\qquad \Delta_\Phi=\dP{K_\Phi}.
+\]
+A theory is a family $I[\Phi]$ of functionals with smooth first derivative and proper support such that $I[\Phi]=W(P(\Phi)-P(\Psi),I[\Psi])$, $(Q+\hbar\Delta_\Phi)e^{I[\Phi]/\hbar}=0$, and the \emph{locality axiom} holds: the part $I_{i,k}[\Phi]$ of order $\hbar^i$ and arity $k$ is supported on the $k$-tuples of points lying pairwise in $\mathrm{Supp}(\Phi)^{c(i,k)}$, the $c(i,k)$-fold composite of the support of $\Phi$. In \cite{CG2} $c=3i+k$, and it is remarked there that any bound of this form gives the same notion: equivalently, for every neighbourhood $U$ of the small diagonal the support of $I_{i,k}[\Phi]$ lies in $U$ for all sufficiently small $\Phi$. For a scalar parametrix $\Phi=\varphi(x-y)\,K_0$, with $K_{\rm Id}=\delta(x-y)K_0$ and $q^2\hat\varphi=1-\hat k$, $k$ smooth with compact support, one has $P(\Phi)=G\hat\varphi$ and $K_\Phi=k\,K_0$; the formulas of Section~\ref{sec:transfer} are these with $\hat k=\kappa_L$, $\hat\varphi=C_{0,L}$, and the heat-kernel family is $I[L]=W(P_{0,L}-P(\Phi),I[\Phi])$. The equivalence of the two formulations, under which asymptotic locality becomes the locality axiom, belongs to the foundations \cite{Costello}, \cite[\S7.2.4]{CG2}.
+
+\subsection{The physical theory at \texorpdfstring{$\xi_0$}{xi0}}\label{sec:phys}
+The physical theory has a compact gauge group with Lie algebra $\fg$, chiral multiplets $(\phi,\psi,F)$ in a representation $\cR$, vector multiplets $(V_\mu,\lambda,\lamb,D)$, ghost $c$, antighost $c'$, multiplier $B$, and a gauge-invariant cubic superpotential $W$. All auxiliary fields are kept. For commuting spinors $(\xi Q+\bar\xi\bar Q)^2=2\xi\sigma^\mu\bar\xi P_\mu$ vanishes only if $\xi=0$ or $\bar\xi=0$, so a nilpotent supercharge is chiral or antichiral; by rotations and $R$-symmetry we take $Q=\xi_0^\alpha Q_\alpha$ with $\xi_0=(1,0)$. With one commuting ghost $\xi$ for the chiral supercharges the classical BV action is linear in $\xi$ and satisfies the master equation, because the off-shell algebra closes. At $\xi=\xi_0$ write the interaction as
+\[
+I_{\rm cl}=q+I^{\ge3},\qquad Q_s:=(q,\cdot),\qquad \Qtw:=\QBV+Q_s ,
+\]
+with $q$ quadratic (the linearized supersymmetry transformations) and $I^{\ge3}$ of arity at least three. All coefficients of $I_{\rm cl}$ were solved from the master equation, not assumed (Stages 1, 4, 6, 7 of the accompanying notes).
+
+\paragraph{The gauge.} In Lorenz--Feynman gauge the gauge fixing operator does not commute with $Q_s$. We use instead the gauge fermion
+\begin{equation}\label{eq:gauge}
+\Psi_\xi=\tr c'\big(\partial\!\cdot\!V+iD\big),
+\end{equation}
+without a $B^2$ term. Its gauge fixing operator $G_\xi$ is Lorentz invariant, satisfies $G_\xi^2=0$, $[\QBV,G_\xi]=q^2$ and
+\begin{equation}\label{eq:A2}
+[Q_s,G_\xi]=0 ,
+\end{equation}
+so it is at the same time a gauge fixing operator for $(\cE,\QBV)$ and for $(\cE,\Qtw)$. For chiral multiplets the standard operator already has this property. The family $\Psi_s=\tr c'(\partial\!\cdot\!V+isD-\tfrac{1-s^2}2B)$ connects \eqref{eq:gauge} to Lorenz--Feynman gauge through gauge fixing operators. Also $(G_\xi Q_s)^2=0$, so chains of the quadratic vertex $q$ terminate and the flow of $q+I^{\ge3}$ is well defined although $\xi_0$ is not a formal parameter.
+
+\subsection{The splitting}\label{sec:split}
+\begin{proposition}[free transfer data]\label{prop:split}
+For each multiplet the twisted complex splits, compatibly with the BV pairing, as $\cE=\Ehol\oplus\Eac$ with
+\[
+\iota':\Ehol\to\cE,\qquad \pi':\cE\to\Ehol,\qquad \pi'\iota'=1,\qquad \Pi=\iota'\pi',\qquad \Qtw h'+h'\Qtw=1-\Pi ,
+\]
+where $h'$ is a \emph{constant} matrix with $h'^2=0$, $h'\Pi=\Pi h'=0$, and $(\Ehol,\Qtw)$ is a sum of Dolbeault complexes on $\C^2$: $\Omega^{0,\bullet}[1]\oplus\Omega^{2,\bullet}$ for a vector multiplet and $\Omega^{0,\bullet}\oplus\Omega^{2,\bullet}[1]$ for a chiral multiplet. The compression of $G_\xi$ is $\pi'G_\xi\iota'=\dbar^*$.
+\end{proposition}
+The splitting is obtained by the homological perturbation lemma from the Moore--Penrose inverse of the constant part of $\Qtw$; every identity is verified symbolically in the momenta (\script{stage1}). On linear coordinates $\pi'$ sends each physical field to the holomorphic field it is cohomologous to, and $\iota'$ sends each holomorphic coordinate to a $\Qtw$-closed combination of physical fields and antifields; both are tabulated in Section~\ref{sec:inverse}.
+
+Three gauge fixing operators of $(\cE,\Qtw)$ enter:
+\[
+G_\xi,\qquad G_{\rm mid}=\Pi G_\xi\Pi+(1-\Pi)G_\xi(1-\Pi),\qquad G_{\rm split}=\iota'\dbar^*\pi'+q^2h' .
+\]
+Consecutive ones anticommute, so the straight lines between them are paths of gauge fixing operators. In the gauge $G_{\rm split}$ the propagator is the sum of the holomorphic propagator and $(\kappa_\eps-\kappa_L)h'$ on $\Eac$: the acyclic propagator from scale $L$ to infinity is $\kappa_Lh'$, a constant matrix times a Gaussian.
+
+\subsection{The holomorphic theory}\label{sec:hol}
+On $\Ehol$, with fields $A\in\Omega^{0,\bullet}(\C^2,\fg)[1]$, $B\in\Omega^{2,\bullet}(\C^2,\fg^*)$, $\gamma\in\Omega^{0,\bullet}(\C^2,\cR^\vee)$, $\beta\in\Omega^{2,\bullet}(\C^2,\cR)[1]$ (twisted by powers of the canonical bundle fixed by the $R$-charges), the classical elimination of $\Eac$ gives
+\begin{equation}\label{eq:Ihol}
+\Ihol=\tfrac12\langle B,[A,A]\rangle+\langle\beta,A\cdot\gamma\rangle+\int\Wb(\gamma),
+\end{equation}
+holomorphic BF theory coupled to $\beta\gamma$ systems with the antichiral superpotential. This is proved by a weight argument and machine-checked for pure gauge theory, for adjoint matter with a cubic superpotential and for charged matter in a background (Stages 4, 6, 7). The chiral superpotential restricts to zero. The \emph{direct quantization} uses the gauge $\dbar^*$, the scalar heat kernel and no counterterm:
+\begin{equation}\label{eq:direct}
+D[L]=\lim_{\eps\to0}W\big(P^H_{\eps,L},\Ihol\big).
+\end{equation}
+
+\paragraph{Admissible class.} On both sides we may restrict to families that are translation invariant, invariant under the rigid action of the gauge group, invariant under the rotations $U(2)'$ fixing $\xi_0$, of degree zero for the twisted grading ${\rm gh}-R$, and almost homogeneous of weight four for $w=\Delta+\tfrac R2+{\rm gh}-R$ (powers of $\log L$ allowed; couplings of positive dimension are formal parameters with weights). All maps below are homogeneous and equivariant, so every statement holds with or without this restriction; $\Def^{\rm adm}$ denotes the corresponding marginal subcomplex. Rigid gauge invariance of the cochains loses nothing: a constant gauge transformation acts on $\Def$ by $[s,\partial/\partial c_0]$, with $c_0$ the constant mode of the ghost, hence trivially on cohomology, and the group is compact.

@@ -1,0 +1,135 @@
+\section{The transfer at finite cutoff}\label{sec:transfer}
+
+The transfer has three steps. The first and third are explicit linear operators on $Z=e^{I/\hbar}$ that commute with the flow between any two positive scales; the second is a homotopy with an explicit generator at finite cutoff.
+
+\subsection{Dressing: the twist is a specialization}
+Let $\Upsilon_L$ be the algebra automorphism of $\cO(\cE)$ acting on linear functionals by $1-C_{0,L}\,G_\xi Q_s$, and $\cD_L=\Upsilon_L\,e^{-q/\hbar}$.
+
+\begin{proposition}[dressing]\label{prop:dress}
+For all $0<\eps<L$,
+\[
+\cD_L\,e^{\hbar\dP{P_{\eps,L}}}=e^{\hbar\dP{P_{\eps,L}}}\,\cD_\eps,\qquad
+\cD_L\,(\QBV+\hbar\Delta_L)=(\Qtw+\hbar\Delta_L)\,\cD_L .
+\]
+Hence $I\mapsto J=\Upsilon_L(I[L]-q)$ is a bijection between quantizations of the physical theory at $\xi_0$ and quantizations of the twisted theory $(\cE,\Qtw,I^{\ge3})$, in the same gauge, with the same propagator and heat kernel; it is linear over any base ring.
+\end{proposition}
+\begin{proof}
+Three operator identities. (i) $e^{-q/\hbar}(\QBV+\hbar\Delta_L)e^{q/\hbar}=\QBV+\kappa_LQ_s+\hbar\Delta_L$, because $(q,\cdot)_L=\kappa_LQ_s$ and $(q,q)=0$. (ii) $e^{\hbar\dP P}e^{q/\hbar}=e^{q/\hbar}e^{B_P}e^{\hbar\dP P}$, where $B_P$ is the derivation with matrix $C_{\eps,L}G_\xi Q_s$; the next commutators vanish because $G_\xi Q_sG_\xi=-Q_sG_\xi^2=0$ by \eqref{eq:A2}. (iii) Conjugation by $1-C_{0,L}G_\xi Q_s$ turns $\QBV+\kappa_LQ_s$ into $\QBV+Q_s$, since $[\QBV,G_\xi Q_s]=q^2Q_s$ and $\kappa_L+q^2C_{0,L}=1$; it preserves the BV kernel and the propagator, and $\Upsilon_L e^{B_{P_{\eps,L}}}=\Upsilon_\eps$.
+\end{proof}
+The heat-regularized supercharge $\kappa_LQ_s$ appears at scale $L$ and is undone by an explicit change of variables. Applied at the cutoff, the proposition transfers the bare action together with its counterterms: $J^B(\eps)=\Upsilon_\eps(I^{\ge3}-I^{CT}(\eps))$, and $\Upsilon_\eps-1=O(\eps)$. Nothing is renormalized a second time.
+
+\subsection{Change of gauge: an explicit regularized homotopy}\label{sec:paths}
+Let $G_t$, $t\in[0,1]$, be a polynomial path of gauge fixing operators of a free complex $(\cE,Q)$: $G_t^2=0$, $[Q,G_t]=q^2$. Then $[Q,\dot G_t]=0$ and $G_t\dot G_t+\dot G_tG_t=0$. Put
+\[
+T_{\eps,L}=\int_\eps^Ll\,\kappa_l\,dl,\qquad R_t(\eps,L)=G_t\dot G_t\,T_{\eps,L},\qquad \Delta^{\dot G}_L=\dP{\dot G_t\kappa_L},\qquad \nabla_t=\partial_t-\hbar L\,\Delta^{\dot G}_L .
+\]
+\begin{lemma}\label{lem:path}
+$\ \partial_t\,\dP{P_t(\eps,L)}=[Q,\dP{R_t(\eps,L)}]+L\,\Delta^{\dot G}_L-\eps\,\Delta^{\dot G}_\eps$, where $\dP{R_t}$ is odd and $\Delta^{\dot G}$ even.
+\end{lemma}
+\begin{proof}
+$[Q,G_t\dot G_t]=q^2\dot G_t$ and $\int_\eps^Ll\,q^2\kappa_l\,dl=\eps\kappa_\eps-L\kappa_L+C_{\eps,L}$; apply \eqref{eq:QdP}.
+\end{proof}
+The primitive $R_t$ is the $dt$-component of the propagator of the family over $\Omega^*([0,1])$, whose generalized Laplacian is $q^2+dt\,\dot G_t$; it has one more power of the proper time than the propagator and is less singular.
+
+\begin{proposition}[regularized homotopy formula]\label{prop:homotopy}
+For arbitrary bare data $Z^B_t(\eps)$, $Y^B_t(\eps)$ put $Z_t[\eps,L]=e^{\hbar\dP{P_t}}Z^B_t$ and $Y_t[\eps,L]=e^{\hbar\dP{P_t}}Y^B_t+\hbar\,\dP{R_t(\eps,L)}Z_t[\eps,L]$. With the cutoff defects $\Theta_t=(Q+\hbar\Delta_\eps)Z^B_t$ and $\Xi_t=\nabla_tZ^B_t-(Q+\hbar\Delta_\eps)Y^B_t$,
+\begin{equation}\label{eq:homotopy}
+\nabla_tZ_t[\eps,L]-(Q+\hbar\Delta_L)Y_t[\eps,L]=e^{\hbar\dP{P_t}}\Xi_t+\hbar\,\dP{R_t(\eps,L)}\,e^{\hbar\dP{P_t}}\Theta_t .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Differentiate in $t$, use Lemma~\ref{lem:path}, and $[Q,\dP R]Z=(Q+\hbar\Delta_L)\dP RZ+\dP R(Q+\hbar\Delta_L)Z$, valid because $\dP R$ is odd and anticommutes with $\Delta_L$.
+\end{proof}
+So along a path the effective weight changes by the Gaussian operator $\hbar L\Delta^{\dot G}_L$ and by a BV-exact term whose generator, for $t$-independent bare data, is the sum of the graphs of the theory with one marked edge carrying $R_t$:
+$H_t[\eps,L]=\hbar^2e^{-I_t/\hbar}\dP{R_t(\eps,L)}e^{I_t/\hbar}$. A pair $(Z_t,Y_t)$ with vanishing right side of \eqref{eq:homotopy} in the limit, and satisfying the master equation, is a one-simplex of quantizations.
+
+\begin{theorem}[path lifting]\label{thm:path}
+Let $G_t$ be a path and $\{I_0[L]\}$ a quantization in the gauge $G_0$, of any order $n\le\infty$, over a nilpotent or pro-nilpotent base ring. There is a family over the interval restricting to it at $t=0$, unique up to homotopy. If the path is homogeneous and invariant under a compact group the family can be taken admissible.
+\end{theorem}
+\begin{proof}
+Induct on the order in $\hbar$; the classical interaction with $H=0$ is a family. Given a family modulo $\hbar^{n+1}$, extend it by the $t$-independent local term of the given quantization; counterterms exist by Input~\ref{in:ct}. By \eqref{eq:homotopy} the failure of the two equations at order $n+1$ is a pair $(O_t,O'_t)$ of local functionals of degrees $(1,0)$, and $(Q+\hbar\Delta_L)^2=0$, $[\nabla_t,Q+\hbar\Delta_L]=0$ give, after $L\to0$ (the extra terms contain the tree-level generator with an edge $R_t(0,L)$ or an explicit factor $L$),
+\[
+sO_t=0,\qquad\partial_tO_t=s\,O'_t,\qquad O_0=0 .
+\]
+Hence $O_t=s\int_0^tO'_u\,du$, and replacing $I^{(n+1)}_t$ by $I^{(n+1)}_t-\int_0^tO'_u\,du$ removes both defects and vanishes at $t=0$. Two lifts first differ by a pair $(J_t,J'_t)$ with $sJ_t=0$, $\partial_tJ_t=sJ'_t$, $J_0=0$, the boundary of $(\int_0^tJ'_u\,du,0)$.
+\end{proof}
+This replaces the appeal to the fibration theorem of \cite{CG2} over the space of gauge fixing operators, which was hypothesis (H2) of an earlier version of this work. The correction at each order is an explicit integral of the $dt$-component of the obstruction; the counterterms along the path are not computed. The identities of Lemma~\ref{lem:path} and Proposition~\ref{prop:homotopy} are verified on the two legs $G_\xi\to G_{\rm mid}\to G_{\rm split}$, including \eqref{eq:homotopy} on random bare data that solve no equation (\script{stage8/check\_paths.py}, \script{check\_homotopy.py}).
+
+\subsection{Ultralocal pushforward}
+In the gauge $G_{\rm split}$ let $R$ be restriction of functionals to $\Ehol$ and $\cP_L=R\,e^{\hbar\kappa_L\dP{h'}}$.
+\begin{proposition}[pushforward]\label{prop:push}
+For all $0<\eps<L$,
+\[
+\cP_L\,e^{\hbar\dP{P^{\rm split}_{\eps,L}}}=e^{\hbar\dP{P^H_{\eps,L}}}\,\cP_\eps,\qquad
+\cP_L\,(\Qtw+\hbar\Delta_L)=(\dbar+\hbar\Delta^H_L)\,\cP_L .
+\]
+So $Z_{\rm hol}[L]=\cP_LZ[L]$ is a quantization on $\Ehol$ in the gauge $\dbar^*$ with the scalar heat kernel, with classical limit the elimination of $\Eac$ by trees with propagator $h'$.
+\end{proposition}
+\begin{proof}
+$[\Qtw,\dP{h'}]=\Delta^{\rm ac}$, the acyclic part of the BV Laplacian, because $[\Qtw,h']=1-\Pi$; the acyclic propagators add up, $(\kappa_\eps-\kappa_L)h'+\kappa_Lh'=\kappa_\eps h'$; $R$ commutes with $\Qtw$, with $\Delta^H$ and with the holomorphic propagator.
+\end{proof}
+The acyclic edge $\kappa_Lh'$ is a smooth Gaussian of width $\sqrt L$, so nothing diverges and nothing is renormalized again. A constant $h'$ is essential: with a gauge fixing operator on $\Eac$ not divisible by $q^2$ the edge to infinite scale would be long range.
+
+\paragraph{Locality.} Proposition~\ref{prop:push} gives the flow and the master equation of the pushed-forward family. That it is again a theory, that is, local at small scales, is a statement about supports, and it is cleanest in the parametrix form of Section~\ref{sec:costello}. In the gauge $G_{\rm split}=G_H+q^2h'$, $G_H=\iota'\dbar^*\pi'$, we use: $\pi'\iota'=1$; $\Pi h'=h'\Pi=0$; $\Pi$ is self-adjoint for the pairing and $h'$ has the adjointness of a gauge fixing operator, so that $(h'\otimes1)K_{\rm Id}=(1\otimes h')K_{\rm Id}$; and $K_{\rm Id}=(\iota'\otimes\iota')K^H_{\rm Id}+K^{\rm ac}_{\rm Id}$ with $(\Pi\otimes1)K^{\rm ac}_{\rm Id}=0$ (Proposition~\ref{prop:split}).
+
+\begin{proposition}[the pushforward of a theory is a theory]\label{prop:local}
+Let $\{I[\Phi]\}$ be a theory on $(\cE,\Qtw)$ in the gauge $G_{\rm split}$. For a parametrix $\Phi$ put
+\[
+C=(h'\otimes1)K_{\rm Id},\qquad H_\Phi=C-(1-\Pi\otimes\Pi)\,P(\Phi),\qquad \Phi^H=(\pi'\otimes\pi')\,\Phi .
+\]
+\begin{enumerate}
+\item $\Phi^H$ is a parametrix of $(\Ehol,\dbar)$ in the gauge $\dbar^*$, with $(\iota'\otimes\iota')P(\Phi^H)=(\Pi\otimes\Pi)P(\Phi)$ and $(\iota'\otimes\iota')K_{\Phi^H}=(\Pi\otimes\Pi)K_\Phi$. Every parametrix of $\Ehol$ is of this form, with $\mathrm{Supp}\,\Phi$ inside any given neighbourhood of its support.
+\item $H_\Phi$ is a smooth kernel supported in $\mathrm{Supp}\,\Phi$, and $QH_\Phi=(1-\Pi\otimes\Pi)K_\Phi$.
+\item $I_{\rm hol}[\Phi^H]:=\hbar\log\big(R\,e^{\hbar\dP{H_\Phi}}e^{I[\Phi]/\hbar}\big)$ depends only on $\Phi^H$, satisfies the renormalization group flow and the master equation of $(\Ehol,\dbar,\dbar^*)$, has smooth first derivative and proper support, and
+\[
+\mathrm{Supp}\,(I_{\rm hol})_{i,k}[\Phi^H]\ \subset\ \big\{(x_1,\dots,x_k):\ (x_r,x_s)\in\mathrm{Supp}(\Phi)^{9i+4k}\ \text{for all}\ r,s\big\}.
+\]
+Hence $\{I_{\rm hol}[\Phi^H]\}$ is a theory on $\Ehol$, and a quantization of $\rho(I_{\rm cl})$ if $\{I[\Phi]\}$ is a quantization of $I_{\rm cl}$.
+\item For a scalar parametrix $H_\Phi=k\,(h'\otimes1)K_0$. For the heat kernel this is the edge $\kappa_Lh'$, and $I_{\rm hol}[L]=\hbar\log\cP_Le^{I[L]/\hbar}$ is the family of Proposition~\ref{prop:push}.
+\end{enumerate}
+Everything is linear over a nilpotent or pro-nilpotent graded base ring.
+\end{proposition}
+\begin{proof}
+(1) $\pi'$ is a differential operator with constant coefficients commuting with $q^2$, so $(q^2\otimes1)\Phi^H-(\pi'\otimes\pi')K_{\rm Id}$ is smooth, and $(\pi'\otimes\pi')K_{\rm Id}=K^H_{\rm Id}$. Since $\pi'G_{\rm split}=\dbar^*\pi'$, $P(\Phi^H)=(\pi'\otimes\pi')P(\Phi)$; apply $\iota'\otimes\iota'$. The statement on $K$ follows from $K_\Phi=K_{\rm Id}-QP(\Phi)$, $Q\iota'=\iota'\dbar$ and $(\Pi\otimes\Pi)K_{\rm Id}=(\iota'\otimes\iota')K^H_{\rm Id}$. Conversely, let $\Psi^H$ be a parametrix of $\Ehol$, $\varphi$ a scalar parametrix of $q^2$ and $f$ a function with proper support, equal to one near the diagonal. Then
+\[
+\Phi=(\iota'\otimes\iota')\Psi^H+\tfrac12\big((1-\Pi)\otimes1+1\otimes(1-\Pi)\big)(f\varphi K_0)
+\]
+is a parametrix of $\cE$ with $\Phi^H=\Psi^H$, because $\pi'(1-\Pi)=0$ and $q^2(f\varphi)-\delta$ is smooth, $\varphi$ being smooth off the diagonal.
+
+(2) Write $S=K_{\rm Id}-(q^2\otimes1)\Phi$, smooth. Since $\Pi h'=h'\Pi=0$ and $\Pi G_H=G_H\Pi=G_H$,
+\[
+(1-\Pi\otimes\Pi)P(\Phi)=\tfrac12\big(G_H\otimes(1-\Pi)+(1-\Pi)\otimes G_H\big)\Phi+C-\tfrac12\big((h'\otimes1)S+(1\otimes h')S^{\rm t}\big),
+\]
+so $H_\Phi=-\tfrac12(G_H\otimes(1-\Pi)+(1-\Pi)\otimes G_H)\Phi+{}$smooth. Now $(q^2\otimes1+1\otimes q^2)\,(G_H\otimes(1-\Pi))\Phi=2\,(G_H\otimes(1-\Pi))K_{\rm Id}-{}$smooth, by the symmetry of $\Phi$, and $(G_H\otimes(1-\Pi))K_{\rm Id}=(G_H(1-\Pi)\otimes1)K_{\rm Id}=0$ because $\Pi$ is self-adjoint and $\pi'(1-\Pi)=0$. The operator $q^2\otimes1+1\otimes q^2$ is elliptic on $\mathbb R^4\times\mathbb R^4$, so $(G_H\otimes(1-\Pi))\Phi$ is smooth; hence so is $H_\Phi$. Its support lies in that of $\Phi$, which contains the diagonal. Next, $QK_{\rm Id}=0$ gives $QC=([Q,h']\otimes1)K_{\rm Id}=((1-\Pi)\otimes1)K_{\rm Id}$, and $(1-\Pi\otimes\Pi)K_{\rm Id}=((1-\Pi)\otimes1)K_{\rm Id}$; with $QP(\Phi)=K_{\rm Id}-K_\Phi$ and $[Q,\Pi]=0$,
+\[
+QH_\Phi=\big((1-\Pi)\otimes1\big)K_{\rm Id}-(1-\Pi\otimes\Pi)\big(K_{\rm Id}-K_\Phi\big)=(1-\Pi\otimes\Pi)K_\Phi .
+\]
+
+(3) By (1), $H_\Phi+P(\Phi)=C+(\iota'\otimes\iota')P(\Phi^H)$. Hence for two parametrices
+\[
+R\,e^{\hbar\dP{H_\Phi}}\,e^{\hbar\dP{P(\Phi)-P(\Psi)}}=R\,e^{\hbar\dP{(\iota'\otimes\iota')(P(\Phi^H)-P(\Psi^H))}}\,e^{\hbar\dP{H_\Psi}}=e^{\hbar\dP{P(\Phi^H)-P(\Psi^H)}}\,R\,e^{\hbar\dP{H_\Psi}},
+\]
+because restriction to $\Ehol$ commutes with the contraction by a kernel in $\iota'\Ehol\otimes\iota'\Ehol$. This is the flow, and for $\Phi^H=\Psi^H$ it shows that $I_{\rm hol}$ depends only on $\Phi^H$. By (2) and \eqref{eq:QdP}, $e^{\hbar\dP{H_\Phi}}(\Qtw+\hbar\Delta_\Phi)=(\Qtw+\hbar\dP{(\Pi\otimes\Pi)K_\Phi})e^{\hbar\dP{H_\Phi}}$, and $R\,(\Qtw+\hbar\dP{(\Pi\otimes\Pi)K_\Phi})=(\dbar+\hbar\Delta_{\Phi^H})R$ by (1): this is the master equation. Contraction with a smooth kernel of proper support and restriction along the differential operator $\iota'$ preserve smooth first derivatives and proper supports.
+
+For the support, $(I_{\rm hol})_{i,k}$ is a finite sum over connected graphs with vertices $I_{i_v,k_v}[\Phi]$ and edges $H_\Phi$. Two external legs are joined by a path; a vertex on it contributes a factor $\mathrm{Supp}(\Phi)^{3i_v+k_v}$ and an edge a factor $\mathrm{Supp}(\Phi)$, so the two points lie in $\mathrm{Supp}(\Phi)^N$ with $N\le\sum_v(3i_v+k_v)+E$. With $V$ vertices and $E$ edges, $\sum_vk_v=k+2E$ and $\sum_vi_v=i-(E-V+1)$, so $N\le3i+k+3(V-1)$. Functionals are taken modulo constants, so every vertex has $k_v\ge1$, and a vertex with $i_v=0$ has $k_v\ge3$. With $V_0$ vertices of the second kind and $V_1$ others, $k+2E\ge3V_0+V_1$ and $i\ge V_1+(E-V+1)$ give $V\le2i+k-2$, hence $N\le9i+4k$.
+
+Modulo $\hbar$, $I_{\rm hol}[\Phi^H]$ is the sum of trees of $I_{\rm cl}$ with edges $H_\Phi+P(\Phi)=C+(\iota'\otimes\iota')P(\Phi^H)$, restricted to $\Ehol$. Cutting a tree along the edges of the second kind, it is a tree with propagator $P(\Phi^H)$ whose vertices are the trees of $I_{\rm cl}$ with the ultralocal edge $C$, restricted to $\Ehol$: the tree-level flow of $\rho(I_{\rm cl})$.
+
+(4) For $\Phi=\varphi K_0$ the propagator is $G_H\hat\varphi+(1-\hat k)h'$ in momentum space; $(G_H\otimes(1-\Pi))(\varphi K_0)=(G_H(1-\Pi)\otimes1)(\varphi K_0)=0$, so $(1-\Pi\otimes\Pi)P(\Phi)=(\delta-k)(h'\otimes1)K_0$. Every step is linear over the base ring.
+\end{proof}
+The identities of the proof were also checked mode by mode with independent kernels on $\Ehol$ and $\Eac$ (\script{stage13/check\_parametrix.py}). The acyclic edge is therefore the ultralocal contraction $h'$ minus the acyclic part of the propagator; at the scale of the heat kernel it is the Gaussian $\kappa_Lh'$.
+
+\begin{corollary}[observables, supports, products]\label{cor:fact}
+For an observable $O$ of the theory in the gauge $G_{\rm split}$ define $\rho(O)$ by the pushforward over $\C[\delta]/\delta^2$,
+\[
+I_{\rm hol}[\Phi^H]+\delta\,\rho(O)[\Phi^H]=\hbar\log\Big(R\,e^{\hbar\dP{H_\Phi}}\,e^{(I[\Phi]+\delta\,O[\Phi])/\hbar}\Big).
+\]
+Then $\rho$ is a cochain map from the observables on $\cE$ to those on $\Ehol$; it sends observables supported on an open set $U$ to observables supported on $U$; and for observables $O,O'$ supported on disjoint open sets, $\rho(O\cdot O')=\rho(O)\cdot\rho(O')$ for the factorization products of \cite[\S8.5]{CG2}. So $\rho$ is a map of prefactorization algebras.
+\end{corollary}
+\begin{proof}
+The first statement is Proposition~\ref{prop:local} over $\C[\delta]/\delta^2$. For the supports: $\rho(O)_{i,k}[\Phi^H]$ is a finite sum of connected graphs with one vertex $O_{r,s}[\Phi]$, vertices of $I[\Phi]$ and edges $H_\Phi$, so by the same counting, now with one vertex of arbitrary valence, its support lies within $\mathrm{Supp}(\Phi)^{12i+4k}$ of the support of the components $O_{r,s}[\Phi]$ involved, which for small $\Phi$ lie in a compact subset of $U^s$ \cite[Def.~8.4.0.1]{CG2}. For the product: by the proof of \cite[Thm~8.5.1.1]{CG2}, for each $(i,k)$ and all sufficiently small $\Phi$ the component $(i,k)$ of the product is that of the product of functionals $O[\Phi]\,O'[\Phi]$. In $R\,e^{\hbar\dP{H_\Phi}}(O[\Phi]O'[\Phi]e^{I[\Phi]/\hbar})$ a connected graph containing both $O$ and $O'$ joins a point of a compact subset of $U$ to a point of a compact subset of the other open set by at most $12i+4k+9$ steps in $\mathrm{Supp}(\Phi)$, which is impossible for small $\Phi$; the remaining graphs give $\rho(O)[\Phi^H]\,\rho(O')[\Phi^H]$. Both sides satisfy the flow, so they agree for all parametrices.
+\end{proof}
+
+\begin{definition}\label{def:tau}
+$\tau:\cQ_{\rm phys}\to\cQ_{\rm hol}$ is the composite of the dressing, the transport along the two legs, and the pushforward. At finite cutoff, the bare action transferred at scale $\eps$ flows with the holomorphic propagator to the transfer at scale $L$ of the regularized physical theory.
+\end{definition}

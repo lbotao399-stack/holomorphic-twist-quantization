@@ -1,0 +1,194 @@
+\section{The loop corrections \texorpdfstring{$s_n$}{s\_n} in the physical theory, to all orders}\label{sec:allorders}
+
+This section answers three questions. What is the $n$-loop correction $s_n$ to the supercharge (the $Q_n$ of \cite{BGKWWY}) in the \emph{physical}, renormalized theory, and how is it computed there? In what sense does it agree with the one of the holomorphic theory? And how does the comparison deal with gauge-covariant operators, whose covariant derivatives contain the gauge field to all orders?
+
+\subsection{Definition in the physical theory}
+Let $\{I[L]\}$ be a quantization of the physical theory twisted by $\xi_0$, with a renormalization scheme for composite operators, that is, with its Bogoliubov map $O\mapsto O_R[L]$ of \eqref{eq:bogoliubov}. By Proposition~\ref{prop:amwi_op} there is a unique operator
+\begin{equation}\label{eq:defsn}
+\hat s=s+\hbar\,s_1+\hbar^2s_2+\dots\ \text{ on }\Oloc(\sE)[[\hbar]],\qquad \hat s_L\big(O_R[L]\big)=\big(\hat s\,O\big)_R[L]\quad\text{for all }L>0 ,
+\end{equation}
+with $\hat s^{\,2}=0$, and a finite renormalization and mixing $dZ_I$ of the composite operators replaces $\hat s$ by $(dZ_I)^{-1}\hat s\,dZ_I$. In physical terms \eqref{eq:defsn} is the Ward identity of the supercharge for composite operators: inside correlation functions the renormalized operator $O_R$ transforms into $(sO)_R+\hbar\,(s_1O)_R+\hbar^2(s_2O)_R+\dots$. The operator $s_n$ is what the physics literature calls $Q_n$. So $Q_n$ \emph{is} defined in the physical theory, with all its counterterms; it depends on the scheme through a conjugation; and its invariant content is the filtered complex $(\Oloc(\sE)[[\hbar]],\hat s)$ up to isomorphism, in particular the pages $(E_r,d_r)$ of Proposition~\ref{prop:paqft_allloop}: $d_1$ is induced by $s_1$ on $H(s)$, $d_2$ by $s_2-s_1s^{-1}s_1$ on $H(d_1)$, and so on.
+
+\subsection{How to compute it}
+\begin{proposition}[two formulas]\label{prop:compute}
+Let $O^B(\eps)=O-O^{CT}(\eps)$ be the bare operator.
+\begin{enumerate}
+\item \textup{(At the cutoff.)} For all $L$,
+\begin{equation}\label{eq:sncut}
+\big(\hat s\,O\big)_R[L]\;e^{I[L]/\hbar}=\lim_{\eps\to0}\,e^{\hbar\dP{P(\eps,L)}}\,\big(Q+\hbar\Delta_\eps\big)\Big(O^B(\eps)\,e^{I^B(\eps)/\hbar}\Big).
+\end{equation}
+Thus $s_nO$ is the local operator produced at order $\hbar^n$ by the graphs with bare vertices, propagators $P(\eps,L)$ and exactly one edge $K_\eps$, coming from $\{I^B,O^B\}_\eps$, $\tfrac12\{I^B,I^B\}_\eps$ or $\hbar\Delta_\eps$, after the contributions of $(sO)_R,\dots,\hbar^{n-1}(s_{n-1}O)_R$ have been subtracted. For a classically closed operator at one loop the edge $K_\eps$ may be replaced by $K_\eps-K_0$: this is the marked edge of \eqref{eq:defect}.
+\item \textup{(At the scale $L$.)} Write $O_R[L]=\sum_b\hbar^bR^{(b)}_LO$ and $\hat s_L=\sum_a\hbar^as^{(a)}_L$, with $s^{(1)}_L=\Delta_L+\{I^{(1)}[L],-\}_L$ and $s^{(a)}_L=\{I^{(a)}[L],-\}_L$ for $a\ge2$. Then
+\begin{equation}\label{eq:snscale}
+R^{(0)}_L\,s_nO=\sum_{a+b=n}s^{(a)}_L\,R^{(b)}_LO-\sum_{b=1}^{n}R^{(b)}_L\,s_{n-b}O .
+\end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) is \eqref{eq:QMEflow} applied to $O^B e^{I^B/\hbar}$, with \eqref{eq:shat} and \eqref{eq:defsn} on the left. (2) is the order $\hbar^n$ of \eqref{eq:defsn}.
+\end{proof}
+The first formula is the one used in the direct computations of \S\ref{sec:direct}; the second is the one used in the proof of Theorem~\ref{thm:oneloop}. They are related by \eqref{eq:QdP}. In the physical theory the right side of \eqref{eq:sncut} at $n$ loops contains every field of the theory, subdivergences with their counterterms, and gauge-field legs to all orders; we have evaluated it only for $n=1$ and two external legs (Propositions~\ref{prop:konishi}, \ref{prop:allentries}). What makes $s_n$ accessible beyond that is not a better way of doing these integrals, but the map of the next two subsections.
+
+\subsection{Agreement with the holomorphic theory}
+For the direct quantization of the holomorphic theory the operator $\hat s^{\mathrm{hol}}$ of Proposition~\ref{prop:amwi_op} is canonical: by Theorem~\ref{thm:williams}(3) composite operators need no counterterm.
+
+\begin{theorem}[agreement of the loop corrections]\label{thm:intertwine}
+Let $I$ be a quantization of the physical theory as in Theorem~\ref{thm:physoneloop}, and $\hat s^{\mathrm{phys}}$ its local quantum BV operator in some scheme.
+\begin{enumerate}
+\item There is a $\C[[\hbar]]$-linear cochain map
+\[
+\Phi_\hbar=\iota_\infty^*+\hbar\,\Phi_1+\hbar^2\Phi_2+\dots:\ \Oloc(\sE)[[\hbar]]\longrightarrow\Oloc(\Ehol)[[\hbar]],\qquad \Phi_\hbar\,\hat s^{\mathrm{phys}}=\hat s^{\mathrm{hol}}\,\Phi_\hbar ,
+\]
+which is a quasi-isomorphism; $\Phi_\hbar O$ is the local operator of the holomorphic theory whose renormalized form is the transfer of $O_R$. It induces the isomorphisms $\Phi_r$ of Proposition~\ref{prop:paqft_allloop} on the pages.
+\item \textup{(Adapted scheme.)} There is a finite operator-mixing map $dZ_I=1+\hbar Z_1+\dots$ of the physical theory such that, in the new scheme,
+\begin{equation}\label{eq:adapted}
+\iota_\infty^*\circ s_n^{\mathrm{phys}}=s_n^{\mathrm{hol}}\circ\iota_\infty^*\qquad\text{for every }n\ge0 .
+\end{equation}
+In this scheme each $s_n^{\mathrm{phys}}$ preserves $\ker\iota_\infty^*$ and induces $s_n^{\mathrm{hol}}$ on $\Oloc(\sE)/\ker\iota_\infty^*\cong\Oloc(\Ehol)$. In any other scheme $\hat s^{\mathrm{phys}}$ is a conjugate of this one.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) By Theorem~\ref{thm:obs} the two filtered complexes of observables are joined by a zig-zag of filtered quasi-isomorphisms which is $\iota_\infty^*$ modulo $\hbar$; under the bijections $O\mapsto O_R$ these are complexes of $\hbar$-torsion-free complete modules, so the zig-zag is represented by a filtered cochain map, constructed order by order in $\hbar$, and its leading term can be taken to be $\iota_\infty^*$. (2) $\iota_\infty^*$ is surjective, with a right inverse $p_\infty^*$ which equals $p^*$ on linear functionals. Solve $\Phi_\hbar\,dZ_I=\iota_\infty^*$ order by order: $Z_1=-p_\infty^*\Phi_1$, and so on. In the new scheme the map of (1) is $\Phi_\hbar\,dZ_I=\iota_\infty^*$.
+\end{proof}
+So the answer to ``does $Q_n$ of the physical theory agree with $Q_n$ of the twisted theory'' is: yes, for every $n$, in the sense \eqref{eq:adapted}. The classical twist map intertwines the complete quantum supercharges, provided the composite operators of the physical theory are renormalized in an adapted scheme; this scheme is in general not Lorentz covariant, only covariant under the twisted rotations. In a scheme chosen for other reasons the two differ by the conjugation of Proposition~\ref{prop:amwi_op}(2), which does not change the pages. At one loop and two legs the map $Z_1$ is the explicit counterterm $h^{(2)}\Theta$ of Proposition~\ref{prop:allentries}(4).
+
+\subsection{The map on gauge-covariant operators}\label{sec:covariant}
+Physical operators are built with covariant derivatives. Let $\mathcal V_a$, $a=1,2$, be the holomorphic components of the gauge field (Appendix~\ref{app:conv}) and $D_a=\partial_a+[\mathcal V_a,-]$ the holomorphic covariant derivatives. A direct computation of $s_n$ on an operator containing $D_a$ would need all graphs with external legs $\mathcal V_a$. The transfer removes them.
+
+\begin{proposition}[the transfer sets the holomorphic connection to zero]\label{prop:connection}
+For a coordinate function $x$ on $\sE$,
+\begin{equation}\label{eq:recursion}
+\iota_\infty^*x=\iota^*x-\iota_\infty^*\big(s^{\mathrm{nl}}(h^*x)\big),
+\end{equation}
+where $h^*x=x\circ h$ and $s^{\mathrm{nl}}=\{I^{(\ge3)},-\}$ is the non-linear part of $s$. Consequently the following hold \emph{exactly}, to all orders in the fields:
+\begin{center}
+\begin{tabular}{l@{\qquad}l@{\qquad}l}
+$\iota_\infty^*\mathcal V_a=0$, & $\iota_\infty^*c=c$, & $\iota_\infty^*\lamb_{\dot1}=-\tfrac i2\,\partial_2c,\quad \iota_\infty^*\lamb_{\dot2}=\tfrac i2\,\partial_1c$,\\[3pt]
+$\iota_\infty^*\phib=\gamma$, & $\iota_\infty^*\psi_1=\iota_\infty^*\Fb^+=-\tfrac12\,\beta$, & $\iota_\infty^*\lambda_2^+=i\,b,\quad \iota_\infty^*\Fzz=0$,
+\end{tabular}
+\end{center}
+and $\iota_\infty^*\phi=\iota_\infty^*\psi_2=0$. Since $\iota_\infty^*$ is an algebra homomorphism that commutes with derivatives,
+\[
+\iota_\infty^*\big(D_{a_1}\cdots D_{a_k}X\big)=\partial_{a_1}\cdots\partial_{a_k}\,\iota_\infty^*X
+\]
+for every $X$: on the image of the transfer every holomorphic covariant derivative is an ordinary derivative.
+\end{proposition}
+\begin{proof}
+$\iota_\infty$ is the sum over trees with a root, so $\iota_\infty(a)=\iota(a)+h\,\nabla I^{(\ge3)}(\iota_\infty(a))$, where $\nabla$ is the gradient for the pairing; evaluating a coordinate $x$ gives \eqref{eq:recursion}. Hence $\iota_\infty^*x=\iota^*x$ whenever $h^*x=0$. The constant matrix $h^*$ was computed on all coordinates of the chiral and the vector multiplet (\script{stage15/kernel\_h.py}): it annihilates $V_\mu$, $c$, $\lambda_\alpha$, $\lambda_2^+$, $\phi$, $\phib$, $\psi_1$, $\psib_{\dot a}$, $\Fb^+$, among others, and
+\[
+h^*\lamb_{\dot1}=\tfrac12(V_1-iV_2),\qquad h^*\lamb_{\dot2}=-\tfrac12(V_3+iV_4),\qquad h^*\psi_2=\phi .
+\]
+With the values of $\iota^*$ on coordinates (\script{stage15/linear\_map.py}; $\iota^*$ vanishes on $V_1-iV_2$ and $V_3+iV_4$) this gives all entries with $h^*x=0$. For the gaugino, $h^*\lamb_{\dot a}$ is a holomorphic component of the gauge field, and the non-linear part of $s$ on the gauge field is $[V_\mu,c]$, the only cubic coupling of the antifield of $V_\mu$; its transfer is $[\iota_\infty^*\mathcal V_a,c]=0$, so there is no correction. Similarly $s^{\mathrm{nl}}\phi=c\cdot\phi$ transfers to zero. Finally $\Fzz$ is a polynomial in $\mathcal V_a$ and its derivatives.
+\end{proof}
+The mechanism is that $\mathcal V_a$ forms a contractible pair with $s\,\mathcal V_a=-D_ac\mp2i\,\lamb$, see \eqref{eq:QW}: the holomorphic connection is pure gauge for the twisted differential, and the gaugino is the covariant derivative of the ghost. The dependence of a covariant operator on $\mathcal V_a$, at all orders, is therefore invisible to the transfer, and nothing has to be computed for it. Three remarks are needed to use this correctly.
+\begin{itemize}
+\item \emph{Inputs must be closed off shell.} The transfer is a map of complexes, so it is meaningful on $s$-closed functionals. An operator that is closed only on shell must first be completed with antifields: $\psi_1\to\psi_1+\Fb^+$, $\Fzz\to\Fzz+\lambda_2^+$ (Table~\ref{tab:dict}). Note that $\Fzz$ alone transfers to zero, and its class is carried by the antifield.
+\item \emph{Outputs.} The class of $s_n^{\mathrm{phys}}O$ is represented by any closed physical operator whose transfer is $s_n^{\mathrm{hol}}\iota_\infty^*O$ up to exact terms. A gauge-covariant candidate is obtained by the substitution $\partial_a\to D_a$, $\gamma\to\phib$, $\partial_1c\to-2i\,\lamb_{\dot2}$, $\partial_2c\to2i\,\lamb_{\dot1}$, $\beta\to-(\psi_1+\Fb^+)$, $b\to-i(\Fzz+\lambda_2^+)$, with the covariant derivatives in any fixed order; by the proposition its transfer is the given holomorphic operator. It is closed modulo the ideal generated by $\Fzz$ and by $s\lambda_2^+$, the equation of motion of the gaugino, that is, on shell; its off-shell completion exists and is unique up to exact terms because $\iota_\infty^*$ is a quasi-isomorphism.
+\item \emph{What has not been done.} We have not computed a graph of the physical theory with an external leg $\mathcal V_a$ attached to a covariant derivative. The statement that such graphs complete the bilinear results of \S\ref{sec:direct} covariantly is a consequence of Theorem~\ref{thm:intertwine} and Proposition~\ref{prop:connection}, not of a direct computation.
+\end{itemize}
+
+\subsection{Structure of \texorpdfstring{$s_n$}{s\_n}}
+Call the letters $b,\beta$ of the holomorphic theory, and $\Fzz,\psi_1$ of the physical theory, letters \emph{of antifield type}.
+\begin{proposition}[counting]\label{prop:counting}
+In the direct quantization of the holomorphic theory, on polynomials in the letters:
+\begin{enumerate}
+\item $s_n$ is given by connected graphs with the operator, $n+1$ interaction vertices and $2n+1$ edges, of which $2n$ are propagators and one is a heat kernel;
+\item $s_n$ maps a monomial with $k$ letters to monomials with $k+1-n$ letters, and adds $2n$ holomorphic derivatives;
+\item $s_n$ lowers the number of letters of antifield type by exactly $n+n_{\Wb}$, where $n_{\Wb}$ is the number of vertices of $\Wb$ in the graph.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+By \eqref{eq:snscale} and Lemma~\ref{lem:oneloop} every term is a graph with exactly one edge $K_L$. With $V$ interaction vertices and $E$ edges, the count of form degrees in the proof of Theorem~\ref{thm:oneloop} gives $2V=(E-1)+2$ for external legs that are letters, and $n=E-V$ loops; so $V=n+1$, $E=2n+1$. Each propagator carries one holomorphic momentum. If $j$ letters of the operator are contracted, the cubic vertices have $3V-(2E-j)=j+1-n$ external legs, which gives (2). Every edge joins a leg of type $B,\beta$ to a leg of type $A,\gamma$, and every vertex other than $\Wb$ has exactly one leg of type $B,\beta$; counting the ends of type $B,\beta$ of the $2n+1$ edges gives (3).
+\end{proof}
+\begin{corollary}\label{cor:truncation}
+In the direct quantization of the holomorphic theory:
+\begin{enumerate}
+\item On an operator with $m$ letters of antifield type, $s_n=0$ for $n>m$: $\hat s=s+\hbar s_1+\dots+\hbar^ms_m$ is a finite sum, and may be evaluated at $\hbar=1$.
+\item On operators without letters of antifield type (polynomials in $\phib$, the gauginos and their covariant derivatives) there is no quantum correction at all.
+\item On operators with one letter of antifield type the supercharge is exact at one loop. In particular the Konishi anomaly \eqref{eq:konishiphys} has no correction beyond one loop.
+\end{enumerate}
+By Theorem~\ref{thm:intertwine} the same holds in the physical theory in an adapted scheme, and for cohomology in every scheme.
+\end{corollary}
+Statement (3) is the familiar one-loop exactness of the Konishi anomaly in a holomorphic scheme; here it is a statement about the renormalized physical theory, with the scheme dependence made explicit by \eqref{eq:adapted}.
+
+\subsection{The two-loop term}
+The operators $s$ and $s_1$ of Theorem~\ref{thm:oneloop} satisfy $s\,s_1+s_1s=0$ exactly: for matrix-valued letters this was verified on all words of one, two and three letters with arbitrary derivatives of low order (\script{stage15/check\_nilpotency.py}). But $s_1^2\neq0$: it vanishes on pairs and is non-zero on twenty of the sixty-four triples of letters, for instance
+\[
+s_1^2\big[c\,b\,b\big]=\frac{\kappa^2}{12}\;\epsilon(k_0,k_2)\,\big(\epsilon(k_0,k_1)-\epsilon(k_1,k_2)\big)\;c(k_0)\,c(k_1)\,c(k_2),\qquad\kappa=\frac{N}{16\pi^2},
+\]
+where $c(k)$ denotes a letter carrying the derivatives $\partial\to k$ and $\epsilon(k,k')=\epsilon^{ij}k_ik'_j$. So a two-loop term is necessary, as noted in \cite{BGKWWY}, and $s\,s_2+s_2s=-s_1^2$.
+
+\begin{proposition}[the two-loop term is forced]\label{prop:twoloop}
+Let $s_2$ be an operator on words of matrix-valued letters of the form required by Proposition~\ref{prop:counting} and by covariance: it maps three adjacent letters without derivatives to two letters with kernel $C\,\kappa^2\epsilon(k,k')^2$, with a coefficient $C$ for each of the $35$ assignments of letters allowed by the gradings. If $s+\hbar s_1+\hbar^2s_2$ squares to zero modulo $\hbar^3$, then
+\begin{equation}\label{eq:s2}
+s_2\big[X\,Y\,Z\big]=\frac{\kappa^2}{24}\sum\;(sX)_{E\,U}\,\{U,V\}\,(sY)_{V\,W}\,\{W,V'\}\,(sZ)_{V'E'}\;\;\epsilon^{ij}\epsilon^{kl}\;\partial_i\partial_kE\;\partial_j\partial_lE' ,
+\end{equation}
+where $(sX)_{EU}$ is the coefficient of the word $E\,U$ in $sX$. The solution is unique. With one derivative on the letters, the same equation determines uniquely how the derivative is distributed on the two outputs.
+\end{proposition}
+\begin{proof}
+A linear system of $646$ equations for $35$ unknowns, solved exactly: it has rank $35$, it is consistent, and its solution is \eqref{eq:s2} (\script{stage15/bootstrap\_Q2.py}). The statement with one derivative is \script{moments\_Q2.py}.
+\end{proof}
+The combinatorial factor is a chain of two antibrackets through the three classical differentials, with the differential of the middle letter contracted on both sides. For example $s_2[b\,b\,b]=\tfrac{\kappa^2}{24}(c\,b-b\,c+\gamma\,\beta-\beta\,\gamma)$ and $s_2[c\,b\,b]=s_2[b\,c\,b]=s_2[b\,b\,c]=\tfrac{\kappa^2}{24}\,c\,c$, each with $\epsilon^{ij}\epsilon^{kl}\partial_i\partial_k\otimes\partial_j\partial_l$ on the two letters. The proposition determines the two-loop term of the direct quantization provided the operator of Theorem~\ref{thm:oneloop} is its one-loop term on the complex of letters exactly, and not only up to exact terms, as the proof of that theorem suggests but does not establish.
+
+\subsection{A closed formula for all \texorpdfstring{$n$}{n}}
+The number $\tfrac1{24}$ is a volume. For $n\ge1$ let $R_n$ be the set of pairs $(\alpha,\beta)$ of points of the standard $n$-simplex, $\alpha_j,\beta_j\ge0$, $\sum_j\alpha_j=\sum_j\beta_j=1$, such that
+\begin{equation}\label{eq:Rn}
+\frac{\alpha_0}{\beta_0}\ \ge\ \frac{\alpha_1}{\beta_1}\ \ge\ \cdots\ \ge\ \frac{\alpha_n}{\beta_n} ,
+\end{equation}
+that is, such that the $2\times(n+1)$ matrix with rows $\alpha$ and $\beta$ has non-negative minors. Its volume for the flat measure $d^n\alpha\,d^n\beta$ is $1/(n!\,n!\,(n+1)!)$: $\tfrac12$, $\tfrac1{24}$, $\tfrac1{864}$, \dots\ For $n=1$ it is the simplex of Theorem~\ref{thm:oneloop}, with $\alpha=(1-x_1,x_1)$ and $\beta=(x_3,1-x_3)$.
+
+\begin{theorem}[{\cite[Proposition~4.5 and Theorem~5.1]{LLC}}]\label{thm:sn}
+In the direct quantization of the holomorphic theory, with an interaction of degree at most three, every graph of $s_n$ $(n\ge1)$ is a fan: the operator is joined to $n+1$ cubic vertices that form a chain (Figure~\ref{fig:fan}(a)). For matrix-valued letters the planar part of $s_n$ acts on $n+1$ adjacent letters $X_0,\dots,X_n$, placed at points $z_0,\dots,z_n$, by
+\begin{equation}\label{eq:sn}
+s_n\big[X_0(z_0)\cdots X_n(z_n)\big]=\kappa^n\sum B_n\int_{R_n}d^n\alpha\,d^n\beta\;\big(\epsilon^{ij}\,\partial_i\otimes\partial_j\big)^n\;E\Big(\sum_j\alpha_jz_j\Big)\,E'\Big(\sum_j\beta_jz_j\Big),
+\end{equation}
+where $B_n=(sX_0)_{E\,U_0}\{U_0,V_1\}(sX_1)_{V_1W_1}\{W_1,V_2\}\cdots\{W_{n-1},V_n\}(sX_n)_{V_nE'}$ is the chain of $n$ antibrackets through the $n+1$ classical differentials.
+\end{theorem}
+The two surviving letters sit at two points of the simplex spanned by the positions of the original letters, and the allowed pairs of points are the totally non-negative ones (Figure~\ref{fig:fan}). In \cite{LLC} the fan kernel is computed for any gauge algebra and any interaction of degree at most three, by iterated series and parallel reductions of the fan read as an electrical network, in current-division coordinates $r_1,\dots,r_{2n}$ with a polynomial density on $(0,1)^{2n-2}\times\Delta^2$ and output points $\sum_j\alpha_j(r)z_j$, $\sum_j\beta_j(r)z_j$; \cite{LLC} also gives every Taylor coefficient as a factorial ratio. \eqref{eq:sn} is the same kernel in the coordinates $(\alpha,\beta)$.
+\begin{proof}
+That only fans contribute is \cite[Proposition~4.5]{LLC}; the kernel is \cite[Theorem~5.1]{LLC}. In the representation of \cite{BGKWY} the kernel is the flat measure in the independent edge currents, over the set of currents realized by positive Schwinger parameters (resistances). For the fan with external momenta $k$ at $v_0$ and $k'$ at $v_n$, the independent currents are the spoke currents $q_j=\alpha_jk+\beta_jk'$ $(j=1,\dots,n)$, and $\prod_jd^2q_j=\epsilon(k,k')^n\,d^n\alpha\,d^n\beta$. With $p_j=(\sum_{i\ge j}\alpha_i,\sum_{i<j}\beta_i)$, $\nu_j=p_j\times p_{j+1}$ and $\mu_j=\alpha_{j-1}\beta_j-\alpha_j\beta_{j-1}$, the loop law around the triangle $(\mathcal O,v_{j-1},v_j)$ reads $(t_{j-1}+t_j+u_j)\,p_j=t_{j-1}p_{j-1}+t_jp_{j+1}$, for the resistances $t_j$ of the spokes and $u_j$ of the chain. Its solutions are $t_j=\tau/\nu_j$, $u_j=\tau\mu_j/(\nu_{j-1}\nu_j)$, by the identity $(p_{j-1}\times p_{j+1})\,p_j=\nu_jp_{j-1}+\nu_{j-1}p_{j+1}$ for three vectors of the plane, and they are positive exactly when $\mu_j>0$ for all $j$, which is \eqref{eq:Rn}. So the image is $R_n$ with the flat measure. The coefficient is the chain of vertices joined by propagators, which for matrix-valued letters is $B_n$, and the normalization $\kappa^n$ follows from $n=1$, since every vertex and every propagator carries one fixed constant. In the coordinates of \cite{LLC}, the points $(\alpha(r),\beta(r))$ lie in $R_n$, the density equals $|\det\partial(\alpha,\beta)/\partial r|$, and the total mass is $1/((n!)^3(n+1))=\operatorname{vol}R_n$; this was checked in exact arithmetic for $n\le5$ (\script{stage16/compare\_fan\_kernel.py}).
+\end{proof}
+The overall constant of \cite{LLC}, which depends on the normalization of their superfield, was not compared with $\kappa^n$. The following checks are independent of \cite{LLC} (\script{stage15/check\_Qn.py}, \script{check\_Qn\_more.py}, \script{stage16/fan\_wick.py}, \script{fan\_wick\_n3.py}, \script{fan\_wick\_n4.py}).
+\begin{itemize}
+\item $n=1$ is Theorem~\ref{thm:oneloop}.
+\item $n=2$: the total mass and the first moments of the measure are forced by Proposition~\ref{prop:twoloop} and are those of the flat measure on $R_2$; and with \eqref{eq:sn} the order $\hbar^2$ of $\hat s^{\,2}$ vanishes on all words of two and three letters with derivative polynomials of degree at most two, and on all words of four letters.
+\item $n=3,4,5$: with \eqref{eq:sn} the orders $\hbar^3$, $\hbar^4$, $\hbar^5$ of $\hat s^{\,2}$ vanish on all words tested: at order $\hbar^3$ on all words of three letters with one derivative and on all words of four letters; at order $\hbar^4$ on all words of four letters; and on all words of five gauge letters at orders $\hbar^3$, $\hbar^4$, $\hbar^5$, and of six gauge letters at order $\hbar^4$.
+\item Exact Wick contraction of the fan in components (holomorphic BF theory with two adjoint flavours and a cubic potential, every position of the heat kernel): the numerator is $B_n$ times the product of the factors $\epsilon$ of the proof, with coefficient $+1$, on all input words for $n\le3$ and on seventeen words for $n=4$.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+\node[draw,rounded corners=2pt,minimum width=4.6cm,minimum height=0.7cm] (O) at (0,0) {$X_0\qquad X_1\qquad\cdots\qquad X_n$};
+\foreach \i/\x in {0/-1.8,1/-0.6,2/0.6,3/1.8}{\node[circle,fill=black,inner sep=1.6pt] (v\i) at (\x,1.9) {};}
+\draw (v0)--(-1.8,0.35); \draw (v1)--(-0.6,0.35); \draw (v2)--(0.6,0.35); \draw (v3)--(1.8,0.35);
+\draw (v0)--(v1)--(v2)--(v3);
+\draw (v0)--(-2.7,2.8) node[above] {$E$};
+\draw (v3)--(2.7,2.8) node[above] {$E'$};
+\node[font=\footnotesize] at (0,-0.75) {(a)};
+\begin{scope}[shift={(6.6,-0.1)}]
+\coordinate (A) at (0,0); \coordinate (B) at (4.0,0); \coordinate (C) at (2.0,3.1);
+\draw (A)--(B)--(C)--cycle;
+\node[left,font=\footnotesize] at (A) {$z_0$}; \node[right,font=\footnotesize] at (B) {$z_2$}; \node[above,font=\footnotesize] at (C) {$z_1$};
+\fill (1.55,1.2) circle (1.6pt) node[above,font=\footnotesize] {$E(\zeta)$};
+\fill (2.55,0.75) circle (1.6pt) node[above,font=\footnotesize] {$E'(\zeta')$};
+\node[font=\footnotesize] at (2.0,-0.65) {(b)};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) The fan graph of $s_n$: the operator is joined to $n+1$ cubic vertices forming a chain; one of the $2n+1$ edges is the heat kernel. (b) The result for $n=2$: the two surviving letters lie at two points $\zeta=\sum_j\alpha_jz_j$ and $\zeta'=\sum_j\beta_jz_j$ of the triangle spanned by the three original letters, with barycentric coordinates $(\alpha,\beta)\in R_2$, each carrying two derivatives contracted with $\epsilon^{ij}\epsilon^{kl}$.}\label{fig:fan}
+\end{figure}
+
+\subsection{The result in the physical theory}
+Formula \eqref{eq:sn} is built from the classical differential and the antibracket of the letters only, so it is covariant under linear changes of letters. With Theorem~\ref{thm:intertwine} and Table~\ref{tab:dict}:
+\begin{corollary}\label{cor:physn}
+In an adapted scheme the planar $n$-loop correction to the supercharge of the physical theory on the letters $c$, $\phib$, $\psi_1$, $\Fzz$ is given by \eqref{eq:sn} with the antibracket \eqref{eq:physbracket} and the classical differential of Theorem~\ref{thm:physoneloop}. For $n=2$ and letters at one point, for example,
+\begin{align*}
+s_2\big[\Fzz\Fzz\Fzz\big]&=\tfrac{\kappa^2}{24}\,\big(\Fzz c-c\,\Fzz+i\,\phib\,\psi_1-i\,\psi_1\phib\big),\\
+s_2\big[c\,\Fzz\Fzz\big]&=s_2\big[\Fzz c\,\Fzz\big]=s_2\big[\Fzz\Fzz c\big]=-\tfrac{\kappa^2}{24}\,c\,c,\\
+s_2\big[\psi_1\psi_1\psi_1\big]&=\tfrac{\kappa^2}{24}\,\lambda\,c\,c,\qquad
+s_2\big[\phib\,\psi_1\Fzz\big]=\tfrac{\kappa^2}{24}\,i\,c\,c,
+\end{align*}
+each with $\epsilon^{ij}\epsilon^{kl}\partial_i\partial_k\otimes\partial_j\partial_l$ on the two letters; the complete table is in \script{stage15/tables\_Qn.py}. On gauge-covariant operators the derivatives are covariant derivatives and $\partial_ic$ is a gaugino, by Proposition~\ref{prop:connection}.
+\end{corollary}
+
+\paragraph{Summary: how $s_n$ of the physical theory is obtained.} (i) Complete the operator with antifields so that it is closed off shell. (ii) Apply $\iota_\infty^*$, which by Proposition~\ref{prop:connection} is the substitution $D_a\to\partial_a$, $\lamb\to\partial c$, $\phib\to\gamma$, $\psi_1+\Fb^+\to-\beta$, $\Fzz+\lambda_2^+\to i\,b$, exact to all orders in the gauge field. (iii) Apply $s_n$ of the holomorphic theory: Theorem~\ref{thm:oneloop} for $n=1$, \eqref{eq:s2} and \eqref{eq:sn} beyond. (iv) Read the result as a physical operator by the substitution of \S\ref{sec:covariant}. By Theorem~\ref{thm:intertwine} the result is the class of $s_n$ of the renormalized physical theory, and its value in an adapted scheme.

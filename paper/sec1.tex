@@ -1,0 +1,108 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}
+The holomorphic twist of a four-dimensional $\mathcal N=1$ supersymmetric theory \cite{Johansen,Kapustin,CostelloNotes} is usually performed classically. One adds a nilpotent supercharge to the BRST differential, discards the fields that become contractible, and obtains a holomorphic field theory on $\C^2$: holomorphic BF theory coupled to $\beta\gamma$ systems with a holomorphic potential \cite{CostelloNotes,ESW,SW}. Quantized directly in the gauge $\dbar^*$, its time-ordered exponentials admit the ultraviolet limit $\eps\to0$ without counterterms \cite{Williams,Wang}, and its effective action stops at one loop. On composite local operators, short-distance collisions at $\eps\to0$ deform the classical supercharge into a quantum differential $\hat s=s+\hbar s_1+\hbar^2s_2+\dots$, whose cohomology computes the semi-chiral (BPS) ring with its loop corrections \cite{BGKWWY,BGKWY}.
+
+In the original physical theory, removing the ultraviolet cutoff $\eps\to0$ requires an infinite counterterm map $Z_\eps\in\mathcal R$ in the Stückelberg--Petermann renormalization group: wave-function and coupling renormalizations, composite-operator mixings, and finite counterterms restoring the Ward identities of gauge symmetry and supersymmetry order by order \cite{MPW,Brandt,BDF,Hollands}. After $\eps\to0$ is taken, the quantum supercharge on Bogoliubov's renormalized composite fields arises as the source-linear anomaly of the master Ward identity---the local residue left behind by the clash between short-distance propagator singularities and ultraviolet counterterm subtractions \cite{BD,FR2,Froeb}. Different renormalization prescriptions modify the renormalized $S$-matrix $\mathcal S_L$ by $\mathcal S_L\circ Z$ ($Z\in\mathcal R$) and conjugate $\hat s$ by finite operator-mixing matrices. Why should the intrinsic cohomology of this renormalized physical theory agree with the one computed in the holomorphic theory, where $Z_\eps=\mathrm{id}$? The statement to be proved is that the square of Figure~\ref{fig:square} commutes.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzcd}[column sep=9.2em,row sep=3.2em]
+\begin{tabular}{c}classical physical theory\\ $(\sE,\,Q,\,I)$\end{tabular}
+ \arrow[r,"\text{renormalize: }Z_\eps\in\mathcal R","\eps\to0"'] \arrow[d,"\text{twist}"']
+& \begin{tabular}{c}renormalized physical theory\\ $\{I[L]\}_{L>0},\ \mathcal S_L(I)=e^{I[L]/\hbar}$\end{tabular} \arrow[d,"\text{renormalized transfer }\tau"]\\
+\begin{tabular}{c}classical holomorphic theory\\ $(\Ehol,\,\dbar,\,\Ihol)$\end{tabular}
+ \arrow[r,"\text{quantize: }Z_\eps=\mathrm{id}","\eps\to0"']
+& \begin{tabular}{c}renormalized holomorphic theory\\ $\{\Ihol[L]\}_{L>0},\ \mathcal S^{\mathrm{hol}}_L(\Ihol)=e^{\Ihol[L]/\hbar}$\end{tabular}
+\end{tikzcd}
+\caption{The square whose commutativity is proved. Both horizontal arrows construct renormalized perturbative theories by taking $\eps\to0$ at fixed scale $L$. The right vertical arrow is the transfer $\tau$ of Definition~\ref{def:tau}. Commutativity holds in the sense of renormalized BV-pAQFT: up to BV-exact canonical transformations at every scale and a finite Stückelberg--Petermann renormalization $Z(\Wb)=\Wb(\hbar)$ of the antichiral superpotential (Theorem~\ref{thm:comparison}, Corollary~\ref{cor:SP}).}\label{fig:square}
+\end{figure}
+
+Both horizontal arrows pass through regularization at a cutoff $\eps$ and take the limit $\eps\to0$ to produce cutoff-independent renormalized objects at scale $L$. For both the $S$-matrix and Bogoliubov's interacting local operators, commutativity means equivalence in the category of renormalized theories: equality modulo BV-exact canonical transformations and characterized orbits of the Stückelberg--Petermann renormalization group $\mathcal R$.
+
+\subsection{Setting and main results}
+We formulate the problem in Costello's renormalized BV formalism \cite{Costello,CG2}---families of effective interactions $I[L]$ related by the renormalization group flow, satisfying the scale-$L$ quantum master equation, and asymptotically local---together with the structural framework of Euclidean BV perturbative algebraic quantum field theory (pAQFT) \cite{BDF,DF,FR1,FR2,Keller,RejznerBook}. Whereas at finite $\eps$ both languages manipulate the same regularized Gaussian convolutions, Euclidean BV-pAQFT captures the intrinsic algebraic architecture that emerges \emph{after} taking $\eps\to0$: a theory is specified by its renormalized $S$-matrix $\mathcal S_L$, all regulator and subtraction ambiguities form a torsor under the Stückelberg--Petermann renormalization group $\mathcal R$ \cite{SP,BDF,PS}, composite operators become Bogoliubov's interacting fields generating a net of observables \cite{GR1,GR2}, and symmetries together with their quantum corrections are governed by the master Ward identity and its local anomalies \cite{BD,Hollands,FR2,Froeb}. Section~\ref{sec:background} develops both viewpoints and their post-renormalization dictionary (Table~\ref{tab:dictionary}); technical proofs use Costello's heat-kernel and parametrix machinery, while the main structural theorems and operator anomalies are articulated in both languages.
+
+The \emph{physical theory} is any renormalizable $\mathcal N=1$ gauge theory on $\RR^4$ with off-shell multiplets: gauge algebra $\fg$, chiral multiplets in a representation $\cR$, cubic superpotential. Its free BV complex is $(\sE,Q)$. The twisting supercharge is $\xi_0^\alpha Q_\alpha$ for a fixed commuting spinor $\xi_0$; in the BV action it appears through an interaction $I=I^{(2)}+I^{(\ge3)}$ whose quadratic part $I^{(2)}$ generates the linearized supersymmetry transformation $\delta$, so that the free complex of the twisted theory is $(\sE,Q+\delta)$. The \emph{holomorphic theory} has fields $\Ehol$, a sum of Dolbeault complexes on $\C^2$, and interaction $\Ihol$ (Section~\ref{sec:holbackground}).
+
+\begin{maintheorem}
+Let the gauge algebra be semisimple, the $R$-charges of the chiral multiplets lie in $(0,2)$, and the cubic anomaly $\tr_\cR(x^3)$, $x\in\fg$, vanish. Then, to all orders in $\hbar$:
+\begin{enumerate}
+\item[\textup{(A)}] \textup{(Transfer, Theorems~\ref{thm:cutoff} and \ref{thm:transfer}.)} There is a map $\tau$ from quantizations of the physical theory twisted by $\xi_0$ to quantizations of the holomorphic theory, given at every scale $L$ and at finite cutoff $\eps$ by explicit operators. It is a weak homotopy equivalence of the simplicial sets of theories of \cite{CG2}, order by order in $\hbar$, and it identifies obstruction classes. It is linear over any nilpotent base ring, hence applies to theories with sources.
+\item[\textup{(B)}] \textup{(Existence, Theorem~\ref{thm:existence}.)} Quantizations of the twisted physical theory exist. Without the anomaly condition they exist if and only if $\tr_\cR(x^3)=0$ for all $x\in\fg$.
+\item[\textup{(C)}] \textup{(Comparison, Theorems~\ref{thm:comparison} and \ref{thm:def}.)} For every admissible quantization $I$ of the physical theory (Definition~\ref{def:adm}), $\tau(I)$ is homotopic to the direct, counterterm-free quantization of the holomorphic theory with $\Wb$ replaced by $\Wb(\hbar)=\Wb+O(\hbar)$, a finite renormalization of the antichiral superpotential along
+\[
+H^0\big(\Oloc^{\mathrm{adm}}(\Ehol),\shol\big)\;\cong\;\{\text{marginal antichiral superpotentials}\}\big/\{\text{flavour rotations of }\Wb\}.
+\]
+When this space vanishes (pure super Yang--Mills theory, $\mathcal N=4$ with its flavour symmetry, any superpotential with an open flavour orbit) the two quantizations differ by a BV-exact term at every scale.
+\item[\textup{(D)}] \textup{(Observables, Theorem~\ref{thm:obs}.)} With sources, $\tau$ is a filtered quasi-isomorphism between the complexes of interacting observables. The spectral sequences of the $\hbar$-filtration agree from the first page on: the loop corrections to the supercharge on the classical cohomology of local operators are the same on the two sides.
+\end{enumerate}
+\end{maintheorem}
+
+``Homotopic'' means joined by a one-simplex in the simplicial set of theories; concretely $e^{\tau(I)[L]/\hbar}$ and $e^{\Ihol[L]/\hbar}$ differ by an element of the image of the quantum BV operator $\dbar+\hbar\Dhol_L$, for every $L$ (equation \eqref{eq:exact}).
+
+As an application we compute the first loop correction completely. Local operators of the holomorphic theory at a point are polynomials in the \emph{letters}, the lowest components $c,b,\gamma,\beta$ of the fields and their holomorphic derivatives; they carry the antibracket $\{c^A,b_B\}=\delta^A_B$, $\{\gamma^I,\beta_J\}=\delta^I_J$. Let $s$ be the classical BV operator and $\hat s=s+\hbar s_1+O(\hbar^2)$ the quantum one, on local operators; $s_1$ is the operator called $Q_1$, the one-loop correction to the supercharge, in \cite{BGKWWY}.
+
+\begin{theorem}[Theorems~\ref{thm:oneloop} and \ref{thm:physoneloop}]\label{thm:introQ1}
+In the direct quantization of the holomorphic theory, $s_1$ is the second-order operator which acts on two letters $X$ and $Y$, placed at points $z'$ and $z''$, by
+\[
+s_1\big[X(z')\,Y(z'')\big]=\frac1{16\pi^2}\int_{x_1+x_2+x_3=1}\epsilon^{ij}\,\Big\{\partial_i\,sX\big|_{z'+x_1(z''-z')}\,,\;\partial_j\,sY\big|_{z'+(x_1+x_2)(z''-z')}\Big\},
+\]
+where in each term of the antibracket $\{sX,sY\}$ the letter of $sX$ and the letter of $sY$ that are not contracted are differentiated and placed at the indicated points of the segment from $z'$ to $z''$. The same formula holds in the physical theory for the letters $c$, $\phib$, $\psi_1$, $\Fzz$ with $\{c^A,\Fzz_B\}=i\,\delta^A_B$ and $\{\phib^I,\psi_{1J}\}=-\delta^I_J$.
+\end{theorem}
+The simplest instance is the Konishi anomaly \cite{Konishi}:
+\[
+s_1\big(\phib^I\psi_{1I}\big)\ \simeq\ \frac{g^2}{8\pi^2}\,\epsilon^{\dot\alpha\dot\beta}\tr_\cR\big(\lamb_{\dot\alpha}\lamb_{\dot\beta}\big)
+\]
+up to $s$-exact terms. Since the physical formula is obtained through the transfer, we have also computed it directly: every entry of the table of $s_1$ on pairs of physical letters is confirmed by a one-loop computation in the physical theory, with all component fields, a dynamical gauge multiplet and the cutoff (Propositions~\ref{prop:konishi} and \ref{prop:allentries}). The physical answers have up to $34$ components and depend on the regulator; they satisfy their Ward identity exactly and reduce to the table by an explicit finite counterterm.
+
+Section~\ref{sec:allorders} goes beyond one loop. In an adapted operator-mixing scheme the classical twist map intertwines the loop corrections $s_n$ of the renormalized physical theory with those of the holomorphic theory, for every $n$ (Theorem~\ref{thm:intertwine}). The transfer sets the holomorphic components of the gauge field to zero exactly, so that the covariant derivatives of physical operators become ordinary derivatives (Proposition~\ref{prop:connection}). $s_n$ vanishes on operators with fewer than $n$ letters of antifield type, so the Konishi anomaly is exact at one loop (Corollary~\ref{cor:truncation}). The two-loop term is forced by $\hat s^{\,2}=0$ (Proposition~\ref{prop:twoloop}), and the all-loop fan kernel of \cite{LLC} is the flat measure on totally non-negative pairs of points of a simplex (Theorem~\ref{thm:sn}), which gives the planar $s_n$ of the physical theory for every $n$ (Corollary~\ref{cor:physn}).
+
+\subsection{Strategy}
+The proof rests on one structure of the free theory (Theorem~\ref{thm:split}): the twisted complex $(\sE,Q+\delta)$ retracts onto $(\Ehol,\dbar)$,
+\[
+\begin{tikzcd}[column sep=3.5em]
+(\Ehol,\dbar)\arrow[r,shift left=0.6ex,"\iota"] & (\sE,Q+\delta)\arrow[l,shift left=0.6ex,"p"]\arrow[loop right,"h"]
+\end{tikzcd}
+\qquad p\,\iota=1,\qquad (Q+\delta)h+h(Q+\delta)=1-\iota p ,
+\]
+compatibly with the BV pairing and with a contracting homotopy $h$ that is a \emph{constant} matrix. Everything else is built on it. The transfer $\tau$ is the composite of three steps (Figure~\ref{fig:chain}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,font=\small,text width=6.2cm},
+  lab/.style={font=\footnotesize,align=left,text width=8.2cm,anchor=west}]
+\node[box] (a) at (0,0) {physical theory at $\xi_0$\\ $(\sE,Q)$,\ \ $I^{(2)}+I^{(\ge3)}$,\ \ gauge $\QGF$};
+\node[box] (b) at (0,-2.2) {twisted theory\\ $(\sE,Q+\delta)$,\ \ $I^{(\ge3)}$,\ \ gauge $\QGF$};
+\node[box] (c) at (0,-4.2) {the same theory in the gauge $\Qmid$};
+\node[box] (d) at (0,-6.0) {the same theory in the gauge $\Qsplit$};
+\node[box] (e) at (0,-8.0) {holomorphic theory\\ $(\Ehol,\dbar)$,\ \ $\Ihol$,\ \ gauge $\dbar^*$};
+\draw[-{Stealth}] (a)--(b);
+\draw[-{Stealth}] (b)--(c);
+\draw[-{Stealth}] (c)--(d);
+\draw[-{Stealth}] (d)--(e);
+\node[lab] at (0.35,-1.1) {\textbf{dressing} $e^{I[L]/\hbar}\mapsto u_L^*\,e^{(I[L]-I^{(2)})/\hbar}$,\\ exact at every scale (Proposition~\ref{prop:dressing})};
+\node[lab] at (0.35,-3.33) {\textbf{change of gauge}: homotopy, explicit at finite cutoff\\ (Proposition~\ref{prop:homotopy}, Theorem~\ref{thm:path})};
+\node[lab] at (0.35,-5.1) {\textbf{change of gauge}: second leg of the path};
+\node[lab] at (0.35,-6.95) {\textbf{pushforward} $e^{I[L]/\hbar}\mapsto\iota^*\,e^{\hbar\dP{H_L}}e^{I[L]/\hbar}$,\\ exact at every scale (Proposition~\ref{prop:push})};
+\end{tikzpicture}
+\caption{The transfer $\tau$. The first and last steps are explicit operators that commute with the renormalization group flow between any two positive scales. The middle steps are homotopies in the space of theories, along straight paths of gauge fixing operators.}\label{fig:chain}
+\end{figure}
+
+\begin{enumerate}
+\item \emph{Dressing.} The quadratic vertex $I^{(2)}$ is absorbed into the free differential by an explicit linear change of field variables $u_L$, at each scale. This uses a Lorentz-invariant gauge fixing operator that commutes with $\delta$ (Proposition~\ref{prop:gauge}). In Euclidean BV-pAQFT it realizes renormalized perturbative agreement \cite{HW,DHP} with trivial Stückelberg--Petermann discrepancy (Corollary~\ref{cor:agreement}).
+\item \emph{Change of gauge.} The gauge $\QGF$ is connected to a gauge $\Qsplit=\iota\,\dbar^*p+Dh$ adapted to the splitting by two straight paths of gauge fixing operators. Along each path the family of theories over $\Omega^*([0,1])$ is constructed order by order with an explicit primitive (Theorem~\ref{thm:path}): at finite cutoff the variation is generated by graphs with one marked edge, and path lifting supplies the $t$-dependent Stückelberg--Petermann counterterms that make the $\eps\to0$ renormalized $S$-matrices homotopic.
+\item \emph{Pushforward.} In the gauge $\Qsplit$ the contractible fields are integrated out by a Gaussian contraction with the ultralocal kernel $H_L=(h\otimes1)K_L$. This is the BV pushforward \cite{Mnev,CMR}; because $h$ is a constant matrix, the pushforward of the renormalized $S$-matrix is ultraviolet and infrared finite and preserves locality (Proposition~\ref{prop:local}).
+\end{enumerate}
+The bare action $Z_\eps(I)$ of the physical theory, carrying all its ultraviolet counterterms, is thus pushed forward at the cutoff, and its holomorphic time-ordered exponential converges as $\eps\to0$ without further subtraction (Theorem~\ref{thm:cutoff}). That $\tau$ is a weak equivalence follows from obstruction theory once one establishes that $\tau$ acts on obstructions and deformations by the classical transfer $\iota_\infty^*$, a quasi-isomorphism (Lemma~\ref{lem:rho}, Proposition~\ref{prop:compat}). Comparing the transferred theory with the counterterm-free holomorphic quantization then reduces to computing a single cohomology group (Section~\ref{sec:def}), whose pure-gauge piece vanishes by the rigidity of semisimple Lie algebras.
+
+\paragraph{Fate of the Stückelberg--Petermann counterterms.} In the renormalized twisted theory every local counterterm and finite scheme shift in $\mathcal R$ is either BV-exact or represents a class in zeroth deformation cohomology. Wave-function renormalization rescales fields against antifields; the gauge coupling multiplies an exact functional; chiral superpotential couplings and $D$-terms are exact. The surviving quotient consists of marginal deformations of the antichiral superpotential $\Wb$, whose vertices lie outside every loop of the holomorphic theory (Lemma~\ref{lem:oneloop}). Under the transfer, the entire physical renormalization group $\mathcal R$ therefore collapses into BV-exact canonical transformations modulo a finite renormalization $\Wb\mapsto\Wb(\hbar)$ (Corollaries~\ref{cor:ct} and \ref{cor:SP}).
+
+\subsection{Relation to other work}
+Twists of supersymmetric theories in the BV formalism are classified in \cite{ESW,SW}, following \cite{Witten,Johansen,Kapustin,CostelloNotes}; these works twist classically. Renormalization of holomorphic theories on $\C^d$ is due to Williams \cite{Williams}, with all-loop finiteness of the graph integrals in \cite{Wang} and a Feynman-diagram analysis in \cite{BGKWY}; the one-loop bracket of the semi-chiral ring was found in \cite{BGKWWY}. The algebraic renormalization of $\mathcal N=1$ gauge theories with a supersymmetry ghost goes back to \cite{MPW}, and the relevant local cohomology was computed by Brandt \cite{Brandt,BBH}. Costello's formalism was applied to Yang--Mills theory in \cite{Costello,EWY}. On the pAQFT side, the regularized $S$-matrix, the effective potential and the Stückelberg--Petermann group are treated in \cite{BDF,DF,Keller}, the BV formalism and the quantum master equation in \cite{FR1,FR2,RejznerBook}, anomalous Ward identities in \cite{BD,Hollands,Froeb}, and the comparison with factorization algebras in \cite{GR1,GR2,BMS}. The homotopy transfer of BV theories along a deformation retraction is standard in finite dimensions \cite{Mnev,CMR,DJP,Crainic,LV}. The contribution of the present paper is to carry it out for a renormalized theory with ultraviolet divergences, at finite cutoff, with locality, and to compute the resulting comparison class.
+
+\subsection{Organization and status of the statements}
+Section~\ref{sec:background} reviews the background and fixes all notation; a list of symbols is in Table~\ref{tab:notation}. Section~\ref{sec:split} contains the free-level structure, Section~\ref{sec:transfer} the transfer, Section~\ref{sec:main} the main theorems, Section~\ref{sec:def} the deformation cohomology, Section~\ref{sec:obs} the observables, Sections~\ref{sec:holoneloop} and \ref{sec:physoneloop} the one-loop supercharge, Section~\ref{sec:allorders} the loop corrections to all orders and the map on gauge-covariant operators, and Section~\ref{sec:scope} the scope and limits.
+
+Three kinds of statements occur and are kept apart. \emph{Proved} statements have complete proofs here; where a proof contains an algebraic identity between explicit matrices or polynomials, the identity was in addition verified by computer in exact arithmetic (Appendix~\ref{app:checks}). \emph{Computed} statements are results of exact machine computations (Feynman integrands, cohomology of explicit finite complexes). \emph{Cited} statements are foundational theorems of \cite{Costello,CG2,Williams,Wang,Brandt}, stated in Section~\ref{sec:background} and not re-derived. The proof has not been checked by a second reader.

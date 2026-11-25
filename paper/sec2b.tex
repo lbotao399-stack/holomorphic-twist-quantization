@@ -1,0 +1,141 @@
+\subsection{Families of theories and obstruction theory}\label{sec:obstruction}
+All notions above make sense over a graded-commutative base ring. Two cases occur. The first is a nilpotent or pro-nilpotent ring of parameters $\mathbb A$, used for sources (\S\ref{sec:obsback}). The second is the de Rham algebra $\Omega^*(\Delta^k)$ of a simplex: a gauge fixing operator over $\Omega^*([0,1])$ is a family $\QGF_t$, $t\in[0,1]$, of gauge fixing operators, for which
+\[
+[Q+d_{dR},\QGF_t]=D+dt\,\dot Q^{\mathrm{GF}}_t,\qquad \dot Q^{\mathrm{GF}}_t=\partial_t\QGF_t ,
+\]
+and a theory over $\Omega^*([0,1])$ is a family $I_t[L]+dt\,J_t[L]$ satisfying the flow and the quantum master equation for the operator $Q+d_{dR}$ and the corresponding heat kernel and propagator (made explicit in Lemma~\ref{lem:family}).
+
+\begin{definition}[\cite{CG2}, Definition 7.4.1.1]\label{def:T}
+$\sT^{(n)}(\sE,I)$ is the simplicial set whose $k$-simplices are pairs of a gauge fixing operator over $\Omega^*(\Delta^k)$ and a quantization of $I$ modulo $\hbar^{n+1}$ over $\Omega^*(\Delta^k)$ in that gauge; $\sT^{(\infty)}=\varprojlim\sT^{(n)}$. For a fixed gauge fixing operator, $\sT^{(n)}_{\QGF}(\sE,I)$ denotes the fibre over it.
+\end{definition}
+A one-simplex of $\sT^{(\infty)}_{\QGF}(\sE,I)$ is a \emph{homotopy} between two quantizations: a family with $\partial_tI_t[L]=-\hat s_L\big(J_t[L]\big)$, where $\hat s_L$ is the quantum BV operator \eqref{eq:shat} of $I_t$. Integrating over $t$, two homotopic quantizations $I_0,I_1$ satisfy
+\begin{equation}\label{eq:homotopic}
+e^{I_1[L]/\hbar}-e^{I_0[L]/\hbar}=(Q+\hbar\Delta_L)\,\Lambda[L]\qquad\text{for all }L,\qquad \Lambda[L]=-\frac1\hbar\int_0^1J_t[L]\,e^{I_t[L]/\hbar}dt ,
+\end{equation}
+with $\Lambda[L]$ compatible with the flow. In the physics literature this is a BV canonical transformation.
+
+\begin{theorem}[Costello \cite{Costello}, Chapter 5; \cite{CG2}, Theorem 7.5.0.1]\label{thm:obstruction}
+The simplicial sets $\sT^{(n)}(\sE,I)$ are Kan complexes and the maps $\sT^{(n+1)}(\sE,I)\to\sT^{(n)}(\sE,I)$ are Kan fibrations. If $\{I[L]\}$ is a quantization modulo $\hbar^{n+1}$, extended in any way to order $n+1$ by Theorem~\ref{thm:ct}, then
+\[
+O_{n+1}[L]=\hbar^{-n-1}\Big(QI[L]+\tfrac12\{I[L],I[L]\}_L+\hbar\Delta_LI[L]\Big)\ \mathrm{mod}\ \hbar
+\]
+is the image under the tree-level flow of a local functional $O_{n+1}\in\Oloc(\sE)$ of degree $1$ with $s\,O_{n+1}=0$, the \emph{obstruction}. A quantization modulo $\hbar^{n+2}$ extending the given one exists if and only if $[O_{n+1}]=0$ in $H^1(\Oloc(\sE),s)$, and then the simplicial set of extensions is a torsor for the simplicial abelian group of the complex $(\Oloc(\sE),s)$: extensions up to homotopy form a torsor for $H^0(\Oloc(\sE),s)$, and in general the non-empty fibres have $\pi_k=H^{-k}(\Oloc(\sE),s)$.
+\end{theorem}
+The same holds for theories invariant under a compact group, with invariant local functionals, and for renormalizable theories, with the subcomplex of local functionals of non-negative scaling dimension, or of dimension zero in the strictly renormalizable (marginal) case \cite[\S9.3.4]{CG2}; we use the theorem in this form (Definition~\ref{def:adm}).
+
+\subsection{Observables, local operators and sources}\label{sec:obsback}
+Let $\{I[L]\}$ be a theory. An \emph{observable} is a first-order deformation of the theory that is not required to be local or closed: a family $O[L]\in\sO(\sE)[[\hbar]]$ such that $I[L]+J\,O[L]$ satisfies the flow over $\C[J]/J^2$. Equivalently,
+\begin{equation}\label{eq:obsflow}
+O[L]\,e^{I[L]/\hbar}=e^{\hbar\dP{P(\eps,L)}}\big(O[\eps]\,e^{I[\eps]/\hbar}\big).
+\end{equation}
+Observables form a cochain complex $\Obs^q$ with the differential $\hat s_L$ of \eqref{eq:shat}, which commutes with \eqref{eq:obsflow}. An observable is \emph{supported on an open set} $U\subset\RR^4$ if, in parametrix form, each component $O_{i,k}[\Phi]$ is supported in a compact subset of $U^k$ for all sufficiently small $\Phi$ \cite[Definition 8.4.0.1]{CG2}. The observables supported on $U$ form a complex $\Obs^q(U)$, and for disjoint open sets $U,U'$ inside $V$ there is a product $\Obs^q(U)\otimes\Obs^q(U')\to\Obs^q(V)$, which for small $\Phi$ is the product of functionals $O[\Phi]\,O'[\Phi]$ \cite[Theorem 8.5.1.1]{CG2}. These data form a \emph{factorization algebra} $\Obs^q$ over $\C[[\hbar]]$, whose reduction modulo $\hbar$ is the factorization algebra $\Obs^{cl}$ of classical observables, functionals with the differential $s$.
+
+\paragraph{Local operators.} A local operator and its renormalization are described by sources. Let $\mathbb A$ be a pro-nilpotent ring, for instance $\C[J]/J^2$ for one operator or $\C[J_1,J_2]/(J_1^2,J_2^2)$ for a product of two, and
+\[
+I(J)=I+\sum_aJ_a\int f_a\,O_a+\dots\ \in\Oloc(\sE)\otimes\mathbb A
+\]
+with smooth compactly supported functions $f_a$; the dots are local terms of higher order in $J$ (contact terms). A quantization of $I(J)$ over $\mathbb A$ has a bare interaction $I^B(\eps;J)$ which contains, linearly in $J_a$, the mixing of $O_a$ with other operators and, bilinearly, the contact counterterms. The \emph{renormalized operator at scale $L$} is the observable
+\begin{equation}\label{eq:renop}
+O_a[L]=\partial_{J_a}I[L;J]\big|_{J=0},\qquad
+O_a[L]\,e^{I[L]/\hbar}=\lim_{\eps\to0}e^{\hbar\dP{P(\eps,L)}}\Big(O_a^B(\eps)\,e^{I^B(\eps)/\hbar}\Big),
+\end{equation}
+with $O^B_a(\eps)=\partial_{J_a}I^B(\eps;J)|_{J=0}$. By Theorem~\ref{thm:obstruction} over $\mathbb A$, obstructions and ambiguities of renormalized operators are governed by the complex of local operators with the differential $s$.
+
+\paragraph{The loop filtration.} $\Obs^q$ is filtered by powers of $\hbar$. The spectral sequence of this filtration has first page $E_1=H^*(\Obs^{cl},s)$, the classical cohomology, and its differentials $d_1,d_2,\dots$ are the loop corrections to $s$ on cohomology. For local operators in a twisted supersymmetric theory, $E_1$ is the classical cohomology of the supercharge on local operators and $d_n$ is its $n$-loop correction on classes surviving to $E_n$. We write
+\begin{equation}\label{eq:s1}
+\hat s=s+\sum_{\substack{n\ge1\\\mathrm{loop\ orders}}}\hbar^n\,s_n\qquad\text{on local operators},
+\end{equation}
+meaning the local quantum BV differential of Proposition~\ref{prop:amwi_op} below, whose $O(\hbar^n)$ component $s_n$ induces $d_n$; in \cite{BGKWWY,BGKWY}, $s$ and $s_n$ are written $Q_0$ and $Q_n$.
+
+\subsection{Renormalized structure in Euclidean BV-pAQFT}\label{sec:paqft}
+In perturbative algebraic quantum field theory \cite{BDF,DF,FR1,FR2,RejznerBook}, in its Euclidean formulation \cite{Keller}, the regularized operators at finite cutoff $\eps$ are the scaffolding used to construct intrinsic renormalized objects at $\eps\to0$. At finite $\eps$, the \emph{regularized time-ordering operator} and \emph{regularized $S$-matrix} are
+\begin{equation}\label{eq:Smatrix}
+\mathcal T_{\eps,L}=e^{\hbar\dP{P(\eps,L)}},\qquad \mathcal S_{\eps,L}(V)=\mathcal T_{\eps,L}\big(e^{V/\hbar}\big),\qquad V\in\sO(\sE)[[\hbar]],
+\end{equation}
+with time-ordered product $F\cdot_{\mathcal T}G=\mathcal T_{\eps,L}(\mathcal T_{\eps,L}^{-1}F\cdot\mathcal T_{\eps,L}^{-1}G)$, semigroup law $\mathcal T_{\eps,L}=\mathcal T_{L',L}\,\mathcal T_{\eps,L'}$, and effective potential $W(P(\eps,L),V)=\hbar\log\mathcal S_{\eps,L}(V)$ obeying the flow equation of \cite[\S5]{BDF}.
+
+\paragraph{Removal of the cutoff and the Stückelberg--Petermann group.}
+The counterterms of Theorem~\ref{thm:ct} assemble into a singular map $Z_\eps:\mathcal V\mapsto\mathcal V-\mathcal V^{CT}(\eps)$ in the \emph{Stückelberg--Petermann renormalization group} $\mathcal R$, the group of formal local maps $Z=\mathrm{id}+O(\hbar)$ of $\Oloc(\sE)[[\hbar]]$ (extended over any pro-nilpotent parameter ring $\mathbb A$). Taking $\eps\to0$ defines the cutoff-independent \emph{renormalized $S$-matrix} at scale $L$ \cite[\S5.2]{BDF},
+\begin{equation}\label{eq:renS}
+\mathcal S_L(\mathcal V)=\lim_{\eps\to0}\mathcal S_{\eps,L}\big(Z_\eps(\mathcal V)\big)=e^{I[L;\mathcal V]/\hbar}.
+\end{equation}
+By the \emph{main theorem of perturbative renormalization} \cite{SP,PS,DF,BDF}, any two renormalization prescriptions $\mathcal S_L$ and $\widetilde{\mathcal S}_L$---differing by choice of regulator, subtraction scheme, or finite counterterms---are related by a unique cutoff-independent element $Z\in\mathcal R$ through $\widetilde{\mathcal S}_L=\mathcal S_L\circ Z$. Over $\mathbb A=\C[J]/J^2$, expanding $Z(I+J\,\mathcal O)=Z(I)+J\,dZ_I(\mathcal O)$ identifies the tangent map $dZ_I:\Oloc(\sE)[[\hbar]]\to\Oloc(\sE)[[\hbar]]$ with finite composite-operator renormalization and mixing, while higher powers of $J$ encode contact-term renormalizations.
+
+\paragraph{Bogoliubov's interacting fields and the net of observables.}
+For a fixed renormalized interaction $I$, the relative $S$-matrix $\mathcal S_{L;I}(\mathcal W)=\mathcal S_L(I)^{-1}\cdot\mathcal S_L(I+\mathcal W)$ generates the \emph{interacting fields} via Bogoliubov's formula: for $\mathcal O\in\Oloc(\sE)[[\hbar]]$,
+\begin{equation}\label{eq:bogoliubov}
+\mathcal O_R[L]=\frac{d}{dJ}\,\mathcal S_{L;I}(J\,\mathcal O)\Big|_{J=0}=\mathcal S_L(I)^{-1}\cdot\frac{d}{dJ}\,\mathcal S_L(I+J\,\mathcal O)\Big|_{J=0},
+\end{equation}
+which coincides with the renormalized observable \eqref{eq:renop} since $\mathcal S_L(I+J\,\mathcal O)=e^{(I[L]+J\,\mathcal O_R[L])/\hbar}$ over $\C[J]/J^2$. Under a scheme change $\widetilde{\mathcal S}_L=\mathcal S_L\circ Z$ with $Z(I)=I$, Bogoliubov's map transforms by $\widetilde{\mathcal O}_{\widetilde R}[L]=(dZ_I(\mathcal O))_R[L]$. As $U\subset\RR^4$ ranges over open subsets, the interacting fields supported in $U$ generate the net of algebras of interacting observables, corresponding to the factorization algebra $\Obs^q$ \cite{GR1,GR2,BMS}.
+
+\paragraph{Master Ward identity and the quantum differential on local operators.}
+In the BV formalism of \cite{FR1,FR2,Hollands,BD,Froeb}, the quantum master equation is the \emph{master Ward identity} $(Q+\hbar\Delta_L)\,\mathcal S_L(I)=0$ of the renormalized $S$-matrix, and $\hat s_L$ of \eqref{eq:shat} is the scale-$L$ quantum BV operator. When $(Q+\hbar\Delta_L)\,\mathcal S_L(I)\ne0$, Theorem~\ref{thm:obstruction} is the bulk \emph{anomalous master Ward identity} \cite{BD,Hollands,Froeb}: at leading non-vanishing order $\hbar^{n+1}$, the failure is the tree-level insertion of an $s$-closed local anomaly $O_{n+1}\in\Oloc(\sE)$. When the bulk master Ward identity holds, composite operators still experience quantum corrections to their BV variations: short-distance propagator singularities and non-invariant counterterm subtractions $Z_\eps(I+J\,\mathcal O)$ leave a finite source-linear anomaly in the $\eps\to0$ limit.
+
+\begin{proposition}[source-linear anomalous master Ward identity]\label{prop:amwi_op}
+Let $\{I[L]\}$ be a theory in a fixed renormalization scheme, with renormalized $S$-matrix $\mathcal S_L$ and Bogoliubov map $\mathcal O\mapsto\mathcal O_R[L]$ of \eqref{eq:bogoliubov}.
+\begin{enumerate}
+\item There is a unique $\C[[\hbar]]$-linear operator $\hat s:\Oloc(\sE)[[\hbar]]\to\Oloc(\sE)[[\hbar]]$ of degree $1$, expanding in loop orders as \eqref{eq:s1}, such that
+\begin{equation}\label{eq:amwi_op}
+\hat s_L\big(\mathcal O_R[L]\big)=\big(\hat s\,\mathcal O\big)_R[L]\qquad\text{for all }\mathcal O\in\Oloc(\sE)[[\hbar]]\text{ and }L>0,
+\end{equation}
+and it satisfies $\hat s^2=0$.
+\item Under a change of renormalization scheme $\widetilde{\mathcal S}_L=\mathcal S_L\circ Z$ ($Z\in\mathcal R$) fixing the bulk interaction $Z(I)=I$, the local quantum BV operator conjugates by the finite operator-mixing map $dZ_I$:
+\[
+\widetilde{\hat s}=(dZ_I)^{-1}\circ\hat s\circ dZ_I .
+\]
+Hence the $\hbar$-filtration spectral sequence $(E_r,d_r)_{r\ge1}$ of $\big(\Oloc(\sE)[[\hbar]],\hat s\big)$ is an invariant of the renormalized theory, independent of the operator renormalization scheme.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) Pass to the equivalent parametrix formulation of Definition~\ref{def:theoryPhi}. For $\mathcal O\in\Oloc(\sE)[[\hbar]]$, the family $I[\Phi]+J\,\mathcal O_R[\Phi]$ over $\C[J]/J^2$ satisfies the flow and the locality axiom: at order $\hbar^i$ and arity $k$, the $k$ points of $\mathcal O_{R;i,k}[\Phi]$ lie pairwise in $\Supp(\Phi)^{c(i,k)}$. Since $(Q+\hbar\Delta_\Phi)e^{I[\Phi]/\hbar}=0$, the operator $\hat s_\Phi=Q+\{I[\Phi],-\}_\Phi+\hbar\Delta_\Phi$ intertwines the observable flow between any two parametrices. Because $Q$ is differential and $K_\Phi$ is smooth with proper support inside $\Supp(\Phi)$, all three terms of $B[\Phi]:=\hat s_\Phi(\mathcal O_R[\Phi])$ preserve smooth first derivatives and proper support; in $\{I[\Phi],\mathcal O_R[\Phi]\}_\Phi$ a single edge $K_\Phi$ joins $I_{i_1,k_1}[\Phi]$ to $\mathcal O_{R;i_2,k_2}[\Phi]$ with $i_1+i_2=i$ and $k_1+k_2=k+2$, bounding $k_1,k_2\le k+1$ and keeping the $k$ external points pairwise within $\Supp(\Phi)^{\max(3i_1+k_1+1+c(i_2,k_2))}$. Thus $I[L]+J'\,\hat s_L(\mathcal O_R[L])$ satisfies the flow and asymptotic locality over $\C[J']/J'^2$. By the bijection of Theorem~\ref{thm:ct} over $\C[J']/J'^2$, there is a unique $\hat s\,\mathcal O\in\Oloc(\sE)[[\hbar]]$ satisfying \eqref{eq:amwi_op}. Since $\hat s_L\to s$ as $L\to0$ modulo $\hbar$, $\hat s=s+O(\hbar)$; and $(\hat s^2\mathcal O)_R[L]=\hat s_L^2(\mathcal O_R[L])=0$ implies $\hat s^2=0$ by uniqueness in Theorem~\ref{thm:ct}.
+
+(2) When $Z(I)=I$, $\widetilde{\mathcal S}_L(I)=\mathcal S_L(I)$, so $\hat s_L$ is unchanged while $\widetilde{\mathcal O}_{\widetilde R}[L]=(dZ_I(\mathcal O))_R[L]$. Comparing $\big(\widetilde{\hat s}\,\mathcal O\big)_{\widetilde R}[L]=\big(dZ_I(\widetilde{\hat s}\,\mathcal O)\big)_R[L]$ with $\hat s_L\big(\widetilde{\mathcal O}_{\widetilde R}[L]\big)=\big(\hat s(dZ_I(\mathcal O))\big)_R[L]$ and invoking uniqueness in Theorem~\ref{thm:ct} gives $dZ_I\circ\widetilde{\hat s}=\hat s\circ dZ_I$. Since $dZ_I=\mathrm{id}+O(\hbar)$ is a filtered isomorphism equal to the identity modulo $\hbar$, conjugation by $dZ_I$ induces the identity on $E_1$ and conjugates all higher differentials compatibly.
+\end{proof}
+Evaluating \eqref{eq:amwi_op} on smeared composite operators $\mathcal O=\int f\,O$ for arbitrary test functions $f\in C_c^\infty(\RR^4)$ (treated as external background sources so that $\int f\,A=\int f\,B$ for all $f$ implies $A=B$ pointwise, derivatives included) defines $\hat s=s+\hbar s_1+\hbar^2s_2+\dots$ directly on local operators $O(x)$ and their derivatives. Table~\ref{tab:dictionary} summarizes the correspondence between the two frameworks.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{6.3cm}p{5.1cm}p{3.6cm}@{}}
+\toprule
+Euclidean BV-pAQFT & Costello, Costello--Gwilliam & symbol\\
+\midrule
+configuration space with ghosts and antifields & space of fields & $\sE$\\
+functionals; local functionals ($\mathcal F$; $\mathcal F_{\mathrm{loc}}$) & functionals; local functionals & $\sO(\sE)$; $\Oloc(\sE)$\\
+free and classical BV operators & differential $Q$; $Q+\{I,-\}$ & $Q$; $s$\\
+regularized time-ordering and $S$-matrix & RG flow operator on $e^{V/\hbar}$ & $\mathcal T_{\eps,L}$; $\mathcal S_{\eps,L}(V)$\\
+singular counterterm map $Z_\eps\in\mathcal R$ & local counterterms & $I-I^{CT}(\eps)$\\
+renormalized $S$-matrix ($\eps\to0$); effective potential & family of effective weights & $\mathcal S_L(I)=e^{I[L]/\hbar}$; $I[L]$\\
+Stückelberg--Petermann group $\mathcal R$; main theorem of renormalization & scheme change; torsor of quantizations & $\widetilde{\mathcal S}_L=\mathcal S_L\circ Z$; Thms.~\ref{thm:ct}, \ref{thm:obstruction}\\
+master Ward identity; quantum BV operator & scale-$L$ QME; quantum differential & $(Q+\hbar\Delta_L)\mathcal S_L=0$; $\hat s_L$\\
+bulk anomaly of the master Ward identity & obstruction class & $O_{n+1}\in\Oloc^1(\sE)$\\
+interacting field (Bogoliubov); operator mixing & renormalized observable; source mixing & $\mathcal O_R[L]$; $dZ_I$\\
+source-linear AMWI differential on operators & loop-corrected BV operator on $\Oloc$ & $\hat s=s+\hbar s_1+\hbar^2s_2+\dots$\\
+net of algebras of interacting observables & factorization algebra & $\Obs^q$\\
+\bottomrule
+\end{tabular}
+\caption{Correspondence between Euclidean BV-pAQFT and Costello--Gwilliam's BV formalism. Regularized Gaussian convolutions at finite $\eps$ pass at $\eps\to0$ to intrinsic renormalized objects: pAQFT constructs $\mathcal S_L$ by Epstein--Glaser distribution extension \cite{BDF,Keller} and Costello by heat-kernel counterterms $Z_\eps\in\mathcal R$; by the main theorem of renormalization both inhabit the same $\mathcal R$-torsor. Observables are compared in \cite{GR1,GR2,BMS}.}\label{tab:dictionary}
+\end{table}
+
+\subsection{Homotopy transfer and BV pushforward}\label{sec:htt}
+A \emph{strong deformation retraction} of a complex $(V,d)$ onto $(V',d')$ consists of cochain maps $\iota:V'\to V$ and $p:V\to V'$ and a map $h:V\to V$ of degree $-1$ with
+\begin{equation}\label{eq:sdr}
+p\,\iota=1,\qquad dh+hd=1-\iota p,\qquad h^2=0,\qquad h\,\iota=0,\qquad p\,h=0 .
+\end{equation}
+Algebraic structures on $V$ are transferred to $V'$ by sums over trees whose edges are $h$ and whose leaves and root are $\iota$ and $p$ \cite{LV,Crainic}. For a classical BV theory with fields $V$ this gives the effective action on $V'$ obtained by eliminating the contractible fields $\ker p$ by their equations of motion in the gauge $\operatorname{im}h$. We write $\iota_\infty:V'\to V$ for the resulting non-linear extension of $\iota$ (the sum over trees with leaves $\iota$, edges $h$, vertices the interaction, and one free leg); the transferred interaction is the pullback of the action along $\iota_\infty$, and local functionals are transferred by $\iota_\infty^*$ (Lemma~\ref{lem:rho}).
+
+At the quantum level the contractible fields are integrated out by a Gaussian integral, the \emph{BV pushforward} \cite{Mnev,CMR,DJP}. In finite dimensions it takes the following form, which is the model for Proposition~\ref{prop:push}.
+
+\begin{lemma}[BV pushforward]\label{lem:pushfd}
+Let $V$ be a finite-dimensional graded vector space with an odd symplectic pairing, $K_V\in V\otimes V$ the inverse of the pairing and $\Delta=\dP{K_V}$. Let $(\iota,p,h)$ be a strong deformation retraction of $(V,d)$ onto $(V',d')$ such that $d$ is skew self-adjoint, $\iota p$ is self-adjoint, and $h$ is self-adjoint in the sense of a gauge fixing operator. Give $V'$ the pairing induced by $\iota$, and put $H=(h\otimes1)K_V$. Then
+\[
+\iota^*\,e^{\hbar\dP H}\,(d+\hbar\Delta)=(d'+\hbar\Delta')\,\iota^*\,e^{\hbar\dP H}\qquad\text{on }\sO(V)[[\hbar]] .
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{eq:AdP}, $[d,\dP H]=\dP{dH}$, and $dH=([d,h]\otimes1)K_V=((1-\iota p)\otimes1)K_V$ because $dK_V=0$. Since $\iota p$ is a self-adjoint projector, $(\iota p\otimes1)K_V=(\iota p\otimes\iota p)K_V=(\iota\otimes\iota)K_{V'}$. Hence $[d,\dP H]=\Delta-\dP{(\iota\otimes\iota)K_{V'}}$ and
+\[
+e^{\hbar\dP H}(d+\hbar\Delta)=\big(d+\hbar\,\dP{(\iota\otimes\iota)K_{V'}}\big)\,e^{\hbar\dP H}.
+\]
+Restriction along the cochain map $\iota$ intertwines $d$ with $d'$ and $\dP{(\iota\otimes\iota)K_{V'}}$ with $\Delta'$.
+\end{proof}
+The operator $\iota^*e^{\hbar\dP H}$ is the Gaussian integral over $\ker p$ along the Lagrangian subspace $\operatorname{im}h$, with propagator $h$; modulo $\hbar$ its logarithm is the classical transfer by trees.
