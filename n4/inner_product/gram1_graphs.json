@@ -1,0 +1,108 @@
+{
+ "1. local constants": {
+  "int_simplex2 log min": "-3/4 - log(3)/2",
+  "c_2 = c_ferm": [
+   "-1 - log(2)",
+   "-1 - log(2)"
+  ],
+  "c_3 (triangle, incl. DRED -C'/C = 1/2)": "-log(3) - 1"
+ },
+ "2. Clifford checks": {
+  "sb s + sb s = 2 delta (10d)": true,
+  "s sb + s sb = 2 delta (10d)": true,
+  "s, sb symmetric": true,
+  "sum_M sb^M s^n sb^M = -8 sb^n": true,
+  "tr s^m sb^n = 16 delta": true,
+  "Yukawa triangle: sym part of s^m sb^M s^n = -delta_mn s^M": true,
+  "psi-gluon triangle: sym part of sb^r s^n = delta_rn": true
+ },
+ "3. scalar self-energy": {
+  "I_B": {
+   "N0": "(2 - a)**2",
+   "Cd": "2 - epsilon",
+   "A (coefficient of -log eps, per p^2)": "2",
+   "HK - DR (per p^2)": "-19/8 - log(4)"
+  },
+  "I_F": {
+   "N0": "-a*(1 - a)",
+   "Cd": "2 - epsilon",
+   "A (coefficient of -log eps, per p^2)": "-1/2",
+   "HK - DR (per p^2)": "1/8 + log(2)/2"
+  },
+  "line: -log eps coefficient a_Z (U)": "-2",
+  "line: HK - DR F_Z (U)": "-11/8 + log(4)",
+  "numerical HK check [direct, predicted]": {
+   "I_B": {
+    "eps=0.001": [
+     512.9014303697052,
+     512.8997848670413
+    ],
+    "eps=0.0001": [
+     5017.5051196330505,
+     5017.504955053028
+    ]
+   },
+   "I_F": {
+    "eps=0.001": [
+     496.3060746504223,
+     496.30630378323957
+    ],
+    "eps=0.0001": [
+     4995.15498832041,
+     4995.155011236742
+    ]
+   }
+  }
+ },
+ "4. fermion self-energy": {
+  "a_psi (U)": "-4",
+  "F_psi (U)": "4*log(2) + 4"
+ },
+ "5. quartic bubble": {
+  "per end, units U, N = 2, 3": {
+   "2": {
+    "20prime (tr ZZ)": 1.0,
+    "Konishi (tr phi.phi)": -5.0
+   },
+   "3": {
+    "20prime (tr ZZ)": 1.0,
+    "Konishi (tr phi.phi)": -5.0
+   }
+  },
+  "A_q (20prime)": "1",
+  "gamma_Konishi = -2(A_qK - A_q) (U; must be 12 = 3 g^2N/(4pi^2))": "12"
+ },
+ "6. assembly": {
+  "log relations": {
+   "A_gV (U)": "1",
+   "A_gW + A_Y (U)": "3"
+  },
+  "checks against the engine log counterterm": {
+   "a_Z (u)": "4",
+   "a_psi (u)": "8",
+   "engine I^CT log eps [-(dA,dA) + 4(lam,dslash lam)] u, kinetic -1/4 (dA,dA), 1/2 (lam,dslash lam): a_Z = 4u, a_psi = 8u": true
+  },
+  "results (units u)": {
+   "m_V^HK - m_V^DRED": "4*L + 27/2",
+   "m_W^HK - m_W^DRED": "12*L + 27/4",
+   "m_W - m_V": "8*L - 27/4"
+  },
+  "target from Q_1, S_1 (gram1_target.json)": "8*L - 27/4",
+  "m_W - m_V == target": true,
+  "negative controls (must differ from target)": {
+   "c_3 -> c_2 (triangle constant of a bubble)": [
+    "-27/4",
+    true
+   ],
+   "no DRED evanescent term (c_3 = 2 int log min)": [
+    "8*L - 11/4",
+    true
+   ],
+   "fermion loop sign flipped in Pi": [
+    "24*L + 21/4",
+    true
+   ]
+  }
+ },
+ "ALL PASS": true
+}

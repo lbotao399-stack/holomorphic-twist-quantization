@@ -55,20 +55,52 @@ This is the target. The one-loop norms of $\operatorname{tr}ZZ$ and $\operatorna
 
 A second, independent condition is $\theta^\eta=\overline{\theta^\xi}$ itself. It is not an input of the identity: it follows if the scheme is reflection compatible, a property the old work assumed. With it, $\mathrm{Re}\,\theta^\xi=\frac{77}{24}+L$. Script: [`gram1_target.py`](gram1_target.py).
 
-## 3. Computing $\mathrm{Gram}_1$ (plan)
+## 3. $\mathrm{Gram}_1$ from the graphs: $m_W-m_V=8L-\tfrac{27}4$ ✓
 
-$\langle\bar O_a(x)O_b(0)\rangle$ at one loop, planar, separated points, edges $P(\varepsilon,\infty)$:
+Script: [`gram1_graphs.py`](gram1_graphs.py) → `gram1_graphs.json` (ALL PASS). The derivation is in [`gram1_graphs.md`](gram1_graphs.md).
+
+**Reduction to local constants.** At one loop, every divergent subgraph of $\langle\bar O(x)O(0)\rangle$ is a one-loop subgraph sitting at a single point:
+- a self-energy bubble on a line;
+- a triangle or bubble at an operator.
+
+These regions are disjoint. So, graph by graph, the heat-kernel value and the DRED value differ by (local constant) × (tree), and the regulator-independent remainder is the same in both schemes. In DRED, Poincaré supersymmetry gives $\langle\bar W_0W_0\rangle\propto\partial\langle\bar V_0V_0\rangle$, hence $m_W=m_V$. Therefore
 $$
-P_\varepsilon(x)=\frac{1-e^{-x^2/4\varepsilon}}{4\pi^2x^2}\times(\text{line numerator: }A\otimes A=2,\ \lambda\otimes\lambda=i\rho(-i\partial)).
+m_W-m_V\big|_{\rm HK}=\sum_{\gamma\in W}c_\gamma-\sum_{\gamma\in V}c_\gamma .
 $$
 
-Graphs for $V_0$, $W_0$:
-1. **Self-energy on each line.** Gauge loop, fermion loop (Yukawa), seagull and quartic tadpoles, with the counterterm $\tfrac94u\,\varepsilon^{-1}\int(A,A)$. Only the loop's two regulators matter as $\varepsilon\to0$; the outer lines are integrable.
-2. **Exchange between the two lines.** Gluon exchange with two cubic vertices; the quartic scalar contact on $V_0$; the Yukawa exchange $Z\psi\to\psi Z$ on $W_0$. The vertex subdivergences, where both interaction points approach $x$ or $0$, involve three regulated edges. This is where $\log3$, hence $L$, enters.
-3. **Composite-line graphs.** None in the square-zero gauge.
+**Local constants (Schwinger form).**
+- The heat-kernel cutoff $t_e\ge\varepsilon$ on every edge means $\lambda\ge\varepsilon/\min_e a_e$ on the simplex. DRED gives $\lambda^{\epsilon}$, with tensor moments in $d$ dimensions.
+- Log term: HK − DR $=N_0\log\min a-N_0'$. Power term: HK − DR $=-Cv\log\min a+C'v$.
+- Triangle at an operator: $c_3=-1-\log3$. This holds for the gluon triangles and the Yukawa triangle, because the divergent numerator is $\ell_\mu\ell_\nu$ with a symmetric part $\propto\delta_{\mu\nu}$, so $C^{(d)}=\tfrac d4C$. The Clifford identities are checked.
+- Bubble with a constant numerator, and the fermion self-energy: $c_2=-1-\log2$.
 
-Method: the $\varepsilon\to0$ expansion $A\log(x^2/\varepsilon)+B$ graph by graph, from the regulated position-space integrals near each coincidence. Constants of the form $\int_0^\infty[(1-e^{-v})^k-\theta(v>1)]\frac{dv}v$ produce $\gamma_E$, $\log2$ and $\log3$.
+**Pieces** (units $u$; $a$ = coefficient of $-\log\varepsilon$):
 
-$m_V$, $m_W$ are the sums of $B$ relative to the tree at $|x|=\ell$. For the 20′ multiplet the $\log$ coefficients sum to $D_1=0$, and $\gamma_E$ must cancel. Vertex normalisations are those of the engine's action (`engine_w2`, `definitions.md` §1), so that $m_V$, $m_W$ are in the same scheme as $Q_1$, $S_1$.
+| piece | $a$ | HK − DRED |
+|---|---|---|
+| $Z$ line (gauge + fermion loop) | $4$ | $\tfrac{11}4-4\log2$ |
+| $\psi$ line (gauge + scalar loop) | $8$ | $8(-1-\log2)$ |
+| quartic bubble at $\operatorname{tr}ZZ$ | $-2$ | $-2\,c_2$ |
+| triangles at $\operatorname{tr}ZZ$ (gluon) | $-2$ (from $D_1(V_0)=0$) | $-2\,c_3$ |
+| triangles at $\operatorname{tr}Z\psi$ (gluon + Yukawa) | $-6$ (from $D_1(W_0)=0$) | $-6\,c_3$ |
 
-Then: the same for $N=1,2$ (matrices $R_V$, $R_W$), and the identity as a matrix equation.
+Assembled:
+$$
+m_V^{\rm HK}-m_V^{\rm DRED}=\tfrac{27}2+4L,\qquad m_W^{\rm HK}-m_W^{\rm DRED}=\tfrac{27}4+12L,\qquad
+\boxed{\ m_W-m_V=8L-\tfrac{27}4\ }
+$$
+This equals the target of §2 exactly. So at $N=0$ the Gram-form identity holds: $S_1=-Q_1^{\rm adj}+[S_0,R]$ with $\mathrm{Gram}_1$ computed from the graphs.
+
+**Checks inside the script.**
+- The line log coefficients $a_Z=4u$ and $a_\psi=8u$ agree with the engine's log counterterm $\log\varepsilon\,u[-(dA,dA)+4(\lambda,\not d\lambda)]$.
+- The quartic bubble gives $\gamma_{\rm Konishi}=\tfrac{3g^2N}{4\pi^2}$. Its colour × flavour factor was contracted for su(2) and su(3).
+- The heat-kernel expansion of both self-energy loops agrees with direct 2D integration at $\varepsilon=10^{-3},10^{-4}$; the difference falls like $\varepsilon\log\varepsilon$.
+- Negative controls fail: triangle constant $c_2$ in place of $c_3$; no DRED evanescent term; fermion loop sign flipped.
+
+**Inputs not proved here.**
+- DRED preserves Poincaré supersymmetry at one loop. This is standard.
+- The one-loop radial conjugation reduces to the reflection pairing on $V_0$, $W_0$, that is, the $K_1$ terms of $e^{\pm\frac\pi4\delta^\hbar}$ drop out. For scalar bilinears $K_1(O_x)=-(b,x)D_1(O)=0$ (README); for $W_0$ this is assumed.
+- $\theta^\eta=\overline{\theta^\xi}$ in the target.
+- The fermion kinetic normalisation $\tfrac12(\lambda,\not d\lambda)$ is used when comparing $a_\psi$ with the engine's counterterm.
+
+Next: the same at $N=1,2$, where $R_V$, $R_W$ are matrices and two-body local constants with derivatives enter.
