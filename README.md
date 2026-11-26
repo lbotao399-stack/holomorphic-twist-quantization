@@ -16,13 +16,14 @@ This revision updates the English notes, scripts and LaTeX source. The compiled 
 | Direct physical action and complete-colour certificate | [stage23/manuscript_cubic_certificate.tex](stage23/manuscript_cubic_certificate.tex), [exact output](stage23/manuscript_cubic_source_colour.json) |
 | Konishi triangle from the original component action | [stage23/manuscript_konishi.md](stage23/manuscript_konishi.md), [exact output](stage23/manuscript_konishi.json) |
 | Whole-path one-loop comparison and full raw component witnesses | [stage23/standard-gauge-q1-path.md](stage23/standard-gauge-q1-path.md) |
+| $Q_1$ on all letter pairs from the original action, both gauges: two-site density, closed traces, gauge-change primitive, renormalization degree and change (report) | [stage24/report/q1_report.pdf](stage24/report/q1_report.pdf), [stage24/README.md](stage24/README.md) |
 | Previously compiled monograph | [monograph/main.pdf](monograph/main.pdf); the root [Proof of Holomorphic Twist.pdf](Proof%20of%20Holomorphic%20Twist.pdf) is the same Stage 22 PDF |
 | Explicit split propagator and component Wick rules | [stage22/split-wick-rules.tex](stage22/split-wick-rules.tex), included in Chapter 4 |
 | Full physical existence and other SUSY ghosts | [stage22/physical-quantization-and-ghosts.tex](stage22/physical-quantization-and-ghosts.tex) and [references/assumptions](stage22/physical-quantization-notes.md) |
 | Source, quantum-exactness and formal-moduli repairs | [stage22/quantum-comparison-repairs.tex](stage22/quantum-comparison-repairs.tex) |
 | Certificate scope and remaining identifications | [stage22/graph-comparison-status.tex](stage22/graph-comparison-status.tex) |
 | Earlier modular paper and first write-up | `paper/`, `article/`; these remain historical versions |
-| Derivations and machine checks | `stage1/` through `stage23/`; see [Layout](#layout) |
+| Derivations and machine checks | `stage1/` through `stage24/`; see [Layout](#layout) |
 | Component one-loop diagrams | `stage20/feynarts/`, `stage20/q1-diagrams.html` |
 | Three adjoint chiral multiplets | [stage21/The N=4 engine.md](stage21/The%20N%3D4%20engine.md) |
 | N=4 SYM with all 62 superconformal ghosts at one loop: $Q_1,S_1,K_1,D_1$, their relations, the inner product $Q^\dagger=S$ | [`n4/`](n4/README.md): definitions, verified results, the gauge fixing and the exact engine carried over from the earlier programme, and new work on $Q^\dagger=S$ |
@@ -115,6 +116,7 @@ The revised monograph distinguishes symbolic polynomial identities from exact ev
 | `stage21/` | `The N=4 engine.md` | `phys.py` (three adjoint chiral multiplets, W = tr Phi_1[Phi_2,Phi_3] and its conjugate, relative component coefficients constrained by the master equation), `common3.py`, `facts3.py` (charges, lines, the facts (T), (3), (B1), (B2)), `graphs3.py` (Q_1 on all 64 letter pairs, split gauge against holomorphic, W on/off/charged deleted), `w_loops3.py` (W loops with free legs) |
 | `stage22/` | `README.md`, existence, source locality, split Wick and comparison repairs | Exact free-action, cubic-engine and contact checks; see the Stage 22 guide |
 | `stage23/` | `README.md`, constructive physical calculation theorem, localized current identity, original-action Konishi coefficient | `manuscript_cubic.py`, `manuscript_konishi.py`, `standard_gauge_q1_path.py`, `check_ward_algebra.py` |
+| `stage24/` | `README.md` (plan and step 1), `report/q1_report.pdf`: $Q_1$ on all pairs from the manuscript action in the standard and split gauge, two-site densities, closed traces, $s_1^{G_0}-s_1^{\rm split}=Q_{\rm lin}U_1$ | `q1_pairs.py`, `q1_density.py`, `run_all.py`, `run_density.py`, `q1_formula.py`, `q1_transport.py`, `q1_density_analyze.py`, `q1_tables.py` |
 | `paper/` | earlier `main.pdf` (source `main.tex`, `sec1.tex`–`sec10.tex`, `appendix.tex`, `biblio.tex`) | |
 | `article/` | previous version: `main.pdf` (source `main.tex`, `s1.tex`–`s9.tex`) | |
 
