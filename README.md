@@ -25,6 +25,7 @@ This revision updates the English notes, scripts and LaTeX source. The compiled 
 | Derivations and machine checks | `stage1/` through `stage23/`; see [Layout](#layout) |
 | Component one-loop diagrams | `stage20/feynarts/`, `stage20/q1-diagrams.html` |
 | Three adjoint chiral multiplets | [stage21/The N=4 engine.md](stage21/The%20N%3D4%20engine.md) |
+| N=4 SYM with all 62 superconformal ghosts at one loop: $Q_1,S_1,K_1,D_1$, their relations, the inner product $Q^\dagger=S$ | [`n4/`](n4/README.md): definitions, verified results, the gauge fixing and the exact engine carried over from the earlier programme, and new work on $Q^\dagger=S$ |
 
 ## The mathematical statements
 

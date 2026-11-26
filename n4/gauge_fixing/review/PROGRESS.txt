@@ -1,0 +1,24 @@
+PROGRESS (adversarial review of ~/N4_BV_HK2/gf, gauge-fixing foundation)          reviewer folder: ~/N4_BV_HK2/gf_review
+2026-11-05 22:25  read gf.tex, ch03_revised.tex, summary.txt, PROGRESS.txt (authors), checks.py and all modules, migration_plan.json;
+                  context: manuscript ch01, ch02, ch03 (old), ch07 (v., weights, covariance), ch08 (components, invariants, twist,
+                  Tsafe), ch09 (Lemma c9-SDelta, composite kernel), DESIGN_STEP2.md (R10-R12); primary source C07 text
+                  (0706.1533, Def 4.3.3, Sec 5.1-5.2, Lemma 6.5.1) from ~/Documents/Codex/.../costello-twists-corpus/text.
+2026-11-05 22:31  rerun of checks.py in a COPY (gf_review/rerun/, authors' files untouched): 388 s, max RSS 104 MB, exit 0;
+                  130/130 entries identical to gf/checks.json (only difference: print order of one python set).
+2026-11-05 22:50  independent checks written in gf_review/indep/ (own Cl(10) from Pauli tensor products, own layout, own operators):
+                  item1_axioms.py   (momentum space)  22/22 PASS  -> item1_momentum.json, item1_axioms.log
+                  item1_position.py (position space, exact Gaussian integrals for adjointness)  9/9 PASS -> item1_position.json
+2026-11-05 22:51  item2_uniqueness.py: unique solution for every alpha != 0 also under Costello's weaker (4) (lower-order terms
+                  allowed) and with the second covariant spinor structure chi rho(p); G^2 ~ (2alpha+1)^2/(4alpha); alpha=0 inconsistent;
+                  item2b_minimal.py: minimal complex unique from H alone.
+2026-11-05 22:54  item3_graphs.py: explicit Wick-contraction engine, su(2): ghost loop in <AA>, two-letter operator bubble
+                  (O = int c^1 d^*A^{*2}), ghost self-energy with external cbar: old == new (pointwise in loop momentum and Schwinger
+                  times; Gaussian loop integral done in closed form, identical).
+2026-11-05 23:01  item4_equivariant.py (operator calculus, own bracket formula): Q0-Q14 PASS (273 s, 483 MB RSS).
+2026-11-05 23:15  item5_inert.py (394 s, 523 MB RSS): the INERT extension (cbar not acted on, gamma2 = 0; valid per the authors' own
+                  check) makes every vertex a pullback; j o x._inert = v._former o j and the push-forward of its line kernels equals
+                  the former composite kernels (P, M, Delta, K, all nonzero) with a non-commuting G = 1 - d^2; the weight-2
+                  extension of the deliverables kills them (P, M, Delta).  -> item5_inert.log
+2026-11-05 23:20  findings.json written (13 findings: 1 major, 12 minor); verdict in the reply.  All reviewer processes finished.
+Files: rerun/ (copy + rerun logs), indep/ (independent checks + json/log outputs), findings.json, PROGRESS.txt.
+Memory: every process < 0.6 GB RSS (limit 1.5 GB); one heavy process at a time; nothing written to /tmp by the reviewer.

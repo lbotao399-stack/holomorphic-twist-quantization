@@ -1,0 +1,93 @@
+[
+ {
+  "id": "F1",
+  "severity": "major",
+  "claim": "Item 4/5: 'cbar is a weight-2 scalar under the even generators and inert under Q, S, R'; 'the arity-two vertex -int(cbar,u12(cbar)) has coefficient -1 forced' (gf.tex Thm MC: '+1 fails, 0 fails'); migration plan: composite kernels along Delta, P_b, so(V) 'disappear' and arity one along Delta, P_b, so(V), K_b, theta, t_x, D_1, P_1, M_1, K_1, arity two etc. 'must be recomputed'.",
+  "evidence": "The action on (cbar, cbar^*) is a choice, not forced by the new gauge-fixing operator. (a) The authors' own run E_equivariant_abelian 'Psi, inert cbar, gamma2=0: all components vanish' (26/26) shows the INERT extension (no generator acts on cbar, cbar^*, S^(2)' = S^(2)) solves the equivariant master equation; structurally it is S_psl + S_nm with disjoint fields. The coefficient -1 is forced only after the weight-2 action of Def c3-equiv is imposed (indep/item4 Q1neg: with S_nm = -1/4(cbar^*)^2 a weight-w action solves arity one only for w = 2; so the options are 'weight 2 with gamma2=-1' or 'inert with gamma2=0'). (b) With the inert extension S^(k)_Psi = S^(k) o j for all k >= 1, so every vertex of the equivariant theory is a pullback and, by the pullback identity the authors prove (Thm c3-pullback (iii), valid for C^bullet(psl)-valued functionals), EVERY former result at every arity (composite kernels, theta = -1/3, t-values, D_1/P_1/M_1/K_1 representatives, arity two, log T coefficient 3/(8 pi^2)) is literally a result of the new axiom-satisfying theory. Checked in indep/item5_inert.py: j o x._inert = v._former o j (P, M, Delta, K) and j (QGF G x._inert QGF G) j^dag = QGF_former G v. QGF_former G with the non-commuting scalar G = 1 - d^2 (P, M, Delta, K; the former composite kernels are nonzero), while for the weight-2 extension the same push-forward vanishes (P, M, Delta). (c) The two extensions differ by cbar-sector exact data: -int(v.cbar, cbar^*) = {S_nm, int(cbar, v(cbar))} and -int(cbar, u12(cbar)) = -chi([x1,x2]) with chi(v) = int(cbar, v(cbar)); the pair is contractible, so the two Maurer-Cartan elements are gauge equivalent and only representatives (not invariants) differ. Hence the 'disappears/recompute' statuses are consequences of choosing the weight-2 extension, and the statement that the former composite kernels exist 'because (Q^GF)^2 != 0' is a description in the compressed frame: they are the line kernels P*(s_x Psi).P* of the inert-antighost gauge fermion, whose variation s_P Psi = -int(d_b A|_V, d cbar) is nonzero.",
+  "fix": "State in ch03_revised (Def c3-equiv, Thm c3-master) and gf.tex (Thm MC, Recommendation (v)) that the extension is chosen; present both extensions, the identities in (c) and their gauge equivalence. Rewrite migration_plan.json basis (c)-(d) and every 'disappears'/'recompute' item as conditional on the weight-2 extension, and add the zero-recomputation option (inert extension: all former results are pullbacks; invariants unchanged by construction). If the weight-2 extension is kept (cleaner covariance: [x.,QGF] = 0 for P, M, R and -4 QGF for Delta on every slot), justify it explicitly and note that the former results remain valid for the inert extension and may serve as cross-checks of every recomputed invariant."
+ },
+ {
+  "id": "F2",
+  "severity": "minor",
+  "claim": "migration_plan.json item 44 (Lemma c9-SDelta): 'S^(1)(Delta) acquires -(2E(cbar)+2cbar, cbar^*)'.",
+  "evidence": "v.cbar = v(cbar) + 1/2 (div v) cbar with div(2E) = 8 gives Delta.cbar = 2E(cbar) + 4 cbar (weight 2 in the normalisation of Lemma c7-weights: 2E plus twice the Weyl weight). The authors' code uses +4 (models.S1_even, cbar_weight=2: (2/4)*div v). The plan text has +2.",
+  "fix": "Replace by -(2E(cbar)+4cbar, cbar^*) in the Costello frame and -(2E(cbar)+4cbar, cbar^* + d^*A|_V) in the gauge-fermion frame (make_migration_plan.py line 135)."
+ },
+ {
+  "id": "F3",
+  "severity": "minor",
+  "claim": "ch03_revised Thm c3-acyclic: '(P(0,infty)*)^2 alpha = (Q^GF)^2 (int_0^infty e^{-tH} dt)^2 alpha = 0' for compactly supported alpha.",
+  "evidence": "(int_0^infty e^{-tH}dt)^2 = H^{-2} is not defined on compactly supported sections of R^4: |p|^{-4} is not integrable at p = 0 (position kernel int_0^infty u (4 pi u)^{-2} e^{-r^2/4u} du diverges logarithmically). The conclusion is true for a different reason: P(0,infty)* alpha lies in the field slots, which Q^GF annihilates, so Q^GF e^{-tH}(P* alpha) = 0 for every t.",
+  "fix": "Prove (P*)^2 alpha = 0 by applying Q^GF before the second t-integral (Im Q^GF = Ker Q^GF = field slots)."
+ },
+ {
+  "id": "F4",
+  "severity": "minor",
+  "claim": "Item 1, condition (4) and uniqueness: gf.tex Def adm reads [C07, Def 4.3.3(4)] on R^4 as 'H = [Q,G] = |p|^2 . 1'; Thm uniqA/Thm c3-unique impose this; the proof lists one covariant structure Sigma^* -> Sigma.",
+  "evidence": "[C07, Def 4.3.3(4)] only requires a generalised Laplacian (scalar principal symbol, lower-order terms allowed), and Hom_{Spin(4)xSpin(6)}(V (x) Sigma^*, Sigma) is two-dimensional (rho(p) and chi rho(p), chi = rho(e1e2e3e4)). Independent solver (indep/item2_uniqueness.py) with both structures and with the only weight-homogeneous lower-order components (cbar^* -> A|_V by d, A^*|_V -> cbar by d^*) as free unknowns: the same unique solution for every alpha != 0 (lower-order coefficients and the chi-coefficient are forced to 0; exact ranks 12/12 at alpha = -1/2, 1/2, 1, -1, 1/4, -3/2; alpha = 0 inconsistent), G^2 = (2alpha+1)^2/(4alpha) x (alpha-independent entries). So the result is TRUE in the stronger form; as written the theorem assumes more than Costello's axiom and the proof omits a structure. Same conflation in the comparison table, row '(B) Hermitian adjoint: (4) no (mass mu^2)': a zeroth-order mass term and first-order mixing are allowed in a generalised Laplacian; [C07, 5.2] states the Hermitian adjoint satisfies the axioms; the valid objection is the dimensionful metric weights (IR scale), not (4).",
+  "fix": "Restate (4) as in [C07]; state the uniqueness theorem with the generalised-Laplacian condition (it still holds) and list both spinor structures in the proof; in the table separate 'generalised Laplacian' from 'scale-free'."
+ },
+ {
+  "id": "F5",
+  "severity": "minor",
+  "claim": "gf.tex Thm uniqA: 'coefficients on A->c, A^*|_V->cbar^*, cbar->A|_V, c^*->A^*|_V are alpha+1/2, -(2alpha+1)/(2alpha), (2alpha+1)/(2alpha), alpha+1/2'.",
+  "evidence": "These are coefficients of i iota_p, i(p,-), i p, i p (convention of gfsolve.ansatz); as coefficients of d^*, d^*, d, d (the way every other formula of the report is written) they are -(alpha+1/2), (2alpha+1)/(2alpha), (2alpha+1)/(2alpha), alpha+1/2 (indep/item2: g1 = -alpha-1/2 for A -> g1 d^*A). Two signs differ depending on the reading.",
+  "fix": "State the convention or write the operator: A -> -(alpha+1/2) d^*A|_V (c), A^*|_V -> (2alpha+1)/(2alpha) d^*A^*|_V (cbar^*), cbar -> (2alpha+1)/(2alpha) d cbar (A|_V), c^* -> (alpha+1/2) d c^* (A^*|_V), cbar^* -> (1/2-alpha) cbar^* (c), c^* -> (alpha-1/2) c^* (cbar)."
+ },
+ {
+  "id": "F6",
+  "severity": "minor",
+  "claim": "Item 2: 'G^2 = 0 iff alpha = -1/2 forces Feynman gauge' next to Prop bkept 'for every frame parameter kappa the admissible G ... is unique and G^2 = 0'.",
+  "evidence": "Both are correct but the report does not say why they do not conflict. With b kept, the kappa-actions are related by the admissible symplectomorphisms 1 + N_b(Delta kappa) (N_b^2 = 0, commuting with Phi_Psi), so kappa is a frame parameter and G_kappa is a conjugate of G_{-1}; integrating out b along b^* = 0 is compatible with Im G_kappa only at kappa = -1. The frame-independent content of 'forces Feynman gauge' is: every admissible G with scalar H has the A^* -> A coefficient -2 (fixed by H on A|_W and on transverse A|_V), so the A(x)A propagator is 2(-,-)^{-1} g^{-1}/|p|^2 in every frame (indep/item2: g3 = g8 = -2 for all alpha).",
+  "fix": "Add this explanation to Thm uniqA / Prop bkept and to Remark c3-feynman."
+ },
+ {
+  "id": "F7",
+  "severity": "minor",
+  "claim": "Prop bkept: 'b enters no vertex, so every graph agrees with the reduced pair'.",
+  "evidence": "True at arity zero. At arity >= 1 the b-kept equivariant action contains int(v.b, b^*) (and the b-dependent part -int((v.cbar,b)+(v.b,cbar)), a total derivative only at b^* = 0), and the b-kept Q^GF at kappa = -1 has A^* -> d^*A^*|_V (slot b) and b^* -> d b^* (slot A|_V) (checks.json B 'b: solutions'), so P has A(x)b and b(x)A components; graphs with external b^* legs exist that have no counterpart in the reduced pair.",
+  "fix": "Restrict the statement to arity zero, or to b^* = 0 / after the elimination of b."
+ },
+ {
+  "id": "F8",
+  "severity": "minor",
+  "claim": "Item 6 (Prop nielsen / Remark c3-nielsen): G_alpha = -(Q + {I_Psi,-}) int(cbar^*+d^*A|_V, cbar); 'spectra of Lambda^(1)(Delta) on cohomology and the classes [Q^xi_1] are u-independent'.",
+  "evidence": "Classical identity verified by hand independently, including the interacting part the check does not test (checks.json E_gauge_parameter tests only the free part): {I_Psi, N} = 0 because the (A,A^*) contribution -([A,c],d cbar) and the (cbar^*,cbar) contribution +([A,c],d cbar) cancel; equivalently {I, N_C} = 0 in the Costello frame and Phi_Psi is symplectic; Delta_eps N is a constant. The quantum statements are not proved: u G_alpha is a quadratic vertex at order hbar^0 (outside [C07, Thm B]'s 'at least cubic' unless the family is set up over C[[u]] with u in the maximal ideal, which is not stated); no counterterm of the u-family is constructed; Thm c8-invariants (iii) is invoked although its hypothesis (every s-closed local cochain of degree 0 and Weyl weight 4 lies in C(S-S^(2)) + C G_B + Im s) is not verified on E (+) E^cbar; u != 0 is outside the axioms, so the statement is only formal around Feynman gauge.",
+  "fix": "Label the quantum part as conditional on the hypothesis of Thm c8-invariants (iii) (with the trivial-pair argument for E^cbar), state the family over C[[u]], and add the {I_Psi,N} = 0 argument; or downgrade 'Proposition' to 'Remark'."
+ },
+ {
+  "id": "F9",
+  "severity": "minor",
+  "claim": "migration_plan.json item 55: 'two-letter kernels of the counterterm map (all local operators): unchanged pullback'; item 33: 'the new s-closed directions supported on (cbar, cbar^*) are s-exact'; item 30: 'components, selection rules: independent of the gauge fixing'.",
+  "evidence": "The pullback identity covers operators O o j built from the minimal fields (letters A^*|_V - d cbar). Local operators of E (+) E^cbar with bare cbar or cbar^* letters (cbar^* has ghost number 0 and Weyl weight 2) are new; their kernels are not computed and the Ch7 selection rules were derived on the jet space of E only. Item 33 is asserted with one example (G_alpha); the general statement needs the trivial-pair (contractibility) argument for C^bullet(psl, O_loc) with the psl action on cbar.",
+  "fix": "Restrict items 55 and 30 to operators of the minimal fields (pullbacks), add that the extra operators are trivial in cohomology by contractibility, and state the contractibility lemma for item 33."
+ },
+ {
+  "id": "F10",
+  "severity": "minor",
+  "claim": "Unverified side claims of gf.tex: Remark 'psl(4|4) on B' (equivariant extension of the first-order formulation, delta_xi B = -(d_A Gamma(xi,lambda)|_V)_+); Remark 'Other options': 'Landau-type ... the (A_L,b) block is first order, (4) fails'.",
+  "evidence": "No entry of checks.json or any script tests these statements (firstorder.py treats only the free first-order complex; no Landau ansatz exists in gfsolve.py). Not reproduced by the reviewer.",
+  "fix": "Either add checks or mark them as unchecked remarks."
+ },
+ {
+  "id": "F11",
+  "severity": "minor",
+  "claim": "Machine-check documentation: summary.txt 'su(2) {S_Psi,S_Psi}=0 (3 NEG controls fail)', gf.tex 'D ... three NEG'; ch03_revised Remark c3-method: arity-one and arity-two components checked 'on ... (all pairs of types)'.",
+  "evidence": "checks.json D_engine contains two NEG entries (shift sign, d^* sign). test_equiv.py checks 16 arity-two pairs: even-even (P,K),(D,K),(K,K2),(M,K),(P,D),(R,R2); even-odd (P,eta),(K,xi),(D,eta),(M,xi),(K,eta),(R,xi); odd-odd (xi,xi'),(xi,eta),(eta,eta'),(xi,xi); pairs such as (P,M),(D,M),(P,xi),(D,xi),(M,eta),(R,eta),(R,P),(R,K),(M,M') are absent. The structural proof (disjoint sectors) covers all pairs, so only the wording is wrong; all checks are abelian.",
+  "fix": "Correct the counts and list the tested pairs."
+ },
+ {
+  "id": "F12",
+  "severity": "minor",
+  "claim": "Notation (project rule: no new notation; write objects out).",
+  "evidence": "ch03_revised introduces j_Psi, Phi_Psi, pr, iota, pi_cbar, Q^GF_C, S^(1)', S^(2)', u_12, s_x Psi, G_alpha, P_C, N, N_b, kappa, E^cbar, 'Costello frame'. The letter G is used in ch03_revised for three different objects: the admissible operator of Thm c3-unique (and in Thm c3-pullback (ii),(iv)), the integral int_eps^T e^{-tH} dt (Prop c3-generators, c3-twodescr), and the direction G_alpha (Remark c3-nielsen), besides G_B and G_1..G_5 elsewhere in the manuscript.",
+  "fix": "Write the objects out where possible; at least remove the triple use of G."
+ },
+ {
+  "id": "F13",
+  "severity": "minor",
+  "claim": "Item 3, the 'compression' statement and its scope.",
+  "evidence": "Correct as written in the deliverables (pr Q^GF_C iota = G_former, Q^GF_C = Phi Q^GF Phi^{-1}; G_former^2 = -pr Q^GF_C pi_cbar Q^GF_C iota; indep/item1 J4, J7), and equivalently j Q^GF j^dag = G_former in the gauge-fermion frame. It is NOT the compression of the recommended frame-Psi operator: pr Q^GF iota lacks A -> c and c^* -> A^*|_V (indep/item1 J5). Any sentence saying 'the former operator is the compression of the new one' without 'Costello frame' is false.",
+  "fix": "Always say 'compression of the Costello-frame operator' or 'j Q^GF j^dag'."
+ }
+]

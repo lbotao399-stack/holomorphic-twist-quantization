@@ -1,0 +1,360 @@
+HK2 ENGINE A (route A) -- strict Costello route R10 on the square-zero gauge fixing of ~/N4_BV_HK2/gf (frame Psi)
+Root ~/N4_BV_HK2/engine_a (outside iCloud).  Units u = hbar tr(ad ad)/(16 pi^2 (X,Y)) = -g^2 N/(32 pi^2); L = log(3/2).
+Run: python3 run_all.py [--only ID,..] [--force] [--list]; resumable (out.nosync/task_<id>.json); results.json, gates.json.
+Classes (freedom.tex): [I] invariant, [C] coordinate (fixed by a convention / representative), [A] artefact.
+
+0. HOW THE OLD ENGINES ARE EXTENDED (no rewrite)
+ src.nosync/hk2.py re-points the strict-route engine A (sa_core, cq_core, cq_gcore, qa_s1, qa_core; imported read-only from
+ the manuscript project) to a 56-component colour-stripped space: old 54 + cbar (54, odd, Weyl 2) + cbar^* (55, even, Weyl 2).
+   mode 'new' (frame Psi): lines A(x)A = 2, lambda(x)lambda = i rho(k), c(x)cbar = -1, cbar(x)c = +1 (no antifield line);
+     special edge K_eps - K_0 on (A,A^*), (lambda,lambda^*), (c,c^*), (cbar,cbar^*) (-K0hat = +1, freecx.K0hat);
+     I_Psi = I o j: extra cubic vertex -([A,c], d cbar) (canonical function 'AcCb', equal to the j-substitution of the
+     A^*|_V rows: gate in t_blocks.py); S^(1)_Psi(v) = S^(1)(v) - int(v.cbar, cbar^*) + s_v Psi (v.cbar = v(cbar) + 1/2 div v
+     cbar; s_v Psi = 0 for Delta, P_b, M; 4 int(cbar, iota_b A|_V) for K_b); S^(1)_Psi(xi) = S^(1)(xi) o j (lambda-cbar vertex
+     int(Gamma(xi,lambda)|_V, d cbar)); S^(2) cbar cbar term available (s2cb_term) for odd pairs.
+   mode 'old': former gauge fixing in the same 56-space (regression).
+ src.nosync/hk2mode.py: the exact mode model (s2_ga, manuscript bracket, Q = {S_free,-}) extended by (cbar, cbar^*) with
+   S_free^Psi = S_free(A^* -> A^* - d cbar) - 1/4 int(cbar^* + d^*A|_V)^2; Q_Psi^2 = 0 checked on all test functionals.
+ Regressions of the extension: 56-space blocks (old part) = ea_core blocks exactly; mode 'old' reproduces the old engine
+   (G-reg0 -27/8, Ob3, Ob1(Delta) = -11/3, 47/3, -14/3, lc0 = -1,4,-1, M_omega 1/3, -1/12, R = 0).
+
+1. GATES (TA0, TA1)
+ Arity zero, frame Psi = pullback: Ob^(0)|_2 = -27/8 u int(d*dc, d*A_V) (pole -9/2 eps^-1 int(dc,A_V)); (c,cbar) sector 0;
+   lc^(0)|_2 = u[-(dA,dA) + 4(lam,dslash lam) - (dc, A^* - d cbar)] (the (c,cbar) entry +1 on int(dc,d cbar) is the j-partner);
+   I^CT = 9/4 u eps^-1 int(A,A); Q_Psi(N o j) = lc^(0)/u on every sector (mode model); F_1^(0)|_2 = 27/16 u int(d*A_V,d*A_V);
+   Ob_3 = (11/4 + 19/4 L)(G1+G3) + 27/8 G2 + 0 G4 - 9 L G5; the new three-leg sector (c,c,cbar) = 0 (pullback of 0 G4).
+   Old and new modes agree on every shared sector.                                                     [I]/[C] as before
+ (P*)^2 = 0: (Q^GF)^2 from the engine's own line matrices: 0 (frame Psi), nonzero (former).
+ s_v Psi closed form (sympy, Euler-Lagrange zero test): -int((v.A|_V,d cbar) + (v.cbar,d*A|_V)) = -1/2 int(cbar, iota_{grad div v}
+   A|_V): 0 for Delta, P_b, M_Om; 4 int(cbar, iota_b A|_V) for K_b (grad div v = -8b).
+ Composite lines along Delta, P_b, M: no line placement on any two-leg cycle (action side) or F0 row (operator side).
+
+2. REFEREE FINDING F1 (gf_review/findings.json): the extension to cbar is a choice.  Inert cbar (no action, no cbar cbar vertex)
+ is also a solution of the equivariant master equation; then every vertex is a pullback along j and ALL former numbers carry
+ over (composite kernels, theta = -1/3, t-values, D_1/P_1/M_1/K_1 representatives, log T = 3/(8 pi^2)).  The weight-2 action
+ used here differs by -int(v.cbar,cbar^*) = {S_nm, int(cbar, v(cbar))} (s-exact).  Hence theta = 0 (here) and theta = -1/3
+ (former) are two representatives in valid theories; neither is an artefact.  Every invariant must agree: it does (below).
+
+3. ACTION SIDE, ARITY ONE, TWO LEGS (TA2)                                                   (units u)
+ Ob^(1)(Delta)|_2 = -4 int(dA,dA) [A_V and A_perp] + 16 int(lam,dslash lam) - 4 int(dc, A^* - d cbar)  (= 4 lc^(0)|_2 exactly;
+   0 on int(d*A_V,d*A_V); position part 0; pole -9 int(A,A) = (9/4){int(A,A),S(Delta)})                 [C]
+ Ob^(1)(P_b)|_2 = Ob^(1)(M_Om)|_2 = Ob^(1)(R_r)|_2 = 0 on every sector incl. (c,cbar)                     [C]
+ F_1^(1)(Delta)|_2 = 4u N o j = 4u[2 int(A, A^* - d cbar) - 4 int(lam^*,lam) - int(c^*,c)] + sum_d theta_d S(Delta)_d + kappa's
+   (unique translation-invariant solution; free directions: the sector parts S(x)_perp, S(x)_lam, S(x)_VPsi =
+   int(v.A_V,A*_V) - int(v.c,c*) - int(v.cbar,cbar*) -- in frame Psi the V and cbar parts are closed only together).
+   No theta is needed at arity one.                                                                     [C]
+ F_1^(1)(P_b), F_1^(1)(M_Om), F_1^(1)(R_r) = uniform sector parts (free).
+
+4. ARITY TWO (Delta, P_b) (TA3): Ob^(2)(Delta,P_b)|_2 = 0 on all ten sectors (incl. (cbar,cbar^*), (cbar,A_V), (cbar^*,A^*_V)),
+ no poles, no position part; {[S(P_b)_perp], [S(P_b)_lam], [S(P_b)_VPsi]} independent of the four exact directions
+ Q int(iota_b A_V,c*), Q int(rho(b) lam*,lam*), Q int(cbar, iota_b A*_V), Q int(cbar, iota_b d cbar) (rank 7).
+ => o_d = 0, theta^Delta_d = 0 (d = perp, lam, VPsi): t_Delta = 0 in this representative (former inert representative: -1/3). [C]
+
+5. OPERATOR SIDE (TO1, TO2)
+ F0: Upsilon^0_Delta = 4 lc on every row (same 0, exch 16, trace -8, diag 8); line part 0; Upsilon_P = 0; Upsilon_M = Upsilon_R = 0.
+   D_1 = sum Upsilon - {F_1^(1)(Delta), O} with one-body -(4 n_F + 2 w theta): traceless -4 theta, trace -48 - 4 theta;
+   at theta = 0: D_1 = 0 (20') and -48 u = 3 g^2 N/(2 pi^2) = 2 gamma_K, gamma_K = 3 g^2 N/(4 pi^2).                   [I]
+   D_1 = 4 x (natural log map) = 4 (lc pair kernel - {N o j, O}): no theta, no composite term.                       [C]
+   P_1 = -t_P d_b O (no finite part of O needed for P_1 = 0: t_P = 0); M_1 = -t_M rho_0(M), R_1 = -t_R rho_0(R).    [C]/[A]
+   (R7) D_1({S(xi),O}) = 0 F1 - 16 F2 = {S(xi), D_1 O} with one-body 8 + 16 (tests 4 n_F(lam) = 16).
+ Families (spectra [I]): su(2) density -8u(1 - P + K/2), Heisenberg spectra L <= 8; su(1|1) graded spectra L <= 6 (harmonic
+   action) with Upsilon = 4 lc (+ composite engine C^0 = 0 in frame Psi); twist two -32 h(S), S even <= 4, sum Upsilon_{P_n} = 0;
+   fermion sl(2) -32 h(n+1), n odd <= 3; gluon sl(2) -32 h(n+2), N <= 1.   All equal to the former values.
+
+6. TWIST (TT1): the class-level BK comparison of step2/next/twist rerun in frame Psi (arity 0, 1, 2 kernels along the rank-one
+ xi = u (x) e_4; lambda-cbar vertex, c(x)cbar lines; u12 = Gamma(xi,xi)|_V = 0): every entry identical to the former run
+ (8 BK channels both orders, bc arity two, bb, reversed homotopy, 8 flavour checks).  Konishi entry beta_(0) gamma_(0) -> S[c,c]:
+ o = i/16, r = -i/4 = the common constant of all channels.                                            [I] (class), constant [C]
+ Letter cohomology / projections on the minimal 54 letters (the cbar pair is acyclic, j a quasi-isomorphism).
+
+7. KONISHI BLOCK (TK1), both chiralities (xi in S_+ (x) W with eta in S_+ (x) W^*; xibar in S_- (x) W^* with etabar in S_- (x) W)
+ O_T = sum T_IJ int omega (iota_{e_I}A, iota_{e_J}A): T = 1 (Konishi K), T = diag(1,-1,0,0,0,0) (20'). Omega_T = Lambda_0(xi) O_T.
+ Calibration (mode model, manuscript bracket): D_0 = {S(Delta),K}/K = 4, Lambda_0(xi) A_I = lambda_{rho(e_I)xi} (n_xi = 1),
+   Lambda_0(eta) lambda_zeta = -sum_J (zeta, rho(e_J)eta) A_J (n_eta = -1), Lambda_0(eta)Lambda_0(xi)K = -(xi,eta)/2 D_0 K.
+ Q_1(O_T) = (A_T - c_xi) Lambda_0(xi) O_T + 4L tr(T) (rho(A_V)xi, lambda) + 0 (c, xi lambda*),  c_xi = theta^xi_perp + L - 79/12:
+   K: A - c_xi = 9L + 79/12 - theta^xi_perp ;  20': -3L + 79/12 - theta^xi_perp   (two-body a1 = -2L, a2 = 4L: pullback)   [A]
+ S_1(Omega_T) along O_T = (U_T/Y - c_eta) Lambda_0(eta) Omega_T,  c_eta = theta^eta_perp - 3L + 3/2:
+   K: -7L - 73/6 - theta^eta_perp ;  20': 5L - 1/6 - theta^eta_perp                                                    [A]
+ (xi,eta) relation on the projection onto O_T (Thm 4.9 (v), kappa beta = 0 at weight 5/2):
+   (a_xi + a'_eta)_K = 2L - 67/12 - (theta^xi + theta^eta),  (a_xi + a'_eta)_20' = 2L + 77/12 - (theta^xi + theta^eta)
+   difference K - 20' = -12 = (D_1(K) - D_1(20'))/D_0 exactly, theta-free, logs cancel                                 [I]
+   i.e. (a_xi + a'_eta) mu = -gamma (xi,eta) with gamma_K - gamma_20' = 3 g^2 N/(4 pi^2).
+   20' identity => t_xi + t_eta - t_Delta = theta^xi_perp + theta^eta_perp - theta^Delta_perp = 77/12 + 2L          [C]
+   (former inert representative: 27/4 + 2L with t_Delta = -1/3: the same theta^xi + theta^eta = tau + 77/12 + 2L)
+ Twisted image (TT1): beta_(0) gamma_(0) -> S[c,c] with d c == lambdabar in H(Q^xi_0): the twisted Konishi anomaly entry,
+   r = -i/4 with the other seven BK channels, unchanged.                                                              [I]
+ Not done: weight 3 (kappa on the three-letter classical image beta(xi')Omega, two-letter (lambdabar,lambdabar) term).
+
+8. K_b (TA4): Ob^(1)(K_b)|_2 by second-order momentum injection (Taylor blocks of v, cbar terms, s_{K_b}Psi):
+   second position part 0; first position part = -b_mu Ob^(1)(Delta) (ratio -i of the canonical density, every sector);
+   intrinsic part at x_O = 0 (b = (1,-1,2,1); density convention: last leg eliminated):
+   (A_V,A_V): -19/2 i(b.a1)(p.a2) + 35/2 i(p.a1)(b.a2) - 8 i(b.p)(a1.a2);  (A_perp,A_perp): -8 i(b.p)(a1.a2);
+   (lam_+,lam_-): 16 u^T rho(b) w;  (c,A*_V): -4 c (b.alpha);  (c,cbar): 0.  All rational.                  [C]
+   T-independence: structural (Lemma at-special: T d_T of a defect cycle is O(eps)); not computed at finite T.
+   log T of the floating s_{K_b}Psi insertion: T d_T int ((1 - e^{-Tp^2})/p^2)^2 = 1/(16 pi^2); x 2 x 1 x 4 => 1/(2 pi^2) hbar
+   = 4/(8 pi^2) hbar times the cut tree (former inert representative 3/(8 pi^2)).                            [C]
+   F_1^(1)(K_b) not solved (needs Q on position-dependent two-leg functionals).
+
+9. NOT DONE IN THIS INSTALLMENT: arity-two odd pairs (xi,xi'), (xi_+,xi_-), (xi,eta), (Delta,xi), (K_b,P_b') in frame Psi;
+ F_1^(1)(K_b) solution with position-dependent candidates; M_1/K_1 on the families; weight-3 (kappa on the three-letter
+ classical image) of the Konishi block.
+
+10. LANE W2 (2026-11-06): Q_1, S_1, K_1 at one loop in frame Psi -- method, gates, results (handoff; see PROGRESS.txt)
+ Code (src.nosync): w2fun.py frame-Psi functionals in the mode model; w2sym.py matrix calculus of quadratic translation-
+ invariant functionals (C_QF = q0^T C + Pi C q1, C_{GF} = g0^T C + Pi^{|G|+1} C g1; gate G-sym: = GA mode model exactly);
+ w2dens.py / w2dfun.py density calculus with position dependence (degree <= 2), densities built from the engine's own
+ canonical terms (identical slots: canonical function /4, distinct /2), canonical data by the engine's rule (sa_ob.density,
+ hk2_tasks2.K_density), Q and {G,-} (G translation invariant) leg by leg with exact polynomial symbols q(k), g(k) fitted
+ on 13 momenta from the mode model; w2eng.py engine side (S^(2)_Psi with the cbar cbar vertex, odd-odd and odd-even pairs);
+ w2lin.py mod-p row reduction + rational reconstruction; w2_pairs.py, w2_xieta.py, w2_KP.py, w2_K.py, w2_ar1.py, w2_ops.py.
+ Class test (all arity-two pairs): R2 = Q psi with psi in the GENERIC basis of all two-leg local functionals of degree -2
+ of the right weight and statistics (position degree <= that of R2); a covariant R2 is exact iff exact on the generic space
+ (Im Q parameter independent + averaging over the compact group); equations on configurations (sector, momentum, pols),
+ each log component separately, psi eliminated mod p, remaining rows = the conditions on the theta's.  Saturation: aux
+ rank = number of psi unknowns (full) on every run; two parameter points for (xi+,xi-) agree.
+ Gates: G-MME2 (xi+,xi-): Q S^(2)_Psi - {S_Psi(xi1),S_Psi(xi2)} + S_Psi(P_Gamma) = 0 exactly (NEG: no cbar cbar vertex fails);
+   (xi+,xi'+) closes without S(P); G-MME(xi,eta): {S(xi),S(eta)} - Q S^(2)(xi,rho(x)eta) = c_D S(Delta) + S(M_om) + S(R_r)
+   exactly, c_D = (xi,eta)/2 (NEG: no cbar cbar vertex residual 456 vs 4e-12); [xi_+,eta_-] = 0 exactly;
+   closedness Q S_2(x) = 0 with position dependence for eta, Delta, M, K, R, xi, P (NEG: S(K) without s_K Psi fails, 12);
+   sector parts in frame Psi: perp, lam, VPsi closed for Delta, M, P; for K_b VPsi closed only with s_K Psi.
+   arity one along xi, eta: frame-Psi defect cycles = former ones on every shared sector (difference exactly 0, 54 configs
+   each), cbar^* sectors 0; the pulled-back particular solutions solve Q F1 + {F1^(0),S} = Ob1 exactly (<= 3e-12).
+ Results (units u, L = log(3/2)), frame Psi, weight-2 cbar representative:
+   (xi+,xi-):  th^P_perp = th^P_lam = th^P_VPsi =: t_P;  th^{xi+}_V + th^{xi-}_V - t_P = th^{xi+}_perp + th^{xi-}_perp - t_P = 77/12 + 2L
+               (former gauge fixing: 27/4 + 2L; difference -1/3 = the former t_Delta)
+   (xi+,xi'+), (xi-,xi'-): only th1_V - th1_perp = th2_V - th2_perp (identity for equal type): the sector difference
+               delta_xi = th^xi_V - th^xi_perp is NOT fixed on two legs (lambda sectors exact with the generic (lam*,lam*) basis;
+               the former claim delta_xi = 0 from this pair is not reproduced; with (xi+,xi-): delta_+ + delta_- = 0)
+   (xi+-,P_b): th^P sector-uniform.
+   F1^(1)(K_b)|_2 = -4u (b,x) N o j  exactly (all canonical components, 8 sectors incl. (c,cbar), lambda chiralities), plus
+               closed directions (sector parts with s_K Psi in VPsi, G^K); the former spin/composite terms are absent.
+   K_1 on F0: K_1(O(x_O)) = -(b,x_O) D_1(O): traceless 0, trace -(b,x_O)(-48u) (three x_O); Upsilon_K(x_O) = -(b,x_O) Upsilon^0_Delta.
+   su(2) two-site Q_1 (two-body): -2L x classical image on both ordered words (Z psi), (psi Z), both chiralities.
+   (xi+,eta-): solvable; only delta_{xi+} = delta_{eta-} (rhs 0; the former condition with -3L+3/2 is the same relation in the
+               other parametrisation of F1(eta)).  The obstruction has a (cbar, A_perp) sector (30/30 canonical components nonzero:
+               j-partner of the (A_perp, A*_V) sector, vertices -([A,c],d cbar) of I_Psi and (Gamma(xi,lam)|_V, d cbar) of S_Psi(xi));
+               NEG: dropping it makes the equation inconsistent (rational, log2).  W1's joint residual int cbar d_mu(Gamma(xi,rho_mu eta)^J A_J)
+               is NOT Q_Psi-exact (generic test); W1 reports 0 rings in (cbar, A): most likely cause of the W1 residual.
+   (xi+,eta+): solvable; th^R_perp = th^R_lam = tau, th^Delta_d = th^M_d = tau, th^xi_d + th^eta_d = tau + 77/12 + 2L (d = V, perp);
+               with t_Delta = 0: t_M = t_R = 0 and t_xi + t_eta - t_Delta = 77/12 + 2L = TK1's operator-side 20' prediction.
+   [K_b, P_b'] = (b,b') Delta - 2 M_{b^b'} (tree fit exact); operator side [K_1, P_0] = (b,b') D_1 on F0 (K_1 = -(b,x_O) D_1).
+   (K_b,P_b') class: engine data being produced (out.nosync/w2/KP.json, resumable: python3 w2_run_eng5.py 2,1,1), analysis w2_KP.py.
+ Residual freedom on two legs: inner c (t_z += c lambda_z), outer a (t_xi+- += +-a, t_eta+- += -+a), sector difference delta
+   (delta_xi+- = +-delta, delta_eta+- = -+delta; invisible on A_perp-only operators), closed position-degree-2 directions of F1(K_b).
+ Classes: 20' block pure coboundary with one e (c_S(20') = -c_Q(20')); Konishi c_Q + c_S = -12 = D_1(K)/D_0 (structure constant ~ gamma_K);
+   su(2) tr Z^L: Q_1 = (79/12 - 3L - t_xi) Lambda_0(xi) for all L; spectra unchanged (TO2).  Profile: rational invariants; every
+   L-containing number scales as Lambda/k + R(k) under varpi_k = exp(-u^k) (Mellin lemma of the freedom note; no explicit 4-profile
+   evaluation: the rebuild engine has the heat-kernel profile only).
+ qsk.tex: ~/N4_BV_HK2/qsk/qsk.tex (assembled from qsk_head/part1-5.tex by assemble.py; kprow.tex / kprel.tex / kpopen.tex override
+   the (K,P) placeholders), pdflatex: 0 errors, 0 undefined references, 7 pp.
+ Not done: (Delta,xi), (eta,eta'); Q_1/S_1/K_1/M_1 on su(1|1), twist two, sl(2) families; Qbar_1/Sbar_1 at weight 5/2; the weight-3
+   Konishi entry (W1's -12u B_V); finite T along K_b; 4-profile evaluation; three-leg equations fixing delta.
+ (K_b,P_b') at T = infinity (lane W2, 2026-11-06 15:15): [K_b,P_b'] = (b,b') Delta - 2 M_{b^b'} (tree); gamma part of Ob2 = 0; with
+   F1(K_b) = -4(b,x) N o j + sum_d th^K_d S(K_b)_d (no G^K_j) and psi of position degree <= 1 the RATIONAL channel is inconsistent (log
+   channels consistent; necessary: th^K_d + th^P_d + th^M_d = 0, th^Delta_d = th^M_d).  Not saturated (psi rank 576/1280) but an
+   inconsistent subsystem is decisive.  Next: add the closed position-degree-2 directions G^K_j of F1(K_b) (former kb1.py found 4) and
+   degree-2 psi; if still inconsistent, finite T (W1: (K_0,P_0) at T = infinity violates WZ, kappa_KP = 16 log2 - 8 log3).
+ (Delta,xi) (15:55): [Delta,xi] = -xi; solvable, psi block saturated (1952), conditions th^Delta_d = 0 (all d), th^xi free:
+   t_Delta = 0 from [D,Q], independently of (Delta,P_b) (TA3).  (xi+,eta+) second parameter point: identical conditions.
+
+11. LANE W2 SESSION 2 (2026-11-06): (K_b,P_b') closed, F_1^(1)(K_b) classified, profiles, Konishi weight 3 (see PROGRESS.txt)
+ New code (src.nosync): w2lin2.py (independent right-hand sides: pivots restricted to the unknown columns, every channel tested on
+ its own, two primes; exact null spaces), w2cov.py (covariant two-leg candidates by complete contractions of the vector slots,
+ polarisation of the position dependence: K_dir_cands (degree -1, b-linear), K_psi_cands, psi_cands (degree -2, any parameters,
+ any functional weight)), w2_GK.py / w2_GK2.py (closed and exact directions of F_1^(1)(K_b)), w2_KP2.py (corrected (K,P) analysis,
+ NEG controls, data tag), w2_KPclass.py (class independence with position-degree-2 psi), w2_run_eng5e.py (b = b' = e_0 data),
+ w2cyc.py (cycle sums with injections at several blocks), w2_run_eng6.py ((eta,eta') engine), w2prof.py (profiles varpi_k),
+ w2_profile_run.py, w2_konishi3.py.
+ (a) (K_b,P_b') at T = infinity.
+   Engine: Ob2(K_b,P_b')|_2 = 0 IDENTICALLY (115 configs, 14 sectors, alpha, beta^mu, gamma^{rs}, every channel)        [computed]
+   Cause of the session-1 inconsistency: tree-column sign in w2_KP.py: -{F1(K),S(P)} implemented as +{F1(K),S(P)} (and the same
+   for -{S(K),F1(P)}); graded antisymmetry {F,G} = s{G,F}, s(1,1) = -1 (mode-model gate).  With the corrected sign the N o j parts
+   cancel identically: -{-4(b,x) N o j, S(P_b')} = +4(b,b') N o j = +F1([K,P])|_N.  Second flaw: joint reduction of all log rhs.
+   Corrected equation (w2_KP2.py, independent channels, 2 primes): consistent in 1, log2, log3, log5, log7; NEG1 (session-1 signs) and
+   NEG2 (N part dropped): rational inconsistent (131 rows), logs consistent.  Conditions (d = perp, lam, VPsi):
+       th^Delta_d = th^M_d,     th^K_d + th^P_d = th^M_d                                                    (sign-corrected form)
+   Independence of the six classes S(Delta)_d (b,b'), S(M_{b^b'})_d modulo Q of all covariant degree -2 functionals bilinear in
+   (b,b') up to position degree 2 (491 candidates, exact rank 122 real): the conditions are not relaxed by degree-2 psi.
+   With th^Delta = th^M = 0 (TA3, (Delta,xi), (xi+,eta+)) and P_1 = 0 (th^P = 0): th^K_d = 0, i.e. t_K = 0.             [C]
+ F_1^(1)(K_b) closed directions: 176 covariant b-linear candidates (all frame-Psi sectors, position degree <= 2), 54 independent,
+   closed 11 (complex), exact 8 (Q of 29 covariant degree -2 candidates), H^{-1} = 3 = {[S(K)_perp], [S(K)_lam], [S(K)_VPsi]}:
+   F_1^(1)(K_b)|_2 = -4u (b,x) N o j + sum_d th^K_d S(K_b)_d + Q(psi'),  no further class at position degree <= 2.
+   The four former G^K_j (kb1.py, old gauge fixing) are not classes here (the lambda-sector ones are Q-exact; the gauge fixing
+   does not enter the lambda sector, so the former count is not reproduced; its degree -2 basis was not re-examined).
+ W1 comparison (s8, corrected odd-ghost rule): Ob2(K_0,P_0) = 0 identically, all sectors, every channel = this engine's Ob2 = 0.
+   This engine keeps the ghost of an even generator to the RIGHT of S(x) (J = I + S(x) c^x), so no left derivative passes it;
+   Ob2 = 0 with W1's old-rule value 16 log2 - 8 log3 absent in every channel confirms the rule.  No position cap: the Taylor
+   data of v_K (all 4 + 10 monomials) enter every cycle; Lagrange stencils exact to degree 8.
+ (e) PROFILES (w2prof.py; gate: k = 1 run identical to the heat-kernel run, logs included):
+   Theorem (Mellin form, exact): special-edge cycle at varpi_k = (1/k)[A_0 log(E/(E-1)) + sum_m (m-1)!(A_m/(E-1)^m - B_m/E^m)], A_0 = heat-kernel
+   log coefficient (k-independent), A_m, B_m polynomials in k.  k = 1, 2, 3: Upsilon^0_Delta = 4 lc = (0,16,-8,8): D_1(20') = 0, D_1(K) = -48;
+   a1 = -2L/k, a2 = a3 = 4L/k, a4 = 0;  c_Q(K) - c_Q(20') = 12L/k (W1: 12L/k);  U_K = 160L/k + 512/3, U_20' = -32L/k - 64/3;
+   joining difference -12 (every k).                                                                     [I]: D_1, -12;  [C]: the rest
+ (d) KONISHI WEIGHT 3: two-body Q_1(xi_0) Lambda_0(xi') O_T: (lam,lam) = 0 (B_V and C_T coefficients 0), (c,A*), (A,cbar*), (c,cbar),
+   (A_perp,A_perp), (A_V,A_V) = 0; nonzero only in (A_perp,A_V) (W1's X_V sector), exact fit on S1..S4 (O_konishi3c.json):
+     K (perp,V): s1 = 6L - 2/3, s2 = 6L + 5/3, s3 = -5L + 7/6, s4 = -8L - 1;  (V,perp): -6L + 2/3, -6L + 13/3, 4L + 2/3, 4L - 2/3
+     20' (perp,V): 1/3, 2/3, L + 1/6, -2L;  (V,perp): -1/3, -2/3, -2L - 1/3, -2L + 1/3
+   The class (W1: (gamma_K/2) B_V = -12u B_V, read through s_c X_V) needs the BRST reduction of this sector: OPEN here.
+ (c) su(1|1): see PROGRESS; {Q,S} relation exact on M <= 1 (L <= 5) with th^eta = 77/12 + 2L - th^xi; M >= 2 entries (psi psi outputs)
+   not resolvable by the colour-symmetric two-leg evaluation; the relation requires h_Q(Zpsi->psipsi) - h_Q(psiZ->psipsi) = 8.
+   Qbar_1, Sbar_1 at weight 5/2 (task TK1, barred block): c_Qbar(K) = 79/12 + 9L - th, c_Sbar(K) = -73/6 - 7L - th', 20': 79/12 - 3L - th,
+   -1/6 + 5L - th'; joining K - 20' = -12 (both chiralities).
+ (a, operator side) [K,P] on F0 descendants (w2_KPops.py): K_1(d_{b'}O_T)(0) = sum Upsilon^0_K + 4(b,b')n_F = -(b,b') D_1(O_T):
+   K: 64 + 32 = 96, 20': -32 + 32 = 0 ((b,b') = 2); P_0 acts on the fields (tree: K_0(d_{b'}O)(0) = -(b,b') D_0 O(0)).          [I]
+ (b) (eta,eta'): engine extension w2cyc.cycle_sum2 (injections at several blocks; regression = sa_core.cycle_sum exact, nonzero logs) and
+   driver w2_run_eng6.py (two-vertex canonical rule, S^(2) at eps_i(x) = rho(x)eta_i with the Taylor rule of K); tree tool w2dens2.brd_x is
+   INCOMPLETE (strengthened gate t_w2brdx.py: 136/466): it misses F-antifield x G-field-derivative contractions; replace by the two-injection
+   multi-mode bracket.  The (eta,eta') classical check (w2_ee_mme.py: residual 502) is therefore inconclusive; arity two open.
+ Gates (run_all.py --only TW3,TW5..TW9): 84/84 pass; qsk.tex sessions 1-2: 10 pp, 0 errors, 0 undefined references, 4 overfull <= 22 pt.
+ NEXT (W2): (1) two-injection bracket (multi-mode model) + gate against brd for one translation-invariant argument, then the (eta,eta')
+   classical check, engine data (w2_run_eng6 ee_PM, ee_PP; ~10^2 s per configuration expected), arity-two solve with psi of position degree
+   two (covariant in Gamma(eta1,eta2)-structures or weight-restricted generic); (2) Konishi weight 3: L_1^(0) on Omega' (c sector) and the
+   BRST reduction of the (A_perp,A_V) outputs -> class vs W1's (gamma_K/2) B_V; (3) su(1|1) (psi,psi) output entries by a colour-ordered
+   (three-site or distinct-letter) evaluation (prediction: difference 8); (4) Q_1, S_1, K_1 on twist two / sl(2) / mixed families
+   (output families differ from input: fit bases with derivative letters), {S,Sbar} = K, [K,Q] = S; (5) finite T along K_b.
+
+12. LANE W2 SESSION 3 (2026-11-06): exact two-injection bracket, tree structure constants, (eta,eta') classical closure, Konishi weight 3
+ New code (src.nosync): w2br2.py (exact bracket of two position-dependent two-leg functionals), t_w2br2.py (gates), w2s3_ee_cme.py
+ ((eta,eta') classical master equation), w2s3_tree.py (tree structure constants), w2s3_k3.py (Konishi weight 3: c-sector arity-zero
+ kernel + complete two-letter BRST reduction), w2s3_PE.py ((eta,P_b) engine + analysis), w2s3_KX.py ((K_b,xi) engine data),
+ w2s3_queue1.sh (engine queue with the memory gate), w2_tasks3.py (TW10..), w2_KPops.py (provenance fix: target and pass computed).
+ (b1) EXACT BRACKET.  Position monomials = momentum injections (x^m <-> d/dr_1 at F, x^n <-> d/dr_2 at G).  The Hamiltonian vector field of a
+   translation-invariant density G_0 at NON-conserved momenta: {G_0, y_v(k_a)} = sum_w sym2_G[v,w](k_a,k_b) y_w(k_b), k_b = k_a - r_2,
+   computed in a three-mode Grassmann model (modes k_a, -k_a, k_b; G_0 on (abar, b); contraction (a, abar); manuscript bracket, frame Psi;
+   only the terms of G_0 containing the conjugate variable are kept) and fitted exactly (degree <= 2 in (k_a,k_b), check points).
+   Leg by leg: leg 1 blk -> sym2(k1+r2, k1)^T blk(k1+r2, k2), leg 2 blk -> sg blk(k1, k2+r2) sym2(k2+r2, k2); canonical data of
+   {x^n G_0, x^m F_0} by the two-injection rule of w2cyc (alpha -= d_r1 d_r2 V, beta^nu -= d_r1mu V, beta^mu -= d_r2nu V, gamma^munu -= V).
+   The derivative of G_0 on its CONTRACTED leg acts on x^n (the term w2dens2.brd_x missed) and so do F's derivatives on the transformed leg.
+   Gates (t_w2br2.json): G1 sym2(k,k) = gpoly(k) 3.5e-14; G2 G translation invariant = brd 2.1e-12/466; G3 the brd_x failure case
+   {x^nu G, F} = s{F, x^nu G} 2.0e-12/466 (brd_x: 136/466); G4 both position dependent, graded antisymmetry 2.8e-12/466.  [tool]
+ (b2) (eta, eta') TREE CLOSED (w2s3_ee_cme.py, S3_ee_cme_PM/PP.json; 14 sectors x 3 configs x 15 canonical components = 630 rows):
+   X = {S(eta_+), S(eta_-)} - Q S^(2)_Psi(rho(x)eta_+, rho(x)eta_-) = S(K_b), b = (-10, -6, 2, 16) exactly (no Delta, P, M, R part),
+   residual 8.6e-12 / 600; NEG without the cbar cbar term of S^(2)_Psi: residual 1360.  (eta_+, eta_+'): X = 0 identically (4.6e-12).
+   => {S, Sbar} = K and {S, S'} = 0 at tree level in frame Psi; the session-2 residual 502 was the brd_x defect.            [computed]
+ (b3) TREE STRUCTURE CONSTANTS (w2s3_tree.py, S3_tree.json; S([x,y]) = -(-1)^{|x|}{S(x),S(y)}, fit on the generator functionals, all sectors,
+   canonical data to position degree two):  [Delta, eta] = +eta (3.8e-12/112, two-injection bracket);  [eta, P_b] = -rho(b) eta, i.e.
+   [P_b, eta] = +rho(b) eta (1.7e-13/152);  [K_b, xi] = rho(b)^T xi (1.3e-11/316) ([K,Q] = S).                                [computed]
+ (b4) (eta, P_b) AT ARITY TWO, T = infinity (w2s3_PE.py; PE.json 312 configs, 12 fermionic sectors; A1_PE.json): Ob2(eta,P) = -raw
+   (sa_ob.density spec eta, other P), poles 0; R2 = Ob2 - F1([eta,P]) + {F1(eta),S(P)} + {S(eta),F1(P)}, [eta,P] = xi_z = -rho(b)eta in
+   S_- (x) W^* (chirality M); brackets with the translation-invariant argument acting (w2dens.brd, exact).  Generic odd psi of position
+   degree <= 1 (w2_dxi.FAM, 1952 real): rank 1952 (saturated), consistent in 1, log2, log3, log5, log7 separately, two primes.  Conditions:
+       th^P_perp = th^P_lam = th^P_VPsi =: t_P,     th^{xi_z}_d = th^eta_d + t_P   (d = V, perp)
+   i.e. t_{xibar} = t_eta + t_P ([P,S] = Qbar at order hbar) = the relation t_{eta+} = t_{xi-} - t_P of Cor. w2-t (from (xi+,xi-) and
+   (xi+,eta+) with t_Delta = 0): third independent determination; at P_1 = 0: t_{xi-} = t_{eta+}.                            [C]
+   Ob2(eta,P_b)|_2 = 0 IDENTICALLY (312 configs, all canonical components, every channel, poles included), as for (Delta,P), (K,P).
+   The theta-free part of R2 is Q-exact by itself: the variants with the s0/u0 columns flipped, the T12 column flipped, or Ob2 dropped
+   are all consistent with the SAME conditions (A1_PE_NEG{sign,T12,noOb}.json) -- these are not discriminating controls; the content of
+   the pair is the homogeneous theta-conditions above (exactness of the sector-part combinations).
+ (a) KONISHI CLASS AT WEIGHT 3 (w2s3_k3.py; S3_k3_{w1pair,generic}.json, *_records.json, S3_k3_csector_fit.json).
+   L_1 Omega'_T|_2 = L_1^(0) Omega' + t L_1^(1)(xi_0) Omega', Omega'_T = Lambda_0(xi') O_T; L_0 = Q + t Lambda_0(xi_0) (mode-model symbols).
+   c-sector (arity zero, NEW): sum_pairs Upsilon_0(A_I, lam_z) on (c, lam) = -12 sum_mu (d_mu c, Gamma(xi',lam)_mu) + 0 (c, d.Gamma) exactly
+     (75 configs, both pairs, rational, no logs) = 12 Q X_V (Q A = -dc in this engine); -{F_1^(0),Omega'}|_2 = 0; 20': 0 (tr T = 0).
+   Class equation (two letters, exact, every channel and the th_V, th_perp columns separately, two primes):
+     L_1 Omega'|_2 = L_0 Y|_2 + beta t B_V + sum_k eps_k t (pieces of Lambda_0(xi_0) Omega'|_2),
+     Y = sum y (A_M, lam_alpha) + sum z (c, lam^*_alpha) + t sum w (cbar, A_M)  (all weight-5/2 ghost-0 and weight-3 ghost-(-1) two-letter primitives).
+   W1-TYPE PAIR (weight vectors xi_0 = u_+ (x) w, xi' = u_- (x) w, t_w2s3_rank1.py, S3_rank1_pair.json, x2 for Gaussian-integer vertices):
+     Gamma(xi_0,xi')^M = 0, Gamma(xi', rho_M rho_N xi_0)_mu = 0 (= W1's conditions), Lambda_0(xi_0) Omega'|_2 = 0;
+     t-sector two-body = 0 in all 11 sectors (= W1 "t, two letters: 0");
+     K: consistent (724 rows, rank 314 = 312 + beta), beta = -12 (rational; log2..log7 and theta coefficients 0)  =>  class -12u B_V = (gamma_K/2) B_V;
+     20': consistent, beta = 0 (control).                                                                                     [I] beta
+   Reading: -12 sum (d c, Gamma) = 12 Q X_V = 12 L_0 X_V - 12 t Lambda_0(xi_0) X_V = 12 L_0 X_V - 12 t B_V.  The three-letter outputs need not be
+   computed for beta: L_0 does not lower the letter number, so the two-letter projection of any full solution solves the two-letter equation, whose
+   beta is unique (B_V independent of Im L_0 on two letters).
+   GENERIC PAIR (session-2 xi', Gamma(xi_0,xi')|_perp != 0): the same equation is INCONSISTENT (1, log2, log3; t(cbar,A) included); the conflict is
+     confined to the (A_perp,A_V) sector (dropping it or keeping it alone: consistent; no chain-order convention cures it).  For such pairs
+     {Q(xi_0),Q(xi')} closes on a field-dependent gauge transformation and the cocycle relation along (xi_0,xi') contains Lambda_0(xi') L_1(xi_0) O,
+     L_1(xi') Omega(xi_0) and [L_0, L_1^(2)(xi_0,xi')]: the single component is not a class reading.  The session-2 (A_perp,A_V) outputs (generic pair)
+     are this symmetric part.  Representative-independent statement: for strictly anticommuting xi_0, xi' in S_+ (x) W (Gamma(xi_0,xi')^M = 0),
+       [L_1(xi_0) Lambda_0(xi') K]_2 = (gamma_K/2) Lambda_0(xi_0) X_V|_(lam lam) mod Im(Q + t Lambda_0(xi_0)) + [L_0, e],  gamma_K/2 = -12u,  20': 0.
+   W1 comparison (W1 units hbar g^2/16pi^2 = -u/2; ghost dictionary c_W2 = -c_W1 since Q_W2 A = -dc, s_c^W1 A = dc):
+     c-sector two letters: W1 -24 s_c X_V = 12u s_c X_V  |  W2 -12u (d c_W2, Gamma) = 12u (d c_W1, Gamma) = 12u s_c X_V   AGREE
+     t-sector two letters: W1 0 | W2 0 (W1-type pair)                                                                  AGREE
+     class: W1 24 B_V (W1 units) = -12u B_V | W2 beta = -12 (units u)                                                  AGREE
+     20': W1 beta = 0 | W2 0                                                                                            AGREE
+     e.o.m. structure c d.Gamma: W1 0 | W2 0                                                                            AGREE
+ NOT DONE IN SESSION 3: (b) (K_b,xi) analysis (engine data KX.json in production, queue w2s3_queue1.sh: ~3.6 h single process; tree [K,xi] done;
+   the generic psi needs position degree 2: 2464 complex unknowns, beyond the dense mod-p solver -- use covariant spinor-parameter candidates or a
+   sparse solver); (K_b,eta) (canonical data of position degree three: not supported by w2br2 / engine drivers yet); (Delta,eta) and (eta,eta')
+   engine data (two-injection engine w2_run_eng6: ~213 s per configuration, ~12 h for (eta,eta')); (c) families (the family engines cq_twist,
+   cq_fsl2, cq_gluon support only the Delta/P_n kernels: Q_1, S_1, K_1 need the qa_core defect cycles on derivative letters); su(1|1) (psi,psi) colour-
+   ordered entries; (d) finite T (the simplex evaluator is T = infinity only).
+ (b5) (K_b, xi) engine data (w2s3_KX.py, KP_density with the odd second generator, b = (1,-1,2,1), xi = XI['P1']; queue w2s3_queue1.sh): partial
+   (sector AV|lamsP, 15 configs at 19:56): Ob2(K_b,xi)|_2 is NOT zero (rational entries up to 1088, no log channel) -- unlike (K,P), (eta,P);
+   tree [K_b,xi] = rho(b)^T xi (w2s3_tree.py).  Analysis (R2 with F1(K_b) = -4(b,x) N o j + th^K_d S(K)_d, F1(xi), F1(eta_z), psi of position degree 2)
+   not yet written.
+
+13. LANE W2 SESSION 4 (2026-11-06/07): remaining arity-two pairs, (K_b,eta) to position degree three, families (see PROGRESS.txt)
+ New code (src.nosync):
+  w2s4_eng.py   two-injection engine drivers with EXACT central differences (cycle values at eps^0, eps^-1 are homogeneous polynomials of
+                degree n_d <= 2 in all momenta for these blocks), both eps orders in one pass; per-sector extendable random streams
+                (config_list2), parallel parts (run_part, part_of, merge).  Gate t_w2s4_eng.json: identical to w2_run_eng6 five-point
+                drivers on (Delta,eta) and (eta+,eta-) (values 752, 1008, 112), 3.7x faster.
+  w2s4_lin.py   exact Q(i) elimination: primes p = 1 mod 4 (2147483629, 2147483549), embeddings i -> +-I, rational reconstruction of
+                Re/Im, pivots on unknown columns only (every channel independent), memory-bounded int64 blocks (to_scaled: exact
+                Gaussian rationals with denominator | 720720, asserted).  Gate t_w2s4_lin.json (planted conditions recovered).
+  w2s4_psi.py   generic psi rows: stencils (degree <= 2; gate = w2_dxi.rows_psi and canon_vec(Qd(PF))) and exact Taylor fit (degree <= 3,
+                35 canonical components; rule component(m minus S) += (-i)^{|m|} d^S w(0) from int x^m e^{iKx} = (i d_r)^m delta, d_r = -d_K).
+  w2s4_wt.py    R-symmetry torus T_R (planes (4,5),(6,7),(8,9)): weight bases of every slot; psi restricted to mu1 + mu2 = -lambda_eta
+                (complete by averaging over the compact torus).  Gate t_w2s4_wt.json: Sigma^* spin action = -H_l^T exactly; restricted
+                Q-columns and S(eta_w) acquire the predicted phases under exp(tH) (5e-14); (K_b,eta) psi 4960 -> 500.
+  w2s4_br3.py   bracket canonical data to position degree three (two-injection, quadratic in the injections, cubic part checked).
+  w2s4_KE.py    (K_b,eta) engine, 35 components; gates t_w2s4_KE.json (t^1 linearity), t_w2s4_KE3.json (K blocks = KX rule, value 64),
+                t_w2s4_KE4.json (six-point extraction = exact 5x5 polynomial fit, nonzero values 13.3, 76, 23.7; no terms of degree > 2).
+  w2s4_KXe.py   extra (K_b,xi) configurations; central-difference K stencil = nine-point stencil exactly (value 480; t_w2s4_KXe.json).
+  w2s4_KX.py, w2s4_DE.py, w2s4_EE.py, w2s4_KEa.py   the arity-two analyses (generic / restricted psi, Q(i) solver, NEG variants, hold-out).
+  w2s4_K1tw.py  K_1 on twist two (op_kern.ups('K0') on derivative letters + one-body), [K,P] = D on V_N.
+  w2s4_guard.sh memory gate + RSS kill (950 MB); queues w2s4_queueA/B/C1/C2/C3.sh.
+ Results (units u, L = log(3/2), frame Psi, T = infinity):
+  (a) (K_b,xi), b = (1,-1,2,1), xi in S_+ (x) W, [K_b,xi] = eta_z = rho(b)^T xi in S_- (x) W (tree): Ob2|_2 != 0 (rational 2032, log2/log3 636).
+      Generic odd psi (position degree <= 2, 2464, Q injective) saturated with 216 KX + 48 KXe configurations; R2 exact in every channel (2 primes,
+      embeddings) iff  th^K_perp = th^K_lam = th^K_VPsi = t_K,  th^{eta_z}_d = th^xi_d + t_K (d = V, perp)  (rhs 0 in every channel).  All five controls
+      inconsistent (rational and log channels).  Hold-out identical.  [unconditional]  => t_{eta-} = t_{xi+} + t_K, delta_{eta-} = delta_{xi+}.
+      W1 (K_0,xi_0): same structure (K sector parts equal, xi-etabar tie, rank 4/7, kernel 3); W1 constant 3 - 6L in its particular parts (B3 = 1/3).
+  (b) (K_e0, eta_w), eta_w = u (x) w (T_R weight (1/2,-1/2,-1/2)), position degree <= 3 (35 components): Ob2|_2 != 0 (rational 736, log2/log3 270,
+      delta^{rst} components 0, poles 0); restricted psi 500 (Q injective; parts 0+1 saturate).  Part 0 (rank 300): consistent iff th^K sector-uniform
+      (th^eta free); all four controls discriminating.  Final solve with parts 0-2: queue A2 (S4_KE_solve.json; part-0 file S4_KE_solve_p0.json).
+  (c) (Delta,eta): Ob2 != 0 (rational 1128, no logs, no poles); psi (2464) saturated with DE + DEx (264); exact iff th^Delta_d = 0 (th^eta free):
+      t_Delta = 0 by a fourth route.  Controls: Ob2 / N o j / signs: inconsistent; F1(eta) particular part dropped: consistent (exact by itself).
+      (eta+,eta-): EE_PM engine (252 configs, (7,2,1): the (5,2,1) set was 160 rows short in the lambda sectors, t_w2s4_EEsat2.json) -> S4_EE_PM_solve.json.
+  (d) su(1|1): Upsilon_xi(Z,psi) into lam+ (x) lam+ outputs has rank 0 (constant kernel, n_d = 0): h_Q(Z psi -> psi psi) = h_Q(psi Z -> psi psi) = 0 exactly;
+      the prediction 8 is not realised.  {Q0,Q1} = {S0,S1} = [D1,Q0] = [D1,S0] = 0 on every graded cyclic state L <= 5.  The {Q,S} defect on M >= 2
+      states is not in the two-body Q_1: OPEN.  K_1 on twist two (w2s4_K1tw.py, [K,P] = D on V_N, N <= 2): see S4_K1_twist.json.
+  (e) finite T: not done (simplex evaluator T = infinity only).
+  (c') (eta+,eta-), b = (-10,-6,2,16): Ob2 != 0 (rational 8536, log2/log3 6240, poles 0); generic even psi (1600) saturated with (7,2,1) = 252 configs;
+      exact iff th^K_d = t_K, th^{eta+}_d + th^{eta-}_d - t_K = 77/12 + 2L (d = V, perp); delta_{eta+} + delta_{eta-} = 0.  All four controls inconsistent.
+      = the value predicted from (K,xi), (eta,P), (xi+,xi-), (K,P): the system of t-relations is overdetermined and consistent.  [unconditional]
+  (d') K_1 on twist two (b = e_0, n null, x_O = 0): K_1^(1) = 0, K_1^(2) = (278/27 - 8L/3)(1,-1), K_1^(3) = [[355/9 - 4L, 4L/3 - 355/27],
+      [-4L - 293/9, 4L/3 + 293/27]]; [K,P] = D at order hbar (K_1 d - d K_1 + (b.n) D_1 = 0) exact on V_0, V_1, V_2.  On the spin-2 tree primary
+      B_0 - 2B_1 (D_1 = -48): K_1 = (278/9 - 8L)(b.n) tr(Z dZ) (conformal mixing with d^2 tr ZZ; scheme dependent).
+  qsk.tex: sections 14-18 + Corollary 18.3/18.4 + comparison rows + open remark (generators qsk/fill_part8.py, fill_part8b.py; qsk_part8c.tex);
+      0 errors, 0 overfull, 0 undefined, 16 pp; every page rendered (qsk/pages/sheet_s4_0.png, sheet_s4_1.png; pp. 12-14 at 70-80 dpi).
+  Gates: run_all.py --only TW16..TW22 -> 155/155 (gates.json).
+  Not done: (eta+,eta+') (driver ready, w2s4_run.py EE_PP); Q_1, S_1 on twist two / sl(2) / mixed families; K_1 on the fermion and gluon families;
+      the su(1|1) {Q,S} defect on M >= 2 states (open, not in the two-body Q_1); finite T along K_b; three-leg delta equations.
+
+14. LANE W2 SESSION 5 (2026-11-07): {Q,S} on su(1|1) closed, twisted class with jets, twist two, (eta+,eta+') (see PROGRESS.txt)
+ New code (src.nosync): w2s5_su11.py (su(1|1) relation from L o L = 0: tree sigma, bracket fit, S^(2)_Psi position degrees, arity-zero kernels,
+  chain and two-site density identity), w2s5_twist.py (twisted entries with derivative-letter targets, zero and first jet), w2s5_tw2.py
+  (weight-vector supercharges, s', twist-two Q_1/S_1 kernels via cq_ops.planar_on_legs on covariant operators, relation on V_N),
+  w2s5_queueD.sh (EE_PP), w2_tasks5.py (TW23..TW26).
+ (a) sigma: L o L = 0 gives {L(xi),L(eta)} = sigma L([xi,eta]) + [L^(0), L^(2)], and the tree identity fixes sigma = -1 (sym(S_0 Q_0|A_perp) =
+  sigma c_D D_0 1; the TK1 calibration Y/((xi,eta)/2 D_0) = -1 is the same statement).  On su(1|1) (no derivatives, x_O = 0) L_0^(2) = 0,
+  L_1^(0) = 0, [L_0^(0),L_1^(2)] exact.  => {Q_1,S_0}+{Q_0,S_1} = -c_D D_1: holds on all states (two-site density identity, exact).
+  The sessions-2-4 "defect" was the target +c_D D_1.                                                                       [I]
+ (c) twisted class: zero jet = TT1 (o_bc = -1: k0 = k1 = -1/2, k2 = 0; o_betagamma = i/16, k0); first jet = BK (3.9) D_{w,z} (2/3 : 1/3),
+  64 entries; arity two contributes at the first jet (NEG without it fails).  Constant -i/4 = (1/4 derivative letters d_k.d = 2 d_z) x (-i):
+  modulus 1, phase = the Q_0-invisible s_t normalisation (t^3 = -i).                                                      [I] shape, [C] constant
+ (b) twist two: weight-vector xi_w, eta_w (torus projections; q = 2, s = -16, c_D = 8, (xi,eta) = 16, sigma = -1, R_0(Z) = 16, m_n = -16,
+  s' = 0 for n = (1,i,0,0): S_0 d^b psi = s d^b Z, S_0 d^a Z = 0, Q_0 d^b psi = 0); kernels on covariant ops (gauge completion O(A_n));
+  relation S_0 Q_1 + S_1 Q_0 = sigma c_D D_1 on V_N: see S5_tw2_rel.json / TW25.
+  CORRECTION (04:55): the null direction must be ALIGNED with psi, n = (1,-i,0,0) (as cq_fsl2); with ea_spectra.NV = (1,i,0,0) the mixed family
+  W_N is not closed (D_1 on W_1 does not fit the M basis) and V_2 failed (kept in out.nosync/w2/s5_tw2_n1i/).  Aligned: s' = -16 (T4 x-part of
+  S(eta) exactly along d_n Z), m_n = +16; S_0 Q_0 = -64 - 32N = sigma(c_D D_0 + M_0 + R_0) on V_N; one-body S_1 on d^b psi -(c_eta s + th^eta b s');
+  S_0 Q_1 + S_1 Q_0 = sigma c_D D_1 EXACT on V_0, V_1, V_2 (V_2: -8 D_1 = [[128,-128],[-256,256]]; logs, theta cancel); NEG -sigma fails on V_2.
+  D_1 on W_1: eigenvalues 0, -48; [D_1,Q_0] = [D_1,S_0] = 0 on W_0, W_1 (d1w).  Class: V_0 (tr ZZ) pure coboundary (alpha + beta = 0); spin-2
+  primary: non-trivial, structure constant sigma c_D 2 gamma.                                                                  [I]
+  {Q,Qbar} = P on twist two (qbar): xibar weight vector (Lambda_0(xibar) Z = 0, psi -> 8 d_n Z by T4), Gamma(xi_w,xibar)|_V = -16 n;
+  Qbar_0 Q_1 + Qbar_1 Q_0 = 0 = P_1 exactly on V_0..V_2 with th^xi + th^xibar = 77/12 + 2L (one-body -th^xibar qbar on d^b psi); NEG fails.
+  D_1 on W_N (aligned n): spectra {0}, {0,-48}, {0,-48,-48}; [D_1,Q_0] = [D_1,S_0] = 0 on W_0..W_2.
+  (d) (eta+,eta+'): engine (7,2,1) 252 configs (w2s5_queueD.sh), solve -> S4_EE_PP_solve.json (TW26).
+ Gates after session 5: TW23 8, TW24 3, TW25 (twist two incl. {Q,S}, {Q,Qbar}, [D,Q], [D,S]), TW26 (eta+,eta+'); run_all 181/181 before TW26.
