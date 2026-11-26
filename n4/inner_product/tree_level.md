@@ -1,40 +1,63 @@
-# Tree level on the scalar twist-two family
+# Tree level: $Q_0^\dagger=S_0$ on the scalar twist-two family
 
 Family (engine W2, `engine_w2/src.nosync/w2s5_tw2.py`):
-- $Z=A_8+iA_9$;
-- $\psi$ the component of $\lambda$ along the weight vector `PSI`;
-- $\partial=n\cdot\partial$ with $n$ null;
-- $V_N=\operatorname{tr}\partial^kZ\,\partial^{N-k}Z$ and $W_N=\operatorname{tr}\partial^cZ\,\partial^{N-c}\psi$.
+- $Z=zZ\cdot A$ with $zZ=e_8+ie_9$;
+- $\psi=\mathrm{PSI}\cdot\lambda$, the $\lambda_+$ weight vector;
+- $\partial=n\cdot\partial$, $n$ null;
+- $V_N=\operatorname{tr}\partial^kZ\,\partial^{N-k}Z$, $W_N=\operatorname{tr}\partial^cZ\,\partial^{N-c}\psi$.
 
-The supercharge is the weight vector $\xi_w\in\Sigma$; $\eta_w\in\Sigma^*$ is the engine's special-supercharge direction on the family.
+The supercharge is the weight vector $\xi_w\in\Sigma$, and $\eta_w\in\Sigma^*$ is the engine's special-supercharge direction.
 
-## Engine data ([`tree_probe.py`](tree_probe.py) → `tree_probe.json`)
+## 1. Engine data ([`tree_probe.py`](tree_probe.py) → `tree_probe.json`)
 
 $$
-\eta_w=\overline{\xi_w}\quad\text{(exactly, ratio }1\text{, residual }0),
+\eta_w=\overline{\xi_w}\ \ \text{(ratio }1\text{, residual }0)\ \Rightarrow\ \eta_w=-\xi_w^\dagger\quad(\text{definitions §4: }\xi^\dagger=-\bar\xi),
 $$
 $$
-Q_0(\xi_w)\,\partial^aZ=2\,\partial^a\psi,\qquad S_0(\eta_w)\,\partial^a\psi=-16\,(a+1)\,\partial^aZ,\qquad(\xi_w,\eta_w)=16 .
+Q_0(\xi_w)\,\partial^aZ=q\,\partial^a\psi,\quad S_0(\eta_w)\,\partial^a\psi=(s+a\,s')\,\partial^aZ,\qquad q=2,\ \ s=s'=-16 .
 $$
 
-By [`../definitions.md`](../definitions.md) §4, $\xi^\dagger=-\overline\xi$, so $\eta_w=-\xi_w^\dagger$: the engine's pair is the conjugate pair that $Q^\dagger=S$ relates.
+## 2. Free radial norms ([`tree_gram.py`](tree_gram.py))
 
-## Comparison with adjointness
+Inputs:
+- engine lines $A\otimes A=2$ and $\lambda\otimes\lambda=i\rho(k)$;
+- $\Theta_I$: scalar weight $1$; spinor weight $\tfrac32$ with factor $-\rho(x)/|x|$.
 
-The free radial norms of the letters are those of $\mathfrak{sl}(2)$ lowest-weight modules with collinear spins $j_Z=\tfrac12$ and $j_\psi=1$:
+Two realisation identities are checked numerically: $\overline{\rho_{\Sigma^*}(e_\mu)}=\rho_\Sigma(e_\mu)$, and the Clifford relation $\rho_\Sigma(e_\mu)\rho_{\Sigma^*}(e_\nu)+(\mu\nu)=2\delta_{\mu\nu}$. Then:
 $$
-\langle\partial^aZ,\partial^bZ\rangle=\delta_{ab}\,n_Z\,c^a\,a!\,(1)_a,\qquad
-\langle\partial^a\psi,\partial^b\psi\rangle=\delta_{ab}\,n_\psi\,c^a\,a!\,(2)_a,
+\langle Z,Z\rangle=|zZ|^2\frac{2}{4\pi^2}=\frac1{\pi^2},\qquad
+\langle\psi,\psi\rangle=\lim_{x\to0}\overline{\mathrm{PSI}}^T\,\overline{\rho(x)}\rho(x)\,\mathrm{PSI}\,\frac{1}{2\pi^2(x,x)}=\frac{|\mathrm{PSI}|^2}{2\pi^2}=\frac{8}{\pi^2},
 $$
-where $c=n\cdot\bar n$ is common to both. $Y_0=X_0^{\rm adj}$ (definitions §5) on the letter pair $(\partial^aZ,\partial^a\psi)$ reads
 $$
--16\,(a+1)\,n_Z\,a!^2=\kappa\cdot\bar2\cdot n_\psi\,a!\,(a+1)!,
+\frac{\langle\psi,\psi\rangle}{\langle Z,Z\rangle}=8 .
 $$
-where $\kappa=\pm1$ is fixed by the conventions $\xi^\dagger=-\bar\xi$ and $X\leftrightarrow-\Lambda(X)$. This splits into two parts:
-1. the dependence on $a$: both sides are proportional to $(a+1)\,a!^2$. This is what the engine gives ($s'=s$), and it is the tree-level content of $S=Q^\dagger$ on the family beyond normalisation;
-2. the constant: $n_\psi/n_Z=-8\kappa$.
+Descendants ($\mathfrak{sl}(2)$ lowest-weight modules, collinear spins $\tfrac12$ and $1$):
+$$
+\langle\partial^aZ,\partial^aZ\rangle=a!^2c^a\langle Z,Z\rangle,\qquad\langle\partial^a\psi,\partial^a\psi\rangle=a!\,(a+1)!\,c^a\langle\psi,\psi\rangle .
+$$
 
-## Open
+## 3. The test
 
-- $n_\psi/n_Z$ and $\kappa$ from the free propagators in the engine's conventions: lines $A\otimes A=2$, $\lambda\otimes\lambda=i\rho(k)$, the inversion $\Theta_I$ with spinor factor $-\rho(x)/|x|$, and the normalisation of the `PSI` polarisation. The prediction is $n_\psi/n_Z=8$ for $\kappa=-1$.
-- The same on two-letter traces, where the tree Gram is the planar sum over cyclic contractions.
+By definitions §5, $X=\xi_w$, $X^\dagger=-\eta_w$:
+$$
+-\langle Q_0a,b\rangle=\langle a,S_0b\rangle .
+$$
+
+Letters, $a=0,\dots,7$:
+$$
+-\bar q\,\langle\partial^a\psi,\partial^a\psi\rangle=(s+a s')\,\langle\partial^aZ,\partial^aZ\rangle\iff-2\cdot8\,(a+1)=-16\,(a+1)\quad\checkmark
+$$
+
+Two-letter single traces, $N=0,\dots,7$, with the planar Gram (sum over the cyclic contractions), $Q_0v_k=q(w_{N-k}+w_k)$ and $S_0w_c=(s+(N-c)s')\,v_{\min(c,N-c)}$:
+$$
+-\overline{Q}^{\,T}\,\mathrm{Gram}_W=\mathrm{Gram}_V\,S\qquad\checkmark\ (\text{all }N).
+$$
+Negative control: the opposite sign fails at $N=3$.
+
+The ratio $8$ comes from the free action and the conjugation. The numbers $q$, $s$ come from the classical transformations $S^{(1)}$. That they agree is the tree-level statement $Q_0^\dagger=S_0$ on this family, including its normalisation.
+
+## Boundary
+
+- The descendant norms use the standard collinear $\mathfrak{sl}(2)$ spins. The $(a+1)$ in the engine's $S_0$ ($s'=s$) is the independent statement that matches them.
+- The sign of $\langle\psi,\psi\rangle$ is taken from reflection positivity of the free theory. Only its modulus, $|\mathrm{PSI}|^2/2$, was computed from the lines.
+- One supercharge pair $(\xi_w,\eta_w)$ and one family. Other weight vectors and families, and the fermion, gluon and mixed families, are not done.

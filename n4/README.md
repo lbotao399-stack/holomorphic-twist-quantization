@@ -50,7 +50,7 @@ The twist-two values are the known one-loop results: $\gamma(S)=D_1/2=\frac{g^2N
 | folder | what | origin |
 |---|---|---|
 | [`definitions.md`](definitions.md) | clean definitions: quantisation, quantum differential, components, scheme freedom, conjugations, inner products, adjointness | the old manuscript's `ch08_definitions.tex`, re-read |
-| [`inner_product/`](inner_product/) | $Q^\dagger=S$: [`ward_identity.md`](inner_product/ward_identity.md), a proof of the two-point Ward identity that the old adjointness theorem assumed; [`tree_level.md`](inner_product/tree_level.md), the tree-level structure on the scalar twist-two family ([`tree_probe.py`](inner_product/tree_probe.py)) | new |
+| [`inner_product/`](inner_product/) | $Q^\dagger=S$: [`ward_identity.md`](inner_product/ward_identity.md), a proof of the two-point Ward identity that the old adjointness theorem assumed; [`tree_level.md`](inner_product/tree_level.md), $Q_0^\dagger=S_0$ on the scalar twist-two family, including the normalisation ([`tree_probe.py`](inner_product/tree_probe.py), [`tree_gram.py`](inner_product/tree_gram.py)) | new |
 | [`gauge_fixing/`](gauge_fixing/) | the square-zero gauge fixing (`gf.tex`, `gf.pdf`); `checks.py` (130 checks, sections A–F, negative controls); the referee review in `review/` | `~/N4_BV_HK2/gf`, `gf_review` |
 | [`engine_w2/`](engine_w2/) | the exact engine "W2" (frame $\Psi$, valid gauge fixing): `run_all.py`, `gates.json` (189/189), `results.json`, `notes.txt`, report `qsk_report.pdf`; core modules vendored in `vendor/` | `~/N4_BV_HK2/engine_a` + `~/Desktop/.../step2` cores |
 | [`theory/`](theory/) | `freedom/` (which components are invariant, coordinate or artefact) and `bv_dr/` (dimensional reduction formulated in BV) | `~/N4_BV_DR` |
@@ -88,7 +88,10 @@ Run: `cd engine_w2 && python3 run_all.py --list`, then `--only ID --force` to re
 ## Next: $Q^\dagger=S$ at one loop
 
 1. Done: the two-point Ward identity along every generator except $K_b$ ([`inner_product/ward_identity.md`](inner_product/ward_identity.md)).
-2. Tree level on the twist-two scalar–fermion family ($V_N=\operatorname{tr}\partial^kZ\partial^{N-k}Z$, $W_N$): $\mathrm{Gram}_{\rm tree}$ and $S_0=-Q_0^{\rm adj}$. Partly done: the engine's $S$-direction is exactly $\overline{\xi_w}=-\xi_w^\dagger$, and $S_0\partial^a\psi\propto(a+1)\partial^aZ$ as adjointness requires. Still to do: the overall constant, which needs the free norms ([`tree_level.md`](inner_product/tree_level.md)).
+2. Done, tree level on the twist-two scalar–fermion family ($V_N=\operatorname{tr}\partial^kZ\partial^{N-k}Z$, $W_N$), [`inner_product/tree_level.md`](inner_product/tree_level.md):
+   - the engine's $S$-direction is exactly $\overline{\xi_w}=-\xi_w^\dagger$;
+   - the free radial norms from the propagators give $\langle\psi,\psi\rangle/\langle Z,Z\rangle=8$, which matches $Q_0Z=2\psi$, $S_0\partial^a\psi=-16(a+1)\partial^aZ$;
+   - $-\langle Q_0a,b\rangle=\langle a,S_0b\rangle$ holds exactly on the letters ($a\le7$) and on the two-letter traces ($N\le7$), and the opposite sign fails ([`tree_gram.py`](inner_product/tree_gram.py)).
 3. One loop on the same family:
    - $Q_1$, $S_1$ from `engine_w2` (`src.nosync/w2s5_tw2.py`);
    - $\mathrm{Gram}_1$ from the one-loop two-point graphs, computed independently;
