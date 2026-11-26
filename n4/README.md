@@ -50,7 +50,7 @@ The twist-two values are the known one-loop results: $\gamma(S)=D_1/2=\frac{g^2N
 | folder | what | origin |
 |---|---|---|
 | [`definitions.md`](definitions.md) | clean definitions: quantisation, quantum differential, components, scheme freedom, conjugations, inner products, adjointness | the old manuscript's `ch08_definitions.tex`, re-read |
-| [`inner_product/`](inner_product/) | $Q^\dagger=S$: [`ward_identity.md`](inner_product/ward_identity.md), a proof of the two-point Ward identity that the old adjointness theorem assumed; [`tree_level.md`](inner_product/tree_level.md), $Q_0^\dagger=S_0$ on the scalar twist-two family, including the normalisation ([`tree_probe.py`](inner_product/tree_probe.py), [`tree_gram.py`](inner_product/tree_gram.py)) | new |
+| [`inner_product/`](inner_product/) | $Q^\dagger=S$: [`ward_identity.md`](inner_product/ward_identity.md), a proof of the two-point Ward identity that the old adjointness theorem assumed; [`tree_level.md`](inner_product/tree_level.md), $Q_0^\dagger=S_0$ on the scalar twist-two family, including the normalisation ([`tree_probe.py`](inner_product/tree_probe.py), [`tree_gram.py`](inner_product/tree_gram.py)); [`gram1.md`](inner_product/gram1.md), one loop: $D_1$ self-adjoint, and the $\mathrm{Gram}_1$ target at $N=0$ | new |
 | [`gauge_fixing/`](gauge_fixing/) | the square-zero gauge fixing (`gf.tex`, `gf.pdf`); `checks.py` (130 checks, sections A–F, negative controls); the referee review in `review/` | `~/N4_BV_HK2/gf`, `gf_review` |
 | [`engine_w2/`](engine_w2/) | the exact engine "W2" (frame $\Psi$, valid gauge fixing): `run_all.py`, `gates.json` (189/189), `results.json`, `notes.txt`, report `qsk_report.pdf`; core modules vendored in `vendor/` | `~/N4_BV_HK2/engine_a` + `~/Desktop/.../step2` cores |
 | [`theory/`](theory/) | `freedom/` (which components are invariant, coordinate or artefact) and `bv_dr/` (dimensional reduction formulated in BV) | `~/N4_BV_DR` |
@@ -92,7 +92,10 @@ Run: `cd engine_w2 && python3 run_all.py --list`, then `--only ID --force` to re
    - the engine's $S$-direction is exactly $\overline{\xi_w}=-\xi_w^\dagger$;
    - the free radial norms from the propagators give $\langle\psi,\psi\rangle/\langle Z,Z\rangle=8$, which matches $Q_0Z=2\psi$, $S_0\partial^a\psi=-16(a+1)\partial^aZ$;
    - $-\langle Q_0a,b\rangle=\langle a,S_0b\rangle$ holds exactly on the letters ($a\le7$) and on the two-letter traces ($N\le7$), and the opposite sign fails ([`tree_gram.py`](inner_product/tree_gram.py)).
-3. One loop on the same family:
+3. One loop. Done:
+   - the dilatation line $D_1=D_1^{\rm adj}$ for the tree Gram on $V_N$ ($N\le3$) and $W_N$ ($N\le2$), which needs no $\mathrm{Gram}_1$;
+   - the supercharge line at $N=0$, reduced to the target $m_W-m_V=8L-\tfrac{27}4$ for the one-loop norms of $\operatorname{tr}Z\psi$ and $\operatorname{tr}ZZ$ ([`inner_product/gram1.md`](inner_product/gram1.md)).
+   Then, on the same family:
    - $Q_1$, $S_1$ from `engine_w2` (`src.nosync/w2s5_tw2.py`);
    - $\mathrm{Gram}_1$ from the one-loop two-point graphs, computed independently;
    - the Gram-form identity of `definitions.md` §5;
