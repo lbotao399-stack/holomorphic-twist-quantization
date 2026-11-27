@@ -88,6 +88,25 @@ Letters: $c$; $\mathfrak f=\lambda_-^\ddagger+\frac i2(\dots)V$ (the 0-form of $
 
 `redef_freedom.py`, report §7. On BPS letters $\Delta-j_3=\#$letters$+\frac12\#$derivatives; a local redefinition (any scheme, gauge, field or coupling renormalization, normal ordering of products) has a polynomial kernel, so it only removes derivatives and never lowers the number of letters (enumeration: no letter-lowering map from $\le4$ letters). Since $Q_0$ raises the letter number by one, $Q_1\mapsto Q_1+[Q_0,\psi']+\delta g\,\partial_gQ_0+\dots$ changes only letter-raising parts. **Fixed:** the letter-preserving part of $Q_1$, i.e. the two-site density (all 16 constants and all derivative orders; Konishi coefficient and $\bar y$ entries included). **Free:** the $1\to2$ part (removable by field rescalings, $\delta g$, $\delta\bar y$), the parts raising the letter number by $\ge2$, all raw non-cohomological terms, and the one-loop product $\mu_1$ (a Hochschild coboundary, $HH^2=0$ for the free algebra of letters). The letter-preserving derivation defect of $Q_1$ (a one-loop bracket of adjacent letters) is the density, for every choice of product.
 
+## 2c. $s_2$ in both gauges (report §8)
+
+- **Fixed part.** $Q$ has $\Delta-j_3=1$, so the two-loop fan ($3\to2$ letters, $+4$ derivatives) is the letter-lowering part of $Q_2$. Every redefinition, finite renormalization and gauge change acts by letter-nondecreasing maps, so the fan is the same in every scheme and in the standard and split gauges. No two-loop standard-gauge graph is needed for it.
+- **Manuscript normalization.**
+  - `s2_q0_letters.py`: $Q_0$ on the letters from the manuscript action.
+  - `s2_calibrate.py`: one letter map makes the fan theorem of Stages 15/16 reproduce exactly the 10 entries of $Q_0$ and all 80 density patterns.
+  - `s2_compute.py`: per-loop factor $\lambda_0=-\sqrt2 i/2$, identity on derivatives; $Q_2$ is independent of the two scalings the data leave free.
+- **Result.** $Q_2$ is nonzero on 20 of the 64 three-letter words (coefficients $g^3$ and $g^2\bar y$), tabulated in physical covariant letters (`s2_results.json`).
+- **Choices.** The letter-preserving part ($2\to2$ at two loops) changes by $[Q_1^{(0)},\psi'_{(0)}]$ and vanishes in the split gauge with the adapted scheme; the letter-raising parts are choices too.
+- **Not done here.** Direct two-loop graphs in the manuscript engine; the split-gauge original-action numerators were checked in Stage 17 with the old engine.
+
+**Output normalization fix (2026-11-26).** Projected outputs are coefficients of $\iota$-columns, and the $\beta$ column is $\Psi/3$. Every density and closed-trace entry with $\Psi$ in the output was reported 3 times too large before this fix. Corrected in `q1_analyze.py` (`OUT_NORM`); all tables were regenerated.
+
+**$f_{++}$ (report, Remark in §6).** The letter $\mathfrak f$ is the linear part of $f_{++}$ (plus $\lambda_-^\ddagger$). The term $g[V_{+\dot1},V_{+\dot2}]$ involves only $V_{+\dot a}$:
+- it is pure covariant completion in the split gauge;
+- in the standard gauge it adds exact terms only.
+
+Its counterterm, tied to that of the linear part by BRST and to the renormalized coupling, is a redefinition and does not change the density or the fan.
+
 ## 3. What will remain open after this plan
 
 - The $s_0$-exact part of $s_2^{\rm std}$ (needs $u_2$, two-loop path graphs).

@@ -1,0 +1,60 @@
+\subsection{Structure, and the part of $s_2$ that is fixed}
+$Q$ carries $\Delta-j_3=1$. By Lemma~\ref{lem:grading}, a component of $Q_2$ that changes the number of letters by $r$ changes the number of derivatives by $2(1-r)$:
+\[
+Q_2=Q_2^{(-1)}+Q_2^{(0)}+Q_2^{(1)}+\cdots,\qquad Q_2^{(-1)}:\ 3\text{ letters}\to2\text{ letters},\ +4\text{ derivatives (the two-loop fan)} .
+\]
+Under a redefinition at orders $\hbar$ and $\hbar^2$ ($O\mapsto O+\hbar\psi'(O)+\hbar^2\psi''(O)$, couplings, gauge),
+\[
+Q_2\ \mapsto\ Q_2+[Q_0,\psi'']+[Q_1,\psi']+\tfrac12\big[[Q_0,\psi'],\psi'\big]+(\text{coupling terms}).
+\]
+\begin{theorem}[the two-loop fan is fixed]\label{thm:fan-fixed}
+The letter-lowering part $Q_2^{(-1)}$ is unchanged by every redefinition, every finite renormalization and every change of gauge. In particular it is the same in the standard and in the split gauge.
+\end{theorem}
+\begin{proof}
+$Q_0$, $Q_1$ and every local $\psi',\psi''$ never lower the number of letters (Proposition~\ref{prop:filtration}; $Q_1$ has components $r\ge0$). Every term of the change is a composition of such maps, so it has no component with $r=-1$. The gauge path is a redefinition by a local $U=1+\hbar U_1+\hbar^2U_2+\cdots$ (Stage~19).
+\end{proof}
+The letter-preserving part $Q_2^{(0)}$ ($2\to2$, a two-loop correction of the density) changes by $[Q_1^{(0)},\psi'_{(0)}]$, so it is a choice. It vanishes in the twisted theory (only fans contribute, Stage~16), hence in the split gauge with the adapted scheme. The letter-raising parts are choices too.
+
+\subsection{The fan in the manuscript normalization}
+\paragraph{Classical differential on the letters.} The tree-level bracket of the cubic vertices with one letter, projected to letters, gives
+\[
+Q_0c=-g\,c\,c,\qquad Q_0\bar\phi=-g\,(c\bar\phi-\bar\phi c),\qquad Q_0\Psi=-g\,(\Psi c+c\Psi)-\sqrt2\,i\,\bar y\,\bar\phi\bar\phi,\qquad
+Q_0\Fk=g\,(\Fk c-c\Fk)-\sqrt2\,g\,(\bar\phi\Psi-\Psi\bar\phi).
+\]
+(\texttt{s2\_q0\_letters.py}.)
+
+\paragraph{Calibration.} The fan formula of Stages~15/16 is proved for all $n$: only fan graphs contribute, the Schwinger integral is the flat measure on
+\[
+R_n=\Big\{(\alpha,\beta)\in\Delta^n\times\Delta^n:\ \tfrac{\alpha_0}{\beta_0}\ge\dots\ge\tfrac{\alpha_n}{\beta_n}\Big\},
+\]
+and the letter structure is $B_n=(sX_0)\{\,,\}(sX_1)\cdots(sX_n)$. These were stated in that project's letter normalization. One map relates its letters to ours:
+\begin{itemize}
+\item letter scalings $X_{\rm ours}=s_X X_{15}$ with $s_c=-\tfrac1g$, $s_\Fk=-\sqrt2g\,s_\Psi s_{\bar\phi}$ ($s_{\bar\phi},s_\Psi$ free), and $\lambda=-\sqrt2 i\,\bar y\,s_{\bar\phi}^2/s_\Psi$;
+\item the identity on holomorphic derivatives;
+\item one factor $\lambda_0=-\tfrac{\sqrt2i}2$ per loop.
+\end{itemize}
+This map reproduces exactly the 10 entries of $Q_0$ above and all 80 two-site density patterns of Theorem~\ref{thm:density} (\texttt{s2\_calibrate.py}, \texttt{s2\_compute.py}).
+
+The per-loop factor follows from multiplicativity. A graph with $V$ vertices and $E$ edges scales as $a^Vb^E$:
+\begin{itemize}
+\item $Q_0$ ($V=E=1$) fixes $ab=1$;
+\item $Q_1$ ($V=2$, $E=3$) gives $b=\lambda_0$;
+\item the $n$-loop fan ($V=n+1$, $E=2n+1$) carries $\lambda_0^n$.
+\end{itemize}
+The two scalings $s_{\bar\phi},s_\Psi$ left free by the data are a symmetry: $Q_2$ is the same for two different choices (checked). $\{Q_0,Q_2\}+Q_1^2=0$ holds for the formula (Stage~15, checked through order $\hbar^5$) and is carried over exactly by the map.
+
+\paragraph{Graphs of the original theory.}
+\begin{itemize}
+\item In the split gauge the two-loop fan of the original action has the numerator of the holomorphic fan for every position of the heat kernel. This was checked for all 64 words of closed letters and 192 words with a gaugino or gauge-field letter, and the coefficient is $\propto B_2$ on 13 words (Stage~17).
+\item The other two-loop topology, the kite, maps two letters to one and vanishes.
+\item In the standard gauge no two-loop graph is needed for the fan, by Theorem~\ref{thm:fan-fixed}.
+\end{itemize}
+
+\paragraph{Result.}
+\[
+Q_2\big[X_0(z_0)X_1(z_1)X_2(z_2)\big]=\Big(\frac{N}{16\pi^2}\Big)^2\sum_{E,E'}\hat B_{2}\int_{R_2}d^2\alpha\,d^2\beta\ \big(\epsilon^{\dot a\dot b}D_{+\dot a}\otimes D_{+\dot b}\big)^2\,E(\zeta)\,E'(\zeta'),
+\]
+\[
+\zeta=\textstyle\sum_j\alpha_jz_j,\qquad \zeta'=\sum_j\beta_jz_j,\qquad \hat B_2=\lambda_0^2\times(B_2\text{ in the manuscript letters}).
+\]
+It is nonzero on exactly 20 of the 64 three-letter words, with coefficients $g^3$ (three cubic vertices) or $g^2\bar y$. At derivative order 0, in covariant letters and units $(N/16\pi^2)^2$:

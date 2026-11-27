@@ -32,6 +32,9 @@ def hol_sub(V, plus, minus):
 
 SUB = {**hol_sub(B, bp, bm), **hol_sub(C, cp, cm)}
 LETTER_FIELDS = {"c": "c", "b": "lambda_-^ddagger", "g": "bar_phi", "be": "psi_+"}
+# Output normalization: the pi-projection gives coefficients of the iota-columns.  For c, f, phibar these are the
+# letters themselves; the beta column is (psi_+ + i sqrt2 Fbar^dd)/3 = Psi/3, so each Psi in an output divides by 3.
+OUT_NORM = {"c": 1, "b": 1, "g": 1, "be": sp.Rational(1, 3)}
 FIELD_LETTER = {v: k for k, v in LETTER_FIELDS.items()}
 PAT = re.compile(r"(.+)\((p1|p2)\)")
 
@@ -60,7 +63,7 @@ def hol_class(entries):
             dropped += 1
             continue
         key = (FIELD_LETTER[word["p1"]], FIELD_LETTER[word["p2"]])
-        val = sp.expand(coef.subs(SUB, simultaneous=True))
+        val = sp.expand(coef.subs(SUB, simultaneous=True) * OUT_NORM[key[0]] * OUT_NORM[key[1]])
         if val != 0:
             out[key] = sp.expand(out.get(key, 0) + val)
     return {k: v for k, v in out.items() if v != 0}, dropped

@@ -42,7 +42,7 @@ def hol_class(entries):
             continue
         coef = sp.sympify(e["coefficient"], locals={"I": sp.I})
         key = (QA.FIELD_LETTER[word["p1"]], QA.FIELD_LETTER[word["p2"]])
-        val = sp.expand(coef.subs(QA.SUB, simultaneous=True))
+        val = sp.expand(coef.subs(QA.SUB, simultaneous=True) * QA.OUT_NORM[key[0]] * QA.OUT_NORM[key[1]])
         if val != 0:
             out[key] = sp.expand(out.get(key, 0) + val)
     return {k: v for k, v in out.items() if v != 0}

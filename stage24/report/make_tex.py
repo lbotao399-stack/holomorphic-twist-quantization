@@ -141,6 +141,21 @@ Computed from the original action with a spectator letter closing the trace ($\t
 else:
     (REP / "density.tex").write_text("")
 
+# ---------------------------------------------------------------- s2.tex
+s2p = ROOT / "stage24" / "s2_results.json"
+if s2p.exists():
+    s2r = json.load(open(s2p))
+    Sl = [(REP / "s2_head.tex").read_text()]
+    Sl.append(r"\begin{longtable}{>{\raggedright}p{2.4cm}p{12.4cm}}\toprule word & $Q_2$ (class)\\\midrule\endhead")
+    for w, terms in s2r["Q_2 (physical, units (N/16pi^2)^2)"].items():
+        ls = w.split()
+        name = r"\,".join(NAME[x] for x in ls)
+        tt = " ".join(("+" if not str(c).startswith("-") else "") + f"{sp.latex(sp.sympify(c, locals={'I': sp.I}))}\\,{t}" for c, t in terms)
+        Sl.append(f"${name}$ & ${tt.replace(chr(92) + 'operatorname{tr}', '')}$\\\\")
+    Sl.append(r"\bottomrule\end{longtable}")
+    Sl.append(r"Read each line as $Q_2$ acting on three adjacent letters of a single-trace word; the outputs are two adjacent letters. On physical inputs $\bar\lambda_{\dot a}=\tfrac12D_{+\dot a}c$.")
+    (REP / "s2.tex").write_text("\n".join(Sl))
+
 # ---------------------------------------------------------------- gauge_table.tex
 def letters_of(key):
     out = []
@@ -181,6 +196,7 @@ S.append(r"\item \textbf{Degree.} Order $\hbar g^2$; $2\to2$ letters; dimension 
 S.append(r"\item \textbf{Change of gauge} (Theorem~\ref{thm:gauge}): $s_1^{G_0}-s_1^{G_{\rm split}}=Q_{\rm lin}U_1$ with the explicit local $U_1=h^{(2)}\Delta$; all $\log\frac32$ of the standard gauge sit in $U_1$ (%s, %d patterns). The class is the same in both gauges (%s)." %
          ("checked" if summ["transport identities hold"] else "FAILED", summ["patterns with transport data"], "checked" if summ["class G0 == GS for all"] else "FAILED"))
 S.append(r"\item \textbf{What is fixed} (Theorem~\ref{thm:fixed}): every redefinition (operators, fields, couplings, gauge, normal ordering of products) changes $Q_1$ by $[Q_0,\psi']+\delta g\,\partial_gQ_0+\dots$. On BPS letters $\Delta-j_3=\#$letters$+\frac12\#$derivatives, and local maps only remove derivatives, so no redefinition lowers the number of letters. Hence the letter-preserving part of $Q_1$, the two-site density of Table~\ref{tab:D}, is fixed; this includes the Konishi coefficient and the $\bar y$ entries. The $1\to2$ part, the letter-raising parts, the raw terms and the product $\mu_1$ (a Hochschild coboundary) are choices.")
+S.append(r"\item \textbf{Two loops} (Section~\ref{sec:s2}): the two-loop fan $Q_2^{(-1)}$ (3 letters $\to$ 2) is fixed by every redefinition and every change of gauge, so it is the same in the standard and the split gauge; in the manuscript normalization it is nonzero on 20 three-letter words (coefficients $g^3$, $g^2\bar y$). The letter-preserving and letter-raising parts of $s_2$ are choices.")
 S.append(r"\item \textbf{All orders in $g$} (Proposition~\ref{prop:allg}): in the split gauge $V_{+\dot a}$ never propagates (checked in these conventions), so $D_{+\dot a}$ acts as $\partial_{+\dot a}$ and the covariant formula is complete.")
 S.append(r"\end{itemize}")
 (REP / "summary.tex").write_text("\n".join(S))
