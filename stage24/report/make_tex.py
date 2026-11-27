@@ -7,6 +7,7 @@ import sympy as sp
 ROOT = Path(__file__).resolve().parents[2]
 REP = ROOT / "stage24" / "report"
 sys.path.insert(0, str(ROOT / "stage24"))
+import q1_analyze as QA
 form = json.load(open(ROOT / "stage24" / "q1_formula.json"))
 tab = json.load(open(ROOT / "stage24" / "q1_tables.json"))
 rows, summ = tab["rows"], tab["summary"]
@@ -178,6 +179,90 @@ if len(cv) == 2:
     (REP / "covd_table.tex").write_text("\n".join(T))
 else:
     (REP / "covd_table.tex").write_text("")
+
+# ---------------------------------------------------------------- paths_tables.tex (Feynman rules along the paths)
+fpj = ROOT / "stage24" / "feynman_paths.json"
+if fpj.exists():
+    fp = json.load(open(fpj))
+    FN = {"V0": "V_0", "V1": "V_1", "V2": "V_2", "V3": "V_3", "lambda_+": r"\lambda_+", "lambda_-": r"\lambda_-",
+          "bar_lambda_dot+": r"\bar\lambda_{\dot+}", "bar_lambda_dot-": r"\bar\lambda_{\dot-}", "D": "D", "c": "c",
+          "cprime": "c'", "Bprime": "B'", "phi": r"\phi", "psi_+": r"\psi_+", "psi_-": r"\psi_-", "F": "F",
+          "bar_phi": r"\bar\phi", "bar_psi_dot+": r"\bar\psi_{\dot+}", "bar_psi_dot-": r"\bar\psi_{\dot-}", "bar_F": r"\bar F"}
+    def fname(n):
+        base = n.replace("^ddagger", "")
+        s_ = FN.get(base, base)
+        if n.endswith("^ddagger"):
+            s_ = s_ + r"^{\ddagger}" if "_" not in s_ else s_.replace("_", r"^{\ddagger}_", 1)
+        return s_
+    kp_, km_ = sp.symbols("k_p1 k_p2"), sp.symbols("k_m1 k_m2")
+    KREN = {kp_[0]: sp.Symbol(r"k_{+\dot1}"), kp_[1]: sp.Symbol(r"k_{+\dot2}"), km_[0]: sp.Symbol(r"k_{-\dot1}"), km_[1]: sp.Symbol(r"k_{-\dot2}")}
+    def kl(v):
+        e = sp.sympify(v, locals={"I": sp.I, "k_p1": kp_[0], "k_p2": kp_[1], "k_m1": km_[0], "k_m2": km_[1]})
+        return sp.latex(sp.factor(e.subs(KREN, simultaneous=True)))
+    PT = []
+    chk = fp["checks"]
+    CHK = {"Pi^2 = Pi": r"\Pi^2=\Pi", "[M,Pi] = 0": r"[M,\Pi]=0", "H = GH": r"H=\Pi G_0\Pi", "[M,h] = 1 - Pi": r"[M,h]=1-\Pi",
+           "G0 = H + X + A0": r"G_0=H+X+A_0", "GS = H + Ah": r"G_{\rm split}=H+A_h", "leg 1: G_t^2 = 0": r"G_t^2=0\ (t\in[0,1])",
+           "leg 1: [M,G_t] = q^2": r"[M,G_t]=q^2\ (t\in[0,1])", "leg 2: G_t^2 = 0": r"G_t^2=0\ (t\in[1,2])",
+           "leg 2: [M,G_t] = q^2": r"[M,G_t]=q^2\ (t\in[1,2])", "t': [M,G'] = q^2 - t' q^2 (1-Pi)": r"[M,G'_{t'}]=q^2-t'q^2(1-\Pi)",
+           "t': G'^2 = 0": r"G_{t'}'^2=0"}
+    allok = all(all(v.values()) for v in chk.values())
+    PT.append(r"\paragraph{Checks of the path data} (\texttt{feynman\_paths.py}; exact, symbolic in $q$ and in the path parameter, both blocks): " +
+              ", ".join(f"${CHK[k]}$" for k in chk["vector"]) + ("; all hold." if allok else "; FAILED."))
+    PT.append(r"\begin{longtable}{>{$}l<{$}>{$}l<{$}>{$}l<{$}>{$}l<{$}}\toprule \text{piece} & x_a & x_b & \langle x_a(k)\,x_b(-k)\rangle\\\midrule\endhead")
+    pname = {"H": r"H", "X": r"X", "A0": r"A_0", "Ah": r"A_h", "heat": r"K\ (\text{marked})"}
+    for blk in ("vector", "chiral"):
+        PT.append(r"\multicolumn{4}{l}{\textit{%s block}}\\" % blk)
+        for pc in ("heat", "H", "X", "A0", "Ah"):
+            for a, b, v in fp["line rules"][f"{blk} {pc}"]:
+                PT.append(f"{pname[pc]} & {fname(a)} & {fname(b)} & {kl(v)}\\\\")
+    PT.append(r"\bottomrule\end{longtable}")
+    (REP / "paths_lines.tex").write_text("\n".join(PT))
+    # amplitude table: Konishi triangle by pieces
+    bsy, csy = sp.symbols("b0:4"), sp.symbols("c0:4")
+    bp_, bm_, cp_, cm_ = sp.symbols("bp1 bp2"), sp.symbols("bm1 bm2"), sp.symbols("cp1 cp2"), sp.symbols("cm1 cm2")
+    def spin_sub(V, pl, mi):
+        eqs = [sp.Eq(pl[a], sum(QA.SIG[mu][0, a] * V[mu] for mu in range(4))) for a in range(2)] + \
+              [sp.Eq(mi[a], sum(QA.SIG[mu][1, a] * V[mu] for mu in range(4))) for a in range(2)]
+        return sp.solve(eqs, V, dict=True)[0]
+    SS = {**spin_sub(bsy, bp_, bm_), **spin_sub(csy, cp_, cm_)}
+    REN = {bp_[0]: sp.Symbol(r"b_{+\dot1}"), bp_[1]: sp.Symbol(r"b_{+\dot2}"), bm_[0]: sp.Symbol(r"b_{-\dot1}"), bm_[1]: sp.Symbol(r"b_{-\dot2}"),
+           cp_[0]: sp.Symbol(r"c_{+\dot1}"), cp_[1]: sp.Symbol(r"c_{+\dot2}"), cm_[0]: sp.Symbol(r"c_{-\dot1}"), cm_[1]: sp.Symbol(r"c_{-\dot2}")}
+    def al(v):
+        e = sp.sympify(v, locals={"I": sp.I})
+        e = sp.expand(e.subs(SS, simultaneous=True)).subs(REN, simultaneous=True)
+        return sp.latex(sp.factor(e))
+    AT = [r"\begin{longtable}{>{$}l<{$}>{$}l<{$}>{$}l<{$}p{7.6cm}}\toprule \text{marked} & \text{pieces} & E\,E' & coefficient (rational part; $\ell=\log\frac32$ part)\\\midrule\endhead"]
+    for key, v in fp["Konishi triangle by pieces"].items():
+        mk, pcs = key.split(" | ")
+        pcs = pcs.replace("A0", "A_0").replace("Ah", "A_h").replace("e1", "e_1").replace("e2", "e_2").replace("e3", "e_3")
+        first = True
+        terms = {}
+        for part, lab in (("raw rational", ""), ("raw log(3/2)", r"\ell")):
+            for x in v[part]:
+                f = [fn for fn in x["fields"] if fn != "eta"]
+                kk = r"\,".join(fname(fn.split("(")[0]) + "(" + fn.split("(")[1] for fn in f)
+                terms.setdefault(kk, []).append((lab, al(x["coefficient"])))
+        for kk, lst in terms.items():
+            coef = " + ".join((f"\\big({c}\\big){lab}" if lab else c) for lab, c in lst)
+            AT.append(f"{('e_' + mk[1]) if first else ''} & {pcs.replace(', ', ',\\ ') if first else ''} & {kk} & ${coef}$\\\\")
+            first = False
+        AT.append(r"\midrule")
+    AT.append(r"\bottomrule\end{longtable}")
+    (REP / "paths_amplitudes.tex").write_text("\n".join(AT))
+    fsum = fp["summary"]
+    ok_cls = all(x["class independent of the path parameter"] for x in fsum.values())
+    ok_num = all(x["projected numerator independent of the path parameter"] for x in fsum.values())
+    cls_vals = {x["class"].get("c c") for x in fsum.values()}
+    (REP / "paths_summary.tex").write_text(
+        r"Along both legs of the $t$-path and along the $t'$-path, for each marked edge: the class is independent of the path parameter (%s), "
+        r"the integrand on projected holomorphic legs is independent of it pointwise in $q$ (%s), and the class of each marked edge is the same "
+        r"number, $%s\,\epsilon(b,c)\,c\,c$ (%s)." % ("checked" if ok_cls else "FAILED", "checked" if ok_num else "FAILED",
+        "-\\tfrac{\\sqrt2 i}{12}g^2" if cls_vals == {"-sqrt(2)*I*bp1*cp2*g**2/12 + sqrt(2)*I*bp2*cp1*g**2/12"} else "(see json)",
+        "one value for all 9 entries" if len(cls_vals) == 1 else "DIFFERENT VALUES"))
+else:
+    for nm in ("paths_lines.tex", "paths_amplitudes.tex", "paths_summary.tex"):
+        (REP / nm).write_text("")
 
 # ---------------------------------------------------------------- gauge_table.tex
 def letters_of(key):

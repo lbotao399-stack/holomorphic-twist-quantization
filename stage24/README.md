@@ -110,6 +110,12 @@ Letters: $c$; $\mathfrak f=\lambda_-^\ddagger+\frac i2(\dots)V$ (the 0-form of $
 
 Its counterterm, tied to that of the linear part by BRST and to the renormalized coupling, is a redefinition and does not change the density or the fan.
 
+## 2d. Feynman rules along the paths, and covariant derivatives on the outputs (report §7, §10.1)
+
+- **Paths** (`feynman_paths.py` -> `feynman_paths.json`). Pieces $H=\Pi G_0\Pi$, $X$ (mixed blocks), $A_0=(1-\Pi)G_0(1-\Pi)$, $A_h=q^2h$. Standard $\to$ split: $G_t=H+A_0+(1-t)X$ ($t\in[0,1]$), $H+(2-t)A_0+(t-1)A_h$ ($t\in[1,2]$); every $G_t$ is a gauge-fixing operator (checked symbolically). Split $\to$ twisted: $G'_{t'}=H+(1-t')A_h$, which interpolates diagrams, not gauges ($[M,G']=q^2-t'q^2(1-\Pi)$). Line rules of each piece and of the marked line are tabulated in spinor components; vertices listed once.
+- **Konishi triangle** $\tr(\bar\phi\Psi)$ by pieces: $A_c(t)=A_c[H,H]+(1-t)A_c[X,H]+(1-t)^2A_c[X,X]$ on the first leg, $A_c[H,H]$ on the second leg and along $t'$. $A_c[H,H]=-\tfrac{\sqrt2i}{12}g^2\epsilon(b,c)\,cc$ for each marked edge (the twisted cells $\tfrac13$); $X$ sits on the $\bar\phi$ line (the scalar propagator $\langle\phi\bar\phi\rangle$ is mixed) and gives only class-zero terms with $\log\frac32$. The class is path independent, and so is the integrand on projected holomorphic legs, pointwise.
+- **External gauge field** (`oneloop_int.py`, `covd_check.py`). Order $g^3$ graphs of $Q_1[\bar\phi\Fk]$ with outputs $E,E',V$: zero in the split gauge after integration; in the standard gauge only $V_+$, with $\log\frac32$ coefficients unequal to the textbook $D_+$ completion. The $g[V_+,\cdot]$ terms of the output are gauge-dependent representative data; the class is the $D_+$ form on physical letters via $\iota^*$.
+
 ## 3. What will remain open after this plan
 
 - The $s_0$-exact part of $s_2^{\rm std}$ (needs $u_2$, two-loop path graphs).
