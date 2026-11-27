@@ -69,6 +69,60 @@ kite (two letters $\to$ one) & class zero (fixed part) & zero & zero & twisted: 
 \end{center}
 On the standard side ($t<1$) individual diagrams other than the fan are not computed. Their total changes $s_2$ by the gauge transport of Theorem~\ref{thm:fan-fixed}: it leaves every class unchanged and leaves the fan part of $Q_2$ unchanged.
 
+\subsection{The letter structure \texorpdfstring{$B_n$}{Bn} for every \texorpdfstring{$n$}{n}}\label{sec:Bn}
+\paragraph{The twisted theory in one-field form.} Write the (2,$*$)-form fields as $\Omega\wedge(\cdot)$ with $\Omega=dz_1\wedge dz_2$. Then all fields of the twisted theory form one field $\Phi\in\Omega^{0,*}(\mathbb C^2)\otimes\mathfrak L$, where $\mathfrak L$ is the graded space of letter types $c,\Fk,\bar\phi,\Psi$ (with their colour and flavour indices), and
+\[
+S=\int\Omega\wedge\Big(\tfrac12\langle\Phi,\bar\partial\Phi\rangle+\tfrac16\,\mu(\Phi,\Phi,\Phi)\Big).
+\]
+Here $\langle\,,\rangle$ is the graded pairing of $\mathfrak L$ (it pairs $c$ with $\Fk$ and $\bar\phi$ with $\Psi$), and $\mu$ is the constant cubic tensor (the brackets of holomorphic BF theory, the $\beta\gamma$ coupling and $\bar W$). Holomorphic BF theory with an adjoint $\beta\gamma$ system and a cubic superpotential has this form; the vertices carry no derivatives.
+
+The Feynman rules factorize:
+\begin{itemize}
+\item every line, marked or not, is $\langle\,,\rangle^{-1}\otimes(\text{scalar form kernel})$: $K_t\mapsto\langle\,,\rangle^{-1}\otimes k_t$ and $P\mapsto\langle\,,\rangle^{-1}\otimes(\bar\partial^*\otimes1)\int k_t\,dt$;
+\item every vertex is $\mu\otimes\int\Omega\wedge(\text{product of forms})$;
+\item a letter of the operator is a 0-form component, with $\partial_{+\dot a}$ giving a momentum factor;
+\item an external leg is $e^{\lambda\cdot x}\otimes(\text{letter})$.
+\end{itemize}
+
+\begin{lemma}[factorization]\label{lem:factorization}
+For a graph $\Gamma$ with marked line $e_c$,
+\[
+\text{amplitude}(\Gamma,c)=w_\Gamma\cdot I_{\Gamma,c}.
+\]
+Here $w_\Gamma$ is the contraction of the tensors $\mu$ and of the operator letters along $\Gamma$, with $\langle\,,\rangle^{-1}$ on every line. $I_{\Gamma,c}$ is the same graph for one scalar field with the scalar kernels; it carries all momenta and derivatives. $w_\Gamma$ does not depend on the marked line, and $I_{\Gamma,c}$ does not depend on the letters.
+\end{lemma}
+\begin{proof}
+Every rule is a tensor product of an $\mathfrak L$-tensor and a form, and $\bar\partial^*$ and the heat kernel act on the form factor only. The vertices are derivative-free, so the contraction of the graph is the product of the two contractions. Both factors are computed relative to one orientation of $\Gamma$ (an order of its vertices and lines), as for weight systems and configuration integrals of Chern--Simons-type theories (Kontsevich; Budzik--Gaiotto--Kulp--Wu--Yu, whose operatope integrals are the $I_{\Gamma,c}$). The marked and unmarked lines carry the same $\langle\,,\rangle^{-1}$, so moving the mark changes only the form factor.
+\end{proof}
+
+\begin{proposition}[the fan, every $n$]\label{prop:Bn}
+Let $\Gamma_n$ be the planar $n$-loop fan with letters $X_0,\dots,X_n$ and outputs $E$ at $v_0$, $E'$ at $v_n$. Then
+\[
+w_{\Gamma_n}=N^n\,B_n,\qquad B_n=\sum(sX_0)_{EU_0}\{U_0,V_1\}(sX_1)_{V_1U_1}\{U_1,V_2\}\cdots\{U_{n-1},V_n\}(sX_n)_{V_nE'},
+\]
+where $(sX)_{EU}$ is the one-vertex contraction of $X$ (the classical differential on the letters, $Q_0X=\sum(sX)_{EU}EU$) and $\{U,V\}$ is $\langle\,,\rangle^{-1}$.
+\end{proposition}
+\begin{proof}
+Induction on $n$.
+\begin{itemize}
+\item $n=0$: one vertex and one spoke give $w=sX_0$, by the definition of $Q_0$ on letters.
+\item $n\to n+1$: $\Gamma_{n+1}$ is $\Gamma_n$ with its free leg at $v_n$ replaced by the line $r_{n+1}$ to a new vertex $v_{n+1}$, which carries the spoke of $X_{n+1}$ and the free leg $E'$. Cutting $r_{n+1}$ inserts $\langle\,,\rangle^{-1}=\sum_{U,V}\{U,V\}\,U\otimes V$, so
+\[
+w_{\Gamma_{n+1}}=\sum_{U,V}(w_{\Gamma_n})_{EU}\,\{U,V\}\,N\,(sX_{n+1})_{VE'}=N^{n+1}B_{n+1}.
+\]
+\item Sign: order the vertices and lines of $\Gamma_{n+1}$ as those of $\Gamma_n$ followed by $v_{n+1}$, $e_{n+1}$, $r_{n+1}$. The new step multiplies by a degree-0 vertex and applies two even contractions, so it introduces no sign. The sign convention is therefore the same at every $n$.
+\item Colour: the new face between $X_n$ and $X_{n+1}$ gives one factor $N$.
+\end{itemize}
+\end{proof}
+
+\begin{corollary}[the twisted $Q_n$, every $n$]
+$Q_n^{\rm tw}=\kappa_0^n\sum B_n\int_{R_n}d^n\alpha\,d^n\beta\,(\epsilon^{\dot a\dot b}\partial_{+\dot a}\otimes\partial_{+\dot b})^n E(\zeta)E'(\zeta')$.
+\end{corollary}
+\begin{proof}
+Only fans contribute (Stage~16, \S2). By Lemma~\ref{lem:factorization} and Proposition~\ref{prop:Bn} the fan is $N^nB_n$ times $\sum_cI_{\Gamma_n,c}$, and that sum is $\kappa_0^n\epsilon(k,k')^n$ times the flat integral over $R_n$ (Stage~16, Lemma~2 and Proposition).
+\end{proof}
+Independent check by exact Wick contraction in components of the holomorphic theory: $W_c=C\,N_c$ with the same $C$ for every position of the heat kernel and $C=B_n$ (coefficient $+1$) for $n=1,2,3$ on all words and $n=4$ on 17 words (Stage~16). The new five-loop run (\texttt{fan\_wick\_n5.py}) gives: \input{n5_summary.tex}
+
 \subsection{Every loop order: the proof in diagrams}
 \begin{theorem}[all $Q_n$]\label{thm:alln}
 For every $n\ge1$ and every operator built from covariant letters, read on projected legs:
@@ -94,9 +148,11 @@ hence $Q_n=\lambda_0^n\,T\big[B_n\int_{R_n}(\epsilon\,D_+\otimes D_+)^n\big]$ in
   \begin{enumerate}
   \item[(a)] The Laman count ($E=2V-3$ and every subgraph) and the Kirchhoff image leave only the fan: $n+1$ letters, two free legs (Stage~16, \S2). \emph{Proved.}
   \item[(b)] The Kirchhoff map is a bijection onto $R_n$, so the sum over the $2n+1$ marked positions is the flat measure on $R_n$ (Stage~16, Lemma~2 and Proposition). \emph{Proved.}
-  \item[(c)] With the marked line on $k_0$, the numerator is the iterated chain $\tau_n\circ\dots\circ\tau_1(sX_0)$, so its letter tensor is $B_n$. That the same constant multiplies $N_c$ for every position $c$ is checked for $n\le3$ on all words and for $n=4$ on 17 words (Stage~16); the manuscript engine checks it for $n=1,2$ (Proposition~\ref{prop:fan-direct}). \emph{Argument for all $n$, checked for $n\le4$.}
+  \item[(c)] The amplitude factorizes into a letter tensor and a form integral (Lemma~\ref{lem:factorization}). The letter tensor is the same for every position of the marked line, and for the fan it is $N^nB_n$ (Proposition~\ref{prop:Bn}, induction on $n$). \emph{Proved for all $n$}; checked by exact Wick contraction for $n\le5$ (Stage~16 and \texttt{fan\_wick\_n5.py}) and in the manuscript engine for $n=1,2$.
   \end{enumerate}
 \item[\textbf{4.}] \textbf{Normalization.} One factor $a$ per vertex and $b$ per line, with $ab=1$ from $Q_0$ and $b=\lambda_0$ from $Q_1$. The $n$-loop fan carries $\lambda_0^n$. \emph{Proved}; confirmed by the direct two-loop graphs (Proposition~\ref{prop:fan-direct}).
 \item[\textbf{5.}] \textbf{Covariant letters.} $\iota^*$ is exact on covariant letters ($D_+\mapsto\partial_+$, $\bar\lambda\mapsto\frac12\partial c$), so the formula holds on physical letters with $D_+$ (Section~\ref{sec:covd}). \emph{Proved.} $\square$
 \end{enumerate}
-\paragraph{What is not proved.} The letter structure $B_n$ for $n\ge5$ rests on the iterated-chain argument of step 3(c), not on a written induction. Step~2 rests on component hypotheses that are verified, not derived, for this action. Arbitrary composite-source prescriptions are outside the theorem. On the standard side ($t<1$), only the class and the fan part are controlled; individual standard-gauge diagrams beyond the fan are not computed.
+\paragraph{What is not proved.} Step~2 rests on component hypotheses that are verified, not derived, for this action. Arbitrary composite-source prescriptions are outside the theorem. On the standard side ($t<1$), only the class and the fan part are controlled; individual standard-gauge diagrams beyond the fan are not computed.
+
+\input{qn_closed.tex}

@@ -1,0 +1,47 @@
+\subsection{All \texorpdfstring{$Q_n$}{Qn} in the physical theory: the closed formula}\label{sec:closed-all-n}
+Read the Corollary through the letter map of Section~\ref{sec:s2}: letter scalings $s_X$ and one factor $\lambda_0$ per loop. The scalings telescope along the chain:
+\begin{itemize}
+\item each vertex $(sX)_{EU}s_X/(s_Es_U)$ becomes the manuscript $Q_0$ on letters;
+\item each link becomes $\lambda_0\,s_Us_V\{U,V\}$, one fixed pairing.
+\end{itemize}
+So the letter structure of every $Q_n$ is a product of $4\times4$ matrices.
+
+\begin{theorem}[closed formula for every $Q_n$]\label{thm:closed-all-n}
+Order the letters $(c,\Fk,\bar\phi,\Psi)$. For every $n\ge1$,
+\[
+\boxed{\;Q_n\big[X_0(z_0)\cdots X_n(z_n)\big]=\Big(\frac N{16\pi^2}\Big)^n\sum_{E,E'}\big(S_{X_0}MS_{X_1}M\cdots MS_{X_n}\big)_{EE'}\int_{R_n}d^n\alpha\,d^n\beta\ \big(\epsilon^{\dot a\dot b}D_{+\dot a}\otimes D_{+\dot b}\big)^nE(\zeta)\,E'(\zeta')\;}
+\]
+with $\zeta=\sum_j\alpha_jz_j$, $\zeta'=\sum_j\beta_jz_j$ and (rows $E$, columns $U$)
+\[
+S_c=\begin{pmatrix}-g&0&0&0\\0&0&0&0\\0&0&0&0\\0&0&0&0\end{pmatrix},\quad
+S_\Fk=\begin{pmatrix}0&-g&0&0\\g&0&0&0\\0&0&0&-\sqrt2g\\0&0&\sqrt2g&0\end{pmatrix},\quad
+S_{\bar\phi}=\begin{pmatrix}0&0&-g&0\\0&0&0&0\\g&0&0&0\\0&0&0&0\end{pmatrix},\quad
+S_\Psi=\begin{pmatrix}0&0&0&-g\\0&0&0&0\\0&0&-\sqrt2i\bar y&0\\-g&0&0&0\end{pmatrix},
+\]
+\[
+M=\begin{pmatrix}0&-i&0&0\\i&0&0&0\\0&0&0&-\tfrac{\sqrt2i}2\\0&0&\tfrac{\sqrt2i}2&0\end{pmatrix}.
+\]
+$S_X$ is the classical differential on the letters, $Q_0X=\sum_{E,U}(S_X)_{EU}\,E\,U$, read off the manuscript action. $M$ is the one-loop pairing. So $Q_n$ is $n+1$ tree vertices chained by $n$ copies of one one-loop pairing. On physical letters $D_{+\dot a}=\partial_{+\dot a}+g[V_{+\dot a},\cdot\,]$. An output $c$ is always differentiated $n\ge1$ times, and $D_{+\dot a}c=2\bar\lambda_{\dot a}$.
+\end{theorem}
+\begin{proof}
+The Corollary holds in the twisted theory. Theorem~\ref{thm:alln} (steps 1, 2, 5) carries it to the physical theory on classes, with covariant letters. The letter map is exact (Section~\ref{sec:s2}): $\hat B_n=\lambda_0^n\,T[B_n]$, and the telescoping above turns $\lambda_0^nT[B_n]$ into $S_{X_0}M\cdots MS_{X_n}$.
+\end{proof}
+Checks (\texttt{qn\_closed.py}, exact):
+\begin{enumerate}
+\item[(i)] $M$ does not depend on the two letter scalings left free by the calibration;
+\item[(ii)] $n=1$: all 16 ordered pairs and all 16 outputs equal the manuscript densities of Theorem~\ref{thm:density}, in both gauges;
+\item[(iii)] $n=2$: all 64 words and all outputs equal the direct two-loop graphs (Proposition~\ref{prop:fan-direct});
+\item[(iv)] $n\le6$: the matrix product equals $\lambda_0^nT[B_n]$ for all words when $n\le4$, and for all words with at least $n$ antifield letters when $n=5,6$.
+\end{enumerate}
+
+\paragraph{Consequences.}
+\begin{itemize}
+\item At derivative order $0$, the coefficient of $\epsilon(b,c)^n\,E(p_1)E'(p_2)$ is $(-1)^n\big(S_{X_0}M\cdots MS_{X_n}\big)_{EE'}\big/\big(n!\,n!\,(n+1)!\big)$, since $\operatorname{vol}R_n=1/(n!\,n!\,(n+1)!)$.
+\item The number of words with $Q_n\neq0$ is $\binom{n+3}3=10,20,35,56,84,120$ for $n=1,\dots,6$. A word needs at least $n$ letters among $\Fk,\Psi$.
+\item Each $S_X$ is of order $g$, except the $\bar y$ entry of $S_\Psi$. So $Q_n$ is homogeneous of degree $n+1$ in $(g,\bar y)$, times $N^n$.
+\item \textbf{Closure.} $\hat s=Q_0+\hbar Q_1+\hbar^2Q_2+\cdots$ with these $Q_n$ satisfies $\hat s^2=0$ order by order, $\{Q_0,Q_n\}+\sum_{k=1}^{n-1}Q_kQ_{n-k}=0$. The fan formula satisfies it (Stage~15, checked through order $\hbar^5$). The letter map is a rescaling of the letters and of $\hbar$ ($\hbar\to\lambda_0\hbar$), so it preserves the relation exactly.
+\item \textbf{Gauges.} This is $Q_n$ in the split gauge, i.e.\ in the twisted theory. In the standard gauge $Q_n^{\rm std}=\Phi\,Q_n\,\Phi^{-1}$ has the same classes, and its $n+1\to2$ part is the same formula (step~1 of Theorem~\ref{thm:alln}).
+\end{itemize}
+
+\paragraph{Three loops.} $\big(S_{X_0}MS_{X_1}MS_{X_2}MS_{X_3}\big)_{EE'}$ on all 35 non-zero words (\texttt{qn\_closed.json}):
+\input{qn_n3_table.tex}

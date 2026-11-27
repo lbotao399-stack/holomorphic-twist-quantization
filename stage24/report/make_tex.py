@@ -293,6 +293,30 @@ if fpa.exists():
 else:
     (REP / "fanpaths_table.tex").write_text("")
 
+# ---------------------------------------------------------------- qn_n3_table.tex, n5_summary.tex
+qnj = ROOT / "stage24" / "qn_closed.json"
+if qnj.exists():
+    qn = json.load(open(qnj))
+    T = [r"\begin{longtable}{>{$}l<{$}p{12.4cm}}\toprule \text{word} & $(S M S M S M S)_{EE'}$\\\midrule\endhead"]
+    for w, ent in qn["Bhat_3 (all non-zero words)"].items():
+        nm = r"\,".join(NAME[x] for x in w.split())
+        vv = ",\\quad ".join(f"${NAME[k.split()[0]]}\\,{NAME[k.split()[1]]}$: ${sp.latex(sp.sympify(v, locals={'I': sp.I, 'g': g, 'ybar': sp.Symbol('ybar')}))}$" for k, v in ent.items())
+        T.append(f"{nm} & {vv}\\\\")
+    T.append(r"\bottomrule\end{longtable}")
+    (REP / "qn_n3_table.tex").write_text("\n".join(T))
+else:
+    (REP / "qn_n3_table.tex").write_text("")
+n5 = [json.load(open(f)) for f in sorted((ROOT / "stage24" / "out").glob("fan_wick_n5_*.json"))]
+if n5:
+    ok_same = all(x["same C for all 11 positions"] for x in n5)
+    ok_b = all(x["C equals B_5 (coefficient +1)"] for x in n5)
+    nz = sum(1 for x in n5 if x["C"])
+    (REP / "n5_summary.tex").write_text(
+        f"{len(n5)} words ({nz} with $B_5\\neq0$, {len(n5) - nz} with $B_5=0$), all eleven positions of the heat kernel: "
+        f"the same $C$ for every position ({'all' if ok_same else 'NOT all'}) and $C=B_5$ ({'all' if ok_b else 'NOT all'}).")
+else:
+    (REP / "n5_summary.tex").write_text("(not run).")
+
 # ---------------------------------------------------------------- gauge_table.tex
 def letters_of(key):
     out = []

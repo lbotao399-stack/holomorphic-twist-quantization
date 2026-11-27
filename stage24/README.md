@@ -122,6 +122,12 @@ Its counterterm, tied to that of the linear part by BRST and to the renormalized
 - **Two loops** (`fan_paths.py`, `fan_paths_analyze.py` -> `fan_paths.json`): a formal weight on every piece of every line of the fan; on projected holomorphic legs $W_c/N_c$ contains no weight for 8 words (6 non-zero, 2 zero) and all 5 marked edges, and equals the direct constant. So the two-loop fan integrand is the twisted one at every point of both paths, pointwise.
 - **All $n$**: Theorem thm:alln with a step-by-step proof in the diagram language (pieces removed by the $t$-path and by the $t'$-path), each step marked proved or checked. Open: the letter structure $B_n$ for $n\ge5$ (iterated-chain argument, checked $n\le4$); the component hypotheses of step 2 are verified, not derived.
 
+## 2f. $B_n$ for every $n$, and the closed formula for all $Q_n$ (report §8.3, §8.5)
+
+- **Proof of the letter structure.** Twisted theory in one-field form $\Phi\in\Omega^{0,*}\otimes\mathfrak L$ with derivative-free cubic tensor $\mu$; every amplitude factorizes as (letter tensor contracted with $\langle,\rangle^{-1}$ on every line) $\times$ (scalar form integral), the letter tensor independent of the marked line (Lemma lem:factorization). For the fan the letter tensor is $N^nB_n$, by induction on $n$ (cut the last chain line; the new step is even, so the sign rule is the same at every $n$; Proposition prop:Bn). With Stage 16 (only fans; flat measure on $R_n$) this proves the twisted $Q_n$ for every $n$.
+- **Five loops by exact Wick contraction** (`fan_wick_n5.py`, holomorphic engine of Stage 16): all eleven heat-kernel positions, one constant, equal to $B_5$, on all words with at least five antifield letters plus zero controls (`out/fan_wick_n5_*.json`).
+- **Closed formula** (`qn_closed.py` -> `qn_closed.json`): in the manuscript letters $(c,\mathfrak f,\bar\phi,\Psi)$, $Q_n=(N/16\pi^2)^n\sum(S_{X_0}MS_{X_1}M\cdots MS_{X_n})_{EE'}\int_{R_n}(\epsilon D_+\otimes D_+)^nE(\zeta)E'(\zeta')$, with $S_X$ the tree-level $Q_0$ on letters and one one-loop pairing $M$ ($M_{c\mathfrak f}=-i$, $M_{\bar\phi\Psi}=-\sqrt2i/2$, antisymmetric). Checked: $M$ scaling independent; $n=1$ all densities (both gauges); $n=2$ all direct two-loop graphs; $n\le6$ equal to the mapped Stage 15/16 chain. Non-zero words $\binom{n+3}3$. Closure $\hat s^2=0$ carried from Stage 15 by the letter map.
+
 ## 3. What will remain open after this plan
 
 - The $s_0$-exact part of $s_2^{\rm std}$ (needs $u_2$, two-loop path graphs).
