@@ -97,7 +97,10 @@ Letters: $c$; $\mathfrak f=\lambda_-^\ddagger+\frac i2(\dots)V$ (the 0-form of $
   - `s2_compute.py`: per-loop factor $\lambda_0=-\sqrt2 i/2$, identity on derivatives; $Q_2$ is independent of the two scalings the data leave free.
 - **Result.** $Q_2$ is nonzero on 20 of the 64 three-letter words (coefficients $g^3$ and $g^2\bar y$), tabulated in physical covariant letters (`s2_results.json`).
 - **Choices.** The letter-preserving part ($2\to2$ at two loops) changes by $[Q_1^{(0)},\psi'_{(0)}]$ and vanishes in the split gauge with the adapted scheme; the letter-raising parts are choices too.
-- **Not done here.** Direct two-loop graphs in the manuscript engine; the split-gauge original-action numerators were checked in Stage 17 with the old engine.
+- **Direct two-loop graphs** (`q2_fan.py`, `run_q2_fan.py`, `q2_fan_analyze.py` -> `q2_fan.json`; report Proposition prop:fan-direct). The two-loop fan of the manuscript action at numerical momenta, every field on every line, all cubic vertices, planar colour:
+  - for all 64 words, all 5 positions of the heat kernel, 2 momentum configurations, and both $G_{\rm split}$ and $\Pi G_0\Pi$: $W_c=C\,N_c$ with $N_c$ the holomorphic fan numerator and one constant $C$;
+  - $C=24\,[Q_2]_{\epsilon(b,c)^2}=[Q_2]/\mathrm{vol}\,R_2$ for the calibrated $Q_2$, on all 20 non-zero and 44 zero words;
+  - normalization: the same program at one loop gives $C=2D=D/\mathrm{vol}\,R_1$ on all 16 pairs (both gauges), so the unit per loop is 1 and nothing is fitted at two loops.
 
 **Output normalization fix (2026-11-26).** Projected outputs are coefficients of $\iota$-columns, and the $\beta$ column is $\Psi/3$. Every density and closed-trace entry with $\Psi$ in the output was reported 3 times too large before this fix. Corrected in `q1_analyze.py` (`OUT_NORM`); all tables were regenerated.
 

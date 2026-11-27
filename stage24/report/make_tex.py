@@ -186,6 +186,12 @@ G.append(r"\bottomrule\end{tabular}\end{center}")
 (REP / "gauge_table.tex").write_text("\n".join(G))
 
 # ---------------------------------------------------------------- summary.tex
+q2f = ROOT / "stage24" / "q2_fan.json"
+q2_direct = ""
+if q2f.exists():
+    q2j = json.load(open(q2f))
+    ok2 = q2j["all words: one constant, and equal to the calibrated Q_2"] and q2j["n = 1: W_c/N_c = D / vol R_1 = 2 D on all 16 pairs (D of both gauges, q1_density.json)"]
+    q2_direct = (r" The direct two-loop graphs of the manuscript action confirm it (Proposition~\ref{prop:fan-direct}): on all 64 words, for every position of the heat kernel, the numerator is that of the holomorphic fan times exactly the coefficient of $Q_2$ (" + ("checked" if ok2 else "FAILED") + ").")
 S = [r"\begin{itemize}"]
 S.append(r"\item \textbf{Graphs.} The class of $Q_1$ on two letters comes from the triangles (operator, two cubic vertices, marked heat-kernel edge on one of the three edges). Computed from the original component action with every field on every line, in the standard and the split gauge, for all pairs of $c,\Fk,\bar\phi,\Psi$: %d closed-trace patterns (total derivative order $\le2$, order 3 for $\bar\phi\Psi$) and %d two-site density patterns (16 ordered pairs, order $\le1$)." % (summ["patterns"], sum(len(e["GS"]["patterns"]) for e in json.load(open(ROOT / "stage24" / "q1_density.json"))["pairs"].values())))
 S.append(r"\item \textbf{Two-site density} (Theorem~\ref{thm:density}, Table~\ref{tab:D}): $Q_1$ on adjacent letters $X(z_1)Y(z_2)$ of any single-trace word is $\frac{N}{16\pi^2}\sum\hat D\,2\!\int_{\alpha+\beta\le1}\epsilon^{\dot a\dot b}D_{+\dot a}E(\zeta)D_{+\dot b}E'(\zeta')$, all derivative orders, all 16 ordered pairs, planar and exact per face, the same in both gauges.")
@@ -196,7 +202,7 @@ S.append(r"\item \textbf{Degree.} Order $\hbar g^2$; $2\to2$ letters; dimension 
 S.append(r"\item \textbf{Change of gauge} (Theorem~\ref{thm:gauge}): $s_1^{G_0}-s_1^{G_{\rm split}}=Q_{\rm lin}U_1$ with the explicit local $U_1=h^{(2)}\Delta$; all $\log\frac32$ of the standard gauge sit in $U_1$ (%s, %d patterns). The class is the same in both gauges (%s)." %
          ("checked" if summ["transport identities hold"] else "FAILED", summ["patterns with transport data"], "checked" if summ["class G0 == GS for all"] else "FAILED"))
 S.append(r"\item \textbf{What is fixed} (Theorem~\ref{thm:fixed}): every redefinition (operators, fields, couplings, gauge, normal ordering of products) changes $Q_1$ by $[Q_0,\psi']+\delta g\,\partial_gQ_0+\dots$. On BPS letters $\Delta-j_3=\#$letters$+\frac12\#$derivatives, and local maps only remove derivatives, so no redefinition lowers the number of letters. Hence the letter-preserving part of $Q_1$, the two-site density of Table~\ref{tab:D}, is fixed; this includes the Konishi coefficient and the $\bar y$ entries. The $1\to2$ part, the letter-raising parts, the raw terms and the product $\mu_1$ (a Hochschild coboundary) are choices.")
-S.append(r"\item \textbf{Two loops} (Section~\ref{sec:s2}): the two-loop fan $Q_2^{(-1)}$ (3 letters $\to$ 2) is fixed by every redefinition and every change of gauge, so it is the same in the standard and the split gauge; in the manuscript normalization it is nonzero on 20 three-letter words (coefficients $g^3$, $g^2\bar y$). The letter-preserving and letter-raising parts of $s_2$ are choices.")
+S.append(r"\item \textbf{Two loops} (Section~\ref{sec:s2}): the two-loop fan $Q_2^{(-1)}$ (3 letters $\to$ 2) is fixed by every redefinition and every change of gauge, so it is the same in the standard and the split gauge; in the manuscript normalization it is nonzero on 20 three-letter words (coefficients $g^3$, $g^2\bar y$). The letter-preserving and letter-raising parts of $s_2$ are choices." + q2_direct)
 S.append(r"\item \textbf{All orders in $g$} (Proposition~\ref{prop:allg}): in the split gauge $V_{+\dot a}$ never propagates (checked in these conventions), so $D_{+\dot a}$ acts as $\partial_{+\dot a}$ and the covariant formula is complete.")
 S.append(r"\end{itemize}")
 (REP / "summary.tex").write_text("\n".join(S))

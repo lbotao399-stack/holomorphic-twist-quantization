@@ -29,7 +29,7 @@ R_n=\Big\{(\alpha,\beta)\in\Delta^n\times\Delta^n:\ \tfrac{\alpha_0}{\beta_0}\ge
 \]
 and the letter structure is $B_n=(sX_0)\{\,,\}(sX_1)\cdots(sX_n)$. These were stated in that project's letter normalization. One map relates its letters to ours:
 \begin{itemize}
-\item letter scalings $c\to-\tfrac1g$, $\Fk\to-\sqrt2g\,s_\Psi s_{\bar\phi}$, $\lambda\to-\sqrt2 i\,\bar y\,s_{\bar\phi}^2/s_\Psi$;
+\item letter scalings $X_{\rm ours}=s_X X_{15}$ with $s_c=-\tfrac1g$, $s_\Fk=-\sqrt2g\,s_\Psi s_{\bar\phi}$ ($s_{\bar\phi},s_\Psi$ free), and $\lambda=-\sqrt2 i\,\bar y\,s_{\bar\phi}^2/s_\Psi$;
 \item the identity on holomorphic derivatives;
 \item one factor $\lambda_0=-\tfrac{\sqrt2i}2$ per loop.
 \end{itemize}
@@ -43,16 +43,36 @@ The per-loop factor follows from multiplicativity. A graph with $V$ vertices and
 \end{itemize}
 The two scalings $s_{\bar\phi},s_\Psi$ left free by the data are a symmetry: $Q_2$ is the same for two different choices (checked). $\{Q_0,Q_2\}+Q_1^2=0$ holds for the formula (Stage~15, checked through order $\hbar^5$) and is carried over exactly by the map.
 
-\paragraph{Graphs of the original theory.}
+\paragraph{Direct two-loop graphs of the manuscript action.}
+The calibration above uses the fan theorem. The two-loop graphs themselves were also computed, with the same action, free matrices, letters and external projection as the one-loop computation (\texttt{q2\_fan.py}). The graph is the operator $\tr(X_0X_1X_2\bar\phi)$ ($\bar\phi$ a spectator), spokes $k_0,k_1,k_2$ from the letters to the cubic vertices $v_0,v_1,v_2$, chain edges $r_1,r_2$, and free legs $p_1$ at $v_0$ and $p_2$ at $v_2$. Every field runs on every line, all cubic vertices are kept ($g,y,\bar y$), and the colour is planar with one face per loop. One edge carries the physical BV Laplacian, the other four the propagator $-\tfrac12[d_G,\Delta]_+$. The momenta are numerical, so each numerator $W_c$ is a number for each output pair. Put $r_0=-p_1$ and $\epsilon(u,v)=u_{+\dot1}v_{+\dot2}-u_{+\dot2}v_{+\dot1}$, and let
+\[
+N_{k_m}=\prod_{j\ne m}\epsilon(k_j,r_j),\qquad N_{r_m}=\epsilon(k_{m-1},k_m)\prod_{j\ne m-1,m}\epsilon(k_j,r_j)
+\]
+be the numerators of the holomorphic fan (Stage~16).
+\begin{proposition}[the two-loop fan from the manuscript action]\label{prop:fan-direct}
+For all 64 words of the letters $c,\Fk,\bar\phi,\Psi$, the following holds in the split gauge $G_{\rm split}$ and with only the cohomology components on the lines ($\Pi G_0\Pi$), for all five positions of the heat kernel and two momentum configurations off the cone:
+\[
+W_c=C(X_0X_1X_2\to EE')\,N_c ,
+\]
+with one constant $C$ for each word and output (sign of the odd source as in Section~2), and
+\[
+C=\frac{1}{\operatorname{vol}R_2}\,\big[Q_2(X_0X_1X_2)\big]_{EE'\,\epsilon(b,c)^2}=24\,\big[Q_2(X_0X_1X_2)\big]_{EE'\,\epsilon(b,c)^2}
+\]
+for the $Q_2$ of the table below: 20 non-zero words and 44 zero words, all equal. At one loop the same program gives $C=D/\operatorname{vol}R_1=2D$ on all 16 pairs, with $D$ the density of Theorem~\ref{thm:density} in either gauge.
+\end{proposition}
+The flat-measure lemma (Stage~16, Lemma~2) turns the numerators $C\,N_c$, summed over $c$, into $C\,\epsilon(b,c)^n$ times the flat integral over $R_n$, with one constant per loop. The one-loop line fixes that constant to $1$ in the present normalization, so the two-loop line is the statement that the graphs give exactly the calibrated $Q_2$, with no fitted number. Two more consequences:
 \begin{itemize}
-\item In the split gauge the two-loop fan of the original action has the numerator of the holomorphic fan for every position of the heat kernel. This was checked for all 64 words of closed letters and 192 words with a gaugino or gauge-field letter, and the coefficient is $\propto B_2$ on 13 words (Stage~17).
-\item The other two-loop topology, the kite, maps two letters to one and vanishes.
-\item In the standard gauge no two-loop graph is needed for the fan, by Theorem~\ref{thm:fan-fixed}.
+\item The split propagator and its cohomology part give the same numerators, so the acyclic part $q^2h$ of $G_{\rm split}$ drops out of the fan graph by graph (as in Stage~17 for the old engine).
+\item The other two-loop topology, the kite, maps two letters to one and vanishes (Stage~16).
 \end{itemize}
+In the standard gauge no two-loop graph is needed for the fan, by Theorem~\ref{thm:fan-fixed}.
 
 \paragraph{Result.}
 \[
-Q_2\big[X_0(z_0)X_1(z_1)X_2(z_2)\big]=\Big(\frac{N}{16\pi^2}\Big)^2\sum_{E,E'}\hat B_{2}\int_{R_2}d^2\alpha\,d^2\beta\ \big(\epsilon^{\dot a\dot b}D_{+\dot a}\otimes D_{+\dot b}\big)^2\,E(\zeta)\,E'(\zeta'),\qquad \zeta=\textstyle\sum\alpha_jz_j,\ \zeta'=\sum\beta_jz_j .
+Q_2\big[X_0(z_0)X_1(z_1)X_2(z_2)\big]=\Big(\frac{N}{16\pi^2}\Big)^2\sum_{E,E'}\hat B_{2}\int_{R_2}d^2\alpha\,d^2\beta\ \big(\epsilon^{\dot a\dot b}D_{+\dot a}\otimes D_{+\dot b}\big)^2\,E(\zeta)\,E'(\zeta'),
+\]
+\[
+\zeta=\textstyle\sum_j\alpha_jz_j,\qquad \zeta'=\sum_j\beta_jz_j,\qquad \hat B_2=\lambda_0^2\times(B_2\text{ in the manuscript letters}).
 \]
 It is nonzero on exactly 20 of the 64 three-letter words, with coefficients $g^3$ (three cubic vertices) or $g^2\bar y$. At derivative order 0, in covariant letters and units $(N/16\pi^2)^2$:
 

@@ -92,22 +92,29 @@ In the standard gauge the gauge-field legs propagate and the three-background bo
 \item \textbf{Computed directly from the original action, both gauges}, every field on every line, all cubic vertices with $g,y,\bar y$ kept:
   \begin{itemize}
   \item two-site densities (Theorem~\ref{thm:density}) for all 16 ordered pairs of $c,\Fk,\bar\phi,\Psi$, derivative patterns of total order $\le1$ (80 patterns), with the inner face index resolved;
-  \item closed two-letter traces for all pairs and all derivative patterns of total order $\le2$, and order $3$ for $\bar\phi\Psi$: raw output with every external field, the class, per-edge cells, and the exact gauge-change primitive $U_1$ for every pattern.
+  \item closed two-letter traces for all pairs and all derivative patterns of total order $\le2$, and order $3$ for $\bar\phi\Psi$: raw output with every external field, the class, per-edge cells, and the exact gauge-change primitive $U_1$ for every pattern;
+  \item the two-loop fan on all 64 three-letter words, all five positions of the heat kernel, in the split gauge and with $\Pi G_0\Pi$ (Proposition~\ref{prop:fan-direct}).
   \end{itemize}\input{scope_extra.tex}
 \item \textbf{Proved, not computed}: the closed formula at all derivative orders (flat measure on the Kirchhoff cell, Stage~16 / arXiv:2611.24160) and all orders in $g$ in the split gauge (Proposition~\ref{prop:allg}).
-\item \textbf{Not computed}: standard-gauge quartic bubbles, one-body graphs and three-background boxes (they change only $s_0$-exact terms); the one-loop renormalization map of the operators themselves ($\log L$ coefficients, i.e.\ the one-loop dilatation, and finite parts); direct two-loop graphs in the manuscript engine (the fan is obtained from the calibrated fan theorem, Section~\ref{sec:s2}); the letter-preserving part of $s_2$ in the standard gauge.
+\item \textbf{Not computed}: standard-gauge quartic bubbles, one-body graphs and three-background boxes (they change only $s_0$-exact terms); the one-loop renormalization map of the operators themselves ($\log L$ coefficients, i.e.\ the one-loop dilatation, and finite parts); the letter-preserving part of $s_2$ in the standard gauge.
 \item \textbf{Colour}: reference $\mathfrak{gl}(2)$ channel; matter in the adjoint. For matter in a representation $\mathcal R$ the matter-bilinear pairs carry $\tr_{\mathcal R}(t_At_B)$ (Stage~23).
 \end{itemize}
 
 \section{Reproduction}
 From the repository root:
 \begin{verbatim}
-python3 stage24/run_all.py 2 12          # closed traces, 150 patterns, both gauges (2 h on 12 cores)
+python3 stage24/run_all.py 2 12          # closed traces, 150 patterns (2 h)
 python3 stage24/run_all.py 3 2 g-be      # order 3 for the Konishi pair
-python3 stage24/run_density.py 1 12 all  # two-site densities, 16 ordered pairs, 80 patterns
-python3 stage24/q1_density_analyze.py    # planarity, gauges, formula, physical form
+python3 stage24/run_density.py 1 12 all  # densities, 80 patterns
+python3 stage24/q1_density_analyze.py    # planarity, gauges, formula
 python3 stage24/q1_transport.py stage24/out/q1_*.json
 python3 stage24/q1_formula.py            # closed formula vs every pattern
 python3 stage24/q1_tables.py             # tables and summary
+python3 stage24/s2_q0_letters.py         # Q_0 on the letters
+python3 stage24/s2_calibrate.py          # letter map, fan theorem
+python3 stage24/s2_compute.py            # Q_2 on all 64 words
+python3 stage24/run_q2_fan.py 1          # one-loop fan, 16 pairs
+python3 stage24/run_q2_fan.py            # two-loop fan, 64 words (45 min)
+python3 stage24/q2_fan_analyze.py        # graphs vs calibrated Q_2
 cd stage24/report && python3 make_tex.py && pdflatex q1_report.tex
 \end{verbatim}
