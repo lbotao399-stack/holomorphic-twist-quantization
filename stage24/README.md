@@ -84,6 +84,10 @@ Engine note: `q1_pairs.py` guards a SymPy bug (`nsimplify(97/4320)` returns a pr
 
 Letters: $c$; $\mathfrak f=\lambda_-^\ddagger+\frac i2(\dots)V$ (the 0-form of $B$; *not* $\lambda_-$, which is the $(0,2)$-form of $A$); $\bar\phi$; $\Psi=\psi_++i\sqrt2\bar F^\ddagger$.
 
+## 2b. What is fixed in $Q_1$, and what redefinitions can change
+
+`redef_freedom.py`, report §7. On BPS letters $\Delta-j_3=\#$letters$+\frac12\#$derivatives; a local redefinition (any scheme, gauge, field or coupling renormalization, normal ordering of products) has a polynomial kernel, so it only removes derivatives and never lowers the number of letters (enumeration: no letter-lowering map from $\le4$ letters). Since $Q_0$ raises the letter number by one, $Q_1\mapsto Q_1+[Q_0,\psi']+\delta g\,\partial_gQ_0+\dots$ changes only letter-raising parts. **Fixed:** the letter-preserving part of $Q_1$, i.e. the two-site density (all 16 constants and all derivative orders; Konishi coefficient and $\bar y$ entries included). **Free:** the $1\to2$ part (removable by field rescalings, $\delta g$, $\delta\bar y$), the parts raising the letter number by $\ge2$, all raw non-cohomological terms, and the one-loop product $\mu_1$ (a Hochschild coboundary, $HH^2=0$ for the free algebra of letters). The letter-preserving derivation defect of $Q_1$ (a one-loop bracket of adjacent letters) is the density, for every choice of product.
+
 ## 3. What will remain open after this plan
 
 - The $s_0$-exact part of $s_2^{\rm std}$ (needs $u_2$, two-loop path graphs).

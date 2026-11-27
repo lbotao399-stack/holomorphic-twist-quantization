@@ -1,0 +1,91 @@
+This section answers: by which redefinitions can $Q_1$ and the multiplication of local operators be changed, and which part of $Q_1$ is fixed. Everything is stated on the BPS letters $c,\bar\phi,\Psi,\Fk$ with holomorphic derivatives (the free cohomology); on the raw, non-cohomological components every coefficient can be changed.
+
+\subsection{The redefinitions}
+At one loop the following can be chosen freely, and each acts on the pair $(\hat s,\mu)$ of quantum differential and product of local operators:
+\begin{enumerate}
+\item \textbf{operator redefinitions} (finite operator mixing, the choice of $\psi$ in $O(\varepsilon)$, Stückelberg--Petermann): $O\mapsto O+\hbar\psi'(O)$ with $\psi'$ local, of degree $0$;
+\item \textbf{field redefinitions and finite action counterterms} ($F\mapsto F+\hbar s\phi$): they act on operators as a $\psi'$ of the same kind;
+\item \textbf{coupling redefinitions} $g\mapsto g+\hbar\,\delta g$, $\bar y\mapsto\bar y+\hbar\,\delta\bar y$, and the \textbf{outer direction} (relative rescaling of $Q$ and $\bar Q$);
+\item \textbf{the change of gauge}: Theorem~\ref{thm:gauge} shows it is a $\psi'=U_1$;
+\item \textbf{a change of the product} (normal ordering, contact terms of coincident products): $\mu\mapsto\mu+\hbar\mu'$.
+\end{enumerate}
+Their effect at order $\hbar$:
+\[
+Q_1\ \mapsto\ Q_1+[Q_0,\psi']+\delta g\,\partial_gQ_0+\delta\bar y\,\partial_{\bar y}Q_0,\qquad
+\mu_1(A,B)\ \mapsto\ \mu_1(A,B)+\psi'(AB)-\psi'(A)\,B-A\,\psi'(B)\ (+\mu').
+\]
+
+\subsection{The letter grading}
+\begin{lemma}[letters are counted by $\Delta-j_3$]\label{lem:grading}
+On every BPS letter $\Delta-j_3=1$: $c$ $(\tfrac12+\tfrac12)$, $\bar\phi$ $(1-0)$, $\Psi$ $(\tfrac32-\tfrac12)$, $\Fk$ $(2-1)$; each $D_{+\dot a}$ adds $\tfrac12$. Hence on a word
+\[
+\Delta-j_3=\#\text{letters}+\tfrac12\,\#\text{derivatives}.
+\]
+\end{lemma}
+\begin{proposition}[local redefinitions never lower the number of letters]\label{prop:filtration}
+Let $\psi'$ be local, Lorentz covariant, of canonical dimension $0$ (any counterterm or redefinition of a massless theory with dimensionless couplings, in any gauge and scheme), with $y,\bar y$ treated as flavour spurions. On plane waves its kernel is a polynomial, $\epsilon(q_i,q_j)$-valued by the dotted $SU(2)$, so it removes an even number $2r\ge0$ of derivatives; by Lemma~\ref{lem:grading} it then raises the number of letters by exactly $r$:
+\[
+\psi'=\sum_{r\ge0}\psi'_{(r)},\qquad \psi'_{(r)}:\ k\text{ letters}\to k+r\text{ letters},\ 2r\text{ derivatives removed}.
+\]
+\end{proposition}
+No assumption on $U(1)_R$ or on the twisted $\mathbb Z$-grading is used; both can be anomalous. The exhaustive enumeration (\texttt{redef\_freedom.py}) finds no letter-lowering map from $k\le4$ letters, and 44 letter-preserving channels $2\to2$ at the level of letter types (for example $c\,\Psi\to\Psi\,c$, $c\,\Psi\to\bar y\,\bar\phi\bar\phi$, $c\,\Fk\to\bar\phi\,\Psi$).
+
+The same grading applies to the differential. $Q$ carries $\Delta-j_3=1$, so
+\[
+Q_0:\ +1\text{ letter (the classical action: } c\to c^2,\ \bar\phi\to[c,\bar\phi],\ \Psi\to[c,\Psi]+\bar y\,\bar\phi\bar\phi,\ \Fk\to[c,\Fk]+[\bar\phi,\Psi]),
+\]
+\[
+Q_1=Q_1^{(0)}+Q_1^{(1)}+\cdots,\qquad Q_1^{(0)}=\text{the two-site density (letter preserving, }+2\text{ derivatives)},\quad Q_1^{(1)}:\ +1\text{ letter},\ \dots
+\]
+A one-body term $X\mapsto X$ with two extra derivatives would need $\epsilon(q,q)=0$, so $Q_1^{(0)}$ is exactly the two-site density of Theorem~\ref{thm:density}.
+
+\subsection{What is fixed}
+\begin{theorem}[invariance of the two-site density]\label{thm:fixed}
+Under every redefinition of the list above, the letter-preserving part $Q_1^{(0)}$ of $Q_1$ is unchanged. This part is the two-site density: all constants $\hat D^{XY}_{EE'}$ of Table~\ref{tab:D}, with the closed formula for all derivative orders.
+\end{theorem}
+\begin{proof}
+$Q_0$ raises the letter number by $1$ and $\psi'_{(r)}$ by $r\ge0$, so $[Q_0,\psi']$ raises it by at least $1$. $\partial_gQ_0$ and $\partial_{\bar y}Q_0$ raise it by $1$, and so does the outer direction (a multiple of $Q_0$). None has a letter-preserving component.
+\end{proof}
+Consequences:
+\begin{itemize}
+\item The equality of the densities in the standard and the split gauge (Theorem~\ref{thm:density}) is an instance.
+\item The Konishi coefficient $Q_1(\bar\phi_I\psi_+^I)=\frac{i\sqrt2g^2}{16\pi^2}\tr_{\mathcal R}(\bar\lambda_{\dot a}\bar\lambda^{\dot a})$ is universal; this is the scheme independence of the Konishi anomaly.
+\item The superpotential entries ($\Fk\Psi,\Psi\Fk\to\bar y\,\bar\phi\bar\phi$, $\Psi\Psi\to\bar y\,(c\bar\phi-\bar\phi c)$) are equally fixed.
+\end{itemize}
+The only remaining convention is the classical normalization of the letters at order $\hbar^0$, which is fixed up to the rescalings that preserve the form of $Q_0$ ($c$ fixed by $Q_0c=c^2$; $\Fk\propto\bar\phi\Psi$ and $\bar y\propto\Psi/\bar\phi^2$ fixed by $Q_0$).
+
+\subsection{What can be changed}
+\begin{itemize}
+\item \textbf{The $1\to2$ part $Q_1^{(1)}$} (one-loop corrections to the classical action of $Q$ on a letter). Rescalings $X\mapsto(1+\hbar a_X)X$ give
+\[
+[Q_0,N_a]:\ c\to-a_c\,c^2,\ \ \bar\phi\to-a_c[c,\bar\phi],\ \ \Psi\to-a_c[c,\Psi]+(a_\Psi-2a_{\bar\phi})\,\bar y\,\bar\phi\bar\phi,\ \ \Fk\to-a_c[c,\Fk]+(a_\Fk-a_{\bar\phi}-a_\Psi)[\bar\phi,\Psi],
+\]
+and $\delta\bar y$ shifts the $\bar y\,\bar\phi\bar\phi$ term. A gauge-covariant $Q_1^{(1)}$ (one common coefficient on the gauge rotations, enforced by BRST invariance) can therefore be removed completely. Its coefficients are scheme data, like the one-body constants $c_\xi,c_\eta$ of the $\mathcal N=4$ engine.
+\item \textbf{The parts raising the letter number by $\ge2$} change by $[Q_0,\psi'_{(r\ge1)}]$. Through $\psi'_{(0)}$ (pair mixing, normal ordering) the $2\to3$ part changes too.
+\item \textbf{Every raw, non-cohomological coefficient.} Examples are the $c\,V$ terms of $U_1$, the standard-gauge $\log\frac32$ and the Konishi representative shift $-\hbar\frac{i\sqrt2g^2}{32\pi^2}\tr_{\mathcal R}(V_{+\dot a}\bar\lambda^{\dot a})$.
+\end{itemize}
+
+\subsection{The multiplication}
+The product $\mu$ (planar concatenation of letters inside a trace, or the normal-ordered product of local operators) changes by Hochschild coboundaries of $\psi'$. The tensor algebra of letters is free, so $HH^2=0$: every associative one-loop deformation $\mu_1$ is such a coboundary and can be removed by a $\psi'$. The price is a change of the letter-raising parts of $Q_1$.
+
+What links $Q_1$ and $\mu$ is the derivation defect. The order-$\hbar$ part of the BD relation $\hat s(\mu(A,B))-\mu(\hat sA,B)-(-1)^{|A|}\mu(A,\hat sB)=\hbar\{A,B\}$ reads
+\[
+Q_1(AB)-Q_1(A)\,B-(-1)^{|A|}A\,Q_1(B)\ =\ \{A,B\}_1-[Q_0,\mu_1](A,B).
+\]
+The term $[Q_0,\mu_1]$ raises the letter number. So the letter-preserving derivation defect of $Q_1$ is the letter-preserving part of the one-loop bracket $\{A,B\}_1$. For the planar product it is the two-site density acting on the junction of $A$ and $B$, the same for every choice of product. In this sense $Q_1$ is a second-order operator whose bracket is fixed, while its first-order part is a choice.
+
+\subsection{Summary}
+\begin{center}
+\begin{tabular}{p{4.3cm}p{4.1cm}p{5.6cm}}
+\toprule
+part of $Q_1$ (on BPS letters) & status & changed by\\
+\midrule
+two-site density $2\to2$ (Table~\ref{tab:D}, all derivatives) & \textbf{fixed} & nothing (Theorem~\ref{thm:fixed})\\
+one-body $1\to1$ & absent & --- (no covariant kernel)\\
+$1\to2$ & free, removable & field rescalings, $\delta g$, $\delta\bar y$, outer direction\\
+$k\to k+r$, $r\ge1$ & free & $[Q_0,\psi'_{(r-1)}]$, normal ordering\\
+raw, non-cohomological & free & any $\psi'$, gauge ($U_1$)\\
+product $\mu_1$ & free (coboundary) & $\psi'$, contact terms; its letter-preserving bracket $=$ density\\
+\bottomrule
+\end{tabular}
+\end{center}
