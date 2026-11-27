@@ -79,8 +79,16 @@ Stage~17, \S3, in the manuscript conventions: a propagator ending on $V_{+\dot a
 The covariant field strength $f_{++}^A$ is not linear. Up to normalization, $f_{++}\propto\epsilon^{\dot a\dot b}\big(\partial_{+\dot a}V_{+\dot b}+g\,V_{+\dot a}V_{+\dot b}\big)$, so it has a two-field term. The letter $\Fk$ used in the computations is the free-cohomology letter: $\lambda_-^\ddagger$ plus the linear part of $f_{++}$ (the column of $\iota$ in the letter table). The quadratic term $g[V_{+\dot1},V_{+\dot2}]$ was not inserted. It contains only the holomorphic connection $V_{+\dot a}$:
 \begin{itemize}
 \item in the split gauge $V_{+\dot a}$ has no propagator. So the quadratic term enters only through spectator legs $V_{+\dot a}$, which is exactly the covariant completion of Proposition~\ref{prop:allg}, and it does not change any class;
-\item in the standard gauge it gives further graphs at the same order $g^2$, for example the bubble closing the two $V_{+\dot a}$ legs on one cubic vertex. Since classes are gauge independent they add only exact terms (not computed).
+\item in the standard gauge $V_{+\dot a}$ propagates, but every one-loop graph of order $g^2$ that contains the quadratic term vanishes identically, before the loop integral (\texttt{fpp\_bubble.py}). This covers the bubble closing the two $V_{+\dot a}$ legs on one cubic vertex, and the bubbles with one $V_{+\dot a}$ leg and the other letter on the vertex, for all four letters, both positions of the heat kernel and both colour orientations.
 \end{itemize}
+The reason is three facts, each checked in the manuscript conventions:
+\begin{enumerate}
+\item the heat kernel attaches $V_{+\dot a}$ only to $V^\ddagger$, and the only vertex with $V^\ddagger$ is the BRST vertex $g\,V^{\ddagger\mu}[V_\mu,c]$, whose gauge leg carries the same index $\mu$;
+\item the standard-gauge propagator between gauge fields is $\delta_{\mu\nu}$ (its mixing with $D$ and $B'$ through $q_\mu$ cannot reach the BRST vertex), and in the split gauge $V_{+\dot a}$ has no propagator;
+\item the $+$ components span a null plane, $\sum_\mu\sigma^\mu_{+\dot a}\sigma^\mu_{+\dot b}=0$.
+\end{enumerate}
+So any two $V_{+}$ legs, not only the antisymmetric combination in $f_{++}$, give zero. As a control, $V_0V_0$ in place of $[V_{+\dot1},V_{+\dot2}]$ gives a non-zero bubble in the standard gauge. The quadratic term therefore first enters at order $g^3$ (two cubic vertices; not computed). Those graphs either keep a $V_{+\dot a}$ leg, and $\pi(V_{+\dot a})=0$ (checked), or act on the letter $\Fk$ alone with the other letter a spectator. On classes, one letter to one letter vanishes, because the only $SU(2)$ invariant of one holomorphic momentum is $\epsilon(p,p)=0$; one letter to two letters raises the letter number, a choice by Theorem~\ref{thm:fixed}. Neither changes the two-site density.
+
 $f_{++}$ is renormalized like any composite operator. Gauge covariance (BRST/Slavnov--Taylor) ties the counterterm of the $g[V,V]$ part to that of the linear part, with the renormalized coupling. This theory has $\beta\neq0$, so $g$ itself is renormalized; in a background-field gauge $gF$ would not be. All these counterterms are redefinitions of Section~\ref{sec:freedom}: a rescaling of $\Fk$, mixing with BRST-exact and equation-of-motion operators, $\delta g$. They raise the number of letters or vanish on classes, so they do not change the two-site density (Theorem~\ref{thm:fixed}) or the two-loop fan (Theorem~\ref{thm:fan-fixed}). In the grading of Lemma~\ref{lem:grading}, $f_{++}$ is one letter ($\Delta-j_3=1$); the connection $V_{+\dot a}$ is not a letter ($\Delta-j_3=\tfrac12$).
 \end{remark}
 
@@ -93,6 +101,7 @@ In the standard gauge the gauge-field legs propagate and the three-background bo
   \begin{itemize}
   \item two-site densities (Theorem~\ref{thm:density}) for all 16 ordered pairs of $c,\Fk,\bar\phi,\Psi$, derivative patterns of total order $\le1$ (80 patterns), with the inner face index resolved;
   \item closed two-letter traces for all pairs and all derivative patterns of total order $\le2$, and order $3$ for $\bar\phi\Psi$: raw output with every external field, the class, per-edge cells, and the exact gauge-change primitive $U_1$ for every pattern;
+  \item every order-$g^2$ one-loop graph containing the quadratic term $g[V_{+\dot1},V_{+\dot2}]$ of $f_{++}$: identically zero in both gauges (Remark~\ref{rem:fpp});
   \item the two-loop fan on all 64 three-letter words, all five positions of the heat kernel, in the split gauge and with $\Pi G_0\Pi$ (Proposition~\ref{prop:fan-direct}).
   \end{itemize}\input{scope_extra.tex}
 \item \textbf{Proved, not computed}: the closed formula at all derivative orders (flat measure on the Kirchhoff cell, Stage~16 / arXiv:2611.24160) and all orders in $g$ in the split gauge (Proposition~\ref{prop:allg}).
@@ -116,5 +125,6 @@ python3 stage24/s2_compute.py            # Q_2 on all 64 words
 python3 stage24/run_q2_fan.py 1          # one-loop fan, 16 pairs
 python3 stage24/run_q2_fan.py            # two-loop fan, 64 words (45 min)
 python3 stage24/q2_fan_analyze.py        # graphs vs calibrated Q_2
+python3 stage24/fpp_bubble.py            # order-g^2 graphs of g[V+1,V+2]
 cd stage24/report && python3 make_tex.py && pdflatex q1_report.tex
 \end{verbatim}

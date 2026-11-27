@@ -106,7 +106,7 @@ Letters: $c$; $\mathfrak f=\lambda_-^\ddagger+\frac i2(\dots)V$ (the 0-form of $
 
 **$f_{++}$ (report, Remark in §6).** The letter $\mathfrak f$ is the linear part of $f_{++}$ (plus $\lambda_-^\ddagger$). The term $g[V_{+\dot1},V_{+\dot2}]$ involves only $V_{+\dot a}$:
 - it is pure covariant completion in the split gauge;
-- in the standard gauge it adds exact terms only.
+- in the standard gauge every order-$g^2$ one-loop graph containing it vanishes identically (`fpp_bubble.py` -> `fpp_bubble.json`): the bubble on the two $V_+$ legs and the bubbles with one $V_+$ leg and the other letter, all four letters, both heat-kernel positions, both gauges. Reason: the heat kernel ties $V_+$ to the BRST vertex $gV^{\ddagger\mu}[V_\mu,c]$, the gauge propagator is $\delta_{\mu\nu}$, and $\sum_\mu\sigma^\mu_{+\dot a}\sigma^\mu_{+\dot b}=0$. Control: $V_0V_0$ gives a non-zero bubble. It first enters at $g^3$, where it keeps a $V_+$ leg ($\pi(V_+)=0$) or acts on one letter alone, so it cannot change the density.
 
 Its counterterm, tied to that of the linear part by BRST and to the renormalized coupling, is a redefinition and does not change the density or the fan.
 
