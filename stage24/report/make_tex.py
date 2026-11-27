@@ -156,6 +156,29 @@ if s2p.exists():
     Sl.append(r"Read each line as $Q_2$ acting on three adjacent letters of a single-trace word; the outputs are two adjacent letters. On physical inputs $\bar\lambda_{\dot a}=\tfrac12D_{+\dot a}c$.")
     (REP / "s2.tex").write_text("\n".join(Sl))
 
+# ---------------------------------------------------------------- covd_table.tex
+cv = {}
+for gauge in ("GS", "G0"):
+    fp = ROOT / "stage24" / f"covd_check_A_{gauge}.json"
+    if fp.exists():
+        cv[gauge] = json.load(open(fp))
+if len(cv) == 2:
+    L32 = sp.Symbol("log3_2")
+    fmt = lambda x: sp.latex(sp.sympify(x, locals={"log3_2": L32}).subs(L32, sp.Symbol(r"\ell"))) if str(x) != "0" else "0"
+    T = [r"\begin{center}\small\begin{tabular}{llccc}\toprule position & $E\,E'$ & split gauge & standard gauge & covariant completion\\\midrule"]
+    for posn in ("left", "middle", "right"):
+        for EE in ("g c", "c g"):
+            gs = cv["GS"]["positions"][posn]["comparison"][EE]
+            g0 = cv["G0"]["positions"][posn]["comparison"][EE]
+            a = gs["graphs: V+1, V+2, V-1, V-2"]; b = g0["graphs: V+1, V+2, V-1, V-2"]; c = g0["covariant completion: V+1, V+2"]
+            nm = {"left": r"$V\,E\,E'$", "middle": r"$E\,V\,E'$", "right": r"$E\,E'\,V$"}[posn]
+            ee = r"$%s\,%s$" % tuple(NAME[x] for x in EE.split())
+            T.append(f"{nm} & {ee} & $({fmt(a[0])},\\ {fmt(a[1])})$ & $({fmt(b[0])},\\ {fmt(b[1])})$ & $({fmt(c[0])},\\ {fmt(c[1])})$\\\\")
+    T.append(r"\bottomrule\end{tabular}\end{center}")
+    (REP / "covd_table.tex").write_text("\n".join(T))
+else:
+    (REP / "covd_table.tex").write_text("")
+
 # ---------------------------------------------------------------- gauge_table.tex
 def letters_of(key):
     out = []

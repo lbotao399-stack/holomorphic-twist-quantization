@@ -92,7 +92,20 @@ So any two $V_{+}$ legs, not only the antisymmetric combination in $f_{++}$, giv
 $f_{++}$ is renormalized like any composite operator. Gauge covariance (BRST/Slavnov--Taylor) ties the counterterm of the $g[V,V]$ part to that of the linear part, with the renormalized coupling. This theory has $\beta\neq0$, so $g$ itself is renormalized; in a background-field gauge $gF$ would not be. All these counterterms are redefinitions of Section~\ref{sec:freedom}: a rescaling of $\Fk$, mixing with BRST-exact and equation-of-motion operators, $\delta g$. They raise the number of letters or vanish on classes, so they do not change the two-site density (Theorem~\ref{thm:fixed}) or the two-loop fan (Theorem~\ref{thm:fan-fixed}). In the grading of Lemma~\ref{lem:grading}, $f_{++}$ is one letter ($\Delta-j_3=1$); the connection $V_{+\dot a}$ is not a letter ($\Delta-j_3=\tfrac12$).
 \end{remark}
 
-In the standard gauge the gauge-field legs propagate and the three-background boxes are non-zero graph by graph; by Theorem~\ref{thm:gauge} they change $s_1$ only by an $s_0$-exact term, so the class and the physical $Q_1$ are the same.
+\subsection{Direct check: graphs with an external gauge field}\label{sec:covd}
+Proposition~\ref{prop:allg} says nothing about the terms of the output that contain $V_{+\dot a}$, i.e.\ the $g[V_{+\dot a},\cdot\,]$ parts of $D_{+\dot a}$ on the outputs. For $Q_1[\bar\phi\,\Fk]$ (two adjacent letters, derivative order $0$) all one-loop graphs of order $g^3$ with outputs $E(p_1)\,E'(p_2)\,V_\mu(p_3)$ were computed (\texttt{covd\_check.py}):
+\begin{itemize}
+\item boxes (three cubic vertices), triangles with one quartic vertex ($-\tfrac{g^2}4\tr[V_\mu,V_\nu]^2$, $-g^2\tr[V_\mu,\bar\phi][V_\mu,\phi]$), and triangles of $\Fk_{\rm quad}$ with one $V_+$ on the loop;
+\item $E,E'$ projected to letters on holomorphic legs, $p_3$ general, the gauge field in each of the three positions of the boundary, two momentum configurations, both gauges;
+\item local parts of four-edge polygons from \texttt{oneloop\_int.py} (exact; for three edges it reproduces Stage~12, including the $1/\varepsilon$ parts). Calibration: the same pipeline gives the order-$g^2$ density $D\,\epsilon(b,c)$ exactly.
+\end{itemize}
+The textbook completion of the density $-D\,\epsilon^{\dot a\dot b}\partial_{+\dot a}E\,\partial_{+\dot b}E'$ is $-D\,g\,\epsilon^{\dot a\dot b}\big([V_{+\dot a},E]\,\partial_{+\dot b}E'+\partial_{+\dot a}E\,[V_{+\dot b},E']\big)$. Coefficients of $(V_{+\dot1},V_{+\dot2})$ in units $g^3$, configuration A, $\ell=\log\frac32$ (\texttt{covd\_check\_A\_*.json}):
+\input{covd_table.tex}
+\begin{itemize}
+\item \textbf{Split gauge:} every graph is zero after integration, in every position and both configurations. The integrands are not zero (8 terms per marked edge for each box); the local parts cancel. Outputs with a third letter in place of $V$ vanish too, as the Laman count requires. So the split-gauge $s_1$ has no $g[V_+,\cdot\,]$ term: its output is literally the ordinary-derivative form.
+\item \textbf{Standard gauge:} only $V_+$ components appear (never $V_-$), but the coefficients contain $\log\frac32$, depend on the momenta beyond the completion (configuration B gives different ratios), and differ from the completion.
+\end{itemize}
+So the gauge-field terms of the output are not part of the class: they depend on the gauge. What is fixed is the class. On holomorphic letters it is the $\partial$-form; on physical letters it is the $D_+$-form. The two are identified by $\iota^*$ ($D_{+\dot a}\mapsto\partial_{+\dot a}$, $\bar\lambda\mapsto\tfrac12\partial c$), which is a quasi-isomorphism and exact on covariant letters. ``The outputs carry covariant derivatives'' is therefore right for the physical representative of $Q_1$, but neither gauge returns that representative term by term. Not checked: that the standard-gauge terms are the order-$g^3$ part of the exact gauge-change term $[Q_0,U_1]$.
 
 \section{What is and is not computed}\label{sec:scope}
 
@@ -101,11 +114,12 @@ In the standard gauge the gauge-field legs propagate and the three-background bo
   \begin{itemize}
   \item two-site densities (Theorem~\ref{thm:density}) for all 16 ordered pairs of $c,\Fk,\bar\phi,\Psi$, derivative patterns of total order $\le1$ (80 patterns), with the inner face index resolved;
   \item closed two-letter traces for all pairs and all derivative patterns of total order $\le2$, and order $3$ for $\bar\phi\Psi$: raw output with every external field, the class, per-edge cells, and the exact gauge-change primitive $U_1$ for every pattern;
+  \item for $\bar\phi\,\Fk$, every order-$g^3$ one-loop graph with an external gauge field, both gauges (Section~\ref{sec:covd});
   \item every order-$g^2$ one-loop graph containing the quadratic term $g[V_{+\dot1},V_{+\dot2}]$ of $f_{++}$: identically zero in both gauges (Remark~\ref{rem:fpp});
   \item the two-loop fan on all 64 three-letter words, all five positions of the heat kernel, in the split gauge and with $\Pi G_0\Pi$ (Proposition~\ref{prop:fan-direct}).
   \end{itemize}\input{scope_extra.tex}
 \item \textbf{Proved, not computed}: the closed formula at all derivative orders (flat measure on the Kirchhoff cell, Stage~16 / arXiv:2611.24160) and all orders in $g$ in the split gauge (Proposition~\ref{prop:allg}).
-\item \textbf{Not computed}: standard-gauge quartic bubbles, one-body graphs and three-background boxes (they change only $s_0$-exact terms); the one-loop renormalization map of the operators themselves ($\log L$ coefficients, i.e.\ the one-loop dilatation, and finite parts); the letter-preserving part of $s_2$ in the standard gauge.
+\item \textbf{Not computed}: standard-gauge quartic bubbles and one-body graphs (they change only $s_0$-exact terms); graphs with an external gauge field for pairs other than $\bar\phi\,\Fk$ (Section~\ref{sec:covd}); the one-loop renormalization map of the operators themselves ($\log L$ coefficients, i.e.\ the one-loop dilatation, and finite parts); the letter-preserving part of $s_2$ in the standard gauge.
 \item \textbf{Colour}: reference $\mathfrak{gl}(2)$ channel; matter in the adjoint. For matter in a representation $\mathcal R$ the matter-bilinear pairs carry $\tr_{\mathcal R}(t_At_B)$ (Stage~23).
 \end{itemize}
 
@@ -126,5 +140,7 @@ python3 stage24/run_q2_fan.py 1          # one-loop fan, 16 pairs
 python3 stage24/run_q2_fan.py            # two-loop fan, 64 words (45 min)
 python3 stage24/q2_fan_analyze.py        # graphs vs calibrated Q_2
 python3 stage24/fpp_bubble.py            # order-g^2 graphs of g[V+1,V+2]
+python3 stage24/oneloop_int.py           # polygon local parts vs stage 12
+python3 stage24/covd_check.py A GS       # graphs with external V (also B, G0)
 cd stage24/report && python3 make_tex.py && pdflatex q1_report.tex
 \end{verbatim}
