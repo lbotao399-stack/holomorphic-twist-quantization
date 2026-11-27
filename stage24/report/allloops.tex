@@ -1,0 +1,102 @@
+This section extends the diagram language of Section~\ref{sec:paths} to two loops and then to every loop order. It states the steps of the proof that every $Q_n$ is given by the fan formula, and marks which steps are proved and which are only checked.
+
+\subsection{The letter \texorpdfstring{$\Fk$}{f}: linear part and nonlinear part}\label{sec:fnonlinear}
+The tables of Sections~\ref{sec:density}--\ref{sec:s2} use the free-cohomology representative, the column of $\iota$:
+\[
+\Fk_{\rm lin}=\lambda_-^\ddagger+\tfrac i2\big(\partial_{+\dot1}V_{+\dot2}-\partial_{+\dot2}V_{+\dot1}\big).
+\]
+The physical letter contains the covariant field strength. With $f_{\mu\nu}=\partial_\mu V_\nu-\partial_\nu V_\mu+g[V_\mu,V_\nu]$ (the pure-gauge vertex of the action),
+\[
+\Fk=\lambda_-^\ddagger+\tfrac i2\,f_{+\dot1\,+\dot2}=\Fk_{\rm lin}+\tfrac{ig}2[V_{+\dot1},V_{+\dot2}].
+\]
+The normalization is checked against the $\iota$ column (\texttt{fpp\_bubble.py}). In the same way every covariant derivative on an input, $D_{+\dot a}=\partial_{+\dot a}+g[V_{+\dot a},\cdot\,]$, adds terms with a $V_{+\dot a}$ leg at the operator. So the question is what the operator legs $V_{+\dot a}$ do.
+
+\begin{lemma}[$V_+$ legs at every loop order]\label{lem:vplus}
+In the split gauge, in every graph in which a $V_{+\dot a}$ leg of the operator is contracted, an uncontracted $V_{+\dot a}$ remains on an external leg. Since $\pi(V_{+\dot a})=0$, on projected legs and for all $n\ge0$
+\[
+s_n(\cdots\Fk\cdots)=s_n(\cdots\Fk_{\rm lin}\cdots),\qquad s_n(\cdots D_{+\dot a}X\cdots)=s_n(\cdots\partial_{+\dot a}X\cdots).
+\]
+\end{lemma}
+\begin{proof}
+On the split side the lines are $H$ and $A_h$. Neither contracts $V_{+\dot a}$: $G_{\rm split}V_{+\dot a}=0$ and $\langle V_{+\dot a},G_{\rm split}\,\cdot\,\rangle=0$, because in Table~\ref{tab:lines} every gauge-field entry lies in the plane spanned by $\sigma^\mu_{+\dot1},\sigma^\mu_{+\dot2}$, and that plane is null. So a $V_+$ leg can only sit on the marked line, which pairs it with $V^\ddagger$. The only vertex with $V^\ddagger$ is $g\tr[V_\mu,c]V^{\ddagger\mu}$, whose gauge leg is again $V_+$. That leg can be neither on a line nor on the (already used) marked line, so it is external. This is Proposition prop:split-connection of the monograph, written with the pieces.
+\end{proof}
+Direct checks of Lemma~\ref{lem:vplus}:
+\begin{itemize}
+\item one loop, order $g^2$: every graph with $\tfrac{ig}2[V_{+\dot1},V_{+\dot2}]$ vanishes identically, in both gauges (Remark~\ref{rem:fpp});
+\item one loop, order $g^3$: the triangles with one $V_+$ of the quadratic part on the loop vanish in the split gauge (Section~\ref{sec:covd});
+\item two loops: the fan with the quadratic part of $\Fk$ on the last letter (Table~\ref{tab:fanpaths}).
+\end{itemize}
+In the two-loop check the quadratic part gives exactly zero for $t\in[1,2]$ and along $t'$. For $t\in[0,1)$ it contributes only through the mixed piece $X$, so it vanishes at $t=1$, and every term carries the external gauge field. The tables therefore lose nothing by using $\Fk_{\rm lin}$. The covariant letter is recovered from the class by $\iota^*$ (Section~\ref{sec:covd}).
+
+\subsection{Two loops: which diagrams survive along the paths}
+The pieces and weights are those of Section~\ref{sec:paths}. The heat kernel splits as $K=K_{\rm coh}+K_{\rm ac}$ along $\Pi$ and $1-\Pi$. The fan of $Q_2$ has five edges, $k_0,k_1,k_2$ (spokes) and $r_1,r_2$ (chain):
+\begin{center}
+\begin{tikzpicture}[scale=1.15,thick]
+\node[draw,fill=black!10,minimum size=7mm] (O) at (0,2.2) {$O$};
+\node[circle,fill=black,inner sep=1.5pt,label=left:{$v_0$}] (v0) at (-2,0) {};
+\node[circle,fill=black,inner sep=1.5pt,label=below:{$v_1$}] (v1) at (0,-0.2) {};
+\node[circle,fill=black,inner sep=1.5pt,label=right:{$v_2$}] (v2) at (2,0) {};
+\draw (O) -- node[left,xshift=-3pt]{$k_0$\ ($X_0$)} (v0);
+\draw (O) -- node[left,pos=0.62,xshift=1pt]{$k_1$\ ($X_1$)} (v1);
+\draw (O) -- node[right,xshift=3pt]{$k_2$\ ($X_2$)} (v2);
+\draw (v0) -- node[below]{$r_1$} (v1);
+\draw (v1) -- node[below]{$r_2$} (v2);
+\draw[->] (v0) -- (-2.9,-0.8) node[below]{$E(p_1)$};
+\draw[->] (v2) -- (2.9,-0.8) node[below]{$E'(p_2)$};
+\end{tikzpicture}
+\end{center}
+The amplitude with the heat kernel on $e_c$ is multilinear in the four line rules:
+\[
+W_c(t)=\sum_{\text{pieces }a_e\text{ on the four unmarked edges}}\ \prod_e w_{a_e}(t)\ W_c[a_{e}] ,
+\]
+and the same with $t'$. In \texttt{fan\_paths.py} each piece on each edge carries its own formal weight, so $W_c$ is computed as a polynomial in all weights at once. Momenta are numerical; the free legs are holomorphic and projected onto letters.
+\input{fanpaths_table.tex}
+So on projected holomorphic legs the two-loop fan integrand is the same at every point of both paths, pointwise in the loop momenta. Only $H$ lines contribute, so it is the twisted fan. Its constant is the one of Proposition~\ref{prop:fan-direct}, i.e.\ $24\,[Q_2]$. The other two-loop diagrams:
+\begin{center}\small
+\begin{tabular}{p{3.7cm}p{2.5cm}p{2.1cm}p{2.0cm}p{3.4cm}}
+\toprule
+diagrams of $s_2$ & $t\in[0,1)$ & $t\in[1,2]$ & $t'\in(0,1]$ & reason\\
+\midrule
+fan, only $H$ lines & present & present & present & the twisted fan\\
+fan with $X$, $A_0$ or $A_h$ on a line & zero pointwise on projected holomorphic legs & zero pointwise & zero pointwise & computed (table above)\\
+operator leg $V_+$ ($\Fk$ quadratic, $D_+$) & through $X$ only; external $V_+$ & zero & zero & Lemma~\ref{lem:vplus}; computed\\
+a quartic vertex & not computed & zero & zero & each quartic monomial has $V_+V_+$ or $V_+\phi$ (Stage~22)\\
+a contact line $A_h$ in a bubble with the marked line & -- & cancels & absent & bubble identity (Theorem B, step 2)\\
+the marked line on $K_{\rm ac}$ & not computed & zero & zero & $I(\Pi a,\Pi b,(1-\Pi)c)=0$\\
+kite (two letters $\to$ one) & class zero (fixed part) & zero & zero & twisted: the two orientations cancel (Stage~16)\\
+\bottomrule
+\end{tabular}
+\end{center}
+On the standard side ($t<1$) individual diagrams other than the fan are not computed. Their total changes $s_2$ by the gauge transport of Theorem~\ref{thm:fan-fixed}: it leaves every class unchanged and leaves the fan part of $Q_2$ unchanged.
+
+\subsection{Every loop order: the proof in diagrams}
+\begin{theorem}[all $Q_n$]\label{thm:alln}
+For every $n\ge1$ and every operator built from covariant letters, read on projected legs:
+\begin{enumerate}
+\item the class of $Q_n$ is the same at every point of the $t$-path (standard to split);
+\item in the split gauge, $Q_n$ is computed by the twisted diagrams, i.e.\ the $t'$-path changes nothing;
+\item in the twisted theory only the $n$-loop fan contributes, with the flat measure on $R_n$ and letter structure $B_n$;
+\end{enumerate}
+hence $Q_n=\lambda_0^n\,T\big[B_n\int_{R_n}(\epsilon\,D_+\otimes D_+)^n\big]$ in the manuscript letters, with covariant derivatives on physical letters.
+\end{theorem}
+\noindent\textit{Proof, step by step in diagrams.}
+\begin{enumerate}
+\item[\textbf{0.}] \textbf{Rules.} The vertices are fixed. Every line at every point is $\sum_{\rm piece}w(t)\cdot(\text{piece})$, and the marked line is $K=K_{\rm coh}+K_{\rm ac}$ (Section~\ref{sec:paths}).
+\item[\textbf{1.}] \textbf{The $t$-path removes $X$ and trades $A_0$ for $A_h$.} Every $G_t$ is a gauge-fixing operator (checked symbolically), so the quantizations along the path are homotopic (monograph, Theorem thm:path). The transport is generated by the diagrams with one line $(G_t\dot G_t\otimes1)\int lK_l\,dl$. It conjugates $\hat s$ by a local $\Phi=1+O(\hbar)$, so it changes no class. By the letter grading (Lemma~\ref{lem:grading}), $Q_n$ changes by compositions of $Q_k$ ($k<n$) with maps that never lower the letter number. These have letter change $\ge1-k>1-n$, so the most letter-lowering part of $Q_n$ (the $n$-loop fan, $n+1\to2$ letters, and the kites) is unchanged. \emph{Proved.} At $n=1,2$, the $X$ and $A_0$ lines also drop out of the fan pointwise on projected holomorphic legs (Section~\ref{sec:paths}; table above). \emph{Computed.}
+\item[\textbf{2.}] \textbf{The $t'$-path removes $A_h$ and $K_{\rm ac}$ (homotopy transfer).} In the split gauge, which is $t'=0$, the following hold (Theorem B of the monograph):
+  \begin{enumerate}
+  \item[(a)] diagrams with an operator leg $V_+$, or with a quartic vertex, vanish on projected legs (Lemma~\ref{lem:vplus}, Fact (Q));
+  \item[(b)] a contact line $A_h$ survives only in a bubble with the marked line, and that bubble vanishes;
+  \item[(c)] the marked line on $K_{\rm ac}$ vanishes, by $I(\Pi a,\Pi b,(1-\Pi)c)=0$.
+  \end{enumerate}
+  What survives is $H$ lines, $K_{\rm coh}$, vertices restricted to $\Pi$, and $\iota^*O$: the twisted diagram, i.e.\ $t'=1$. \emph{Proved for all $n$}, under the component hypotheses (B1), (B2), (T), (Q) and the bubble identity, which are checked at the vertex level in the manuscript conventions (Stages~22--23). The case $W\neq0$ is covered by the $\chi$-grading of the monograph. The integrand-level statement is computed at $n=1$ and $n=2$ (fan) and at $n\le3$ in Stage~17.
+\item[\textbf{3.}] \textbf{Twisted diagrams: only fans, flat measure.}
+  \begin{enumerate}
+  \item[(a)] The Laman count ($E=2V-3$ and every subgraph) and the Kirchhoff image leave only the fan: $n+1$ letters, two free legs (Stage~16, \S2). \emph{Proved.}
+  \item[(b)] The Kirchhoff map is a bijection onto $R_n$, so the sum over the $2n+1$ marked positions is the flat measure on $R_n$ (Stage~16, Lemma~2 and Proposition). \emph{Proved.}
+  \item[(c)] With the marked line on $k_0$, the numerator is the iterated chain $\tau_n\circ\dots\circ\tau_1(sX_0)$, so its letter tensor is $B_n$. That the same constant multiplies $N_c$ for every position $c$ is checked for $n\le3$ on all words and for $n=4$ on 17 words (Stage~16); the manuscript engine checks it for $n=1,2$ (Proposition~\ref{prop:fan-direct}). \emph{Argument for all $n$, checked for $n\le4$.}
+  \end{enumerate}
+\item[\textbf{4.}] \textbf{Normalization.} One factor $a$ per vertex and $b$ per line, with $ab=1$ from $Q_0$ and $b=\lambda_0$ from $Q_1$. The $n$-loop fan carries $\lambda_0^n$. \emph{Proved}; confirmed by the direct two-loop graphs (Proposition~\ref{prop:fan-direct}).
+\item[\textbf{5.}] \textbf{Covariant letters.} $\iota^*$ is exact on covariant letters ($D_+\mapsto\partial_+$, $\bar\lambda\mapsto\frac12\partial c$), so the formula holds on physical letters with $D_+$ (Section~\ref{sec:covd}). \emph{Proved.} $\square$
+\end{enumerate}
+\paragraph{What is not proved.} The letter structure $B_n$ for $n\ge5$ rests on the iterated-chain argument of step 3(c), not on a written induction. Step~2 rests on component hypotheses that are verified, not derived, for this action. Arbitrary composite-source prescriptions are outside the theorem. On the standard side ($t<1$), only the class and the fan part are controlled; individual standard-gauge diagrams beyond the fan are not computed.

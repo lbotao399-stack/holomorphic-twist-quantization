@@ -264,6 +264,35 @@ else:
     for nm in ("paths_lines.tex", "paths_amplitudes.tex", "paths_summary.tex"):
         (REP / nm).write_text("")
 
+# ---------------------------------------------------------------- fanpaths_table.tex
+fpa = ROOT / "stage24" / "fan_paths.json"
+if fpa.exists():
+    fa = json.load(open(fpa))
+    LOCs = {"I": sp.I, "g": sp.Symbol("g"), "ybar": sp.Symbol("ybar")}
+    T = [r"\begin{center}\refstepcounter{table}\label{tab:fanpaths}\small\begin{tabular}{p{2.9cm}lp{3.0cm}p{5.4cm}c}\toprule",
+         r"word & loops & weights in $W_c/N_c$ (5 marked edges $\times$ 2 passes) & $W_c/N_c$ (coefficient of $\eta$) & $=$ direct\\\midrule"]
+    for key, row in fa["linear letters"].items():
+        nn, w = key.split(" ", 1)
+        vals = {}
+        wts = set()
+        for rr in row["rows"].values():
+            wts |= set(rr["weights appearing"])
+            for k, v in rr["W/N"].items():
+                vals[k] = v
+        nm = r"\,".join(NAME[x] for x in w.split())
+        vv = ", ".join(f"${NAME[k.split()[0]]}\\,{NAME[k.split()[1]]}$: ${sp.latex(sp.sympify(v, locals=LOCs))}$" for k, v in sorted(vals.items())) or "$0$"
+        T.append(f"${nm}$ & {nn[2:]} & {'none' if not wts else ', '.join(sorted(wts))} & {vv} & {'yes' if row['no weight anywhere, equal to the direct constant'] else 'NO'}\\\\")
+    T.append(r"\midrule")
+    for key, row in fa["quadratic part of f"].items():
+        w = key.split(",")[0]
+        nm = r"\,".join(NAME[x] for x in w.split())
+        wx = sorted({x for rr in row["rows"].values() for x in rr["weights in pass X"]})
+        T.append(f"${nm}$, $\\Fk$ quadratic on the last letter & 2 & pass A: zero; pass X: only through $X$ ({len(wx)} weights) & every term has an external $V$; zero for $t\\ge1$ and along $t'$ & {'yes' if row['zero for t in [1,2] and along t' + chr(39)] and row['pass X: every term has an X weight and an external V'] else 'NO'}\\\\")
+    T.append(r"\bottomrule\end{tabular}\\[2pt] Table~\thetable: the fan with a formal weight on every piece of every line (\texttt{fan\_paths.py}, \texttt{fan\_paths\_analyze.py}). ``Direct'' is the split-gauge constant of \texttt{q2\_fan.py}; at one loop the value is $2D$.\end{center}")
+    (REP / "fanpaths_table.tex").write_text("\n".join(T))
+else:
+    (REP / "fanpaths_table.tex").write_text("")
+
 # ---------------------------------------------------------------- gauge_table.tex
 def letters_of(key):
     out = []

@@ -116,6 +116,12 @@ Its counterterm, tied to that of the linear part by BRST and to the renormalized
 - **Konishi triangle** $\tr(\bar\phi\Psi)$ by pieces: $A_c(t)=A_c[H,H]+(1-t)A_c[X,H]+(1-t)^2A_c[X,X]$ on the first leg, $A_c[H,H]$ on the second leg and along $t'$. $A_c[H,H]=-\tfrac{\sqrt2i}{12}g^2\epsilon(b,c)\,cc$ for each marked edge (the twisted cells $\tfrac13$); $X$ sits on the $\bar\phi$ line (the scalar propagator $\langle\phi\bar\phi\rangle$ is mixed) and gives only class-zero terms with $\log\frac32$. The class is path independent, and so is the integrand on projected holomorphic legs, pointwise.
 - **External gauge field** (`oneloop_int.py`, `covd_check.py`). Order $g^3$ graphs of $Q_1[\bar\phi\Fk]$ with outputs $E,E',V$: zero in the split gauge after integration; in the standard gauge only $V_+$, with $\log\frac32$ coefficients unequal to the textbook $D_+$ completion. The $g[V_+,\cdot]$ terms of the output are gauge-dependent representative data; the class is the $D_+$ form on physical letters via $\iota^*$.
 
+## 2e. All loop orders in diagrams (report §8)
+
+- **The letter $\mathfrak f$.** Tables use $\mathfrak f_{\rm lin}$ (the $\iota$ column); the physical letter is $\mathfrak f_{\rm lin}+\tfrac{ig}{2}[V_{+\dot1},V_{+\dot2}]$. In the split gauge every graph that contracts an operator leg $V_+$ leaves an external $V_+$ (all $n$; monograph Prop. split-connection), so on projected legs $s_n$ is unchanged. Direct checks: one loop at $g^2$ and $g^3$, and the two-loop fan (`fan_paths.py ... fquad=2`): zero for $t\ge1$ and along $t'$, only through the mixed piece $X$ for $t<1$, always with an external $V$.
+- **Two loops** (`fan_paths.py`, `fan_paths_analyze.py` -> `fan_paths.json`): a formal weight on every piece of every line of the fan; on projected holomorphic legs $W_c/N_c$ contains no weight for 8 words (6 non-zero, 2 zero) and all 5 marked edges, and equals the direct constant. So the two-loop fan integrand is the twisted one at every point of both paths, pointwise.
+- **All $n$**: Theorem thm:alln with a step-by-step proof in the diagram language (pieces removed by the $t$-path and by the $t'$-path), each step marked proved or checked. Open: the letter structure $B_n$ for $n\ge5$ (iterated-chain argument, checked $n\le4$); the component hypotheses of step 2 are verified, not derived.
+
 ## 3. What will remain open after this plan
 
 - The $s_0$-exact part of $s_2^{\rm std}$ (needs $u_2$, two-loop path graphs).
