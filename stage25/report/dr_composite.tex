@@ -1,0 +1,189 @@
+% Stage 25 drop-in: composite operators in BMHV dimensional regularization.
+% Insert after subsection "Worked showcase: pure N=1 SYM in BMHV dimensional regularization" (sec2_primer.tex):
+%     \input{dr_composite.tex}
+% Uses the article macros \ii, \dd, \eps, \fpp, \fhat, \ghc and the theorem environments of main.tex.
+% Every number below is produced by stage25/ (bmhv.py, model.py, run_s1.py, run_ct.py, summary.py).
+
+\subsection{Composite operators in BMHV: \texorpdfstring{$\delta\mathcal O$}{delta O}, the action principle, and \texorpdfstring{$s_1(\fpp\bar\lambda)$, $s_1(\fpp\fpp)$}{s1(f lambda), s1(f f)}}\label{subsec:bmhv-composite}
+
+Item (d) above states that a composite operator receives quantum corrections $\hbar s_1\mathcal O$ that the restoring action counterterm $\delta S_{\mathrm{recover\ susy}}$ does not remove. This subsection makes that statement precise and evaluates it. Its claims are the following.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item Definition~\ref{def:bmhv-composite}: the operator, its counterterm $\delta\mathcal O$, and its Ward variation, purely within BMHV.
+\item Theorem~\ref{thm:bmhv-s1} gives $s_1\mathcal O$ in DR. It is the sum of the evanescent variation of the operator and the double insertion of the action's own breaking, plus the finite-counterterm freedom.
+\item The explicit one-loop values of $s_1$ on $\fpp^A\fpp^B$, on $\fpp^A\bar\lambda_{\dot a}{}^B$, and on the further ghost-letter pairs. Their classes coincide with the heat-kernel two-site density of Section~\ref{sec:supercharge}.
+\end{enumerate}
+From here on we use the Euclidean conventions of Appendix~\ref{app:conventions} with the twisting supercharge $Q_-$ ($\xi_0{}^a=\delta^a{}_-$), and $s=s_{\mathrm{BRST}}+Q_-$. The normalization is that of the component action used for the heat-kernel tables: $\nabla=\partial+g[V,\cdot\,]$, trace over $\mathfrak{gl}(N)$, and the BPS letters
+\begin{equation}\label{eq:bmhv-letters}
+\mathfrak f:=\tfrac{\ii}{2}\big(\partial_{+\dot1}V_{+\dot2}-\partial_{+\dot2}V_{+\dot1}+g[V_{+\dot1},V_{+\dot2}]\big)+\lambda_-^{\ddagger}=\tfrac{\ii}{2}\fhat,\qquad \bar\lambda_{\dot a},\qquad \ghc,\qquad (s_{\mathrm{BRST}}+Q_-)V_{+\dot a}=\nabla_{+\dot a}\ghc-2\bar\lambda_{\dot a}.
+\end{equation}
+At $\varphi^\ddagger=0$ the letter $\mathfrak f$ reduces to $\tfrac{\ii}{2}\fpp$. The last relation makes $\bar\lambda_{\dot a}$ cohomologous to $\tfrac12\partial_{+\dot a}\ghc$.
+
+\paragraph{1. Four-component form and the BMHV continuation.}
+Write $\Lambda=(\lambda_+,\lambda_-,\bar\lambda_{\dot+},\bar\lambda_{\dot-})$. The two-component kinetic term is a Grassmann quadratic form, so it fixes $C\gamma^\mu$ to be the symmetrization of its coefficient matrix. This determines $C$ (antisymmetric) and $\gamma^\mu$ uniquely, with $\{\gamma^\mu,\gamma^\nu\}=-2\delta^{\mu\nu}$, $C\gamma^\mu C^{-1}=-\gamma^{\mu T}$ and $\gamma_5=\operatorname{diag}(1,1,-1,-1)$. The left-handed block of $\Sigma^{\mu\nu}=\frac14[\gamma^\mu,\gamma^\nu]$ is $\sigma^{\mu\nu}$. Then
+\begin{equation}\label{eq:bmhv-4comp}
+\ii\,\bar\lambda_{\dot a}\bar\sigma^{\mu\dot ab}\nabla_\mu\lambda_b=\tfrac12\Lambda^TC\gamma^\mu\nabla_\mu\Lambda,\quad sV_\mu\supset\ii\,\Xi^TC\gamma_\mu\Lambda,\quad s\Lambda\supset-\ii\Sigma^{\mu\nu}\Xi F_{\mu\nu}+\Xi D,\quad \Xi=(\xi_{0,+},0,0,0).
+\end{equation}
+Every relation in~\eqref{eq:bmhv-4comp} is checked against the two-component action (\texttt{stage25/conventions.py}). The BMHV continuation is $\gamma^M=(\bar\gamma^\mu,\hat\gamma^m)$ with $\hat\gamma^m=\gamma_5\otimes\Gamma^m$ on $\mathbb C^4\otimes S_{\widehat{}}$, $\{\Gamma^m,\Gamma^n\}=-2\hat\delta^{mn}$, $C_d=C\otimes\hat C$, $\hat C^T=\hat C$ and $\hat C\Gamma^m\hat C^{-1}=-\Gamma^{mT}$. Every Lorentz contraction of the action and of $s$ is continued covariantly:
+\begin{equation}\label{eq:bmhv-Sd}
+\begin{aligned}
+S_d&=\operatorname{tr}\!\int\!\dd^dx\Big[-\tfrac14F_{MN}F_{MN}-\tfrac12(\partial\!\cdot\!V)^2+\tfrac12\Lambda^TC_d\gamma^M\nabla_M\Lambda+\tfrac12D^2+\bar\ghc\,\partial_M(sV_M)\Big]+\sum_\Phi R_d[\Phi]\Phi^\ddagger,\\
+sV_M&=\nabla_M\ghc+\ii\,\Xi^TC_d\gamma_M\Lambda,\qquad s\Lambda=-\ii\Sigma^{MN}\Xi F_{MN}+\Xi D-g[\ghc,\Lambda].
+\end{aligned}
+\end{equation}
+BRST is exact in all $d$. Since $\Xi$ is chiral, $s_d^2V_M=0$ and $s_d^2\bar\ghc=0$ in all $d$, so the gauge-fixing term is $s_d$-closed. The antifield-independent breaking is then only the Fierz-evanescent cubic term
+\begin{equation}\label{eq:bmhv-Delta0}
+\Delta_0:=\tfrac12(S_d,S_d)\big|_{\varphi^\ddagger=0}=-\tfrac12 g\,F_{ABC}\,(\Lambda^{AT}C_d\gamma^M\Lambda^C)\,(\ii\,\Xi^TC_d\gamma_M\Lambda^B),\qquad F_{ABC}=\operatorname{tr}(t_A[t_B,t_C]).
+\end{equation}
+It is Grassmann odd, like every $\tfrac12(S,S)$. The Feynman-gauge term $\bar\ghc\,\partial_M(\ii\,\Xi^TC_d\gamma_M\Lambda)$ is quadratic: it is an $O(\xi)$ mixing of $\bar\ghc$ with $\Lambda$, treated as a two-point vertex.
+
+\paragraph{2. Spinor components in $d$ dimensions.}
+A free spinor index has no meaning in $d$ dimensions. A component such as $\fpp$ or $\bar\lambda_{\dot a}$ is a Lorentz scalar only after contraction with constant four-dimensional spinors, whose hat factor is a fixed commuting vector $s_0$ with $s_0^T\hat Cs_0=1$.
+\begin{lemma}[taking ``$++$'' in BMHV]\label{lem:bmhv-pp}
+For commuting constant spinors $\zeta=\zeta_4\otimes s_0$ and $\zeta'=\zeta'_4\otimes s_0$, $\zeta^TC_d\hat\gamma^m\zeta'=0$ and $\zeta^TC_d\hat\gamma^{[m}\hat\gamma^{n]}\zeta'=0$. Hence:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $\fpp^{(d)}:=\zeta^TC_d\Sigma^{MN}\zeta'F_{MN}$ equals the barred $\bar f_{++}$, built from $F_{\mu\nu}$ with $\mu,\nu\le3$ only;
+\item $\bar\lambda_{\dot a}^{(d)}:=\zeta_{\dot a}^TC_d\Lambda$ and $\lambda_a^{(d)}$ are the four-dimensional components, and $s_d\bar\lambda_{\dot a}^{(d)}=s_4\bar\lambda_{\dot a}$, $s_d\lambda_a^{(d)}=s_4\lambda_a$ exactly;
+\item the closure of the letter fails by an evanescent operator: $s_d\mathfrak f_d=E_{\mathfrak f}+(\text{BRST rotation})$ with
+\begin{equation}\label{eq:bmhv-Ef}
+E_{\mathfrak f}:=\big(C_d\hat\gamma^m\hat\nabla_m\Lambda\big)_{\lambda_-}=-\,\Gamma^m\hat\nabla_m\lambda_+ ,
+\end{equation}
+the hat part of the $\lambda_-$ equation of motion. The coefficient of $\lambda_-^\ddagger$ in~\eqref{eq:bmhv-letters} is fixed to $1$ by $s_4\mathfrak f=0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$\hat C\Gamma^m$ and $\hat C\Gamma^{[m}\Gamma^{n]}$ are antisymmetric, and $s_0$ is commuting, so both bilinears vanish. This gives (a) and (b), using $s_d\Lambda=-\ii\Sigma^{MN}\Xi F_{MN}+\Xi D$, in which only rank-one and rank-two hat structures occur. For (c), $s(\lambda_-^\ddagger)$ is the full $d$-dimensional equation of motion, while $s_d\bar f_{++}$ contains only $\bar\gamma^\mu\bar\nabla_\mu$; their four-dimensional parts cancel. The hat part of the Feynman mixing has no $\lambda_-$ component between constant spinors, by the same antisymmetry.
+\end{proof}
+So the projection to $++$ is legitimate in BMHV, provided it is made by contraction with constant four-dimensional spinors; then it introduces no evanescent operator. A field-valued projection would leave a hat spinor index open, and it would differ from this one by an evanescent operator. Such an operator is a finite redefinition $\delta\mathcal O_{\mathrm{fin}}$ (point 6). The genuine evanescent effect sits in the closure of the letter, $E_{\mathfrak f}$, and in the action, $\Delta_0$.
+
+\paragraph{3. Definition of $\delta\mathcal O$ and of $s_1$.}
+\begin{definition}[composite operator, its counterterm, its Ward variation]\label{def:bmhv-composite}
+Let $\mathcal O$ be a local operator with $d$-dimensional continuation $\mathcal O_d$ as in Lemma~\ref{lem:bmhv-pp}, and $P:=s_4\mathcal O$ with continuation $P_d$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item The renormalized insertion is $[\mathcal O]:=\mathcal O_d+\hbar\,(\delta\mathcal O_{\mathrm{sing}}+\delta\mathcal O_{\mathrm{fin}})$. Here $\delta\mathcal O_{\mathrm{sing}}=-\mathrm{pole}\,[\mathcal O_d]\cdot\Gamma^{(1)}$ is a minimal ($\overline{\mathrm{MS}}$) four-dimensional operator, and $\delta\mathcal O_{\mathrm{fin}}$ is any finite local operator with the quantum numbers of $\mathcal O$. The same holds for $[P]$, with $\delta P_{\mathrm{sing}}$, $\delta P_{\mathrm{fin}}$.
+\item The Ward variation of a correlator is $\delta\langle[\mathcal O]\Phi_1\cdots\Phi_m\rangle$, defined by $(\Gamma,[\mathcal O]\cdot\Gamma)$: the renormalized variation of the elementary fields, with the operator kept as a renormalized insertion.
+\item The quantum differential on $[\mathcal O]$ is $(\Gamma,[\mathcal O]\cdot\Gamma)=[\hat s\mathcal O]\cdot\Gamma$ with $\hat s\mathcal O=P+\hbar\,s_1\mathcal O+O(\hbar^2)$. This defines $s_1\mathcal O$ as a local operator, after the elementary Slavnov--Taylor identity has been restored by $\delta S_{\mathrm{recover\ susy}}$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[$s_1$ of a composite operator in BMHV]\label{thm:bmhv-s1}
+With $E_{\mathcal O}:=(S_d,\mathcal O_d)|_{\varphi^\ddagger=0}-P_d$,
+\begin{equation}\label{eq:bmhv-s1}
+\hbar\,s_1\mathcal O=\mathrm{LIM}\Big\{[E_{\mathcal O}]\cdot\Gamma^{(1)}+[\Delta_0\otimes\mathcal O]\cdot\Gamma^{(1)}\Big\}+(\delta S_{\mathrm{fin}},\mathcal O)+s_4\,\delta\mathcal O_{\mathrm{fin}}-\delta P_{\mathrm{fin}}.
+\end{equation}
+Here $[\Delta_0\otimes\mathcal O]$ is the double insertion that is one-particle irreducible between $\Delta_0$ and $\mathcal O$, ordered with $\Delta_0$ first. The singular counterterms satisfy $\delta P_{\mathrm{sing}}=s_4\delta\mathcal O_{\mathrm{sing}}+(S_{\mathrm{ct}}^{\mathrm{sing}},\mathcal O)$. Both insertions in~\eqref{eq:bmhv-s1} are finite and local. At one loop only UV-divergent subgraphs contribute, through $(d-4)/\eps\to-2$.
+\end{theorem}
+\begin{proof}
+The regularized action principle in DR is $\tfrac12(\Gamma,\Gamma)=[\tfrac12(\Sigma,\Sigma)]\cdot\Gamma$, with $\Sigma=S_d+\hbar S_{\mathrm{ct}}+\rho(\mathcal O_d+\hbar\delta\mathcal O)$; the term $\Delta\Sigma\propto\delta^d(0)$ vanishes. Differentiate with respect to $\rho$. The term $\tfrac12(\Sigma,\Sigma)$ is odd and sits to the left of $\partial_\rho e^{\rho\mathcal O}$, which gives $(\Gamma,[\mathcal O]\cdot\Gamma)=[(\Sigma,\mathcal O)]\cdot\Gamma+[\tfrac12(\Sigma,\Sigma)\otimes\mathcal O]\cdot\Gamma$ for either parity of $\mathcal O$.
+
+Insert $(S_d,\mathcal O_d)=P_d+E_{\mathcal O}$. At $\varphi^\ddagger=0$ and order $\xi$, $\tfrac12(\Sigma,\Sigma)$ reduces to $\Delta_0$; the counterterm part $(S_0,\delta S)$ enters the double insertion only through one-particle-reducible trees. The left-hand side and $[P]$ are finite, so the $1/\eps$ parts of the right-hand side cancel. This is the singular relation. The finite remainder is~\eqref{eq:bmhv-s1}. $E_{\mathcal O}$ contains hat objects, and $\Delta_0$ vanishes in four dimensions. A finite subgraph therefore gives $O(d-4)$, and a divergent one gives (the coefficient of $n=d-4$ in its residue)$\times(-2)$.
+\end{proof}
+
+\begin{remark}[how the counterterms of $\mathcal O$ and of $s\mathcal O$ fail to match]\label{rem:bmhv-mismatch}
+Theorem~\ref{thm:bmhv-s1} separates the two levels.
+\begin{itemize}
+\item At the $1/\eps$ level the counterterm of $s\mathcal O$ is the $s$-variation of the counterterm of $\mathcal O$, up to $(S^{\mathrm{sing}}_{\mathrm{ct}},\mathcal O)$. This is forced, and the computation confirms it: none of the 716 output components of $[E_{\mathcal O}]$ and $[\Delta_0\otimes\mathcal O]$ below has a pole.
+\item At the finite level they do not match. The mismatch is $s_1\mathcal O$, made of two different evanescent mechanisms: the operator's own evanescent closure $E_{\mathcal O}$, and the action's breaking $\Delta_0$ fed through the operator. The latter is not removed by $\delta S_{\mathrm{recover\ susy}}$. For $\fpp\bar\lambda$ both are needed (Table~\ref{tab:bmhv-split}).
+\item The finite parts $\delta\mathcal O_{\mathrm{fin}}$, $\delta P_{\mathrm{fin}}$ and $\delta S_{\mathrm{fin}}$ are the renormalization degrees of freedom. On an $s_4$-closed $\mathcal O$ they shift $s_1\mathcal O$ by $s_4\delta\mathcal O_{\mathrm{fin}}$, an exact term, and leave its class fixed (point 6).
+\end{itemize}
+\end{remark}
+
+\paragraph{4. Evaluation.}
+The Dirac algebra is modelled on $\mathbb C^4\otimes S_{\widehat{}}$: the four-dimensional factor is explicit, and the hat factor is carried by Clifford words on every fermion line and bilinear. UV parts come from Taylor expansion in the external momenta and the $d$-dimensional isotropic average of $(\bar k,\hat k)$. Each graph gives $R(n)/(16\pi^2\eps)$. At the end every Clifford word between four-dimensional spinors is reduced to its metric part; the antisymmetric $\hat\gamma^{[m\cdots]}$ remainders are evanescent and dropped. The local finite part of an evanescent insertion is then $-2R_1/(16\pi^2)$, with $R_1$ the coefficient of $n$. Table~\ref{tab:bmhv-validation} lists the elementary checks. The last three reproduce, independently, the restoring condition $b-a=c_2/24\pi^2$ of~\eqref{eq:bmhv-s-recover} and its two consistency properties.
+\begin{table}[H]\centering\footnotesize
+\input{tab_validation.tex}
+\caption{Checks of the BMHV engine (Feynman gauge; units $g^2F_{Cxy}F_{Dxy}/16\pi^2\eps$; for $\mathfrak{su}(N)$, $F_{Cxy}F_{Dxy}=-2N\delta_{CD}$, $\hat\epsilon$ as in~\eqref{eq:bmhv-sct-msbar}).}\label{tab:bmhv-validation}
+\end{table}
+The operators are inserted with free colour indices. Their planar action on a single trace is read off from $\sum_{AB}T^{AB}{}_{CD}\,t_At_B=N(a\,t_Ct_D+b\,t_Dt_C)+(\text{non-planar})$. The class is read on the BPS sector: external $\bar\lambda_{\dot a}$, $V_{+\dot a}$ (entering through $\fpp$, which is checked) and holomorphic momenta, on shell, where $\bar\lambda_{\dot a}(p)=u\,p_{+\dot a}$ and hence $\ghc(p)\leftrightarrow-2\ii u$. Equation-of-motion terms ($\varepsilon^{\dot a\dot b}p_{+\dot a}\bar\lambda_{\dot b}$) are $s$-exact and drop out.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[
+  glu/.style={line width=0.6pt, draw=black!85, decorate, decoration={coil, aspect=0.38, segment length=3.0pt, amplitude=1.2pt}},
+  fer/.style={line width=0.65pt, draw=black!85},
+  gho/.style={line width=0.7pt, densely dotted, draw=MidnightBlue!85!black},
+  vtx/.style={circle, fill=black, inner sep=1.1pt},
+  ins/.style={circle, draw=BrickRed!85!black, fill=BrickRed!10, inner sep=1.6pt, line width=0.6pt},
+  lab/.style={font=\scriptsize}]
+  \begin{scope}[shift={(-5.2,0)}]
+    \node[ins, label=left:{\scriptsize$E_{\mathfrak f}^A\,\fpp^B$}] (X) at (0,0) {};
+    \node[vtx] (a) at (1.3,0.75) {}; \node[vtx] (b) at (1.3,-0.75) {};
+    \draw[fer] (X) -- node[above, lab] {$\lambda$} (a); \draw[glu] (X) -- (b); \draw[fer] (a) -- (b);
+    \draw[fer] (a) -- (2.1,1.1) node[right, lab] {$\bar\lambda^C$}; \draw[glu] (b) -- (2.1,-1.1) node[right, lab] {$V^D$};
+    \node[lab] at (0.9,-1.55) {(a) $[E_{\mathcal O}]$: $\hat\nabla\lambda$ on the loop};
+  \end{scope}
+  \begin{scope}[shift={(0,0)}]
+    \node[ins, label=left:{\scriptsize$\fpp^A\bar\lambda^B$}] (X) at (0,0) {};
+    \node[ins, label=above:{\scriptsize$\Delta_0$}] (d) at (1.3,0.75) {}; \node[vtx] (b) at (1.3,-0.75) {};
+    \draw[fer] (X) -- (d); \draw[glu] (X) -- (b); \draw[fer] (d) -- (b);
+    \draw[fer] (d) -- (2.1,1.1) node[right, lab] {$\bar\lambda^C$}; \draw[fer] (b) -- (2.1,-1.1) node[right, lab] {$\bar\lambda^D$};
+    \node[lab] at (0.9,-1.55) {(b) $[\Delta_0\otimes\mathcal O]$};
+  \end{scope}
+  \begin{scope}[shift={(5.0,0)}]
+    \node[ins, label=left:{\scriptsize$E_{\mathfrak f}^A\,\partial\ghc^B$}] (X) at (0,0) {};
+    \node[vtx] (a) at (1.0,0.9) {}; \node[vtx] (b) at (2.0,0) {}; \node[ins, label=below:{\scriptsize mix}] (m) at (1.0,-0.9) {};
+    \draw[fer] (X) -- (a); \draw[glu] (a) -- (b); \draw[fer] (b) -- (m); \draw[gho] (m) -- (X);
+    \draw[fer] (a) -- (1.4,1.5) node[right, lab] {$\bar\lambda^C$}; \draw[fer] (b) -- (2.7,0) node[right, lab] {$\bar\lambda^D$};
+    \node[lab] at (1.0,-1.55) {(c) $O(\xi^2)$: Feynman-gauge mixing};
+  \end{scope}
+\end{tikzpicture}
+\caption{The three mechanisms of $s_1$ at order $g^2$. (a) the evanescent closure $E_{\mathfrak f}$ of the letter; (b) the action's Fierz breaking $\Delta_0$ fed through the operator; (c) for ghost letters, the $O(\xi)$ mixing $\bar\ghc\,\partial\!\cdot\!(\ii\,\Xi^TC_d\gamma\Lambda)$ of the Feynman gauge-fixing term.}\label{fig:bmhv-composite}
+\end{figure}
+
+\paragraph{5. Results.}
+\begin{proposition}[$s_1(\fpp^A\fpp^B)$ in BMHV]\label{prop:bmhv-ff}
+At order $g^2$ only $[E_{\mathcal O}]$ contributes: $E_{\mathcal O}=E_{\mathfrak f}^A\fpp^B+\fpp^AE_{\mathfrak f}^B$, plus the nonlinear terms of $\fpp$ and of $E_{\mathfrak f}$. The double insertion $\Delta_0\otimes\fpp\fpp$ starts at $g^3$. There are two pieces.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item One-site part, from colour $F_{Axy}F_{Cxy}\delta_{BD}$: $s_1\mathfrak f^A=-\ii\frac{g^2}{16\pi^2}F_{Axy}F_{Cxy}\,\varepsilon^{\dot a\dot b}\partial_{+\dot a}\bar\lambda_{\dot b}{}^C$. This is the $\lambda_-$ equation of motion, hence $s_0$-exact, $\propto s_0\lambda_-^\ddagger$. It is removed by the redefinition $\lambda_-^\ddagger\to(1+O(\hbar))\lambda_-^\ddagger$ of the letter.
+\item Two-site part, from colours $F_{ACx}F_{BDx}$ and $F_{ADx}F_{BCx}$, gauge invariant on shell. Its planar class per face is
+\begin{equation}\label{eq:bmhv-ff}
+s_1\operatorname{tr}(\cdots\mathfrak f\mathfrak f\cdots)\Big|_{\text{pair}}=\ii\,\frac{g^2N}{16\pi^2}\Big[\varepsilon^{\dot a\dot b}\operatorname{tr}(\bar\lambda_{\dot a}\nabla_{+\dot b}\mathfrak f)-\varepsilon^{\dot a\dot b}\operatorname{tr}(\nabla_{+\dot a}\mathfrak f\,\bar\lambda_{\dot b})\Big].
+\end{equation}
+In letters this is $\frac{\ii g^2}{2}\varepsilon(b,c)\big(\mathfrak f(p_1)\ghc(p_2)-\ghc(p_1)\mathfrak f(p_2)\big)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}[$s_1(\fpp^A\bar\lambda_{\dot a}{}^B)$ in BMHV]\label{prop:bmhv-flb}
+Here $E_{\mathcal O}=E_{\mathfrak f}^A\bar\lambda_{\dot a}{}^B$, since $E_{\bar\lambda}=0$ by Lemma~\ref{lem:bmhv-pp}. Both mechanisms contribute, as recorded in Table~\ref{tab:bmhv-split}. The planar class per face, modulo equations of motion, is
+\begin{equation}\label{eq:bmhv-flb}
+s_1\operatorname{tr}(\cdots\mathfrak f\,\bar\lambda_{\dot a}\cdots)\Big|_{\text{pair}}=\ii\,\frac{g^2N}{16\pi^2}\Big[\tfrac13\,\varepsilon^{\dot b\dot c}\operatorname{tr}(\nabla_{+\dot b}\bar\lambda_{\dot a}\,\bar\lambda_{\dot c})+\tfrac23\,\varepsilon^{\dot b\dot c}\operatorname{tr}(\bar\lambda_{\dot b}\nabla_{+\dot c}\bar\lambda_{\dot a})\Big].
+\end{equation}
+In letters this is $\frac{g^2}{12}(b_{\dot a}+2c_{\dot a})\,\varepsilon(b,c)\,\ghc(p_1)\ghc(p_2)=\tfrac12\,s_1(\mathfrak f\,\partial_{+\dot a}\ghc)$. The reversed order $\bar\lambda_{\dot a}\mathfrak f$ gives $(2b_{\dot a}+c_{\dot a})$ with the same normalization.
+\end{proposition}
+\begin{table}[H]\centering\footnotesize
+\input{tab_split.tex}
+\caption{Contributions to the class (letters $\ghc(p_i)$, $\mathfrak f(p_i)$ at sites $1,2$; $b=p_{1+}$, $c=p_{2+}$; units $g^2N/16\pi^2$ per face). For $\fpp\bar\lambda$ the evanescent closure alone gives $(2b+5c)/24$, and the double insertion $\Delta_0\otimes\mathcal O$ supplies $-c/24$. For the ghost letter the $O(\xi)$ graph and the $O(\xi^2)$ mixing graph contribute equal halves. The two representatives $\bar\lambda\,\partial\ghc$ and $\bar\lambda\bar\lambda$ of $\varepsilon D_+\ghc\,D_+\ghc$ are thus generated by different graphs.}\label{tab:bmhv-split}
+\end{table}
+
+\begin{remark}[the non-closed component $\fpp\lambda_a$]
+For an undotted gaugino the operator is not $s_4$-closed: $P=\fpp\,s_4\lambda_a\neq0$, with $s_4\lambda_a\supset\xi_aD,\ (\sigma^{\mu\nu}\xi)_aF_{\mu\nu}$. Theorem~\ref{thm:bmhv-s1} still defines $s_1(\fpp\lambda_a)$, with $E_{\mathcal O}=E_{\mathfrak f}\lambda_a$ and $P_d$ barred. Its value depends on the choice of $\delta P_{\mathrm{fin}}$ and carries no class. The engine output is in \texttt{stage25/out/s1\_fl*}: it has $VV$, $\lambda\lambda$ and order-$g$ $V$ channels.
+\end{remark}
+
+\paragraph{The counterterms.}
+The $\overline{\mathrm{MS}}$ poles of $[\mathcal O]\cdot\Gamma^{(1)}$ on the BPS sector, in units $g^k/16\pi^2\eps$ at order $g^k$, are as follows.
+\begin{itemize}
+\item Each $\fpp$ letter has a one-site part $-\tfrac32F_{Axy}F_{Cxy}\fpp^C$, which is $+3N\fpp^A$ for $\mathfrak{su}(N)$.
+\item There are two-site parts that are not gauge invariant on the BPS sector. They are mixings with BRST-exact and equation-of-motion operators.
+\item For $\fpp^A\bar\lambda_{\dot a}{}^B$ there is an order-$g$ mixing into one letter, $\frac{\ii}{6}F^{ABC}\,p_{+\dot a}\,\varepsilon(p_+,\bar\lambda^C)$. This is $\partial_{+\dot a}$ of the $\bar\lambda$ equation of motion.
+\end{itemize}
+$\delta\mathcal O_{\mathrm{sing}}$ is minus these, written as four-dimensional operators (\texttt{stage25/out/ct\_*}). None of them enters $s_1$ beyond the relation in Theorem~\ref{thm:bmhv-s1}.
+
+\paragraph{6. Comparison with the heat kernel, and the renormalization freedom.}
+\begin{theorem}[DR--BMHV reproduces the two-site density]\label{thm:bmhv-vs-hk}
+For every pure-SYM letter pair computed below, the DR--BMHV class of $s_1$ equals the heat-kernel two-site density of Section~\ref{sec:supercharge}. This holds exactly, including sign, normalization and the moment structure of the fan cell $R_1$:
+\begin{center}\footnotesize
+\input{tab_classes.tex}
+\end{center}
+(letters at sites $1,2$; $b=p_{1+}$, $c=p_{2+}$; units $g^2N/16\pi^2$ per face; $s_1$ itself, not the coefficient of an odd source).
+\end{theorem}
+The agreement involves the three mechanisms of Figure~\ref{fig:bmhv-composite} with weights that differ pair by pair, so it is a non-trivial test of the scheme independence of the class. The classes of $\fpp\bar\lambda_{\dot a}$ and of $\tfrac12\fpp\,\partial_{+\dot a}\ghc$ agree. This is DR's own check of $\bar\lambda\simeq\frac12\partial_+\ghc$, of $\hat s^2=0$, and of the restored identity. What is scheme dependent is:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item the finite parts $\delta\mathcal O_{\mathrm{fin}}$, $\delta P_{\mathrm{fin}}$ (operator mixing, including the order-$g$ mixing into $\partial(\text{EOM})$), which shift $s_1$ by $s_4$-exact terms on closed operators;
+\item the $d$-dimensional continuation of $\mathcal O$ and of the action (an evanescent change is a finite redefinition);
+\item $a+b$ in $\delta S_{\mathrm{recover\ susy}}$ (only $b-a$ is fixed), and the gauge;
+\item the representative of the output (for instance $\bar\lambda\,\partial\ghc$ versus $\bar\lambda\bar\lambda$).
+\end{enumerate}
+The class is invariant. On pairs that admit no letter-lowering redefinition other than equations of motion (all pairs above), the two-site density itself is invariant.
+
+\paragraph{Proof boundary.}
+The following is established. The definition of $\delta\mathcal O$ and of $s_1$ in BMHV (Definition~\ref{def:bmhv-composite}, Theorem~\ref{thm:bmhv-s1}). The one-loop evaluation for pure $\mathcal N=1$ SYM in Feynman gauge at order $g^2$: field part, all two-field outputs, $O(\xi)$ and $O(\xi^2)$. The exact equality of all eleven classes with the heat kernel.
+
+The following is not computed. The $g^3$ terms: their covariant completion $\partial\to\nabla$ follows from the exact BRST invariance of BMHV, and the three-letter terms are letter-raising. The antifield-dependent part of $s_1$, which is not needed for the class. The matter sector; the operator $\bar\phi\,\hat\psi_+$ of item (d) needs the chiral multiplet in the engine.

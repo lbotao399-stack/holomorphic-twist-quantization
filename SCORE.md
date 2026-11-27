@@ -1,0 +1,114 @@
+# Score of this repository
+
+**Current score: 65 / 100** (2026-11-27, after Stage 25).
+
+## What 100 means
+
+100 is the final goal, with every result in this repository used. The goal is a gap-free answer to *does quantization commute with the holomorphic twist?* for perturbative 4d $\mathcal N=1$ gauge theory. It has five parts:
+
+- **Existence.** An all-order physical quantization exists, at the regularized ($\varepsilon\to L$) level, for the action and for composite operators.
+- **Comparison.** It is quasi-isomorphic to the direct holomorphic quantization, and the physical $Q_-$ is identified on completed operators.
+- **Graphs.** Every $Q_n$ is computed from graphs of the original theory, with covariant derivatives, in the split and the standard gauge.
+- **Invariants.** Its scheme- and gauge-invariant part is identified and confirmed in a second regulator.
+- **Write-up.** All of this is in one current manuscript that discharges the assumption stated in arXiv:2611.24160 and is checked by someone other than the author.
+
+## Scoring rules
+
+- The score is the sum of the 28 items below, grouped in 8 areas.
+- An item gets its full weight when either:
+  - it is **proved**, using no hypotheses beyond the cited framework theorems (Costello–Gwilliam; Maggiore–Piguet–Wolf and Brandt anomaly cohomology; Wang's convergence theorem); or
+  - it is **computed exactly** by a script whose output is in the repository.
+- It gets a stated fraction when it is checked only in a finite range, or proved with a retained hypothesis.
+- It gets 0 when it is not done.
+- Every grade names its evidence. A stage README that moves an item should say which one, and this file should be updated in the same commit.
+
+## A. Existence of the quantization — 9 / 12
+
+| item | weight | score | evidence | missing |
+|---|---|---|---|---|
+| A1 All-order extended-BRST QME, compact semisimple $G$, vanishing cubic anomaly | 4 | 4 | [stage22](stage22/README.md), `physical-quantization-and-ghosts.tex` | — |
+| A2 Rigid SUSY/translation ghosts as coefficients; restriction to $Q_-$ as a dg coefficient map | 3 | 3 | stage22 | — |
+| A3 Regularized level for the action and for operators; locality of operator counterterms | 3 | 2 | stage22 source locality (finite-jet, Wang) | Proof only on a preserved finite-jet sector. Composite-source vertices "require their own argument". |
+| A4 Abelian factors, perturbative R-current anomalies | 2 | 0 | — | Declared outside scope (root README). |
+
+## B. The comparison theorem — 13 / 20
+
+| item | weight | score | evidence | missing |
+|---|---|---|---|---|
+| B1 Classical local quasi-isomorphism lifts to a quantum one; BPS spectral pages | 6 | 4 | stage22 | It keeps the relative-BRST assumptions of App. B of arXiv:2611.24160 and the completed, $\hbar$-torsion-free module hypotheses. |
+| B2 Physical Noether $Q_-$ identified on completed operators, before cohomology | 5 | 5 | [stage23](stage23/README.md), `physical-ward-identity.md`, `physical-shortcut-theorem.md` | — |
+| B3 Coupling matching (marginal deformation complex, flavour action) | 4 | 3 | stage22/23 | Higher coefficients under the full formal flavour action are not settled in general. |
+| B4 All-source cancellation with an explicit contractible remainder at every order | 5 | 1 | stage23 (through three loops) | There is no unrestricted all-source theorem, and the remainder is not determined at all orders. |
+
+## C. $Q_1$ from the original theory — 14 / 15
+
+| item | weight | score | evidence | missing |
+|---|---|---|---|---|
+| C1 All letter pairs (gauge and matter), manuscript action, two-site densities and closed traces | 5 | 5 | [stage24](stage24/README.md), `report/q1_report.pdf` | — |
+| C2 Standard gauge and the gauge path; $s_1^{G_0}-s_1^{\rm split}=Q_{\rm lin}U_1$ | 3 | 3 | stage24, stage19, stage23 path proof | — |
+| C3 Covariant completion at all orders in $g$ | 3 | 2 | stage24 §2d–2e: $g^2$ and $g^3$ direct; split-connection proposition | The standard-gauge $g[V_+,\cdot]$ terms are representative data; there is no all-order proof there. |
+| C4 Renormalization freedom: fixed part (two-site density) versus choices | 4 | 4 | stage24 §2b; [stage25](stage25/README.md) refinement (letter-lowering counterterms are EOM-type) | — |
+
+## D. All $Q_n$ from the original theory — 13 / 15
+
+| item | weight | score | evidence | missing |
+|---|---|---|---|---|
+| D1 Two loops from original-theory graphs (fan along $t,t'$ pointwise; kite $=0$) | 4 | 4 | stage24 §2c, §2e: `q2_fan.json`, `fan_paths.json` | — |
+| D2 Letter structure $B_n$ for every $n$; closed formula for $Q_n$ | 4 | 4 | stage24 §2f: induction proof; exact checks to $n=5$ and $6$ | — |
+| D3 Split-to-twisted step for all $n$, with every hypothesis an identity of the action | 4 | 3 | stage24 `split_facts.json` | Contact-line loops longer than three vertices are proved only structurally. |
+| D4 Standard gauge beyond one loop | 3 | 2 | stage24: two-loop fan in $\Pi G_0\Pi$ | The $s_0$-exact part of $s_2^{\rm std}$ needs $u_2$ and the two-loop path graphs. |
+
+## E. Composite operators in a second scheme — 5 / 10
+
+| item | weight | score | evidence | missing |
+|---|---|---|---|---|
+| E1 $\delta\mathcal O$ and $s_1$ defined in DR–BMHV by the action principle; pole-level matching; finite mismatch $=s_1$ | 3 | 3 | stage25, `report/dr_composite.tex` (Def., Thm.) | — |
+| E2 Explicit DR values equal the heat-kernel density | 3 | 2 | stage25 `letter_check.json`: 11 pure-SYM pairs, DR/HK $=1$ | The matter pairs. |
+| E3 Matter sector in DR ($\bar\phi\hat\psi_+$, superpotential) | 2 | 0 | — | Chiral multiplet in `stage25/model.py`. |
+| E4 Beyond one loop / antifield part / $g^3$ in DR | 2 | 0 | — | — |
+
+## F. Generality — 4 / 10
+
+| item | weight | score | evidence | missing |
+|---|---|---|---|---|
+| F1 Arbitrary matter representations with superpotential, manuscript normalization, all orders | 4 | 2 | stage23 certificate (arbitrary reps, specified $W$); stage20/21 charge argument | The $W\neq0$ charge argument has not been re-run in the manuscript normalization (stage24 §3). |
+| F2 $\mathcal N=4$: full $\mathfrak{psl}(4\vert4)$ at one loop | 3 | 2 | [n4](n4/README.md): $D_1$, $Q_1$, $K_1$, $\{Q,S\}$, $\{Q,\bar Q\}$ verified | $Q^\dagger=S$ at one loop is in progress. |
+| F3 Beyond flat, perturbative, non-abelian scope | 3 | 0 | — | Outside the stated results. |
+
+## G. Write-up and use of the results — 2.5 / 13
+
+| item | weight | score | evidence | missing |
+|---|---|---|---|---|
+| G1 One current manuscript with every result (Stages 22–25), compiled PDF equal to source | 5 | 1.5 | Monograph source is at Stage 23; stage24 report and the stage25 drop-in are separate. | Compiled PDFs are still Stage 22. Stages 24–25 are not merged, and the latest article is outside the repository. |
+| G2 The assumption of arXiv:2611.24160 (twisting commutes with quantization for composite operators) discharged by a cited theorem | 4 | 1 | stated here (stage23 theorem) | Not yet carried into that paper or into a joint statement. |
+| G3 External check: posted preprint, referee, or independent reproduction | 4 | 0 | — | — |
+
+## H. Reproducibility — 4.5 / 5
+
+| item | weight | score | evidence | missing |
+|---|---|---|---|---|
+| H1 Every stage reruns from its folder with documented commands and recorded outputs | 3 | 2.5 | per-stage scripts and JSON logs; stage25 rerun from scratch | Historical engines (Stages 12–21) fix some coefficients by the master equation rather than reading the action. |
+| H2 Key numbers confirmed by two independent engines or regulators | 2 | 2 | n4 "2E" rows; heat kernel versus DR–BMHV (stage25); stage12 versus stage24 | — |
+
+## Totals
+
+| area | weight | score |
+|---|---|---|
+| A Existence | 12 | 9 |
+| B Comparison theorem | 20 | 13 |
+| C $Q_1$, original theory | 15 | 14 |
+| D All $Q_n$, original theory | 15 | 13 |
+| E Second scheme | 10 | 5 |
+| F Generality | 10 | 4 |
+| G Write-up and use | 13 | 2.5 |
+| H Reproducibility | 5 | 4.5 |
+| **total** | **100** | **65** |
+
+**History.** Stage 25 added E1 and E2 (5 points), and its EOM refinement completes the evidence for C4.
+
+**Largest gains available.**
+1. G1: merge Stages 24–25 into the monograph and rebuild the PDFs (+3.5).
+2. B4 and B1: an all-source cancellation theorem, and removal of the relative-BRST assumption (up to +6).
+3. E2–E3: the matter sector in the DR engine (+3).
+4. F1: rerun the $W\neq0$ charge argument in the manuscript normalization (+2).
+5. G3: post the preprint (+4).
