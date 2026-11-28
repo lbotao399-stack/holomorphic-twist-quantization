@@ -1,6 +1,6 @@
 # Score of this repository
 
-**Current score: 70 / 100** (2026-11-27, after Stage 26).
+**Current score: 76 / 100** (2026-11-27, after Stage 27).
 
 ## What 100 means
 
@@ -31,14 +31,14 @@
 | A3 Regularized level for the action and for operators; locality of operator counterterms | 3 | 3 | [stage26/source_locality.md](stage26/source_locality.md): nilpotent-source renormalization, graph finiteness, naturality and local source recursion on the full coefficientwise finite-jet space; [294 exact checks](stage26/source_contact_jets.json) | — (formal local operators have finite jet order at each coefficient; unrestricted source cancellation is separately B4). |
 | A4 Abelian factors, perturbative R-current anomalies | 2 | 0 | — | Declared outside scope (root README). |
 
-## B. The comparison theorem — 13 / 20
+## B. The comparison theorem — 18 / 20
 
 | item | weight | score | evidence | missing |
 |---|---|---|---|---|
 | B1 Classical local quasi-isomorphism lifts to a quantum one; BPS spectral pages | 6 | 4 | stage22 | It keeps the relative-BRST assumptions of App. B of arXiv:2611.24160 and the completed, $\hbar$-torsion-free module hypotheses. |
 | B2 Physical Noether $Q_-$ identified on completed operators, before cohomology | 5 | 5 | [stage23](stage23/README.md), `physical-ward-identity.md`, `physical-shortcut-theorem.md` | — |
-| B3 Coupling matching (marginal deformation complex, flavour action) | 4 | 3 | stage22/23 | Higher coefficients under the full formal flavour action are not settled in general. |
-| B4 All-source cancellation with an explicit contractible remainder at every order | 5 | 1 | stage23 (through three loops) | There is no unrestricted all-source theorem, and the remainder is not determined at all orders. |
+| B3 Coupling matching (marginal deformation complex, flavour action) | 4 | 4 | [stage27/flavour_matching.md](stage27/flavour_matching.md): full normalized local normalizer, constant-flavour quantum homotopy with mixed-wheel transgression, complete formal coefficient and stabilizer equations; [37 exact groups](stage27/flavour_matching.json), including all eleven cubic tensors through six orders | — in the existing massless marginal sector; the answer is the full formal flavour orbit, not independent canonical higher coefficients. |
+| B4 All-source cancellation with an explicit contractible remainder at every order | 5 | 5 | [stage27/all_source_theorem.md](stage27/all_source_theorem.md): explicit finite local homotopy on every original polynomial jet, genuine formal source maps, all-contact Ward recursion and prescribed-comparison remainder at every order; [full-field identities](stage27/all_source_homotopy.json), [nonzero contacts at all loop orders](stage27/all_source_contacts.json), [source coherence and remainder](stage27/all_source_coherence.json) | — on the coefficientwise finite-jet total BV source complex. Raw contact graphs and remainders can be nonzero and are retained. The independent relative-BRST issue remains B1. |
 
 ## C. $Q_1$ from the original theory — 14 / 15
 
@@ -58,13 +58,13 @@
 | D3 Split-to-twisted step for all $n$, with every hypothesis an identity of the action | 4 | 4 | stage24 `split_facts.json`; [stage26/audit_contact_chains.md](stage26/audit_contact_chains.md): all-length original-field terminal proof, 720 ordinary and 160 marked pairings, complete auxiliary-field vertex census and three nonzero raw contact terms | — in the stated massless cubic, covariant-letter sector; arbitrary source endpoints remain B4. |
 | D4 Standard gauge beyond one loop | 3 | 2 | stage24: two-loop fan in $\Pi G_0\Pi$ | The $s_0$-exact part of $s_2^{\rm std}$ needs $u_2$ and the two-loop path graphs. |
 
-## E. Composite operators in a second scheme — 6 / 10
+## E. Composite operators in a second scheme — 7 / 10
 
 | item | weight | score | evidence | missing |
 |---|---|---|---|---|
 | E1 $\delta\mathcal O$ and $s_1$ defined in DR–BMHV by the action principle; pole-level matching; finite mismatch $=s_1$ | 3 | 3 | stage25, `report/dr_composite.tex` (Def., Thm.) | — |
 | E2 Explicit DR values equal the heat-kernel density | 3 | 2 | stage25 `letter_check.json`: 11 pure-SYM pairs, DR/HK $=1$ | The matter pairs. |
-| E3 Matter sector in DR ($\bar\phi\hat\psi_+$, superpotential) | 2 | 0 | — | Chiral multiplet in `stage25/model.py`. |
+| E3 Matter sector in DR ($\bar\phi\hat\psi_+$, superpotential) | 2 | 1 | [stage27/matter_konishi.md](stage27/matter_konishi.md): original completed adjoint source at $W=0$, all original two-gaugino entries, direct evanescent and action-breaking insertions, connected graph census and finite-source prescription; [independent Clifford replay](stage27/matter_wick_replay.json), [heat-kernel comparison](stage27/matter_konishi_compare.json) | Other matter pairs, general complex representations, nonzero superpotential channels and other antifield outputs. E2 is unchanged; this is partial E3 credit only. |
 | E4 Beyond one loop / antifield part / $g^3$ in DR | 2 | 1 | [stage26/audit_dr_g3_f.md](stage26/audit_dr_g3_f.md), [complete exact tensors](stage26/audit_dr_g3_f.json): both $\mathfrak f\bar\lambda_{\dot a}\to\Lambda\Lambda V$ channels at one loop, order $g^3$, with direct/double insertions and finite restoring prescription; [all barred-gaugino pairs](stage26/audit_dr_g3.json); independent topology and radial audits | Other $g^3$ channels, general antifield output, and two loops. |
 
 ## F. Generality — 6 / 10
@@ -72,7 +72,7 @@
 | item | weight | score | evidence | missing |
 |---|---|---|---|---|
 | F1 Arbitrary matter representations with superpotential, manuscript normalization, all orders | 4 | 4 | [stage26/superpotential_proof.md](stage26/superpotential_proof.md): literal 477-monomial action charge certificate, five exhaustive contraction tables, exact physical primitive and constructive local positive-charge contraction; [31 grouped checks](stage26/superpotential_charge.json) | — in the existing massless cubic-superpotential scope; linear terms/new vacua and unrestricted negative-charge sources are not included. |
-| F2 $\mathcal N=4$: full $\mathfrak{psl}(4\vert4)$ at one loop | 3 | 2 | [n4](n4/README.md): $D_1$, $Q_1$, $K_1$, $\{Q,S\}$, $\{Q,\bar Q\}$ verified | $Q^\dagger=S$ at one loop is in progress. |
+| F2 $\mathcal N=4$: full $\mathfrak{psl}(4\vert4)$ at one loop | 3 | 2 | [n4](n4/README.md): $D_1$, $Q_1$, $K_1$, $\{Q,S\}$, $\{Q,\bar Q\}$ verified; [stage27/adjoint_ward.md](stage27/adjoint_ward.md) closes reflection and $K$-Ward steps conditionally, with [823 exact gates](stage27/adjoint_reflection.json) | A complete one-loop equivariant QME in the full superconformal ghost complex is still required by the new adjointness proof. Its conditional result receives no additional point. |
 | F3 Beyond flat, perturbative, non-abelian scope | 3 | 0 | — | Outside the stated results. |
 
 ## G. Write-up and use of the results — 2.5 / 13
@@ -95,22 +95,24 @@
 | area | weight | score |
 |---|---|---|
 | A Existence | 12 | 10 |
-| B Comparison theorem | 20 | 13 |
+| B Comparison theorem | 20 | 18 |
 | C $Q_1$, original theory | 15 | 14 |
 | D All $Q_n$, original theory | 15 | 14 |
-| E Second scheme | 10 | 6 |
+| E Second scheme | 10 | 7 |
 | F Generality | 10 | 6 |
 | G Write-up and use | 13 | 2.5 |
 | H Reproducibility | 5 | 4.5 |
-| **total** | **100** | **70** |
+| **total** | **100** | **76** |
 
 **History.** Stage 25 added E1 and E2 (5 points), and its EOM refinement completes the evidence for C4.
 
 Stage 26 adds A3 (+1), D3 (+1), E4 (+1), and F1 (+2): **65 to 70**. The evidence is in [stage26/README.md](stage26/README.md), with executable exact certificates and internal independent reviews. The original rubric weights and all G/H grades are unchanged. The extra current-triangle and finite current-allocation calculations receive no E2/E3 credit because the supersymmetric matter-composite matching remains open.
 
+Stage 27 adds B3 (+1), B4 (+4), and E3 (+1): **70 to 76**, exceeding the requested target of 75. The evidence is in [stage27/README.md](stage27/README.md), including the full source-coherence proof and exact original-field calculations. The original weights and all G/H grades remain unchanged. The separate conditional $\mathcal N=4$ adjointness argument receives no additional F2 credit. [Independent internal review](stage27/independent_review.md) distinguishes the all-order proofs from finite certificates and records the corrections made during review; it is not counted as G3 external verification.
+
 **Largest gains available.**
 1. G1: merge Stages 24–25 into the monograph and rebuild the PDFs (+3.5).
-2. B4 and B1: an all-source cancellation theorem, and removal of the relative-BRST assumption (up to +6).
-3. E2–E3: the matter sector in the DR engine (+3).
+2. B1: remove the relative-BRST and completed-module assumptions (+2).
+3. E2–E3: complete the remaining matter pairs and superpotential sector in DR (+2).
 4. D4/E4: the standard-gauge two-loop remainder, further DR channels and antifield outputs (up to +2).
 5. G3: post the preprint (+4).
