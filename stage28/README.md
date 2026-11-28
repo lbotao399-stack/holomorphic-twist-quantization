@@ -11,9 +11,9 @@ is substituted for it.
 | Problem | Exact result in this stage | Remaining calculation |
 | --- | --- | --- |
 | Pure \(\mathcal N=1\) SYM \(Q_1\), arbitrary ordered \(D_{+\dot a}\) | All two-letter field-output amplitudes through coupling degree two; exact generating density for every finite ordered derivative word; original equation-of-motion terms retained | Higher coupling degrees in the fixed standard-gauge representative, general antifield outputs and higher rigid-ghost coefficients |
-| Pure \(\mathcal N=1\) SYM \(Q_2\) | Complete exact leading \(g^3\), zero-derivative \(\mathfrak f^3\to\bar\lambda V\) coefficient: all 26,544 original contractions, full open source forests, bulk zeros and the source/partner matching theorem | Other inputs, derivative words, higher coupling degrees, full antifield outputs and joint Noether-current identification |
+| Pure \(\mathcal N=1\) SYM \(Q_2\) | Complete exact leading \(g^3\), zero-derivative \(\mathfrak f^3\to\bar\lambda V\) and \(\mathfrak f\mathfrak f\bar\lambda\to\bar\lambda\bar\lambda\) coefficients: 26,544 and 19,536 original contractions, full open forests, independently proved source/partner matching and fresh byte-identical replays | Other inputs, derivative words, higher coupling degrees, full antifield outputs and joint Noether-current identification |
 | General chiral matter \(Q_1\) | Gauge-restored leading two-gaugino coefficient for every covariant polynomial completed chiral source; both representation indices remain open, with nonzero invariant cubic \(W,\bar W\) allowed | Other matter-pair outputs, derivatives and the nonlinear higher-coupling source restoration |
-| Recovery at every loop order | Noncircular local Ward recursion, full quadratic Batalin–Vilkovisky counterterm breaking, and an exact open Clifford implementation | The original graph and source-counterterm coefficients required by that recursion |
+| Recovery at every loop order | Noncircular local Ward recursion, full quadratic Batalin–Vilkovisky counterterm breaking, exact open Clifford algebra and terminal two-chain contraction preserving every surviving state tensor | The original graph/source-counterterm coefficients and a consistent continuation of the surviving multi-chain state tensors with source/contact normalization |
 
 The score remains **76.5/100**. The new evidence strengthens the existing
 partial second-regulator items; it does not complete the missing channels
@@ -198,7 +198,9 @@ open-colour computation has 772 checks, the independent Majorana and
 polynomial calculation 5,093, and the independent ordinary-source
 pole/normalization calculation 296.
 
-## 3. Complete leading cubic-source coefficient
+## 3. Complete leading two-loop coefficients
+
+### Three field strengths
 
 [The exact result](two_loop_exact_result.md) gives the complete
 antifield-degree-zero coefficient of
@@ -240,6 +242,78 @@ zero. Thus no additional finite source/partner coefficient is left in
 this component in the declared source prescription. Other components of
 the full charge and the joint physical-current normalization remain
 outside this result.
+
+### Two field strengths and one gaugino
+
+The [complete mixed result](two_loop_mixed_result.md) calculates
+\(s_2(\mathfrak f^A\mathfrak f^B\bar\lambda^E_{\dot a})\)
+at \(g^3\), with ordered outputs
+\(\bar\lambda^C(p),\bar\lambda^D(v)\). Its eight barred
+covariants have the momentum triples
+
+\[
+(p,p,p),\ (p,p,v),\ (p,v,p),\ (p,v,v),\
+(v,p,p),\ (v,p,v),\ (v,v,p),\ (v,v,v).
+\]
+
+For example, the first triple means
+\(p_{+\dot a}
+[\epsilon^{\dot b\dot c}p_{+\dot b}\bar\lambda^C_{\dot c}(p)]
+[\epsilon^{\dot d\dot e}p_{+\dot d}\bar\lambda^D_{\dot e}(v)]\).
+The full finite coefficients multiplying these covariants, in units
+\(i g^3/(16\pi^2)^2\), are
+
+| Original colour tensor | Coefficient vector in the displayed order |
+| --- | --- |
+| \(F_{ACx}F_{BDy}F_{Exy}\) | \((-7/432,\ 3/32,\ -1/36,\ -11/864,\ -11/864,\ 3/32,\ -1/36,\ -7/432)\) |
+| \(F_{ACx}F_{Bxy}F_{DEy}\) | \((1/864,\ -3/64,\ 1/72,\ -1/48,\ 95/1728,\ -43/432,\ 1/24,\ -11/288)\) |
+| \(F_{ADx}F_{BCy}F_{Exy}\) | \((7/432,\ -3/32,\ 1/36,\ 11/864,\ 11/864,\ -3/32,\ 1/36,\ 7/432)\) |
+| \(F_{ADx}F_{Bxy}F_{CEy}\) | \((11/288,\ 43/432,\ -1/24,\ -95/1728,\ 1/48,\ 3/64,\ -1/72,\ -1/864)\) |
+| \(F_{Axy}F_{BCx}F_{DEy}\) | \((1/864,\ -3/64,\ 1/72,\ -1/48,\ 95/1728,\ -43/432,\ 1/24,\ -11/288)\) |
+| \(F_{Axy}F_{BDx}F_{CEy}\) | \((11/288,\ 43/432,\ -1/24,\ -95/1728,\ 1/48,\ 3/64,\ -1/72,\ -1/864)\) |
+
+The coefficient is the ordered amputated two-fermion kernel; its local
+density has the usual factor \(1/2\). No Jacobi quotient or field
+equation is used. All logarithms and zeta terms cancel. The bare
+action-breaking family contributes nontrivially in this channel;
+its odd-source sign is included. Ten unreduced simple-pole colour rows
+are recorded separately before overall minimal subtraction.
+
+The [full Lorentz classification](two_loop_mixed_basis.md) has twenty
+covariants: eight barred and twelve undotted. Two of the undotted
+covariants have left spin \(5/2\) and would be missed by keeping only
+spin \(3/2\). The [complete original-graph chirality proof](two_loop_mixed_chirality.py)
+sets all twelve undotted coefficients to zero for arbitrary momenta.
+One generic momentum pair alone has rank eighteen and cannot justify
+that conclusion. All thirty-two original spinor entries are checked
+after the separate theorem, including the zero entries.
+
+The graph audit contains 19,536 original Wick contractions, 3,232
+ordinary-action representatives, 1,488 explicit proved-zero records
+and 872 evaluated source orbits. A fresh complete replay uses no
+reference amplitude checkpoint and reproduces all 7,291,997
+uncompressed audit bytes. The [independent reconstruction](two_loop_mixed_reconstruction_review.md)
+reaggregates every individual graph, compares all 340 nonzero raw
+entries, checks 5,632 original-entry identities and 880 coefficient
+equalities, and proves both input exchange and output fermion
+antisymmetry for arbitrary momenta.
+
+The [source/partner matching](chiral_mixed_source_matching.md) and
+[bulk-counterterm calculation](two_loop_mixed_bulk_counterterms.md)
+retain the nonzero classical partner, the ordinary order-\(g\)
+open source pole, genuine evanescent source families, the two-loop
+one-field antifield sector and the mixed action/source bracket.
+The finite counterterm contribution cancels only after combining
+the ordinary bubble and its whole source pole. This closes this
+component in the same declared finite normalization; it does not
+determine the remaining components of the two-loop charge.
+
+Products of two external hatted spinor chains also needed a separate
+proof. The [15,027-check branch certificate](two_loop_mixed_hat_certificate.md)
+eliminates every possible pair of rank-three state bilinears through
+the exact adjacent hatted-slash identity before integration. Thus the
+general state ambiguity discussed below does not enter this mixed
+coefficient.
 
 ### Earlier integral and subgraph calculations
 
@@ -446,6 +520,30 @@ The finite coefficient in its product with a double pole depends on
 the \(\epsilon^2\) term. The implementation checks complete open
 matrices, not only their terminal scalar contractions.
 
+Two distinct external fermion chains require more information than
+one sewn matrix word. The original scalar normalization of the
+commuting hatted spinor does not determine a rank-three bilinear
+contracted with another rank-three bilinear. The exact
+[quartic Clifford identity](chiral_hat_state.md) exhibits equally
+normalized states with contracted values \(42\) and \(0\).
+[recovery_two_chains.py](recovery_two_chains.py) retains every allowed
+antisymmetric rank and rejects a Laurent calculation with unspecified
+state tensors. Its 2,078 exact checks compare the full matrix
+contractions of 664 complete word/cut patterns and 24 relative rank-four
+permutations in three states. These integer-dimensional checks do not
+assign a dimensional continuation. The leading mixed graph family has
+its own complete numerator proof that every additional rank-three
+coefficient vanishes; that proof is not extended to arbitrary orders.
+
+The [regular-module calculation](chiral_regular_module.md) also checks
+a possible continuation of the scalar word functional. It succeeds
+on bare Clifford words but fails to identify the original open-source
+normalization with a single normalized cyclic trace after source
+sewing. All 1,757 checks and the general finite-module argument are
+recorded. No all-loop source prescription is adopted from that
+construction. These explicit failures prevent the recovery algorithm
+from silently assigning values to missing evanescent source data.
+
 ## 5. Reproduction and review
 
 The verified environment is Python 3.12.14 with the versions in
@@ -461,9 +559,11 @@ compares recorded output byte for byte. The derivative driver performs
 its raw graph regeneration in isolated temporary copies and does not
 depend on a pickle cache. Individual lanes can be run with
 `--lane recovery`, `--lane chiral`, `--lane two-loop`,
-`--lane exact-two-loop`, or `--lane derivatives`. The exact-two-loop lane
-recomputes the complete sum without checkpoints; its losslessly compressed
-audit is checked using the uncompressed exact bytes.
+`--lane exact-two-loop`, `--lane mixed-two-loop`, or `--lane derivatives`.
+Both complete two-loop lanes recompute their full sums without reference
+checkpoints; the losslessly compressed audits are compared using their
+uncompressed exact bytes. The mixed lane first repeats the complete
+one-loop gate for its memory-conscious tensor attachment order.
 
 Read [review.md](review.md) and the separate
 [derivative review](derivative_review.md) and

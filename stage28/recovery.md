@@ -285,14 +285,54 @@ Consequently
 
 Taking the four-dimensional limit of either separate open factor
 before sewing gives zero and loses these terms. The old one-loop
-metric-part evaluator is valid only at its stated terminal evaluation;
-it is not a tensor-valued subgraph counterterm evaluator.
+metric-part evaluator is not a tensor-valued subgraph counterterm
+evaluator. Even at a terminal evaluation with several external
+fermion chains, it requires an additional proof that every nonscalar
+constant-spinor tensor has zero coefficient.
 
 For the actual subtracted two-loop nested integral, the full pole
 coefficients change the finite number: the independent calculation
 in this stage obtains **1**, with the original scale logarithms
 cancelling. Equation (9) is the algebraic obstruction, not a substitute
 for that integral or for a supercharge amplitude.
+
+### Two distinct constant-spinor chains
+
+The original common commuting hatted spinor obeys
+\(s_0^T\widehat C s_0=1\). Its rank-one and rank-two
+antisymmetric Clifford bilinears vanish, but the rank-three charge
+word is symmetric. The complete quartic identity and exact
+counterexample in [chiral_hat_state.md](chiral_hat_state.md) show that
+the scalar normalization does not fix the product of two rank-three
+bilinears. A separate normalized trace on each chain would lose it.
+
+[recovery_two_chains.py](recovery_two_chains.py) implements the exact
+all-rank terminal contraction of two distinct chains. Every
+antisymmetric word is retained until all its index contractions are
+known. Independent contracted state tensors remain explicit. The
+Laurent helper rejects a missing continuation of such a tensor rather
+than assigning zero. Its [2,078-check certificate](recovery_two_chains.json)
+includes all paired words through six letters, every division into
+two chains, and every relative permutation of two rank-four words,
+compared with complete Clifford matrices in three different states.
+
+For the leading mixed two-loop source, the
+[complete branch proof](two_loop_mixed_hat_certificate.md) establishes
+that every candidate rank-three pair has zero coefficient before
+integration. This permits the terminal metric rule for that specific
+graph family. Higher couplings or other sources require their own
+proof or explicit evanescent source data. The all-order recursion
+includes those data; it does not eliminate their calculation.
+
+The [left regular module calculation](chiral_regular_module.md)
+tests a possible realization of the scalar Clifford word functional.
+It reproduces that functional on every bare word, but its normalized
+closed trace gives the original rank-one source tensor a different
+value from its open spinor pairing. The complete exterior-basis
+resolution forces the discrepancy for a cyclic extension containing
+those source tensors. A scalar source rescaling fails after a second
+source sewing. The 1,757-check certificate includes both obstructions;
+no new all-loop prescription follows from the bare-word identity.
 
 ## 5. Finite computation at each requested order
 
@@ -336,6 +376,8 @@ Run from the repository root:
 ```bash
 python stage28/recovery_clifford.py
 python stage28/recovery_recursion.py
+python stage28/recovery_two_chains.py --check
+python stage28/chiral_regular_module.py --check
 ```
 
 The Clifford certificate checks 5,120 entries of complete open matrices,

@@ -15,7 +15,8 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 LANES = {
-    "recovery": ["recovery_clifford.py", "recovery_recursion.py", "finite_normalization.py"],
+    "recovery": ["recovery_clifford.py", "recovery_recursion.py", "finite_normalization.py",
+                 "chiral_hat_state.py", "recovery_two_chains.py", "chiral_regular_module.py"],
     "chiral": ["chiral_konishi.py", "chiral_recovery.py", "chiral_scope.py",
                "chiral_open_colour.py", "chiral_generalized.py", "chiral_generalized_source_review.py"],
     "two-loop": ["two_loop_masters.py", "two_loop_census.py", "two_loop_delta.py",
@@ -29,6 +30,14 @@ LANES = {
                        "two_loop_exact_one_loop.py", "two_loop_exact_run.py",
                        "two_loop_exact_symmetry", "two_loop_exact_orbits.py",
                        "two_loop_exact_reconstruct.py"],
+    "mixed-two-loop": ["two_loop_mixed_run.py", "two_loop_mixed_canonical.py",
+                       "two_loop_mixed_basis.py", "two_loop_mixed_hat_certificate.py",
+                       "two_loop_mixed_chirality.py", "two_loop_mixed_one_loop.py",
+                       "chiral_mixed_open_pole.py", "chiral_mixed_source_matching.py",
+                       "two_loop_mixed_bulk_counterterms.py",
+                       "two_loop_mixed_ordered_reproduce.py",
+                       "two_loop_mixed_reconstruct.py",
+                       "two_loop_mixed_reconstruction_review.py"],
     "derivatives": ["derivative_reproduce.py"],
 }
 SPECIAL_RUNS = {
@@ -38,6 +47,11 @@ SPECIAL_RUNS = {
     "two_loop_exact_orbits.py": {"args": ["--workers", "4"],
                                  "output": "two_loop_exact_all.json.gz", "delegated": True},
     "two_loop_exact_reconstruct.py": {"output": "two_loop_exact_coefficients.json"},
+    "two_loop_mixed_run.py": {"output": "two_loop_mixed_census.json"},
+    "two_loop_mixed_ordered_reproduce.py": {"args": ["--workers", "4"],
+                                           "output": "two_loop_mixed_all.json.gz",
+                                           "delegated": True},
+    "two_loop_mixed_reconstruct.py": {"output": "two_loop_mixed_coefficients.json"},
 }
 
 

@@ -264,3 +264,120 @@ breaking bridge is shown zero with an open original spinor endpoint;
 no invalid trace-of-one-generator argument is used for the polynomial
 Jacobian. The nonzero-superpotential example retains the contraction
 into the potential itself, as well as its nonzero classical partner.
+
+## Complete mixed two-loop coefficient and source matching
+
+The [mixed result](two_loop_mixed_result.md) sums all 19,536 original
+Wick contractions for the zero-added-derivative
+\(f^A f^B\bar\lambda^E_{\dot a}\) source at \(g^3\).
+Both input dotted components and all thirty-two original output
+spinor entries are retained. Its six finite colour rows have eight
+barred momentum coefficients each; the ten simple-pole rows, separate
+evanescent-source family and nonzero action-breaking family are
+recorded independently. All logarithms, zeta coefficients and higher
+poles cancel. The ordered two-fermion kernel has a factor \(1/2\)
+when converted to the local density.
+
+The [independent Lorentz review](two_loop_mixed_basis_review.md)
+caught two missing spin-\(5/2\) covariants. The corrected full space
+has twenty dimensions. One generic momentum pair has rank eighteen
+and is insufficient to reconstruct a general element of that space.
+The code supports a second fixture for unrestricted recovery. For
+this particular graph family a separate all-momentum chirality proof
+sets all twelve undotted coefficients to zero, after which the eight
+barred coefficients are determined by one unrestricted fixture.
+The conditional recovery interface explicitly requires that theorem;
+zero fixture entries alone do not authorize it.
+
+The [hatted-chain certificate](two_loop_mixed_hat_certificate.md)
+also closes a genuine algebraic issue. The scalar normalization of
+the original commuting hatted spinor does not imply that its rank-three
+bilinear is zero. The complete leading graph census permits only
+eight pairs of candidate rank-three chains per source component.
+Every one contains adjacent equal hatted momenta whose Clifford square
+reduces exactly to the scalar momentum square, eliminating the
+rank-three coefficient before integration. This is a full branch
+proof, including the open words crossing source-forest boundaries.
+It is not a general normalized-trace replacement for each chain.
+
+The complete raw sum was regenerated in a fresh calculation with
+no amplitude checkpoint input. All 872 prepared graph tensors and
+all available separate bare/forest records agree with the reference.
+The decompressed 7,291,997-byte audit is byte-identical. The second
+evaluation changes only the tensor attachment order, after reproducing
+the entire 14,376-check one-loop certificate byte for byte. The
+[independent coefficient calculation](two_loop_mixed_reconstruction_review.md)
+uses its own fraction arithmetic, colour transport and full-entry
+linear solver. It reaggregates all individual graphs from the checked-in
+compressed record, compares all 340 nonzero raw scalar entries,
+checks 5,632 full-entry equations, 880 primary coefficient equalities,
+880 input exchanges and 880 fermion exchanges. All thirty-two entries
+of a concrete Lie-algebra evaluation are independently checked; its
+\(5/24\) entry proves that the answer survives actual Lie identities.
+All 224 rational cells in the final four tables were also checked
+against that independent extraction.
+
+The [source matching proof](chiral_mixed_source_matching.md) has
+479 checks. Unlike the three-field-strength case, the ordinary
+order-\(g\) source bubble is nonzero and genuine evanescent
+ordinary-source families are allowed. The proof calculates the
+complete open pole, retains the coloured classical partner, and
+enumerates the field, antifield and rigid-ghost source families.
+Independent review found an additional one-field two-loop antifield
+sector; its seven families are now included and their rank-one
+constant-state coefficient is exactly zero. Source-subgraph boundary
+momenta remain open until the continued variation is sewn to the
+remaining graph.
+
+The [2,011-check bulk calculation](two_loop_mixed_bulk_counterterms.md)
+does not discard the nonzero direct finite-counterterm topology.
+Its coefficient multiplies the ordinary source bubble, while the
+mixed action/source bracket supplies the negative whole source pole.
+Their sum is finite before the positive-epsilon bulk coefficients
+are evaluated. Consequently the potentially finite epsilon-times-pole
+terms cancel. Singular bulk terms remain in the complete source
+identity. This is the required cancellation in the declared finite
+normalization, rather than an assumption that every finite cograph
+vanishes separately.
+
+These results close the specified mixed field coefficient of the
+restored source differential. They do not determine other input
+words, arbitrary two-loop derivatives, higher couplings, antifield
+outputs or the joint physical-current normalization.
+
+## Multiple hatted chains at arbitrary orders
+
+[chiral_hat_state.md](chiral_hat_state.md) proves the full quartic
+Clifford identity in eight hatted dimensions, checking all 3,876
+quartic monomials. Equally normalized commuting states give contracted
+ordered rank-three bilinears of 42 and 0. This is an exact
+counterexample to deducing a separate normalized trace rule from
+scalar normalization. It does not assign a dimensional continuation.
+
+The [two-chain implementation](recovery_two_chains.md) retains every
+surviving antisymmetric rank. Its 2,078 checks compare complete matrix
+contractions in three independent states and include explicit
+Laurent negative controls. Review caught a missing-data guard hole:
+one supplied state continuation could introduce another unresolved
+state tensor. The corrected code checks after substitution as well
+as before it, including simultaneous dependent substitutions. The
+[independent review](chiral_two_chains_review.md) records the fix and
+the fresh byte-identical replay.
+
+The [regular-module attempt](chiral_regular_module.md) was separately
+checked in 1,757 exact cases. Its scalar-state evaluation equals the
+normalized regular trace on every left Clifford multiplication
+operator. The original rank-one source tensor has open pairing one
+but normalized trace \(2^{-n}\), where this integer \(n\) counts
+hatted directions. The exterior-basis resolution forces this ratio
+for every cyclic extension containing the source tensor. Furthermore,
+one and two insertions of a rescaled source have normalized traces
+\(a/2^n\) and \(a^2/2^n\); both can equal one only for \(n=0\).
+Thus the bare-word construction does not supply a consistent full
+source/contact normalization. The construction remains unadopted,
+and other formal completions are not ruled out.
+
+The all-loop Ward recursion remains a conditional exact recovery
+procedure with explicit graph, evanescent-state and source-normalization
+inputs. No numerical all-loop answer is inferred from the new algebra,
+and no additional rubric points are assigned for this partial coverage.

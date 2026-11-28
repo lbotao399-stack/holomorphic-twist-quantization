@@ -89,3 +89,14 @@ derivative tensors, the complex-representation source-restoring term,
 and new original two-loop calculations.
 
 The completed [Stage 28 exact sum](../stage28/two_loop_exact_result.md) now incorporates both missing inner-denominator hatted terms and evaluates all original leading cubic-source contractions, with a fresh byte-identical replay. Its [source/partner theorem](../stage28/chiral_source_matching.md) identifies the selected field coefficient in the stated normalization. The concurrent files and historical guide above remain unchanged; other two-loop inputs and full antifield/current data remain separate.
+
+The subsequent [mixed Stage 28 result](../stage28/two_loop_mixed_result.md)
+also completes the leading zero-derivative
+\(\mathfrak f\mathfrak f\bar\lambda\to\bar\lambda\bar\lambda\)
+coefficient. All 19,536 original contractions, complete ordinary and
+evanescent source matching, the nonzero action-breaking contribution,
+the full twenty-covariant classification and a fresh byte-identical
+replay are included. Its separate hatted-chain theorem is needed:
+[the original scalar spinor normalization alone](../stage28/chiral_hat_state.md)
+does not justify replacing every open chain by a normalized trace at
+arbitrary loop order. The original concurrent source files are preserved.
