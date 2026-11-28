@@ -24,7 +24,7 @@ import analyze as AN
 OUT = HERE / "out"
 al = sp.symbols("al1 al2")
 be = sp.symbols("be1 be2")
-xs = sp.symbols("x1:5")
+xs = sp.symbols("x1:7")
 s_ = sp.Symbol("s")
 GEN_E = [sp.Integer(1), al[0], al[1], be[0], be[1]]
 PSI_LEG = sp.symbols("psiA psiB")

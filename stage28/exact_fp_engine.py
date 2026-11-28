@@ -27,6 +27,7 @@ sys.path.insert(0, str(ROOT / "stage26"))
 sys.path.insert(0, str(ROOT / "stage25"))
 import bmhv as B
 import fp as OLD_FP
+from original_fp_wick import evaluate as ORIGINAL_WICK_EVALUATE
 import dr_g3_engine as EX
 import dr_g3_f_vertices as FV
 from dr_g3_tensors import Tensor
@@ -194,7 +195,7 @@ class ExactFPRing(OLD_FP.FPRing):
 
 
 def exact_evaluate():
-    source = textwrap.dedent(inspect.getsource(OLD_FP.FPRing.evaluate))
+    source = textwrap.dedent(inspect.getsource(ORIGINAL_WICK_EVALUATE))
     tree = ast.parse(source)
     floating = [n.value for n in ast.walk(tree)
                 if isinstance(n,ast.Constant) and isinstance(n.value,float)]

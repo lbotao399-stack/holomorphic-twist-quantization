@@ -1,8 +1,10 @@
-% Stage 26 drop-in: BMHV s_1 for every derivative pattern, with an adjoint chiral multiplet.
-% Insert after Table tab:bmhv-classes (end of subsection subsec:bmhv-composite in sec2_primer.tex):
+% Stage 26 drop-in: BMHV s_1 for every derivative pattern; adjoint multiplet; general N=1 theory (any g, R, W); two loops.
+% Insert after Table tab:bmhv-classes (end of subsection subsec:bmhv-composite in sec4_diagrams.tex):
 %     \input{dr_allorders.tex}
-% Uses the article macros (\ii, \dd, \eps, \ff, \fpp, \fhat, \ghc, \Wb, \tr) and labels thm:bmhv-vs-hk, lem:bmhv-pp,
-% thm:bmhv-s1, prop:allentries, fig:bmhv-composite.  Every statement is produced by stage26/ (README there).
+% Uses the article macros (\ii, \dd, \eps, \ff, \fpp, \fhat, \ghc, \Wb, \tr, \fg, \cR) and labels thm:bmhv-vs-hk, lem:bmhv-pp,
+% thm:bmhv-s1, prop:allentries, fig:bmhv-composite, eq:all-16-general, eq:L-pot, eq:h0-vector, eq:pi-explicit, sec:action-gauges,
+% sec:existence, subsec:bmhv-composite, and the summaryblock environment.  Add to the bibliography:
+% \bibitem{BIMS2020} H.~B\'elusca-Ma\"ito, A.~Ilakovac, M.~Ma\dj or-Bo\v{z}inovi\'c, and D.~St\"ockinger, \emph{Dimensional regularization and Breitenlohner--Maison/'t~Hooft--Veltman scheme for $\gamma_5$ applied to chiral YM theories: full one-loop counterterm and RGE structure}, JHEP \textbf{08} (2020), 024, arXiv:2004.14398.  Every statement is produced by stage26/ (README there).
 
 \subsection{Every derivative pattern and the chiral multiplet in BMHV: the fan cell from Feynman parameters}\label{subsec:bmhv-allorders}
 
@@ -149,7 +151,7 @@ with the chiral constant spinors $\Xi_F,\Xi_\phi,\Xi_{\bar F},\Xi_D$ fixed by th
 \end{lemma}
 
 \begin{proof}
-(a) is checked term by term on the quadratic action, with the hat words reduced by $\hat C\Gamma^m\hat C^{-1}=-\Gamma^{mT}$ and $\Gamma\cdot\hat p\,\Gamma\cdot\hat p=-\hat p^2$. For (b), $s_d\psi_+=\zeta^TC_d(s_d\Psi)$, whose hat part is $(\zeta^TC_d\hat\gamma^m\Xi_\phi)\hat\partial_m\bar\phi=0$ by Lemma~\ref{lem:bmhv-pp}. The four-dimensional part is cancelled by $s_d\bar F^\ddagger=\partial S_d/\partial\bar F$, which contains no hat structure. (c) holds because $\bar\gamma^\mu$ anticommutes with $\gamma_5$. For (d), $\Delta$ is built term by term as $s_d$ of the cubic action plus the nonlinear part of $s_d$ on the quadratic action. Applied to pure SYM, the same construction reproduces $\Delta_0$, with $X=\frac23$ in Table~\ref{tab:bmhv-validation}. The pole check is the engine output of \texttt{stage26/test\_mdelta\_T.py}.
+(a) is checked term by term on the quadratic action, with the hat words reduced by $\hat C\Gamma^m\hat C^{-1}=-\Gamma^{mT}$ and $\Gamma\cdot\hat p\,\Gamma\cdot\hat p=-\hat p^2$. For (b), $s_d\psi_+=\zeta^TC_d(s_d\Psi)$, whose hat part is $(\zeta^TC_d\hat\gamma^m\Xi_\phi)\hat\partial_m\bar\phi=0$ by Lemma~\ref{lem:bmhv-pp}. The four-dimensional part is cancelled by $s_d\bar F^\ddagger=\partial S_d/\partial\bar F$, which contains no hat structure. (c) holds because $\bar\gamma^\mu$ anticommutes with $\gamma_5$. For (d), $\Delta$ is built term by term as $s_d$ of the cubic action plus the nonlinear part of $s_d$ on the quadratic action. Applied to pure SYM, the same construction reproduces $\Delta_0$ of~\eqref{eq:bmhv-cme-defect}. The pole check is the engine output of \texttt{stage26/test\_mdelta\_T.py}.
 \end{proof}
 
 So, with the Majorana form and the covariant continuation, the evanescent effect of the chiral structure sits entirely in $\Delta$. The letters stay closed. The piece of $\Delta$ that carries $\bar y$ is $s_d$ of $\bar y\tr(\bar F\bar\phi\bar\phi)$, through the hat part $\Xi_{\bar F}^TC_d\hat\gamma^m\hat\partial_m\Psi$: a left-handed $\psi$ in an antiholomorphic vertex.
@@ -162,6 +164,131 @@ For the adjoint chiral multiplet with $\Wb=\frac{\bar y}{3}\tr\bar\phi^3$, and f
 The generating functions of both sides are evaluated exactly (\texttt{stage26/mcompare.json}). Every graph term is $\int_{\mathrm{simplex}}P(x)\,e^{\sum_ix_iL_i}$ with polynomial $P$, and is integrated by iterated one-variable integration. Exponentials of distinct linear forms are linearly independent, so the comparison is made exponent by exponent; all coefficients agree. On $\hat\psi_+\bar\phi$ and $\bar\phi\hat\psi_+$, whose output is $\ghc\ghc$, and on $\hat\psi_+\hat\psi_+$, whose output is $\ghc\bar\phi$ at order $g\bar y$, the whole class comes from $[\Delta\otimes\mathcal O]$. There $E_{\mathcal O}=0$ by Lemma~\ref{lem:bmhv-matter}(b).
 \end{proof}
 
-\begin{remark}[complex representations]\label{rem:bmhv-complex}
-On a Majorana spinor of a representation $\mathcal R$, the generator is $\mathcal T=tP_L-t^TP_R=t_V+t_A\gamma_5$, with $t_V=\frac12(t-t^T)$ and $t_A=\frac12(t+t^T)$. The hat coupling $\Psi^T(C\gamma_5\otimes\hat C\Gamma^m)\,t_A\gamma_5\Psi$ has a symmetric matrix and vanishes identically. So the hat kinetic term is gauge covariant only through $t_V$, and $s_{\mathrm{BRST}}$ acquires the evanescent breaking $\Delta_{\mathrm{BRST}}=s_{\mathrm{BRST}}\big(\frac12\Psi^TC_d\hat\gamma^m\hat\partial_m\Psi\big)$, which is proportional to $t_A$. For the adjoint, and for vector-like pairs $\mathcal R\oplus\bar{\mathcal R}$, $t_A=0$, and Theorem~\ref{thm:bmhv-matter} applies with $\mathcal R$-valued colour factors. For a chiral $\mathcal R$, the same engine evaluates $s_1$ once two ingredients are added: the insertion $[\Delta_{\mathrm{BRST}}\otimes\mathcal O]$, which contributes ghost-dependent terms of $s_1$, and the finite BRST-restoring counterterms.
+\paragraph{The general gauge theory.}
+Proposition~\ref{prop:allentries}(1) gives the kernel for an arbitrary compact $\fg$, an arbitrary unitary representation $\cR$ (reducible or complex) and an arbitrary renormalizable superpotential. Theorem~\ref{thm:bmhv-matter} tests it on one real representation. For a complex $\cR$ the Majorana continuation above is not available: its hat kinetic term $\frac12\Psi^TC_d\hat\gamma^m\hat\partial_m\Psi$ pairs $\psi^I$ with $\psi^J$ through $\delta_{IJ}$, and $\delta_{IJ}$ is an invariant tensor of $\cR\otimes\cR$ only when $\cR$ is real. Evaluated for $\cR=\mathbf3\oplus\bar{\mathbf3}$ of $\mathfrak{su}_3$, the graphs of $\bar\phi\hat\psi_+$ produce the contraction $\sum_x(t_C)^x{}_A(t_D)^x{}_B$ of two upper $\cR$ indices, which is not a $\fg$-covariant tensor. The standard BMHV treatment of chiral fermions~\cite{BIMS2020} instead gives every Weyl fermion $\psi^I\in\cR$ a sterile partner $\chi_I\in\bar\cR$, so that the $d$-dimensional kinetic operator is the Dirac operator of $(\psi,\bar\chi)$.
+
+\begin{definition}[regularized general theory]\label{def:bmhv-general}
+Let $\Psi=(\psi^I,\bar\psi_I)$ and $Z=(\chi_I,\bar\chi^I)$ be Majorana spinors. The matter fermions enter $S_d$ through
+\begin{equation}\label{eq:bmhv-sterile}
+\tfrac12\Psi^TC_d\bar\gamma^\mu\nabla_\mu\Psi+\tfrac12Z^TC_d\bar\gamma^\mu\partial_\mu Z+\tfrac12\big(\Psi^TC_d\hat\gamma^m\hat\partial_mZ+Z^TC_d\hat\gamma^m\hat\partial_m\Psi\big),
+\end{equation}
+with the chiral gauge coupling of Section~\ref{sec:action-gauges} in $\nabla_\mu$ (four-dimensional index $\mu$). The scalars, auxiliary fields, gaugino Yukawa couplings and the superpotential terms $\mathcal L_{E,\mathrm{pot}}$ of~\eqref{eq:L-pot} for $W=\frac16y_{IJK}\phi^I\phi^J\phi^K$ and $\Wb=\frac16\Wb^{IJK}\bar\phi_I\bar\phi_J\bar\phi_K$ are those of Section~\ref{sec:action-gauges}, with $d$-dimensional $\nabla_M$ on the scalars; they contain no Clifford letter, so their continuation is unique. The partner is inert, $s_dZ=0$. On $\Psi$, $\phi$, $\bar F$, $s_d$ acts by the four-dimensional transformations of Section~\ref{sec:action-gauges}, continued with chiral projectors, and the gauge multiplet keeps the continuation of Section~\ref{subsec:bmhv-composite}.
+\end{definition}
+
+The propagators of~\eqref{eq:bmhv-sterile} follow from the two Majorana combinations $(\Psi\pm Z)/\sqrt2$, whose kinetic operators are $\bar{\slashed p}\pm\hat{\slashed p}$: $\langle\Psi\Psi\rangle$ and $\langle ZZ\rangle$ carry $\bar{\slashed p}/p^2$, and $\langle\Psi Z\rangle$ carries $\hat{\slashed p}/p^2$, all with the $d$-dimensional $p^2$. Because $\chi_I$ sits in $\bar\cR$, the hat line joins an upper $\cR$ index to a lower one. Every vertex is built from $C^A{}_{BC}$, $(t_A)^I{}_J$, $y_{IJK}$, $\Wb^{IJK}$ and $\delta$, so every colour factor of every graph is a $\fg$-covariant network.
+
+\begin{lemma}[breaking of the general theory]\label{lem:bmhv-general}
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item The BRST breaking is $\Delta_{\mathrm{BRST}}=\int(s_{\mathrm{BRST}}\Psi)^TC_d\hat\gamma^m\hat\partial_mZ$, where $s_{\mathrm{BRST}}\Psi$ is the gauge rotation of $\Psi$ by $\ghc$. It is cubic, linear in $t_A$, and contains the partner $Z$.
+\item The SUSY breaking $\Delta_{\mathrm{SUSY}}$ has a quadratic part, $s_d$ of the hat terms of~\eqref{eq:bmhv-sterile} and of $\hat\partial\bar\phi\,\hat\partial\phi$, with fields $(Z,F)$, $(Z,\bar\phi)$ and $(\Psi,\bar\phi)$; and a cubic part from the gauge and Yukawa vertices.
+\item The letters stay closed in $d$ dimensions: $E_{\bar\phi}=E_{\hat\psi_+}=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $s_dZ=0$, and the barred terms of~\eqref{eq:bmhv-sterile} and the four-dimensional gauge coupling are invariant together; only the hat mixing term varies. By the symmetry of the Majorana bilinear the two hat terms give the same variation. (b) is the term-by-term construction of Lemma~\ref{lem:bmhv-matter}(d), applied to the action~\eqref{eq:bmhv-sterile} (\texttt{stage26/chiral/smodel.py}). (c) The transformations of $\bar\phi$ and $\psi_+$ are four-dimensional and contain no hat structure.
+\end{proof}
+
+Figure~\ref{fig:bmhv-sterile} shows why the class must be read from all output representatives. In the Majorana continuation of Theorem~\ref{thm:bmhv-matter} the class of $\bar\phi\hat\psi_+$ came from $[\Delta_{\mathrm{SUSY}}\otimes\mathcal O]$ with two external gauginos, through the hat line $\langle\psi\psi\rangle$. In Definition~\ref{def:bmhv-general} that line is absent; the same class comes from $[\Delta_{\mathrm{BRST}}\otimes\mathcal O]$ with one external ghost.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  fer/.style={line width=0.65pt, draw=black!85},
+  sca/.style={line width=0.65pt, draw=black!85, dashed},
+  hat/.style={line width=1.0pt, draw=BrickRed!80!black, double, double distance=0.9pt},
+  vtx/.style={circle, fill=black, inner sep=1.1pt},
+  ins/.style={circle, draw=BrickRed!85!black, fill=BrickRed!10, inner sep=1.6pt, line width=0.6pt},
+  brk/.style={rectangle, draw=MidnightBlue!85!black, fill=MidnightBlue!10, inner sep=2.2pt, line width=0.6pt},
+  lab/.style={font=\scriptsize}]
+  \node[ins, label=left:{\scriptsize$e^{\theta_1\cdot\nabla}\bar\phi_A\,e^{\theta_2\cdot\nabla}\hat\psi_+{}^B$}] (O) at (0,0) {};
+  \node[brk, label=above:{\scriptsize$\Delta_{\mathrm{BRST}}$}] (D) at (2.2,1.0) {};
+  \node[vtx] (Y) at (2.2,-1.0) {};
+  \draw[hat] (O) -- node[above left, lab] {$\langle\Psi Z\rangle\propto\hat{\slashed p}$} (D);
+  \draw[sca] (O) -- node[below left, lab] {$\langle\bar\phi\phi\rangle$} (Y);
+  \draw[fer] (D) -- node[right, lab] {$\langle\Psi\Psi\rangle\propto\bar{\slashed p}$} (Y);
+  \draw[fer] (D) -- (3.3,1.5) node[right, lab] {$\ghc^C(u)$};
+  \draw[fer] (Y) -- (3.3,-1.5) node[right, lab] {$\bar\lambda^D_{\dot a}(v)$};
+  \node[lab, right] at (2.35,-0.62) {$\bar\psi\bar\lambda\phi$};
+\end{tikzpicture}
+\caption{The graph that carries the class of $\bar\phi\hat\psi_+$ in the regularization of Definition~\ref{def:bmhv-general}. The letter $\hat\psi_+$ reaches $\Delta_{\mathrm{BRST}}$ (Lemma~\ref{lem:bmhv-general}(a)) through the hat propagator to the partner $Z$. The hat momentum of $\Delta_{\mathrm{BRST}}$ and that of the propagator saturate the pole, as in Lemma~\ref{lem:bmhv-feynman-cell}. The outputs are $\ghc^C$ and $\bar\lambda^D_{\dot a}\simeq\frac12\partial_{+\dot a}\ghc^D$, with the colour network $(t_C)^B{}_x(t_D)^x{}_A$ of~\eqref{eq:all-16-general}.}
+\label{fig:bmhv-sterile}
+\end{figure}
+
+\begin{lemma}[ghost and gaugino representatives]\label{lem:bmhv-representatives}
+The linear part of $s_0V_{+\dot a}{}^A$ is $\partial_{+\dot a}\ghc^A-2\bar\lambda_{\dot a}{}^A$. Hence the coefficient of an output with a ghost letter $\ghc^A$ at a site is the sum of the graphs with an external $\ghc^A$ and of the graphs with an external $\bar\lambda^A_{\dot a}$, read through $\bar\lambda_{\dot a}\mapsto\frac12\partial_{+\dot a}\ghc$. Each of the two separately depends on the regularization; their sum does not.
+\end{lemma}
+
+\begin{proof}
+With the contracting homotopy $h_0\bar\lambda_{\dot a}=-\frac12V_{+\dot a}$ of~\eqref{eq:h0-vector} and the projection $\pi(\bar\lambda_{\dot a})=\frac12\partial_{+\dot a}\ghc$ of~\eqref{eq:pi-explicit}, the identity $s_0h_0+h_0s_0=1-\iota\pi$ on the linear part gives $\bar\lambda_{\dot a}-\frac12\partial_{+\dot a}\ghc=-\frac12(s_0V_{+\dot a})_{\mathrm{lin}}$, since the linear part of $s_0\bar\lambda_{\dot a}$ vanishes. Replacing $\bar\lambda_{\dot a}$ by $\frac12\partial_{+\dot a}\ghc$ in a bilinear therefore changes it by $s_0$ of a bilinear in $V_+$, up to terms with three fields.
+\end{proof}
+
+\begin{summaryblock}
+\textbf{Background Card: colour networks of the general theory.} The colour factor of a graph is a contraction of $C^A{}_{BC}$, $(t_A)^I{}_J$, $y_{IJK}$, $\Wb^{IJK}$ and $\delta$ with the free indices of the two letters and the two outputs. Three identities hold for every $(\fg,\cR,W,\Wb)$:
+\begin{gather}\label{eq:bmhv-colour-rules}
+[t_A,t_B]=\ii C^C{}_{AB}t_C,\qquad C^E{}_{AB}C^F{}_{EC}+C^E{}_{BC}C^F{}_{EA}+C^E{}_{CA}C^F{}_{EB}=0,\\
+(t_A)^{(M}{}_I\,\Wb^{JK)I}=0=y_{I(JK}\,(t_A)^I{}_{M)}.\nonumber
+\end{gather}
+The first defines the representation and the second is the Jacobi identity. The third is the infinitesimal invariance of $\Wb(\bar\phi)$ and $W(\phi)$: under $\delta\bar\phi_M=-\ii\epsilon^A\bar\phi_I(t_A)^I{}_M$ one has $\delta\Wb=-\frac\ii2\epsilon^A\,(t_A)^M{}_I\Wb^{IJK}\bar\phi_M\bar\phi_J\bar\phi_K$, and this vanishes for all $\bar\phi$ exactly when the symmetrization over the three free indices $M,J,K$ vanishes; the same computation applies to $W$. A network is brought to a normal form by ordering the generators along every matter line with the first identity, removing the channel that pairs the two letters' adjoint indices with the second, and moving the largest free index off a generator attached to $\Wb$ (or to $W$) with the third. Two networks with the same normal form are equal for every $(\fg,\cR,W,\Wb)$.
+\end{summaryblock}
+
+\begin{lemma}[every graph is a density on the two cells]\label{lem:bmhv-general-cells}
+In every family of Theorem~\ref{thm:bmhv-general}, each vertex $x=e_i$ of the Feynman simplex of each graph gives the exponent $\ii(\theta_1\cdot q_0+\theta_2\cdot q_1)$ at one of the four points $(q_0,q_1)\in\{(u,v),(v,u),(0,u+v),(u+v,0)\}$, and none depends on the Duhamel parameter. Triangles have the three corners of $R_1$ or of its mirror $\bar R_1$ (corner $(v,u)$), boxes the same three corners with one repeated, and bubbles a single corner $(u,v)$ or $(v,u)$. With $y_k=\sum_{i\in I_k}x_i$ the total Feynman parameter of the lines $I_k$ at corner $k$ and $N_k$ the exponent there,
+\begin{equation}\label{eq:bmhv-dirichlet-push}
+\int_{\Delta_{n-1}}\prod_ix_i^{a_i}\,e^{\sum_ix_iL_i}\,\dd x=\int_{\Delta_{K-1}}\prod_k\frac{y_k^{|a_k|+|I_k|-1}\prod_{i\in I_k}a_i!}{(|a_k|+|I_k|-1)!}\,e^{\sum_ky_kN_k}\,\dd y,
+\end{equation}
+so every graph is a polynomial density on $R_1$ or $\bar R_1$, or a point mass at a corner.
+\end{lemma}
+
+\begin{proof}
+At $x=e_i$ the shifted loop momentum gives line $i$ zero momentum (Lemma~\ref{lem:bmhv-feynman-cell}), and momentum conservation at the remaining vertices then fixes the letter momenta at one of the four points. The corners of every graph term of the $26$ families are read off the engine output (\texttt{stage26/chiral/ncell.py}). The integral over the fibre $\{x:\sum_{i\in I_k}x_i=y_k\}$ is a Dirichlet integral.
+\end{proof}
+
+\begin{theorem}[$s_1$ in the general $\mathcal N=1$ gauge theory]\label{thm:bmhv-general}
+Let $\fg$ be compact, $\cR$ an arbitrary unitary representation, and $W$, $\Wb$ renormalizable superpotentials. In the regularization of Definition~\ref{def:bmhv-general}, at orders $g^2$, $g\Wb$ and $gy$, the BMHV class of $s_1$ on $\tr(e^{\theta_1\cdot\nabla}\mathcal X\,e^{\theta_2\cdot\nabla}\mathcal Y)$ equals the kernel~\eqref{eq:all-16-general} for all sixteen ordered pairs $\mathcal X,\mathcal Y\in\{\ghc^A,\bar\phi_I,\hat\psi_+{}^I,\fhat{}_A\}$. It also equals the kernel read through $\bar\lambda_{\dot a}\mapsto\frac12\partial_{+\dot a}\ghc$ for the gaugino pairs $(\bar\lambda_{\dot a},\mathcal Y)$, $(\mathcal Y,\bar\lambda_{\dot a})$ and $(\bar\lambda_{\dot a},\bar\lambda_{\dot b})$. The equality holds network by network in the normal form of~\eqref{eq:bmhv-colour-rules}, hence identically in $(\fg,\cR,W,\Wb)$. It holds identically in $\theta_1$, $\theta_2$ and the external momenta $u$, $v$, hence for every derivative pattern. The holomorphic superpotential $W$ drops out, and so do the mass and linear terms.
+\end{theorem}
+
+\begin{proof}
+For each pair, the engine evaluates all one-loop graphs of $S_d$ with one insertion of $[E_{\mathcal O}]$, $[\Delta_{\mathrm{SUSY}}\otimes\mathcal O]$ or $[\Delta_{\mathrm{BRST}}\otimes\mathcal O]$. Each insertion appears with and without one Feynman mixing $A_1$, so every order in $\xi$ that reaches the class is included. Every output channel of~\eqref{eq:all-16-general} enters with both of its representatives of Lemma~\ref{lem:bmhv-representatives}. The colour factor of every graph is kept as a symbolic network and reduced by~\eqref{eq:bmhv-colour-rules}; the kernel~\eqref{eq:all-16-general} is reduced in the same way, in the conventions of Theorem~\ref{thm:bmhv-alld}. By Lemma~\ref{lem:bmhv-general-cells}, each normal-form network then carries on each side a polynomial density on $R_1$ and on $\bar R_1$, symbolic in $\theta_1,\theta_2,u,v$; equal densities give equal generating functions for all $\theta$. In $31$ of the $37$ nonzero network--cell entries the two densities agree as polynomials. In the other six, in $\fhat\hat\psi_+$, $\hat\psi_+\fhat$, $\ghc\fhat$ and $\fhat\ghc$, the DR density depends on $\delta:=\theta_1-\theta_2$. On a cell with barycentric coordinates $(y_C,y_Z,y_W)$ at the corners $(p,q-p)$, $(0,q)$, $(q,0)$, where $q=u+v$ and $p=u$ on $R_1$, $p=v$ on $\bar R_1$, the exponent is $E=\ii\theta_2\cdot q+\ii y_C\,\delta\cdot p+\ii y_W\,\delta\cdot q$. So $\delta\cdot p=-\ii\partial_{y_C}E$ and $\delta\cdot q=-\ii\partial_{y_W}E$, and every component of $\delta$ is a combination of the two with coefficients rational in $u,v$. Integrating these factors by parts on the cell, and the resulting edge terms by parts along each edge in its own direction, brings both sides to a canonical form: $\delta$-free cell densities, edge densities in the transverse component of $\delta$, and corner masses, with $\theta_2$ entering only through $e^{\ii\theta_2\cdot q}$. In all six entries the canonical forms agree, and the edge terms cancel. The reduction itself is checked: each canonical form integrates to the same value as its original density at random complex points, both for these densities and for random densities whose reduction leaves edge and corner terms (\texttt{test\_ncell\_ibp.py}, $10^{-13}$). The comparison is exact and symbolic in $\theta_1,\theta_2,u,v$ (\texttt{stage26/chiral/ncell\_gen.json}). The engine's coefficients are rationals and rational multiples of $\sqrt2$, recognized from double precision as in Theorem~\ref{thm:bmhv-matter}. Independently, the complete generating functions agree at three random complex points and every pattern of total order at most six agrees, to $10^{-15}$ (\texttt{nall\_gen.json}, \texttt{ntaylor\_gen\_N6.json}). No normal-form network containing $y_{IJK}$ survives on either side. A mass or linear term lowers the superficial degree of divergence of a graph, so an evanescent insertion into it has no pole and vanishes at $\eps\to0$; masses and linear terms therefore do not reach the class. Table~\ref{tab:bmhv-general-mechanisms} lists the mechanisms.
+\end{proof}
+
+The mechanisms differ from the Majorana continuation. The class of $\bar\phi\hat\psi_+$ and $\hat\psi_+\bar\phi$ is carried entirely by $\Delta_{\mathrm{BRST}}$ (Figure~\ref{fig:bmhv-sterile}), so in this regularization the kernel on these pairs is produced by the BRST breaking of the hat kinetic term. The ghost pairs $\ghc\fhat$, $\fhat\ghc$ receive equal halves from $[E_{\mathcal O}]$ and from $[E_{\mathcal O}]$ with one Feynman mixing, which is of order $\xi^2$ in $s_4$. The six vanishing pairs vanish insertion by insertion.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Pair & $[E_{\mathcal O}]$ & $[\Delta_{\mathrm S}\otimes\mathcal O]$ & $[\Delta_{\mathrm B}\otimes\mathcal O]$ & $[\Delta_{\mathrm B}\otimes\mathcal O]_{A_1}$ & $[E_{\mathcal O}]_{A_1}$ & $[\Delta_{\mathrm S}\otimes\mathcal O]_{A_1}$\\
+\midrule
+$\fhat\bar\phi$, $\bar\phi\fhat$, $\fhat\fhat$, $\fhat\bar\lambda$, $\bar\lambda\fhat$ & $\checkmark$ & $\checkmark$ & & & & \\
+$\fhat\hat\psi_+$, $\hat\psi_+\fhat$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & & \\
+$\bar\phi\hat\psi_+$, $\hat\psi_+\bar\phi$ & & & $\checkmark$ & & & \\
+$\hat\psi_+\hat\psi_+$ & & $\checkmark$ & $\checkmark$ & & & \\
+$\ghc\fhat$, $\fhat\ghc$ & $\checkmark$ & & & & $\checkmark$ & \\
+the six vanishing pairs, the other gaugino pairs & & & & & & \\
+\bottomrule
+\end{tabular}
+\caption{Insertions that contribute to the class in Theorem~\ref{thm:bmhv-general} (a mark: a nonzero contribution to some normal-form network; output channels summed with both representatives of Lemma~\ref{lem:bmhv-representatives}; \texttt{stage26/chiral/mechanisms\_gen.json}). The subscript $A_1$ marks one Feynman mixing.}
+\label{tab:bmhv-general-mechanisms}
+\end{table}
+
+\begin{remark}[conventions and the anomaly]\label{rem:bmhv-general}
+The engine's gaugino Yukawa couplings are $-1$ times those of the Feynman rules of Section~\ref{sec:action-gauges} (both chiralities), while its antiholomorphic Yukawa coupling has the form $-\frac12\partial^I\partial^J\Wb\,\bar\psi_{\dot aI}\bar\psi^{\dot a}{}_J$ of those rules with the engine's tensor. A common overall convention therefore makes the tensor $\Wb^{IJK}$ of~\eqref{eq:all-16-general} equal to $-1$ times the engine's tensor, and the comparison uses this dictionary. Specialized to the adjoint representation, the regularization of Definition~\ref{def:bmhv-general} reproduces the order-$g\bar y$ graphs of $\ff\hat\psi_+$ of Theorem~\ref{thm:bmhv-matter} at a random point to $10^{-15}$. The two-site class at one loop involves neither the cubic anomaly $\kappa^{\cR}_{(ABC)}$ nor the finite counterterms that restore the elementary Slavnov--Taylor identities: an order-$\hbar$ counterterm meets $\mathcal O$ only at tree level, which changes one letter at a time. The anomaly condition enters the existence of the quantization itself (Section~\ref{sec:existence}).
 \end{remark}
+
+\paragraph{Two loops: the fan in BMHV.}
+The same action principle at order $\hbar^2$ gives $s_2\mathcal O$ as the local finite part of $[E_{\mathcal O}]\cdot\Gamma^{(2)}+[\Delta_0\otimes\mathcal O]\cdot\Gamma^{(2)}$, after the one-loop subdivergences are subtracted together with the finite parts that $n\times$pole produces in them, which are the one-loop matrix elements of $s_1\mathcal O$. The letter-lowering part $3\to2$ is fixed in every scheme (Section~\ref{sec:supercharge}), so it is the part to compare.
+
+\begin{proposition}[$s_2$ on $\tr(\ff\ff\ff)$ in BMHV]\label{prop:bmhv-s2}
+At derivative order $0$ and order $g^3$, the letter-lowering part of $s_2\tr(\ff\ff\ff)$ computed from all two-loop graphs of the action in BMHV is
+\begin{equation}\label{eq:bmhv-s2}
+s_2\tr(\cdots\ff\ff\ff\cdots)\big|_{3\to2}=\Big(\frac{N}{16\pi^2}\Big)^2\frac{g^3}{24}\,\varepsilon_+(u,v)^2\,\big(\ghc_1\ff_2-\ff_1\ghc_2\big)\qquad(\text{per face}),
+\end{equation}
+which is the two-loop fan value of the heat-kernel calculation. The whole class comes from the genuine two-loop graphs of $[E_{\mathcal O}]$; $[\Delta_0\otimes\mathcal O]$ and the subtraction graphs contribute zero to it.
+\end{proposition}
+
+\begin{proof}
+All $26\,544$ two-loop contractions (theta and figure-eight topologies, with the quartic gluon vertex) are evaluated with an auxiliary mass on two paths of each theta graph and a single massless line that carries no external momentum. Every term of $E_{\mathcal O}$ carries an explicit factor $n$, so the auxiliary mass changes the finite LIM part only at $\mathcal O(\eps)$. As consistency checks, the coefficients of $\log m^2$, $\log^2m^2$ and $\zeta_2$ at order $\eps^0$, the total $1/\eps^2$, and $\log m^2$ inside the poles all cancel to $10^{-16}$. The class is a polynomial in the holomorphic momenta $u,v$. By $\SU(2)_-$ covariance, its only invariant of bidegree $(2,2)$ is $\varepsilon_+(u,v)^2$, and other bidegrees carry no invariant. It is evaluated at two rational points of the holomorphic plane. At both, the $(2,2)$ coefficient equals $\frac{g^3}{24}\varepsilon_+^2$ to $10^{-14}$, and every other bidegree vanishes to $10^{-16}$ (\texttt{stage26/twoloop}). The same engine at one loop reproduces the BMHV values of $\ff\ff$ and $\ff\bar\lambda$ in Table~\ref{tab:bmhv-classes}.
+\end{proof}

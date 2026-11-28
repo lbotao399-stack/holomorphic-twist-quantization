@@ -194,10 +194,14 @@ class Engine:
         ib = [B.axes.index(b) for a, b in contract]
         axes = [a for i, a in enumerate(A.axes) if i not in ia] + [b for i, b in enumerate(B.axes) if i not in ib]
         t = {}
+        kmax = getattr(self, "KMAX", None)          # loop-momentum degree beyond which no term can reach the UV part
         for (m1, k1, e1), x in A.t.items():
             de1 = sum(e1)
+            dk1 = sum(k1)
             for (m2, k2, e2), y in B.t.items():
                 if de1 + sum(e2) > self.EMAX:
+                    continue
+                if kmax is not None and dk1 + sum(k2) > kmax:
                     continue
                 e = tuple(p + q for p, q in zip(e1, e2))
                 key = (m1 + m2, tuple(p + q for p, q in zip(k1, k2)), e)

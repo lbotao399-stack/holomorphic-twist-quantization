@@ -3,8 +3,8 @@
 Two independent contributions used the name Stage 26 before their
 branches were combined. Both sets of proofs, calculations and recorded
 outputs are retained. Their original guides are preserved below;
-[SCORE.md](../SCORE.md) gives the reconciled assessment without adding
-overlapping credit twice.
+[SCORE.md](../SCORE.md) preserves both branches' recorded assessments
+without adding overlapping credit or assigning a new combined score.
 
 ## Source locality, superpotential and original g-cubed channels
 
@@ -82,7 +82,7 @@ score keeps E4 partial until the complete exact source forest is checked.
 arbitrary-source comparison with an explicit remainder, and an independent
 uncontracted BMHV check of the completed adjoint Konishi source. Its
 [independent review](../stage27/independent_review.md#concurrent-upstream-integration)
-records the reconciliation and the current score of **76.5/100**.
+records the reconciliation and the research branch's recorded score of **76.5/100**.
 
 [Stage 28](../stage28/README.md) additionally supplies exact unrestricted
 derivative tensors, the complex-representation source-restoring term,
@@ -100,3 +100,27 @@ replay are included. Its separate hatted-chain theorem is needed:
 [the original scalar spinor normalization alone](../stage28/chiral_hat_state.md)
 does not justify replacing every open chain by a normalized trace at
 arbitrary loop order. The original concurrent source files are preserved.
+
+
+## Concurrent general-matter class calculation
+
+The main-branch contribution through
+`eae8488c6bf7c5b484f70ae1739fe1240148445c` is retained in full. Its updated
+[dimensional-regularization guide](dr_derivatives_eae8488.md) and
+[general-matter guide](chiral/README.md) describe the sterile-partner
+continuation, the symbolic network colours, and the exact cell-density
+and integration-by-parts comparison for all derivative patterns. The
+historical guide at the common ancestor remains linked above.
+
+These calculations concern the declared closed-letter classes and
+representative identifications. [Stage 29](../stage29/README.md)
+separately calculates ordinary source and partner insertions with their
+full specified field outputs. The two continuations and source
+normalizations remain explicit in their respective derivations.
+
+The upstream Feynman-parameter optimizer is preserved for its original
+calculation. The unrestricted exact engine uses the
+[frozen original Wick enumerator](../stage28/original_fp_wick.py), whose
+source hash and exact transformations remain those of the common
+ancestor. This retains the shifted-denominator terms required by that
+engine and lets its previous certificates replay unchanged.

@@ -226,5 +226,9 @@ internal AI reviews. They are not external peer review. The calculations
 retain their separate scopes; a passing finite certificate is not used
 to declare an uncomputed graph family complete.
 
-The pre-existing score, acceptance rubric, and all previously published
-calculation files remain unchanged.
+The integration preserves both branches' original score assessments and
+rubric without assigning new grades; [the score index](../SCORE.md) links
+their exact original versions. The incoming engine optimization and the
+original unrestricted Wick enumerator retain their separate declared
+scopes; [the integration review](integration_review.md) records the
+compatibility fix and fresh exact replay.

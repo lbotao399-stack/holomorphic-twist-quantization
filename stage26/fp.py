@@ -115,6 +115,42 @@ class FPEngine(B.Engine):
         return out
 
 
+def _uv_fac(ke, r, n):
+    s = sum(ke)
+    if s + r != 2 * n - 4 or (s + r) % 2 or any(a % 2 for a in ke):
+        return 0.0
+    num = 1
+    for a in ke:
+        num *= dfact(a - 1)
+    den = 1
+    for i in range((s + r) // 2):
+        den *= 4 + 2 * i
+    return num / den * factorial(n - 1)
+
+
+def uv_outer(E, A, Bt, r, axes_out):
+    """E.uv(A * Bt, r) without forming the product: for each term of Bt (few), the terms of A are first summed with
+    their UV weights per external exponent, then multiplied by Bt's array.  Returns {eexp+xexp: array(axes_out)}."""
+    n = E.nl
+    perm = [(A.axes + Bt.axes).index(a) for a in axes_out]
+    out = {}
+    facs = {}
+    for (m2, k2, e2), y in Bt.t.items():
+        S = {}
+        for (m1, k1, e1), x in A.t.items():
+            k = tuple(p + q for p, q in zip(k1, k2))
+            fac = facs.get((k, r))
+            if fac is None:
+                fac = facs[(k, r)] = _uv_fac(k, r, n)
+            if fac:
+                S[e1] = S[e1] + fac * x if e1 in S else fac * x
+        for e1, xs in S.items():
+            e = tuple(p + q for p, q in zip(e1, e2))
+            z = np.transpose(np.multiply.outer(xs, y), perm)
+            out[e] = out[e] + z if e in out else z
+    return out
+
+
 def gen_monomials(nvar, deg=2):
     mons = [()]
     for d in range(1, deg + 1):
@@ -177,8 +213,11 @@ class FPRing(B.Ring):
         inv = sum(1 for i in range(len(ferm)) for j in range(i + 1, len(ferm)) if ferm[i] > ferm[j])
         coef = -1 if inv % 2 else 1
         # --- Feynman lines: line li carries mom[a]
+        E.KMAX = None
         E.set_lines([mom[a] for a, b in line_pairs if self.den_line(terms[a[0]].slots[a[1]])])
         n = E.nl
+        # E.uv keeps loop-momentum degree s = 2n - 4 - r (r >= 0 hat factors): higher degrees are dropped on the fly
+        E.KMAX = 2 * n - 4
         X = terms[0]
         genE = getattr(X, "genE", False)
         letters = getattr(X, "letter", [None] * len(X.slots))
@@ -226,32 +265,37 @@ class FPRing(B.Ring):
         def ax(slot):
             return f"a{slot[0]}_{slot[1]}"
 
-        branches = [(term_pt(0), [])]
+        # depth-first over the propagator branches (bar / hat per fermion line): only one chain of partial
+        # products is alive at a time (the breadth-first version kept 2^(#fermion lines) of them in memory)
+        props = []
         for li, (a, b) in enumerate(line_pairs):
             sa, sb = terms[a[0]].slots[a[1]], terms[b[0]].slots[b[1]]
-            pb = self.propagator(sa, sb, mom[a], "P" + ax(a), "P" + ax(b))
-            newb = []
-            for (Rb, words) in branches:
-                for (G, word, _) in pb:
-                    if sa.axis():
-                        con = [(x, "P" + x) for x in (ax(a), ax(b)) if x in Rb.axes]
-                        R2 = E.mul(Rb, G, con)
-                        R2.axes = [x[1:] if x.startswith("P") else x for x in R2.axes]
-                    else:
-                        R2 = E.mul(Rb, G)
-                    newb.append((R2, words + [(li, word)]))
-            branches = newb
-            if li < L:
-                vi = li + 1
-                P = term_pt(vi)
-                newb = []
-                for (Rb, words) in branches:
+            props.append(self.propagator(sa, sb, mom[a], "P" + ax(a), "P" + ax(b)))
+        tpts = {vi: term_pt(vi) for vi in range(1, L + 1)}
+
+        def walk(li, Rb, words):
+            if li == len(line_pairs):
+                yield Rb, words
+                return
+            a, b = line_pairs[li]
+            sa = terms[a[0]].slots[a[1]]
+            for (G, word, _) in props[li]:
+                if sa.axis():
+                    con = [(x, "P" + x) for x in (ax(a), ax(b)) if x in Rb.axes]
+                    R2 = E.mul(Rb, G, con)
+                    R2.axes = [x[1:] if x.startswith("P") else x for x in R2.axes]
+                else:
+                    R2 = E.mul(Rb, G)
+                if li < L:
+                    P = tpts[li + 1]
                     P2 = PT(["Q" + x for x in P.axes], P.t)
-                    con = [(x, "Q" + x) for x in P.axes if x in Rb.axes]
-                    R2 = E.mul(Rb, P2, con)
+                    con = [(x, "Q" + x) for x in P.axes if x in R2.axes]
+                    R2 = E.mul(R2, P2, con)
                     R2.axes = [x[1:] if x.startswith("Q") else x for x in R2.axes]
-                    newb.append((R2, words))
-                branches = newb
+                yield from walk(li + 1, R2, words + [(li, word)])
+                del R2
+
+        branches = walk(0, term_pt(0), [])
         ext_axes = [ax(x) for x in ext_order if terms[x[0]].slots[x[1]].axis()] + ["genE", "genL"]
         colour = self.colour(terms, line_pairs, assign, externals)
         if colour is None:
@@ -260,15 +304,28 @@ class FPRing(B.Ring):
         lfac = self.lfactor(X, mom)
         if not genE:
             lfac = E.mul(lfac, PT(["genE"], {(0, E.zero_k, E.zero_e): np.eye(5, dtype=complex)[0]}))
+        # group the generating factor by loop-momentum degree; only Rb terms of the complementary degree can reach
+        # the log-divergent coefficient, so each piece is multiplied and UV-projected at once (no full product)
+        lby = {}
+        for k2, y in lfac.t.items():
+            lby.setdefault(sum(k2[1]), {})[k2] = y
         for (Rb, words) in branches:
-            Rb = E.mul(Rb, lfac)
-            assert sorted(Rb.axes) == sorted(ext_axes), (Rb.axes, ext_axes)
-            Rb = E.transpose_to(Rb, ext_axes)
             H = self.hat(terms, line_pairs, words, assign, knodes, node_label, merges, glab)
             if not H:
                 continue
             r, hv = H
-            uv = E.uv(Rb, r)
+            target = 2 * n - 4 - r
+            rby = {}
+            for k1, x in Rb.t.items():
+                rby.setdefault(sum(k1[1]), {})[k1] = x
+            uv = {}
+            for d2, lt in lby.items():
+                part = rby.get(target - d2)
+                if not part:
+                    continue
+                assert sorted(Rb.axes + lfac.axes) == sorted(ext_axes), (Rb.axes, lfac.axes, ext_axes)
+                for ee, arr in uv_outer(E, PT(Rb.axes, part), PT(lfac.axes, lt), r, ext_axes).items():
+                    uv[ee] = uv.get(ee, 0) + arr
             if not uv:
                 continue
             d = results[(ckey, sig)]
