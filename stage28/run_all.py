@@ -16,7 +16,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 LANES = {
     "recovery": ["recovery_clifford.py", "recovery_recursion.py", "finite_normalization.py",
-                 "chiral_hat_state.py", "recovery_two_chains.py", "chiral_regular_module.py"],
+                 "chiral_hat_state.py", "recovery_two_chains.py", "chiral_regular_module.py",
+                 "chiral_many_chains.py"],
     "chiral": ["chiral_konishi.py", "chiral_recovery.py", "chiral_scope.py",
                "chiral_open_colour.py", "chiral_generalized.py", "chiral_generalized_source_review.py"],
     "two-loop": ["two_loop_masters.py", "two_loop_census.py", "two_loop_delta.py",
@@ -25,7 +26,8 @@ LANES = {
                  "derivative_q2_ansatz.py", "two_loop_bulk_forests.py",
                  "chiral_source_forest_review.py", "chiral_finite_bulk.py",
                  "two_loop_delta_counterterms.py", "chiral_delta_review.py",
-                 "two_loop_source_low_order.py", "chiral_source_matching.py"],
+                 "two_loop_source_low_order.py", "chiral_source_matching.py",
+                 "two_loop_remaining_obstruction.py", "two_loop_barlambda_pair_source.py"],
     "exact-two-loop": ["two_loop_exact_denominator.py", "two_loop_exact_canonical_review.py",
                        "two_loop_exact_one_loop.py", "two_loop_exact_run.py",
                        "two_loop_exact_symmetry", "two_loop_exact_orbits.py",

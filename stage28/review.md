@@ -381,3 +381,80 @@ The all-loop Ward recursion remains a conditional exact recovery
 procedure with explicit graph, evanescent-state and source-normalization
 inputs. No numerical all-loop answer is inferred from the new algebra,
 and no additional rubric points are assigned for this partial coverage.
+
+## Terminal algebra for arbitrary chain count
+
+The [general terminal reducer](chiral_many_chains.md) removes the
+restriction to two state bilinears. The proof follows every original
+dummy index through complete Clifford expansion: total incidence two
+forces each joined metric component to be a closed cycle or a path
+with two blade endpoints. Its graph representation retains the full
+ordered tensor contraction. Canonical relabelling includes every local
+blade sign; exchanging parallel edges changes two signs and has net
+sign one. Opposite signs from a graph automorphism prove an exact zero.
+Disconnected graphs factor, while genuinely connected graphs remain
+separate tensors. No algebraic independence or dimension-specific
+Fierz quotient is asserted.
+
+The 8,394-check final packet includes 1,992 complete word/cut patterns
+in three full matrix states, every local orientation of two genuinely
+connected examples, and five connected examples in four states.
+The ordered two-chain convention is separately checked through rank
+sixteen. All raw matrix contractions use a checked integer bound.
+Independent review and a fresh byte replay passed. In the explicit
+eight-dimensional matrix example, the tetrahedral four-chain value
+is \(-126\), whereas two disconnected rank-three pairs give
+\(42^2=1764\). Neither value is assigned to a dimensionally continued
+physical state.
+
+The Laurent guard checks after simultaneous substitution, rejects
+undefined functions even at numeric arguments, and requires each
+coefficient to be an exact finite number. Floating-point constants,
+unspecified coefficients, unknown state tensors and unspecified-order
+remainders fail explicitly. This closes the identified missing-data
+holes without imposing a state continuation.
+
+## Remaining cubic sources and a new ordinary source gate
+
+The [55,660-check original-graph assessment](two_loop_remaining_obstruction.md)
+enumerates the leading remaining \(f\bar\lambda^2\) and
+\(\bar\lambda^3\) families. A complete original
+\(\Delta_{\rm bar}\) plus two hatted gaugino-vector numerator
+contains two rank-three chains with independent loop momenta.
+Their exterior coefficients are opposite. The full hatted Gaussian
+has a nonzero covariance determinant multiplying the contracted
+rank-three state tensor. All source/output spinor entries, the
+arbitrary-vector-momentum coefficients, the exact topology and the
+separate Wick, source and hatted-orientation signs are retained.
+The certificate was independently replayed. No complete integrated
+sum or nonzero restored coefficient is inferred from one numerator.
+
+The [ordinary pair-source gate](two_loop_barlambda_pair_source.md)
+was then calculated with full external hatted momentum. The
+Gaussian-averaged three-gamma numerator reduces to one-gamma terms;
+the original dotted endpoint blocks and rank-one state identity
+make the entire meromorphic order-\(g\) one-vector bubble zero.
+The other original one-particle-irreducible source family is the
+gauge-antifield vertex with rigid mixing. Its full slash-square
+cancellation leaves an exact zero dotted source endpoint. The
+coloured gauge-partner ghost/vector insertion is enumerated and
+is the same zero bubble, with its source ghost external.
+
+At order \(g^2\) with external gauge ghost and vector, the possible
+nonlinear gauge variation of the order-\(g\) one-vector pole is
+therefore zero. The bulk gauge-antifield terms retain two fermions
+or start at higher coupling; the free vector-antifield term does
+not act on this source. Every relevant alternative in the complete
+rigid-zero local source census has a vanishing rank-one state factor.
+The maintained full coloured ordinary gauge identity then makes
+the possible rank-three two-vector pole transverse in both
+independent momenta. Its two one-derivative momentum coefficients
+must both vanish. The 165-check calculation and this source-Ward
+argument were independently reviewed and replayed.
+
+This excludes that specific bosonic source pole. The two-fermion and
+rigid-degree-one order-\(g^2\) source poles, their finite
+continuations and the complete remaining two-loop sums remain open.
+The completed one-loop arbitrary-derivative result is unaffected:
+its relevant original families have at most five hatted letters,
+or four with one connection, and cannot contain two rank-three chains.

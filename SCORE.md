@@ -140,3 +140,12 @@ claiming its remaining channels. The all-loop work also exposes and
 preserves the independent multi-chain hatted-state data rather than
 assigning a value from scalar normalization alone. The score remains
 **76.5/100**, with the original weights and G/H grades unchanged.
+
+The further Clifford implementation handles any finite number of
+original fermion chains while retaining their connected state tensors.
+The [remaining cubic-input audit](stage28/two_loop_remaining_obstruction.md)
+also finds explicit nonzero rank-three numerator contributions for
+$f\bar\lambda^2$ and $\bar\lambda^3$. It does not claim their complete
+sums are nonzero. The source forests and compatible state continuation
+must still be calculated or shown to cancel. These results specify
+the remaining E4 work more precisely; they do not change its grade.

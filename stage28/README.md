@@ -13,7 +13,7 @@ is substituted for it.
 | Pure \(\mathcal N=1\) SYM \(Q_1\), arbitrary ordered \(D_{+\dot a}\) | All two-letter field-output amplitudes through coupling degree two; exact generating density for every finite ordered derivative word; original equation-of-motion terms retained | Higher coupling degrees in the fixed standard-gauge representative, general antifield outputs and higher rigid-ghost coefficients |
 | Pure \(\mathcal N=1\) SYM \(Q_2\) | Complete exact leading \(g^3\), zero-derivative \(\mathfrak f^3\to\bar\lambda V\) and \(\mathfrak f\mathfrak f\bar\lambda\to\bar\lambda\bar\lambda\) coefficients: 26,544 and 19,536 original contractions, full open forests, independently proved source/partner matching and fresh byte-identical replays | Other inputs, derivative words, higher coupling degrees, full antifield outputs and joint Noether-current identification |
 | General chiral matter \(Q_1\) | Gauge-restored leading two-gaugino coefficient for every covariant polynomial completed chiral source; both representation indices remain open, with nonzero invariant cubic \(W,\bar W\) allowed | Other matter-pair outputs, derivatives and the nonlinear higher-coupling source restoration |
-| Recovery at every loop order | Noncircular local Ward recursion, full quadratic Batalin–Vilkovisky counterterm breaking, exact open Clifford algebra and terminal two-chain contraction preserving every surviving state tensor | The original graph/source-counterterm coefficients and a consistent continuation of the surviving multi-chain state tensors with source/contact normalization |
+| Recovery at every loop order | Noncircular local Ward recursion, full quadratic Batalin–Vilkovisky counterterm breaking, exact open Clifford algebra and terminal contraction of any finite number of chains preserving every connected state tensor | The original graph/source-counterterm coefficients and a consistent continuation of the surviving multi-chain state tensors with source/contact normalization |
 
 The score remains **76.5/100**. The new evidence strengthens the existing
 partial second-regulator items; it does not complete the missing channels
@@ -315,6 +315,39 @@ the exact adjacent hatted-slash identity before integration. Thus the
 general state ambiguity discussed below does not enter this mixed
 coefficient.
 
+### The other two cubic inputs require higher hatted ranks
+
+The [complete bounded assessment](two_loop_remaining_obstruction.md)
+checks the original \(f\bar\lambda^2\) and \(\bar\lambda^3\)
+input families at the same loop and coupling orders. The compulsory
+constant-to-constant fermion path kills their scalar contributions,
+but does not kill every original tensor. An original
+\(\Delta_{\rm bar}\) insertion with two hatted gaugino-vector
+vertices has a nonzero numerator multiplying two rank-three state
+bilinears. The full hatted Gaussian retains their product with a
+nonzero covariance determinant. Both source cases are checked in
+every original spinor entry, with all colours, Wick multiplicities
+and signs retained.
+
+This 55,660-check certificate proves that the previous scalar-path
+argument cannot settle these remaining inputs. It does not evaluate
+their complete integrals or assert a nonzero restored coefficient.
+Their full source forests and matching must retain the higher-rank
+sector until its cancellation or continuation is determined. The
+published one-loop arbitrary-derivative result remains covered by
+its stricter bound of at most five hatted letters.
+
+One required source gate is now closed separately. The
+[ordinary barred-gaugino pair calculation](two_loop_barlambda_pair_source.md)
+proves that its complete order-\(g\) one-vector bubble and
+gauge-antifield/mixing insertion vanish with arbitrary external
+hatted momentum. Its full coloured gauge partner is retained.
+The ordinary gauge Ward identity and the complete rigid-zero local
+source census then exclude the candidate order-\(g^2\) rank-three
+two-hatted-vector source pole. The 165-check packet leaves the
+two-fermion and rigid-degree-one source poles, their continuations,
+and the complete two-loop higher-rank sum uncomputed.
+
 ### Earlier integral and subgraph calculations
 
 [two_loop_delta.md](two_loop_delta.md) evaluates the original bare
@@ -534,6 +567,21 @@ permutations in three states. These integer-dimensional checks do not
 assign a dimensional continuation. The leading mixed graph family has
 its own complete numerator proof that every additional rank-three
 coefficient vanishes; that proof is not extended to arbitrary orders.
+
+[chiral_many_chains.py](chiral_many_chains.py) extends the terminal
+calculation to any finite number of original fermion chains.
+Every original dummy index has total incidence two, so complete
+metric contractions produce closed metric cycles or edges between
+antisymmetric state tensors. The algorithm retains their full
+contraction graphs, all slot-permutation signs and every allowed
+rank. Disconnected components factor exactly; connected three- and
+four-chain tensors are not replaced by products of two-chain
+contractions. A sign-reversing graph automorphism gives an exact zero.
+The [proof and independent matrix checks](chiral_many_chains.md)
+cover the general finite algorithm and explicit three-, four- and
+six-chain examples, with 8,394 exact checks. A Laurent calculation rejects missing state data
+even when a supplied continuation introduces a different unresolved
+state tensor.
 
 The [regular-module calculation](chiral_regular_module.md) also checks
 a possible continuation of the scalar word functional. It succeeds

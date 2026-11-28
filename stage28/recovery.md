@@ -324,6 +324,37 @@ graph family. Higher couplings or other sources require their own
 proof or explicit evanescent source data. The all-order recursion
 includes those data; it does not eliminate their calculation.
 
+### Any finite number of chains
+
+[chiral_many_chains.py](chiral_many_chains.py) removes the two-chain
+restriction from the terminal algebra. After expanding the complete
+Clifford words, every original dummy label still has total incidence
+two among metric ends and antisymmetric slots. A connected metric
+component is therefore a cycle, contributing one factor of \(d-4\),
+or a path with two antisymmetric endpoints. Repeated endpoints on one
+blade give zero. The remaining tensor is the exact contraction graph
+of the distinct original state bilinears.
+
+The algorithm canonicalizes that graph with every local slot sign,
+factors its disconnected components and retains each connected
+state tensor. Parallel-edge permutations change two blade signs and
+leave their product unchanged. A sign-reversing graph automorphism
+forces an exact zero. The finite expansion and finite vertex
+permutation set prove termination for every finite input; no fixed
+maximum rank or number of chains is imposed. Two-vertex components
+agree with the ordered-rank convention of the two-chain implementation.
+The [complete proof and matrix certificate](chiral_many_chains.md)
+include genuine three-, four- and six-chain contractions.
+
+These are formal contractions of complete original words, with no
+additional dimension-specific Fierz quotient. Each surviving connected
+tensor still requires compatible continuation and source/contact
+normalization, or a proof of cancellation in the full graph sum.
+The [remaining cubic-source assessment](two_loop_remaining_obstruction.md)
+already exhibits original two-loop numerators where a rank-three
+pair survives. Thus this requirement is not confined to hypothetical
+higher-loop diagrams.
+
 The [left regular module calculation](chiral_regular_module.md)
 tests a possible realization of the scalar Clifford word functional.
 It reproduces that functional on every bare word, but its normalized
@@ -378,6 +409,7 @@ python stage28/recovery_clifford.py
 python stage28/recovery_recursion.py
 python stage28/recovery_two_chains.py --check
 python stage28/chiral_regular_module.py --check
+python stage28/chiral_many_chains.py --check
 ```
 
 The Clifford certificate checks 5,120 entries of complete open matrices,
