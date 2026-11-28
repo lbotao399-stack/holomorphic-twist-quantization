@@ -42,14 +42,39 @@ Its proof and output locations include:
   [dcompare_ghost_N6.json](dcompare_ghost_N6.json).
 - [mcompare.json](mcompare.json).
 
-The preserved guide records this contribution's original claims and
-reproduction commands. Its proposed two-loop directory was not present
-in the incoming commit. The integrated review distinguishes vanishing
+The preserved guide records this contribution's claims and
+reproduction commands, including its subsequent two-loop addition.
+The integrated review distinguishes vanishing
 of the evanescent source variation from closure with nonzero antichiral
 superpotential, and records the missing channels and rational
 reconstruction in the broader matter calculation. The two engines have
 distinct filenames; their internal conventions have not been silently
 replaced or identified.
+
+## Concurrent two-loop contribution and the open-tensor correction
+
+Upstream commit `c73b405ef38a0dd90b6e3d5e982b6d0fd74729f1` adds
+[twoloop/README.md](twoloop/README.md), its general two-loop Wick engine,
+closed scalar integrals, graphwise subtraction and the two recorded
+momentum-point results. All original source and output files are
+preserved. The dimensional-regularization guide above is the exact
+version of that upstream commit.
+
+[Stage 28's executable audit](../stage28/chiral_forest_audit.md) finds a
+specific gap in the counterterm denominator expansion: the outer loop
+momentum enters there through its four barred components, omitting its
+hatted cross term and square. The open gaugino self-energy pole is then
+incorrect in its hatted component although its physical component passes.
+This is distinct from the engine's retained global hatted-cycle
+combinatorics. The audit does not assert that the omission changes the
+particular reported on-shell class; its complete effect there has not
+been calculated. It prevents treating the current forest implementation
+as a complete unrestricted two-loop certificate.
+
+The corrected open self-energy and the exact counterexample are in
+[chiral_open_selfenergy.md](../stage28/chiral_open_selfenergy.md) and
+[chiral_forest_audit.md](../stage28/chiral_forest_audit.md). The current
+score keeps E4 partial until the complete exact source forest is checked.
 
 ## Subsequent unrestricted source result
 
@@ -58,3 +83,7 @@ arbitrary-source comparison with an explicit remainder, and an independent
 uncontracted BMHV check of the completed adjoint Konishi source. Its
 [independent review](../stage27/independent_review.md#concurrent-upstream-integration)
 records the reconciliation and the current score of **76.5/100**.
+
+[Stage 28](../stage28/README.md) additionally supplies exact unrestricted
+derivative tensors, the complex-representation source-restoring term,
+and new original two-loop calculations.

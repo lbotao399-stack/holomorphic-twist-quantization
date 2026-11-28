@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Regenerate Stage28 exact certificates in fresh Python interpreters.
+
+--check compares every generated certificate byte for byte with the recorded
+version and restores the recorded files even when a calculation fails.
+The derivative lane has its own complete raw-graph reproduction driver.
+"""
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+import subprocess
+import sys
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+LANES = {
+    "recovery": ["recovery_clifford.py", "recovery_recursion.py", "finite_normalization.py"],
+    "chiral": ["chiral_konishi.py", "chiral_recovery.py", "chiral_scope.py"],
+    "two-loop": ["two_loop_masters.py", "two_loop_census.py", "two_loop_delta.py",
+                 "two_loop_primitive.py", "two_loop_source_forest.py", "chiral_open_selfenergy.py",
+                 "chiral_open_gauge.py", "chiral_forest_audit.py", "forest_taylor.py",
+                 "derivative_q2_ansatz.py", "two_loop_bulk_forests.py"],
+    "derivatives": ["derivative_reproduce.py"],
+}
+
+
+def run_one(script, check):
+    expected = HERE / Path(script).with_suffix(".json")
+    old = expected.read_bytes() if expected.exists() else None
+    command = [sys.executable, str(HERE / script)]
+    delegated = script == "derivative_reproduce.py"
+    if delegated and check:
+        command.append("--check")
+    print("RUN " + " ".join(command[1:]), flush=True)
+    try:
+        result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True)
+        if result.returncode:
+            print(result.stdout, end="", flush=True)
+            print(result.stderr, end="", file=sys.stderr, flush=True)
+            raise RuntimeError(f"{script} exited with status {result.returncode}")
+        if not delegated:
+            if not expected.exists():
+                raise AssertionError(f"{script} did not create {expected.name}")
+            if check and old is None:
+                raise AssertionError(f"No recorded certificate: {expected.name}")
+            if check and expected.read_bytes() != old:
+                raise AssertionError(f"Certificate differs: {expected.name}")
+        print("PASS " + script + (" (byte-identical)" if check else ""), flush=True)
+        if delegated:
+            print(result.stdout, end="", flush=True)
+    finally:
+        if check and not delegated and old is not None:
+            expected.write_bytes(old)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--lane", choices=["all", *LANES], default="all")
+    args = parser.parse_args()
+    lanes = list(LANES) if args.lane == "all" else [args.lane]
+    count = 0
+    for lane in lanes:
+        for script in LANES[lane]:
+            run_one(script, args.check)
+            count += 1
+    print(f"Stage28: {count} programs/drivers passed across {len(lanes)} lanes.", flush=True)
+
+
+if __name__ == "__main__":
+    main()

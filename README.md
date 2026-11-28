@@ -2,7 +2,13 @@
 
 Four-dimensional supersymmetric gauge theory on flat space, perturbation theory, and heat-kernel BV quantization. This repository develops the physical-to-holomorphic comparison and its component calculations.
 
-## Latest calculations: Stage 27
+## Latest calculations: Stage 28
+
+[Stage 28](stage28/README.md) calculates the pure-SYM one-loop field-output charge through order \(g^2\) for every finite ordered word in \(D_{+\dot a}\), with complete original momentum, spinor and colour tensors. It also recovers the completed complex-representation matter source from two independent BMHV amplitudes: the raw supersymmetry triangle and its ordinary-gauge-restoring source correction. Arbitrary invariant cubic chiral couplings are allowed in this calculated two-gaugino coefficient. The finite antifield normalization is fixed by an explicit canonical change, and all one-site equation-of-motion terms are retained.
+
+The two-loop work includes exact subtracted scalar/tensor integrals, a complete leading source graph census, and the exact bare cancellation of all 288 \(\Delta_0\otimes\mathfrak f^3\to\Lambda,V\) attachments. One nonzero [original source graph now has its complete source forest](stage28/two_loop_source_forest.md), with exact finite tensor coefficients \(19/864\) and \(1/96\) before its displayed original colour/Wick factor. The full open gaugino, vector and ghost subcounterterms are computed, and the ordinary bulk cographs vanish in the specified leading direct-source channel. A corrected denominator kernel retains hatted outer-loop momenta omitted by the concurrent engine. That engine and its outputs are preserved with the [specific audit](stage28/chiral_forest_audit.md); the effect on its reported particular class coefficient is not yet evaluated. The complete physical \(Q_2\) still needs the full direct-source graph sum and global finite/antifield restoration. The all-order local Ward recursion specifies the required ordinary graph inputs; it does not assign values to uncomputed graphs. [Replay the certificates](stage28/run_all.py) and read the [internal audit](stage28/review.md). The score remains **76.5/100**; no write-up points or uncomputed two-loop points are added.
+
+## Previous score improvements: Stages 26–27
 
 [Stage 27](stage27/README.md) determines the full formal flavour ambiguity of higher coupling coefficients, constructs the local comparison and explicit remainder for arbitrary original sources with every contact operation retained, and computes the completed adjoint matter source directly in BMHV dimensional regularization. These results raise [SCORE.md](SCORE.md) from **70 to 76**, exceeding the requested target of 75. The write-up and reproducibility grades are unchanged. The separate conditional N=4 adjointness calculation receives no additional point.
 
@@ -30,13 +36,14 @@ This revision updates the English notes, scripts and LaTeX source. The compiled 
 | All-order source locality, superpotential contraction, all-length contact chains and exact order-$g^3$ BMHV tensors | [stage26/README.md](stage26/README.md), [replay all certificates](stage26/run_all.py) |
 | BMHV derivative generating functions, pointwise Feynman-parameter density, the all-order two-letter class, and partial adjoint matter/superpotential comparisons | [stage26/dr_derivatives_README.md](stage26/dr_derivatives_README.md), [stage26/report/dr_allorders.tex](stage26/report/dr_allorders.tex); scope and arithmetic qualifications in [SCORE.md](SCORE.md) |
 | Full formal flavour matching, arbitrary-source homotopy and contact remainder, and the completed matter source in BMHV | [stage27/README.md](stage27/README.md), [all-source theorem](stage27/all_source_theorem.md), [replay all certificates](stage27/run_all.py) |
+| Exact arbitrary derivative words in BMHV; complex matter source restoration; open evanescent algebra and two-loop calculations | [stage28/README.md](stage28/README.md), [derivative theorem](stage28/derivative_theorem.md), [chiral source](stage28/chiral_recovery.md), [two-loop breaking graphs](stage28/two_loop_delta.md), [replay all certificates](stage28/run_all.py) |
 | Previously compiled monograph | [monograph/main.pdf](monograph/main.pdf); the root [Proof of Holomorphic Twist.pdf](Proof%20of%20Holomorphic%20Twist.pdf) is the same Stage 22 PDF |
 | Explicit split propagator and component Wick rules | [stage22/split-wick-rules.tex](stage22/split-wick-rules.tex), included in Chapter 4 |
 | Full physical existence and other SUSY ghosts | [stage22/physical-quantization-and-ghosts.tex](stage22/physical-quantization-and-ghosts.tex) and [references/assumptions](stage22/physical-quantization-notes.md) |
 | Source, quantum-exactness and formal-moduli repairs | [stage22/quantum-comparison-repairs.tex](stage22/quantum-comparison-repairs.tex) |
 | Certificate scope and remaining identifications | [stage22/graph-comparison-status.tex](stage22/graph-comparison-status.tex) |
 | Earlier modular paper and first write-up | `paper/`, `article/`; these remain historical versions |
-| Derivations and machine checks | `stage1/` through `stage27/`; see [Layout](#layout) |
+| Derivations and machine checks | `stage1/` through `stage28/`; see [Layout](#layout) |
 | Component one-loop diagrams | `stage20/feynarts/`, `stage20/q1-diagrams.html` |
 | Three adjoint chiral multiplets | [stage21/The N=4 engine.md](stage21/The%20N%3D4%20engine.md) |
 | N=4 SYM with all 62 superconformal ghosts at one loop: $Q_1,S_1,K_1,D_1$, their relations, the inner product $Q^\dagger=S$ | [`n4/`](n4/README.md): definitions, verified results, the gauge fixing and the exact engine carried over from the earlier programme, and new work on $Q^\dagger=S$ |
@@ -137,6 +144,7 @@ The revised monograph distinguishes symbolic polynomial identities from exact ev
 | `stage25/` | `README.md`, `report/dr_composite.tex` (drop-in for §2.2 of the article), `report/dr_composite_standalone.pdf`: BMHV DR, $\delta\mathcal O$, $s_1\mathcal O=\mathrm{LIM}\{[E_{\mathcal O}]\cdot\Gamma+[\Delta_0\otimes\mathcal O]\cdot\Gamma\}+\dots$, classes equal to the heat kernel | `bmhv.py` (engine), `model.py`, `run_s1.py`, `run_ct.py`, `letter_check.py`, `summary.py`, `test_*.py` |
 | `stage26/` | [README.md](stage26/README.md): both original guides; all-order source locality and superpotential contraction; contact-chain proof; exact nonzero order-$g^3$ tensors; derivative and partial adjoint-matter DR calculations | `run_all.py`, `source_contact_jets.py`, `superpotential_charge.py`, `audit_contact_chains.py`, `dr_g3_engine.py`, `audit_dr_g3_f.py`; independent topology/current checks; `fp.py`, `dmodel.py`, `mmodel.py`, `mring.py`, `dcompare.py`, `mcompare.py`, `exact.py` |
 | `stage27/` | [README.md](stage27/README.md): complete formal coupling ambiguity, arbitrary-source local homotopy and remainder, original completed matter source in BMHV | `run_all.py`, `flavour_matching.py`, `all_source_homotopy.py`, `all_source_contacts.py`, `all_source_coherence.py`, `matter_konishi_residue.py`; independent Clifford, topology and reflection checks |
+| `stage28/` | [README.md](stage28/README.md): exact ordered derivative sources, complex matter restoration, full local recovery recursion and two-loop BMHV calculations | `run_all.py`, `derivative_reproduce.py`, `chiral_recovery.py`, `recovery_clifford.py`, `two_loop_masters.py`, `two_loop_delta.py`; finite-normalization and independent tensor audits |
 | `paper/` | earlier `main.pdf` (source `main.tex`, `sec1.tex`–`sec10.tex`, `appendix.tex`, `biblio.tex`) | |
 | `article/` | previous version: `main.pdf` (source `main.tex`, `s1.tex`–`s9.tex`) | |
 
