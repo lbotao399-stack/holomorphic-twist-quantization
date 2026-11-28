@@ -507,6 +507,18 @@ indices remain open. The specified external kinematics do not give
 the full continued kernel needed for further divergent insertion;
 the other Ward terms and the joint current normalization remain.
 
+The [direct massless breaking](q2_open_massless_breaking.md)
+now separately evaluates the original 102 graphs and all 306 proper
+cycles per dotted assignment. Its bare-graph difference from the
+ordinary-source variation is an explicit vanishing parameter
+divergence. Its proper-forest equality follows from the actual
+open inner residues and exact outer bubbles. Their finite Ward
+difference is zero in the specified open tensor. The
+[general barred extension](q2_general_barred_ward.md) proves that
+same equality at every epsilon for all nonexceptional barred
+Euclidean momentum pairs, including collinear pairs. Other open
+tensors, external hatted momenta and the other terms in (15) remain.
+
 ```bash
 python stage30/q2_bulk_matching.py --check
 python stage30/q2_pair_rigid_poles.py --check

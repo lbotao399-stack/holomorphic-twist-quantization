@@ -18,6 +18,9 @@ LANES = {
     "chiral-massive-bulk": ("q3_massive_superpotential.py",),
     "auxiliary-two-loop": ("auxiliary_two_loop.py",),
     "auxiliary-two-loop-review": ("q3_auxiliary_review.py",),
+    "chiral-two-loop-original-scalar-edge": ("chiral_two_loop_source.py",),
+    "chiral-two-loop-fermion-edge-integral-review": ("chiral_fermion_edge_integral_review.py",),
+    "chiral-two-loop-original-fermion-edges": ("chiral_two_loop_fermion_edges.py",),
     "source-pure-yukawa": ("chiral_source_yukawa.py",),
     "source-mixed-yukawa": ("chiral_source_mixed.py",),
     "source-mass-linear": ("q3_massive_source.py",),
@@ -40,6 +43,7 @@ LANES = {
     "gauge-matter-auxiliary-source-completion": ("q1_gauge_matter_auxiliary_completion.py",),
     "gauge-matter-bulk-normalization": ("q1_gauge_matter_bulk_normalization.py",),
     "gauge-matter-interacting-ward": ("q1_gauge_matter_interacting_ward.py",),
+    "gauge-matter-abelian-interacting-brst": ("q1_gauge_matter_interacting_brst.py",),
     "source-yukawa-all-words": ("chiral_derivative_yukawa.py",),
     "source-mixed-mass-all-words": ("chiral_derivative_mixed_mass.py",),
     "source-derivative-independent-review": ("q3_derivative_source_review.py",),
@@ -61,8 +65,14 @@ LANES = {
     "two-loop-source-cograph-independent-review": ("q3_q2_source_cograph.py",),
     "two-loop-open-massless-source": ("q2_open_physical_finite.py",),
     "two-loop-open-massless-source-p2-review": ("q3_q2_p2_finite.py",),
+    "two-loop-open-massless-breaking": ("q2_open_massless_breaking_checks.py",),
+    "two-loop-general-barred-ward": ("q2_general_barred_ward.py",),
+    "two-loop-massless-boundary-review": ("q2_massless_boundary_review.py",),
     "three-loop-original-source": ("q3_source_selfenergy.py",),
     "three-loop-independent-review": ("q3_source_selfenergy_review.py",),
+    "three-loop-original-matter-source": ("q3_matter_source_selfenergy.py",),
+    "three-loop-original-mixed-source": ("q3_mixed_source_selfenergy.py",),
+    "three-loop-matter-mixed-independent-review": ("q3_selfenergy_extension_review.py",),
 }
 FULL_LANES = {
     **{f"open-breaking-barlambda3-{dots}":

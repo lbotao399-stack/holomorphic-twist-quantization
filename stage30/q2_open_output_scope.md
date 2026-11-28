@@ -107,7 +107,8 @@ epsilon expansion is assigned to the original BMHV tensor.
 | Supersymmetry variation of that ordinary source counterterm | The nonzero tensor (3) occurs with the exact coefficient in the new recovery note. |
 | Direct open action-breaking quadratic pole | The 102-graph calculation gives the opposite of the corrected source-counterterm variation for all eight dotted assignments, including both \(p^2\) poles and the mixed-momentum pole. |
 | Relevant lower-antifield/contact mixed-momentum terms | The separate original-contact packet evaluates their open zero. |
-| Physical finite recovery and other open tensor sectors | Not determined by the old contractions or the new massive Taylor finite coefficient. |
+| Direct finite ordinary-source Ward comparison in tensor (3) | The separately evaluated original massless breaking and proper forests equal the source variation at every epsilon for arbitrary nonexceptional barred Euclidean momenta. |
+| Other open tensor sectors and full physical finite recovery | Not determined by that specified tensor equality, the old contractions, or the massive Taylor finite coefficient. |
 
 The exploratory `q2_source_pole_variation` all-zero draft applied (4)
 to open rows and was removed. It supplies no validation or graph
@@ -124,3 +125,13 @@ symmetric momenta and proves cancellation of the full quadratic pole.
 It does not supply the full continued finite kernel or the complete
 physical source-recovery coefficient. Physical current normalization
 is a further matching calculation.
+
+The subsequent [direct massless calculation](q2_open_massless_breaking.md)
+and [general barred extension](q2_general_barred_ward.md) now establish
+the finite Ward equality of the original breaking and ordinary-source
+variation in (3), with both output indices still open. The latter
+holds at every epsilon for all Euclidean barred momenta with
+\(p^2,r^2,(p+r)^2>0\). The exact boundary proof includes collinear
+configurations and overlapping parameter corners. This is not a
+claim about the other Clifford tensors, nonzero external hatted
+momenta or the complete physical charge.

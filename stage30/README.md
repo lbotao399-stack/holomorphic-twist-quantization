@@ -392,6 +392,47 @@ count, tensor average and Laurent coefficients separately.
 This is a complete specified auxiliary two-point coefficient,
 not a two-loop multiplet-restoring action or a complete \(Q_2\).
 
+### Original two-loop chiral source coefficients
+
+The [complete original chiral census](chiral_two_loop_source.md)
+enumerates 1,440 four-Yukawa and 64 auxiliary-vertex ordinary source
+contractions, together with the actual classical-partner and original
+breaking outputs. It integrates the scalar self-energy class for
+\(\bar\phi_i(\psi_+^j+i\sqrt2\bar F^{\ddagger j})\).
+The [four fermion-edge classes](chiral_two_loop_fermion_edges.md)
+add 384 independently replayed original contractions. Each class has
+exactly one proper bulk self-energy subgraph.
+
+At zero scalar-output momentum and full continued fermion momentum
+\(p^2>0\), the finite local ordinary coefficients multiplying
+\(\phi^k\psi_+^\ell/(16\pi^2)^2\) are:
+
+| Original ordered flavour tensor | Finite coefficient |
+|---|---:|
+| \(\sum_{a,n,r,s}y_{kjn}y_{\ell an}y_{irs}\bar y^{ars}\) | \(1/27\) |
+| \(\sum_{a,b,r,s}y_{kja}y_{\ell ib}y_{ars}\bar y^{brs}\) | \(1/72\) |
+| \(\sum_{a,b,r,s}y_{kja}y_{\ell ib}\bar y^{ars}y_{brs}\) | \(1/72\) |
+| \(\sum_{a,n,r,s}y_{kan}y_{\ell in}y_{jrs}\bar y^{ars}\) | \(1/72\) |
+| \(\sum_{a,n,r,s}y_{kan}y_{\ell in}\bar y^{jrs}y_{ars}\) | \(1/72\) |
+
+The complete continued kernels also retain all \(\hat p^2/p^2\)
+and \((\hat p^2)^2/(p^2)^2\) terms. The scalar-edge pole is
+\(-1/(9\epsilon)\); each fermion-edge pole is
+\(-1/(12\epsilon)\). Every nonlocal pole cancels in the proper
+forest sum. The actual scalar finite restoring insertion changes
+its local coefficient from \(5/54\) to \(1/27\).
+The [independent fermion-edge integral](chiral_fermion_edge_integral_review.md)
+derives both hatted moments and all four separate forest contributions.
+
+The complete partner and composed lower-source flavour audit is
+performed separately. It isolates the corresponding \(Q_0\)
+variations into \(\phi^k F^\ell+\psi_+^\ell\psi_-^k\)
+in these five classes. The remaining graph classes and general
+external-momentum form factors are not assigned values by this table.
+The infrared audit retains every soft region and distinguishes
+meromorphic inner tensor integrals from their convergent reduced
+Gamma representations.
+
 ## 5. Further matching of the two remaining pure-gauge cubic inputs
 
 [The matching packet](q2_matching.md) adds the finite ordinary bulk,
@@ -600,6 +641,28 @@ constant and logarithms. This result has stated external kinematics;
 the full continued finite kernel for further insertion and the complete
 physical current matching remain separate.
 
+The [direct massless breaking calculation](q2_open_massless_breaking.md)
+now evaluates the original 102 graphs and every proper cycle at the
+same momenta. Per dotted assignment, 120 cographs are exact massless
+bubbles, 42 have zero coefficient in the stated open tensor, and
+144 are scaleless one-propagator cographs. The fully prepared breaking
+equals the original \(-i\) vector variation of the ordinary source
+at every \(\epsilon\); their finite Ward difference is zero.
+All eight dotted assignments pass 6,368 exact checks, and the full
+representative raw and forest ledgers have byte-identical replays.
+
+The [general barred-momentum extension](q2_general_barred_ward.md)
+removes the symmetric-invariant restriction from this exact Ward
+comparison. It holds for arbitrary Euclidean barred momenta with
+\(p^2,r^2,(p+r)^2>0\), including collinear configurations.
+The proof reaggregates the actual forest records with distinct
+momentum scale tags and uses the original parameter divergence.
+An [independent boundary proof](q2_massless_boundary_review.md)
+gives integrated bounds for all faces and their overlapping corners.
+Both output hatted spinor indices stay open. The individual finite
+form factors at general momenta remain exact integrals; the equality
+does not cover the other Clifford tensors or the full \(Q_2\).
+
 ## 6. An original three-loop source family
 
 [The three-loop calculation](q3_source_selfenergy.md) uses the
@@ -644,6 +707,44 @@ order by a meromorphic forest sum. The
 the Gamma-function coefficients and original open tensor basis.
 This supplies an original three-loop ordinary-source amplitude,
 not the other source/action/current inputs of the full \(Q_3\).
+
+The [two-matter self-energy extension](q3_matter_source_selfenergy.md)
+and [mixed gauge/matter extension](q3_mixed_source_selfenergy.md)
+now evaluate all twelve ordered assignments of two original one-loop
+gauge or matter self-energies to these two source lines. The complete
+family has 6,132 edge-subset checks and forty-eight proper forests.
+The matter self-energy contains \(C_d\bar{\slashed p}\), while
+the gauge self-energy contains \((1-\epsilon)C_d\slashed p\).
+Their distinct sewn numerators are kept through the full outer integrals.
+
+For two matter insertions, the complete metric poles are
+
+| Placement | Barred metric coefficient | Hatted metric coefficient |
+|---|---|---|
+| \((2,0),(0,2)\) | \(1/(12\epsilon^3)+5/(72\epsilon^2)-11/(108\epsilon)\) | \(1/(9\epsilon^3)+5/(216\epsilon^2)-367/(2592\epsilon)\) |
+| \((1,1)\) | \(1/(12\epsilon^3)+1/(24\epsilon^2)-7/(72\epsilon)\) | \(1/(6\epsilon^3)+1/(72\epsilon^2)-185/(864\epsilon)\) |
+
+For one gauge and one matter insertion, every ordered placement has
+barred and hatted metric poles
+
+\[
+\frac1{12\epsilon^3}+\frac1{18\epsilon^2}-\frac{23}{216\epsilon},
+\qquad
+\frac1{9\epsilon^3}+\frac1{27\epsilon^2}-\frac{25}{162\epsilon}.
+\]
+
+All momentum-tensor poles cancel. Both notes give every finite tensor
+coefficient, with full \(\bar p^2/p^2\) dependence, all logarithms
+and the original ordered colour factors. The two single-counterterm
+forests in the mixed family differ by the original \(1-\epsilon\)
+factor; treating them as equal fails a pole check. These results complete
+this stated ordinary-source family, with the zero-total-momentum
+restriction retained. They do not exhaust the three-loop graph census.
+
+The [independent three-loop extension review](q3_selfenergy_extension_review.md)
+derives the Clifford sewings, fifteen Gaussian Wick identities and a
+separate normalized-Gamma expansion. All twenty-four full finite tensor
+blocks and all ninety-six Laurent coefficients agree exactly.
 
 ## 7. Original gauge-dependent matter-source breakings
 
@@ -770,8 +871,23 @@ The original external fields and row ordering multiply this coefficient.
 Both individual vertex remainders, their full continued kernels and the
 hatted-vector pole are retained. An explicit local extension of the
 previous two-point normalization cancels every ordered word. Four full
-open replays check 38,208 matrix entries. Ordinary gauge-BRST compatibility
-of those interacting counterterms remains a separate condition.
+open replays check 38,208 matrix entries.
+
+The [independent abelian gauge Ward calculation](q1_gauge_matter_interacting_brst.md)
+now verifies compatibility of those same counterterms for one original
+abelian factor with \(\rho^T=\rho\). At arbitrary nonexceptional
+barred external momenta, its full \(c\Psi\Psi\) finite coefficient is
+
+\[
+(-2-1+3)\frac{ig^3}{16\pi^2}
+C_d\bar{\slashed q}\gamma_5\rho^3=0.
+\]
+
+The three numbers are independently calculated from the original loop,
+kinetic counterterm and vertex counterterm. The complete continued
+remainder, hatted pole and Yukawa/scalar cancellation are retained.
+The replay checks 30,464 open matrix entries. Nonabelian ghost and
+vector-antifield terms and the remaining bulk identities are separate.
 
 ## Reproduction
 

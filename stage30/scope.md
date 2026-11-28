@@ -119,6 +119,13 @@ calculation is a proper subset of this scope.
 3. The original massless pure-four-Yukawa auxiliary two-point function
    at two loops, its complete proper subtraction, and the specified
    one-loop quadratic restoring insertion.
+   The complete ordinary chiral two-loop species/flavour census is
+   also recorded. Five isolated self-energy insertion classes are
+   integrated at zero scalar-output momentum and full continued
+   fermion momentum: one scalar-edge coefficient \(1/27\) and
+   four ordered fermion-edge coefficients \(1/72\), with their
+   full hatted remainders, strict forests, finite bulk insertions
+   and actual partner/lower-source audit. Other classes remain.
 4. Explicit additional two-loop pure-gauge bulk/source/restoring
    calculations and the complete specified coloured classical-partner
    outputs. The joint ordinary source and contact matching remains
@@ -138,10 +145,22 @@ calculation is a proper subset of this scope.
    barred nonexceptional symmetric momenta is independently evaluated.
    This stated-kinematics result is not a full continued kernel for
    further insertion or a completed physical charge.
+   The original massless breaking and every proper cograph now give
+   the same finite ordinary-source variation in the stated open
+   tensor. The exact all-epsilon Ward difference vanishes for all
+   nonexceptional barred Euclidean momenta, proved from unrestricted
+   momentum polynomials and integrated parameter-boundary bounds.
+   Other Clifford tensors, external hatted momenta and other Ward
+   blocks remain distinct.
 5. An original three-loop ordinary two-gaugino-source family with both
    proper self-energy subtractions, full open spinors and colour, and
    exact finite coefficients. Its repeated-self-energy extension is
    evaluated at arbitrary loop order.
+   At three loops, all twelve assignments of two original gauge or
+   matter self-energies are now evaluated, with forty-eight proper
+   forests. The complete finite barred/hatted momentum tensors and
+   ordered colour traces are retained. These are the stated family
+   at zero total source momentum, not all three-loop topologies.
 6. Complete original gauge-dependent matter-source breakings at
    the stated \(g^2\) and \(g^3\) outputs, together with the full
    eight-bubble bulk auxiliary/fermion Ward kernel. This supplies
@@ -154,8 +173,11 @@ calculation is a proper subset of this scope.
    auxiliary/fermion/vector supersymmetry identity is also calculated,
    including all twenty surviving breaking triangles, both individual
    vertex remainders, and counterterms cancelling its barred local
-   coefficient. Joint gauge-BRST compatibility and the other interacting
-   identities are not inferred from that cancellation.
+   coefficient. The abelian gauge-BRST identity is independently
+   checked with the actual raw, kinetic and vertex coefficients
+   \(-2-1+3=0\), retaining the full continued remainder.
+   Nonabelian compatibility and the other interacting identities
+   are not inferred from these checks.
 
 The superpotential formulas isolate coupling coefficients of the
 general theory. The local mass-dependent restoring polynomial is
