@@ -4,6 +4,14 @@
 The original 28 weights are unchanged. No write-up or reproducibility
 point is added.
 
+After integration of the concurrent Stage 26 derivative and adjoint-matter
+contribution, the reconciled repository score is **76.5/100**. Its broader
+partial superpotential evidence adds 0.5 to E3; the table below records
+Stage 27's own 70-to-76 change. The [integration review](independent_review.md#concurrent-upstream-integration)
+retains all incoming work while leaving C3 and E2 partial for their
+specific remaining gaps. Both original Stage 26 guides are preserved
+in the [combined index](../stage26/README.md).
+
 | Item | Before | After | New evidence |
 | --- | --- | --- | --- |
 | B3 Formal coupling matching | 3/4 | 4/4 | Complete formal flavour orbit, quantum homotopy and compatible stabilizers |

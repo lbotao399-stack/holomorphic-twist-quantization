@@ -1,0 +1,167 @@
+% Stage 26 drop-in: BMHV s_1 for every derivative pattern, with an adjoint chiral multiplet.
+% Insert after Table tab:bmhv-classes (end of subsection subsec:bmhv-composite in sec2_primer.tex):
+%     \input{dr_allorders.tex}
+% Uses the article macros (\ii, \dd, \eps, \ff, \fpp, \fhat, \ghc, \Wb, \tr) and labels thm:bmhv-vs-hk, lem:bmhv-pp,
+% thm:bmhv-s1, prop:allentries, fig:bmhv-composite.  Every statement is produced by stage26/ (README there).
+
+\subsection{Every derivative pattern and the chiral multiplet in BMHV: the fan cell from Feynman parameters}\label{subsec:bmhv-allorders}
+
+Theorem~\ref{thm:bmhv-vs-hk} evaluates $s_1$ on letter pairs carrying at most one derivative, through $\bar\lambda_{\dot a}\simeq\frac12\partial_{+\dot a}\ghc$. The one-loop supercharge on the BPS ring needs every pattern $\nabla_{+}^{I}\mathcal X\,\nabla_{+}^{J}\mathcal Y$, and the chiral multiplet. Both follow from one observation about the BMHV graphs themselves: after Feynman parametrization, every graph that contributes to the two-site class is a polynomial density on the fan cell $R_1$ of Proposition~\ref{prop:allentries}. Its Feynman parameters are the cell coordinates. The comparison with the heat kernel therefore becomes a comparison of two polynomials on $R_1$, and it holds for all derivative patterns at once.
+
+\paragraph{Generating function.}
+For a commuting holomorphic parameter $\theta^{\dot a}$ write $\theta\cdot\nabla:=\theta^{\dot a}\nabla_{+\dot a}$. The operator $e^{\theta\cdot\nabla}\mathcal X=\sum_I\frac{\theta^I}{I!}\nabla_+^{(I)}\mathcal X$ generates every symmetrized derivative of a letter, so
+\begin{equation}\label{eq:bmhv-genop}
+\mathcal O_{\theta_1\theta_2}:=\tr\big(e^{\theta_1\cdot\nabla}\mathcal X\;e^{\theta_2\cdot\nabla}\mathcal Y\big)
+\end{equation}
+generates all two-letter words. On the linear part of a letter of momentum $p$, $e^{\theta\cdot\nabla}$ is the factor $e^{\ii\theta\cdot p}$ with $\theta\cdot p:=\theta^{\dot a}p_{+\dot a}$. The order-$g$ part is the Duhamel term $g\int_0^1\dd s\,[\theta\cdot V_+,\mathcal X]\,e^{\ii\theta\cdot(p_{\mathcal X}+s\,p_V)}$. The index ${+\dot a}$ is four-dimensional and $\Xi$ is chiral, so $s_dV_{+\dot a}=s_4V_{+\dot a}$; hence $E_{\mathcal O_{\theta_1\theta_2}}$ is the generating function of $E_{\mathcal O}$, and only $E_{\ff}$ contributes (Lemma~\ref{lem:bmhv-pp}).
+
+\paragraph{Feynman form.}
+Combine the denominators of a one-loop graph with Feynman parameters $x_i$ on the simplex, $\sum_ix_i=1$, and shift the loop momentum $\ell\to\ell-\sum_ix_iP_i$. On the BPS sector every external momentum is holomorphic, so all products $P_i\cdot P_j$ vanish and the shifted denominator is $(\ell^2)^n$.
+
+\begin{lemma}[two-site graphs are densities on $R_1$]\label{lem:bmhv-feynman-cell}
+Let $\Gamma$ be a one-loop graph of order $g^2$ contributing to the two-site part of $[E_{\mathcal O}]\cdot\Gamma^{(1)}$ or $[\Delta_0\otimes\mathcal O]\cdot\Gamma^{(1)}$ for $\mathcal O=\mathcal O_{\theta_1\theta_2}$, with the output letters $E$ at the vertex adjacent to the $\mathcal X$ line and $E'$ at the vertex adjacent to the $\mathcal Y$ line.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $\Gamma$ is a triangle. Its $1/\eps$ coefficient is saturated by two hat factors: the $\hat\partial$ of $E_{\ff}$ or of $\Delta_0$, and the hat part $\hat\ell\cdot\Gamma$ of a fermion line. Hence no barred loop momentum survives in the numerator, and the generating factor is evaluated at the shifted letter momenta $q_{\mathcal X}(x)$, $q_{\mathcal Y}(x)$.
+\item Let $x_{\mathcal X}$, $x_{\mathcal Y}$, $x_{\mathrm m}$ be the Feynman parameters of the $\mathcal X$ line, the $\mathcal Y$ line and the middle line. Setting the momentum of one line to zero places $(q_{\mathcal X},q_{\mathcal Y})$ at $(0,u+v)$, $(u+v,0)$ or $(u,v)$ respectively. Therefore
+\begin{equation}\label{eq:bmhv-feynman-cell}
+(\alpha_1,\beta_0)=(x_{\mathcal X},x_{\mathcal Y}),\qquad q_{\mathcal X}=\alpha_0u+\beta_0v=q_0,\qquad q_{\mathcal Y}=\alpha_1u+\beta_1v=q_1,
+\end{equation}
+and the contribution of $\Gamma$ is $\int_{R_1}\rho_\Gamma(\alpha_1,\beta_0)\,e^{\ii\theta_1\cdot q_0+\ii\theta_2\cdot q_1}\,\dd\alpha_1\dd\beta_0$ with $\rho_\Gamma$ affine.
+\item With the Feynman mixing $A_1$ (ghost letters, order $\xi^2$), the two lines adjacent to $A_1$ carry the same momentum. Their parameters add to one cell coordinate, and one barred pairing survives. This adds terms linear in $\theta_1-\theta_2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) A two-site graph at order $g^2$ has $n=3$ lines, and its pole needs loop-momentum degree $2n-4=2$. $E_{\ff}$ carries $\hat\partial$, and $\Delta_0$ carries hat Clifford letters, so $r\ge1$ hat factors are present. Hat momenta pair only with hat momenta, so $r=2$, and the barred degree is $0$. Terms of higher degree multiply powers of $\sum_ix_iP_i^2-(\sum_ix_iP_i)^2$, which vanishes on holomorphic momenta. (b) The letter momenta are affine in $x$. At the vertex $x=e_i$ the shifted loop momentum puts line $i$ at zero momentum, and momentum conservation at the two external vertices gives the three values. (c) The mixing $A_1$ is a two-point vertex. An $\ell$-linear term of the generating factor carries $\theta_1$ and $\theta_2$ with opposite loop orientation, which gives $\theta_1-\theta_2$.
+\end{proof}
+
+Figure~\ref{fig:bmhv-feynman-cell} shows the identification. The cell that the heat kernel produces from the fan geometry (Figure~\ref{fig:fan-circuit}(b)) appears in dimensional regularization as the Feynman simplex of the triangle, from the Feynman parametrization alone.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  glu/.style={line width=0.6pt, draw=black!85, decorate, decoration={coil, aspect=0.38, segment length=3.0pt, amplitude=1.2pt}},
+  fer/.style={line width=0.65pt, draw=black!85},
+  vtx/.style={circle, fill=black, inner sep=1.1pt},
+  ins/.style={circle, draw=BrickRed!85!black, fill=BrickRed!10, inner sep=1.6pt, line width=0.6pt},
+  lab/.style={font=\scriptsize}]
+  \begin{scope}[shift={(-3.6,0)}]
+    \node[ins, label=left:{\scriptsize$e^{\theta_1\cdot\nabla}\mathcal X\,e^{\theta_2\cdot\nabla}\mathcal Y$}] (O) at (0,0) {};
+    \node[vtx] (a) at (1.6,0.95) {}; \node[vtx] (b) at (1.6,-0.95) {};
+    \draw[fer, BrickRed!80!black] (O) -- node[above left, lab] {$x_{\mathcal X}=\alpha_1$} (a);
+    \draw[fer, MidnightBlue!80!black] (O) -- node[below left, lab] {$x_{\mathcal Y}=\beta_0$} (b);
+    \draw[glu] (a) -- node[right, lab] {$x_{\mathrm m}=1-\alpha_1-\beta_0$} (b);
+    \draw[fer] (a) -- (2.4,1.35) node[right, lab] {$E(u)$};
+    \draw[fer] (b) -- (2.4,-1.35) node[right, lab] {$E'(v)$};
+    \node[lab] at (1.0,-1.75) {(a) BMHV triangle, Feynman parameters};
+  \end{scope}
+  \begin{scope}[shift={(2.6,-1.2)}, scale=2.2]
+    \fill[PineGreen!12] (0,0) -- (1,0) -- (0,1) -- cycle;
+    \draw[->] (0,0) -- (1.18,0) node[right, lab] {$\alpha_1$};
+    \draw[->] (0,0) -- (0,1.18) node[above, lab] {$\beta_0$};
+    \draw[PineGreen!70!black, line width=0.7pt] (1,0) -- (0,1);
+    \node[vtx] at (0,0) {}; \node[vtx] at (1,0) {}; \node[vtx] at (0,1) {};
+    \node[lab, below left] at (0,0) {$(q_0,q_1)=(u,v)$};
+    \node[lab, below] at (1,-0.04) {$(0,u+v)$};
+    \node[lab, left] at (-0.03,1) {$(u+v,0)$};
+    \node[lab, PineGreen!60!black] at (0.32,0.3) {$R_1$};
+    \node[lab, align=center] at (0.5,-0.34) {(b) fan cell; line set to zero momentum:\\ middle, $\mathcal X$, $\mathcal Y$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Lemma~\ref{lem:bmhv-feynman-cell}: the Feynman parameters of the $\mathcal X$ and $\mathcal Y$ lines of a two-site BMHV triangle are the coordinates $(\alpha_1,\beta_0)$ of the fan cell $R_1$. Each vertex of $R_1$ is the configuration in which one line carries zero momentum, and the letter momenta there are $(q_0,q_1)$.}
+\label{fig:bmhv-feynman-cell}
+\end{figure}
+
+\paragraph{Every derivative pattern.}
+With Lemma~\ref{lem:bmhv-feynman-cell} the class of~\eqref{eq:bmhv-genop} is a density $\rho_{\mathrm{DR}}=\sum_\Gamma\rho_\Gamma$ on $R_1$, taken on shell and planar per face as in Theorem~\ref{thm:bmhv-vs-hk}. The heat-kernel density of Proposition~\ref{prop:allentries} is $\rho_{\mathrm{HK}}=2\sum_{EE'}K_{\mathcal X\mathcal Y\to EE'}\,\varepsilon_+(u,v)\,E(p_1)E'(p_2)$, multiplied by $\frac{\ii}{2}q_{0,\dot a}$ (or $\frac{\ii}{2}q_{1,\dot a}$) for each input $\bar\lambda_{\dot a}=\frac12\partial_{+\dot a}\ghc$ in the first (or second) position.
+
+\begin{theorem}[$s_1$ on every derivative pattern in BMHV]\label{thm:bmhv-alld}
+For $\mathcal X,\mathcal Y\in\{\ff,\bar\lambda_{\dot+},\bar\lambda_{\dot-}\}$, $\rho_{\mathrm{DR}}=\rho_{\mathrm{HK}}$ pointwise on $R_1$. Hence, for all multi-indices $I,J$,
+\begin{equation}\label{eq:bmhv-alld}
+\big[s_1\tr(\partial_+^{I}\mathcal X\,\partial_+^{J}\mathcal Y)\big]=\int_{R_1}\rho_{\mathrm{HK}}\prod_{a\in I}\ii q_{0,a}\prod_{b\in J}\ii q_{1,b}\;\dd\alpha_1\dd\beta_0,
+\end{equation}
+and the generating function is a divided difference of the exponential at the three corners of $R_1$:
+\begin{equation}\label{eq:bmhv-alld-gen}
+\int_{R_1}e^{\ii\theta_1\cdot q_0+\ii\theta_2\cdot q_1}\dd\alpha_1\dd\beta_0=\frac{e^{M_1}}{(M_1-M_2)(M_1-M_3)}+\frac{e^{M_2}}{(M_2-M_1)(M_2-M_3)}+\frac{e^{M_3}}{(M_3-M_1)(M_3-M_2)},
+\end{equation}
+with $M_1=\ii(\theta_1\cdot u+\theta_2\cdot v)$, $M_2=\ii\theta_2\cdot(u+v)$ and $M_3=\ii\theta_1\cdot(u+v)$.
+\end{theorem}
+
+\begin{proof}
+Sum the graph densities of Lemma~\ref{lem:bmhv-feynman-cell} over the $E_{\mathcal O}$ and $\Delta_0\otimes\mathcal O$ graphs, at sites, in twisted-letter form ($\bar\lambda_{\dot a}(p)=-\frac{\ii}{2}p_{+\dot a}\ghc(p)$ on shell). The result is
+\begin{equation}\label{eq:bmhv-rho}
+\begin{gathered}
+\rho_{\mathrm{DR}}(\ff\ff)=\ii g^2\varepsilon_+(u,v)\big(\ff_1\ghc_2-\ghc_1\ff_2\big),\\
+\rho_{\mathrm{DR}}(\ff\bar\lambda_{\dot a})=\tfrac12g^2\varepsilon_+(u,v)\,q_{1,\dot a}\,\ghc_1\ghc_2,\qquad
+\rho_{\mathrm{DR}}(\bar\lambda_{\dot a}\ff)=\tfrac12g^2\varepsilon_+(u,v)\,q_{0,\dot a}\,\ghc_1\ghc_2,
+\end{gathered}
+\end{equation}
+which is $\rho_{\mathrm{HK}}$ term by term. Two densities on $R_1$ that agree pointwise have equal moments against every polynomial in $(q_0,q_1)$. Equation~\eqref{eq:bmhv-alld-gen} is the Hermite--Genocchi formula for the simplex $R_1$.
+\end{proof}
+
+Neither mechanism alone gives the heat-kernel density. Table~\ref{tab:bmhv-split-density} lists the two affine pieces. The evanescent closure $E_{\ff}$ and the action breaking $\Delta_0$ divide the cell density between them, and only their sum is $\rho_{\mathrm{HK}}$. Integrated over $R_1$, the two columns reproduce the split of Table~\ref{tab:bmhv-split}; for $\ff\bar\lambda_{\dot a}$ they give $\frac{g^2}{24}(2u_{\dot a}+5v_{\dot a})$ and $-\frac{g^2}{24}v_{\dot a}$.
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{pair} & $\rho$ from $[E_{\mathcal O}]$ & $\rho$ from $[\Delta\otimes\mathcal O]$ & \textbf{sum} $=\rho_{\mathrm{HK}}$ \\
+\midrule
+$\ff\,\ff$ & $\ii g^2\varepsilon_+(\ff_1\ghc_2-\ghc_1\ff_2)$ & $0$ & $\ii g^2\varepsilon_+(\ff_1\ghc_2-\ghc_1\ff_2)$\\
+$\ff\,\bar\lambda_{\dot a}$ & $\tfrac12g^2\varepsilon_+\big(\alpha_1u_{\dot a}+(1-\tfrac12\beta_0)v_{\dot a}\big)\ghc_1\ghc_2$ & $-\tfrac14g^2\varepsilon_+\beta_0v_{\dot a}\,\ghc_1\ghc_2$ & $\tfrac12g^2\varepsilon_+\,q_{1,\dot a}\,\ghc_1\ghc_2$\\
+$\bar\lambda_{\dot a}\,\ff$ & $\tfrac12g^2\varepsilon_+\big((1-\tfrac12\alpha_1)u_{\dot a}+\beta_0v_{\dot a}\big)\ghc_1\ghc_2$ & $-\tfrac14g^2\varepsilon_+\alpha_1u_{\dot a}\,\ghc_1\ghc_2$ & $\tfrac12g^2\varepsilon_+\,q_{0,\dot a}\,\ghc_1\ghc_2$\\
+$\ff\,\bar\phi$ & $\ii g^2\varepsilon_+(\alpha_1\bar\phi_1\ghc_2-\ghc_1\bar\phi_2)$ & $\ii g^2\varepsilon_+(1-\alpha_1)\bar\phi_1\ghc_2$ & $\ii g^2\varepsilon_+(\bar\phi_1\ghc_2-\ghc_1\bar\phi_2)$\\
+$\ff\,\ff\to\bar\phi\,\hat\psi_+$ & $-\sqrt2\ii g^2(\alpha_1+\beta_0)\varepsilon_+(\bar\phi_1\hat\psi_{+2}-\hat\psi_{+1}\bar\phi_2)$ & $-\sqrt2\ii g^2(1-\alpha_1-\beta_0)\varepsilon_+(\cdots)$ & $-\sqrt2\ii g^2\varepsilon_+(\bar\phi_1\hat\psi_{+2}-\hat\psi_{+1}\bar\phi_2)$\\
+\bottomrule
+\end{tabular}
+\caption{Densities on $R_1$ (coordinates $\alpha_1,\beta_0$; $\varepsilon_+=\varepsilon_+(u,v)$; units $\frac{N}{16\pi^2}$ per face; twisted-letter form). Each mechanism is affine and different from $\rho_{\mathrm{HK}}$; the sum is $\rho_{\mathrm{HK}}$ (\texttt{stage26/split\_density.json}). The last two rows include the adjoint chiral multiplet.}
+\label{tab:bmhv-split-density}
+\end{table}
+
+The ghost letters give the same answer through the order-$\xi^2$ graphs of Lemma~\ref{lem:bmhv-feynman-cell}(c). For $\ff\,\ghc$, $\ghc\,\ff$, $\bar\lambda\,\ghc$, $\ghc\,\bar\lambda$, $\bar\lambda\,\bar\lambda$ and $\ghc\,\ghc$, the BMHV class equals the heat-kernel class for every derivative pattern of total order $\le6$ (\texttt{stage26/dcompare\_ghost\_N6.json}). In particular $\bar\lambda_{\dot a}\simeq\frac12\partial_{+\dot a}\ghc$ holds in BMHV pattern by pattern.
+
+\begin{proposition}[all orders in $g$]\label{prop:bmhv-covariant}
+The two-letter part of the class $[s_1\tr(\nabla_+^I\mathcal X\,\nabla_+^J\mathcal Y)]$ is~\eqref{eq:bmhv-alld} with $\partial_+\mapsto\nabla_+$ on the output letters, at every order in $g$. Terms of higher order in $g$ change only words of three or more letters.
+\end{proposition}
+
+\begin{proof}
+In BMHV the gaugino and adjoint matter have real gauge representations, so $s_{\mathrm{BRST}}$ is exact in $d$ dimensions. By $\hat s^2=0$, $s_1$ maps $s_0$-cohomology to itself, and $s_0$-cohomology of local operators is the ring of words in the letters $\ghc,\ff,\bar\phi,\hat\psi_+$ with $\nabla_+$ derivatives, where $\bar\lambda_{\dot a}\simeq\frac12\nabla_{+\dot a}\ghc$. A two-letter word $\tr(\nabla_+^{I}E\,\nabla_+^{J}E')$ has the two-field part $\tr(\partial_+^{I}E_{\mathrm{lin}}\,\partial_+^{J}E'_{\mathrm{lin}})$, and words of three or more letters have no two-field part. So the two-letter coefficients of the class are fixed by its two-field part. A one-loop graph with two external fields is of order $g^2$, and that part is~\eqref{eq:bmhv-alld}.
+\end{proof}
+
+\paragraph{The chiral multiplet in Majorana form.}
+Add one adjoint chiral multiplet with $\Wb=\frac{\bar y}{3}\tr\bar\phi^3$, which is the model of Proposition~\ref{prop:allentries}(2). Write $\Psi=(\psi_+,\psi_-,\bar\psi_{\dot+},\bar\psi_{\dot-})$, so that $\ii\bar\sigma^\mu\bar\psi\nabla_\mu\psi=\frac12\Psi^TC\gamma^\mu\nabla_\mu\Psi$ with the same $C,\gamma^\mu$ as $\Lambda$. The Yukawa couplings are chiral bilinears: $-\sqrt2g\,\varepsilon^{ab}\tr(\bar\phi[\lambda_a,\psi_b])$ uses the left block of $C$, and $-\sqrt2g\,\varepsilon^{ab}\tr(\bar\psi_a[\bar\lambda_b,\phi])$ uses the right block. These bilinears carry no Clifford letter, so their continuation $\Lambda^TC_dP_{L}\Psi$, $\Psi^TC_dP_{R}\Lambda$ is unique. The $\mathcal O(\xi)$ transformations of the manuscript are continued with every $\gamma^\mu$ and $\nabla_\mu$ made $d$-dimensional:
+\begin{equation}\label{eq:bmhv-matter-s}
+\begin{aligned}
+s_d\phi&=-\ii\sqrt2\,\xi^a\psi_a,\qquad s_d\Psi=\Xi_FF+\gamma^M\Xi_{\phi}\nabla_M\bar\phi,\qquad s_d\bar\phi=s_dF=0,\\
+s_d\bar F&=\Xi_{\bar F}^TC_d\gamma^M\nabla_M\Psi-2\ii g\,\xi^a[\lambda_a,\bar\phi],\qquad s_dD=\Xi_D^TC_d\gamma^M\nabla_M\Lambda,
+\end{aligned}
+\end{equation}
+with the chiral constant spinors $\Xi_F,\Xi_\phi,\Xi_{\bar F},\Xi_D$ fixed by the four-dimensional transformations (\texttt{stage26/mmodel.py}).
+
+\begin{lemma}[the matter continuation]\label{lem:bmhv-matter}
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item The free $d$-dimensional matter action is $s_d$-invariant, in every barred and hat structure.
+\item The letters $\bar\phi$ and $\hat\psi_+=\zeta^TC_d\Psi+\ii\sqrt2\bar F^\ddagger$ are closed in $d$ dimensions: $E_{\bar\phi}=E_{\hat\psi_+}=0$.
+\item Because $\hat\gamma^m=\gamma_5\otimes\Gamma^m$ commutes with $\gamma_5$, the hat part of $\gamma^M\Xi_\phi\nabla_M\bar\phi$ lies in the left-handed components $\psi_a$, while its barred part lies in $\bar\psi_{\dot a}$. In the same way the hat part of $s_d\bar F$ involves $\psi$ rather than $\bar\psi$.
+\item The breaking $\Delta:=\frac12(S_d,S_d)|_{\Phi^\ddagger=0}=s_dS_d$ is cubic, and its insertion is free of $1/\eps$ poles in every elementary channel ($V\Lambda$, $\bar\phi\Psi$, $\phi\Psi$, $F\Psi$, $\bar F\Psi$, $D\Lambda$, $\bar\phi\Lambda$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) is checked term by term on the quadratic action, with the hat words reduced by $\hat C\Gamma^m\hat C^{-1}=-\Gamma^{mT}$ and $\Gamma\cdot\hat p\,\Gamma\cdot\hat p=-\hat p^2$. For (b), $s_d\psi_+=\zeta^TC_d(s_d\Psi)$, whose hat part is $(\zeta^TC_d\hat\gamma^m\Xi_\phi)\hat\partial_m\bar\phi=0$ by Lemma~\ref{lem:bmhv-pp}. The four-dimensional part is cancelled by $s_d\bar F^\ddagger=\partial S_d/\partial\bar F$, which contains no hat structure. (c) holds because $\bar\gamma^\mu$ anticommutes with $\gamma_5$. For (d), $\Delta$ is built term by term as $s_d$ of the cubic action plus the nonlinear part of $s_d$ on the quadratic action. Applied to pure SYM, the same construction reproduces $\Delta_0$, with $X=\frac23$ in Table~\ref{tab:bmhv-validation}. The pole check is the engine output of \texttt{stage26/test\_mdelta\_T.py}.
+\end{proof}
+
+So, with the Majorana form and the covariant continuation, the evanescent effect of the chiral structure sits entirely in $\Delta$. The letters stay closed. The piece of $\Delta$ that carries $\bar y$ is $s_d$ of $\bar y\tr(\bar F\bar\phi\bar\phi)$, through the hat part $\Xi_{\bar F}^TC_d\hat\gamma^m\hat\partial_m\Psi$: a left-handed $\psi$ in an antiholomorphic vertex.
+
+\begin{theorem}[$s_1$ with the chiral multiplet]\label{thm:bmhv-matter}
+For the adjoint chiral multiplet with $\Wb=\frac{\bar y}{3}\tr\bar\phi^3$, and for every derivative pattern, the BMHV class of $s_1$ equals the heat-kernel kernel of Proposition~\ref{prop:allentries} on the pairs $\ff\bar\phi$, $\bar\phi\ff$, $\ff\hat\psi_+$, $\hat\psi_+\ff$, $\hat\psi_+\hat\psi_+$, $\hat\psi_+\bar\phi$ and $\bar\phi\hat\psi_+$, and on the matter outputs $\bar\phi\hat\psi_+$, $\hat\psi_+\bar\phi$ of $\ff\ff$. This holds at orders $g^2$ and $g\bar y$.
+\end{theorem}
+
+\begin{proof}
+The generating functions of both sides are evaluated exactly (\texttt{stage26/mcompare.json}). Every graph term is $\int_{\mathrm{simplex}}P(x)\,e^{\sum_ix_iL_i}$ with polynomial $P$, and is integrated by iterated one-variable integration. Exponentials of distinct linear forms are linearly independent, so the comparison is made exponent by exponent; all coefficients agree. On $\hat\psi_+\bar\phi$ and $\bar\phi\hat\psi_+$, whose output is $\ghc\ghc$, and on $\hat\psi_+\hat\psi_+$, whose output is $\ghc\bar\phi$ at order $g\bar y$, the whole class comes from $[\Delta\otimes\mathcal O]$. There $E_{\mathcal O}=0$ by Lemma~\ref{lem:bmhv-matter}(b).
+\end{proof}
+
+\begin{remark}[complex representations]\label{rem:bmhv-complex}
+On a Majorana spinor of a representation $\mathcal R$, the generator is $\mathcal T=tP_L-t^TP_R=t_V+t_A\gamma_5$, with $t_V=\frac12(t-t^T)$ and $t_A=\frac12(t+t^T)$. The hat coupling $\Psi^T(C\gamma_5\otimes\hat C\Gamma^m)\,t_A\gamma_5\Psi$ has a symmetric matrix and vanishes identically. So the hat kinetic term is gauge covariant only through $t_V$, and $s_{\mathrm{BRST}}$ acquires the evanescent breaking $\Delta_{\mathrm{BRST}}=s_{\mathrm{BRST}}\big(\frac12\Psi^TC_d\hat\gamma^m\hat\partial_m\Psi\big)$, which is proportional to $t_A$. For the adjoint, and for vector-like pairs $\mathcal R\oplus\bar{\mathcal R}$, $t_A=0$, and Theorem~\ref{thm:bmhv-matter} applies with $\mathcal R$-valued colour factors. For a chiral $\mathcal R$, the same engine evaluates $s_1$ once two ingredients are added: the insertion $[\Delta_{\mathrm{BRST}}\otimes\mathcal O]$, which contributes ghost-dependent terms of $s_1$, and the finite BRST-restoring counterterms.
+\end{remark}

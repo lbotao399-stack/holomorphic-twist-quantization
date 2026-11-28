@@ -264,3 +264,103 @@ restriction is now explicit as well.
 argument.** A matching complete anomaly-cohomology theorem or an exact
 full restoring-counterterm certificate would discharge the remaining
 input.
+
+## Concurrent upstream integration
+
+The separately arriving upstream commit
+8db292afb4465e1941afc8cf608c0cc8eb96db1e adds the Feynman-parameter and
+adjoint-matter DR lane in Stage 26. Its code and proofs are preserved.
+Overlapping E3 and E4 evidence must not be counted twice.
+
+The incoming proposition prop:bmhv-covariant proves an all-orders
+statement about the **two-letter cohomology class**, modulo words
+with at least three letters. Its argument uses the two-field
+coefficient to determine that class's covariant completion. Even on
+that intended interpretation, it does not determine the complete
+fixed standard-gauge representative. The source and gauge-path
+correction \(U_1\) can contribute \(s_0\)-exact terms to the nonlinear
+\(g[V_+,\cdot]\) coefficients without changing the two-letter class.
+Those terms are precisely the remaining datum named in the original
+C3 rubric.
+
+Therefore the incoming all-orders class result is additional evidence
+for C3, but it does **not** justify C3 2/3 to 3/3 under the original
+representative criterion. The merged grade remains **2/3**. This
+does not reject the stated class theorem or remove any incoming
+calculation. The proof's identification of \(s_0\)-cohomology with a
+ring of covariant letters also requires distinguishing gauge-BRST
+cohomology and the reduced letter complex; no stronger cohomology
+identification is used for this review.
+
+The detailed review of the incoming DR implementation does not certify
+the final E2 point. Its comparison script declares eleven rows, but
+the stored mcompare.json contains ten: the row named "f f (gauge
+outputs, matter loops)" is absent. The script catches a missing-input
+file and continues, so completion of its row loop is not a certificate
+that every declared channel was evaluated. Two stored rows, "f lb0
+(matter loops)" and "phib phib", record a method rather than the
+paired generating expressions supplied for the other eight.
+The ghost--matter pairs
+\(c\bar\phi,\bar\phi c,c\hat\psi_+,\hat\psi_+c\) are also absent, and
+no independent DR proof of their zero coefficients was found. Their
+heat-kernel values cannot substitute for the regulator calculation.
+
+There is a separate arithmetic limitation. The Feynman-parameter
+contraction code uses NumPy complex floating-point arrays, and
+dpost.py converts their entries to symbolic coefficients by
+tolerance-based rational reconstruction. Its tests set sufficiently
+small entries to zero and accept rational candidates within numerical
+tolerances. Exact simplex integration of the reconstructed expressions
+does not by itself provide an exact certificate for the preceding
+tensor contractions.
+
+The independent DR review nevertheless verified all 24 stored
+exponential coefficients in the eight fully recorded comparison rows.
+The additional nonzero-superpotential \(g\bar y\) evidence is therefore
+meaningful partial progress. Retain **E2 at 2/3**, **E3 at 1.5/2** for
+the broader adjoint calculation, and **E4 at 1/2** for the original-field
+\(g^3\) calculation already reviewed above. The exact completed-source
+calculation in Stage 27 strengthens E3 without adding a second point
+for the overlapping zero-superpotential sector. All incoming
+calculations are preserved; completing the missing DR channels and
+certifying the tensor coefficients exactly remain explicit E2 tasks.
+
+The incoming statement that the matter letter is "closed" also needs
+its evanescent meaning kept explicit. With the stated nonzero
+antichiral cubic superpotential, the original four-dimensional
+variation and its evanescent difference are
+\[
+Q_4\hat\psi_+=-i\sqrt2\,\bar y\,\bar\phi^2,
+\qquad
+E_{\hat\psi_+}=(s_d-s_4)\hat\psi_+=0.
+\]
+The second equality does not assert that the first variation vanishes.
+This distinction does not change the implemented evanescent-source
+calculation or the agreement of the two zero-superpotential conventions.
+
+The exact merged arithmetic is
+\[
+\begin{aligned}
+A&=4+3+3+0=10,&
+B&=4+5+4+5=18,\\
+C&=5+3+2+4=14,&
+D&=4+4+4+2=14,\\
+E&=3+2+\tfrac32+1=\tfrac{15}{2},&
+F&=4+2+0=6,\\
+G&=\tfrac32+1+0=\tfrac52,&
+H&=\tfrac52+2=\tfrac92.
+\end{aligned}
+\]
+Thus the merged score is
+\[
+10+18+14+14+\frac{15}{2}+6+\frac52+\frac92
+=\frac{153}{2}
+=\boxed{76.5/100}.
+\]
+
+The incoming SCORE.md's E subtotal of 7.5 is an arithmetic typo for
+its own recorded grades: those four grades sum to 8, and its overall
+score of 69 agrees with the item grades. The merged E subtotal is
+also 7.5, but for the separately reviewed grades \(3,2,1.5,1\)
+displayed above. This is not the propagation of the incoming subtotal.
+The original Stage 27 review and all G and H grades remain unchanged.

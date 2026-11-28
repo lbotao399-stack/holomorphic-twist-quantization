@@ -1,0 +1,36 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning}
+\newcommand{\ii}{\mathrm{i}}\newcommand{\ff}{\mathfrak{f}}\newcommand{\ghc}{\mathfrak{c}}
+\begin{document}
+\begin{tikzpicture}[
+  node distance=7mm and 9mm,
+  box/.style={draw, rounded corners=2pt, align=left, font=\scriptsize, inner sep=3pt, text width=44mm},
+  cited/.style={box, fill=gray!10},
+  res/.style={box, fill=green!8, draw=green!40!black},
+  chk/.style={box, fill=blue!6, draw=blue!50!black},
+  uses/.style={-{Stealth[length=2mm]}, thick},
+  check/.style={-{Stealth[length=2mm]}, densely dashed, blue!60!black}]
+\node[cited] (s1) {\textbf{Thm.\ bmhv-s1} (Stage 25)\\ $s_1\mathcal O=\mathrm{LIM}\{[E_{\mathcal O}]\Gamma+[\Delta\otimes\mathcal O]\Gamma\}+\dots$};
+\node[cited, right=of s1] (pp) {\textbf{Lem.\ bmhv-pp}\\ rank-1,2 hat bilinears of constants vanish; $E_{\bar\lambda}=0$};
+\node[cited, right=of pp] (hk) {\textbf{Prop.\ allentries} (heat kernel)\\ density $2K\varepsilon_+EE'$ on $R_1$};
+\node[box, below=of s1] (gen) {\textbf{generating function} $e^{\theta\cdot\nabla}$\\ linear: $e^{\ii\theta\cdot p}$; order $g$: Duhamel\\ $E_{\mathcal O_\theta}=$ gen.\ fn.\ of $E_{\mathcal O}$};
+\node[res, below=of pp] (lem) {\textbf{Lem.\ feynman-cell}\\ (a) hat saturation: no barred $\ell$\\ (b) $(\alpha_1,\beta_0)=(x_{\mathcal X},x_{\mathcal Y})$, vertices $=$ corners of $R_1$\\ (c) $A_1$ boxes: $\theta_1-\theta_2$ terms};
+\node[res, below=of lem] (thm) {\textbf{Thm.\ bmhv-alld}\\ $\rho_{\mathrm{DR}}=\rho_{\mathrm{HK}}$ pointwise ($\ff,\bar\lambda$)\\ $\Rightarrow$ every derivative pattern;\\ divided-difference closed form};
+\node[chk, left=of thm] (split) {\textbf{Table split-density}\\ $E$ and $\Delta$ affine, only the sum is $\rho_{\mathrm{HK}}$};
+\node[chk, right=of thm] (ghost) {ghost letters, $\bar\lambda\bar\lambda$: all patterns of order $\le6$\\ ($\bar\lambda\simeq\frac12\partial\ghc$ in BMHV)};
+\node[res, below=of thm] (cov) {\textbf{Prop.\ covariant}\\ two-letter part at all orders in $g$ $=$ $\partial\to\nabla$ of the $g^2$ density};
+\node[box, below=of split] (maj) {\textbf{Majorana matter}, chiral Yukawas;\\ full-$d$ continuation of $s$};
+\node[res, below=of maj] (mlem) {\textbf{Lem.\ matter}\\ free action $s_d$-invariant; $E_{\bar\phi}=E_{\hat\psi}=0$;\\ $\Delta=s_dS_d$ cubic, pole-free};
+\node[res, right=of mlem] (mthm) {\textbf{Thm.\ bmhv-matter}\\ all matter pairs, all patterns,\\ orders $g^2$ and $g\bar y$: DR $=$ HK};
+\node[box, right=of mthm] (cplx) {\textbf{Rem.\ complex} $\mathcal R$\\ $t_A$ drops from the hat term $\Rightarrow\Delta_{\mathrm{BRST}}\propto t_A$};
+\draw[uses] (s1) -- (gen); \draw[uses] (pp) -- (gen);
+\draw[uses] (gen) -- (lem); \draw[uses] (s1) -- (lem);
+\draw[uses] (lem) -- (thm); \draw[uses] (hk) -- (thm);
+\draw[check] (thm) -- (split); \draw[check] (lem) -- (ghost);
+\draw[uses] (thm) -- (cov);
+\draw[uses] (pp) to[bend right=12] (mlem); \draw[uses] (maj) -- (mlem);
+\draw[uses] (mlem) -- (mthm); \draw[uses] (lem) to[bend left=10] (mthm); \draw[uses] (hk) to[bend left=25] (mthm);
+\draw[uses] (mthm) -- (cplx);
+\end{tikzpicture}
+\end{document}

@@ -1,6 +1,6 @@
 # Score of this repository
 
-**Current score: 76 / 100** (2026-11-27, after Stage 27).
+**Current score: 76.5 / 100** (2026-11-27, after Stage 27 and reconciliation of the concurrent Stage 26 contribution).
 
 ## What 100 means
 
@@ -46,7 +46,7 @@
 |---|---|---|---|---|
 | C1 All letter pairs (gauge and matter), manuscript action, two-site densities and closed traces | 5 | 5 | [stage24](stage24/README.md), `report/q1_report.pdf` | — |
 | C2 Standard gauge and the gauge path; $s_1^{G_0}-s_1^{\rm split}=Q_{\rm lin}U_1$ | 3 | 3 | stage24, stage19, stage23 path proof | — |
-| C3 Covariant completion at all orders in $g$ | 3 | 2 | stage24 §2d–2e: $g^2$ and $g^3$ direct; split-connection proposition | The standard-gauge $g[V_+,\cdot]$ terms are representative data; there is no all-order proof there. |
+| C3 Covariant completion at all orders in $g$ | 3 | 2 | stage24 §2d–2e: $g^2$ and $g^3$ direct; split-connection proposition; [stage26/report/dr_allorders.tex](stage26/report/dr_allorders.tex), `prop:bmhv-covariant`, gives the all-order two-letter class | The fixed standard-gauge $g[V_+,\cdot]$ representative and its $s_0$-exact source/gauge-path correction $U_1$ are not determined by the two-letter class theorem. |
 | C4 Renormalization freedom: fixed part (two-site density) versus choices | 4 | 4 | stage24 §2b; [stage25](stage25/README.md) refinement (letter-lowering counterterms are EOM-type) | — |
 
 ## D. All $Q_n$ from the original theory — 14 / 15
@@ -58,13 +58,13 @@
 | D3 Split-to-twisted step for all $n$, with every hypothesis an identity of the action | 4 | 4 | stage24 `split_facts.json`; [stage26/audit_contact_chains.md](stage26/audit_contact_chains.md): all-length original-field terminal proof, 720 ordinary and 160 marked pairings, complete auxiliary-field vertex census and three nonzero raw contact terms | — in the stated massless cubic, covariant-letter sector; arbitrary source endpoints remain B4. |
 | D4 Standard gauge beyond one loop | 3 | 2 | stage24: two-loop fan in $\Pi G_0\Pi$ | The $s_0$-exact part of $s_2^{\rm std}$ needs $u_2$ and the two-loop path graphs. |
 
-## E. Composite operators in a second scheme — 7 / 10
+## E. Composite operators in a second scheme — 7.5 / 10
 
 | item | weight | score | evidence | missing |
 |---|---|---|---|---|
 | E1 $\delta\mathcal O$ and $s_1$ defined in DR–BMHV by the action principle; pole-level matching; finite mismatch $=s_1$ | 3 | 3 | stage25, `report/dr_composite.tex` (Def., Thm.) | — |
-| E2 Explicit DR values equal the heat-kernel density | 3 | 2 | stage25 `letter_check.json`: 11 pure-SYM pairs, DR/HK $=1$ | The matter pairs. |
-| E3 Matter sector in DR ($\bar\phi\hat\psi_+$, superpotential) | 2 | 1 | [stage27/matter_konishi.md](stage27/matter_konishi.md): original completed adjoint source at $W=0$, all original two-gaugino entries, direct evanescent and action-breaking insertions, connected graph census and finite-source prescription; [independent Clifford replay](stage27/matter_wick_replay.json), [heat-kernel comparison](stage27/matter_konishi_compare.json) | Other matter pairs, general complex representations, nonzero superpotential channels and other antifield outputs. E2 is unchanged; this is partial E3 credit only. |
+| E2 Explicit DR values equal the heat-kernel density | 3 | 2 | stage25 `letter_check.json`: 11 pure-SYM pairs, DR/HK $=1$; concurrent [pointwise density](stage26/density.json) and [adjoint generating functions](stage26/mcompare.json) add evidence | Complete matter coverage and an exact replay of the broader Feynman-parameter coefficients. The recorded output omits the declared gauge-output $\mathfrak f\mathfrak f$ matter-loop row and ghost–matter rows; `dpost._real` reconstructs rational coefficients from floating-point contractions. |
+| E3 Matter sector in DR ($\bar\phi\hat\psi_+$, superpotential) | 2 | 1.5 | [stage27/matter_konishi.md](stage27/matter_konishi.md): original completed adjoint source at $W=\bar W=0$, every original two-gaugino entry, connected census and finite-source prescription; [independent Clifford replay](stage27/matter_wick_replay.json), [heat-kernel comparison](stage27/matter_konishi_compare.json). Concurrent [stage26/mcompare.json](stage26/mcompare.json) adds partial adjoint $g\bar y$ generating-function evidence: all 24 exponent coefficients in its eight fully recorded rows agree exactly after reconstruction | General complex representations, uncontracted nonzero-superpotential source matching, other antifield outputs, and exact replay of the broader Feynman-parameter coefficients before BPS/planar reduction. The two method-only rows and missing gauge-output row are not complete certificates. This is partial E3 credit; E2 remains unchanged. |
 | E4 Beyond one loop / antifield part / $g^3$ in DR | 2 | 1 | [stage26/audit_dr_g3_f.md](stage26/audit_dr_g3_f.md), [complete exact tensors](stage26/audit_dr_g3_f.json): both $\mathfrak f\bar\lambda_{\dot a}\to\Lambda\Lambda V$ channels at one loop, order $g^3$, with direct/double insertions and finite restoring prescription; [all barred-gaugino pairs](stage26/audit_dr_g3.json); independent topology and radial audits | Other $g^3$ channels, general antifield output, and two loops. |
 
 ## F. Generality — 6 / 10
@@ -98,11 +98,11 @@
 | B Comparison theorem | 20 | 18 |
 | C $Q_1$, original theory | 15 | 14 |
 | D All $Q_n$, original theory | 15 | 14 |
-| E Second scheme | 10 | 7 |
+| E Second scheme | 10 | 7.5 |
 | F Generality | 10 | 6 |
 | G Write-up and use | 13 | 2.5 |
 | H Reproducibility | 5 | 4.5 |
-| **total** | **100** | **76** |
+| **total** | **100** | **76.5** |
 
 **History.** Stage 25 added E1 and E2 (5 points), and its EOM refinement completes the evidence for C4.
 
@@ -110,9 +110,11 @@ Stage 26 adds A3 (+1), D3 (+1), E4 (+1), and F1 (+2): **65 to 70**. The evidence
 
 Stage 27 adds B3 (+1), B4 (+4), and E3 (+1): **70 to 76**, exceeding the requested target of 75. The evidence is in [stage27/README.md](stage27/README.md), including the full source-coherence proof and exact original-field calculations. The original weights and all G/H grades remain unchanged. The separate conditional $\mathcal N=4$ adjointness argument receives no additional F2 credit. [Independent internal review](stage27/independent_review.md) distinguishes the all-order proofs from finite certificates and records the corrections made during review; it is not counted as G3 external verification.
 
+The concurrent Stage 26 contribution at `8db292afb4465e1941afc8cf608c0cc8eb96db1e` is retained in full, with its [original guide](stage26/dr_derivatives_README.md). Combining its partial adjoint superpotential calculation with Stage 27 raises E3 from 1 to 1.5: **76 to 76.5**. Overlapping E3/E4 evidence is not added twice. Its proposed C3 and E2 full grades are not adopted for the specific remaining gaps above. Its E subtotal was printed as 7.5 although its item grades summed to 8; the reconciled score is calculated from all 28 individual grades. The original source-comparison guide is also [preserved](stage26/source_comparison_README.md). Both guides record their respective historical results; this file and the integrated review give the current assessment.
+
 **Largest gains available.**
 1. G1: merge Stages 24–25 into the monograph and rebuild the PDFs (+3.5).
 2. B1: remove the relative-BRST and completed-module assumptions (+2).
-3. E2–E3: complete the remaining matter pairs and superpotential sector in DR (+2).
+3. E2–E3: complete the remaining matter pairs, full source matching and exact superpotential-sector replay in DR (+1.5).
 4. D4/E4: the standard-gauge two-loop remainder, further DR channels and antifield outputs (up to +2).
 5. G3: post the preprint (+4).
