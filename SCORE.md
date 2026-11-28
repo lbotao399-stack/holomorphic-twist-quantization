@@ -64,7 +64,7 @@
 |---|---|---|---|---|
 | E1 $\delta\mathcal O$ and $s_1$ defined in DR–BMHV by the action principle; pole-level matching; finite mismatch $=s_1$ | 3 | 3 | stage25, `report/dr_composite.tex` (Def., Thm.) | — |
 | E2 Explicit DR values equal the heat-kernel density | 3 | 3 | stage25 `letter_check.json`; stage26: pointwise density on $R_1$ for every derivative pattern (`density.json`), ghost letters to order 6, all matter pairs exactly (`mcompare.json`) | — |
-| E3 Matter sector in DR ($\bar\phi\hat\psi_+$, superpotential) | 2 | 2 | stage26: adjoint multiplet (exact, all orders); [chiral](stage26/chiral/README.md): any $(\mathfrak g,\mathcal R,W,\bar W)$ with sterile partners, all 26 letter pairs equal eq. (`all-16-general`) network by network (patterns $\le6$ exact in $\theta$; all orders at random points) | — |
+| E3 Matter sector in DR ($\bar\phi\hat\psi_+$, superpotential) | 2 | 2 | stage26: adjoint multiplet (exact, all orders); [chiral](stage26/chiral/README.md): any $(\mathfrak g,\mathcal R,W,\bar W)$ with sterile partners, all 26 letter pairs equal eq. (`all-16-general`) network by network, exactly and symbolically in $\theta$ and the momenta (cell densities + integration by parts) | — |
 | E4 Beyond one loop / antifield part / $g^3$ in DR | 2 | 1.5 | stage26: all orders in $g$ for the two-letter class; [two loops](stage26/twoloop/README.md): $Q_2$ on ${\rm tr}(\mathfrak f\mathfrak f\mathfrak f)$ from all two-loop BMHV graphs equals Stage 24 (two rational points, derivative order 0) | Ghost-letter words at two loops; symbolic $b,c$ dependence. |
 
 ## F. Generality — 4.5 / 10
