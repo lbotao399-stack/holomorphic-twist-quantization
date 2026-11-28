@@ -102,10 +102,10 @@ epsilon expansion is assigned to the original BMHV tensor.
 |---|---|
 | Stage 29 final common-state contraction (2) | The displayed raw and proper-forest local coefficients vanish. |
 | Full ordinary pair triangle | Its pole vanishes; its finite open kernel is nonzero. |
-| Prepared ordinary source, \(\widehat V,\bar\lambda\) output | The open \((p\cdot r)/\epsilon\) coefficient in equation (11) of the outer-source note is nonzero. |
+| Prepared ordinary source, \(\widehat V,\bar\lambda\) output | Its full quadratic pole is nonzero, with both \(p^2\) and \(p\cdot r\) terms; the complete specified finite coefficient at barred symmetric momenta is now calculated. |
 | Coloured ordinary partner with two open gaugino outputs | Its original graphs and proper counterterms vanish by the corrected path and Gaussian proof in the new recovery note. |
 | Supersymmetry variation of that ordinary source counterterm | The nonzero tensor (3) occurs with the exact coefficient in the new recovery note. |
-| Direct open action-breaking mixed-momentum pole | The new 102-graph calculation gives the opposite of the corrected source-counterterm variation for all eight dotted assignments. |
+| Direct open action-breaking quadratic pole | The 102-graph calculation gives the opposite of the corrected source-counterterm variation for all eight dotted assignments, including both \(p^2\) poles and the mixed-momentum pole. |
 | Relevant lower-antifield/contact mixed-momentum terms | The separate original-contact packet evaluates their open zero. |
 | Physical finite recovery and other open tensor sectors | Not determined by the old contractions or the new massive Taylor finite coefficient. |
 
@@ -117,7 +117,10 @@ That missing open coefficient is subsequently calculated directly in
 [q2_open_breaking_tensor.md](q2_open_breaking_tensor.md). Its
 \(p\cdot r\) simple pole cancels the corrected source-counterterm
 variation, with both final indices still open. Its exact finite
-massive Taylor moment is also retained. The physical massless finite
-value remains required before identifying a finite source-recovery
-coefficient. Physical current normalization is a further matching
-calculation.
+massive Taylor moment is also retained. The later
+[massless source calculation](q2_open_physical_finite.md) evaluates
+the full ordinary-source finite coefficient at barred nonexceptional
+symmetric momenta and proves cancellation of the full quadratic pole.
+It does not supply the full continued finite kernel or the complete
+physical source-recovery coefficient. Physical current normalization
+is a further matching calculation.

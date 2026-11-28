@@ -305,6 +305,29 @@ parameter/logarithm integrations check all 91 word-length pairs
 through \(r+s=12\); the arbitrary-word conclusion follows from
 the exact Gaussian proof.
 
+The [auxiliary all-word calculation](chiral_auxiliary_derivatives.md)
+extends the stated two-Yukawa and mass-linear source kernels to every
+ordered derivative on the original auxiliary contact edge. Every subset
+of derivatives acting on its actual external antiscalar is included.
+For example, in its indicated mass-linear sector,
+
+\[
+\begin{aligned}
+&s_1[(\partial_{+\dot a}F^j)
+ (\psi_+^i+i\sqrt2\bar F^{\ddagger i})]_{\bar y y m}\\
+&=\frac{i\sqrt2}{96\pi^2}
+\sum_{E,D,m,n}\bar y^{Ejm}y_{Dmn}(m_{in}+\bar m^{in})
+\left[3(\partial_{+\dot a}\bar\phi_E)F^D
+ +2\bar\phi_E\partial_{+\dot a}F^D\right].
+\end{aligned}
+\]
+
+The complete factorial sums, ordinary poles, different hatted
+triangle kernels and external-auxiliary Ward cancellations are explicit.
+Thirty-two original first-derivative replays and 271 exact checks
+verify the general contact-edge derivation. Higher-mass and higher-field
+base kernels beyond the stated sectors are not included by this extension.
+
 ## 3. Complete one-loop pure-superpotential local bulk restoration
 
 The [quadratic calculation](chiral_quadratic.md) keeps all original
@@ -475,8 +498,8 @@ mixed coefficient. Both momenta are off shell and both original
 output indices stay open.
 The [independent radial review](q2_outer_source_pole_review.md)
 derives the exact Gamma quotient and a nonzero full source-pair
-colour/dotted witness. The \(p^2\) subtraction and physical finite
-outer amplitude remain separate calculations.
+colour/dotted witness. The subsequent full quadratic subtraction and
+nonexceptional finite amplitude are calculated below.
 
 The [propagator correction record](q2_vector_propagator_correction.md)
 documents the overall sign correction to these two source
@@ -539,6 +562,43 @@ matrix calculation retains
 \(p^2\hat\gamma_M-\hat p_M\slashed p\) before assigning
 external momenta; 157,760 original open entries check its
 Majorana and dotted charge-conjugation signs.
+
+The [complete quadratic pole and massless finite calculation](q2_open_physical_finite.md)
+now includes the remaining \(p^2\) term and its overlapping source
+counterterm. Before the overall source subtraction, the ordinary
+rank-three/open-rank-two pole is
+
+\[
+\frac{g^3}{(16\pi^2)^2}
+\left[p^2\left(\frac1{24\epsilon^2}-\frac7{144\epsilon}\right)
+ -\frac{p\cdot r}{48\epsilon}\right].
+\]
+
+Its complete original colour/dotted bracket and open hatted tensor
+are displayed in that note. The direct original action-breaking pole
+is \(-i\) times this expression in the corresponding
+rank-three/open-rank-two/open-rank-one tensor. It cancels the full
+source-counterterm variation, including its \(p^2\) double and simple
+poles. The two proper-forest labels have disjoint canonical colour
+support; the certificate includes a negative control against counting
+their common scalar coefficient twice. No frozen graph weights changed.
+
+At barred external momenta \(p^2=r^2=(p+r)^2>0\), with both output
+hatted indices still open, the full finite ordinary-source coefficient is
+
+\[
+\frac{g^3p^2}{(16\pi^2)^2}
+\left[-\frac{497}{1728}
+ +\frac{\operatorname{Im}\operatorname{Li}_2(e^{i\pi/3})}{9\sqrt3}
+ +\frac{31}{144}\log\frac{p^2}{\mu^2}
+ -\frac1{24}\log^2\frac{p^2}{\mu^2}\right].
+\]
+
+The [independent finite integral](q3_q2_p2_finite.md) evaluates the
+singular parameter endpoint before expansion and derives the same
+constant and logarithms. This result has stated external kinematics;
+the full continued finite kernel for further insertion and the complete
+physical current matching remain separate.
 
 ## 6. An original three-loop source family
 
@@ -692,6 +752,26 @@ coefficients \(1/2+1/2-1=0\), with its graded signs checked
 by derivatives of the original action. Remaining interacting
 bulk three-/four-point and mixed identities are still required
 before asserting a complete restored action.
+
+The [interacting auxiliary/fermion/vector calculation](q1_gauge_matter_interacting_ward.md)
+now derives one such order-\(g^3\) identity from the original action.
+Its complete species census leaves eight matter-vector and twelve
+three-vector action-breaking triangles. Their barred local coefficient is
+
+\[
+\frac{i\sqrt2g^3}{16\pi^2}\Xi^TC_d\bar\gamma_\alpha
+\left[
+\frac14\sum_B(\rho_B+\rho_B^T)\rho_A(\rho_B-\rho_B^T)
++\frac14\sum_{B,C}F_{BCA}(\rho_B+\rho_B^T)(-\rho_C+2\rho_C^T)
+\right].
+\]
+
+The original external fields and row ordering multiply this coefficient.
+Both individual vertex remainders, their full continued kernels and the
+hatted-vector pole are retained. An explicit local extension of the
+previous two-point normalization cancels every ordered word. Four full
+open replays check 38,208 matrix entries. Ordinary gauge-BRST compatibility
+of those interacting counterterms remains a separate condition.
 
 ## Reproduction
 

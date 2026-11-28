@@ -113,6 +113,9 @@ calculation is a proper subset of this scope.
    has a complete arbitrary-word Gamma-function formula. A constant
    mass-cubed contact is recorded in the specified source convention;
    it is not identified with a normalization-independent charge.
+   The original auxiliary contact edge now also has arbitrary-word
+   formulas in the stated two-Yukawa and mass-linear sectors, including
+   every derivative subset on its actual external antiscalar.
 3. The original massless pure-four-Yukawa auxiliary two-point function
    at two loops, its complete proper subtraction, and the specified
    one-loop quadratic restoring insertion.
@@ -129,6 +132,12 @@ calculation is a proper subset of this scope.
    coloured partner and antifield contacts are also calculated.
    The physical finite recovery and current normalization remain open;
    the finite massive Taylor coefficient is not substituted for them.
+   The full quadratic pole, including the overlapping source cograph,
+   is now calculated and cancels the original breaking pole for every
+   dotted assignment. The exact finite ordinary-source coefficient at
+   barred nonexceptional symmetric momenta is independently evaluated.
+   This stated-kinematics result is not a full continued kernel for
+   further insertion or a completed physical charge.
 5. An original three-loop ordinary two-gaugino-source family with both
    proper self-energy subtractions, full open spinors and colour, and
    exact finite coefficients. Its repeated-self-energy extension is
@@ -141,8 +150,12 @@ calculation is a proper subset of this scope.
    gauge-generator and two-antifield triangles fix a particular
    field/auxiliary-source restoration. The resulting auxiliary source
    coefficient vanishes in a particular bulk normalization tested in
-   both computed Ward channels. The remaining interacting bulk
-   identities are not inferred from those checks.
+   both computed Ward channels. The original interacting
+   auxiliary/fermion/vector supersymmetry identity is also calculated,
+   including all twenty surviving breaking triangles, both individual
+   vertex remainders, and counterterms cancelling its barred local
+   coefficient. Joint gauge-BRST compatibility and the other interacting
+   identities are not inferred from that cancellation.
 
 The superpotential formulas isolate coupling coefficients of the
 general theory. The local mass-dependent restoring polynomial is

@@ -497,6 +497,16 @@ contractions of the older ledgers. Their physical finite recovery
 remains uncomputed: the exact massive Taylor finite coefficient
 retains an auxiliary infrared-mass logarithm.
 
+The subsequent [complete quadratic and massless finite packet](q2_open_physical_finite.md)
+evaluates the ordinary source at nonexceptional barred symmetric
+momenta and cancels the full original quadratic breaking pole, including
+its \(p^2\) double and simple poles. An independent
+[finite integration](q3_q2_p2_finite.md) reproduces its exact
+dilogarithm and logarithmic coefficients. The final hatted output
+indices remain open. The specified external kinematics do not give
+the full continued kernel needed for further divergent insertion;
+the other Ward terms and the joint current normalization remain.
+
 ```bash
 python stage30/q2_bulk_matching.py --check
 python stage30/q2_pair_rigid_poles.py --check
