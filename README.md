@@ -2,7 +2,15 @@
 
 Four-dimensional supersymmetric gauge theory on flat space, perturbation theory, and heat-kernel BV quantization. This repository develops the physical-to-holomorphic comparison and its component calculations.
 
-## Latest calculations: Stage 28
+## Latest calculations: Stage 30
+
+[Stage 30](stage30/README.md) derives the complete local one-loop gaugeless source map on the original open-flavour completed matter bilinears, with arbitrary linear, mass and cubic superpotential couplings. It retains the auxiliary outputs, the ultraviolet-finite source companions required by the full Ward identity, every Majorana transpose, and the continued nonlocal hatted kernels. The pure-Yukawa, mixed-Yukawa and mass-linear coefficients have explicit formulas for every finite ordered derivative word in their stated mass sectors.
+
+The completed scalar and fermion-pair source maps are also calculated, including the full nonlocal auxiliary-antifield cancellations. The same packet calculates the complete one-loop pure-superpotential local bulk restoration, an original two-loop auxiliary amplitude with its full hatted subdivergence, and an original three-loop ordinary-source family with all proper self-energy forests. Further pure-gauge two-loop matching retains the coloured classical partner, antifields and finite open source tensors. The complete ordinary two-gaugino-source triangle into two hatted vectors is nonzero despite its zero pole; its all-epsilon kernel and open next-loop sewing tensor are explicit. The original gauge-dependent matter-source breakings include the required internal-ghost family. The full general-theory physical \(Q_1,Q_2,Q_3\), mixed gauge restoration and joint current normalization remain to be completed; each note states its calculated source and output coefficients.
+
+[Stage 29](stage29/README.md) supplies the preceding arbitrary-word leading gauge/matter coefficient, complete ordinary open Majorana source poles, cubic-source raw/proper-forest sums, and exact dimensional integral families. The original assessment tables and rubric are preserved.
+
+## Stage 28 results
 
 [Stage 28](stage28/README.md) calculates the pure-SYM one-loop field-output charge on the original two-letter sources through order \(g^2\), for every finite ordered word in \(D_{+\dot a}\), with complete original momentum, spinor and colour tensors. It also recovers the completed complex-representation matter source from two independent BMHV amplitudes: the raw supersymmetry triangle and its ordinary-gauge-restoring source correction. Arbitrary invariant cubic chiral couplings are allowed in this calculated two-gaugino coefficient. The finite antifield normalization is fixed by an explicit canonical change, and all one-site equation-of-motion terms are retained.
 
@@ -149,6 +157,7 @@ The revised monograph distinguishes symbolic polynomial identities from exact ev
 | `stage27/` | [README.md](stage27/README.md): complete formal coupling ambiguity, arbitrary-source local homotopy and remainder, original completed matter source in BMHV | `run_all.py`, `flavour_matching.py`, `all_source_homotopy.py`, `all_source_contacts.py`, `all_source_coherence.py`, `matter_konishi_residue.py`; independent Clifford, topology and reflection checks |
 | `stage28/` | [README.md](stage28/README.md): exact ordered derivative sources, complex matter restoration, full local recovery recursion and two-loop BMHV calculations | `run_all.py`, `derivative_reproduce.py`, `chiral_recovery.py`, `recovery_clifford.py`, `two_loop_masters.py`, `two_loop_delta.py`; finite-normalization and independent tensor audits |
 | `stage29/` | [README.md](stage29/README.md): differentiated matter source matching, open gaugino source poles, complete raw rank-three local sums and exact dimensional forests | `run_all.py`, `chiral_derivative_matching.py`, `source_pole.py`, `high_rank_sum.py`, `high_rank_sum_moments.py`, `high_rank_kite.py`, `nested_forests.py` |
+| `stage30/` | [README.md](stage30/README.md): off-shell superpotential source maps, arbitrary derivative words, full massive one-loop bulk restoration and original higher-loop source amplitudes | `run_all.py`, `chiral_source_scope.py`, `chiral_source_open.py`, `chiral_derivative_yukawa.py`, `chiral_derivative_mixed_mass.py`, `auxiliary_two_loop.py`, `q3_source_selfenergy.py` |
 | `paper/` | earlier `main.pdf` (source `main.tex`, `sec1.tex`–`sec10.tex`, `appendix.tex`, `biblio.tex`) | |
 | `article/` | previous version: `main.pdf` (source `main.tex`, `s1.tex`–`s9.tex`) | |
 

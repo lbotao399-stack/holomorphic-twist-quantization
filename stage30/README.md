@@ -1,0 +1,402 @@
+# Stage 30: off-shell superpotential sources and original higher-loop graphs
+
+This stage continues in the original BMHV dimensional regularization
+prescription. The auxiliary fields, antifields, Majorana orientations,
+open hatted Clifford words and original colour/flavour tensors are
+retained. Its completed coefficients and remaining requirements are
+distinguished below. The full general-theory physical \(Q_1,Q_2,Q_3\)
+are not supplied by adjoining these coefficients.
+
+The overall target includes arbitrary anomaly-free renormalizable
+matter content, relevant superpotential couplings, Abelian gauge
+factors and the full original local-source complex. The
+[scope note](scope.md) records the quantum consistency condition and
+the parts beyond the previous massless semisimple calculation.
+
+## 1. Complete gaugeless local map on the completed matter bilinears
+
+For arbitrary linear, quadratic and cubic superpotential couplings,
+the [complete output census](chiral_source_scope.md) closes the
+no-derivative local one-loop operation on
+\(\bar\phi_i(\psi_+^j+i\sqrt2\bar F^{\ddagger j})\), with both source
+flavour indices open. Use strict original source poles, the explicitly
+calculated bulk restoration, and zero independent homogeneous finite
+source and partner changes.
+
+The [direct open-flavour result](chiral_source_open.md), with \(i,j\)
+unsummed, is
+
+\[
+\begin{aligned}
+&s_1\!\left[\bar\phi_i
+(\psi_+^j+i\sqrt2\bar F^{\ddagger j})\right]_{g=0}
+\\
+&=-\frac{i\sqrt2}{32\pi^2}\sum_m
+\left[
+y_{kjm}y_{\ell im}
+(\psi_+^\ell\psi_-^k+\phi^kF^\ell)
++\bar y^{kjm}y_{\ell im}\bar\phi_kF^\ell
++y_{\ell im}(m_{jm}+\bar m^{jm})F^\ell
+\right].
+\end{aligned}
+\tag{1}
+\]
+
+The output flavour orders are independent. Their fermion term is not
+symmetrized unless the source trace is actually taken. The source trace
+gives
+
+\[
+\begin{aligned}
+&s_1\!\left[\bar\phi_i
+(\psi_+^i+i\sqrt2\bar F^{\ddagger i})\right]_{g=0}
+\\
+&=-\frac{i\sqrt2}{32\pi^2}
+\left[
+\frac12\sum_{m,n}y_{imn}y_{jmn}\psi_a^i\psi^{aj}
++\sum_{m,n}y_{jmn}
+(m_{mn}+\bar m^{mn}+y_{imn}\phi^i+\bar y^{imn}\bar\phi_i)F^j
+\right].
+\end{aligned}
+\tag{2}
+\]
+
+The [pure-Yukawa calculation](chiral_source_yukawa.md) derives the
+fermion and auxiliary terms independently from the ordinary source
+triangle and the original action-breaking insertions. Its split
+open-gamma poles cancel before Laurent expansion. The
+[mixed calculation](chiral_source_mixed.md) includes the ultraviolet-
+finite \(F\bar\psi\) source triangle; its variation cancels the full
+barred bivector and nonlocal momentum remainder. The
+[mass calculation](q3_massive_source.md) cancels the entire ordinary
+\(\bar m\) bubble against the quadratic classical partner.
+
+The one-Yukawa open hatted source pole, its external \(\hat p^2\)
+variation and every finite nonlocal hatted remainder are recorded
+separately. Equations (1)–(2) give the complete local coefficient
+without external hatted tensors; they do not replace the continued
+kernels inside further graphs. The displayed local expression is
+\(Q_0\)-exact in this source convention, with its explicit primitive
+in the source notes. Its gauge restoration and physical-current
+normalization in the charged theory are separate calculations.
+
+The [mixed scalar-pair calculation](chiral_scalar_pairs_mixed.md)
+also gives, with the source indices unsummed,
+
+\[
+\begin{aligned}
+s_1(\bar\phi_i\phi^j)
+&=-\frac{i\sqrt2}{32\pi^2}\sum_m y_{kim}
+(m_{jm}+\bar m^{jm}+y_{\ell jm}\phi^\ell+
+\bar y^{\ell jm}\bar\phi_\ell)\psi_-^k,\\
+s_1(\bar\phi_i\psi_-^j)
+&=+\frac{i\sqrt2}{32\pi^2}\sum_m
+y_{\ell jm}y_{kim}\psi_-^\ell\psi_-^k .
+\end{aligned}
+\]
+
+The [same-chirality scalar pairs](chiral_scalar_pairs_chiral.md)
+have zero local coefficient of this type; their ordinary auxiliary
+bubbles and continued source poles are nevertheless retained.
+
+The [completed fermion-pair calculation](chiral_completed_pair.md)
+includes all original mass and scalar-background insertions:
+
+\[
+\begin{aligned}
+&s_1[(\psi_+^i+i\sqrt2\bar F^{\ddagger i})
+(\psi_+^j+i\sqrt2\bar F^{\ddagger j})]_{g=0}\\
+&=-\frac{i\sqrt2}{32\pi^2}\sum_{m,n}y_{kmn}
+\left[
+(\bar m^{im}+\bar y^{\ell im}\bar\phi_\ell)
+(m_{jn}+y_{rjn}\phi^r)
+-
+(\bar m^{jm}+\bar y^{\ell jm}\bar\phi_\ell)
+(m_{in}+y_{rin}\phi^r)
+\right]\psi_+^k .
+\end{aligned}
+\]
+
+The primitive original residues are separately \(i/3\) and \(i/6\)
+in units \(\sqrt2/(16\pi^2)\), with their antisymmetric flavour
+orders. The entire nonlocal \(F\bar F\) bulk bracket cancels the
+two-antiscalar classical partner, including its auxiliary-antifield
+spectator. The output is \(\psi_+\) alone. The
+[independent review](chiral_completed_pair_review.md) verifies both
+the auxiliary and two-fermion parts of off-shell nilpotence.
+
+## 2. Arbitrary ordered derivative words
+
+The [pure-Yukawa all-word proof](chiral_derivative_yukawa.md) and
+[mixed/mass extension](chiral_derivative_mixed_mass.md) evaluate
+every finite pair of ordered \(D_{+\dot a}\) words on the two source
+factors. The pure \(y^2\) and mixed \(y\bar y\) two-field results are
+at mass degree zero; the additional one-field result is exactly
+linear in \(m,\bar m\).
+
+For the two-field outputs, each derivative position contributes the
+actual affine source momenta
+
+\[
+x_0p+(x_0+x_1)q,\qquad (x_1+x_2)p+x_2q,
+\qquad x_0+x_1+x_2=1.
+\]
+
+Every local coefficient is an explicitly evaluated finite factorial
+sum. The proof uses the exact vanishing
+\(\sigma^\mu_{+\dot a}\sigma_{\mu+\dot b}=0\) only after the
+complete Ward numerator has been combined. It retains the full
+nonlocal open hatted kernel.
+
+In particular, with \(r\) derivatives on the antiscalar and \(s\)
+on the completed matter fermion, the traced source's mass-linear
+local coefficient is
+
+\[
+-\frac{i\sqrt2(r+1)!s!}{16\pi^2(r+s+2)!}
+\sum_{m,n}y_{Dmn}(m_{mn}+\bar m^{mn})
+\left(\prod_{u=1}^{r}\partial_{+\dot a_u}\right)
+\left(\prod_{v=1}^{s}\partial_{+\dot b_v}\right)F^D.
+\tag{3}
+\]
+
+Before extracting the local density, its finite numerator is
+\(-(r+1)!s!+r!(s+1)!\hat p^2/p^2\), multiplying
+\(i\sqrt2\sum y_{Dmn}(m_{mn}+\bar m^{mn})/
+[16\pi^2(r+s+2)!]\) and all external derivative momenta.
+The nonlocal hatted summand is retained. The exact Gamma-function
+expression includes every positive power of \(\epsilon\).
+
+The [independent derivative review](q3_derivative_source_review.md)
+evaluates the moments by a different ordered-interval integral and
+checks all 715 subset cases through total derivative degree nine.
+The all-word conclusion follows from the exact Gaussian proof,
+not from extrapolating those cases. Additional mass powers and
+higher-field outputs allowed by added derivatives remain distinct.
+
+## 3. Complete one-loop pure-superpotential local bulk restoration
+
+The [quadratic calculation](chiral_quadratic.md) keeps all original
+scalar, fermion and auxiliary outputs, including the same-chirality
+hatted scalar poles. The finite local kinetic restoring action is
+
+\[
+\frac1{16\pi^2}\left[
+\frac16\bar y^{imn}y_{jmn}
+ \partial_\mu\bar\phi_i\partial^\mu\phi^j
++\frac1{12}\sum_{m,n}y_{imn}y_{jmn}
+ \partial_\mu\phi^i\partial^\mu\phi^j
++\frac1{12}\sum_{m,n}\bar y^{imn}\bar y^{jmn}
+ \partial_\mu\bar\phi_i\partial^\mu\bar\phi_j
+\right].
+\tag{4}
+\]
+
+The [quartic calculation](chiral_quartic.md) evaluates all sixteen
+ordered fermion words and every original auxiliary path, keeping the
+noncommuting flavour order. Its
+[massive extension](q3_massive_superpotential.md) expands all 256
+ordered mass/background words. It gives the complete field-dependent
+one-loop pure-superpotential local restoring polynomial for
+\(W=w_i\phi^i+m_{ij}\phi^i\phi^j/2+y_{ijk}\phi^i\phi^j\phi^k/6\).
+The vacuum constant is an independent normalization.
+
+The original four-block \((\phi,\bar\phi,F,\bar F)\) Hessian is
+inverted with all auxiliary fields retained. Eighteen massive
+lower-dimensional candidates are checked explicitly. The independent
+[Clifford/determinant review](q3_chiral_review.md) and
+[massive-action review](massive_superpotential_review.md) support
+the completeness claim for this bulk coupling sector.
+
+## 4. Original two-loop auxiliary amplitude
+
+The [two-loop calculation](auxiliary_two_loop.md) enumerates all
+42 original labelled graphs with four Yukawa couplings and external
+\(F^i,\bar F_j\), including the scalar and auxiliary alternatives.
+Its nonzero family is the scalar source bubble with the complete
+original fermionic scalar self-energy on either line.
+
+After the strict proper subtraction and the specified one-loop
+quadratic restoring insertion, the poles are
+
+\[
+\frac{y_{imn}\bar y^{jkn}y_{kpq}\bar y^{mpq}}
+ {(16\pi^2)^2}
+\left[\frac1{4\epsilon^2}-\frac1{8\epsilon}\right]\bar F_jF^i.
+\tag{5}
+\]
+
+The corresponding overall counterterm is the negative of (5).
+Every pole is independent of external momentum and its hatted ratio.
+The full finite amplitude and exact meromorphic expression remain
+in the note. Dropping the inner hatted momentum before the proper
+subtraction changes the simple-pole coefficient by exactly
+\(1/(24\epsilon)\) times the tensor and normalization in (5).
+The [independent review](q3_auxiliary_review.md) derives the graph
+count, tensor average and Laurent coefficients separately.
+
+This is a complete specified auxiliary two-point coefficient,
+not a two-loop multiplet-restoring action or a complete \(Q_2\).
+
+## 5. Further matching of the two remaining pure-gauge cubic inputs
+
+[The matching packet](q2_matching.md) adds the finite ordinary bulk,
+action-breaking and direct source brackets for
+\(\mathfrak f\bar\lambda^2\to\Lambda V\) and
+\(\bar\lambda^3\to\Lambda\Lambda\), at \(g^3\), with zero
+added derivatives. Its 53 counterterm families vanish in these
+channels for arbitrary regular finite kinetic coefficients.
+
+The formerly uncalculated one-loop rigid-degree-one ordinary
+\(\bar\lambda^2\) source block has 22 original attachments; all
+are zero with full field and antifield output indices. The
+ordinary order-\(g\) pair gate is proved for every derivative word
+and arbitrary full external momentum.
+
+All twelve finite internal-dimensional proper-forest tails are
+retained and evaluated. Their 1,024 individually nonzero moments
+cancel in 256 complete slots. The
+[coloured-partner calculation](q2_coloured_partner.md) keeps the
+nonzero classical gauge rotations and original antifield completion:
+436 bare attachments, 1,140 proper one-loop boundaries and twenty
+counterterm/mixing remainders give zero in the stated field outputs.
+
+These are additional actual matching inputs. The complete joint
+ordinary-source pole/contact and lower-insertion identification is
+stated separately in the matching note; it is not inferred merely
+from the Stage 29 raw graph zeros.
+
+The [open-output review](open_tensor_matching_review.md) found a
+concrete obstruction to an attempted stronger zero proof. The
+ordinary two-gaugino source into two hatted vectors has a zero pole
+and a nonzero finite rank-three source tensor. For its ordered
+plus-momentum routing and \(q=-p\), the exact scalar coefficient is
+
+\[
+-\frac{e^{\gamma_{\rm E}\epsilon}}{16\pi^2}
+\left(\frac{\mu^2}{p^2}\right)^\epsilon
+\frac{\Gamma(1+\epsilon)\Gamma(1-\epsilon)^2}
+ {\Gamma(2-2\epsilon)},
+\]
+
+multiplying
+\((C_4^{-1})_{\dot a\dot b}
+(s_0^TC_{\widehat{\ }}\Gamma_{[MNr]}s_0)\hat p^r\).
+The full ordered-chain numerator, independent matrix checks and all
+positive epsilon coefficients remain in that review. Open spinor
+rows cannot use the zero identities of closed constant-spinor
+bilinears. The finite kernel and its overlapping subgraphs must be
+included in any complete two-loop source matching.
+
+The [complete finite triangle](q2_pair_triangle_finite.md) now
+evaluates all sixteen original attachments and gives the exact
+all-\(\epsilon\) kernel for arbitrary two-vector momenta. Even with
+\(\hat p=0\), its finite coefficient at \(p^2=q^2>0\),
+\(p\cdot q=0\), is
+
+\[
+\frac{ig^2}{32\pi^2}\epsilon_{\dot a\dot b}
+\sum_x(F_{ACx}F_{BDx}+F_{ADx}F_{BCx})
+(s_0^T\widehat C\Gamma^{[MNr]}s_0)\hat q_r .
+\]
+
+The original rank-three source tensor contracts nontrivially with
+the next rank-two and rank-one open rows. A premature closure of
+those output rows is invalid. The remaining outer ultraviolet
+subtraction requires the all-\(\epsilon\) triangle and its overlapping
+ordinary source counterterm.
+
+## 6. An original three-loop source family
+
+[The three-loop calculation](q3_source_selfenergy.md) uses the
+original \(\bar\lambda^2\) source triangle dressed by two complete
+Majorana self-energies in all three placements. The source has zero
+total momentum, while its two external gauginos carry \(p,-p\),
+with \(p^2>0\). All six original colour orderings and all output
+spinor indices remain.
+
+The explicit 1,533 edge-subset audit gives twelve proper forests.
+In the scalar normalization defined in the note, the coefficient
+of the original metric tensor has poles
+
+\[
+\frac1{12\epsilon^3}+\frac1{24\epsilon^2}-\frac1{16\epsilon}
+\]
+
+and finite coefficient
+
+\[
+-\frac1{12}\log^3\frac{p^2}{\mu^2}
++\frac38\log^2\frac{p^2}{\mu^2}
+-\frac98\log\frac{p^2}{\mu^2}
++\frac{91}{96}+\frac{\zeta(3)}6.
+\tag{6}
+\]
+
+The independent \(p_Mp_N/p^2\) coefficient has no poles and finite
+value
+
+\[
+\frac12\log^2\frac{p^2}{\mu^2}
+-\frac12\log\frac{p^2}{\mu^2}+\frac34.
+\tag{7}
+\]
+
+Sewing the metric coefficient into the full open hatted source
+basis supplies \(-2\epsilon\), with exact finite scalar \(1/8\).
+The repeated-self-energy extension is evaluated at every loop
+order by a meromorphic forest sum. The
+[independent review](q3_source_selfenergy_review.md) reconstructs
+the Gamma-function coefficients and original open tensor basis.
+This supplies an original three-loop ordinary-source amplitude,
+not the other source/action/current inputs of the full \(Q_3\).
+
+## 7. Original gauge-dependent matter-source breakings
+
+The [auxiliary source calculation](q1_gauge_matter_source.md) derives
+the complete ordinary \(g^2\bar\phi F\) source coefficient,
+including the source-generated auxiliary-antifield vertex:
+
+\[
+\frac{i\sqrt2g^2}{64\pi^2}\bar\phi_j
+\sum_A(\rho_A\rho_A+\rho_A\rho_A^T)^j{}_lF^l.
+\]
+
+The full barred nonlocal remainder cancels; the exact hatted
+triangle is retained. This raw coefficient still needs the finite
+bulk/source restoration in a common gauge prescription.
+
+The [ordinary gauge-breaking calculation](q1_gauge_matter_brst.md)
+evaluates the matter/vector box, nonlinear breaking triangle and
+internal-ghost box. Their complete local sum is
+
+\[
+\frac{g^3}{32\pi^2}c^A\bar\phi_j
+\sum_B\left[
+\rho_B\left[\frac{\rho_B+\rho_B^T}{2},\rho_A\right]
+\right]^j{}_l\psi_+^l .
+\]
+
+The third family changes the result of the first two. The note
+records its full original Wick signs and the precise finite
+bulk-antifield/source normalization condition still to be solved.
+Neither of these raw breaking coefficients is presented as the
+restored general-theory \(Q_1\).
+
+## Reproduction
+
+Run the exact stored certificates in fresh interpreters:
+
+    python stage30/run_all.py --check
+
+Independent lanes can run concurrently:
+
+    python stage30/run_all.py --check --jobs 2
+
+To additionally regenerate all twelve complete finite-forest ledgers:
+
+    python stage30/run_all.py --full --check
+
+The default runner includes the independent reviews and the source
+completeness censuses. Reviews are internal AI reviews, not external
+peer review. No new score or rubric change is assigned.
