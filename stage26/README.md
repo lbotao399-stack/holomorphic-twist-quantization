@@ -37,7 +37,7 @@ So $s_1$ agrees on every pattern $\partial^I X\,\partial^J Y$. The generating fu
   - The matter outputs of $\mathfrak f\mathfrak f$ agree, and so do the gauge outputs with matter loops.
   - $\hat\psi_+\bar\phi\to cc$, $\bar\phi\hat\psi_+\to cc$ and $\hat\psi_+\hat\psi_+\to c\bar\phi$ come entirely from $\Delta\otimes\mathcal O$.
 
-**Complex representations (Remark `rem:bmhv-complex`).** On a Majorana spinor the generator is $t_V+t_A\gamma_5$, and $t_A$ drops out of the hat kinetic term identically. So BRST acquires $\Delta_{\rm BRST}\propto t_A$. This vanishes for the adjoint and for vector-like pairs. A chiral $\mathcal R$ needs $[\Delta_{\rm BRST}\otimes\mathcal O]$ and the finite BRST-restoring counterterms in the same engine.
+**General $\mathcal N=1$ theory (Theorem `thm:bmhv-general`, [`chiral/README.md`](chiral/README.md)).** Any compact $\mathfrak g$, any unitary $\mathcal R$ (complex or reducible), any renormalizable $W,\bar W$; colour symbolic throughout. Complex $\mathcal R$ needs sterile partners $\chi_I\in\bar{\mathcal R}$ (the Majorana $\delta_{IJ}$ hat term gives non-covariant networks). All 16 closed-letter pairs and 10 gaugino-letter families equal eq. (`all-16-general`) network by network, at orders $g^2$, $g\bar W$, $gy$ (every pattern of total order $\le6$, and the full generating functions at random points; $10^{-15}$). $W$, masses and linear terms drop out. The class sums the $c$ and $\bar\lambda$ output representatives, includes the $O(\xi^2)$ insertions, and in this scheme $\bar\phi\hat\psi_+$ comes entirely from $[\Delta_{\rm BRST}\otimes O]$.
 
 **Two loops ($Q_2$, [`twoloop/README.md`](twoloop/README.md)).** All 26 544 two-loop Wick contractions of $[E_O]\cdot\Gamma^{(2)}$ and $[\Delta_0\otimes O]\cdot\Gamma^{(2)}$ for $O={\rm tr}(\mathfrak f\mathfrak f\mathfrak f)$ at order $g^3$, infrared rearrangement, graph-by-graph subtraction of one-loop subdivergences (including the finite $n\times$pole parts, i.e. $[s_1O]\cdot\Gamma^{(1)}$). The letter-lowering part $s_2{\rm tr}(\mathfrak f\mathfrak f\mathfrak f)|_{3\to2}=(N/16\pi^2)^2\frac{g^3}{24}\epsilon(b,c)^2[c\,\mathfrak f-\mathfrak f\,c]$ equals Stage 24 at two rational points of the holomorphic plane (DR/HK $=1$ to $10^{-14}$; every other bidegree $\le10^{-16}$; $\log m^2$, $\zeta_2$ and $1/\varepsilon^2$ cancel). It comes entirely from the genuine two-loop $[E_O]$ graphs. Derivative order 0; the ghost-letter words $c\mathfrak f\mathfrak f$ (which need $O(\xi^2)$ two-loop graphs) are the next run.
 
@@ -53,6 +53,7 @@ So $s_1$ agrees on every pattern $\partial^I X\,\partial^J Y$. The generating fu
 | `density.py` | pointwise density on $R_1$ (gauge letters) → `density.json` |
 | `exact.py`, `allorders.py` | exact simplex integrals of poly $\times$ exp, exponent-by-exponent comparison |
 | `split_density.py` | per-mechanism densities → `split_density.json` |
+| `chiral/` | general $\mathcal N=1$ theory: sterile-partner BMHV engine, symbolic colour, memory-guarded runs, comparisons ([README](chiral/README.md)) |
 | `mmodel.py` | adjoint chiral multiplet in Majorana form; vertices; $O(\xi)$ transformations $R[\Phi]$; symbolic $\Delta=s_dS$; free-invariance check |
 | `mring.py` | species-aware ring, scalar/auxiliary lines, ordered-trace colour for $\bar W$, planar map |
 | `mvertices.py` | vertex sets, $\Delta_g$, $\Delta_{\bar y}$ |
@@ -78,4 +79,4 @@ python3 split_density.py
    - Majorana form and the full-$d$ continuation.
    - Lemma `matter`: invariance, closure, chirality of the hat parts, pole-free $\Delta$.
    - Theorem `matter`.
-   - Remark on complex representations.
+   - General theory: Definition `bmhv-general` (sterile partners), Lemmas `bmhv-general` and `bmhv-representatives`, Background Card (colour rules), Theorem `bmhv-general`, Table `bmhv-general-mechanisms`, Figure `bmhv-sterile`, Remark `bmhv-general`.

@@ -228,7 +228,9 @@ class RTerm:
     'spin' (first axis = 4 components, output hat factor = word . s_0), 'scal' (no output axis).
     slots/tensor/mom/hm/bil/col as in Term (colour uses 'OUT' for the output index)."""
 
-    def __init__(self, out, slots, tensor, mom=(), hm=(), bil=(), col=(), word=(), hat_out=False, order=0, name=""):
+    def __init__(self, out, slots, tensor, mom=(), hm=(), bil=(), col=(), word=(), hat_out=False, order=0, name="",
+                 end=None):
+        self.end = end              # spin output carried by a field slot of R (index in R.slots), else constant s_0
         self.out, self.slots, self.tensor = out, slots, np.array(tensor, dtype=complex)
         self.mom, self.hm, self.bil, self.col = list(mom), list(hm), list(bil), list(col)
         self.word, self.hat_out, self.order, self.name = list(word), hat_out, order, name
@@ -434,7 +436,14 @@ def substitute(T, j, R, convention="left"):
     bil = []
     extra_sign = 1
     for a, b, w in T.bilinears:
-        if a == j or b == j:
+        if (a == j or b == j) and getattr(R, "end", None) is not None:
+            assert R.out == "spin"
+            e = j + R.end
+            if a == j:
+                bil.append((e, "c" if b == "c" else shift(b), list(w)))
+            else:
+                bil.append(("c" if a == "c" else shift(a), e, list(w)))
+        elif a == j or b == j:
             assert R.out == "spin"
             w2 = [rl.get(x, x) for x in R.word]
             if a == j:
