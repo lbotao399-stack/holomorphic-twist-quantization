@@ -39,7 +39,7 @@ So $s_1$ agrees on every pattern $\partial^I X\,\partial^J Y$. The generating fu
 
 **Complex representations (Remark `rem:bmhv-complex`).** On a Majorana spinor the generator is $t_V+t_A\gamma_5$, and $t_A$ drops out of the hat kinetic term identically. So BRST acquires $\Delta_{\rm BRST}\propto t_A$. This vanishes for the adjoint and for vector-like pairs. A chiral $\mathcal R$ needs $[\Delta_{\rm BRST}\otimes\mathcal O]$ and the finite BRST-restoring counterterms in the same engine.
 
-**Two loops.** See [`twoloop/README.md`](twoloop/README.md).
+**Two loops ($Q_2$, [`twoloop/README.md`](twoloop/README.md)).** All 26 544 two-loop Wick contractions of $[E_O]\cdot\Gamma^{(2)}$ and $[\Delta_0\otimes O]\cdot\Gamma^{(2)}$ for $O={\rm tr}(\mathfrak f\mathfrak f\mathfrak f)$ at order $g^3$, infrared rearrangement, graph-by-graph subtraction of one-loop subdivergences (including the finite $n\times$pole parts, i.e. $[s_1O]\cdot\Gamma^{(1)}$). The letter-lowering part $s_2{\rm tr}(\mathfrak f\mathfrak f\mathfrak f)|_{3\to2}=(N/16\pi^2)^2\frac{g^3}{24}\epsilon(b,c)^2[c\,\mathfrak f-\mathfrak f\,c]$ equals Stage 24 at two rational points of the holomorphic plane (DR/HK $=1$ to $10^{-14}$; every other bidegree $\le10^{-16}$; $\log m^2$, $\zeta_2$ and $1/\varepsilon^2$ cancel). It comes entirely from the genuine two-loop $[E_O]$ graphs. Derivative order 0; the ghost-letter words $c\mathfrak f\mathfrak f$ (which need $O(\xi^2)$ two-loop graphs) are the next run.
 
 ## 2. Files
 

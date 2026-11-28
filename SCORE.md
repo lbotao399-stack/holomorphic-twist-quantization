@@ -1,6 +1,6 @@
 # Score of this repository
 
-**Current score: 69 / 100** (2026-11-28, after Stage 26).
+**Current score: 70 / 100** (2026-11-28, after Stage 26).
 
 ## What 100 means
 
@@ -58,14 +58,14 @@
 | D3 Split-to-twisted step for all $n$, with every hypothesis an identity of the action | 4 | 3 | stage24 `split_facts.json` | Contact-line loops longer than three vertices are proved only structurally. |
 | D4 Standard gauge beyond one loop | 3 | 2 | stage24: two-loop fan in $\Pi G_0\Pi$ | The $s_0$-exact part of $s_2^{\rm std}$ needs $u_2$ and the two-loop path graphs. |
 
-## E. Composite operators in a second scheme — 7.5 / 10
+## E. Composite operators in a second scheme — 8.5 / 10
 
 | item | weight | score | evidence | missing |
 |---|---|---|---|---|
 | E1 $\delta\mathcal O$ and $s_1$ defined in DR–BMHV by the action principle; pole-level matching; finite mismatch $=s_1$ | 3 | 3 | stage25, `report/dr_composite.tex` (Def., Thm.) | — |
 | E2 Explicit DR values equal the heat-kernel density | 3 | 3 | stage25 `letter_check.json`; stage26: pointwise density on $R_1$ for every derivative pattern (`density.json`), ghost letters to order 6, all matter pairs exactly (`mcompare.json`) | — |
 | E3 Matter sector in DR ($\bar\phi\hat\psi_+$, superpotential) | 2 | 1.5 | stage26: adjoint chiral multiplet in Majorana form, $\bar W=\frac{\bar y}{3}\mathrm{tr}\bar\phi^3$, orders $g^2$ and $g\bar y$, all pairs and patterns | A complex (chiral) representation: $\Delta_{\rm BRST}\propto t_A$ and the BRST-restoring counterterms. |
-| E4 Beyond one loop / antifield part / $g^3$ in DR | 2 | 0.5 | stage26: all orders in $g$ for the two-letter class | Two loops ($Q_2$ in DR): `stage26/twoloop/`. |
+| E4 Beyond one loop / antifield part / $g^3$ in DR | 2 | 1.5 | stage26: all orders in $g$ for the two-letter class; [two loops](stage26/twoloop/README.md): $Q_2$ on ${\rm tr}(\mathfrak f\mathfrak f\mathfrak f)$ from all two-loop BMHV graphs equals Stage 24 (two rational points, derivative order 0) | Ghost-letter words at two loops; symbolic $b,c$ dependence. |
 
 ## F. Generality — 4 / 10
 
@@ -98,13 +98,13 @@
 | B Comparison theorem | 20 | 13 |
 | C $Q_1$, original theory | 15 | 15 |
 | D All $Q_n$, original theory | 15 | 13 |
-| E Second scheme | 10 | 7.5 |
+| E Second scheme | 10 | 8.5 |
 | F Generality | 10 | 4 |
 | G Write-up and use | 13 | 2.5 |
 | H Reproducibility | 5 | 4.5 |
-| **total** | **100** | **69** |
+| **total** | **100** | **70** |
 
-**History.** Stage 25 added E1 and E2 (5 points), and its EOM refinement completes the evidence for C4. Stage 26 added C3 (+1), E2 (+1), E3 (+1.5) and E4 (+0.5): every derivative pattern, all orders in $g$ for the two-letter class, and the adjoint chiral multiplet in DR.
+**History.** Stage 25 added E1 and E2 (5 points), and its EOM refinement completes the evidence for C4. Stage 26 added C3 (+1), E2 (+1), E3 (+1.5) and E4 (+1.5): every derivative pattern, all orders in $g$ for the two-letter class, the adjoint chiral multiplet in DR, and $Q_2$ on ${\rm tr}(\mathfrak f\mathfrak f\mathfrak f)$ at two loops.
 
 **Largest gains available.**
 1. G1: merge Stages 24–25 into the monograph and rebuild the PDFs (+3.5).
