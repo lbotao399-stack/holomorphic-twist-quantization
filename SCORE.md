@@ -1,6 +1,6 @@
 # Score of this repository
 
-**Current score: 65 / 100** (2026-11-27, after Stage 25).
+**Current score: 70 / 100** (2026-11-27, after Stage 26).
 
 ## What 100 means
 
@@ -22,13 +22,13 @@
 - It gets 0 when it is not done.
 - Every grade names its evidence. A stage README that moves an item should say which one, and this file should be updated in the same commit.
 
-## A. Existence of the quantization — 9 / 12
+## A. Existence of the quantization — 10 / 12
 
 | item | weight | score | evidence | missing |
 |---|---|---|---|---|
 | A1 All-order extended-BRST QME, compact semisimple $G$, vanishing cubic anomaly | 4 | 4 | [stage22](stage22/README.md), `physical-quantization-and-ghosts.tex` | — |
 | A2 Rigid SUSY/translation ghosts as coefficients; restriction to $Q_-$ as a dg coefficient map | 3 | 3 | stage22 | — |
-| A3 Regularized level for the action and for operators; locality of operator counterterms | 3 | 2 | stage22 source locality (finite-jet, Wang) | Proof only on a preserved finite-jet sector. Composite-source vertices "require their own argument". |
+| A3 Regularized level for the action and for operators; locality of operator counterterms | 3 | 3 | [stage26/source_locality.md](stage26/source_locality.md): nilpotent-source renormalization, graph finiteness, naturality and local source recursion on the full coefficientwise finite-jet space; [294 exact checks](stage26/source_contact_jets.json) | — (formal local operators have finite jet order at each coefficient; unrestricted source cancellation is separately B4). |
 | A4 Abelian factors, perturbative R-current anomalies | 2 | 0 | — | Declared outside scope (root README). |
 
 ## B. The comparison theorem — 13 / 20
@@ -49,29 +49,29 @@
 | C3 Covariant completion at all orders in $g$ | 3 | 2 | stage24 §2d–2e: $g^2$ and $g^3$ direct; split-connection proposition | The standard-gauge $g[V_+,\cdot]$ terms are representative data; there is no all-order proof there. |
 | C4 Renormalization freedom: fixed part (two-site density) versus choices | 4 | 4 | stage24 §2b; [stage25](stage25/README.md) refinement (letter-lowering counterterms are EOM-type) | — |
 
-## D. All $Q_n$ from the original theory — 13 / 15
+## D. All $Q_n$ from the original theory — 14 / 15
 
 | item | weight | score | evidence | missing |
 |---|---|---|---|---|
 | D1 Two loops from original-theory graphs (fan along $t,t'$ pointwise; kite $=0$) | 4 | 4 | stage24 §2c, §2e: `q2_fan.json`, `fan_paths.json` | — |
 | D2 Letter structure $B_n$ for every $n$; closed formula for $Q_n$ | 4 | 4 | stage24 §2f: induction proof; exact checks to $n=5$ and $6$ | — |
-| D3 Split-to-twisted step for all $n$, with every hypothesis an identity of the action | 4 | 3 | stage24 `split_facts.json` | Contact-line loops longer than three vertices are proved only structurally. |
+| D3 Split-to-twisted step for all $n$, with every hypothesis an identity of the action | 4 | 4 | stage24 `split_facts.json`; [stage26/audit_contact_chains.md](stage26/audit_contact_chains.md): all-length original-field terminal proof, 720 ordinary and 160 marked pairings, complete auxiliary-field vertex census and three nonzero raw contact terms | — in the stated massless cubic, covariant-letter sector; arbitrary source endpoints remain B4. |
 | D4 Standard gauge beyond one loop | 3 | 2 | stage24: two-loop fan in $\Pi G_0\Pi$ | The $s_0$-exact part of $s_2^{\rm std}$ needs $u_2$ and the two-loop path graphs. |
 
-## E. Composite operators in a second scheme — 5 / 10
+## E. Composite operators in a second scheme — 6 / 10
 
 | item | weight | score | evidence | missing |
 |---|---|---|---|---|
 | E1 $\delta\mathcal O$ and $s_1$ defined in DR–BMHV by the action principle; pole-level matching; finite mismatch $=s_1$ | 3 | 3 | stage25, `report/dr_composite.tex` (Def., Thm.) | — |
 | E2 Explicit DR values equal the heat-kernel density | 3 | 2 | stage25 `letter_check.json`: 11 pure-SYM pairs, DR/HK $=1$ | The matter pairs. |
 | E3 Matter sector in DR ($\bar\phi\hat\psi_+$, superpotential) | 2 | 0 | — | Chiral multiplet in `stage25/model.py`. |
-| E4 Beyond one loop / antifield part / $g^3$ in DR | 2 | 0 | — | — |
+| E4 Beyond one loop / antifield part / $g^3$ in DR | 2 | 1 | [stage26/audit_dr_g3_f.md](stage26/audit_dr_g3_f.md), [complete exact tensors](stage26/audit_dr_g3_f.json): both $\mathfrak f\bar\lambda_{\dot a}\to\Lambda\Lambda V$ channels at one loop, order $g^3$, with direct/double insertions and finite restoring prescription; [all barred-gaugino pairs](stage26/audit_dr_g3.json); independent topology and radial audits | Other $g^3$ channels, general antifield output, and two loops. |
 
-## F. Generality — 4 / 10
+## F. Generality — 6 / 10
 
 | item | weight | score | evidence | missing |
 |---|---|---|---|---|
-| F1 Arbitrary matter representations with superpotential, manuscript normalization, all orders | 4 | 2 | stage23 certificate (arbitrary reps, specified $W$); stage20/21 charge argument | The $W\neq0$ charge argument has not been re-run in the manuscript normalization (stage24 §3). |
+| F1 Arbitrary matter representations with superpotential, manuscript normalization, all orders | 4 | 4 | [stage26/superpotential_proof.md](stage26/superpotential_proof.md): literal 477-monomial action charge certificate, five exhaustive contraction tables, exact physical primitive and constructive local positive-charge contraction; [31 grouped checks](stage26/superpotential_charge.json) | — in the existing massless cubic-superpotential scope; linear terms/new vacua and unrestricted negative-charge sources are not included. |
 | F2 $\mathcal N=4$: full $\mathfrak{psl}(4\vert4)$ at one loop | 3 | 2 | [n4](n4/README.md): $D_1$, $Q_1$, $K_1$, $\{Q,S\}$, $\{Q,\bar Q\}$ verified | $Q^\dagger=S$ at one loop is in progress. |
 | F3 Beyond flat, perturbative, non-abelian scope | 3 | 0 | — | Outside the stated results. |
 
@@ -94,21 +94,23 @@
 
 | area | weight | score |
 |---|---|---|
-| A Existence | 12 | 9 |
+| A Existence | 12 | 10 |
 | B Comparison theorem | 20 | 13 |
 | C $Q_1$, original theory | 15 | 14 |
-| D All $Q_n$, original theory | 15 | 13 |
-| E Second scheme | 10 | 5 |
-| F Generality | 10 | 4 |
+| D All $Q_n$, original theory | 15 | 14 |
+| E Second scheme | 10 | 6 |
+| F Generality | 10 | 6 |
 | G Write-up and use | 13 | 2.5 |
 | H Reproducibility | 5 | 4.5 |
-| **total** | **100** | **65** |
+| **total** | **100** | **70** |
 
 **History.** Stage 25 added E1 and E2 (5 points), and its EOM refinement completes the evidence for C4.
+
+Stage 26 adds A3 (+1), D3 (+1), E4 (+1), and F1 (+2): **65 to 70**. The evidence is in [stage26/README.md](stage26/README.md), with executable exact certificates and internal independent reviews. The original rubric weights and all G/H grades are unchanged. The extra current-triangle and finite current-allocation calculations receive no E2/E3 credit because the supersymmetric matter-composite matching remains open.
 
 **Largest gains available.**
 1. G1: merge Stages 24–25 into the monograph and rebuild the PDFs (+3.5).
 2. B4 and B1: an all-source cancellation theorem, and removal of the relative-BRST assumption (up to +6).
 3. E2–E3: the matter sector in the DR engine (+3).
-4. F1: rerun the $W\neq0$ charge argument in the manuscript normalization (+2).
+4. D4/E4: the standard-gauge two-loop remainder, further DR channels and antifield outputs (up to +2).
 5. G3: post the preprint (+4).

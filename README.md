@@ -2,7 +2,11 @@
 
 Four-dimensional supersymmetric gauge theory on flat space, perturbation theory, and heat-kernel BV quantization. This repository develops the physical-to-holomorphic comparison and its component calculations.
 
-## Current revision: Stage 23
+## Latest calculations: Stage 26
+
+[Stage 26](stage26/README.md) removes the preserved finite-jet-sector restriction for local sources, proves the exceptional contact-chain reduction at every graph length from the original action, and establishes chiral-superpotential independence in the manuscript normalization with an explicit local contracting recursion. It also computes complete nonzero order-$g^3$ BMHV field-strength–gaugino source channels in a specified finite prescription, retaining every original output component and colour tensor. These results raise [SCORE.md](SCORE.md) from **65 to 70**, with no change to write-up or reproducibility points.
+
+## Current monograph revision: Stage 23
 
 The [Stage 23 guide](stage23/README.md) strengthens the comparison into a constructive calculation of the **original physical supercharge**. Ordinary source graphs determine the quantum operator matching; the local current Ward identity and quantum BRST reduction identify the resulting action with the normalized physical `Q_-`. The source now gives exact matching formulas through three loops and an independent component certificate in the author's action conventions. The [Stage 22 guide](stage22/README.md) records the preceding existence, locality and comparison repairs. Earlier broad claims must be read with these corrections.
 
@@ -19,13 +23,14 @@ This revision updates the English notes, scripts and LaTeX source. The compiled 
 | $Q_1$ on all letter pairs from the original action, both gauges: two-site density, closed traces, gauge-change primitive, renormalization degree and change (report) | [stage24/report/q1_report.pdf](stage24/report/q1_report.pdf), [stage24/README.md](stage24/README.md) |
 | Composite operators in DR–BMHV: definition of $\delta\mathcal O$ and $s_1$ by the action principle, $s_1(f_{++}\bar\lambda)$ and $s_1(f_{++}f_{++})$, equality with the heat-kernel density on 11 pairs (drop-in subsection for the article) | [stage25/README.md](stage25/README.md), [stage25/report/dr_composite_standalone.pdf](stage25/report/dr_composite_standalone.pdf) |
 | Score of the repository against the final goal (rubric, current value, largest gains) | [SCORE.md](SCORE.md) |
+| All-order source locality, superpotential contraction, all-length contact chains and exact order-$g^3$ BMHV tensors | [stage26/README.md](stage26/README.md), [replay all certificates](stage26/run_all.py) |
 | Previously compiled monograph | [monograph/main.pdf](monograph/main.pdf); the root [Proof of Holomorphic Twist.pdf](Proof%20of%20Holomorphic%20Twist.pdf) is the same Stage 22 PDF |
 | Explicit split propagator and component Wick rules | [stage22/split-wick-rules.tex](stage22/split-wick-rules.tex), included in Chapter 4 |
 | Full physical existence and other SUSY ghosts | [stage22/physical-quantization-and-ghosts.tex](stage22/physical-quantization-and-ghosts.tex) and [references/assumptions](stage22/physical-quantization-notes.md) |
 | Source, quantum-exactness and formal-moduli repairs | [stage22/quantum-comparison-repairs.tex](stage22/quantum-comparison-repairs.tex) |
 | Certificate scope and remaining identifications | [stage22/graph-comparison-status.tex](stage22/graph-comparison-status.tex) |
 | Earlier modular paper and first write-up | `paper/`, `article/`; these remain historical versions |
-| Derivations and machine checks | `stage1/` through `stage25/`; see [Layout](#layout) |
+| Derivations and machine checks | `stage1/` through `stage26/`; see [Layout](#layout) |
 | Component one-loop diagrams | `stage20/feynarts/`, `stage20/q1-diagrams.html` |
 | Three adjoint chiral multiplets | [stage21/The N=4 engine.md](stage21/The%20N%3D4%20engine.md) |
 | N=4 SYM with all 62 superconformal ghosts at one loop: $Q_1,S_1,K_1,D_1$, their relations, the inner product $Q^\dagger=S$ | [`n4/`](n4/README.md): definitions, verified results, the gauge fixing and the exact engine carried over from the earlier programme, and new work on $Q^\dagger=S$ |
@@ -50,7 +55,7 @@ The massless marginal admissible deformation complex controls coupling matching.
 
 Classical exactness implies the existence of a quantum-exact completion. A specified completion has recursive obstruction classes, and need not be exact. The revised appendix gives the recursion and an explicit counterexample to the stronger former statement.
 
-For finite smeared BPS-letter sources with arbitrary finite holomorphic derivatives, Wang’s graph theorem gives distributional UV convergence; the hypotheses are checked in [source-realization-note.tex](stage22/source-realization-note.tex). A recursive right-inverse construction is realized by explicit finite source terms on a preserved local finite-jet sector. It need not be the derivative of an ordinary bulk SP map. Finite-jet locality is proved by a shrinking-Gaussian Taylor estimate, finite power-log cutoff expansions, cutoff dressing, and the same local gauge-family renormalization input used in the transfer theorem. The selected dimension, symmetry and relative-BRST sector must be preserved.
+For finite smeared BPS-letter sources with arbitrary finite holomorphic derivatives, Wang’s graph theorem gives distributional UV convergence; the hypotheses are checked in [source-realization-note.tex](stage22/source-realization-note.tex). Stage 26 extends the local source construction to the entire coefficientwise finite-jet space, without a preselected finite preserved operator sector. Nilpotent-source renormalization, graph-count bounds and naturality include the source contact terms; shrinking-Gaussian estimates, cutoff dressing and local gauge-family renormalization prove locality at every formal coefficient. The recursive source inverse is realized by explicit local source terms and need not be the derivative of an ordinary bulk SP map. The relative-BRST comparison remains a separate hypothesis.
 
 ### Split Feynman rules
 
@@ -66,6 +71,8 @@ It has no Green-function denominator, but at finite `L` it is a difference of tw
 The new subsection gives the full Wick expansion, field/antifield signs, all three nonzero chiral contraction pairs in the manuscript convention, and an explicit `F`–`bar F` exchange. The original physical interaction vertices must be used until the acyclic contributions have been treated.
 
 ## What the new computations certify
+
+Stage 26 supplies three all-order proofs and a further exact regulator calculation. The manuscript charge census and local doublet contraction establish chiral-superpotential independence for arbitrary invariant cubic matter tensors. The complete auxiliary-field vertex list and zero ordinary split rows close the exceptional antichiral contact-chain argument at every length while retaining its three nonzero raw contact terms. Source renormalization is proved for every coefficientwise finite-jet insertion. The one-loop $g^3$ BMHV calculation retains the direct source variation, the action-breaking insertion, nonlinear sources, all original output components and the finite restoring prescription; both field-strength–gaugino channels are nonzero. The exact scripts, full outputs and independent internal reviews are in [stage26](stage26/README.md).
 
 The direct Stage 23 action certificate uses exact `Q(i,sqrt(2))` coefficients and all eight loop/external momentum components independently. It reconstructs the action from its displayed densities, independently verifies all 40 quadratic variations, and passes **41 zero polynomial identities**: four cubic CME sectors, 21 projection identities, four marked bubble identities and 12 complete-colour bubble channels. Its 477 cubic monomials satisfy the contact-endpoint bound. The complete colour and representation-type arguments establish the stated finite identities for arbitrary matter representations at the specified values of `W`. Both source-confirmed transcription errors are retained as negative controls: their matter-CME residuals have 138 and 24 monomials before the final zero residual.
 
@@ -120,6 +127,7 @@ The revised monograph distinguishes symbolic polynomial identities from exact ev
 | `stage23/` | `README.md`, constructive physical calculation theorem, localized current identity, original-action Konishi coefficient | `manuscript_cubic.py`, `manuscript_konishi.py`, `standard_gauge_q1_path.py`, `check_ward_algebra.py` |
 | `stage24/` | `README.md` (plan and step 1), `report/q1_report.pdf`: $Q_1$ on all pairs from the manuscript action in the standard and split gauge, two-site densities, closed traces, $s_1^{G_0}-s_1^{\rm split}=Q_{\rm lin}U_1$ | `q1_pairs.py`, `q1_density.py`, `run_all.py`, `run_density.py`, `q1_formula.py`, `q1_transport.py`, `q1_density_analyze.py`, `q1_tables.py` |
 | `stage25/` | `README.md`, `report/dr_composite.tex` (drop-in for §2.2 of the article), `report/dr_composite_standalone.pdf`: BMHV DR, $\delta\mathcal O$, $s_1\mathcal O=\mathrm{LIM}\{[E_{\mathcal O}]\cdot\Gamma+[\Delta_0\otimes\mathcal O]\cdot\Gamma\}+\dots$, classes equal to the heat kernel | `bmhv.py` (engine), `model.py`, `run_s1.py`, `run_ct.py`, `letter_check.py`, `summary.py`, `test_*.py` |
+| `stage26/` | [README.md](stage26/README.md): all-order source locality and superpotential contraction; all-length contact-chain proof; exact nonzero order-$g^3$ BMHV source tensors | `run_all.py`, `source_contact_jets.py`, `superpotential_charge.py`, `audit_contact_chains.py`, `dr_g3_engine.py`, `audit_dr_g3_f.py`; independent topology/current checks |
 | `paper/` | earlier `main.pdf` (source `main.tex`, `sec1.tex`–`sec10.tex`, `appendix.tex`, `biblio.tex`) | |
 | `article/` | previous version: `main.pdf` (source `main.tex`, `s1.tex`–`s9.tex`) | |
 
