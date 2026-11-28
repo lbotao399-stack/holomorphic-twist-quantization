@@ -62,7 +62,12 @@ F_{ADx}F_{Byx}F_{ECy}.
 The second and third factors in (1) each change sign in passing
 to (2), so their product has positive sign.
 The four original fermion propagator phases give
-\((-i)^4=1\); the original vector propagator gives \(-1\).
+\((-i)^4=1\); the original vector propagator is
+\(+\widehat g_{MN}/q^2\) and gives \(+1\).
+This is the literal sign in `stage25/bmhv.py` and in the frozen
+exact two-loop engine. The former minus sign in this paragraph
+was incorrect; the correction is recorded in
+[q2_vector_propagator_correction.md](q2_vector_propagator_correction.md).
 The action coefficient is
 \((1/2)^3/3!=1/48\).
 The actual Wick permutation and path-momentum reversal signs are
@@ -74,9 +79,9 @@ Clifford reordering, are:
 
 | Active pair, remaining source factor | First inner colour chain | Second inner colour chain | Sum per chain |
 |---|---|---|---:|
-| \(A,B;\ E\) | \(F_{ADx}F_{Byx}F_{ECy}\) | \(F_{Ayx}F_{BDx}F_{ECy}\) | \(-1\) |
-| \(A,E;\ B\) | \(F_{ADx}F_{Eyx}F_{BCy}\) | \(F_{Ayx}F_{EDx}F_{BCy}\) | \(+1\) |
-| \(B,E;\ A\) | \(F_{BDx}F_{Eyx}F_{ACy}\) | \(F_{Byx}F_{EDx}F_{ACy}\) | \(-1\) |
+| \(A,B;\ E\) | \(F_{ADx}F_{Byx}F_{ECy}\) | \(F_{Ayx}F_{BDx}F_{ECy}\) | \(+1\) |
+| \(A,E;\ B\) | \(F_{ADx}F_{Eyx}F_{BCy}\) | \(F_{Ayx}F_{EDx}F_{BCy}\) | \(-1\) |
+| \(B,E;\ A\) | \(F_{BDx}F_{Eyx}F_{ACy}\) | \(F_{Byx}F_{EDx}F_{ACy}\) | \(+1\) |
 
 The common \(g^3\) is omitted from the last column.
 The middle row retains the actual graded interchange of the
@@ -316,7 +321,7 @@ R'\Gamma^{(2)}
 \bar\lambda^E_{\dot e};
 \widehat V_M^D(p),\bar\lambda^C_{\dot c,u}(r)
 \right]\right|_{(p\cdot r)/\epsilon}\\
-&=\frac{g^3(p\!\cdot r)}
+&=-\frac{g^3(p\!\cdot r)}
 {48(16\pi^2)^2\epsilon}
 \sum_{x,y}
 \Big[
@@ -358,7 +363,7 @@ the finite-triangle packet.
 
 ## 7. Verification and scope
 
-[q2_outer_source_pole.py](q2_outer_source_pole.py) has 4,674
+[q2_outer_source_pole.py](q2_outer_source_pole.py) has 4,676
 exact checks. It records all 1,152 original source graphs and
 their relevant proper boundaries, all 288 literal Majorana
 attachments, the exact full-dimensional radial and parameter

@@ -27,10 +27,13 @@ LANES = {
     "source-chiral-scalar-pairs": ("chiral_scalar_pairs_chiral.py",),
     "source-completed-fermion-pair": ("chiral_completed_pair.py",),
     "source-completed-pair-mass-all-words": ("chiral_completed_pair_derivatives.py",),
+    "source-chiral-auxiliary-pairs": ("chiral_auxiliary_pairs.py",),
     "source-gauge-auxiliary": ("q1_gauge_matter_source.py",),
     "source-gauge-brst": ("q1_gauge_matter_brst.py",),
     "bulk-gauge-auxiliary-ward": ("q1_gauge_matter_bulk.py",),
     "gauge-matter-generator-restoration": ("q1_gauge_matter_generator.py",),
+    "gauge-matter-auxiliary-source-completion": ("q1_gauge_matter_auxiliary_completion.py",),
+    "gauge-matter-bulk-normalization": ("q1_gauge_matter_bulk_normalization.py",),
     "source-yukawa-all-words": ("chiral_derivative_yukawa.py",),
     "source-mixed-mass-all-words": ("chiral_derivative_mixed_mass.py",),
     "source-derivative-independent-review": ("q3_derivative_source_review.py",),
@@ -45,10 +48,16 @@ LANES = {
     "two-loop-open-source-pole": ("q2_outer_source_pole.py",),
     "two-loop-open-source-pole-review": ("q2_outer_source_pole_review.py",),
     "two-loop-open-partner-recovery": ("q2_open_partner_recovery.py",),
+    "two-loop-open-antifield-contacts": ("q2_open_antifield_contacts.py",),
+    "two-loop-open-breaking-verification": ("q2_open_breaking_checks.py",),
+    "two-loop-open-tensor-independent-review": ("q3_q2_open_tensor_review.py",),
     "three-loop-original-source": ("q3_source_selfenergy.py",),
     "three-loop-independent-review": ("q3_source_selfenergy_review.py",),
 }
 FULL_LANES = {
+    **{f"open-breaking-barlambda3-{dots}":
+       ("q2_open_breaking_tensor.py", "--dots", dots)
+       for dots in ("000", "001", "010", "011", "100", "101", "110", "111")},
     **{f"finite-forest-fbarlambda2-{dots}":
        ("q2_finite_forests.py", "--source", "fbarlambda2", "--dots", dots)
        for dots in ("000", "001", "010", "011")},

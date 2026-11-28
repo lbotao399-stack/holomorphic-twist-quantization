@@ -261,7 +261,11 @@ def certificate():
     check("two_blades_rank_3_1_zero", sew_count((3, 1)) == 0)
     check("ordinary_vector_rigid_spinor_is_i_Xi", CV.XIV == sp.I*CV.XI4)
     check("new_open_hat_vector_variation_barred_row", CV.XI4.T*CV.C4*CV.G5 == sp.Matrix([[0, -1, 0, 0]]))
-    check("negative_source_counterterm_times_hat_vector_variation_sign", -1*(-sp.I) == sp.I)
+    check("negative_of_SOURCE_pole_times_hat_vector_variation_sign", (-(-1))*(-sp.I) == -sp.I)
+    source_certificate=json.loads(gzip.decompress((HERE/"q2_outer_source_pole.json.gz").read_bytes()))
+    check("source_counterterm_sign_uses_the_corrected_original_vector_propagator",
+          source_certificate["pole_formula"].startswith("-g^3") and
+          source_certificate["original_vector_propagator"].startswith("+g_MN/q^2"))
 
     # Original source endpoints are constant, so the direct supersymmetry
     # variation of a dotted source is indeed zero with every auxiliary,
@@ -314,7 +318,7 @@ def certificate():
         "open_output_rule": "No transpose filter is ever applied to an open output row. Every chirality-compatible open rank is retained; rank-one and rank-two open rows are checked nonzero with an arbitrary symbolic constant spinor.",
         "partner_result": "The complete integrated original open coloured-partner block, each proper-pole remainder, and all twelve ordinary bulk/split-mixing remainders vanish meromorphically. No pointwise unintegrated zero is inferred.",
         "source_pole_variation_barred_row": [str(value) for value in CV.XIV.T*CV.C4*CV.G5],
-        "negative_source_pole_counterterm_variation_sign": "+i in the ordered output lambda_-^D(p) barlambda^C_dot_c(r)",
+        "negative_source_pole_counterterm_variation_sign": "-i in the ordered output lambda_-^D(p) barlambda^C_dot_c(r); uses the corrected original vector propagator +1/q^2",
         "source_pole_variation_full_rank3_open2_open1_array": [[str(tensor[i,j]) for j in range(4)] for i in range(4)],
         "recovery_scope": "The new ordinary source pole gives a nonzero open supersymmetry variation. The action-breaking/contact pole and finite open recovery amplitude remain separate; the coloured-partner zero does not cancel that tensor.",
         "graph_ledger": "q2_open_partner_recovery_graphs.json.gz",

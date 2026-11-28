@@ -112,9 +112,10 @@ def literal_three_vertex_attachments():
                         ("ABE"[spectator],"C","y")]
                 assert sorted(tuple(sorted(t)) for t in triples)==sorted(tuple(sorted(t)) for t in wanted)
                 colour_sign=sp.prod(sign(t) for t in triples+wanted)
-                # Four -i fermion phases give +1; the vector propagator
-                # is -1. Three original Majorana halves and 1/3! give 1/48.
-                coefficient=sp.Rational(-wick*momentum_reversal*colour_sign,48)
+                # Four -i fermion phases give +1; the ORIGINAL vector
+                # propagator is +1/q^2. Three Majorana halves and 1/3!
+                # give 1/48. The former -1 vector factor was an error.
+                coefficient=sp.Rational(wick*momentum_reversal*colour_sign,48)
                 records.append({"active_source_slots":[a,b],"spectator_source_slot":spectator,
                                 "action_path_order":order,"external_vector_position_on_pair_path":position,
                                 "original_directed_fermion_paths":directed,"original_Wick_pairs":pairs,
@@ -135,6 +136,19 @@ def certificate():
     def check(name,value):
         checks[name]=bool(value)
         assert value,name
+
+    # Probe the actual frozen original propagator implementation. This
+    # guards the overall sign independently of the manual Wick census.
+    from types import SimpleNamespace
+    from two_loop_exact_engine import ExactTwoLoop
+    probe=SimpleNamespace(E=SimpleNamespace(scalar=lambda value:value,
+        const=lambda axes,value:sp.Matrix(value)))
+    hatted_vector=SimpleNamespace(f="V",hat=True)
+    barred_vector=SimpleNamespace(f="V",hat=False)
+    check("literal_original_hatted_vector_propagator_numerator_PLUS_one",
+          ExactTwoLoop.prop_num(probe,hatted_vector,hatted_vector,None,"a","b",None)==[(1,None)])
+    check("literal_original_barred_vector_propagator_numerator_PLUS_metric",
+          ExactTwoLoop.prop_num(probe,barred_vector,barred_vector,None,"a","b",None)==[(sp.eye(4),None)])
 
     pure=[row for row in ACTION if row[0] in ("gg","VVV","ghost","VVVV")]
     for length in range(4):
@@ -211,7 +225,7 @@ def certificate():
 
     attachments=literal_three_vertex_attachments()
     check("all_literal_surviving_attachments_288",len(attachments)==288)
-    for pair,wanted in (((0,1),-1),((0,2),1),((1,2),-1)):
+    for pair,wanted in (((0,1),1),((0,2),-1),((1,2),1)):
         for position in (0,1):
             selected=[row for row in attachments if tuple(row["active_source_slots"])==pair
                       and row["external_vector_position_on_pair_path"]==position]
@@ -308,7 +322,8 @@ def certificate():
            "UV_Taylor_common_scalar":"e^(2 gamma_E epsilon)*(mu^2/m^2)^(2 epsilon)/(16*pi^2)^2",
            "mixed_momentum_residue":str(residue),
            "Clifford_order_identity":"sum_NT S_MNT*(s0^T Chat Gamma^T Gamma_N)_u = -sum_nr S_Mnr*(s0^T Chat Gamma_[nr])_u",
-           "pole_formula":"g^3*(p.r)/(48*(16*pi^2)^2*epsilon) * sum_xy [ epsilon_ab delta_ec (F_ADx F_Byx+F_Ayx F_BDx)F_ECy - epsilon_ae delta_bc (F_ADx F_Eyx+F_Ayx F_EDx)F_BCy + epsilon_be delta_ac (F_BDx F_Eyx+F_Byx F_EDx)F_ACy ] * (s0^T Chat Gamma_[Mnr]s0)*(s0^T Chat Gamma_[nr])_u",
+           "original_vector_propagator":"+g_MN/q^2, probed from the frozen original implementation; corrects the former erroneous minus sign",
+           "pole_formula":"-g^3*(p.r)/(48*(16*pi^2)^2*epsilon) * sum_xy [ epsilon_ab delta_ec (F_ADx F_Byx+F_Ayx F_BDx)F_ECy - epsilon_ae delta_bc (F_ADx F_Eyx+F_Ayx F_EDx)F_BCy + epsilon_be delta_ac (F_BDx F_Eyx+F_Byx F_EDx)F_ACy ] * (s0^T Chat Gamma_[Mnr]s0)*(s0^T Chat Gamma_[nr])_u",
            "complete_SU2_nonzero_colour_dotted_entries":nonzero,
            "graph_ledger_sha256_uncompressed":hashlib.sha256(encoded).hexdigest(),
            "check_count":len(checks),"all_checks_pass":all(checks.values()),"checks":checks}

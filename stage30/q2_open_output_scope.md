@@ -105,15 +105,19 @@ epsilon expansion is assigned to the original BMHV tensor.
 | Prepared ordinary source, \(\widehat V,\bar\lambda\) output | The open \((p\cdot r)/\epsilon\) coefficient in equation (11) of the outer-source note is nonzero. |
 | Coloured ordinary partner with two open gaugino outputs | Its original graphs and proper counterterms vanish by the corrected path and Gaussian proof in the new recovery note. |
 | Supersymmetry variation of that ordinary source counterterm | The nonzero tensor (3) occurs with the exact coefficient in the new recovery note. |
-| Complete open breaking/contact coefficient and finite recovery | Not computed by the preceding final constant-state contractions. |
+| Direct open action-breaking mixed-momentum pole | The new 102-graph calculation gives the opposite of the corrected source-counterterm variation for all eight dotted assignments. |
+| Relevant lower-antifield/contact mixed-momentum terms | The separate original-contact packet evaluates their open zero. |
+| Physical finite recovery and other open tensor sectors | Not determined by the old contractions or the new massive Taylor finite coefficient. |
 
 The exploratory `q2_source_pole_variation` all-zero draft applied (4)
 to open rows and was removed. It supplies no validation or graph
 count for the present open result.
 
-The next required original calculation is the coefficient of (3)
-and \(p\cdot r\) in the two-output action-breaking insertion,
-including all open proper-pole and source/antifield contacts. Its
-finite value must be evaluated before identifying a source-recovery
+That missing open coefficient is subsequently calculated directly in
+[q2_open_breaking_tensor.md](q2_open_breaking_tensor.md). Its
+\(p\cdot r\) simple pole cancels the corrected source-counterterm
+variation, with both final indices still open. Its exact finite
+massive Taylor moment is also retained. The physical massless finite
+value remains required before identifying a finite source-recovery
 coefficient. Physical current normalization is a further matching
 calculation.

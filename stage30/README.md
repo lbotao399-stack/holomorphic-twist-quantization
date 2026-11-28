@@ -125,6 +125,30 @@ spectator. The output is \(\psi_+\) alone. The
 [independent review](chiral_completed_pair_review.md) verifies both
 the auxiliary and two-fermion parts of off-shell nilpotence.
 
+The [original auxiliary-source calculation](chiral_auxiliary_pairs.md)
+also closes all five undifferentiated inputs containing \(F^j\):
+\(F^j\phi^i\), \(F^j\psi_-^i\),
+\(F^j(\psi_+^i+i\sqrt2\bar F^{\ddagger i})\),
+\(F^j\bar\phi_i\), and \(F^jF^i\).
+It uses the actual internal auxiliary propagator and both scalar
+choices of the original cubic vertex. Every external auxiliary
+field remains. For example,
+
+\[
+\begin{aligned}
+s_1(F^j\phi^i)
+={}&\frac{i\sqrt2}{32\pi^2}\sum_{m,n,k}y_{kmn}
+(\bar m^{jm}+\bar y^{rjm}\bar\phi_r)\\
+&\times(m_{in}+\bar m^{in}
++y_{\ell in}\phi^\ell+\bar y^{\ell in}\bar\phi_\ell)\psi_-^k.
+\end{aligned}
+\]
+
+The last two source inputs have zero stated local coefficient but
+nonzero ordinary poles. Their complete poles, the original
+effective-action/partner cancellation with \(F^j\) external, and
+the remaining hatted kernels are explicitly retained.
+
 ## 2. Arbitrary ordered derivative words
 
 The [pure-Yukawa all-word proof](chiral_derivative_yukawa.md) and
@@ -308,9 +332,10 @@ hatted output rows open: 168 original graphs, 456 proper boundaries
 and twelve counterterm remainders. It retains the nonzero
 rank-three/open-rank-two/open-rank-one control. The ordinary source
 counterterm has a nonzero supersymmetry variation with coefficient
-\(ig^3(p\cdot r)/[48(16\pi^2)^2\epsilon]\) and the full
-three-pair colour tensor; the remaining open action-breaking and
-contact amplitude cannot be replaced by the old contracted zero.
+\(-ig^3(p\cdot r)/[48(16\pi^2)^2\epsilon]\) and the full
+three-pair colour tensor. The original lower-antifield/contact
+calculation is now evaluated separately in
+[the open-contact packet](q2_open_antifield_contacts.md).
 
 The [open-output review](open_tensor_matching_review.md) found a
 concrete obstruction to an attempted stronger zero proof. The
@@ -360,7 +385,7 @@ the full original census has 1,152 attachments. The coefficient of
 \((p\cdot r)/\epsilon\) has the nonzero scalar
 
 \[
-\frac{g^3}{48(16\pi^2)^2}
+-\frac{g^3}{48(16\pi^2)^2}
 \]
 
 times the complete three-pair colour/dotted tensor and the retained
@@ -371,9 +396,45 @@ mixed coefficient. Both momenta are off shell and both original
 output indices stay open.
 The [independent radial review](q2_outer_source_pole_review.md)
 derives the exact Gamma quotient and a nonzero full source-pair
-colour/dotted witness. The \(p^2\) subtraction, finite outer
-amplitude and open classical-partner matching are still separate
-calculations.
+colour/dotted witness. The \(p^2\) subtraction and physical finite
+outer amplitude remain separate calculations.
+
+The [propagator correction record](q2_vector_propagator_correction.md)
+documents the overall sign correction to these two source
+coefficients in the preceding commit. The original vector
+propagator is positive. The scalar radial residue remains \(1/48\);
+the original attachment and Clifford signs give the negative
+ordinary source coefficient and its negative-imaginary counterterm
+variation displayed above.
+
+The [direct original breaking calculation](q2_open_breaking_tensor.md)
+now evaluates all eight source dotted assignments with both final
+hatted spinor rows open. Of 1,440 original graphs per assignment,
+102 can contribute the rank-three/open-rank-two/open-rank-one
+tensor. All 204 retained proper boundaries are treated before
+sewing the outer words. The complete mixed-momentum pole has
+coefficient
+
+\[
++\frac{ig^3(p\cdot r)}{48(16\pi^2)^2\epsilon}
+\]
+
+times the same full colour and spinor bracket as the source
+counterterm variation. The two poles cancel. The equality is
+proved for unreduced colour tensors using antisymmetry and
+dummy-index renaming, for every barred momentum component and
+every open barred output entry. The two retained proper-forest
+sums vanish separately in this mixed coefficient.
+
+The finite massive Taylor coefficient in the same scalar
+normalization is
+\(-13i/288-i\log(m^2/\mu^2)/24\). This is an exact
+infrared-rearranged integral; its auxiliary-mass logarithm
+prevents identifying it with the physical finite source-recovery
+coefficient. That coefficient and current matching remain open.
+The [independent algebra review](q3_q2_open_tensor_review.md)
+checks the open terminal and original proper boundaries, including
+outer identity edges and ownership of hatted-vector metrics.
 
 ## 6. An original three-loop source family
 
@@ -497,11 +558,36 @@ positive field-source term, gives the exact ordered identity
 \end{aligned}
 \]
 
-The auxiliary-antifield component of the completed source requires
-its own ghost/supersymmetry Ward condition, including a possible
-bulk two-antifield vertex. Until that is evaluated, the particular
-field-source result does not fix the full supersymmetry
-\(\bar\phi F\) coefficient.
+The [two-antifield calculation](q1_gauge_matter_auxiliary_completion.md)
+has now evaluated the original triangle with matter-antifield,
+auxiliary-antifield and ghost/vector vertices. Its required source
+counterterm has twice the relative coefficient of the field-source
+term. The three calculated contributions to the \(\bar\phi F\)
+coefficient cancel exactly:
+
+\[
+\begin{aligned}
+&\frac{i\sqrt2g^2}{64\pi^2}\bar\phi_i
+\sum_A(\rho_A^2+\rho_A\rho_A^T)^i{}_jF^j\\
+&+\frac{i\sqrt2g^2}{64\pi^2}\bar\phi_i
+\sum_A(\rho_A^2+\rho_A\rho_A^T)^i{}_jF^j\\
+&-\frac{i\sqrt2g^2}{32\pi^2}\bar\phi_i
+\sum_A(\rho_A^2+\rho_A\rho_A^T)^i{}_jF^j=0 .
+\end{aligned}
+\]
+
+The remaining direct finite bulk combination is tested in
+[the particular normalization calculation](q1_gauge_matter_bulk_normalization.md).
+The calculated kinetic and derivative-antifield subtractions,
+together with zero specified auxiliary kinetic/transformation
+and auxiliary gauge-generator shifts, satisfy both complete
+evaluated bulk Ward channels. Thus the \(g^2\bar\phi F\)
+source coefficient is zero in this tested particular normalization.
+The exact ghost/supersymmetry bulk remainder has relative
+coefficients \(1/2+1/2-1=0\), with its graded signs checked
+by derivatives of the original action. Remaining interacting
+bulk three-/four-point and mixed identities are still required
+before asserting a complete restored action.
 
 ## Reproduction
 
@@ -513,7 +599,8 @@ Independent lanes can run concurrently:
 
     python stage30/run_all.py --check --jobs 2
 
-To additionally regenerate all twelve complete finite-forest ledgers:
+To additionally regenerate all twelve complete finite-forest ledgers
+and all eight complete open-breaking graph ledgers:
 
     python stage30/run_all.py --full --check
 

@@ -161,14 +161,15 @@ s_d\widehat V_M^D
 
 Thus the rigid term in (4) is
 \(-i(s_0^T\widehat C\Gamma_M)_v\lambda_-^{D,v}\).
-The negative overall source counterterm gives the following
+The counterterm is the negative of the prepared ordinary source
+pole. With the corrected original vector-propagator sign, it gives the following
 contribution, with final fields ordered as
 \(\lambda_-^{D,v}(p)\bar\lambda^C_{\dot c,u}(r)\):
 
 \[
 \boxed{
 \begin{aligned}
-&\frac{ig^3(p\cdot r)}{48(16\pi^2)^2\epsilon}
+&-\frac{ig^3(p\cdot r)}{48(16\pi^2)^2\epsilon}
 \sum_{x,y}\Big[
 \epsilon_{\dot a\dot b}\delta_{\dot e\dot c}
 (F_{ADx}F_{Byx}+F_{Ayx}F_{BDx})F_{ECy}\\
@@ -219,6 +220,12 @@ The coloured-partner zero proved here does not replace those terms.
 The required Laurent coefficient and its finite part have not been
 calculated by Stage 29's final constant-state contraction.
 
+They are subsequently treated with the actual open endpoints in
+[q2_open_breaking_tensor.md](q2_open_breaking_tensor.md): the direct
+mixed-momentum simple pole cancels (5), and the finite massive
+Taylor moment is calculated. That rearranged finite moment is not
+identified with the physical massless recovery coefficient.
+
 Independent homogeneous finite source/partner changes remain zero
 in the preceding prescription. This does not set loop-generated
 finite kernels to zero: the finite triangle is kept throughout.
@@ -227,7 +234,7 @@ No physical current-normalization conclusion is drawn.
 ## 5. Reproduction
 
 [q2_open_partner_recovery.py](q2_open_partner_recovery.py) performs
-2,991 exact checks. The certificate is
+2,992 exact checks. The certificate is
 [q2_open_partner_recovery.json.gz](q2_open_partner_recovery.json.gz),
 and the complete original graph and proper-boundary records are
 [q2_open_partner_recovery_graphs.json.gz](q2_open_partner_recovery_graphs.json.gz).

@@ -101,7 +101,10 @@ calculation is a proper subset of this scope.
    have explicit all-word derivative formulas. The completed
    fermion-pair source also has a complete all-word coefficient with
    one Yukawa coupling and two mass factors, including the asymmetric
-   two-antiholomorphic-mass term.
+   two-antiholomorphic-mass term. The five original undifferentiated
+   bilinear inputs containing an auxiliary field are now also evaluated;
+   their internal auxiliary edges and external auxiliary outputs are
+   explicitly distinguished.
 3. The original massless pure-four-Yukawa auxiliary two-point function
    at two loops, its complete proper subtraction, and the specified
    one-loop quadratic restoring insertion.
@@ -112,8 +115,12 @@ calculation is a proper subset of this scope.
    pole or a closed-spinor identity. A complete 1,152-attachment
    ordinary three-gaugino-source calculation gives a nonzero
    properly prepared open mixed-momentum pole with scalar residue
-   \(1/48\); its open classical-partner and current recovery remain
-   distinct.
+   \(1/48\). Its corrected counterterm variation cancels the direct
+   original open action-breaking pole, evaluated in 102 contributing
+   graphs for each of eight dotted assignments. The relevant open
+   coloured partner and antifield contacts are also calculated.
+   The physical finite recovery and current normalization remain open;
+   the finite massive Taylor coefficient is not substituted for them.
 5. An original three-loop ordinary two-gaugino-source family with both
    proper self-energy subtractions, full open spinors and colour, and
    exact finite coefficients. Its repeated-self-energy extension is
@@ -122,8 +129,12 @@ calculation is a proper subset of this scope.
    the stated \(g^2\) and \(g^3\) outputs, together with the full
    eight-bubble bulk auxiliary/fermion Ward kernel. This supplies
    an evaluated finite bulk constraint, including its representation
-   transpose and exact canonical/source freedom; it does not
-   assign the remaining particular joint restoration.
+   transpose and exact canonical/source freedom. The calculated
+   gauge-generator and two-antifield triangles fix a particular
+   field/auxiliary-source restoration. The resulting auxiliary source
+   coefficient vanishes in a particular bulk normalization tested in
+   both computed Ward channels. The remaining interacting bulk
+   identities are not inferred from those checks.
 
 The superpotential formulas isolate coupling coefficients of the
 general theory. The local mass-dependent restoring polynomial is

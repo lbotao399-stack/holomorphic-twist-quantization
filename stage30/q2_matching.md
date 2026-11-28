@@ -481,6 +481,22 @@ sums are new calculated inputs to this matching. They do not remove
 the remaining requirements in (15), do not choose a physical current
 normalization, and do not establish \(Q_2=0\).
 
+The subsequent [open-source calculation](q2_outer_source_pole.md),
+[partner and counterterm variation](q2_open_partner_recovery.md),
+[lower-antifield contacts](q2_open_antifield_contacts.md), and
+[direct action-breaking calculation](q2_open_breaking_tensor.md)
+now evaluate the rank-three/open-rank-two/open-rank-one
+mixed-momentum pole with both final hatted indices free. The direct
+\(+i/(48\epsilon)\) and counterterm \(-i/(48\epsilon)\)
+coefficients cancel, multiplying the same complete colour tensor.
+The vector-propagator sign in the earlier ordinary-source packet
+is corrected explicitly in
+[the correction record](q2_vector_propagator_correction.md).
+These new open results do not rely on the final constant-state
+contractions of the older ledgers. Their physical finite recovery
+remains uncomputed: the exact massive Taylor finite coefficient
+retains an auxiliary infrared-mass logarithm.
+
 ```bash
 python stage30/q2_bulk_matching.py --check
 python stage30/q2_pair_rigid_poles.py --check
