@@ -18,6 +18,7 @@ This revision updates the English notes, scripts and LaTeX source. The compiled 
 | Whole-path one-loop comparison and full raw component witnesses | [stage23/standard-gauge-q1-path.md](stage23/standard-gauge-q1-path.md) |
 | $Q_1$ on all letter pairs from the original action, both gauges: two-site density, closed traces, gauge-change primitive, renormalization degree and change (report) | [stage24/report/q1_report.pdf](stage24/report/q1_report.pdf), [stage24/README.md](stage24/README.md) |
 | Composite operators in DR–BMHV: definition of $\delta\mathcal O$ and $s_1$ by the action principle, $s_1(f_{++}\bar\lambda)$ and $s_1(f_{++}f_{++})$, equality with the heat-kernel density on 11 pairs (drop-in subsection for the article) | [stage25/README.md](stage25/README.md), [stage25/report/dr_composite_standalone.pdf](stage25/report/dr_composite_standalone.pdf) |
+| BMHV DR for every derivative pattern ($e^{\theta\cdot\nabla}$; Feynman parameters are the fan-cell coordinates, DR density = heat-kernel density pointwise), all orders in $g$ for the two-letter class, and the adjoint chiral multiplet in Majorana form (all pairs, orders $g^2$, $g\bar y$) | [stage26/README.md](stage26/README.md), [stage26/report/dr_allorders.tex](stage26/report/dr_allorders.tex) |
 | Score of the repository against the final goal (rubric, current value, largest gains) | [SCORE.md](SCORE.md) |
 | Previously compiled monograph | [monograph/main.pdf](monograph/main.pdf); the root [Proof of Holomorphic Twist.pdf](Proof%20of%20Holomorphic%20Twist.pdf) is the same Stage 22 PDF |
 | Explicit split propagator and component Wick rules | [stage22/split-wick-rules.tex](stage22/split-wick-rules.tex), included in Chapter 4 |
@@ -25,7 +26,7 @@ This revision updates the English notes, scripts and LaTeX source. The compiled 
 | Source, quantum-exactness and formal-moduli repairs | [stage22/quantum-comparison-repairs.tex](stage22/quantum-comparison-repairs.tex) |
 | Certificate scope and remaining identifications | [stage22/graph-comparison-status.tex](stage22/graph-comparison-status.tex) |
 | Earlier modular paper and first write-up | `paper/`, `article/`; these remain historical versions |
-| Derivations and machine checks | `stage1/` through `stage25/`; see [Layout](#layout) |
+| Derivations and machine checks | `stage1/` through `stage26/`; see [Layout](#layout) |
 | Component one-loop diagrams | `stage20/feynarts/`, `stage20/q1-diagrams.html` |
 | Three adjoint chiral multiplets | [stage21/The N=4 engine.md](stage21/The%20N%3D4%20engine.md) |
 | N=4 SYM with all 62 superconformal ghosts at one loop: $Q_1,S_1,K_1,D_1$, their relations, the inner product $Q^\dagger=S$ | [`n4/`](n4/README.md): definitions, verified results, the gauge fixing and the exact engine carried over from the earlier programme, and new work on $Q^\dagger=S$ |
@@ -120,6 +121,7 @@ The revised monograph distinguishes symbolic polynomial identities from exact ev
 | `stage23/` | `README.md`, constructive physical calculation theorem, localized current identity, original-action Konishi coefficient | `manuscript_cubic.py`, `manuscript_konishi.py`, `standard_gauge_q1_path.py`, `check_ward_algebra.py` |
 | `stage24/` | `README.md` (plan and step 1), `report/q1_report.pdf`: $Q_1$ on all pairs from the manuscript action in the standard and split gauge, two-site densities, closed traces, $s_1^{G_0}-s_1^{\rm split}=Q_{\rm lin}U_1$ | `q1_pairs.py`, `q1_density.py`, `run_all.py`, `run_density.py`, `q1_formula.py`, `q1_transport.py`, `q1_density_analyze.py`, `q1_tables.py` |
 | `stage25/` | `README.md`, `report/dr_composite.tex` (drop-in for §2.2 of the article), `report/dr_composite_standalone.pdf`: BMHV DR, $\delta\mathcal O$, $s_1\mathcal O=\mathrm{LIM}\{[E_{\mathcal O}]\cdot\Gamma+[\Delta_0\otimes\mathcal O]\cdot\Gamma\}+\dots$, classes equal to the heat kernel | `bmhv.py` (engine), `model.py`, `run_s1.py`, `run_ct.py`, `letter_check.py`, `summary.py`, `test_*.py` |
+| `stage26/` | `README.md`, `report/dr_allorders.tex` (drop-in after §2.3 of the article), `report/argument_map.pdf`: $e^{\theta\cdot\nabla}$ generating function, Feynman form on $R_1$, adjoint chiral multiplet, symbolic $\Delta=s_dS_d$; `twoloop/` for $Q_2$ | `fp.py` (Feynman-parameter engine), `dmodel.py`, `mmodel.py`, `mring.py`, `run_fp.py`, `run_mfp.py`, `density.py`, `dcompare.py`, `mcompare.py`, `exact.py` |
 | `paper/` | earlier `main.pdf` (source `main.tex`, `sec1.tex`–`sec10.tex`, `appendix.tex`, `biblio.tex`) | |
 | `article/` | previous version: `main.pdf` (source `main.tex`, `s1.tex`–`s9.tex`) | |
 

@@ -1,6 +1,6 @@
 # Score of this repository
 
-**Current score: 65 / 100** (2026-11-27, after Stage 25).
+**Current score: 69 / 100** (2026-11-28, after Stage 26).
 
 ## What 100 means
 
@@ -40,13 +40,13 @@
 | B3 Coupling matching (marginal deformation complex, flavour action) | 4 | 3 | stage22/23 | Higher coefficients under the full formal flavour action are not settled in general. |
 | B4 All-source cancellation with an explicit contractible remainder at every order | 5 | 1 | stage23 (through three loops) | There is no unrestricted all-source theorem, and the remainder is not determined at all orders. |
 
-## C. $Q_1$ from the original theory — 14 / 15
+## C. $Q_1$ from the original theory — 15 / 15
 
 | item | weight | score | evidence | missing |
 |---|---|---|---|---|
 | C1 All letter pairs (gauge and matter), manuscript action, two-site densities and closed traces | 5 | 5 | [stage24](stage24/README.md), `report/q1_report.pdf` | — |
 | C2 Standard gauge and the gauge path; $s_1^{G_0}-s_1^{\rm split}=Q_{\rm lin}U_1$ | 3 | 3 | stage24, stage19, stage23 path proof | — |
-| C3 Covariant completion at all orders in $g$ | 3 | 2 | stage24 §2d–2e: $g^2$ and $g^3$ direct; split-connection proposition | The standard-gauge $g[V_+,\cdot]$ terms are representative data; there is no all-order proof there. |
+| C3 Covariant completion at all orders in $g$ | 3 | 3 | stage24 §2d–2e ($g^2$, $g^3$ direct); [stage26](stage26/README.md) Prop. `prop:bmhv-covariant`: the two-letter class at every order in $g$ is the $\partial_+\to\nabla_+$ completion of the $g^2$ density (BRST exact for real representations, two-letter words fixed by their two-field part) | — |
 | C4 Renormalization freedom: fixed part (two-site density) versus choices | 4 | 4 | stage24 §2b; [stage25](stage25/README.md) refinement (letter-lowering counterterms are EOM-type) | — |
 
 ## D. All $Q_n$ from the original theory — 13 / 15
@@ -58,14 +58,14 @@
 | D3 Split-to-twisted step for all $n$, with every hypothesis an identity of the action | 4 | 3 | stage24 `split_facts.json` | Contact-line loops longer than three vertices are proved only structurally. |
 | D4 Standard gauge beyond one loop | 3 | 2 | stage24: two-loop fan in $\Pi G_0\Pi$ | The $s_0$-exact part of $s_2^{\rm std}$ needs $u_2$ and the two-loop path graphs. |
 
-## E. Composite operators in a second scheme — 5 / 10
+## E. Composite operators in a second scheme — 7.5 / 10
 
 | item | weight | score | evidence | missing |
 |---|---|---|---|---|
 | E1 $\delta\mathcal O$ and $s_1$ defined in DR–BMHV by the action principle; pole-level matching; finite mismatch $=s_1$ | 3 | 3 | stage25, `report/dr_composite.tex` (Def., Thm.) | — |
-| E2 Explicit DR values equal the heat-kernel density | 3 | 2 | stage25 `letter_check.json`: 11 pure-SYM pairs, DR/HK $=1$ | The matter pairs. |
-| E3 Matter sector in DR ($\bar\phi\hat\psi_+$, superpotential) | 2 | 0 | — | Chiral multiplet in `stage25/model.py`. |
-| E4 Beyond one loop / antifield part / $g^3$ in DR | 2 | 0 | — | — |
+| E2 Explicit DR values equal the heat-kernel density | 3 | 3 | stage25 `letter_check.json`; stage26: pointwise density on $R_1$ for every derivative pattern (`density.json`), ghost letters to order 6, all matter pairs exactly (`mcompare.json`) | — |
+| E3 Matter sector in DR ($\bar\phi\hat\psi_+$, superpotential) | 2 | 1.5 | stage26: adjoint chiral multiplet in Majorana form, $\bar W=\frac{\bar y}{3}\mathrm{tr}\bar\phi^3$, orders $g^2$ and $g\bar y$, all pairs and patterns | A complex (chiral) representation: $\Delta_{\rm BRST}\propto t_A$ and the BRST-restoring counterterms. |
+| E4 Beyond one loop / antifield part / $g^3$ in DR | 2 | 0.5 | stage26: all orders in $g$ for the two-letter class | Two loops ($Q_2$ in DR): `stage26/twoloop/`. |
 
 ## F. Generality — 4 / 10
 
@@ -96,19 +96,19 @@
 |---|---|---|
 | A Existence | 12 | 9 |
 | B Comparison theorem | 20 | 13 |
-| C $Q_1$, original theory | 15 | 14 |
+| C $Q_1$, original theory | 15 | 15 |
 | D All $Q_n$, original theory | 15 | 13 |
-| E Second scheme | 10 | 5 |
+| E Second scheme | 10 | 7.5 |
 | F Generality | 10 | 4 |
 | G Write-up and use | 13 | 2.5 |
 | H Reproducibility | 5 | 4.5 |
-| **total** | **100** | **65** |
+| **total** | **100** | **69** |
 
-**History.** Stage 25 added E1 and E2 (5 points), and its EOM refinement completes the evidence for C4.
+**History.** Stage 25 added E1 and E2 (5 points), and its EOM refinement completes the evidence for C4. Stage 26 added C3 (+1), E2 (+1), E3 (+1.5) and E4 (+0.5): every derivative pattern, all orders in $g$ for the two-letter class, and the adjoint chiral multiplet in DR.
 
 **Largest gains available.**
 1. G1: merge Stages 24–25 into the monograph and rebuild the PDFs (+3.5).
 2. B4 and B1: an all-source cancellation theorem, and removal of the relative-BRST assumption (up to +6).
-3. E2–E3: the matter sector in the DR engine (+3).
+3. E3–E4: a chiral representation in DR, and $Q_2$ at two loops in DR (+2).
 4. F1: rerun the $W\neq0$ charge argument in the manuscript normalization (+2).
 5. G3: post the preprint (+4).
