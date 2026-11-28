@@ -1,5 +1,7 @@
 # Arbitrary derivative words in the general-matter BMHV triangles
 
+**Subsequent result.** The [completed arbitrary-word source/partner proof](chiral_derivative_higher_density.md) now supplies the ordinary matching and finite-source normalization required to identify this triangle kernel for the stated two-gaugino coefficient. This file retains its original triangle-only scope.
+
 ## Calculated result and its boundary
 
 The original supersymmetry-breaking and ordinary-gauge-breaking triangles

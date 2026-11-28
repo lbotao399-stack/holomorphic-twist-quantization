@@ -18,70 +18,75 @@ data without replacing the complete Ward sum by an isolated graph.
 
 | Requested calculation | New evaluated result | Remaining identification |
 | --- | --- | --- |
-| General \(\mathcal N=1\), derivative-dependent \(Q_1\) | Complete leading \(g^2\) one-antiscalar-derivative source coefficient into two barred gauginos, including the ordinary source and classical partner; arbitrary total derivatives in the translated prescription; exact original triangle kernel for every finite ordered derivative distribution | Matching for independently distributed higher derivative words, other output channels, higher coupling degrees, and full joint physical-current identification |
+| General \(\mathcal N=1\), derivative-dependent \(Q_1\) | Complete leading \(g^2\) two-antichiral-gaugino coefficient of the gauge-singlet completed matter source for every independently distributed ordered derivative word; full ordinary source/partner and finite hatted matching; explicit factorial formula | Other output channels and coupling monomials, higher coupling degrees, and joint physical-current identification |
 | General \(\mathcal N=1\), two-loop source renormalization | Complete ordinary one-loop \(g^2\) barred-gaugino-pair to two-gaugino source pole, with the two output hatted spinors open; all sixteen original contractions | Rigid-degree-one source blocks, finite source/partner normalization, other matter outputs |
-| Remaining pure-SYM two-loop higher-rank channels | Complete raw rank-three cancellation in the mass-independent cubic local Taylor coefficient of the field-strength/two-gaugino source, separately in both families and before scalar integration; exact integration and both proper subtractions of the original nonexceptional-momentum witness | Complete proper-forest sum, other tensor invariants and source outputs, prescribed state continuation, and finite restoring/current matching |
+| Remaining pure-SYM two-loop cubic sources | Complete raw and strict-pole-prepared local zeros for the field-strength/two-gaugino and three-gaugino sources; every dotted assignment, original colour and spinor entry; exhaustive remaining-rank chirality proof | Finite restoring insertions, source/partner matching, matter contributions, added derivative words, higher coupling degrees, and physical-current identification |
 | Three-loop and all-loop dimensional forests | Exact Gamma-function formula and proper-forest recursion for a specified nested scalar family carrying a passive open tensor; complete three-loop finite coefficient and same-chain evanescent sewings | This is a reusable integral family, not a complete original-theory \(Q_3\) amplitude |
 
-## 1. Matter derivatives
+## 1. Arbitrarily distributed matter derivatives
 
-[The derivative calculation](chiral_derivative.md) gives the source
-antiscalar and matter-fermion momenta on a common simplex as
+[The completed all-word proof](chiral_derivative_higher_density.md)
+recovers the pure-\(g^2\), two-antichiral-gaugino coefficient of
+
+\[
+\left(D_{+\dot a_1}\cdots D_{+\dot a_r}\bar\phi_i\right)
+\left[D_{+\dot b_1}\cdots D_{+\dot b_s}
+(\psi_+^i+i\sqrt2\bar F^{\ddagger i})\right]
+\]
+
+for every pair of finite ordered words. The normal products use minimal
+poles, the calculated ordinary-gauge restoring source, zero independent
+homogeneous finite source/partner terms, and translation-compatible
+normalization. The differentiated classical partner is nonzero and is
+included.
+
+Every original anomaly triangle carries the two affine source momenta
 
 \[
 x_0p+(x_0+x_1)q,
-\qquad
-(x_1+x_2)p+x_2q,
+\qquad (x_1+x_2)p+x_2q,
 \qquad x_0+x_1+x_2=1.
 \]
 
-Every ordered derivative contributes its original momentum factor. The
-exact moments are
+The note gives both the full amputated coefficient and a completely
+evaluated subset/binomial/factorial formula for the local density. Every
+simplex moment is exactly
 
 \[
 \int x_0^a x_1^b x_2^c\,dx_1dx_2
 =\frac{a!b!c!}{(a+b+c+2)!}.
 \]
 
-In particular one derivative on the two respective source factors gives
-\(i(p+2q)_{+\dot a}/3\) and \(i(2p+q)_{+\dot a}/3\).
-With one derivative on each factor, the four ordered momentum coefficients
-are \(-1/6,-1/12,-5/12,-1/6\). Matrix ordering is kept correlated
-with the momentum exchange of the two external gauginos.
+The previously missing ordinary Ward calculation is now complete.
+The full fermion and scalar triangle variations cancel pointwise on
+both original Feynman triangles, with their separate nonzero tensors
+retained. A numerator-degree and null-pairing proof covers every source
+word; the potentially dangerous degree-two angular coefficient vanishes
+before multiplication by the shifted denominator, including its hatted
+part. Every actual connection position matches its full nonlocal partner
+by exact beta/gamma moments. The ordinary finite hatted source residue
+cancels the transpose-colour part of the computed restoring source.
+The antifield and remaining hatted-source possibilities are checked.
 
-The gauge-restoring source cancels the transpose-dependent Majorana
-colour word. This is an exact original-graph result at every finite
-derivative degree. The original classical partner also contains
-\([Q_-,D_{+\dot a}]\), and its ordinary insertion is nonzero.
-
-[The separate ordinary source/partner calculation](chiral_derivative_matching.md)
-now completes one nontrivial derivative placement. In the original
-minimal-pole prescription with the calculated gauge restoration and zero
-independent homogeneous finite source/partner terms,
+For example, the recovered one-derivative result is
 
 \[
-\boxed{
 s_1\!\left[(D_{+\dot a}\bar\phi_i)
 (\psi_+^i+i\sqrt2\bar F^{\ddagger i})\right]
 \Big|_{g^2,\,\bar\lambda\bar\lambda}
 =\frac{i\sqrt2g^2}{32\pi^2}
 \operatorname{tr}_{\mathcal R}(t_A t_B)
 \partial_{+\dot a}
-\bigl(\bar\lambda^A_{\dot c}\bar\lambda^{B\dot c}\bigr).}
+\bigl(\bar\lambda^A_{\dot c}\bar\lambda^{B\dot c}\bigr).
 \]
 
-The ordinary source pole is
-\(-\sqrt2g^2\operatorname{tr}(\rho_A\rho_B)
-\mathfrak f_{\mathrm{lin}}^A\bar\lambda^B_{\dot a}/(16\pi^2\epsilon)\).
-Its supersymmetry variation matches the independently calculated partner
-pole. The full nonlocal partner bubble and the finite hatted ordinary
-source residue are retained. The relevant hatted-vector and antifield
-source possibilities are checked in this output block.
-
-The other first-derivative placement and arbitrary total derivatives
-follow in the explicitly translation-compatible source normalization.
-Higher independently distributed derivative words still need their
-source/partner matching; their exact triangle kernel alone is not enough.
+[The explicit two-derivative calculation](chiral_derivative_higher.md)
+retains all three derivative placements, their full ordinary source
+poles, the nonlocal partners and their finite regulator corrections.
+[The original triangle packet](chiral_derivative.md) and
+[one-derivative source matching](chiral_derivative_matching.md) remain
+independent checks. The all-word proof uses no reduced-field amplitude,
+field equation, fixed external polarization, or heat-kernel coefficient.
 
 ## 2. The ordinary source pole needed by two-loop graphs
 
@@ -109,31 +114,55 @@ chiral matter: the additional matter vertices cannot provide its required
 four action-vertex gaugino endpoints. This is not a statement that all
 other source outputs are independent of matter or superpotential couplings.
 
-## 3. The complete raw rank-three local coefficient
+## 3. The two remaining original cubic-source local terms
 
-[The complete original-family calculation](high_rank_sum.md) sums all
-5,832 original Wick contractions for the source
-\(\mathfrak f^A\bar\lambda^B_{\dot b}\bar\lambda^E_{\dot e}\)
-and the gaugino/vector output at \(g^3\). The coefficient of the retained
-rank-three state invariant is exactly zero, separately in the evanescent
-source and action-breaking families, for all four dotted assignments.
+The new proper-forest calculations and exhaustive original chirality
+censuses now cover both sources:
 
-This calculation retains the mass-independent, total-momentum-degree-three
-local Taylor coefficient with arbitrary barred external momenta. Its
-94 capable propagator branches include the entire length-five Clifford
-words and their rank-three terms. The complete graph records contain
-3,136, 7,552, 7,552 and 3,136 nonzero scalar entries, respectively.
+| Original source and output | Local momentum degree | Wick contractions per dotted assignment | Dotted assignments | Raw sum | Each strict proper-forest sum |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| \(\mathfrak f^A\bar\lambda^B\bar\lambda^E\to\Lambda^C,V^D\) | 3 | 5,832 | 4 | 0 | 0 |
+| \(\bar\lambda^A\bar\lambda^B\bar\lambda^E\to\Lambda^C,\Lambda^D\) | 2 | 11,520 | 8 | 0 | 0 |
 
-The stronger calculation keeps every scalar moment unevaluated and every
-explicit \(d-4\) power formal. The 2,240, 6,976, 6,976 and 2,240 nonzero
-individual graph-moment tensors cancel in 280, 656, 656 and 280 exact
-moment slots. Both raw families are summed independently. Compressed
-full graph audits and full pre-integration moment ledgers are delivered,
-with independent entrywise reaggregation.
+Both are mass-independent local Taylor coefficients at \(g^3\), in the
+original pure gauge-multiplet vertex pool. Every original colour and
+spinor entry and all eight independent barred external momentum
+components remain. The first source's evanescent-source and
+original-action-breaking families cancel separately. The second has no
+direct source defect.
 
-This zero does not include proper source forests or other Taylor degrees.
-The eight rank-four-capable branches are outside this selected invariant.
-It does not determine the fully restored \(Q_2\).
+For the first source, the [raw calculation](high_rank_sum.md) retains all
+94 rank-three-capable branches in 51 graphs; the
+[strict open-tensor forest calculation](high_rank_forests.md) keeps both
+overlapping proper cycles. Their cancellation holds before the outer
+scalar integration in all four dotted assignments. The independent
+[complete chirality census](high_rank_four.md) accounts for all 9,340
+original branches and proves that the eight rank-four-capable branches
+have zero original barred tensors, so no uncomputed scalar or rank-four
+coefficient remains.
+
+For the [three-gaugino source](high_rank_gaugino.md), the corresponding
+calculation retains 432 capacity branches in 216 graphs, including the
+additional complete word pattern \((2,3,3)\). Its third even chain has
+nonzero individual scalar and dimension-dependent terms, which cancel
+only after the complete sums. The independent
+[23,040-branch census](high_rank_gaugino_census.md) covers all surviving
+terminal tensors and checks all 48 rank-four branches at all eight
+source dotted assignments.
+
+Every source counterterm is calculated in the open tensor algebra before
+outer sewing. The original path audits include identity edges and
+hatted-vector ownership. The omitted proper cycles have explicitly
+verified scaleless original cographs. All complementary auxiliary-mass
+powers with total zero remain in the forest sum. Formal state tensors
+and outer dimension powers are retained until cancellation; no
+continuation value is assigned to the rank-three state invariant.
+
+These zeros include every raw original branch and its strict proper
+pole subtractions in the stated local terms. Finite symmetry-restoring
+insertions and the remaining source/partner identity still have to be
+combined before identifying a complete \(Q_2\) coefficient. Chiral-matter
+vertices and higher coupling degrees are separate calculations.
 
 ## 4. An original two-loop graph, including its proper forests
 
@@ -194,37 +223,40 @@ tensor and its sewing partner sit relative to every proper subgraph.
 python stage29/run_all.py --check
 ```
 
-The runner evaluates the five analytic calculation lanes in fresh
-interpreters and compares their complete output with the recorded
-certificates. It also verifies deterministic raw-audit packaging,
-independently reaggregates all four raw graph sums, checks the momentum
-routing against direct original graphs, and independently reaggregates
-all four pre-integration moment ledgers. It imports original Python rules
-from the existing branch and needs no old amplitude JSON checkpoint.
-Individual lanes can be selected with `--lane`.
+The default runner regenerates the analytic and all-word source
+certificates, independent density/formula reviews, the complete
+chirality and boundary censuses, and the independent original-graph and
+moment-ledger checks for both cubic sources. Each lane runs in a fresh
+interpreter. It imports original Python graph rules and needs no old
+amplitude JSON checkpoint. Individual lanes can be selected with
+`--lane`.
 
-To additionally regenerate all four full raw polynomial audits and all
-four full moment ledgers before their byte comparisons, run:
+To additionally regenerate all full polynomial graph audits and moment
+ledgers before their compressed-byte comparisons, run:
 
 ```bash
 python stage29/run_all.py --full --check
 ```
 
-These eight additional graph-replay lanes take longer than certificate
-and independent-audit verification. The mixed dotted assignment also
-has a fresh complete polynomial byte replay recorded in the review.
+These additional graph-replay lanes take longer. Fresh complete mixed-
+dotted byte replays have also passed for the raw field-strength source,
+its strict forests, and the three-gaugino source.
 
-The independent reviews are
-[matter derivatives and source matching](chiral_derivative_review.md),
-[ordinary source](source_pole_review.md),
-[its higher-rank sewing](high_rank_review.md), and
-[nested forests](nested_forests_review.md), together with the separate
-[raw-family reaggregation](high_rank_sum_review.md) and
-[routing and moment-ledger review](high_rank_sum_embedding_review.md).
-They are explicitly attributed
-internal AI reviews. They are not external peer review. The calculations
-retain their separate scopes; a passing finite certificate is not used
-to declare an uncomputed graph family complete.
+The independent reviews include
+[the original matter calculation](chiral_derivative_review.md),
+[two-derivative formulas](chiral_derivative_higher_review.md),
+[the arbitrary-word density proof](chiral_derivative_higher_density_review.md),
+[the ordinary source pole](source_pole_review.md),
+[its higher-rank sewing](high_rank_review.md),
+[raw graph reaggregation](high_rank_sum_review.md),
+[raw routing and moment ledgers](high_rank_sum_embedding_review.md),
+[strict source forests](high_rank_forests_review.md),
+[the three-gaugino extension](high_rank_gaugino_review.md),
+[its exhaustive census](high_rank_gaugino_census_review.md), and
+[nested forests](nested_forests_review.md).
+They are explicitly attributed internal AI reviews, not external peer
+review. A finite check count is not substituted for an all-word or
+all-graph proof; each proof states its completeness argument and scope.
 
 The integration preserves both branches' original score assessments and
 rubric without assigning new grades; [the score index](../SCORE.md) links

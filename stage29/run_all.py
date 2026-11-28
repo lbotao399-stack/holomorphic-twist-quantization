@@ -18,12 +18,27 @@ LANES={
     "rank-three-packaging":("high_rank_sum_package.py",),
     "rank-three-graph-review":("high_rank_sum_review.py",),
     "rank-three-moment-review":("high_rank_sum_moments_audit.py",),
+    "chiral-higher-matching":("chiral_derivative_higher.py",),
+    "chiral-higher-formula-review":("chiral_derivative_higher_review.py",),
+    "chiral-all-word-density":("chiral_derivative_higher_density.py",),
+    "chiral-all-word-review":("chiral_derivative_higher_density_review.py",),
+    "strict-forest-boundaries":("high_rank_forests_boundary.py",),
+    "strict-forest-checks":("high_rank_forests_checks.py",),
+    "strict-forest-review":("high_rank_forests_review.py",),
+    "rank-four-chirality":("high_rank_four.py",),
+    "three-gaugino-boundaries":("high_rank_gaugino.py","--boundary"),
+    "three-gaugino-forests":("high_rank_gaugino_checks.py",),
+    "three-gaugino-chirality":("high_rank_gaugino_census.py",),
 }
 FULL_LANES={
     **{f"rank-three-polynomial-{dots}":("high_rank_sum.py","--polynomial","--dots",dots)
        for dots in ("000","001","010","011")},
     **{f"rank-three-moments-{dots}":("high_rank_sum_moments.py","--dots",dots)
        for dots in ("000","001","010","011")},
+    **{f"strict-forest-polynomial-{dots}":("high_rank_forests.py","--polynomial","--dots",dots)
+       for dots in ("000","001","010","011")},
+    **{f"three-gaugino-polynomial-{dots}":("high_rank_gaugino.py","--dots",dots)
+       for dots in ("000","001","010","011","100","101","110","111")},
 }
 
 

@@ -1,5 +1,7 @@
 # The summed rank-three coefficient of the raw cubic local source term
 
+**Subsequent result.** The [subsequent strict proper-forest sum](high_rank_forests.md) and [complete remaining-rank audit](high_rank_four.md) now close the original cubic local coefficient with strict pole preparation. This file preserves the raw calculation and its original scope; finite restoring source/partner matching remains separate.
+
 For the original source
 \(\mathfrak f^A\bar\lambda^B_{\dot b}\bar\lambda^E_{\dot e}\),
 the complete mass-independent cubic local Taylor coefficient multiplying

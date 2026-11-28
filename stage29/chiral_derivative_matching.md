@@ -1,5 +1,7 @@
 # One antiscalar derivative: the ordinary source and classical partner
 
+**Subsequent result.** The [subsequent arbitrary-word calculation](chiral_derivative_higher_density.md) now closes the independently distributed higher-derivative matching for the same pure-g-squared, two-gaugino source coefficient. The calculation below remains the independent one-derivative proof.
+
 This calculation supplements the arbitrary-word triangle result in
 [chiral_derivative.md](chiral_derivative.md). It evaluates the ordinary
 source pole and the nonzero derivative-connection partner at coupling
