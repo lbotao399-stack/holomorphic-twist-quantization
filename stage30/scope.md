@@ -93,9 +93,12 @@ calculation is a proper subset of this scope.
    original hatted momentum, Majorana reversals, noncommuting mass and
    flavour tensors, and auxiliary fields are retained. The vacuum
    constant is a separate normalization.
-2. Complete one-loop local gaugeless Ward coefficients for the open
-   completed matter bilinears, including arbitrary renormalizable
-   superpotential masses and linear terms. The ordinary nonlocal
+2. Complete one-loop local gaugeless Ward coefficients without external
+   hatted tensors for all fifteen undifferentiated bilinear input types on the five stated original
+   matter generators, including every allowed barred-derivative
+   output and arbitrary renormalizable superpotential masses and
+   linear terms. This is not closure of the larger original BV output
+   algebra. The ordinary nonlocal
    auxiliary companions and every continued hatted source pole are
    retained. Selected pure-Yukawa, mixed-Yukawa and mass-linear outputs
    have explicit all-word derivative formulas. The completed
@@ -104,7 +107,12 @@ calculation is a proper subset of this scope.
    two-antiholomorphic-mass term. The five original undifferentiated
    bilinear inputs containing an auxiliary field are now also evaluated;
    their internal auxiliary edges and external auxiliary outputs are
-   explicitly distinguished.
+   explicitly distinguished. The remaining four bilinears include
+   eight scalar/mass words, twelve mixed-fermion words, and nonzero
+   Laplacians. The one-Yukawa, zero-mass scalar Laplacian coefficient
+   has a complete arbitrary-word Gamma-function formula. A constant
+   mass-cubed contact is recorded in the specified source convention;
+   it is not identified with a normalization-independent charge.
 3. The original massless pure-four-Yukawa auxiliary two-point function
    at two loops, its complete proper subtraction, and the specified
    one-loop quadratic restoring insertion.

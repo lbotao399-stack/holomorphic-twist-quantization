@@ -13,7 +13,7 @@ factors and the full original local-source complex. The
 [scope note](scope.md) records the quantum consistency condition and
 the parts beyond the previous massless semisimple calculation.
 
-## 1. Complete gaugeless local map on the completed matter bilinears
+## 1. Complete gaugeless local bilinear input table
 
 For arbitrary linear, quadratic and cubic superpotential couplings,
 the [complete output census](chiral_source_scope.md) closes the
@@ -149,6 +149,61 @@ nonzero ordinary poles. Their complete poles, the original
 effective-action/partner cancellation with \(F^j\) external, and
 the remaining hatted kernels are explicitly retained.
 
+The [four remaining source inputs](chiral_remaining_pairs.md) are
+now also calculated, including every allowed barred derivative
+output. Together the packets complete the local coefficients without
+external hatted tensors for all fifteen undifferentiated bilinear
+input types built from
+
+\[
+\bar\phi_i,\qquad \phi^i,\qquad \psi_-^i,\qquad
+\psi_+^i+i\sqrt2\bar F^{\ddagger i},\qquad F^i.
+\]
+
+This is a bilinear input table. The original output algebra is
+larger; for example, the completed-fermion pair outputs
+\(\psi_+\) alone. No full original BV closure is inferred.
+
+The six zero local input types are
+
+\[
+\begin{aligned}
+s_1(\bar\phi_i\bar\phi_j)&=s_1(\phi^i\phi^j)
+=s_1(\phi^i\psi_-^j)\\
+&=s_1(\psi_-^i\psi_-^j)
+=s_1(F^i\bar\phi_j)=s_1(F^iF^j)=0.
+\end{aligned}
+\]
+
+The two newly nonzero inputs are
+\(\phi^i(\psi_+^j+i\sqrt2\bar F^{\ddagger j})\) and
+\(\psi_-^i(\psi_+^j+i\sqrt2\bar F^{\ddagger j})\).
+Their complete scalar/mass polynomials have eight and twelve
+ordered flavour coefficients, respectively. Every original
+mass-plus-scalar factor is expanded in the source note. Their
+one-Yukawa derivative outputs are
+
+\[
+\begin{aligned}
+&-\frac{i\sqrt2}{96\pi^2}
+\left(y_{ijk}\bar\partial^2\phi^k
++\bar y^{ijk}\bar\partial^2\bar\phi_k\right),\\
+&+\frac{i\sqrt2}{96\pi^2}
+y_{ijk}\bar\partial^2\psi_-^k.
+\end{aligned}
+\]
+
+The [independent original bubble calculation](q3_chiral_pair_derivative.md)
+derives the first line by both ordinary source recovery and the
+action-breaking insertion, retaining their different hatted poles.
+The [independent ordered-word review](chiral_remaining_pairs_review.md)
+proves the polynomial and off-shell nilpotence identities in the
+free associative algebra. Its radial negative control distinguishes
+a finite angular residue from a full ordinary covariance. The
+constant mass-cubed contact is stated in the fixed source
+prescription and is not a normalization-independent physical
+charge coefficient.
+
 ## 2. Arbitrary ordered derivative words
 
 The [pure-Yukawa all-word proof](chiral_derivative_yukawa.md) and
@@ -225,6 +280,30 @@ calculations, with 704 oriented graphs in each, independently reproduce
 the formula. The [independent review](chiral_completed_pair_derivatives_review.md)
 checks source exchange, translation and off-shell nilpotence for
 arbitrary \(r,s\).
+
+The [one-Yukawa Laplacian extension](chiral_derivative_laplacian.md)
+now supplies every ordered derivative word for the new scalar
+source channel at zero mass degree. For lengths \(r,s\), its
+finite local coefficient is
+
+\[
+\begin{aligned}
+&-\frac{i\sqrt2(r+1)!(s+1)!}{16\pi^2(r+s+3)!}
+\left(\prod_{u=1}^{r}\partial_{+\dot a_u}\right)
+\left(\prod_{v=1}^{s}\partial_{+\dot b_v}\right)\\
+&\qquad\times
+\left[y_{ijk}\bar\partial^2\phi^k
++\bar y^{ijk}\bar\partial^2\bar\phi_k\right].
+\end{aligned}
+\]
+
+The proof cancels the original antisymmetric ordinary Ward
+numerators pointwise before the derivative words are integrated.
+The exact all-epsilon kernels, different hatted poles and full
+finite hatted logarithmic terms are explicit. Independent
+parameter/logarithm integrations check all 91 word-length pairs
+through \(r+s=12\); the arbitrary-word conclusion follows from
+the exact Gaussian proof.
 
 ## 3. Complete one-loop pure-superpotential local bulk restoration
 
@@ -435,6 +514,31 @@ coefficient. That coefficient and current matching remain open.
 The [independent algebra review](q3_q2_open_tensor_review.md)
 checks the open terminal and original proper boundaries, including
 outer identity edges and ownership of hatted-vector metrics.
+
+The [independent massless outer integration](q3_q2_outer_integral.md)
+also evaluates the specified convergent mixed numerator at the
+nonexceptional configuration
+\(p^2=r^2=(p+r)^2>0\), with external hatted momenta zero and
+both hatted output indices still open. Before the original
+kernel's overall minus sign, its scalar pole and finite coefficient
+are given below. The dilogarithm \(\operatorname{Li}_2(z)\)
+is the analytic continuation of \(\sum_{n=1}^{\infty}z^n/n^2\).
+
+\[
+\frac1{48\epsilon}+\frac{31}{288}
+-\frac{\operatorname{Im}\operatorname{Li}_2(e^{i\pi/3})}{9\sqrt3}
+-\frac1{24}\log\frac{p^2}{\mu^2}.
+\]
+
+This is a specified momentum subintegral. It is not substituted
+for the full continued source kernel or the physical charge.
+The independent [original cograph audit](q3_q2_source_cograph.md)
+derives the overlapping pair-source counterterm's positive
+\(1/2\) coefficient with the complete colour bracket. Its
+matrix calculation retains
+\(p^2\hat\gamma_M-\hat p_M\slashed p\) before assigning
+external momenta; 157,760 original open entries check its
+Majorana and dotted charge-conjugation signs.
 
 ## 6. An original three-loop source family
 
