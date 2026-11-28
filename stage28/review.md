@@ -193,3 +193,74 @@ imports or caches.
 There is no score increase assigned for a missing two-loop amplitude,
 an all-order algorithm without its graph inputs, or an internal audit.
 The repository remains at 76.5/100 under the original 28-item rubric.
+
+
+## Complete exact cubic-source calculation and matching
+
+The new [exact engine](two_loop_exact_engine.md) integrates the corrected
+inner denominator into the original Wick/Clifford/colour machinery.
+The exact integer polynomial backend uses full lexicographic key rows
+and checks bounds before machine-integer products and reductions.
+No overflowing fixed-radix key or floating coefficient reconstruction
+is used. The ordinary one-loop gate regenerates all 76 contractions
+and checks all original outputs against the independent simplex result.
+The selected two-loop graph is separately compared with its analytic
+source forest, including every pole and logarithm coefficient.
+
+The [canonicalization review](two_loop_exact_canonical_review.md)
+independently constructs every ordinary-action orbit, verifies the
+Majorana signs in barred and hatted branches, proves the massless
+self-edge and explicit external-hat-derivative zeros, and transports
+all three free source colours. Its 17,189 checks include the complete
+inner Taylor bound. During checkpoint reuse, 1,064 previously calculated
+source-orbit members agreed as complete prepared tensors and 350
+previously calculated proved-zero graphs were zero. A second complete
+run uses no checkpoint input at all and reproduces the entire audit
+byte for byte. Future checkpoints additionally hash all fourteen
+scientific source files and reject missing or changed provenance.
+
+The full sum contains six unreduced colour tensors. Their common finite
+four-tensor vector is \(i(1/384,271/3456,0,1/24)\); the common prepared
+pole vector is \(i(0,-7/288,0,0)/\epsilon\). The common coupling and loop
+factor is \(g^3/(16\pi^2)^2\). All logarithms and zeta coefficients
+cancel. The complete breaking family is zero. All sixteen original
+entries at every external bidegree satisfy the independently classified
+local basis, with 960 exact reconstruction checks.
+
+The [source/partner proof](chiral_source_matching.md) was required after
+this sum. It retains the nonzero coloured classical partner. A complete
+ordinary field/antifield/spurion census shows that the relevant ordinary
+source poles contain only barred highest-spin tensors; their continued
+variation first introduces an open hatted word, with no epsilon-dependent
+coefficient. Pole extraction therefore has no finite commutator on these
+specific sectors, including the second-order double poles. The separate
+97-check lowest-coupling source zero removes the mixed bulk/source
+bracket. Complete bulk and action-breaking cographs are zero. The finite
+source-forest subtraction is the required lower insertion, and its extra
+open-hat choices have zero remaining physical graphs. This closes the
+specified antifield-degree-zero cubic-source coefficient in the declared
+source prescription. It is not the complete two-loop Noether charge.
+
+## Nonlinear matter-source review
+
+The [open-colour calculation](chiral_generalized.md) cuts the original
+matter line before any cyclic trace simplification. All eight matrix
+words remain distinct. The raw two-gaugino result contains the two
+Majorana orders, whereas the ordinary ghost/gaugino result retains its
+ordered ghost and gaugino labels. Their independently determined finite
+source correction cancels the transposed word. The direct exact gate
+has 772 checks; the independent full-Majorana, polynomial and bridge
+calculation has 5,093, and both were independently replayed byte for byte.
+
+The nonlinear source introduces a nonzero ordinary order-g bubble that
+vanished in the linear-source case by semisimplicity. It has now been
+calculated with both matter indices open. Its covariant divergence has
+zero ghost-free supersymmetry variation before Laurent expansion, and
+its ultraviolet coefficient has no finite internal-dimension tail.
+The review also exhibits a nonzero homogeneous finite-source change.
+Consequently the generalized formula explicitly fixes that finite
+normalization instead of asserting scheme independence. The pure-gauge
+breaking bridge is shown zero with an open original spinor endpoint;
+no invalid trace-of-one-generator argument is used for the polynomial
+Jacobian. The nonzero-superpotential example retains the contraction
+into the potential itself, as well as its nonzero classical partner.

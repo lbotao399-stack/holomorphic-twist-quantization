@@ -87,3 +87,5 @@ records the reconciliation and the current score of **76.5/100**.
 [Stage 28](../stage28/README.md) additionally supplies exact unrestricted
 derivative tensors, the complex-representation source-restoring term,
 and new original two-loop calculations.
+
+The completed [Stage 28 exact sum](../stage28/two_loop_exact_result.md) now incorporates both missing inner-denominator hatted terms and evaluates all original leading cubic-source contractions, with a fresh byte-identical replay. Its [source/partner theorem](../stage28/chiral_source_matching.md) identifies the selected field coefficient in the stated normalization. The concurrent files and historical guide above remain unchanged; other two-loop inputs and full antifield/current data remain separate.

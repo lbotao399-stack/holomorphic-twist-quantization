@@ -16,20 +16,37 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 LANES = {
     "recovery": ["recovery_clifford.py", "recovery_recursion.py", "finite_normalization.py"],
-    "chiral": ["chiral_konishi.py", "chiral_recovery.py", "chiral_scope.py"],
+    "chiral": ["chiral_konishi.py", "chiral_recovery.py", "chiral_scope.py",
+               "chiral_open_colour.py", "chiral_generalized.py", "chiral_generalized_source_review.py"],
     "two-loop": ["two_loop_masters.py", "two_loop_census.py", "two_loop_delta.py",
                  "two_loop_primitive.py", "two_loop_source_forest.py", "chiral_open_selfenergy.py",
                  "chiral_open_gauge.py", "chiral_forest_audit.py", "forest_taylor.py",
-                 "derivative_q2_ansatz.py", "two_loop_bulk_forests.py"],
+                 "derivative_q2_ansatz.py", "two_loop_bulk_forests.py",
+                 "chiral_source_forest_review.py", "chiral_finite_bulk.py",
+                 "two_loop_delta_counterterms.py", "chiral_delta_review.py",
+                 "two_loop_source_low_order.py", "chiral_source_matching.py"],
+    "exact-two-loop": ["two_loop_exact_denominator.py", "two_loop_exact_canonical_review.py",
+                       "two_loop_exact_one_loop.py", "two_loop_exact_run.py",
+                       "two_loop_exact_symmetry", "two_loop_exact_orbits.py",
+                       "two_loop_exact_reconstruct.py"],
     "derivatives": ["derivative_reproduce.py"],
+}
+SPECIAL_RUNS = {
+    "two_loop_exact_run.py": {"output": "two_loop_exact_regression.json"},
+    "two_loop_exact_symmetry": {"script": "two_loop_exact_run.py", "args": ["--symmetry"],
+                                "output": "two_loop_exact_symmetry.json"},
+    "two_loop_exact_orbits.py": {"args": ["--workers", "4"],
+                                 "output": "two_loop_exact_all.json.gz", "delegated": True},
+    "two_loop_exact_reconstruct.py": {"output": "two_loop_exact_coefficients.json"},
 }
 
 
 def run_one(script, check):
-    expected = HERE / Path(script).with_suffix(".json")
+    options = SPECIAL_RUNS.get(script, {})
+    expected = HERE / options.get("output", str(Path(script).with_suffix(".json")))
     old = expected.read_bytes() if expected.exists() else None
-    command = [sys.executable, str(HERE / script)]
-    delegated = script == "derivative_reproduce.py"
+    command = [sys.executable, str(HERE / options.get("script", script)), *options.get("args", [])]
+    delegated = script == "derivative_reproduce.py" or options.get("delegated", False)
     if delegated and check:
         command.append("--check")
     print("RUN " + " ".join(command[1:]), flush=True)

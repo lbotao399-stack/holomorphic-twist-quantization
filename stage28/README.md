@@ -11,8 +11,8 @@ is substituted for it.
 | Problem | Exact result in this stage | Remaining calculation |
 | --- | --- | --- |
 | Pure \(\mathcal N=1\) SYM \(Q_1\), arbitrary ordered \(D_{+\dot a}\) | All two-letter field-output amplitudes through coupling degree two; exact generating density for every finite ordered derivative word; original equation-of-motion terms retained | Higher coupling degrees in the fixed standard-gauge representative, general antifield outputs and higher rigid-ghost coefficients |
-| Pure \(\mathcal N=1\) SYM \(Q_2\) | Exact two-loop masters, leading field-part graph census, all 288 bare breaking-source attachments zero, one original source graph with its full source forest, open bulk counterterms, and vanishing ordinary bulk cographs in the leading direct-source channel | Complete direct evanescent-source graph sum, global finite restoring/source insertions and antifield completion |
-| General chiral matter \(Q_1\) | Original completed singlet source: gauge-restored two-gaugino coefficient for complex representations, with arbitrary invariant cubic \(W,\bar W\) allowed | Other matter-pair outputs and the nonlinear higher-coupling source restoration |
+| Pure \(\mathcal N=1\) SYM \(Q_2\) | Complete exact leading \(g^3\), zero-derivative \(\mathfrak f^3\to\bar\lambda V\) coefficient: all 26,544 original contractions, full open source forests, bulk zeros and the source/partner matching theorem | Other inputs, derivative words, higher coupling degrees, full antifield outputs and joint Noether-current identification |
+| General chiral matter \(Q_1\) | Gauge-restored leading two-gaugino coefficient for every covariant polynomial completed chiral source; both representation indices remain open, with nonzero invariant cubic \(W,\bar W\) allowed | Other matter-pair outputs, derivatives and the nonlinear higher-coupling source restoration |
 | Recovery at every loop order | Noncircular local Ward recursion, full quadratic Batalin–Vilkovisky counterterm breaking, and an exact open Clifford implementation | The original graph and source-counterterm coefficients required by that recursion |
 
 The score remains **76.5/100**. The new evidence strengthens the existing
@@ -166,7 +166,82 @@ invariants \(\mathbf{10}\,\mathbf{10}\,\mathbf5_H\) and
 \(\mathbf{10}\,\overline{\mathbf5}\,\overline{\mathbf5}_H\).
 Its quadratic trace is six times the fundamental trace.
 
-## 3. What the two-loop calculation has established
+### Nonlinear chiral sources
+
+[The open-colour calculation](chiral_generalized.md) replaces the source
+coefficient \(\bar\phi_i\) by any covariant polynomial
+\(\bar h_i(\bar\phi)\). Its calculated leading two-gaugino output is
+
+\[
+\frac{i\sqrt2g^2}{16\pi^2}
+\frac{\partial\bar h_i}{\partial\bar\phi_j}
+(t_A t_B)^i{}_j
+\bar\lambda^A_{\dot a}\bar\lambda^{B\dot a}.
+\]
+
+All eight original directed matrix words are kept before the Majorana
+matchings are summed. The separate gauge-source correction cancels the
+transpose-dependent word. The nonzero order-\(g\) ordinary source pole,
+its covariant zero variation, the pure-gauge bridge and the classical
+superpotential partner are separately checked. The finite prescription
+sets independent homogeneous source and partner terms to zero; the
+[independent review](chiral_generalized_source_review.md) exhibits a
+nonzero alternative finite-source variation, so no scheme independence
+of the full representative is asserted.
+
+For the source \(\bar W\bar\phi_i(\psi_+^i+i\sqrt2\bar F^{\ddagger i})\),
+the answer includes both
+\(\bar W\operatorname{tr}(t_A t_B)\) and
+\(\bar\phi_i(t_A t_B)^i{}_j\partial\bar W/\partial\bar\phi_j\).
+The second term is the contraction into \(\bar W\) itself. The original
+open-colour computation has 772 checks, the independent Majorana and
+polynomial calculation 5,093, and the independent ordinary-source
+pole/normalization calculation 296.
+
+## 3. Complete leading cubic-source coefficient
+
+[The exact result](two_loop_exact_result.md) gives the complete
+antifield-degree-zero coefficient of
+\(s_2(\mathfrak f^A\mathfrak f^B\mathfrak f^E)\) at \(g^3\),
+with external \(\bar\lambda^C(p),V^D(v)\). Its six original colour
+factors have signs \((+,-,-,+,-,+)\). In the full four-tensor basis
+specified there, their common finite coefficient vector is
+
+\[
+\frac{i g^3}{(16\pi^2)^2}
+\left(\frac1{384},\frac{271}{3456},0,\frac1{24}\right).
+\]
+
+Both equation-of-motion tensors remain present. Before overall minimal
+subtraction the corresponding vector is
+\(i g^3(0,-7/288,0,0)/[\epsilon(16\pi^2)^2]\).
+Every auxiliary-mass logarithm and zeta coefficient cancels. The bare
+\(\Delta_0\) family sums to zero.
+
+The complete audit accounts for **26,544 original Wick contractions**.
+Exact ordinary-action relabellings give 7,362 representatives; proved
+massless and explicit external-hat-momentum zeros remove 5,676.
+Transporting every free source colour gives 269 source orbits, alongside
+72 breaking representatives. A fresh run recomputing all 341 without
+checkpoint inputs reproduces the entire audit byte for byte. The
+independent orbit and Taylor-bound review has 17,189 checks; full tensor
+reconstruction has 960, checking all sixteen original entries at every
+external bidegree.
+
+The [source/partner theorem](chiral_source_matching.md) closes the
+remaining identification for this component. It retains the coloured
+classical partner, enumerates every allowed ordinary source-pole family,
+proves that pole extraction commutes with its continued variation, and
+checks the zero remaining graphs of the extra finite open-hat terms.
+The [lowest-coupling ordinary source calculation](two_loop_source_low_order.md)
+removes the mixed first-order bulk/source bracket. The finite bulk and
+complete action-breaking counterterm field insertions are independently
+zero. Thus no additional finite source/partner coefficient is left in
+this component in the declared source prescription. Other components of
+the full charge and the joint physical-current normalization remain
+outside this result.
+
+### Earlier integral and subgraph calculations
 
 [two_loop_delta.md](two_loop_delta.md) evaluates the original bare
 \(\Delta_0\otimes\mathfrak f^3\to\Lambda,V\) family at
@@ -304,9 +379,10 @@ counterterms to zero.
 The [exact denominator kernel](forest_taylor.md) retains both
 \(2\hat k\cdot\hat q\) and \(\hat q^2\) when expanding an
 inner line in an outer loop momentum. It supplies open metric edges and
-momentum nodes for subsequent sewing. It is a reusable corrected kernel;
-the complete original two-loop graph engine has not yet been rerun with
-this replacement.
+momentum nodes for subsequent sewing. The [exact full two-loop engine](two_loop_exact_engine.md) now incorporates
+this correction, including all denominator-owned hatted momentum nodes.
+Its ordinary one-loop regression regenerates all 76 original contractions
+and matches the independent unrestricted Feynman-simplex calculation.
 
 The concurrent [Stage 26 two-loop contribution](../stage26/twoloop/README.md)
 is preserved, including its recorded numerical momentum-point outputs.
@@ -323,8 +399,9 @@ tadpole-free, one-particle-irreducible labelled attachments in 306
 species skeletons. The required proper source subcounterterms are not
 provided by a table of one-loop answers with physical external legs:
 their hatted external momenta and open spinor words must be retained
-before reinsertion. This is the remaining computational boundary for
-the leading physical \(Q_2\) coefficient.
+before reinsertion. These open forests are retained in the completed
+exact sum above. The earlier 17,898 census excludes tadpoles; the complete
+26,544 enumeration retains them as explicit proved-zero records.
 
 ## 4. Recovery at arbitrary loop order
 
@@ -383,8 +460,10 @@ Each program runs in a fresh interpreter. The check regenerates and
 compares recorded output byte for byte. The derivative driver performs
 its raw graph regeneration in isolated temporary copies and does not
 depend on a pickle cache. Individual lanes can be run with
-`--lane recovery`, `--lane chiral`, `--lane two-loop`, or
-`--lane derivatives`.
+`--lane recovery`, `--lane chiral`, `--lane two-loop`,
+`--lane exact-two-loop`, or `--lane derivatives`. The exact-two-loop lane
+recomputes the complete sum without checkpoints; its losslessly compressed
+audit is checked using the uncompressed exact bytes.
 
 Read [review.md](review.md) and the separate
 [derivative review](derivative_review.md) and
