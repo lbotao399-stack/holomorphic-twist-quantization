@@ -174,6 +174,34 @@ The all-word conclusion follows from the exact Gaussian proof,
 not from extrapolating those cases. Additional mass powers and
 higher-field outputs allowed by added derivatives remain distinct.
 
+The [completed-pair mass-quadratic calculation](chiral_completed_pair_derivatives.md)
+now evaluates one further complete all-word coefficient. For words
+of lengths \(r,s\) on the original completed fermions, its one-Yukawa,
+two-mass local term is
+
+\[
+\begin{aligned}
+&-\frac{i\sqrt2\,r!s!}{16\pi^2(r+s+2)!}
+\sum_{m,n,k}y_{kmn}
+\left[
+(r+1)\bar m^{im}m_{jn}
+-(s+1)\bar m^{jm}m_{in}
++(r-s)\bar m^{im}\bar m^{jn}
+\right]\\
+&\qquad\times
+\partial_{+\dot a_1}\cdots\partial_{+\dot a_r}
+\partial_{+\dot b_1}\cdots\partial_{+\dot b_s}\psi_+^k .
+\end{aligned}
+\]
+
+The asymmetric derivative distribution produces a nonzero
+two-antiholomorphic-mass term. The exact meromorphic kernel retains
+its \(1+\hat p^2/p^2\) factor. Four complete first-derivative original
+calculations, with 704 oriented graphs in each, independently reproduce
+the formula. The [independent review](chiral_completed_pair_derivatives_review.md)
+checks source exchange, translation and off-shell nilpotence for
+arbitrary \(r,s\).
+
 ## 3. Complete one-loop pure-superpotential local bulk restoration
 
 The [quadratic calculation](chiral_quadratic.md) keeps all original
@@ -266,6 +294,24 @@ ordinary-source pole/contact and lower-insertion identification is
 stated separately in the matching note; it is not inferred merely
 from the Stage 29 raw graph zeros.
 
+The Stage 29 zero calculations use fixed-hatted-state contractions
+at their terminal step. Their inner source poles stay open until
+sewing, but their final \(4\times4\) arrays do not retain two open
+hatted output rows. The old contracted zeros therefore cannot be
+used as the unrestricted open breaking/contact input required below.
+
+The [implementation audit](q2_open_output_scope.md) identifies the
+exact terminal operations. The
+[new open-partner calculation](q2_open_partner_recovery.md)
+separately proves the three-gaugino coloured-partner zero with both
+hatted output rows open: 168 original graphs, 456 proper boundaries
+and twelve counterterm remainders. It retains the nonzero
+rank-three/open-rank-two/open-rank-one control. The ordinary source
+counterterm has a nonzero supersymmetry variation with coefficient
+\(ig^3(p\cdot r)/[48(16\pi^2)^2\epsilon]\) and the full
+three-pair colour tensor; the remaining open action-breaking and
+contact amplitude cannot be replaced by the old contracted zero.
+
 The [open-output review](open_tensor_matching_review.md) found a
 concrete obstruction to an attempted stronger zero proof. The
 ordinary two-gaugino source into two hatted vectors has a zero pole
@@ -305,6 +351,29 @@ the next rank-two and rank-one open rows. A premature closure of
 those output rows is invalid. The remaining outer ultraviolet
 subtraction requires the all-\(\epsilon\) triangle and its overlapping
 ordinary source counterterm.
+
+The [next ordinary-source calculation](q2_outer_source_pole.md)
+has now performed one complete outer subtraction. For
+\(\bar\lambda^A_{\dot a}\bar\lambda^B_{\dot b}\bar\lambda^E_{\dot e}
+\to\widehat V_M^D(p)\bar\lambda^C_{\dot c,u}(r)\),
+the full original census has 1,152 attachments. The coefficient of
+\((p\cdot r)/\epsilon\) has the nonzero scalar
+
+\[
+\frac{g^3}{48(16\pi^2)^2}
+\]
+
+times the complete three-pair colour/dotted tensor and the retained
+rank-three/open-rank-two hatted tensor displayed in that note.
+Its overlapping degree-zero source counterterm has a remaining
+bubble depending only on \(p\), so contributes exactly zero to this
+mixed coefficient. Both momenta are off shell and both original
+output indices stay open.
+The [independent radial review](q2_outer_source_pole_review.md)
+derives the exact Gamma quotient and a nonzero full source-pair
+colour/dotted witness. The \(p^2\) subtraction, finite outer
+amplitude and open classical-partner matching are still separate
+calculations.
 
 ## 6. An original three-loop source family
 
@@ -382,6 +451,57 @@ records its full original Wick signs and the precise finite
 bulk-antifield/source normalization condition still to be solved.
 Neither of these raw breaking coefficients is presented as the
 restored general-theory \(Q_1\).
+
+The [complete bulk auxiliary/fermion identity](q1_gauge_matter_bulk.md)
+additionally evaluates all eight original gauge and gauge-Yukawa
+bubbles, checking 55,552 open matrix entries. Its exact meromorphic
+remainder is
+
+\[
+\begin{aligned}
+&\frac{\sqrt2g^2 e^{\gamma_{\rm E}\epsilon}}{32\pi^2}
+\left(\frac{\mu^2}{p^2}\right)^\epsilon
+\frac{\Gamma(\epsilon)\Gamma(1-\epsilon)^2}
+{\Gamma(2-2\epsilon)}
+\sum_A F^i(-p)\Xi^TC_d\\
+&\quad\times
+\left[-2\epsilon\,\bar{\slashed p}
+-(2+2\epsilon)\hat{\slashed p}\right]
+\left[\frac{\rho_A+\rho_A^T}{2}
+      \frac{\rho_A-\rho_A^T}{2}\right]_i{}^j\Psi_j(p).
+\end{aligned}
+\]
+
+The finite barred breaking and external-hatted pole are both retained.
+This fixes the ordered four-term combination of finite fermion
+kinetic, fermion-antifield/auxiliary, auxiliary kinetic and
+auxiliary-antifield/derivative coefficients. The particular
+combination entering the source requires the remaining joint
+normalization. A complete finite canonical change, including its
+induced gauge-antifield vertex and source change, verifies that
+the combined Ward operation is unchanged.
+
+The [ordinary generator calculation](q1_gauge_matter_generator.md)
+now provides an actual particular restoration of the
+antifield-free \(c\bar\phi\psi_+\) channel. Its matter-antifield
+and scalar-antifield triangles fix the finite generator remainder.
+The opposite bulk counterterm, together with the calculated
+positive field-source term, gives the exact ordered identity
+
+\[
+\begin{aligned}
+&\sum_B\rho_B\left[\frac{\rho_B+\rho_B^T}{2},\rho_A\right]
++\sum_B[\rho_B,\rho_A]\frac{\rho_B+\rho_B^T}{2}\\
+&\qquad+
+\left[\rho_A,\sum_B\rho_B\frac{\rho_B+\rho_B^T}{2}\right]=0.
+\end{aligned}
+\]
+
+The auxiliary-antifield component of the completed source requires
+its own ghost/supersymmetry Ward condition, including a possible
+bulk two-antifield vertex. Until that is evaluated, the particular
+field-source result does not fix the full supersymmetry
+\(\bar\phi F\) coefficient.
 
 ## Reproduction
 

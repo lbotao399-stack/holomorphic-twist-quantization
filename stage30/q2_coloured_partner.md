@@ -1,5 +1,14 @@
 # The ordinary two-loop coloured partner of the completed cubic sources
 
+**Output-scope qualification.** The original terminal constant-spinor
+checks in this packet are not alone a proof with every hatted output
+row open. The [new open three-gaugino partner calculation](q2_open_partner_recovery.md)
+provides that proof separately for the three-gaugino source, using the
+actual path and isotropic-pairing census while retaining all open rows.
+The [implementation audit](q2_open_output_scope.md) explains the
+distinction. In particular neither partner zero removes the nonzero
+ordinary source-counterterm variation computed in the new packet.
+
 The original completed sources are
 \(\mathfrak f^A\bar\lambda^B_{\dot b}\bar\lambda^E_{\dot e}\)
 and

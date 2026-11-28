@@ -16,11 +16,24 @@ data without replacing the complete Ward sum by an isolated graph.
 
 ## Results and precise scope
 
+**Output-scope correction from Stage 30.** The two-loop terminal
+Clifford reducer in the raw and proper-forest zero calculations
+closes each final hatted spinor row against the fixed source state.
+Its \(4\times4\) fermion output arrays retain the original barred
+spinor entries, but do not leave both hatted output rows open.
+The calculated contracted coefficients remain valid. They do not
+prove that the unrestricted continued two-output tensor vanishes.
+In particular the [new ordinary open source pole](../stage30/q2_outer_source_pole.md)
+has a nonzero rank-three/open-rank-two tensor, whose supersymmetry
+variation adds an independent open rank-one row.
+The ordinary one-loop pair source pole below was calculated with its
+output rows open and is not affected by this scope correction.
+
 | Requested calculation | New evaluated result | Remaining identification |
 | --- | --- | --- |
 | General \(\mathcal N=1\), derivative-dependent \(Q_1\) | Complete leading \(g^2\) two-antichiral-gaugino coefficient of the gauge-singlet completed matter source for every independently distributed ordered derivative word; full ordinary source/partner and finite hatted matching; explicit factorial formula | Other output channels and coupling monomials, higher coupling degrees, and joint physical-current identification |
 | General \(\mathcal N=1\), two-loop source renormalization | Complete ordinary one-loop \(g^2\) barred-gaugino-pair to two-gaugino source pole, with the two output hatted spinors open; all sixteen original contractions | Rigid-degree-one source blocks, finite source/partner normalization, other matter outputs |
-| Remaining pure-SYM two-loop cubic sources | Complete raw and strict-pole-prepared local zeros for the field-strength/two-gaugino and three-gaugino sources; every dotted assignment, original colour and spinor entry; exhaustive remaining-rank chirality proof | Finite restoring insertions, source/partner matching, matter contributions, added derivative words, higher coupling degrees, and physical-current identification |
+| Remaining pure-SYM two-loop cubic sources | Complete raw and strict-pole-prepared local zeros for the stated terminal fixed-hatted-state contractions of the field-strength/two-gaugino and three-gaugino sources; every original barred spinor entry and source dotted assignment | Fully open hatted output tensors, finite restoring insertions, source/partner matching, matter contributions, added derivative words, higher coupling degrees, and physical-current identification |
 | Three-loop and all-loop dimensional forests | Exact Gamma-function formula and proper-forest recursion for a specified nested scalar family carrying a passive open tensor; complete three-loop finite coefficient and same-chain evanescent sewings | This is a reusable integral family, not a complete original-theory \(Q_3\) amplitude |
 
 ## 1. Arbitrarily distributed matter derivatives

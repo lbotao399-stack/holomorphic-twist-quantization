@@ -8,8 +8,12 @@ The requested outputs are respectively \(\Lambda^C_c,V^D_\nu\) and
 \(\Lambda^C_c,\Lambda^D_d\), at coupling degree three. Their
 mass-independent local momentum degrees are three and two.
 
-Stage 29 calculated the complete raw and strict proper-pole-prepared
-local zeros. The following additional calculations close five actual
+Stage 29 calculated the raw and strict proper-pole-prepared local
+zeros with the stated terminal fixed-hatted-state contractions.
+They do not imply that the two hatted output spinor rows can remain
+open in that zero statement. The new
+[ordinary open source pole](q2_outer_source_pole.md) makes this
+distinction concrete. The following additional calculations close five actual
 matching inputs, including the ordinary two-loop classical-partner
 field-output blocks. They **do not identify the complete two-loop
 physical charge**: the joint ordinary source/partner pole and contact

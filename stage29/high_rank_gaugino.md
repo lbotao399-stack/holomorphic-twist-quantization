@@ -1,5 +1,14 @@
 # The quadratic two-loop term of the three-gaugino source
 
+**Terminal output scope.** The calculation below evaluates the stated
+rank-three constant-state invariant. The terminal reducer closes the
+hatted output rows against the fixed source state; its original
+\(4\times4\) output array retains barred spinor indices. Inner
+counterterms are kept open before sewing, but the final zero does
+not imply a zero tensor with both output hatted spinor indices open.
+The [Stage 30 ordinary open source calculation](../stage30/q2_outer_source_pole.md)
+exhibits a nonzero tensor outside that terminal contraction.
+
 For the original pure gauge-multiplet source
 
 \[

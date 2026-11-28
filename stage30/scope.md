@@ -98,7 +98,10 @@ calculation is a proper subset of this scope.
    superpotential masses and linear terms. The ordinary nonlocal
    auxiliary companions and every continued hatted source pole are
    retained. Selected pure-Yukawa, mixed-Yukawa and mass-linear outputs
-   have explicit all-word derivative formulas.
+   have explicit all-word derivative formulas. The completed
+   fermion-pair source also has a complete all-word coefficient with
+   one Yukawa coupling and two mass factors, including the asymmetric
+   two-antiholomorphic-mass term.
 3. The original massless pure-four-Yukawa auxiliary two-point function
    at two loops, its complete proper subtraction, and the specified
    one-loop quadratic restoring insertion.
@@ -106,11 +109,21 @@ calculation is a proper subset of this scope.
    calculations and the complete specified coloured classical-partner
    outputs. The joint ordinary source and contact matching remains
    separate; finite open source tensors cannot be excluded by a zero
-   pole or a closed-spinor identity.
+   pole or a closed-spinor identity. A complete 1,152-attachment
+   ordinary three-gaugino-source calculation gives a nonzero
+   properly prepared open mixed-momentum pole with scalar residue
+   \(1/48\); its open classical-partner and current recovery remain
+   distinct.
 5. An original three-loop ordinary two-gaugino-source family with both
    proper self-energy subtractions, full open spinors and colour, and
    exact finite coefficients. Its repeated-self-energy extension is
    evaluated at arbitrary loop order.
+6. Complete original gauge-dependent matter-source breakings at
+   the stated \(g^2\) and \(g^3\) outputs, together with the full
+   eight-bubble bulk auxiliary/fermion Ward kernel. This supplies
+   an evaluated finite bulk constraint, including its representation
+   transpose and exact canonical/source freedom; it does not
+   assign the remaining particular joint restoration.
 
 The superpotential formulas isolate coupling coefficients of the
 general theory. The local mass-dependent restoring polynomial is

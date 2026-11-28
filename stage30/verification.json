@@ -1,7 +1,7 @@
 {
   "stage": 30,
   "verification": "Fresh separate-process exact --check replays; internal computational review, not external peer review or hosted CI.",
-  "calculation_lanes": 29,
+  "calculation_lanes": 35,
   "all_passed": true,
   "lanes": {
     "chiral-quadratic": {
@@ -293,6 +293,80 @@
       "exit_code": 0,
       "stdout": "{\"check_count\": 43, \"all_checks_pass\": true, \"complete_weighted_source\": \"-i*g^2 * [F_ACx F_BDx I_MN(p,q) + F_ADx F_BCx I_NM(q,p)]\", \"q_minus_p_finite_pieces\": {\"cubic_numerator\": \"1/6\", \"logarithmic_metric\": \"1/6\", \"explicit_epsilon_metric\": \"2/3\", \"sum\": \"1\"}}\n",
       "stderr": ""
+    },
+    "source-completed-pair-mass-all-words": {
+      "command": [
+        "python",
+        "stage30/chiral_completed_pair_derivatives.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"all_checks_passed\": true, \"check_count\": 230, \"raw_derivative_placements\": 4, \"ordinary_barred_words\": 91}\n",
+      "stderr": ""
+    },
+    "bulk-gauge-auxiliary-ward": {
+      "command": [
+        "python",
+        "stage30/q1_gauge_matter_bulk.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"all_pass\": true, \"full_open_replays\": 4, \"original_bulk_graphs\": 8, \"matrix_entries\": 55552}\n",
+      "stderr": ""
+    },
+    "two-loop-open-source-pole": {
+      "command": [
+        "python",
+        "stage30/q2_outer_source_pole.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"original_graph_count\": 1152, \"classes\": {\"external gaugino is untouched source spectator; no r dependence\": 576, \"complete original one-vector pair bubble zero\": 288, \"finite ordinary pair triangle with remaining vector-gaugino sewing\": 288}, \"mixed_momentum_residue\": \"1/48\", \"check_count\": 4674, \"all_checks_pass\": true}\n",
+      "stderr": ""
+    },
+    "two-loop-open-source-pole-review": {
+      "command": [
+        "python",
+        "stage30/q2_outer_source_pole_review.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"all_checks_passed\": true, \"check_count\": 12, \"independent_mixed_momentum_residue\": \"1/48\"}\n",
+      "stderr": ""
+    },
+    "two-loop-open-partner-recovery": {
+      "command": [
+        "python",
+        "stage30/q2_open_partner_recovery.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"all_checks_passed\": true, \"check_count\": 2991, \"original_graphs\": 168, \"proper_cycles\": 456}\n",
+      "stderr": ""
+    },
+    "gauge-matter-generator-restoration": {
+      "command": [
+        "python",
+        "stage30/q1_gauge_matter_generator.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"all_pass\": true, \"original_fermion_matchings\": 2, \"original_scalar_matchings\": 1, \"full_open_replays\": 2, \"complete_original_cubic_pools\": 128, \"complete_original_quartic_pools\": 4}\n",
+      "stderr": ""
     }
-  }
+  },
+  "lossless_certificate_storage": [
+    {
+      "path": "stage30/chiral_completed_pair_derivatives.json.gz",
+      "original_bytes": 793497,
+      "compressed_bytes": 15386,
+      "sha256_uncompressed": "b5ca79de0b1853d5b0d9d3c073c52639d4cecc6b416cdeca27a10350163251a7"
+    },
+    {
+      "path": "stage30/q2_outer_source_pole.json.gz",
+      "original_bytes": 751331,
+      "compressed_bytes": 25487,
+      "sha256_uncompressed": "71cd52b6db1fd1d335015b431ee40255eb2c920c7e64268d9ef3996ab4bb2033"
+    }
+  ]
 }
