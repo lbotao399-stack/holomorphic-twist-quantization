@@ -29,3 +29,20 @@ python3 writing_score/scripts/strict_audit.py article_current/main.tex \
 Current scores on [`article_current/main.tex`](../article_current/main.tex):
 - **24-Axis Quality Score:** `1000.0 / 1000.0 [PASS]` (`Gates A, B, C: PASS (0)`)
 - **Strict Reader Audit:** `92.0 / 100.0` (`L: 35.0/35`, `M: 22.0/30`, `S: 20.0/20`, `J: 15.0/15`)
+
+## The rewrite (`article_rewrite/`)
+
+[`article_rewrite/article_rewrite.pdf`](../article_rewrite/article_rewrite.pdf) is the reader-first rewrite in the
+requested chapter order (Ward identities → DR and the working definition of $s_n$ → Costello BV → quantum twist map →
+one loop diagram by diagram → all loops → foundations → $\mathcal{N}=4$ → appendices). Its story spec is
+[`story_rewrite.json`](story_rewrite.json):
+
+```bash
+cd article_rewrite
+python3 ../writing_score/scripts/score_article.py main.tex
+python3 ../writing_score/scripts/strict_audit.py main.tex --story ../writing_score/story_rewrite.json \
+  --math-files ch08 --skip-files appendix_a
+```
+
+Current scores: 24-axis `1000.0 / 1000.0 [PASS]`; strict reader audit `98.5 / 100.0` (`L 35`, `M 28.5`, `S 20`,
+`J 15`; the two remaining findings sit in Proposition `prop:letter-grading-invariance`, awaiting the author).
