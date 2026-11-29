@@ -152,8 +152,8 @@
           </div>
           <input id="slider-tp" type="range" min="0" max="1" step="0.005" value="0" class="w-full accent-[var(--primary)]" />
           <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] font-mono tabular-nums">
-            <span id="sub-alpha">α(t′)=0.667</span>
-            <span id="sub-lac">τ_max = 1.00 L</span>
+            <span id="sub-alpha">ψ₊权重=0.333</span>
+            <span id="sub-lac">IR减除=1.00 e⁻ᴸᵏ²</span>
             <span id="sub-xy">|x−y| = 100%</span>
           </div>
         </div>
@@ -1394,10 +1394,10 @@
             <p>• 在 <span class="math-serif">t ≥ ½</span> 区域，<strong>胶子传播子 ⟨V_μ V_ν⟩_t ≡ 0 已彻底归零</strong>（全部四顶点胶子箱图与四次顶点 <span class="math-serif">V⁴, V²φ̄φ</span> 全部脱落！）。</p>
             <p>• 第二段日程 <span class="math-serif">s₂(t) = 2t − 1</span> 将无环扇区上的协变 Dirac 传播子 <span class="math-serif">⟨λ_+ λ̄⟩_t ∝ (1−s₂) = ${(1 - s2Of(state.t)).toFixed(3)}</span> 与标量极点 <span class="math-serif">(1−t)⟨φ φ̄⟩</span> 连续替换为无极点 Gauss 接触核 <span class="math-serif">Δ_{ε,L}(k) P_{ac,0}</span>，反对称旋量缩并 <span class="math-serif">ε_+(k_a, k_b)</span> 逐图杀死超越数 <span class="math-serif">log(3/2)</span>！</p>`;
         } else {
-          stageTitle = `阶段 3 (t = 1, t′ = ${state.tp.toFixed(2)}, α=${alphaOf(state.tp).toFixed(3)})：无环固有时收缩 Q_split → (ℰ_hol, ∂̄*)`;
+          stageTitle = `阶段 3 (t = 1, t′ = ${state.tp.toFixed(2)})：积分掉收缩扇区 ℰ_ac  (Q_split → (ℰ_hol, ∂̄*))`;
           stageBody = `
-            <p>• <span class="math-serif">t′ ∈ [0, 1]</span> 同时执行两件事：(1) 将正交分裂权重 <span class="math-serif">α(t′) = (2+t′)/3</span> 从 <span class="math-serif">2/3</span> 旋至典范扭转值 <span class="math-serif">1</span>，使辅助 <span class="math-serif">ψ_+</span> 割线 <span class="math-serif">A₁(t′) ∝ (1−t′)/9 = ${((1 - state.tp) / 9).toFixed(3)}</span> 归零；</p>
-            <p>• (2) 在无环子空间上积分剩余红外固有时尾巴 <span class="math-serif">[L, L/(1−t′)]</span>，使图中蓝色虚线接触桥 <span class="math-serif">P_{ac}^{(t′)}(x−y)</span> <strong>在实空间将分离顶点 x 与 y 连续拉近融合为重合点 x = y (<span class="math-serif">δ⁴(x−y)P_{ac,0}^{(1)}</span>)</strong>，最终只留下 <span class="math-serif">ℂ²</span> 上纯粹的全纯 <span class="math-serif">BF–βγ</span> 三角形！</p>`;
+            <p>• 上一阶段 (<span class="math-serif">t = 1</span>) 完成了全纯扇区 <span class="math-serif">ι(ℰ_hol)</span> 与可缩无环扇区 <span class="math-serif">ℰ_ac = ker π</span> 的分离；本阶段沿 <span class="math-serif">t′ ∈ [0, 1]</span> 直接把 <span class="math-serif">ℰ_ac</span> 彻底积分掉（全程无需引入多余中间参数）：</p>
+            <p>• (1) 传播子权重转移：<span class="math-serif">⟨ψ_+, ψ̄⟩_{t′} ∝ (1−t′)/3 = ${((1 - state.tp) / 3).toFixed(3)} → 0</span>，<span class="math-serif">⟨F, F̄⟩_{t′} ∝ −(1−t′)/3 → 0</span>，而 <span class="math-serif">⟨F̄^‡, ψ̄⟩_{t′} ∝ (2+t′)/(3√2) → 1/√2</span> 承接全部 <span class="math-serif">β^(0)γ^(1)</span> 全纯权重；(2) 接触核 <span class="math-serif">Δ_{ε,L}^{(t′)}(k) = e^{−εk²} − (1−t′)e^{−Lk²}</span> 消去红外减除项，将分离顶点 <span class="math-serif">x, y</span> 融合为局域接触 <span class="math-serif">δ⁴(x−y)</span>！</p>`;
         }
         document.getElementById('mech-stage-tag').textContent = stageTitle;
         document.getElementById('mech-commentary').innerHTML = stageBody;
@@ -1782,7 +1782,7 @@
           { pair: '⟨ψ_+^I, ψ̄_{ȧJ}⟩_{t,t′}', expr: '−i(1 − ⅔t)·(1−t′) δ^I_J k_{+ȧ} 𝒟_{ε,L}', sector: '辅助 ψ_+ 分量', val: state.t < 1 ? (1 - (2 / 3) * state.t) : (1 - state.tp) / 3, color: pal.cov },
           { pair: '⟨F̄^{‡I}, ψ̄_{ȧJ}⟩_{t,t′}', expr: '+[(2+t′)/(3√2)] t δ^I_J k_{+ȧ} 𝒟_{ε,L}', sector: 'β^(0)γ^(1) 全纯', val: state.t < 1 ? (2 / 3) * state.t : (2 + state.tp) / 3, color: pal.hol },
           { pair: '⟨φ̄_I, ψ̄^{‡ȧJ}⟩_t', expr: '+(t / √2) δ_I^J k_+^ȧ 𝒟_{ε,L}', sector: 'γ^(0)β^(1) 全纯', val: state.t, color: pal.hol },
-          { pair: '⟨F^I, F̄_J⟩_{t,t′}', expr: '−(1 − α(t′)t) δ^I_J Δ_{ε,L}^{(t′)}', sector: 'P_ac 物质接触', val: state.t < 1 ? (1 - (2 / 3) * state.t) : (1 - alphaOf(state.tp)), color: pal.con },
+          { pair: '⟨F^I, F̄_J⟩_{t,t′}', expr: '−[(1 − t′)/3] δ^I_J Δ_{ε,L}^{(t′)}(k)', sector: 'P_ac 物质接触→0', val: state.t < 1 ? (1 - (2 / 3) * state.t) : (1 - state.tp) / 3, color: pal.con },
           { pair: '⟨ψ_−^I, φ^‡_J⟩_{t,t′}', expr: '−(i/√2) t δ^I_J (e^{−εk²}−(1−t′)e^{−Lk²})', sector: 'P_ac 手征接触', val: state.t, color: pal.con }
         ];
 
@@ -1820,8 +1820,8 @@
         document.getElementById('sub-s2').textContent = `s₂(t)=${s2.toFixed(2)}`;
         document.getElementById('sub-trans').textContent = `瞬态(s₁−s₂)=${(s1 - s2).toFixed(2)}`;
 
-        document.getElementById('sub-alpha').textContent = `α(t′)=${alphaOf(state.tp).toFixed(3)}`;
-        document.getElementById('sub-lac').textContent = state.tp >= 0.995 ? 'τ_max = ∞' : `τ_max = ${(1 / (1 - state.tp)).toFixed(2)} L`;
+        document.getElementById('sub-alpha').textContent = `ψ₊权重=${(state.t < 1 ? (1 - (2 / 3) * state.t) : (1 - state.tp) / 3).toFixed(3)}`;
+        document.getElementById('sub-lac').textContent = `IR减除=${(1 - state.tp).toFixed(2)} e⁻ᴸᵏ²`;
         document.getElementById('sub-xy').textContent = `|x−y| = ${Math.round((1 - state.tp) * 100)}%`;
 
         document.getElementById('sub-susy-brk').textContent = `[δ_susy, Q^GF] ∝ ${(1 - state.sigma).toFixed(2)}`;
