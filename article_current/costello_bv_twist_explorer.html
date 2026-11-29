@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Costello BV (σ, t, t′) Feynman Diagram & Amplitude Contraction Explorer</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: var(--primary);
+      border: 2px solid var(--card);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+      cursor: grab;
+      transition: transform 0.12s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:active {
+      cursor: grabbing;
+      transform: scale(1.16);
+    }
+    .math-serif {
+      font-family: "STIX Two Math", "Cambria Math", "Times New Roman", Georgia, serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+  <script>
+    (function(){
+      var v = getComputedStyle(document.documentElement).getPropertyValue('--background').trim();
+      if (!v) {
+        var st = document.createElement('style');
+        st.textContent = 'html { --background:#0b1120; --content:#111827; --card:#162033; --card-border:#26354d; --border:#2b3b55; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; --success:#34d399; --warning:#fbbf24; --error:#f87171; --chart-1:#38bdf8; --chart-2:#34d399; --chart-3:#fbbf24; --chart-4:#fb7185; --chart-5:#a78bfa; } html.light { --background:#f8fafc; --content:#f1f5f9; --card:#ffffff; --card-border:#e2e8f0; --border:#cbd5e1; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; --success:#059669; --warning:#d97706; --error:#dc2626; --chart-1:#0284c7; --chart-2:#059669; --chart-3:#d97706; --chart-4:#e11d48; --chart-5:#7c3aed; }';
+        document.head.appendChild(st);
+      }
+    })();
+  </script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 md:p-5">
+  <div class="max-w-[1440px] mx-auto space-y-4">
+
+    <!-- ==================== HEADER & MASTER HOMOTOPY CONTROL DECK ==================== -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm space-y-3.5 sticky top-2 z-30">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--card-border)] pb-3">
+        <div class="space-y-0.5">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="px-2 py-0.5 text-xs font-semibold rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] tracking-wide">
+              COSTELLO PROPER-TIME BV
+            </span>
+            <h1 class="text-base md:text-lg font-bold tracking-tight text-[var(--foreground)]">
+              全通道费曼图与振幅同伦收缩实验室 · <span class="math-serif font-normal">(σ, t, t′)</span> Holomorphic Twist Explorer
+            </h1>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            拖动 <span class="math-serif font-semibold text-[var(--foreground)]">t ∈ [0, 1]</span> 与 <span class="math-serif font-semibold text-[var(--foreground)]">t′ ∈ [0, 1]</span>（或总路径滑轨），实时观测 4D <span class="math-serif">𝒩 = 1</span> 规范理论全部 16 种 <span class="math-serif">1/16</span>-BPS 算符对、Konishi 反常与三腿胶子图如何连续收缩至全纯 <span class="math-serif">BF–βγ</span> 理论
+          </p>
+        </div>
+
+        <!-- Play / Loop / Milestone Controls -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="btn-play" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition flex items-center gap-1.5 shadow-sm cursor-pointer">
+            <span id="play-icon">▶</span>
+            <span id="play-label">自动演示 (t → t′)</span>
+          </button>
+          <button id="btn-scope" class="px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer" title="切换自动播放是否包含 σ ∈ [0,1] 阶段">
+            范围: <span id="scope-label" class="font-mono">t, t′ (Q_std → ∂̄*)</span>
+          </button>
+          <button id="btn-speed" class="px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] transition font-mono tabular-nums cursor-pointer">
+            1.0×
+          </button>
+        </div>
+      </div>
+
+      <!-- Milestone Preset Pills + Master Path Scrubber -->
+      <div class="space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[var(--muted-foreground)] font-medium mr-1">规范里程碑一键跳转:</span>
+            <button data-preset="0" class="preset-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer">
+              ① <span class="math-serif">Q</span><sub>LF</sub> <span class="text-[var(--muted-foreground)]">(σ=0)</span>
+            </button>
+            <button data-preset="1" class="preset-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer">
+              ② <span class="math-serif">Q</span><sub>std</sub> <span class="text-[var(--muted-foreground)]">(t=0)</span>
+            </button>
+            <button data-preset="1.5" class="preset-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer">
+              ③ <span class="math-serif">Q</span><sub>mid</sub> <span class="text-[var(--muted-foreground)]">(t=½, ⟨VV⟩=0)</span>
+            </button>
+            <button data-preset="2" class="preset-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer">
+              ④ <span class="math-serif">Q</span><sub>split</sub> <span class="text-[var(--muted-foreground)]">(t=1, t′=0)</span>
+            </button>
+            <button data-preset="3" class="preset-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer">
+              ⑤ 全纯扭转 <span class="math-serif">(ℰ<sub>hol</sub>, ∂̄*)</span> <span class="text-[var(--muted-foreground)]">(t=1, t′=1)</span>
+            </button>
+          </div>
+          <div id="stage-pill" class="px-2.5 py-1 rounded-md font-mono text-xs border border-[var(--card-border)] bg-[var(--content)] text-[var(--foreground)] tabular-nums">
+            Stage 1 · Q_std (σ=1.00, t=0.00, t′=0.00)
+          </div>
+        </div>
+
+        <!-- Master Scrubber u in [0, 3] -->
+        <div class="flex items-center gap-3 pt-0.5">
+          <span class="text-xs font-semibold text-[var(--muted-foreground)] whitespace-nowrap w-24">总同伦路径 <span class="math-serif">u</span></span>
+          <div class="relative flex-1 flex items-center">
+            <input id="slider-u" type="range" min="0" max="3" step="0.005" value="1" class="w-full accent-[var(--primary)]" />
+          </div>
+          <span id="readout-u" class="text-xs font-mono tabular-nums w-20 text-right text-[var(--foreground)]">u = 1.000</span>
+        </div>
+      </div>
+
+      <!-- Three Synchronized Precision Parameter Sliders: (t, t', sigma) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+        <!-- PRIMARY SLIDER 1: t in [0, 1] -->
+        <div id="box-slider-t" class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] px-3 py-2 space-y-1.5 transition">
+          <div class="flex items-center justify-between text-xs">
+            <label for="slider-t" class="font-semibold text-[var(--foreground)] flex items-center gap-1.5">
+              <span class="inline-block w-2 h-2 rounded-full" style="background: var(--chart-1);"></span>
+              主同伦参数 <span class="math-serif text-sm">t ∈ [0, 1]</span>
+              <span class="text-[var(--muted-foreground)] font-normal">(Q<sub>std</sub> → Q<sub>mid</sub> → Q<sub>split</sub>)</span>
+            </label>
+            <span id="val-t" class="font-mono font-bold tabular-nums text-[var(--foreground)]">0.000</span>
+          </div>
+          <input id="slider-t" type="range" min="0" max="1" step="0.005" value="0" class="w-full accent-[var(--primary)]" />
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] font-mono tabular-nums">
+            <span id="sub-s1">s₁(t)=0.00</span>
+            <span id="sub-s2">s₂(t)=0.00</span>
+            <span id="sub-trans">瞬态(s₁−s₂)=0.00</span>
+          </div>
+        </div>
+
+        <!-- PRIMARY SLIDER 2: t' in [0, 1] -->
+        <div id="box-slider-tp" class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] px-3 py-2 space-y-1.5 transition">
+          <div class="flex items-center justify-between text-xs">
+            <label for="slider-tp" class="font-semibold text-[var(--foreground)] flex items-center gap-1.5">
+              <span class="inline-block w-2 h-2 rounded-full" style="background: var(--chart-2);"></span>
+              固有时收缩 <span class="math-serif text-sm">t′ ∈ [0, 1]</span>
+              <span class="text-[var(--muted-foreground)] font-normal">(x−y → x=y 接触融合)</span>
+            </label>
+            <span id="val-tp" class="font-mono font-bold tabular-nums text-[var(--foreground)]">0.000</span>
+          </div>
+          <input id="slider-tp" type="range" min="0" max="1" step="0.005" value="0" class="w-full accent-[var(--primary)]" />
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] font-mono tabular-nums">
+            <span id="sub-alpha">α(t′)=0.667</span>
+            <span id="sub-lac">τ_max = 1.00 L</span>
+            <span id="sub-xy">|x−y| = 100%</span>
+          </div>
+        </div>
+
+        <!-- AUXILIARY SLIDER 0: sigma in [0, 1] -->
+        <div id="box-slider-sigma" class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] px-3 py-2 space-y-1.5 transition">
+          <div class="flex items-center justify-between text-xs">
+            <label for="slider-sigma" class="font-semibold text-[var(--foreground)] flex items-center gap-1.5">
+              <span class="inline-block w-2 h-2 rounded-full" style="background: var(--chart-4);"></span>
+              协变规范对齐 <span class="math-serif text-sm">σ ∈ [0, 1]</span>
+              <span class="text-[var(--muted-foreground)] font-normal">(Q<sub>LF</sub> → Q<sub>std</sub>)</span>
+            </label>
+            <span id="val-sigma" class="font-mono font-bold tabular-nums text-[var(--foreground)]">1.000</span>
+          </div>
+          <input id="slider-sigma" type="range" min="0" max="1" step="0.005" value="1" class="w-full accent-[var(--primary)]" />
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] font-mono tabular-nums">
+            <span id="sub-susy-brk">[δ_susy, Q^GF] ∝ 0.00</span>
+            <span id="sub-b2">B′² 权重 = 0.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== NAVIGATION TABS ==================== -->
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-2">
+      <div class="flex flex-wrap gap-1.5" role="tablist">
+        <button data-tab="all16" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">
+          ① 全部 16 种 BPS 算符对 (4×4 全矩阵 + 费曼图收缩)
+        </button>
+        <button data-tab="konishi" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
+          ② Konishi 反常 8 图精解 (S₁–S₄ ↔ A₁,A₂,B,C)
+        </button>
+        <button data-tab="dressing" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
+          ③ 三腿胶子协变修饰 (D₁–D₄: ∂₊ → ∇₊ 脱落)
+        </button>
+        <button data-tab="atlas" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
+          ④ BV 2×2 规范块矩阵与 22 条传播子全谱
+        </button>
+      </div>
+
+      <!-- Visual Legend Bar -->
+      <div class="flex flex-wrap items-center gap-3 text-xs text-[var(--muted-foreground)] px-2">
+        <span class="flex items-center gap-1"><span class="inline-block w-4 h-0.5 bg-red-600"></span><span class="font-mono text-[11px]">=//=</span> 紫外减除割线 <span class="math-serif">Ǩ<sub>ε</sub></span></span>
+        <span class="flex items-center gap-1"><span class="inline-block w-4 h-0.5 bg-amber-500"></span> 物理协变传播子 <span class="math-serif">P<sub>std</sub></span></span>
+        <span class="flex items-center gap-1"><span class="inline-block w-4 h-0.5 bg-emerald-600"></span> 全纯 Dolbeault <span class="math-serif">P<sub>hol</sub></span></span>
+        <span class="flex items-center gap-1"><span class="inline-block w-4 border-t-2 border-dashed border-blue-500"></span> 无环接触桥 <span class="math-serif">P<sub>ac</sub><sup>(t′)</sup>(x−y)</span></span>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: ALL 16 BPS PAIRS (4x4 MATRIX + LIVE THEATER) ==================== -->
+    <section id="panel-all16" class="space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+        <!-- Left 4 Columns: Interactive 4x4 BPS Operator Pair Matrix -->
+        <div class="lg:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-bold text-[var(--foreground)]">16 种有序 <span class="math-serif">1/16</span>-BPS 算符对 <span class="math-serif">(𝒳, 𝒴)</span></h2>
+              <p class="text-xs text-[var(--muted-foreground)]">点击任意格点切换实时费曼图与 <span class="math-serif">(t, t′)</span> 振幅曲线</p>
+            </div>
+            <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)]">
+              10 非零 · 6 恒零
+            </span>
+          </div>
+
+          <!-- Quick Channel Highlights -->
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button data-pair="g,be" class="quick-pair-btn px-2 py-1 rounded border border-[var(--card-border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer">
+              ★ Konishi <span class="math-serif">(φ̄, ψ̂₊)</span>
+            </button>
+            <button data-pair="b,b" class="quick-pair-btn px-2 py-1 rounded border border-[var(--card-border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer">
+              ★ 胶球 <span class="math-serif">(f̂, f̂)</span> [34→4]
+            </button>
+            <button data-pair="c,b" class="quick-pair-btn px-2 py-1 rounded border border-[var(--card-border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer">
+              鬼–曲率 <span class="math-serif">(c, f̂)</span>
+            </button>
+            <button data-pair="be,b" class="quick-pair-btn px-2 py-1 rounded border border-[var(--card-border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer">
+              超势混合 <span class="math-serif">(ψ̂₊, f̂)</span>
+            </button>
+            <button data-pair="be,be" class="quick-pair-btn px-2 py-1 rounded border border-[var(--card-border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer">
+              Yukawa <span class="math-serif">(ψ̂₊, ψ̂₊)</span>
+            </button>
+          </div>
+
+          <!-- Column Headers -->
+          <div class="grid grid-cols-5 gap-1.5 text-center text-xs items-center pt-1">
+            <div class="text-[var(--muted-foreground)] font-mono text-[11px]">𝒳 \ 𝒴</div>
+            <div class="font-semibold math-serif py-1 rounded bg-[var(--content)]">c<sup>B</sup></div>
+            <div class="font-semibold math-serif py-1 rounded bg-[var(--content)]">φ̄<sub>J</sub></div>
+            <div class="font-semibold math-serif py-1 rounded bg-[var(--content)]">ψ̂<sub>+</sub><sup>J</sup></div>
+            <div class="font-semibold math-serif py-1 rounded bg-[var(--content)]">f̂<sub>B</sub></div>
+          </div>
+
+          <!-- 4x4 Grid Container -->
+          <div id="matrix-16-grid" class="space-y-1.5"></div>
+
+          <!-- Selected Pair Raw Combinatorics Summary -->
+          <div id="pair-stats-card" class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-3 space-y-2 text-xs"></div>
+        </div>
+
+        <!-- Right 8 Columns: Live Vector Feynman-Diagram Contraction Stage -->
+        <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3.5 flex flex-col justify-between">
+          <div class="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--card-border)] pb-2.5">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 id="theater-title" class="text-sm md:text-base font-bold text-[var(--foreground)]"></h2>
+                <span id="theater-badge" class="px-2 py-0.5 rounded text-xs font-mono bg-[var(--content)] border border-[var(--card-border)]"></span>
+              </div>
+              <p id="theater-subtitle" class="text-xs text-[var(--muted-foreground)] mt-0.5"></p>
+            </div>
+            <div class="text-right text-xs font-mono tabular-nums">
+              <div id="live-log32-pill" class="px-2.5 py-1 rounded-md border border-[var(--card-border)] bg-[var(--content)]"></div>
+            </div>
+          </div>
+
+          <!-- Dynamic SVG Diagram Cards Grid -->
+          <div id="diagram-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+
+          <!-- Exact Cohomology Class + Coboundary Split Readout -->
+          <div id="cohomology-split-box" class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-3.5 space-y-2 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Bottom Row of Tab 1: Live Trajectory Plot + Physical Mechanism Commentary -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-[var(--foreground)]">实时振幅组分与超越数 <span class="math-serif">log(3/2)</span> 随 <span class="math-serif">(σ, t, t′)</span> 演化曲线</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">点击图表任意横坐标可直接跳转至对应 <span class="math-serif">(σ, t, t′)</span> 状态；实心绿线验证上同调类严格拓扑不变</p>
+            </div>
+          </div>
+          <div id="trajectory-svg-wrap" class="w-full overflow-hidden"></div>
+        </div>
+
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs flex flex-col justify-between">
+          <div class="space-y-2">
+            <h3 class="text-sm font-bold text-[var(--foreground)]">当前路径切片物理机理剖析 · <span id="mech-stage-tag" class="font-mono text-xs text-[var(--primary)]"></span></h3>
+            <div id="mech-commentary" class="space-y-2 text-[var(--foreground)] leading-relaxed"></div>
+          </div>
+          <div id="general-kernel-box" class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-3 space-y-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: KONISHI ANOMALY 8-TRIANGLE DEEP-DIVE ==================== -->
+    <section id="panel-konishi" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-2.5">
+          <div>
+            <h2 class="text-base font-bold text-[var(--foreground)]">
+              Konishi 反常八张单圈三角形精确变形对照 · <span class="math-serif">𝒪<sub>Kon</sub> = φ̄<sub>I</sub> ψ̂<sub>+</sub><sup>I</sup> = φ̄<sub>I</sub>(ψ<sub>+</sub><sup>I</sup> − i√2 F̄<sup>‡I</sup>)</span>
+            </h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              完整复现正文章节 §6.1 (Proposition 6.1 &amp; Figure 6.1–6.2)：上方四张物理 Yukawa–BRST 图 <span class="math-serif">S₁–S₄</span> 随 <span class="math-serif">(1−t)</span> 退场，下方四张分裂规范图 <span class="math-serif">A₁, A₂, B, C</span> 随 <span class="math-serif">t</span> 点亮并在 <span class="math-serif">t′ → 1</span> 下坍缩为单一全纯 <span class="math-serif">(γ, β, c)</span> 三角形的三个 <span class="math-serif">(0,q)</span>-形式割线
+            </p>
+          </div>
+          <div id="konishi-total-badge" class="px-3 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--content)] font-mono text-xs tabular-nums"></div>
+        </div>
+
+        <!-- Row A: S1, S2, S3, S4 -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-[var(--foreground)]">
+              (a) 物理 Yukawa–BRST 通道 <span class="math-serif">c<sup>A</sup>(p₁) λ̄<sup>ȧB</sup>(p₂)</span>：四张标准规范图 <span class="math-serif">S₁, S₂, S₃, S₄</span>（总权重 <span class="font-mono" id="kon-w-std">1.000</span>）
+            </span>
+            <span id="kon-log-cancel-pill" class="font-mono text-xs px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)]"></span>
+          </div>
+          <div id="konishi-s-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+
+        <!-- Row B: A1, A2, B, C -->
+        <div class="space-y-2 pt-2 border-t border-[var(--card-border)]">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-[var(--foreground)]">
+              (b) 分裂 Dolbeault / 辅助割线通道 <span class="math-serif">c<sup>A</sup>(p₁) c<sup>B</sup>(p₂)</span>：四张图 <span class="math-serif">A₁(t,t′), A₂(t,t′), B(t), C(t)</span>（总权重 <span class="font-mono" id="kon-w-split">0.000</span>）
+            </span>
+            <span id="kon-quad-cancel-pill" class="font-mono text-xs px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)]"></span>
+          </div>
+          <div id="konishi-a-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+
+        <!-- Soldering & Exact Affine Identity Bar -->
+        <div id="konishi-soldering-box" class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-3.5 text-xs space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 3-LEG GLUON COVARIANT DRESSING (D1-D4) ==================== -->
+    <section id="panel-dressing" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-2.5">
+          <div>
+            <h2 class="text-base font-bold text-[var(--foreground)]">
+              三腿胶子 <span class="math-serif">V<sub>μ</sub></span> 费曼图与协变导数修饰 <span class="math-serif">∂<sub>+ȧ</sub> ↦ ∇<sub>+ȧ</sub> = ∂<sub>+ȧ</sub> + g[V<sub>+ȧ</sub>, −]</span>（§6.2 Proposition 6.3）
+            </h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              由于胶子传播子 <span class="math-serif">⟨V<sub>μ</sub> V<sub>ν</sub>⟩<sub>t</sub> = (1 − s₁(t)) κ<sup>AB</sup> δ<sub>μν</sub> 𝒟<sub>ε,L</sub></span> 纯属非对角混合块 <span class="math-serif">Q<sub>in</sub> + Q<sub>out</sub></span>，拖动 <span class="math-serif">t</span> 至 <span class="math-serif">t ≥ 0.5 (Q<sub>mid</sub> → Q<sub>split</sub>)</span> 时，全部箱图 <span class="math-serif">D₁, D₂</span>、海鸥图 <span class="math-serif">D₃</span> 与非线性曲率图 <span class="math-serif">D₄</span> 精确归零！
+            </p>
+          </div>
+          <div id="dressing-status-pill" class="px-3 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--content)] font-mono text-xs tabular-nums"></div>
+        </div>
+
+        <div id="dressing-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+        <!-- 8/3 + 4/3 = 4 Assembly & Rosetta K(V_+, X) Primitive -->
+        <div id="dressing-assembly-box" class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-3.5 text-xs space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: BV 2x2 GAUGE BLOCKS & 22-PROPAGATOR ATLAS ==================== -->
+    <section id="panel-atlas" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- 2x2 Block Matrix + Proper-Time Window -->
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+          <div>
+            <h2 class="text-sm font-bold text-[var(--foreground)]">
+              <span class="math-serif">ℰ = ι(ℰ<sub>hol</sub>) ⊕ ℰ<sub>ac</sub></span> 上的 <span class="math-serif">2 × 2</span> 物理规范固定算符块矩阵
+            </h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              直连 <span class="math-serif">(1−t)Q<sub>std</sub> + t Q<sub>split</sub></span> 会破坏 <span class="math-serif">(Q<sup>GF</sup>)<sup>2</sup> = 0</span>；经由 <span class="math-serif">t = ½ (Q<sub>mid</sub>)</span> 分两阶段消去非对角混合与协变无环极点
+            </p>
+          </div>
+
+          <div id="block-matrix-box" class="space-y-3"></div>
+
+          <div class="border-t border-[var(--card-border)] pt-3 space-y-2">
+            <h3 class="text-xs font-bold text-[var(--foreground)]">Schwinger 固有时积分窗口 <span class="math-serif">[ε, L] ∪ [L, L/(1−t′)]</span> 实时演化</h3>
+            <div id="proper-time-svg-wrap" class="w-full"></div>
+          </div>
+        </div>
+
+        <!-- Live 22-Propagator Table -->
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-[var(--foreground)]">未平移 BV 坐标下物质与规范多重态完整内插传播子谱 <span class="math-serif">P<sub>σ,t,t′</sub>(ε, L)(k)</span></h2>
+              <p class="text-xs text-[var(--muted-foreground)]">实时显示每条传播子的代数表达式、所属规范块及当前参数下的权重条（注意 <span class="math-serif">t = 0.5</span> 处闪现的 <span class="math-serif">Q<sub>mid</sub></span> 瞬态传播子！）</p>
+            </div>
+          </div>
+          <div id="propagator-table-wrap" class="space-y-1.5 max-h-[560px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ==================== SELF-CONTAINED MATHEMATICAL & SVG ENGINE ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- State ----------
+      const state = {
+        u: 1.0,          // Master path u in [0, 3]: [0,1]->sigma, [1,2]->t, [2,3]->t'
+        sigma: 1.0,
+        t: 0.0,
+        tp: 0.0,
+        activeTab: 'all16',
+        selectedPair: 'g,be', // Default: Konishi (\bar{\phi}, \hat{\psi}_+)
+        playing: false,
+        loopStartU: 1.0, // Default loop [1, 3] (t and t' stages); toggleable to [0, 3]
+        speed: 1.0,
+        lastTs: 0
+      };
+
+      // ---------- Theme-Aware Palette ----------
+      function getPalette() {
+        const root = document.documentElement;
+        const isLight = root.classList.contains('light') || (() => {
+          const bg = getComputedStyle(root).getPropertyValue('--background').trim();
+          if (!bg) return false;
+          const m = bg.match(/\d+/g);
+          if (m && m.length >= 3) {
+            const lum = (0.299 * (+m[0]) + 0.587 * (+m[1]) + 0.114 * (+m[2])) / 255;
+            return lum > 0.55;
+          }
+          return false;
+        })();
+
+        return isLight ? {
+          ink: '#1e293b',
+          muted: '#64748b',
+          grid: 'rgba(100,116,139,0.20)',
+          cut: '#dc2626',      // Crimson subtracted UV cut K_eps
+          cov: '#d97706',      // Amber physical covariant 1/k^2 lines
+          hol: '#059669',      // PineGreen Dolbeault lines
+          con: '#2563eb',      // RoyalBlue P_ac contact bridge
+          trans: '#7c3aed',    // Violet Q_mid transient
+          opBg: '#fef2f2',
+          opStroke: '#b91c1c',
+          vtx: '#0f172a',
+          halo: 'rgba(5,150,105,0.20)'
+        } : {
+          ink: '#e2e8f0',
+          muted: '#94a3b8',
+          grid: 'rgba(148,163,184,0.18)',
+          cut: '#f87171',
+          cov: '#fbbf24',
+          hol: '#34d399',
+          con: '#60a5fa',
+          trans: '#a78bfa',
+          opBg: 'rgba(239,68,68,0.18)',
+          opStroke: '#f87171',
+          vtx: '#f8fafc',
+          halo: 'rgba(52,211,153,0.24)'
+        };
+      }
+
+      // ---------- Schedule Functions ----------
+      function s1Of(t) { return Math.min(2 * t, 1); }
+      function s2Of(t) { return Math.max(0, 2 * t - 1); }
+      function alphaOf(tp) { return (2 + tp) / 3; }
+
+      function setFromU(uVal) {
+        const u = Math.max(0, Math.min(3, uVal));
+        state.u = u;
+        if (u <= 1) {
+          state.sigma = u;
+          state.t = 0;
+          state.tp = 0;
+        } else if (u <= 2) {
+          state.sigma = 1;
+          state.t = u - 1;
+          state.tp = 0;
+        } else {
+          state.sigma = 1;
+          state.t = 1;
+          state.tp = u - 2;
+        }
+      }
+
+      function setFromSigma(sig) {
+        state.sigma = Math.max(0, Math.min(1, sig));
+        state.t = 0;
+        state.tp = 0;
+        state.u = state.sigma;
+      }
+
+      function setFromT(tVal) {
+        state.sigma = 1;
+        state.t = Math.max(0, Math.min(1, tVal));
+        if (state.t < 1) state.tp = 0;
+        state.u = state.t < 1 ? (1 + state.t) : (2 + state.tp);
+      }
+
+      function setFromTp(tpVal) {
+        state.sigma = 1;
+        state.t = 1;
+        state.tp = Math.max(0, Math.min(1, tpVal));
+        state.u = 2 + state.tp;
+      }
+
+      // ---------- Complete Dataset for All 16 Ordered 1/16-BPS Pairs ----------
+      // Keys use 'c' (\ghc), 'g' (\bar{\phi}), 'be' (\hat{\psi}_+), 'b' (\fhat)
+      const LETTERS = [
+        { id: 'c', sym: 'c^A', short: 'c', hol: 'c^{(0)A}', name: 'BRST 鬼场' },
+        { id: 'g', sym: 'φ̄_I', short: 'φ̄', hol: 'γ_I^{(0)}', name: '反手征标量' },
+        { id: 'be', sym: 'ψ̂_+^I', short: 'ψ̂₊', hol: 'i√2 β^{(0)I}', name: 'BV 完备费米子' },
+        { id: 'b', sym: 'f̂_A', short: 'f̂', hol: '4 b_A^{(0)}', name: 'BV 自对偶曲率' }
+      ];
+
+      const PAIRS_DATA = {
+        'g,be': {
+          title: '(φ̄_I, ψ̂_+^J) — Konishi 反常通道',
+          nonzero: true,
+          compStd: 4, afStd: 0, logStd: 4, ratTerms: 8, ctTerms: '8 + 8',
+          wick: { UPP: 576, UKP: 72, UPK: 80, T1P: 32, T1K: 4 },
+          planarClass: '−i√2 g² (∂_+ c₁)(∂_+ c₂)  ≃  +2√2 i g² λ̄_ȧ λ̄^ȧ',
+          generalKernel: 'ℬ_phys(φ̄_I, ψ̂_+^J) = +i√2 g² (t_C)^K_I (t_E)^J_K c_1^C c_2^E',
+          coboundaryPrim: '−ℏ (i√2 g² / 32π²) tr_R(V_+ȧ λ̄^ȧ)  +  (1−t)(Q^BV+δ_susy)[(i√2 g²/64π²) tr_R(V_+ȧ ∂_+^ȧ c)]',
+          summary: '物理标准规范下由 4 张 Yukawa–BRST 三角形 S₁–S₄ 给出（单图携带 ±½ log(3/2)，在 S₁+S₂ 与 S₃+S₄ 中成对相消）；沿 t→1 连续切换为分裂规范 Dolbeault 割线 A₁, A₂, B, C，再沿 t′→1 将辅助 ψ_+ 割线 A₁=(1−t′)/9 压缩为零，同时 P_ac^(t′)(λ̄, V^‡+) 收缩焊接 ∂_+c ↦ 2λ̄。',
+          diagrams: [
+            {
+              id: 'S12', name: 'S₁ + S₂ (Yukawa–BRST 割 e₁)',
+              kind: 'std', cutEdge: 1,
+              e1: { type: 'cut', lbl: 'Ǩ_ε(ψ_+ ψ^‡+)' },
+              e2: { type: 'fer', lbl: 'ψ̂_+ ψ̄ (恒 1)' },
+              e3: { type: 'bos', lbl: '(1−t) φ φ̄' },
+              ext1: { type: 'gho', lbl: 'c^A' }, ext2: { type: 'fer', lbl: 'λ̄^ȧB' },
+              hasContact: false,
+              weightFn: (sig, t, tp) => 1 - t,
+              logFn: (sig, t, tp) => (1 - t), // |+1/2| + |-1/2| = 1 unit before pair sum
+              ampTextFn: (sig, t, tp) => `${((1 - t) / 3).toFixed(3)} Θ_std  [±½(1−t)log(3/2) 成对抵消]`
+            },
+            {
+              id: 'S34', name: 'S₃ + S₄ (Yukawa–BRST 割 e₂)',
+              kind: 'std', cutEdge: 2,
+              e1: { type: 'fer', lbl: 'ψ̂_+ ψ̄' },
+              e2: { type: 'cut', lbl: 'Ǩ_ε(ψ̄ ψ^‡)' },
+              e3: { type: 'bos', lbl: '(1−t) φ φ̄' },
+              ext1: { type: 'gho', lbl: 'c^A' }, ext2: { type: 'fer', lbl: 'λ̄^ȧB' },
+              hasContact: false,
+              weightFn: (sig, t, tp) => 1 - t,
+              logFn: (sig, t, tp) => (1 - t),
+              ampTextFn: (sig, t, tp) => `${((1 - t) / 6).toFixed(3)} Θ_std  [∓½(1−t)log(3/2) 成对抵消]`
+            },
+            {
+              id: 'A1', name: 'A₁(t, t′) (辅助 ψ_+ 割线 → 0)',
+              kind: 'aux', cutEdge: 1,
+              e1: { type: 'cut', lbl: 'Ǩ_ε(ψ_+ ψ^‡+)' },
+              e2: { type: 'fer', lbl: 'ψ_+ ψ̄ [(1−t′)/3]' },
+              e3: { type: 'hol', lbl: 't φ̄ ψ̄^‡' },
+              ext1: { type: 'gho', lbl: 'c^A' }, ext2: { type: 'gho', lbl: 'c^B' },
+              hasContact: false,
+              weightFn: (sig, t, tp) => (t < 1 ? t * (1 - (2 / 3) * t) : (1 - tp) / 3),
+              logFn: () => 0,
+              ampTextFn: (sig, t, tp) => {
+                const v = t < 1 ? (t * (1 - (2 / 3) * t)) / 3 : (1 - tp) / 9;
+                return `${v.toFixed(3)} Θ₀  (无 log 3/2, t′→1 归零)`;
+              }
+            },
+            {
+              id: 'A2', name: 'A₂(t, t′) (β^(0)–γ^(2) 全纯割 e₁)',
+              kind: 'hol', cutEdge: 1,
+              e1: { type: 'cut', lbl: 'Ǩ_ε(F̄ F̄^‡)' },
+              e2: { type: 'hol', lbl: 'F̄^‡ ψ̄ [(2+t′)/3]' },
+              e3: { type: 'hol', lbl: 't φ̄ ψ̄^‡' },
+              ext1: { type: 'gho', lbl: 'c^A' }, ext2: { type: 'gho', lbl: 'c^B' },
+              hasContact: true,
+              weightFn: (sig, t, tp) => (t < 1 ? (2 / 3) * t * t : (2 + tp) / 3),
+              logFn: () => 0,
+              ampTextFn: (sig, t, tp) => {
+                const v = t < 1 ? (2 / 9) * t * t : (2 + tp) / 9;
+                return `${v.toFixed(3)} Θ₀  →  1/3 Θ₀`;
+              }
+            },
+            {
+              id: 'B', name: 'B(t, t′) (β^(1)–γ^(1) 全纯割 e₂)',
+              kind: 'hol', cutEdge: 2,
+              e1: { type: 'hol', lbl: 'β^(0) γ^(1)' },
+              e2: { type: 'cut', lbl: 'Ǩ_ε(ψ̄ ψ̄^‡)' },
+              e3: { type: 'hol', lbl: 't γ^(0) β^(1)' },
+              ext1: { type: 'gho', lbl: 'c^A' }, ext2: { type: 'gho', lbl: 'c^B' },
+              hasContact: true,
+              weightFn: (sig, t, tp) => t,
+              logFn: () => 0,
+              ampTextFn: (sig, t, tp) => `${(t / 3).toFixed(3)} Θ₀  →  1/3 Θ₀`
+            },
+            {
+              id: 'C', name: 'C(t, t′) (γ^(0)–β^(2) 全纯割 e₃ + x=y 融合)',
+              kind: 'hol', cutEdge: 3,
+              e1: { type: 'hol', lbl: 'β^(0) γ^(1)' },
+              e2: { type: 'hol', lbl: 'γ^(1) β^(1)' },
+              e3: { type: 'cut', lbl: 'Ǩ_ε(φ̄ φ̄^‡)' },
+              ext1: { type: 'gho', lbl: 'c^A' }, ext2: { type: 'gho', lbl: 'c^B' },
+              hasContact: true,
+              weightFn: (sig, t, tp) => t,
+              logFn: () => 0,
+              ampTextFn: (sig, t, tp) => `${(t / 3).toFixed(3)} Θ₀  →  1/3 Θ₀`
+            }
+          ]
+        }
+      };
+
+      // Mirror (be, g) from (g, be)
+      PAIRS_DATA['be,g'] = {
+        ...PAIRS_DATA['g,be'],
+        title: '(ψ̂_+^I, φ̄_J) — 交换序 Konishi 反常通道',
+        wick: { UPP: 576, UKP: 80, UPK: 72, T1P: 36, T1K: 5 },
+        generalKernel: 'ℬ_phys(ψ̂_+^I, φ̄_J) = +i√2 g² (t_C)^I_K (t_E)^K_J c_1^C c_2^E'
+      };
+
+      // (c, b) and (b, c): Ghost - Curvature
+      PAIRS_DATA['c,b'] = {
+        title: '(c^A, f̂_B) — 鬼场–自对偶曲率 BF 反常通道',
+        nonzero: true,
+        compStd: 7, afStd: 0, logStd: 7, ratTerms: 16, ctTerms: '8 + 12',
+        wick: { UPP: 1224, UKP: 68, UPK: 396, T1P: 90, T1K: 5 },
+        planarClass: '+4 g² (∂_+ c₁)(∂_+ c₂)',
+        generalKernel: 'ℬ_phys(c^A, f̂_B) = +4 g² C^A_{FC} C^F_{BE} c_1^C c_2^E',
+        coboundaryPrim: '(Q^BV + δ_susy) P_{ac,0}^{(2)} Θ_t  [含 8 项有理项 + 12 项 log(3/2) 精确上边缘]',
+        summary: '标准规范下含 7 个外腿单项式 (c c, c λ̄, λ̄ c, λ̄ λ̄)，全部携带 log(3/2)。在 t ∈ [0, ½] 上三胶子/协变鬼环随 (1−s₁) 脱落并激发 Q_mid 瞬态 ⟨λ̄ c′⟩_{1/2}；在 t ∈ [½, 1] 上 ⟨λ_+ λ̄⟩ 随 (1−s₂) 归零，收敛至纯全纯 BF 三角形的 3 个等权 (1/3) 割线。',
+        diagrams: [
+          {
+            id: 'cb_glu', name: '三胶子–协变鬼三角形 (Q_in+Q_out)',
+            kind: 'std', cutEdge: 1,
+            e1: { type: 'cut', lbl: 'Ǩ_ε(V_μ V^‡μ)' },
+            e2: { type: 'glu', lbl: '(1−s₁) V_μ V_ν' },
+            e3: { type: 'gho', lbl: '(1−s₁) c c′' },
+            ext1: { type: 'gho', lbl: 'c^C' }, ext2: { type: 'fer', lbl: 'λ̄^ȧE' },
+            hasContact: false,
+            weightFn: (sig, t) => Math.pow(1 - s1Of(t), 2),
+            logFn: (sig, t) => Math.pow(1 - s1Of(t), 2) * 1.4,
+            ampTextFn: (sig, t) => `${Math.pow(1 - s1Of(t), 2).toFixed(3)} · [含 log(3/2), t=½ 脱落]`
+          },
+          {
+            id: 'cb_dirac', name: 'Gaugino 协变 Dirac 环 (Q_ac 块)',
+            kind: 'std', cutEdge: 2,
+            e1: { type: 'hol', lbl: 'λ^‡− V_−' },
+            e2: { type: 'cut', lbl: 'Ǩ_ε(λ_+ λ^‡+)' },
+            e3: { type: 'fer', lbl: '(1−s₂) λ_+ λ̄' },
+            ext1: { type: 'fer', lbl: 'λ̄_1' }, ext2: { type: 'gho', lbl: 'c_2' },
+            hasContact: false,
+            weightFn: (sig, t) => 1 - s2Of(t),
+            logFn: (sig, t) => (1 - s2Of(t)) * 1.1,
+            ampTextFn: (sig, t) => `${(1 - s2Of(t)).toFixed(3)} · [含 log(3/2), t∈[½,1] 归零]`
+          },
+          {
+            id: 'cb_mid', name: 'Q_mid 瞬态 ⟨λ̄_ȧ c′⟩ 三角形',
+            kind: 'trans', cutEdge: 3,
+            e1: { type: 'hol', lbl: 's₁ V_− λ^‡−' },
+            e2: { type: 'trans', lbl: '½(s₁−s₂) λ̄ c′' },
+            e3: { type: 'cut', lbl: 'Ǩ_ε(c c^‡)' },
+            ext1: { type: 'gho', lbl: 'c^C' }, ext2: { type: 'fer', lbl: 'λ̄^ȧE' },
+            hasContact: false,
+            weightFn: (sig, t) => s1Of(t) - s2Of(t),
+            logFn: (sig, t) => 0.4 * (s1Of(t) - s2Of(t)),
+            ampTextFn: (sig, t) => `${(0.5 * (s1Of(t) - s2Of(t))).toFixed(3)} · [t=½ 达峰值 0.50]`
+          },
+          {
+            id: 'cb_h1', name: 'BF 全纯割 e₁ (b^(0)–c^(2))',
+            kind: 'hol', cutEdge: 1,
+            e1: { type: 'cut', lbl: 'Ǩ_ε(b^(0) c^(2))' },
+            e2: { type: 'hol', lbl: 'P_hol(c^(0), b^(1))' },
+            e3: { type: 'hol', lbl: 'P_hol(c^(1), b^(0))' },
+            ext1: { type: 'gho', lbl: 'c^C' }, ext2: { type: 'gho', lbl: 'c^E' },
+            hasContact: true,
+            weightFn: (sig, t) => 0.5 * (1 + s1Of(t)) * s1Of(t),
+            logFn: () => 0,
+            ampTextFn: (sig, t) => `${((1 / 3) * 0.5 * (1 + s1Of(t)) * s1Of(t)).toFixed(3)} · (+4g²)  →  1/3`
+          },
+          {
+            id: 'cb_h2', name: 'BF 全纯割 e₂ (b^(1)–c^(1))',
+            kind: 'hol', cutEdge: 2,
+            e1: { type: 'hol', lbl: 'P_hol(b^(0), c^(1))' },
+            e2: { type: 'cut', lbl: 'Ǩ_ε(V_− V^‡−)' },
+            e3: { type: 'hol', lbl: 'P_hol(c^(0), b^(1))' },
+            ext1: { type: 'gho', lbl: 'c^C' }, ext2: { type: 'gho', lbl: 'c^E' },
+            hasContact: true,
+            weightFn: (sig, t) => s1Of(t),
+            logFn: () => 0,
+            ampTextFn: (sig, t) => `${(s1Of(t) / 3).toFixed(3)} · (+4g²)  →  1/3`
+          },
+          {
+            id: 'cb_h3', name: 'BF 全纯割 e₃ (c^(0)–b^(2) + 接触融合)',
+            kind: 'hol', cutEdge: 3,
+            e1: { type: 'hol', lbl: 'P_hol(b^(0), c^(1))' },
+            e2: { type: 'hol', lbl: 'P_hol(c^(1), b^(1))' },
+            e3: { type: 'cut', lbl: 'Ǩ_ε(c c^‡)' },
+            ext1: { type: 'gho', lbl: 'c^C' }, ext2: { type: 'gho', lbl: 'c^E' },
+            hasContact: true,
+            weightFn: (sig, t) => 0.5 * (s1Of(t) + s2Of(t)),
+            logFn: () => 0,
+            ampTextFn: (sig, t) => `${((s1Of(t) + s2Of(t)) / 6).toFixed(3)} · (+4g²)  →  1/3`
+          }
+        ]
+      };
+      PAIRS_DATA['b,c'] = {
+        ...PAIRS_DATA['c,b'],
+        title: '(f̂_A, c^B) — 自对偶曲率–鬼场 BF 反常通道',
+        wick: { UPP: 1224, UKP: 396, UPK: 68, T1P: 68, T1K: 22 },
+        generalKernel: 'ℬ_phys(f̂_A, c^B) = +4 g² C^F_{AC} C^B_{FE} c_1^C c_2^E'
+      };
+
+      // (g, b) and (b, g): Scalar - Curvature
+      PAIRS_DATA['g,b'] = {
+        title: '(φ̄_I, f̂_B) — 标量–曲率规范物质混合通道',
+        nonzero: true,
+        compStd: 6, afStd: 0, logStd: 6, ratTerms: 24, ctTerms: '8 + 8',
+        wick: { UPP: 1088, UKP: 136, UPK: 352, T1P: 80, T1K: 10 },
+        planarClass: '+4 g² (c₁ φ̄₂ − φ̄₁ c₂)',
+        generalKernel: 'ℬ_phys(φ̄_I, f̂_B) = 4g²(t_E)^L_I(t_B)^K_L c_1^E φ̄_{K,2} − 4ig²(t_F)^K_I C^F_{BE} φ̄_{K,1} c_2^E',
+        coboundaryPrim: '(Q^BV + δ_susy) P_{ac,0}^{(2)} Θ_t  [8 项有理项 + 8 项 log(3/2) 消去 λ̄ 与 1/k² 标量极点]',
+        summary: '结合胶子–标量最小耦合与 Yukawa 耦合：在 Q_std 下有 6 个外腿组分全部含 log(3/2)。胶子线随 (1−s₁) 在 t=½ 截断，标量线 ⟨φ φ̄⟩ 随 (1−t) 在 t=1 截断，留下纯 BF–βγ 混合全纯三角形（3 条割线各占 1/3）。',
+        diagrams: [
+          {
+            id: 'gb_glu', name: '胶子–标量最小耦合三角形',
+            kind: 'std', cutEdge: 1,
+            e1: { type: 'cut', lbl: 'Ǩ_ε(V_μ V^‡μ)' },
+            e2: { type: 'glu', lbl: '(1−s₁) V_μ V_ν' },
+            e3: { type: 'bos', lbl: '(1−t) φ φ̄' },
+            ext1: { type: 'fer', lbl: 'λ̄_1' }, ext2: { type: 'bos', lbl: 'φ̄_2' },
+            hasContact: false,
+            weightFn: (sig, t) => (1 - s1Of(t)) * (1 - t),
+            logFn: (sig, t) => 1.3 * (1 - s1Of(t)) * (1 - t),
+            ampTextFn: (sig, t) => `${((1 - s1Of(t)) * (1 - t)).toFixed(3)} · [含 log(3/2), t=½ 归零]`
+          },
+          {
+            id: 'gb_yuk', name: 'Gaugino–手征费米子 Yukawa 三角形',
+            kind: 'std', cutEdge: 2,
+            e1: { type: 'fer', lbl: '(1−t) ψ_− ψ̄' },
+            e2: { type: 'cut', lbl: 'Ǩ_ε(λ_+ λ^‡+)' },
+            e3: { type: 'fer', lbl: '(1−s₂) λ_+ λ̄' },
+            ext1: { type: 'bos', lbl: 'φ̄_1' }, ext2: { type: 'fer', lbl: 'λ̄_2' },
+            hasContact: false,
+            weightFn: (sig, t) => (1 - t) * (1 - s2Of(t)),
+            logFn: (sig, t) => (1 - t) * (1 - s2Of(t)),
+            ampTextFn: (sig, t) => `${((1 - t) * (1 - s2Of(t))).toFixed(3)} · [含 log(3/2), t=1 归零]`
+          },
+          {
+            id: 'gb_h1', name: 'BF–βγ 全纯割 e₁ (1/3 份额)',
+            kind: 'hol', cutEdge: 1,
+            e1: { type: 'cut', lbl: 'Ǩ_ε(γ^(0) β^(2))' },
+            e2: { type: 'hol', lbl: 't γ^(0) β^(1)' },
+            e3: { type: 'hol', lbl: 's₁ c^(1) b^(0)' },
+            ext1: { type: 'gho', lbl: 'c_1' }, ext2: { type: 'bos', lbl: 'φ̄_2' },
+            hasContact: true,
+            weightFn: (sig, t) => t * s1Of(t),
+            logFn: () => 0,
+            ampTextFn: (sig, t) => `${((t * s1Of(t)) / 3).toFixed(3)} · (+4g²)  →  1/3`
+          },
+          {
+            id: 'gb_h2', name: 'BF–βγ 全纯割 e₂ (1/3 份额)',
+            kind: 'hol', cutEdge: 2,
+            e1: { type: 'hol', lbl: 't γ^(0) β^(1)' },
+            e2: { type: 'cut', lbl: 'Ǩ_ε(b^(1) c^(1))' },
+            e3: { type: 'hol', lbl: 's₁ c^(0) b^(1)' },
+            ext1: { type: 'gho', lbl: 'c_1' }, ext2: { type: 'bos', lbl: 'φ̄_2' },
+            hasContact: true,
+            weightFn: (sig, t) => t * s1Of(t),
+            logFn: () => 0,
+            ampTextFn: (sig, t) => `${((t * s1Of(t)) / 3).toFixed(3)} · (+4g²)  →  1/3`
+          },
+          {
+            id: 'gb_h3', name: 'BF–βγ 全纯割 e₃ (1/3 份额 + x=y 融合)',
+            kind: 'hol', cutEdge: 3,
+            e1: { type: 'hol', lbl: 't γ^(0) β^(1)' },
+            e2: { type: 'hol', lbl: 'P_hol(β, γ)' },
+            e3: { type: 'cut', lbl: 'Ǩ_ε(b^(0) c^(2))' },
+            ext1: { type: 'bos', lbl: 'φ̄_1' }, ext2: { type: 'gho', lbl: 'c_2' },
+            hasContact: true,
+            weightFn: (sig, t) => t * 0.5 * (s1Of(t) + s2Of(t)),
+            logFn: () => 0,
+            ampTextFn: (sig, t) => `${((t * (s1Of(t) + s2Of(t))) / 6).toFixed(3)} · (−4g²)  →  1/3`
+          }
+        ]
+      };
+      PAIRS_DATA['b,g'] = {
+        ...PAIRS_DATA['g,b'],
+        title: '(f̂_A, φ̄_J) — 曲率–标量规范物质混合通道',
+        wick: { UPP: 1088, UKP: 352, UPK: 136, T1P: 68, T1K: 22 },
+        generalKernel: 'ℬ_phys(f̂_A, φ̄_J) = 4ig² C^F_{AE}(t_F)^K_J c_1^E φ̄_{K,2} − 4g²(t_A)^K_L(t_E)^L_J φ̄_{K,1} c_2^E'
+      };
+
+      // (be, b) and (b, be): Fermion - Curvature (+ Wbar superpotential!)
+      PAIRS_DATA['be,b'] = {
+        title: '(ψ̂_+^I, f̂_B) — 完备费米子–曲率及反全纯超势 W̄ 通道',
+        nonzero: true,
+        compStd: 13, afStd: 6, logStd: 10, ratTerms: 72, ctTerms: '16 + 16',
+        wick: { UPP: 2448, UKP: 340, UPK: 792, T1P: 180, T1K: 25 },
+        planarClass: '+4 g² (c₁ ψ̂_{+,2} + ψ̂_{+,1} c₂)  −  4i√2 g ȳ φ̄₁ φ̄₂',
+        generalKernel: 'ℬ_phys(ψ̂_+^I, f̂_B) = 4g²(t_E)^I_L(t_B)^L_K c_1^E ψ̂_{+,2}^K − 4ig²(t_F)^I_K C^F_{BE} ψ̂_{+,1}^K c_2^E − 4√2 g W̄^{IKM}(t_B)^L_M φ̄_{K,1} φ̄_{L,2}',
+        coboundaryPrim: '(Q^BV + δ_susy) P_{ac,0}^{(2)} Θ_t  [含 6 个显式反场 F̄^‡ 外腿单项式 + 16 项 log(3/2) 上边缘]',
+        summary: '极具代表性的多机制通道：Q_std 下产生 13 个外腿单项式（其中 6 个显式含反场 F̄^‡，10 个含 log(3/2)，共 72 项有理项）。沿 (t, t′) 收缩后，胶子与 λ_+ 环脱落，F̄^‡ 与 ψ_+ 精确重组为全纯 β^(0)，同时浮现规范输出 (c ψ̂_+) 与反全纯超势输出 (−4i√2 g ȳ φ̄₁ φ̄₂)！',
+        diagrams: [
+          {
+            id: 'beb_glu', name: '胶子–费米子协变环 (含 log 3/2)',
+            kind: 'std', cutEdge: 1,
+            e1: { type: 'cut', lbl: 'Ǩ_ε(ψ_+ ψ^‡+)' },
+            e2: { type: 'glu', lbl: '(1−s₁) V_μ V_ν' },
+            e3: { type: 'fer', lbl: '(1−2t/3) ψ_+ ψ̄' },
+            ext1: { type: 'fer', lbl: 'λ̄_1' }, ext2: { type: 'fer', lbl: 'ψ_+2' },
+            hasContact: false,
+            weightFn: (sig, t) => (1 - s1Of(t)) * (1 - (2 / 3) * t),
+            logFn: (sig, t) => 1.5 * (1 - s1Of(t)),
+            ampTextFn: (sig, t) => `${((1 - s1Of(t)) * (1 - (2 / 3) * t)).toFixed(3)} · [t=½ 胶子脱落]`
+          },
+          {
+            id: 'beb_af', name: '反场 F̄^‡–Gaugino 混合三角形 (6 项反场腿)',
+            kind: 'std', cutEdge: 2,
+            e1: { type: 'hol', lbl: 't F̄^‡ ψ̄' },
+            e2: { type: 'cut', lbl: 'Ǩ_ε(λ_+ λ^‡+)' },
+            e3: { type: 'fer', lbl: '(1−s₂) λ_+ λ̄' },
+            ext1: { type: 'con', lbl: 'F̄^‡_1' }, ext2: { type: 'fer', lbl: 'λ̄_2' },
+            hasContact: false,
+            weightFn: (sig, t) => 1 - s2Of(t),
+            logFn: (sig, t) => 1.2 * (1 - s2Of(t)),
+            ampTextFn: (sig, t) => `${(1 - s2Of(t)).toFixed(3)} · [反场协变混合, t=1 归零]`
+          },
+          {
+            id: 'beb_aux', name: '辅助 ψ_+ 残余割线 [(1−t′)/3 → 0]',
+            kind: 'aux', cutEdge: 1,
+            e1: { type: 'cut', lbl: 'Ǩ_ε(ψ_+ ψ^‡+)' },
+            e2: { type: 'fer', lbl: '[(1−t′)/3] ψ_+ ψ̄' },
+            e3: { type: 'hol', lbl: 's₁ V_− λ^‡−' },
+            ext1: { type: 'gho', lbl: 'c_1' }, ext2: { type: 'fer', lbl: 'ψ̂_+2' },
+            hasContact: false,
+            weightFn: (sig, t, tp) => (t < 1 ? t * (1 - (2 / 3) * t) : (1 - tp) / 3),
+            logFn: () => 0,
+            ampTextFn: (sig, t, tp) => `${(t < 1 ? t * (1 - (2 / 3) * t) : (1 - tp) / 3).toFixed(3)} · [t′→1 归零]`
+          },
+          {
+            id: 'beb_hol_g', name: '全纯规范三角形 (BF–βγ → c ψ̂_+)',
+            kind: 'hol', cutEdge: 2,
+            e1: { type: 'hol', lbl: 'P_hol(β^(0), γ^(1))' },
+            e2: { type: 'cut', lbl: 'Ǩ_hol(b, c)' },
+            e3: { type: 'hol', lbl: 'P_hol(c^(1), b^(0))' },
+            ext1: { type: 'gho', lbl: 'c_1' }, ext2: { type: 'hol', lbl: 'ψ̂_+2' },
+            hasContact: true,
+            weightFn: (sig, t, tp) => (t < 1 ? (2 / 3) * t * s1Of(t) : (2 + tp) / 3),
+            logFn: () => 0,
+            ampTextFn: (sig, t, tp) => `${(t < 1 ? (2 / 3) * t * s1Of(t) : (2 + tp) / 3).toFixed(3)} · (+4g² c ψ̂_+)`
+          },
+          {
+            id: 'beb_hol_w', name: '反全纯超势 W̄(γ) 三角形 (→ φ̄₁ φ̄₂)',
+            kind: 'hol', cutEdge: 3,
+            e1: { type: 'hol', lbl: 'P_hol(β^(0), γ^(1))' },
+            e2: { type: 'hol', lbl: '∂³W̄(γ) 顶点' },
+            e3: { type: 'cut', lbl: 'Ǩ_hol(γ, β)' },
+            ext1: { type: 'bos', lbl: 'φ̄_1' }, ext2: { type: 'bos', lbl: 'φ̄_2' },
+            hasContact: true,
+            weightFn: (sig, t) => t * s1Of(t),
+            logFn: () => 0,
+            ampTextFn: (sig, t) => `${(t * s1Of(t)).toFixed(3)} · (−4i√2 g ȳ φ̄₁ φ̄₂)`
+          }
+        ]
+      };
+      PAIRS_DATA['b,be'] = {
+        ...PAIRS_DATA['be,b'],
+        title: '(f̂_A, ψ̂_+^J) — 曲率–完备费米子及反全纯超势 W̄ 通道',
+        wick: { UPP: 2448, UKP: 792, UPK: 340, T1P: 136, T1K: 44 },
+        generalKernel: 'ℬ_phys(f̂_A, ψ̂_+^J) = −4ig² C^F_{AE}(t_F)^J_K c_1^E ψ̂_{+,2}^K + 4g²(t_A)^L_K(t_E)^J_L ψ̂_{+,1}^K c_2^E + 4√2 g(t_A)^K_M W̄^{MJL} φ̄_{K,1} φ̄_{L,2}'
+      };
+
+      // (be, be): Pure Wbar Yukawa channel
+      PAIRS_DATA['be,be'] = {
+        title: '(ψ̂_+^I, ψ̂_+^J) — 反全纯超势 W̄ Yukawa 双费米子通道',
+        nonzero: true,
+        compStd: 6, afStd: 0, logStd: 4, ratTerms: 32, ctTerms: '8 + 8',
+        wick: { UPP: 1296, UKP: 180, UPK: 180, T1P: 72, T1K: 10 },
+        planarClass: '+2 g ȳ (c₁ φ̄₂ − φ̄₁ c₂)   [注: W̄=0 时恒为零]',
+        generalKernel: 'ℬ_phys(ψ̂_+^I, ψ̂_+^J) = −2ig(t_E)^I_M W̄^{MJK} c_1^E φ̄_{K,2} − 2ig W̄^{IKM}(t_E)^J_M φ̄_{K,1} c_2^E',
+        coboundaryPrim: '(Q^BV + δ_susy) P_{ac,0}^{(2)} Θ_t  [共轭物理超势 W(φ)=(W̄)^† 由手征荷 χ ≥ 1 全圈严格解耦！]',
+        summary: '纯由反全纯超势 W̄(φ̄) 与规范耦合共同驱动（W̄=0 时整条通道恒为零；而物理共轭超势 W(φ) 因手征荷 χ(ℒ_W) ≥ +1 在全圈严格脱落）。沿 t′→1，辅助场接触桥 P_ac^(t′)(F, F̄) 将物理 Yukawa 顶点与 F̄∂W̄ 融合成全纯 ∂³W̄(γ) 三角形！',
+        diagrams: [
+          {
+            id: 'bebe_std', name: '物理 Yukawa–标量–Gaugino 三角形',
+            kind: 'std', cutEdge: 1,
+            e1: { type: 'cut', lbl: 'Ǩ_ε(ψ_+ ψ^‡+)' },
+            e2: { type: 'bos', lbl: '(1−t) φ φ̄' },
+            e3: { type: 'fer', lbl: '(1−s₂) λ_+ λ̄' },
+            ext1: { type: 'fer', lbl: 'λ̄_1' }, ext2: { type: 'bos', lbl: 'φ̄_2' },
+            hasContact: false,
+            weightFn: (sig, t) => (1 - t) * (1 - s2Of(t)),
+            logFn: (sig, t) => (1 - t) * (1 - s2Of(t)),
+            ampTextFn: (sig, t) => `${((1 - t) * (1 - s2Of(t))).toFixed(3)} · [含 4 项 log(3/2), t=1 归零]`
+          },
+          {
+            id: 'bebe_aux', name: '辅助 F–F̄ 接触过渡割线',
+            kind: 'aux', cutEdge: 2,
+            e1: { type: 'fer', lbl: '[(1−t′)/3] ψ_+ ψ̄' },
+            e2: { type: 'cut', lbl: 'Ǩ_ε(F F^‡)' },
+            e3: { type: 'con', lbl: 'P_ac(F, F̄) Δ_{ε,L}' },
+            ext1: { type: 'gho', lbl: 'c_1' }, ext2: { type: 'bos', lbl: 'φ̄_2' },
+            hasContact: true,
+            weightFn: (sig, t, tp) => (t < 1 ? t * (1 - (2 / 3) * t) : (1 - tp) / 3),
+            logFn: () => 0,
+            ampTextFn: (sig, t, tp) => `${(t < 1 ? t * (1 - (2 / 3) * t) : (1 - tp) / 3).toFixed(3)} · [t′→1 压缩至 0]`
+          },
+          {
+            id: 'bebe_hol1', name: 'W̄–βγ–BF 全纯割 e₁ (1/3)',
+            kind: 'hol', cutEdge: 1,
+            e1: { type: 'cut', lbl: 'Ǩ_hol(β, γ)' },
+            e2: { type: 'hol', lbl: 'P_hol(β^(0), γ^(1))' },
+            e3: { type: 'hol', lbl: '∂³W̄(γ) 顶点' },
+            ext1: { type: 'gho', lbl: 'c_1' }, ext2: { type: 'bos', lbl: 'φ̄_2' },
+            hasContact: true,
+            weightFn: (sig, t, tp) => (t < 1 ? t * t : (2 + tp) / 3),
+            logFn: () => 0,
+            ampTextFn: (sig, t) => `${((t * t) / 3).toFixed(3)} · (+2gȳ)  →  1/3`
+          },
+          {
+            id: 'bebe_hol23', name: 'W̄–βγ–BF 全纯割 e₂ + e₃ (2/3 + x=y 融合)',
+            kind: 'hol', cutEdge: 3,
+            e1: { type: 'hol', lbl: 'P_hol(β, γ)' },
+            e2: { type: 'hol', lbl: 'P_hol(γ, β)' },
+            e3: { type: 'cut', lbl: 'Ǩ_hol(γ, β)' },
+            ext1: { type: 'bos', lbl: 'φ̄_1' }, ext2: { type: 'gho', lbl: 'c_2' },
+            hasContact: true,
+            weightFn: (sig, t) => t,
+            logFn: () => 0,
+            ampTextFn: (sig, t) => `${((2 / 3) * t).toFixed(3)} · (−2gȳ)  →  2/3`
+          }
+        ]
+      };
+
+      // (b, b): Flagship Glueball (fhat, fhat) — 34 components, 496 terms!
+      PAIRS_DATA['b,b'] = {
+        title: '(f̂_A, f̂_B) — 自对偶胶球算符旗舰通道 [34 组分 / 496 项 → 4 全纯项]',
+        nonzero: true,
+        compStd: 34, afStd: 8, logStd: 30, ratTerms: 496, ctTerms: '24 + 24',
+        wick: { UPP: 4624, UKP: 1496, UPK: 1496, T1P: 340, T1K: 110 },
+        planarClass: '+4 g² (c₁ f̂₂ − f̂₁ c₂)  −  8i√2 g² (φ̄₁ ψ̂_{+,2} − ψ̂_{+,1} φ̄₂)',
+        generalKernel: 'Q₁(κ_{AB} f_{++}^A f_{++}^B) = [g² C₂(𝔤)/(4π²)] κ_{AB}(∇_{+ȧ} f_{++}^A)λ̄^{ȧB} − [i√2 g² C₂(R)/(4π²)](∇_{+ȧ}ψ_+^I)(∇_+^ȧ φ̄_I)',
+        coboundaryPrim: '(Q^BV + δ_susy) P_{ac,0}^{(2)} Θ_t  [24 项有理 + 24 项 log(3/2)；注意未投影 ∂_+V_+ 尾巴在 t′→1 下由 π_∞(V_+)=0 彻底归零]',
+        summary: '全表最壮观的同伦坍缩！在 Q_std 下含 4,624 个 Wick 缩并、34 个外腿单项式（8 个含反场）、496 项有理项及 30 个 log(3/2) 组分！沿 t→½，全部三胶子环随 (1−s₁)² 瞬间消失；二次项 f_{++}^{(2)} 泡图因旋量零性 (σ^μ)_{+ȧ}(σ_μ)_{+ḃ}=0 恒为零；沿 t′→1，f̂ 中未投影 ∂_+V_+ 携带的 24 项上边缘 log(3/2) 随 π_∞(V_+)=0 完全湮灭，仅剩纯粹的 BF 胶子环与 βγ 物质环！',
+        diagrams: [
+          {
+            id: 'bb_ym3', name: '3-胶子 Yang–Mills 顶点三角形 [496 项核心源]',
+            kind: 'std', cutEdge: 1,
+            e1: { type: 'cut', lbl: 'Ǩ_ε(V_μ V^‡μ)' },
+            e2: { type: 'glu', lbl: '(1−s₁) V_ν V_ρ' },
+            e3: { type: 'glu', lbl: '(1−s₁) V_σ V_τ' },
+            ext1: { type: 'glu', lbl: 'V_+1' }, ext2: { type: 'fer', lbl: 'λ̄_2' },
+            hasContact: false,
+            weightFn: (sig, t) => Math.pow(1 - s1Of(t), 2),
+            logFn: (sig, t) => 2.2 * Math.pow(1 - s1Of(t), 2),
+            ampTextFn: (sig, t) => `${Math.pow(1 - s1Of(t), 2).toFixed(3)} · [t ≥ ½ 彻底脱落 = 0]`
+          },
+          {
+            id: 'bb_dirac', name: '协变 Gaugino / 物质费米子环 (Q_ac)',
+            kind: 'std', cutEdge: 2,
+            e1: { type: 'fer', lbl: '(1−s₂) λ_+ λ̄' },
+            e2: { type: 'cut', lbl: 'Ǩ_ε(λ λ^‡)' },
+            e3: { type: 'fer', lbl: '(1−t) ψ_− ψ̄' },
+            ext1: { type: 'fer', lbl: 'λ̄_1' }, ext2: { type: 'con', lbl: 'F̄^‡_2' },
+            hasContact: false,
+            weightFn: (sig, t) => 1 - s2Of(t),
+            logFn: (sig, t) => 1.6 * (1 - s2Of(t)),
+            ampTextFn: (sig, t) => `${(1 - s2Of(t)).toFixed(3)} · [t ∈ [½,1] 随 s₂→1 归零]`
+          },
+          {
+            id: 'bb_bub', name: '非线性 f_{++}^{(2)} = ½g[V_+,V_+] 二顶点泡图',
+            kind: 'zero', cutEdge: 1,
+            e1: { type: 'cut', lbl: 'Ǩ_ε(V_+ V^‡μ)' },
+            e2: { type: 'glu', lbl: '(σ^μ)_+ (σ_μ)_+ ≡ 0' },
+            e3: { type: 'glu', lbl: '积分前代数恒零' },
+            ext1: { type: 'glu', lbl: 'V_+' }, ext2: { type: 'gho', lbl: 'c' },
+            hasContact: false,
+            weightFn: () => 0,
+            logFn: () => 0,
+            ampTextFn: () => '0.000  [(σ^μ)_{+ȧ}(σ_μ)_{+ḃ} = 0 恒零]'
+          },
+          {
+            id: 'bb_vtail', name: '未投影 ∂_+V_+ 分裂规范上边缘尾巴 (GS→∂̄*)',
+            kind: 'aux', cutEdge: 3,
+            e1: { type: 'hol', lbl: 'P_hol(b, c)' },
+            e2: { type: 'con', lbl: '(1−t′) P_ac(λ̄, V^‡+)' },
+            e3: { type: 'cut', lbl: 'Ǩ_ε(∂_+V_+)' },
+            ext1: { type: 'glu', lbl: '∂_+V_+' }, ext2: { type: 'fer', lbl: 'λ̄' },
+            hasContact: true,
+            weightFn: (sig, t, tp) => (t < 1 ? 0.8 * t : 0.8 * (1 - tp)),
+            logFn: (sig, t, tp) => (t < 1 ? 0.8 * t : 0.8 * (1 - tp)),
+            ampTextFn: (sig, t, tp) => `${(t < 1 ? t : 1 - tp).toFixed(3)} · [24 项上边缘 log(3/2), t′→1 湮灭]`
+          },
+          {
+            id: 'bb_bf', name: '全纯 BF 规范环 (→ +4g² C₂(𝔤) c f̂)',
+            kind: 'hol', cutEdge: 2,
+            e1: { type: 'hol', lbl: 'P_hol(b^(0), c^(1))' },
+            e2: { type: 'cut', lbl: 'Ǩ_hol(b, c)' },
+            e3: { type: 'hol', lbl: 'P_hol(c^(1), b^(0))' },
+            ext1: { type: 'gho', lbl: 'c_1' }, ext2: { type: 'hol', lbl: 'f̂_2' },
+            hasContact: true,
+            weightFn: (sig, t) => s1Of(t),
+            logFn: () => 0,
+            ampTextFn: (sig, t) => `${s1Of(t).toFixed(3)} · [+4g²(c₁ f̂₂ − f̂₁ c₂), 割线 1/3×3]`
+          },
+          {
+            id: 'bb_bg', name: '全纯 βγ 物质环 (→ −8i√2 g² C₂(R) φ̄ ψ̂_+)',
+            kind: 'hol', cutEdge: 3,
+            e1: { type: 'hol', lbl: 'P_hol(γ^(0), β^(1))' },
+            e2: { type: 'hol', lbl: 'P_hol(β^(1), γ^(0))' },
+            e3: { type: 'cut', lbl: 'Ǩ_hol(γ, β)' },
+            ext1: { type: 'bos', lbl: 'φ̄_1' }, ext2: { type: 'hol', lbl: 'ψ̂_+2' },
+            hasContact: true,
+            weightFn: (sig, t) => t * s1Of(t),
+            logFn: () => 0,
+            ampTextFn: (sig, t) => `${(t * s1Of(t)).toFixed(3)} · [−8i√2 g²(φ̄₁ ψ̂₊₂ − ψ̂₊₁ φ̄₂)]`
+          }
+        ]
+      };
+
+      // Six Exact-Zero Pairs: (c,c), (c,g), (g,c), (c,be), (be,c), (g,g)
+      const ZERO_PAIRS_META = {
+        'c,c':  { sym: '(c^A, c^B)', wick: { UPP: 324, UKP: 18, UPK: 18, T1P: 18, T1K: 1 }, reason: '鬼数守恒 gh = +2 且无 (b, β) 入射腿：式 (6.26) #(b,β)_ext = 1 − b₁ ≤ 0 禁止任何全纯或协变单圈三角形。' },
+        'c,g':  { sym: '(c^A, φ̄_J)', wick: { UPP: 288, UKP: 16, UPK: 36, T1P: 18, T1K: 1 }, reason: '(c^{(0)}, γ^{(0)}) 均无 (b, β) 动量激发腿，在 Q_std 下玻色–费米子圈精确抵消，全路径 (t, t′) 恒等于 0。' },
+        'g,c':  { sym: '(φ̄_I, c^B)', wick: { UPP: 288, UKP: 36, UPK: 16, T1P: 16, T1K: 2 }, reason: '与 (c^A, φ̄_J) 互为镜像：(c^{(0)}, γ^{(0)}) 缺少 (b, β) 收缩端，288 个候选 Wick 配对逐项相消为 0。' },
+        'c,be': { sym: '(c^A, ψ̂_+^J)', wick: { UPP: 648, UKP: 36, UPK: 90, T1P: 36, T1K: 2 }, reason: '仅含单个 β^{(0)} 腿，构成单圈三角形至少需要两条内部 (b, β) 传播子，648 个候选配对代数恒零。' },
+        'be,c': { sym: '(ψ̂_+^I, c^B)', wick: { UPP: 648, UKP: 90, UPK: 36, T1P: 36, T1K: 5 }, reason: '与 (c^A, ψ̂_+^J) 镜像对称：#(b, β) 腿计数锁定单圈贡献在任意 (σ, t, t′) 处严格为 0。' },
+        'g,g':  { sym: '(φ̄_I, φ̄_J)', wick: { UPP: 256, UKP: 32, UPK: 32, T1P: 16, T1K: 2 }, reason: '双反手征标量 ½-BPS 保护通道：手征荷 χ = 0 且无 (b, β) 腿，胶子环与 Gaugino 环在任意 t ∈ [0,1] 精确互消为 0！' }
+      };
+
+      Object.keys(ZERO_PAIRS_META).forEach((k) => {
+        const m = ZERO_PAIRS_META[k];
+        PAIRS_DATA[k] = {
+          title: `${m.sym} — BPS 保护精确零通道 (Θ_{t,t′} ≡ 0)`,
+          nonzero: false,
+          compStd: 0, afStd: 0, logStd: 0, ratTerms: 0, ctTerms: '0 + 0',
+          wick: m.wick,
+          planarClass: '0  (任意 (σ, t, t′) ∈ [0,1]³ 处严格为零)',
+          generalKernel: `ℬ_phys${m.sym} = 0  (全表示 (𝔤, R, W, W̄) 下恒成立)`,
+          coboundaryPrim: 'U₁(t, t′) ≡ 0  (连非平凡上边缘亦严格为零，无需有限抵消项)',
+          summary: m.reason,
+          diagrams: [
+            {
+              id: k + '_bos', name: '玻色胶子/标量候选环 (+C₂)',
+              kind: 'std', cutEdge: 1,
+              e1: { type: 'cut', lbl: 'Ǩ_ε' },
+              e2: { type: 'glu', lbl: '(1−s₁) 玻色子' },
+              e3: { type: 'bos', lbl: '+ 规范因子' },
+              ext1: { type: 'gho', lbl: '𝒳' }, ext2: { type: 'bos', lbl: '𝒴' },
+              hasContact: false,
+              weightFn: (sig, t) => 0.35 * (1 - s1Of(t)),
+              logFn: () => 0,
+              ampTextFn: () => '+𝒜_bos(t)  [与费米子环精确反号]'
+            },
+            {
+              id: k + '_fer', name: '费米 Gaugino/鬼候选环 (−C₂)',
+              kind: 'std', cutEdge: 1,
+              e1: { type: 'cut', lbl: 'Ǩ_ε' },
+              e2: { type: 'fer', lbl: '−(1−s₁) 费米子' },
+              e3: { type: 'gho', lbl: '− 规范因子' },
+              ext1: { type: 'gho', lbl: '𝒳' }, ext2: { type: 'bos', lbl: '𝒴' },
+              hasContact: false,
+              weightFn: (sig, t) => 0.35 * (1 - s1Of(t)),
+              logFn: () => 0,
+              ampTextFn: () => '−𝒜_bos(t)  [玻色+费米 = 0.000]'
+            },
+            {
+              id: k + '_hol', name: '全纯 Dolbeault (b,β)-腿计数判据',
+              kind: 'zero', cutEdge: 2,
+              e1: { type: 'hol', lbl: '#(b,β)_ext = 1−b₁−E_out' },
+              e2: { type: 'cut', lbl: 'b₁=1 ⇒ 缺腿禁戒' },
+              e3: { type: 'hol', lbl: '恒无全纯图' },
+              ext1: { type: 'gho', lbl: 'π(𝒳)' }, ext2: { type: 'bos', lbl: 'π(𝒴)' },
+              hasContact: false,
+              weightFn: () => 0,
+              logFn: () => 0,
+              ampTextFn: () => '0.000  [Theorem 6.5 (b,β) 腿计数禁戒]'
+            }
+          ]
+        };
+      });
+
+      // ---------- Procedural SVG Primitives for Feynman Diagrams ----------
+      function svgArrowMid(x1, y1, x2, y2, color, op, size = 4.6) {
+        const mx = 0.5 * (x1 + x2);
+        const my = 0.5 * (y1 + y2);
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const len = Math.hypot(dx, dy) || 1;
+        const ux = dx / len;
+        const uy = dy / len;
+        const nx = -uy;
+        const ny = ux;
+        const p1 = `${(mx + ux * size).toFixed(1)},${(my + uy * size).toFixed(1)}`;
+        const p2 = `${(mx - ux * size * 0.75 + nx * size * 0.68).toFixed(1)},${(my - uy * size * 0.75 + ny * size * 0.68).toFixed(1)}`;
+        const p3 = `${(mx - ux * size * 0.75 - nx * size * 0.68).toFixed(1)},${(my - uy * size * 0.75 - ny * size * 0.68).toFixed(1)}`;
+        return `<polygon points="${p1} ${p2} ${p3}" fill="${color}" fill-opacity="${op.toFixed(2)}" />`;
+      }
+
+      function svgWavyPath(x1, y1, x2, y2, waves = 7, amp = 3.4) {
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const len = Math.hypot(dx, dy) || 1;
+        const ux = dx / len;
+        const uy = dy / len;
+        const nx = -uy;
+        const ny = ux;
+        const N = waves * 2;
+        let d = `M ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+        for (let i = 0; i < N; i++) {
+          const sA = (i + 0.5) / N;
+          const sB = (i + 1) / N;
+          const sign = i % 2 === 0 ? 1 : -1;
+          const cx = x1 + dx * sA + nx * amp * sign;
+          const cy = y1 + dy * sA + ny * amp * sign;
+          const ex = x1 + dx * sB;
+          const ey = y1 + dy * sB;
+          d += ` Q ${cx.toFixed(1)} ${cy.toFixed(1)}, ${ex.toFixed(1)} ${ey.toFixed(1)}`;
+        }
+        return d;
+      }
+
+      function drawFeynmanEdge(x1, y1, x2, y2, spec, pal, weight) {
+        const op = Math.max(0.14, Math.min(1.0, 0.16 + 0.84 * weight));
+        const sw = (1.1 + 1.15 * weight).toFixed(2);
+        const dx = x2 - x1, dy = y2 - y1;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len, ny = dx / len;
+        const mx = 0.5 * (x1 + x2), my = 0.5 * (y1 + y2);
+
+        if (spec.type === 'cut') {
+          // Crimson double-rail slashed line =//=
+          const off = 2.0;
+          const r1 = `<line x1="${(x1 + nx * off).toFixed(1)}" y1="${(y1 + ny * off).toFixed(1)}" x2="${(x2 + nx * off).toFixed(1)}" y2="${(y2 + ny * off).toFixed(1)}" stroke="${pal.cut}" stroke-width="1.5" stroke-opacity="${op.toFixed(2)}" />`;
+          const r2 = `<line x1="${(x1 - nx * off).toFixed(1)}" y1="${(y1 - ny * off).toFixed(1)}" x2="${(x2 - nx * off).toFixed(1)}" y2="${(y2 - ny * off).toFixed(1)}" stroke="${pal.cut}" stroke-width="1.5" stroke-opacity="${op.toFixed(2)}" />`;
+          const ux = dx / len, uy = dy / len;
+          const sl1 = `<line x1="${(mx - ux * 4 - nx * 4.6).toFixed(1)}" y1="${(my - uy * 4 - ny * 4.6).toFixed(1)}" x2="${(mx + ux * 1 + nx * 4.6).toFixed(1)}" y2="${(my + uy * 1 + ny * 4.6).toFixed(1)}" stroke="${pal.cut}" stroke-width="1.6" stroke-opacity="${op.toFixed(2)}" />`;
+          const sl2 = `<line x1="${(mx - ux * 1 - nx * 4.6).toFixed(1)}" y1="${(my - uy * 1 - ny * 4.6).toFixed(1)}" x2="${(mx + ux * 4 + nx * 4.6).toFixed(1)}" y2="${(my + uy * 4 + ny * 4.6).toFixed(1)}" stroke="${pal.cut}" stroke-width="1.6" stroke-opacity="${op.toFixed(2)}" />`;
+          return r1 + r2 + sl1 + sl2;
+        }
+        if (spec.type === 'glu') {
+          const d = svgWavyPath(x1, y1, x2, y2, Math.max(4, Math.round(len / 11)), 3.2);
+          let out = `<path d="${d}" fill="none" stroke="${pal.cov}" stroke-width="${sw}" stroke-opacity="${op.toFixed(2)}" />`;
+          if (weight < 0.015) {
+            out += `<text x="${mx.toFixed(1)}" y="${(my + 4).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="bold" fill="${pal.cut}">×</text>`;
+          }
+          return out;
+        }
+        if (spec.type === 'bos') {
+          return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${pal.cov}" stroke-width="${sw}" stroke-dasharray="4.5 3.2" stroke-opacity="${op.toFixed(2)}" />`;
+        }
+        if (spec.type === 'gho') {
+          return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${pal.ink}" stroke-width="${sw}" stroke-dasharray="2.2 3.2" stroke-linecap="round" stroke-opacity="${op.toFixed(2)}" />` + svgArrowMid(x1, y1, x2, y2, pal.ink, op, 4.0);
+        }
+        if (spec.type === 'hol') {
+          return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${pal.hol}" stroke-width="${sw}" stroke-opacity="${op.toFixed(2)}" />` + svgArrowMid(x1, y1, x2, y2, pal.hol, op, 4.5);
+        }
+        if (spec.type === 'con') {
+          return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${pal.con}" stroke-width="${sw}" stroke-dasharray="3.5 2.5" stroke-opacity="${op.toFixed(2)}" />`;
+        }
+        if (spec.type === 'trans') {
+          return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${pal.trans}" stroke-width="${sw}" stroke-dasharray="5 2 1.5 2" stroke-opacity="${op.toFixed(2)}" />` + svgArrowMid(x1, y1, x2, y2, pal.trans, op, 4.3);
+        }
+        // Default 'fer'
+        return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${pal.ink}" stroke-width="${sw}" stroke-opacity="${op.toFixed(2)}" />` + svgArrowMid(x1, y1, x2, y2, pal.ink, op, 4.4);
+      }
+
+      // Render a complete Triangle SVG with live t' x-y -> x=y contact bridge collapse!
+      function renderTriangleSVG(diag, pal) {
+        const w = Math.max(0, Math.min(1.2, diag.weightFn(state.sigma, state.t, state.tp)));
+        const normW = Math.min(1, w);
+        // Geometry in 250 x 136 viewBox
+        const ox = 36, oy = 68;
+        // If hasContact is true, show an acyclic bridge at top vertex (x --P_ac^(t')--> y) that physically shrinks to x=y as t' -> 1!
+        const sep = diag.hasContact ? 28 * (1 - state.tp) : 0;
+        const v1xL = 136 - sep * 0.5;
+        const v1xR = 136 + sep * 0.5;
+        const v1y = 26;
+        const v2x = 142, v2y = 110;
+        const ex1x = 216, ex1y = 20;
+        const ex2x = 216, ex2y = 116;
+
+        let svg = `<svg viewBox="0 0 252 136" class="w-full h-32 select-none">`;
+
+        // Subtle halo when pure holomorphic at t'=1
+        if (diag.kind === 'hol' && state.t >= 0.99 && state.tp >= 0.95) {
+          svg += `<circle cx="${v1xR.toFixed(1)}" cy="${v1y}" r="10" fill="${pal.halo}" />`;
+          svg += `<circle cx="${v2x}" cy="${v2y}" r="9" fill="${pal.halo}" />`;
+        }
+
+        // Edges e1 (O -> V1L), e2 (V1R -> V2), e3 (V2 -> O)
+        svg += drawFeynmanEdge(ox, oy, v1xL, v1y, diag.e1, pal, normW);
+        svg += drawFeynmanEdge(v1xR, v1y, v2x, v2y, diag.e2, pal, normW);
+        svg += drawFeynmanEdge(v2x, v2y, ox, oy, diag.e3, pal, normW);
+
+        // Acyclic Contact Bridge P_ac^(t')(x - y) between v1xL and v1xR!
+        if (diag.hasContact) {
+          if (sep > 1.8) {
+            svg += `<line x1="${v1xL.toFixed(1)}" y1="${v1y}" x2="${v1xR.toFixed(1)}" y2="${v1y}" stroke="${pal.con}" stroke-width="2.1" stroke-dasharray="3 2" />`;
+            svg += `<text x="136" y="13" text-anchor="middle" font-size="9.5" font-weight="600" fill="${pal.con}">P_ac(x−y)</text>`;
+            svg += `<circle cx="${v1xL.toFixed(1)}" cy="${v1y}" r="2.7" fill="${pal.con}" />`;
+            svg += `<circle cx="${v1xR.toFixed(1)}" cy="${v1y}" r="2.7" fill="${pal.con}" />`;
+          } else {
+            // Fused local holomorphic vertex x = y!
+            svg += `<circle cx="${v1xR.toFixed(1)}" cy="${v1y}" r="5.4" fill="none" stroke="${pal.con}" stroke-width="1.3" />`;
+            svg += `<circle cx="${v1xR.toFixed(1)}" cy="${v1y}" r="2.9" fill="${pal.hol}" />`;
+            svg += `<text x="136" y="13" text-anchor="middle" font-size="9.5" font-weight="600" fill="${pal.hol}">x = y (δ⁴)</text>`;
+          }
+        } else {
+          svg += `<circle cx="${v1xL.toFixed(1)}" cy="${v1y}" r="2.9" fill="${pal.vtx}" fill-opacity="${(0.25 + 0.75 * normW).toFixed(2)}" />`;
+        }
+
+        // External legs from V1R and V2
+        svg += drawFeynmanEdge(v1xR, v1y, ex1x, ex1y, diag.ext1, pal, normW);
+        svg += drawFeynmanEdge(v2x, v2y, ex2x, ex2y, diag.ext2, pal, normW);
+
+        // Bottom interaction vertex V2
+        svg += `<circle cx="${v2x}" cy="${v2y}" r="2.9" fill="${pal.vtx}" fill-opacity="${(0.25 + 0.75 * normW).toFixed(2)}" />`;
+
+        // Operator Insertion Vertex \otimes at (ox, oy)
+        svg += `<circle cx="${ox}" cy="${oy}" r="6.8" fill="${pal.opBg}" stroke="${pal.opStroke}" stroke-width="1.4" />`;
+        svg += `<line x1="${ox - 4.4}" y1="${oy - 4.4}" x2="${ox + 4.4}" y2="${oy + 4.4}" stroke="${pal.opStroke}" stroke-width="1.2" />`;
+        svg += `<line x1="${ox - 4.4}" y1="${oy + 4.4}" x2="${ox + 4.4}" y2="${oy - 4.4}" stroke="${pal.opStroke}" stroke-width="1.2" />`;
+        svg += `<text x="${ox - 12}" y="${oy + 4}" text-anchor="end" font-size="11" font-weight="bold" fill="${pal.ink}">𝒪</text>`;
+
+        // Edge & External Labels
+        const textOp = (0.38 + 0.62 * normW).toFixed(2);
+        svg += `<text x="${(0.5 * (ox + v1xL) - 6).toFixed(1)}" y="39" text-anchor="middle" font-size="9.5" fill="${diag.e1.type === 'cut' ? pal.cut : pal.ink}" fill-opacity="${textOp}">${diag.e1.lbl}</text>`;
+        svg += `<text x="${(0.5 * (v1xR + v2x) + 8).toFixed(1)}" y="71" text-anchor="start" font-size="9.5" fill="${diag.e2.type === 'cut' ? pal.cut : (diag.e2.type === 'hol' ? pal.hol : pal.ink)}" fill-opacity="${textOp}">${diag.e2.lbl}</text>`;
+        svg += `<text x="${(0.5 * (ox + v2x) - 6).toFixed(1)}" y="104" text-anchor="middle" font-size="9.5" fill="${diag.e3.type === 'cut' ? pal.cut : (diag.e3.type === 'hol' ? pal.hol : pal.cov)}" fill-opacity="${textOp}">${diag.e3.lbl}</text>`;
+
+        svg += `<text x="${ex1x + 5}" y="${ex1y + 4}" text-anchor="start" font-size="10.5" font-weight="600" fill="${pal.ink}" fill-opacity="${textOp}">${diag.ext1.lbl}</text>`;
+        svg += `<text x="${ex2x + 5}" y="${ex2y + 4}" text-anchor="start" font-size="10.5" font-weight="600" fill="${pal.ink}" fill-opacity="${textOp}">${diag.ext2.lbl}</text>`;
+
+        svg += `</svg>`;
+        return svg;
+      }
+
+      // ---------- Render 4x4 Matrix Selector ----------
+      function renderMatrix16() {
+        const container = document.getElementById('matrix-16-grid');
+        let html = '';
+        for (const rowL of LETTERS) {
+          html += `<div class="grid grid-cols-5 gap-1.5 items-stretch">`;
+          html += `<div class="flex items-center justify-center font-semibold math-serif text-xs rounded bg-[var(--content)] px-1">${rowL.sym}</div>`;
+          for (const colL of LETTERS) {
+            const key = `${rowL.id},${colL.id}`;
+            const d = PAIRS_DATA[key];
+            const selected = state.selectedPair === key;
+            // Live active log(3/2) indicator
+            const activeLog = d.diagrams.reduce((acc, g) => acc + Math.abs(g.logFn(state.sigma, state.t, state.tp)), 0);
+            const borderCls = selected
+              ? 'border-2 border-[var(--primary)] bg-[var(--content)] shadow-sm'
+              : 'border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)]';
+            const opacityCls = d.nonzero ? '' : 'opacity-70';
+
+            html += `
+              <button data-pair-cell="${key}" class="p-1.5 rounded-lg text-left transition cursor-pointer flex flex-col justify-between ${borderCls} ${opacityCls}">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="font-mono text-[11px] font-semibold text-[var(--foreground)]">${rowL.short}·${colL.short}</span>
+                  <span class="w-1.5 h-1.5 rounded-full" style="background:${d.nonzero ? 'var(--success)' : 'var(--muted-foreground)'}"></span>
+                </div>
+                <div class="text-[11px] font-mono tabular-nums text-[var(--muted-foreground)] mt-1">
+                  ${d.nonzero
+                    ? (state.t >= 0.99 && state.tp >= 0.99
+                        ? `<span style="color:var(--success)">全纯</span>`
+                        : `图:${d.compStd} ${activeLog > 0.02 ? '·ln' : ''}`)
+                    : '≡ 0'}
+                </div>
+              </button>`;
+          }
+          html += `</div>`;
+        }
+        container.innerHTML = html;
+
+        container.querySelectorAll('[data-pair-cell]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedPair = btn.getAttribute('data-pair-cell');
+            renderAll();
+          });
+        });
+      }
+
+      // ---------- Render Tab 1: Theater, Stats, Trajectory & Commentary ----------
+      function renderTabAll16(pal) {
+        renderMatrix16();
+        const d = PAIRS_DATA[state.selectedPair];
+
+        // Pair Combinatorics Card
+        const statsCard = document.getElementById('pair-stats-card');
+        const activeComps = !d.nonzero ? 0 : Math.max(1, Math.round(
+          d.compStd * (1 - state.t) + (state.selectedPair === 'b,b' ? (30 * state.t * (1 - state.tp) + 4 * state.t * state.tp) : (d.compStd > 6 ? 2 : 1) * state.t)
+        ));
+        statsCard.innerHTML = `
+          <div class="font-semibold text-[var(--foreground)] flex items-center justify-between">
+            <span>计算机代数精确统计 (Stage 12 &amp; 24)</span>
+            <span class="font-mono text-[11px] text-[var(--muted-foreground)]">1/ε = 0 · ln(ε/L) = 0</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1 font-mono tabular-nums">
+            <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--card-border)]">
+              <div class="text-[var(--muted-foreground)] text-[11px]">标准规范外腿单项式</div>
+              <div class="text-sm font-bold">${d.compStd} <span class="text-xs font-normal text-[var(--muted-foreground)]">(当前活跃 ≈ ${activeComps})</span></div>
+            </div>
+            <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--card-border)]">
+              <div class="text-[var(--muted-foreground)] text-[11px]">Q_std 有理项 / 反场腿</div>
+              <div class="text-sm font-bold">${d.ratTerms} 项 <span class="text-xs font-normal text-[var(--muted-foreground)]">/ 反场 ${d.afStd}</span></div>
+            </div>
+            <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--card-border)]">
+              <div class="text-[var(--muted-foreground)] text-[11px]">Wick 候选缩并 (UPP/UKP)</div>
+              <div class="text-xs font-semibold">${d.wick.UPP} / ${d.wick.UKP + d.wick.UPK}</div>
+            </div>
+            <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--card-border)]">
+              <div class="text-[var(--muted-foreground)] text-[11px]">同伦原函数 P_{ac,0}^{(2)}Θ</div>
+              <div class="text-xs font-semibold">${d.ctTerms} <span class="text-[11px] font-normal text-[var(--muted-foreground)]">(有理+ln)</span></div>
+            </div>
+          </div>`;
+
+        // Theater Header
+        document.getElementById('theater-title').textContent = d.title;
+        document.getElementById('theater-badge').textContent = d.nonzero ? '上同调非零通道 (DR/HK = 1)' : '对称性/腿计数恒零通道';
+        document.getElementById('theater-subtitle').textContent = d.summary;
+
+        const totalLogMag = d.diagrams.reduce((acc, g) => acc + Math.abs(g.logFn(state.sigma, state.t, state.tp)), 0);
+        const logPill = document.getElementById('live-log32-pill');
+        if (!d.nonzero || totalLogMag < 0.005) {
+          logPill.innerHTML = `<span style="color:var(--success)">✓ 单图 log(3/2) 残留 = 0.000 (完全消去)</span>`;
+        } else {
+          logPill.innerHTML = `单图 |log(3/2)| 活跃强度 = <span class="font-bold" style="color:var(--warning)">${totalLogMag.toFixed(3)}</span> <span class="text-[var(--muted-foreground)]">(上同调类投影 ≡ 0)</span>`;
+        }
+
+        // Diagram Cards
+        const grid = document.getElementById('diagram-cards-grid');
+        grid.innerHTML = d.diagrams.map((diag) => {
+          const w = Math.max(0, diag.weightFn(state.sigma, state.t, state.tp));
+          const dropped = w < 0.008;
+          const badgeColor = diag.kind === 'hol'
+            ? 'color: var(--success);'
+            : (diag.kind === 'trans' ? 'color: var(--chart-5);' : (dropped ? 'color: var(--muted-foreground);' : 'color: var(--warning);'));
+          return `
+            <div class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-2.5 flex flex-col justify-between transition ${dropped ? 'opacity-60' : ''}">
+              <div class="flex items-center justify-between gap-1 text-xs mb-1">
+                <span class="font-semibold text-[var(--foreground)] truncate" title="${diag.name}">${diag.name}</span>
+                <span class="font-mono text-[11px] tabular-nums font-bold shrink-0" style="${badgeColor}">
+                  ${dropped ? '已脱落 0.00' : `w=${w.toFixed(2)}`}
+                </span>
+              </div>
+              <div class="rounded bg-[var(--card)] border border-[var(--card-border)] px-1 py-0.5">
+                ${renderTriangleSVG(diag, pal)}
+              </div>
+              <div class="mt-1.5 flex items-center justify-between text-[11px] font-mono tabular-nums text-[var(--muted-foreground)]">
+                <span class="truncate">${diag.ampTextFn(state.sigma, state.t, state.tp)}</span>
+              </div>
+            </div>`;
+        }).join('');
+
+        // Cohomology Split Readout
+        const cobWeight = !d.nonzero ? 0 : (state.t < 1 ? (1 - 0.65 * state.t) : 0.35 * (1 - state.tp));
+        const susyDefect = 1 - state.sigma;
+        document.getElementById('cohomology-split-box').innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-[var(--foreground)]">Costello BV 主方程同伦分解： <span class="math-serif">Θ<sub>σ,t,t′</sub>(𝒪) = Π₁Π₂ Θ<sub>hol</sub> + (Q<sup>BV</sup> + δ<sub>susy</sub>) 𝒰(t, t′)</span></span>
+            <span class="font-mono tabular-nums text-xs px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--card-border)]">
+              上同调不变量权重 = <strong style="color:var(--success)">${d.nonzero ? '1.000 (恒定)' : '0.000 (恒零)'}</strong> · 恰当上边缘振幅比 = <strong>${cobWeight.toFixed(3)}</strong>
+            </span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pt-1 font-mono text-xs">
+            <div class="p-2 rounded bg-[var(--card)] border border-[var(--card-border)]">
+              <span class="text-[var(--muted-foreground)]">平面 gl_N 单迹上同调核 (Table 6.1):</span>
+              <div class="font-semibold text-[var(--foreground)] mt-0.5">${d.planarClass}</div>
+            </div>
+            <div class="p-2 rounded bg-[var(--card)] border border-[var(--card-border)]">
+              <span class="text-[var(--muted-foreground)]">规范变化上边缘原函数 (Q^BV+δ_susy)-exact:</span>
+              <div class="text-[var(--foreground)] mt-0.5">${susyDefect > 0.005 ? `[σ=${state.sigma.toFixed(2)} 处含 (σ−1)(∂_−λ̄)c′ 破缺项] + ` : ''}${d.coboundaryPrim}</div>
+            </div>
+          </div>`;
+
+        // Trajectory Chart SVG
+        renderTrajectoryChart(d, pal);
+
+        // Stage Commentary & General Kernel
+        let stageTitle = '';
+        let stageBody = '';
+        if (state.u < 0.999) {
+          stageTitle = `阶段 0 (σ = ${state.sigma.toFixed(2)})：协变规范对齐 Q_LF → Q_std`;
+          stageBody = `
+            <p>• 在普通 Lorenz–Feynman 规范 (<span class="math-serif">σ = 0</span>) 下，规范费米子 <span class="math-serif">Ψ₀ = ∫ c′(∂^μ V_μ − ½ B′)</span> 破坏半超对称扭转荷：<span class="math-serif">[δ_susy, Q^GF_cov(σ)] ∝ (σ − 1) = ${(state.sigma - 1).toFixed(3)}</span>。</p>
+            <p>• 沿 <span class="math-serif">σ → 1</span> 旋转至 <span class="math-serif">Ψ_ξ = ∫ c′(∂^μ V_μ + iD)</span>，全部计算保持在<strong>典范未平移 BV 坐标</strong>下（<span class="math-serif">Q^BV, δ_susy, S_int</span> 完全与 <span class="math-serif">σ</span> 无关），在 <span class="math-serif">σ = 1</span> 处精确恢复 <span class="math-serif">[δ_susy, Q_std] = 0</span>！</p>`;
+        } else if (state.t < 0.5) {
+          stageTitle = `阶段 1 (t = ${state.t.toFixed(2)}, s₁=${s1Of(state.t).toFixed(2)}, s₂=0)：消除非对角混合 Q_std → Q_mid`;
+          stageBody = `
+            <p>• 由于 <span class="math-serif">[Q_std, Q_split] ≠ 0</span>，第一段分段线性日程 <span class="math-serif">s₁(t) = 2t</span> 专门关断 <span class="math-serif">ι(ℰ_hol)</span> 与 <span class="math-serif">ℰ_ac</span> 之间的非对角混合块 <span class="math-serif">(1−s₁)(Q_in + Q_out)</span>。</p>
+            <p>• <strong>关键费曼图现象</strong>：4D 胶子传播子 <span class="math-serif">⟨V_μ V_ν⟩_t = (1−s₁)δ_{μν}𝒟_{ε,L}</span>（当前权重 <span class="font-mono">${(1 - s1Of(state.t)).toFixed(3)}</span>）与协变鬼传播子急速衰减，同时激发 <span class="math-serif">Q_mid</span> 瞬态传播子 <span class="math-serif">⟨λ̄ c′⟩_t ∝ ½(s₁−s₂) = ${(0.5 * (s1Of(state.t) - s2Of(state.t))).toFixed(3)}</span>。</p>`;
+        } else if (state.t < 0.999 || (state.t === 1 && state.tp === 0)) {
+          stageTitle = `阶段 2 (t = ${state.t.toFixed(2)}, s₁=1, s₂=${s2Of(state.t).toFixed(2)})：消去无环极点 Q_mid → Q_split`;
+          stageBody = `
+            <p>• 在 <span class="math-serif">t ≥ ½</span> 区域，<strong>胶子传播子 ⟨V_μ V_ν⟩_t ≡ 0 已彻底归零</strong>（全部四顶点胶子箱图与四次顶点 <span class="math-serif">V⁴, V²φ̄φ</span> 全部脱落！）。</p>
+            <p>• 第二段日程 <span class="math-serif">s₂(t) = 2t − 1</span> 将无环扇区上的协变 Dirac 传播子 <span class="math-serif">⟨λ_+ λ̄⟩_t ∝ (1−s₂) = ${(1 - s2Of(state.t)).toFixed(3)}</span> 与标量极点 <span class="math-serif">(1−t)⟨φ φ̄⟩</span> 连续替换为无极点 Gauss 接触核 <span class="math-serif">Δ_{ε,L}(k) P_{ac,0}</span>，反对称旋量缩并 <span class="math-serif">ε_+(k_a, k_b)</span> 逐图杀死超越数 <span class="math-serif">log(3/2)</span>！</p>`;
+        } else {
+          stageTitle = `阶段 3 (t = 1, t′ = ${state.tp.toFixed(2)}, α=${alphaOf(state.tp).toFixed(3)})：无环固有时收缩 Q_split → (ℰ_hol, ∂̄*)`;
+          stageBody = `
+            <p>• <span class="math-serif">t′ ∈ [0, 1]</span> 同时执行两件事：(1) 将正交分裂权重 <span class="math-serif">α(t′) = (2+t′)/3</span> 从 <span class="math-serif">2/3</span> 旋至典范扭转值 <span class="math-serif">1</span>，使辅助 <span class="math-serif">ψ_+</span> 割线 <span class="math-serif">A₁(t′) ∝ (1−t′)/9 = ${((1 - state.tp) / 9).toFixed(3)}</span> 归零；</p>
+            <p>• (2) 在无环子空间上积分剩余红外固有时尾巴 <span class="math-serif">[L, L/(1−t′)]</span>，使图中蓝色虚线接触桥 <span class="math-serif">P_{ac}^{(t′)}(x−y)</span> <strong>在实空间将分离顶点 x 与 y 连续拉近融合为重合点 x = y (<span class="math-serif">δ⁴(x−y)P_{ac,0}^{(1)}</span>)</strong>，最终只留下 <span class="math-serif">ℂ²</span> 上纯粹的全纯 <span class="math-serif">BF–βγ</span> 三角形！</p>`;
+        }
+        document.getElementById('mech-stage-tag').textContent = stageTitle;
+        document.getElementById('mech-commentary').innerHTML = stageBody;
+        document.getElementById('general-kernel-box').innerHTML = `
+          <div class="text-[11px] text-[var(--muted-foreground)] font-semibold">任意紧致规范群与表示 (𝔤, R, W, W̄) 精确核 (Theorem 3.7 &amp; Prop. 6.2):</div>
+          <div class="font-mono text-xs text-[var(--foreground)] break-all">${d.generalKernel}</div>`;
+      }
+
+      // ---------- Interactive Trajectory SVG Chart ----------
+      function renderTrajectoryChart(pairData, pal) {
+        const W = 680, H = 205;
+        const padL = 42, padR = 18, padT = 18, padB = 34;
+        const pw = W - padL - padR, ph = H - padT - padB;
+        const xOf = (u) => padL + (u / 3) * pw;
+        const yOf = (v) => padT + (1 - Math.max(0, Math.min(1.08, v)) / 1.08) * ph;
+
+        const N = 120;
+        let ptsClass = '', ptsStd = '', ptsHol = '', ptsLog = '', ptsTrans = '';
+        for (let i = 0; i <= N; i++) {
+          const u = (3 * i) / N;
+          const sig = u <= 1 ? u : 1;
+          const t = u <= 1 ? 0 : (u <= 2 ? u - 1 : 1);
+          const tp = u <= 2 ? 0 : u - 2;
+
+          const vClass = pairData.nonzero ? 1.0 : 0.0;
+          const vStd = pairData.nonzero ? (u <= 1 ? 1.0 : (1 - t) * (1 - 0.35 * s1Of(t))) : 0.35 * (1 - s1Of(t));
+          const vHol = pairData.nonzero ? (u <= 1 ? 0 : t * (0.75 + 0.25 * s1Of(t)) * (0.92 + 0.08 * tp)) : 0;
+          const rawLog = pairData.diagrams.reduce((a, g) => a + Math.abs(g.logFn(sig, t, tp)), 0);
+          const maxLog = Math.max(1, pairData.diagrams.reduce((a, g) => a + Math.abs(g.logFn(1, 0, 0)), 0));
+          const vLog = pairData.nonzero ? (rawLog / maxLog) : 0;
+          const vTrans = s1Of(t) - s2Of(t);
+
+          const cmd = i === 0 ? 'M' : 'L';
+          const xx = xOf(u).toFixed(1);
+          ptsClass += `${cmd}${xx},${yOf(vClass).toFixed(1)} `;
+          ptsStd += `${cmd}${xx},${yOf(vStd).toFixed(1)} `;
+          ptsHol += `${cmd}${xx},${yOf(vHol).toFixed(1)} `;
+          ptsLog += `${cmd}${xx},${yOf(vLog).toFixed(1)} `;
+          ptsTrans += `${cmd}${xx},${yOf(vTrans).toFixed(1)} `;
+        }
+
+        const curX = xOf(state.u).toFixed(1);
+        const miles = [
+          { u: 0, lbl: 'Q_LF (σ=0)' },
+          { u: 1, lbl: 'Q_std (t=0)' },
+          { u: 1.5, lbl: 'Q_mid (t=½)' },
+          { u: 2, lbl: 'Q_split (t=1)' },
+          { u: 3, lbl: '(ℰ_hol, ∂̄*)' }
+        ];
+
+        let svg = `<svg id="traj-svg" viewBox="0 0 ${W} ${H}" class="w-full h-auto cursor-crosshair select-none">`;
+        // Grid lines
+        [0, 0.5, 1.0].forEach((yv) => {
+          const yy = yOf(yv).toFixed(1);
+          svg += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="${pal.grid}" stroke-width="1" />`;
+          svg += `<text x="${padL - 6}" y="${(+yy + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="${pal.muted}">${yv.toFixed(1)}</text>`;
+        });
+        miles.forEach((m) => {
+          const xx = xOf(m.u).toFixed(1);
+          svg += `<line x1="${xx}" y1="${padT}" x2="${xx}" y2="${H - padB}" stroke="${pal.grid}" stroke-dasharray="3 3" stroke-width="1" />`;
+          svg += `<text x="${xx}" y="${H - 10}" text-anchor="middle" font-size="10" font-weight="600" fill="${pal.muted}">${m.lbl}</text>`;
+        });
+
+        // Curves
+        svg += `<path d="${ptsTrans}" fill="none" stroke="${pal.trans}" stroke-width="1.6" stroke-dasharray="3 2" opacity="0.85" />`;
+        svg += `<path d="${ptsStd}" fill="none" stroke="${pal.cov}" stroke-width="2.1" />`;
+        svg += `<path d="${ptsLog}" fill="none" stroke="${pal.cut}" stroke-width="1.9" stroke-dasharray="5 3" />`;
+        svg += `<path d="${ptsHol}" fill="none" stroke="${pal.con}" stroke-width="2.2" />`;
+        svg += `<path d="${ptsClass}" fill="none" stroke="${pal.hol}" stroke-width="2.6" />`;
+
+        // Playhead
+        svg += `<line x1="${curX}" y1="${padT - 4}" x2="${curX}" y2="${H - padB}" stroke="${pal.ink}" stroke-width="1.8" />`;
+        svg += `<circle cx="${curX}" cy="${yOf(pairData.nonzero ? 1.0 : 0.0).toFixed(1)}" r="4.2" fill="${pal.hol}" stroke="${pal.ink}" stroke-width="1.2" />`;
+
+        // Inline Legend
+        svg += `
+          <g transform="translate(${padL + 8}, ${padT + 6})" font-size="10" fill="${pal.ink}">
+            <line x1="0" y1="-3" x2="14" y2="-3" stroke="${pal.hol}" stroke-width="2.6"/><text x="18" y="0">上同调类 ‖[Θ]‖ (恒定)</text>
+            <line x1="138" y1="-3" x2="152" y2="-3" stroke="${pal.cov}" stroke-width="2.1"/><text x="156" y="0">物理协变图权重</text>
+            <line x1="252" y1="-3" x2="266" y2="-3" stroke="${pal.cut}" stroke-width="1.9" stroke-dasharray="4 2"/><text x="270" y="0">单图 |log(3/2)|</text>
+            <line x1="366" y1="-3" x2="380" y2="-3" stroke="${pal.con}" stroke-width="2.2"/><text x="384" y="0">全纯 Dolbeault 份额</text>
+            <line x1="500" y1="-3" x2="514" y2="-3" stroke="${pal.trans}" stroke-width="1.6" stroke-dasharray="3 2"/><text x="518" y="0">Q_mid 瞬态</text>
+          </g>`;
+        svg += `</svg>`;
+
+        const wrap = document.getElementById('trajectory-svg-wrap');
+        wrap.innerHTML = svg;
+        const svgEl = document.getElementById('traj-svg');
+        const jumpFromEvent = (ev) => {
+          const rect = svgEl.getBoundingClientRect();
+          const relX = ((ev.clientX - rect.left) / rect.width) * W;
+          const uClicked = Math.max(0, Math.min(3, ((relX - padL) / pw) * 3));
+          setFromU(uClicked);
+          syncSliders();
+          renderAll();
+        };
+        let draggingChart = false;
+        svgEl.addEventListener('pointerdown', (e) => { draggingChart = true; jumpFromEvent(e); });
+        window.addEventListener('pointermove', (e) => { if (draggingChart) jumpFromEvent(e); }, { passive: true });
+        window.addEventListener('pointerup', () => { draggingChart = false; }, { passive: true });
+      }
+
+      // ---------- Render Tab 2: Konishi 8-Triangle Deep-Dive ----------
+      function renderTabKonishi(pal) {
+        const t = state.t, tp = state.tp;
+        const wStd = 1 - t;
+        const wA1 = t < 1 ? (t * (1 - (2 / 3) * t)) / 3 : (1 - tp) / 9;
+        const wA2 = t < 1 ? (2 / 9) * t * t : (2 + tp) / 9;
+        const wB = t / 3;
+        const wC = t / 3;
+        const sumSplit = wA1 + wA2 + wB + wC;
+
+        document.getElementById('kon-w-std').textContent = `${wStd.toFixed(3)} Θ_std`;
+        document.getElementById('kon-w-split').textContent = `${sumSplit.toFixed(3)} · (2Θ₀)`;
+        document.getElementById('konishi-total-badge').innerHTML =
+          `总有效类 = <span style="color:var(--success)" class="font-bold">${(wStd + sumSplit).toFixed(4)}</span> × (+i√2 g² / 16π²) tr_R(λ̄_ȧ λ̄^ȧ)  [全路径严格守恒 = 1.0000]`;
+        document.getElementById('kon-log-cancel-pill').innerHTML =
+          `S₁+S₂: (+${(0.5 * wStd).toFixed(2)} − ${(0.5 * wStd).toFixed(2)}) ln(3/2) = <strong style="color:var(--success)">0</strong> · S₃+S₄: (−${(0.5 * wStd).toFixed(2)} + ${(0.5 * wStd).toFixed(2)}) ln(3/2) = <strong style="color:var(--success)">0</strong>`;
+        document.getElementById('kon-quad-cancel-pill').innerHTML =
+          t < 1
+            ? `二次项相消: A₁(t)+A₂(t) = [⅓t − ⅔t²/3] + [⅔t²/3] = <strong style="color:var(--success)">${(t / 3).toFixed(3)} Θ₀</strong> (严格仿射！)`
+            : `t′ 旋转: A₁(t′)+A₂(t′) = ${(wA1).toFixed(3)} + ${(wA2).toFixed(3)} = <strong style="color:var(--success)">0.333 Θ₀</strong>`;
+
+        const sCards = [
+          { id: 'S₁', cut: 1, sign: '+½', rat: '+⅙(∂_+c)λ̄ + 1/12 c(∂_+λ̄)', e1: { type: 'cut', lbl: 'Ǩ_ε(ψ_+ψ^‡+)' }, e2: { type: 'fer', lbl: 'ψ̂_+ ψ̄ (k₂)' }, e3: { type: 'bos', lbl: '(1−t)φ φ̄' } },
+          { id: 'S₂', cut: 1, sign: '−½', rat: '+⅙(∂_+c)λ̄ + 1/12 c(∂_+λ̄)', e1: { type: 'cut', lbl: 'Ǩ_ε(φ φ^‡)' }, e2: { type: 'fer', lbl: 'ψ̂_+ ψ̄ (k₃)' }, e3: { type: 'bos', lbl: '(1−t)φ φ̄' } },
+          { id: 'S₃', cut: 2, sign: '−½', rat: '+1/12(∂_+c)λ̄ − 1/12 c(∂_+λ̄)', e1: { type: 'fer', lbl: 'ψ̂_+ ψ̄ (k₁)' }, e2: { type: 'cut', lbl: 'Ǩ_ε(ψ̄ ψ^‡)' }, e3: { type: 'bos', lbl: '(1−t)φ φ̄' } },
+          { id: 'S₄', cut: 2, sign: '+½', rat: '+1/12(∂_+c)λ̄ − 1/12 c(∂_+λ̄)', e1: { type: 'fer', lbl: 'ψ̂_+ ψ̄ (k₃)' }, e2: { type: 'cut', lbl: 'Ǩ_ε(ψ̄ ψ^‡)' }, e3: { type: 'bos', lbl: '(1−t)φ φ̄' } }
+        ];
+
+        document.getElementById('konishi-s-grid').innerHTML = sCards.map((c) => {
+          const diag = {
+            kind: 'std', e1: c.e1, e2: c.e2, e3: c.e3,
+            ext1: { type: 'gho', lbl: 'c^A' }, ext2: { type: 'fer', lbl: 'λ̄^ȧB' },
+            hasContact: false,
+            weightFn: () => wStd
+          };
+          return `
+            <div class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-2.5 space-y-1.5 ${wStd < 0.01 ? 'opacity-55' : ''}">
+              <div class="flex items-center justify-between text-xs font-mono">
+                <span class="font-bold text-[var(--foreground)]">图 ${c.id}(t)</span>
+                <span style="color:var(--warning)">(1−t) = ${wStd.toFixed(3)}</span>
+              </div>
+              <div class="rounded bg-[var(--card)] border border-[var(--card-border)]">${renderTriangleSVG(diag, pal)}</div>
+              <div class="text-[11px] font-mono text-[var(--muted-foreground)] space-y-0.5">
+                <div>ln(3/2) 项: <span style="color:${pal.cut}">${c.sign} × ${wStd.toFixed(2)} ln(3/2)</span></div>
+                <div>有理项: ${wStd.toFixed(2)} × [${c.rat}]</div>
+              </div>
+            </div>`;
+        }).join('');
+
+        const aCards = [
+          { id: 'A₁(t, t′)', w: wA1 * 3, val: wA1, hasCon: false, formula: '⅓t(1−⅔t)Θ₀ → (1−t′)/9 Θ₀', e1: { type: 'cut', lbl: 'Ǩ_ε(ψ_+ψ^‡+)' }, e2: { type: 'fer', lbl: 'ψ_+ ψ̄' }, e3: { type: 'hol', lbl: 't φ̄ ψ̄^‡' }, note: '辅助 ψ_+ 割线：t′=1 时精确坍缩为 0' },
+          { id: 'A₂(t, t′)', w: wA2 * 3, val: wA2, hasCon: true, formula: '2/9 t² Θ₀ → (2+t′)/9 Θ₀', e1: { type: 'cut', lbl: 'Ǩ_ε(F̄ F̄^‡)' }, e2: { type: 'hol', lbl: 'F̄^‡ ψ̄' }, e3: { type: 'hol', lbl: 't φ̄ ψ̄^‡' }, note: '全纯 (0,q) 割 #1：β^(0)–γ^(2) 割 → 1/3 Θ₀' },
+          { id: 'B(t, t′)', w: wB * 3, val: wB, hasCon: true, formula: '⅓ t Θ₀ → ⅓ Θ₀', e1: { type: 'hol', lbl: 'β^(0) γ^(1)' }, e2: { type: 'cut', lbl: 'Ǩ_ε(ψ̄ ψ̄^‡)' }, e3: { type: 'hol', lbl: 't γ^(0) β^(1)' }, note: '全纯 (0,q) 割 #2：β^(1)–γ^(1) 割 → 1/3 Θ₀' },
+          { id: 'C(t, t′)', w: wC * 3, val: wC, hasCon: true, formula: '⅓ t Θ₀ → ⅓ Θ₀', e1: { type: 'hol', lbl: 'β^(0) γ^(1)' }, e2: { type: 'hol', lbl: 'γ^(1) β^(1)' }, e3: { type: 'cut', lbl: 'Ǩ_ε(φ̄ φ̄^‡)' }, note: '全纯 (0,q) 割 #3：γ^(0)–β^(2) 割 → 1/3 Θ₀' }
+        ];
+
+        document.getElementById('konishi-a-grid').innerHTML = aCards.map((c) => {
+          const diag = {
+            kind: c.hasCon ? 'hol' : 'aux', e1: c.e1, e2: c.e2, e3: c.e3,
+            ext1: { type: 'gho', lbl: 'c^A' }, ext2: { type: 'gho', lbl: 'c^B' },
+            hasContact: c.hasCon,
+            weightFn: () => Math.min(1, c.w)
+          };
+          return `
+            <div class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-2.5 space-y-1.5 ${c.val < 0.004 ? 'opacity-55' : ''}">
+              <div class="flex items-center justify-between text-xs font-mono">
+                <span class="font-bold text-[var(--foreground)]">图 ${c.id}</span>
+                <span style="color:${c.hasCon ? 'var(--success)' : 'var(--warning)'}">${c.val.toFixed(4)} Θ₀</span>
+              </div>
+              <div class="rounded bg-[var(--card)] border border-[var(--card-border)]">${renderTriangleSVG(diag, pal)}</div>
+              <div class="text-[11px] font-mono text-[var(--muted-foreground)] space-y-0.5">
+                <div>解析式: ${c.formula}</div>
+                <div>${c.note}</div>
+              </div>
+            </div>`;
+        }).join('');
+
+        document.getElementById('konishi-soldering-box').innerHTML = `
+          <div class="font-bold text-[var(--foreground)]">规范无关性焊接恒等式 (式 6.8 &amp; 式 6.13)：为何外腿 <span class="math-serif">(∂_+ c)λ̄</span> 与 <span class="math-serif">(∂_+ c)(∂_+ c)</span> 给出同一个物理 Konishi 反常？</div>
+          <div class="font-mono text-xs text-[var(--foreground)] bg-[var(--card)] border border-[var(--card-border)] rounded p-2.5 leading-relaxed">
+            • 仿射同伦桥 (t ∈ [0,1]):  Θ(t) = ${wStd.toFixed(3)} Θ_std + ${sumSplit.toFixed(3)} Θ_split = Θ_split + ${(1 - t).toFixed(3)} · (Q^BV + δ_susy)[ J (i√2 g² / 64π²) tr_R(V_{+ȧ} ∂_+^ȧ c) ]<br/>
+            • 焊接映射 (t′ → 1):  P_ac^{(t′)}(λ̄_ȧ, V^{‡+ȧ})(p) = +½(e^{−εp²} − ${(1 - tp).toFixed(2)} e^{−Lp²}) ⟶ +½   ⟹   π(λ̄_ȧ) = ½ ∂_{+ȧ} c<br/>
+            • 最终物理一圈超荷:  Q₁(φ̄_I ψ_+^I) = + (i√2 g² / 16π²) tr_R(λ̄_ȧ λ̄^ȧ)   [两边严格一致，无 γ₅ 歧义！]
+          </div>`;
+      }
+
+      // ---------- Render Tab 3: 3-Leg Gluon Covariant Dressing (D1-D4) ----------
+      function renderTabDressing(pal) {
+        const wGlu = Math.max(0, 1 - s1Of(state.t)); // Vanishes for ALL t >= 0.5!
+        const pill = document.getElementById('dressing-status-pill');
+        if (wGlu < 0.005) {
+          pill.innerHTML = `<span style="color:var(--success)" class="font-bold">✓ t = ${state.t.toFixed(2)} ≥ 0.5：⟨V_μ V_ν⟩_t ≡ 0，全部三腿胶子圈图 D₁–D₄ 严格脱落为零！</span>`;
+        } else {
+          pill.innerHTML = `胶子传播子活跃度 (1 − s₁(t)) = <span class="font-bold" style="color:var(--warning)">${wGlu.toFixed(3)}</span> · 三腿箱图与海鸥图贡献 4/3 协变系数`;
+        }
+
+        const dCards = [
+          {
+            id: 'D₁ (24 张四顶点胶子箱图)',
+            sub: '𝒪₁₂ → tr(λ̄_ȧ [V_+^ȧ, Φ̄₃])',
+            amp: `−(4g²ȳN / 16π²) ln(4/3) × ${wGlu.toFixed(3)}`,
+            note: '与无割线算符混合 (−4 ln 3/2) 合并：ln(4/3) + ln(3/2) = ln 2，精确抵消局部抵消项！',
+            box: true, extLbl: 'V_μ, λ̄, Φ̄₃'
+          },
+          {
+            id: 'D₂ (24 张鬼–胶子四顶点箱图)',
+            sub: '𝒪₁₂ → tr((∂_{+ȧ}c)[V_+^ȧ, Φ̄₃])',
+            amp: `+(g²ȳN / 16π²)(2 ln 4/3 − ⅓) × ${wGlu.toFixed(3)}`,
+            note: '经 s F_std 上边缘减除后向 ∇_+ 贡献关键有理数 +4/3（与双腿 8/3 拼成 8/3 + 4/3 = 4）！',
+            box: true, extLbl: 'V_μ, c, Φ̄₃'
+          },
+          {
+            id: 'D₃ (标量–胶子四次海鸥图 S^(4))',
+            sub: 'V² φ̄ φ 四次规范顶点三角形',
+            amp: `(g³N / 16π²)[6 ln(3/2) λ̄ − (3 ln 3/2 + 3/2)∂_+c] × ${(wGlu * (1 - state.t)).toFixed(3)}`,
+            note: '满足精确 −2 : 1 BRST 上边缘比；在 Q_split 下因 π(V_+)=π(φ)=0 逐点消失！',
+            box: false, extLbl: 'V_+, λ̄, φ̄'
+          },
+          {
+            id: 'D₄ (非线性曲率算符三角形 𝒪^(3))',
+            sub: '来自 f_{++}^{(2)} = ½g[V_{+ȧ}, V_+^ȧ]',
+            amp: `[−4 ln(3/2) + 4 ln(3/2)] × ${wGlu.toFixed(3)} = 0.000`,
+            note: '相邻割线成对抵消 (−4 ln 3/2 + 4 ln 3/2 = 0)，在 t ≥ ½ 时内线胶子传播子本身亦恒为零！',
+            box: false, extLbl: 'V_+, c, φ̄'
+          }
+        ];
+
+        document.getElementById('dressing-cards-grid').innerHTML = dCards.map((c) => {
+          const op = (0.16 + 0.84 * wGlu).toFixed(2);
+          // Custom Box vs Seagull SVG
+          let svg = `<svg viewBox="0 0 240 132" class="w-full h-32 select-none">`;
+          const ox = 34, oy = 66;
+          if (c.box) {
+            const b1x = 104, b1y = 26, b2x = 166, b2y = 26, b3x = 166, b3y = 106;
+            svg += drawFeynmanEdge(ox, oy, b1x, b1y, { type: 'cut', lbl: '' }, pal, wGlu);
+            svg += drawFeynmanEdge(b1x, b1y, b2x, b2y, { type: 'fer', lbl: '' }, pal, wGlu);
+            svg += drawFeynmanEdge(b2x, b2y, b3x, b3y, { type: 'glu', lbl: '' }, pal, wGlu);
+            svg += drawFeynmanEdge(b3x, b3y, ox, oy, { type: 'bos', lbl: '' }, pal, wGlu);
+            svg += drawFeynmanEdge(b1x, b1y, 212, 18, { type: 'gho', lbl: '' }, pal, wGlu);
+            svg += drawFeynmanEdge(b2x, b2y, 214, 66, { type: 'glu', lbl: '' }, pal, wGlu);
+            svg += drawFeynmanEdge(b3x, b3y, 212, 114, { type: 'bos', lbl: '' }, pal, wGlu);
+            svg += `<circle cx="${b1x}" cy="${b1y}" r="2.8" fill="${pal.vtx}" fill-opacity="${op}"/><circle cx="${b2x}" cy="${b2y}" r="2.8" fill="${pal.vtx}" fill-opacity="${op}"/><circle cx="${b3x}" cy="${b3y}" r="2.8" fill="${pal.vtx}" fill-opacity="${op}"/>`;
+            svg += `<text x="135" y="18" text-anchor="middle" font-size="9.5" fill="${pal.ink}" fill-opacity="${op}">四顶点箱图 (ln 4/3)</text>`;
+            svg += `<text x="184" y="88" text-anchor="start" font-size="9.5" fill="${pal.cov}" fill-opacity="${op}">V_μ</text>`;
+          } else {
+            const v1x = 136, v1y = 28, v2x = 136, v2y = 104;
+            svg += drawFeynmanEdge(ox, oy, v1x, v1y, { type: 'cut', lbl: '' }, pal, wGlu);
+            svg += drawFeynmanEdge(v1x, v1y, v2x, v2y, { type: 'glu', lbl: '' }, pal, wGlu);
+            svg += drawFeynmanEdge(v2x, v2y, ox, oy, { type: 'bos', lbl: '' }, pal, wGlu);
+            svg += drawFeynmanEdge(v1x, v1y, 210, 20, { type: 'glu', lbl: '' }, pal, wGlu);
+            svg += drawFeynmanEdge(v1x, v1y, 212, 54, { type: 'gho', lbl: '' }, pal, wGlu);
+            svg += drawFeynmanEdge(v2x, v2y, 210, 110, { type: 'bos', lbl: '' }, pal, wGlu);
+            svg += `<circle cx="${v1x}" cy="${v1y}" r="3.4" fill="${pal.cov}" fill-opacity="${op}"/><circle cx="${v2x}" cy="${v2y}" r="2.8" fill="${pal.vtx}" fill-opacity="${op}"/>`;
+            svg += `<text x="136" y="17" text-anchor="middle" font-size="9.5" fill="${pal.cov}" fill-opacity="${op}">四次/非线性胶子顶点</text>`;
+          }
+          svg += `<circle cx="${ox}" cy="${oy}" r="6.5" fill="${pal.opBg}" stroke="${pal.opStroke}" stroke-width="1.4"/>`;
+          svg += `<line x1="${ox - 4}" y1="${oy - 4}" x2="${ox + 4}" y2="${oy + 4}" stroke="${pal.opStroke}" stroke-width="1.2"/><line x1="${ox - 4}" y1="${oy + 4}" x2="${ox + 4}" y2="${oy - 4}" stroke="${pal.opStroke}" stroke-width="1.2"/>`;
+          if (wGlu < 0.005) {
+            svg += `<rect x="64" y="48" width="126" height="34" rx="6" fill="${pal.opBg}" stroke="${pal.hol}" stroke-width="1.2"/>`;
+            svg += `<text x="127" y="69" text-anchor="middle" font-size="10.5" font-weight="bold" fill="${pal.hol}">t ≥ ½ 精确脱落 = 0</text>`;
+          }
+          svg += `</svg>`;
+
+          return `
+            <div class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-2.5 flex flex-col justify-between ${wGlu < 0.005 ? 'opacity-70' : ''}">
+              <div>
+                <div class="text-xs font-bold text-[var(--foreground)]">${c.id}</div>
+                <div class="text-[11px] font-mono text-[var(--muted-foreground)]">${c.sub}</div>
+              </div>
+              <div class="rounded bg-[var(--card)] border border-[var(--card-border)] my-1.5">${svg}</div>
+              <div class="space-y-1 text-[11px]">
+                <div class="font-mono text-[var(--foreground)]">${c.amp}</div>
+                <div class="text-[var(--muted-foreground)]">${c.note}</div>
+              </div>
+            </div>`;
+        }).join('');
+
+        const twoLegShare = (8 / 3) * wGlu + 4 * (1 - wGlu);
+        const threeLegShare = (4 / 3) * wGlu;
+        document.getElementById('dressing-assembly-box').innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-[var(--foreground)]">协变导数系数 4 的微观拼装守恒律： <span class="math-serif">(8/3)<sub>双腿上边缘</sub> + (4/3)<sub>三腿胶子箱图 D₁,D₂</sub>  ⟷  (4)<sub>分裂规范半协变原函数 𝒦(V_+, X)</sub></span></span>
+            <span class="font-mono font-bold" style="color:var(--success)">总协变系数 = ${(twoLegShare + threeLegShare).toFixed(4)} / 4.0000</span>
+          </div>
+          <div class="w-full h-5 rounded-full overflow-hidden flex border border-[var(--card-border)] bg-[var(--card)]">
+            <div style="width:${((twoLegShare / 4) * 100).toFixed(1)}%; background: var(--chart-2);" class="h-full transition-all flex items-center justify-center text-[10px] font-mono text-white font-bold">
+              𝒦(V_+, X) 上边缘: ${twoLegShare.toFixed(2)}
+            </div>
+            <div style="width:${((threeLegShare / 4) * 100).toFixed(1)}%; background: var(--chart-4);" class="h-full transition-all flex items-center justify-center text-[10px] font-mono text-white font-bold">
+              ${threeLegShare > 0.18 ? `箱图 D₁,D₂: ${threeLegShare.toFixed(2)}` : ''}
+            </div>
+          </div>
+          <div class="font-mono text-xs text-[var(--muted-foreground)]">
+            Rosetta 半协变恒等式 (式 6.18, 无需分部积分逐点成立):  s 𝒦(V_+, X) := s tr(V_{+ȧ}(∂_+^ȧ X + ½g[V_+^ȧ, X])) = tr((∂_{+ȧ}c)(∂_+^ȧ X)) − 2 tr(λ̄_ȧ ∇_+^ȧ X)
+          </div>`;
+      }
+
+      // ---------- Render Tab 4: 2x2 Gauge Block Matrix & 22-Propagator Atlas ----------
+      function renderTabAtlas(pal) {
+        const s1 = s1Of(state.t), s2 = s2Of(state.t);
+        const wHol = 1.0;
+        const wMix = 1 - s1;
+        const wAcCov = 1 - s2;
+        const wAcCon = s2;
+
+        document.getElementById('block-matrix-box').innerHTML = `
+          <div class="grid grid-cols-2 gap-2.5 font-mono text-xs">
+            <div class="p-3 rounded-lg border-2 border-emerald-500/50 bg-[var(--content)] space-y-1">
+              <div class="flex justify-between items-center">
+                <span class="font-bold" style="color:${pal.hol}">Q^GF_hol = ι ∂̄* π</span>
+                <span class="px-1.5 py-0.5 rounded bg-[var(--card)] tabular-nums">1.000</span>
+              </div>
+              <div class="text-[11px] text-[var(--muted-foreground)]">左上块 (ℰ_hol → ℰ_hol)：全纯 Bochner–Martinelli 传播子，全路径恒定</div>
+            </div>
+
+            <div class="p-3 rounded-lg border border-[var(--card-border)] bg-[var(--content)] space-y-1" style="opacity:${(0.35 + 0.65 * wMix).toFixed(2)}">
+              <div class="flex justify-between items-center">
+                <span class="font-bold" style="color:${pal.cov}">(1 − s₁) Q^GF_in</span>
+                <span class="px-1.5 py-0.5 rounded bg-[var(--card)] tabular-nums">${wMix.toFixed(3)}</span>
+              </div>
+              <div class="text-[11px] text-[var(--muted-foreground)]">右上混合块 (ℰ_ac → ℰ_hol)：含 ⟨V_+ V^‡−⟩ 等，在 t=½ 精确归零</div>
+            </div>
+
+            <div class="p-3 rounded-lg border border-[var(--card-border)] bg-[var(--content)] space-y-1" style="opacity:${(0.35 + 0.65 * wMix).toFixed(2)}">
+              <div class="flex justify-between items-center">
+                <span class="font-bold" style="color:${pal.cov}">(1 − s₁) Q^GF_out</span>
+                <span class="px-1.5 py-0.5 rounded bg-[var(--card)] tabular-nums">${wMix.toFixed(3)}</span>
+              </div>
+              <div class="text-[11px] text-[var(--muted-foreground)]">左下混合块 (ℰ_hol → ℰ_ac)：含 ⟨V_μ V_ν⟩, ⟨c c′⟩，在 t=½ 精确归零</div>
+            </div>
+
+            <div class="p-3 rounded-lg border-2 border-blue-500/40 bg-[var(--content)] space-y-1">
+              <div class="flex justify-between items-center">
+                <span class="font-bold" style="color:${pal.con}">(1−s₂)Q_ac + s₂(−∇²)P_ac,0</span>
+                <span class="px-1.5 py-0.5 rounded bg-[var(--card)] tabular-nums">${wAcCov.toFixed(2)} / ${wAcCon.toFixed(2)}</span>
+              </div>
+              <div class="text-[11px] text-[var(--muted-foreground)]">右下无环块 (ℰ_ac → ℰ_ac)：在 t∈[½,1] 将 1/k² 极点替换为代数接触核 P_ac,0</div>
+            </div>
+          </div>
+          <div class="p-2.5 rounded-lg border border-[var(--card-border)] bg-[var(--content)] text-xs font-mono flex flex-wrap justify-between gap-2">
+            <span>恒等式核验: (Q^GF_t)² = <strong style="color:var(--success)">0</strong></span>
+            <span>[Q^GF_t, ∂_t Q^GF_t] = <strong style="color:var(--success)">0</strong></span>
+            <span>[Q^BV+δ_susy, Q^GF_t] = <strong style="color:var(--success)">−∇² · 1_ℰ</strong></span>
+          </div>`;
+
+        // Proper-Time SVG Window [eps, L] U [L, L/(1-t')]
+        const acEnd = 118 + 185 * state.tp;
+        document.getElementById('proper-time-svg-wrap').innerHTML = `
+          <svg viewBox="0 0 340 82" class="w-full h-auto select-none">
+            <line x1="20" y1="44" x2="322" y2="44" stroke="${pal.muted}" stroke-width="1.4" />
+            <!-- Subtracted UV cut tick at eps - 0 -->
+            <line x1="36" y1="26" x2="36" y2="62" stroke="${pal.cut}" stroke-width="2.5" />
+            <text x="36" y="19" text-anchor="middle" font-size="9.5" font-weight="bold" fill="${pal.cut}">Ǩ_ε = K_ε − K₀</text>
+            <!-- [eps, L] active propagator window -->
+            <rect x="36" y="34" width="82" height="20" rx="3" fill="${pal.hol}" fill-opacity="0.32" stroke="${pal.hol}" stroke-width="1.3" />
+            <text x="77" y="48" text-anchor="middle" font-size="9.5" font-weight="600" fill="${pal.ink}">P_t(ε, L)</text>
+            <!-- [L, L/(1-t')] acyclic tail integration -->
+            <rect x="118" y="34" width="${(acEnd - 118).toFixed(1)}" height="20" rx="3" fill="${pal.con}" fill-opacity="0.30" stroke="${pal.con}" stroke-width="1.3" stroke-dasharray="3 2" />
+            ${state.tp > 0.06 ? `<text x="${(0.5 * (118 + acEnd)).toFixed(1)}" y="48" text-anchor="middle" font-size="9.5" font-weight="600" fill="${pal.con}">P_ac(L, τ_max)</text>` : ''}
+            <text x="36" y="74" text-anchor="middle" font-size="9.5" fill="${pal.muted}">τ = ε</text>
+            <text x="118" y="74" text-anchor="middle" font-size="9.5" fill="${pal.muted}">τ = L</text>
+            <text x="${acEnd.toFixed(1)}" y="26" text-anchor="middle" font-size="9.5" font-weight="bold" fill="${pal.con}">${state.tp >= 0.995 ? 'τ_max = ∞ (δ⁴ 局域接触!)' : `L/(1−t′) = ${(1 / (1 - state.tp)).toFixed(1)}L`}</text>
+          </svg>`;
+
+        // 22 Propagators Live Bars
+        const props = [
+          { pair: '⟨V_μ^A, V_ν^B⟩', expr: '(1 − s₁) κ^{AB} δ_{μν} 𝒟_{ε,L}', sector: '规范 Q_in+Q_out', val: 1 - s1, color: pal.cov },
+          { pair: '⟨V_μ^A, D^B⟩_σ,t', expr: '−σ(1 + s₁ − 2s₂)/... κ^{AB} k_μ 𝒟_{ε,L}', sector: 'σ/无环辅助', val: state.u < 1 ? state.sigma : Math.abs(1 + s1 - 2 * s2) * 0.5, color: pal.cov },
+          { pair: '⟨V_μ^A, c′^{‡B}⟩_σ', expr: '(i/2)(1 − σ²) κ^{AB} k_μ 𝒟_{ε,L}', sector: 'Q_LF → Q_std', val: 1 - state.sigma * state.sigma, color: pal.cut },
+          { pair: '⟨c^A, c′_B⟩_t', expr: '(1 − s₁) δ^A_B 𝒟_{ε,L}', sector: '协变 FP 鬼', val: 1 - s1, color: pal.cov },
+          { pair: '⟨λ_−^A, λ̄_ḃ^B⟩_t', expr: '−i(1 − s₁) κ^{AB} k_{−ḃ} 𝒟_{ε,L}', sector: 'Dirac 混合', val: 1 - s1, color: pal.cov },
+          { pair: '⟨λ_+^A, λ̄_ḃ^B⟩_t', expr: '−i(1 − s₂) κ^{AB} k_{+ḃ} 𝒟_{ε,L}', sector: '无环 Q_ac', val: 1 - s2, color: pal.cov },
+          { pair: '⟨λ̄_ȧ^A, c′_B⟩_t', expr: '+½(s₁ − s₂) δ^A_B k_{+ȧ} 𝒟_{ε,L}', sector: '★ Q_mid 瞬态', val: s1 - s2, color: pal.trans },
+          { pair: '⟨V_{+ȧ}^A, λ^{‡+}_B⟩_t', expr: '−i(s₁ − s₂) δ^A_B k_{+ȧ} 𝒟_{ε,L}', sector: '★ Q_mid 瞬态', val: s1 - s2, color: pal.trans },
+          { pair: '⟨c^A, V^{‡−ȧ}_B⟩_t', expr: '−½(1 + s₁) δ^A_B k_+^ȧ 𝒟_{ε,L}', sector: 'BF 全纯 c^(0)b^(1)', val: 0.5 * (1 + s1), color: pal.hol },
+          { pair: '⟨V_−^{Aȧ}, λ^{‡−}_B⟩_t', expr: '−i s₁ δ^A_B k_+^ȧ 𝒟_{ε,L}', sector: 'BF 全纯 c^(1)b^(0)', val: s1, color: pal.hol },
+          { pair: '⟨λ̄_ȧ^A, V^{‡+ḃ}_B⟩_{t,t′}', expr: '+½ s₁ δ_ȧ^ḃ (e^{−εk²}−(1−t′)e^{−Lk²})', sector: 'P_ac 焊接接触', val: s1 * (0.65 + 0.35 * state.tp), color: pal.con },
+          { pair: '⟨φ^I, φ̄_J⟩_t', expr: '(1 − t) δ^I_J 𝒟_{ε,L}(k)', sector: '物质标量极点', val: 1 - state.t, color: pal.cov },
+          { pair: '⟨ψ_−^I, ψ̄_{ȧJ}⟩_t', expr: '−i(1 − t) δ^I_J k_{−ȧ} 𝒟_{ε,L}', sector: '物质 Dirac 极点', val: 1 - state.t, color: pal.cov },
+          { pair: '⟨ψ_+^I, ψ̄_{ȧJ}⟩_{t,t′}', expr: '−i(1 − ⅔t)·(1−t′) δ^I_J k_{+ȧ} 𝒟_{ε,L}', sector: '辅助 ψ_+ 分量', val: state.t < 1 ? (1 - (2 / 3) * state.t) : (1 - state.tp) / 3, color: pal.cov },
+          { pair: '⟨F̄^{‡I}, ψ̄_{ȧJ}⟩_{t,t′}', expr: '+[(2+t′)/(3√2)] t δ^I_J k_{+ȧ} 𝒟_{ε,L}', sector: 'β^(0)γ^(1) 全纯', val: state.t < 1 ? (2 / 3) * state.t : (2 + state.tp) / 3, color: pal.hol },
+          { pair: '⟨φ̄_I, ψ̄^{‡ȧJ}⟩_t', expr: '+(t / √2) δ_I^J k_+^ȧ 𝒟_{ε,L}', sector: 'γ^(0)β^(1) 全纯', val: state.t, color: pal.hol },
+          { pair: '⟨F^I, F̄_J⟩_{t,t′}', expr: '−(1 − α(t′)t) δ^I_J Δ_{ε,L}^{(t′)}', sector: 'P_ac 物质接触', val: state.t < 1 ? (1 - (2 / 3) * state.t) : (1 - alphaOf(state.tp)), color: pal.con },
+          { pair: '⟨ψ_−^I, φ^‡_J⟩_{t,t′}', expr: '−(i/√2) t δ^I_J (e^{−εk²}−(1−t′)e^{−Lk²})', sector: 'P_ac 手征接触', val: state.t, color: pal.con }
+        ];
+
+        document.getElementById('propagator-table-wrap').innerHTML = props.map((p) => {
+          const pct = Math.max(0, Math.min(100, p.val * 100));
+          return `
+            <div class="grid grid-cols-12 items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs font-mono">
+              <div class="col-span-3 font-semibold text-[var(--foreground)] truncate" title="${p.pair}">${p.pair}</div>
+              <div class="col-span-5 text-[11px] text-[var(--muted-foreground)] truncate" title="${p.expr}">${p.expr}</div>
+              <div class="col-span-2 text-[10.5px] text-right truncate" style="color:${p.color}">${p.sector}</div>
+              <div class="col-span-2 flex items-center gap-1.5">
+                <div class="flex-1 h-2 rounded-full bg-[var(--card)] overflow-hidden border border-[var(--card-border)]">
+                  <div class="h-full transition-all" style="width:${pct.toFixed(1)}%; background:${p.color}"></div>
+                </div>
+                <span class="w-9 text-right tabular-nums text-[11px]">${p.val.toFixed(2)}</span>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      // ---------- Sync Header Readouts & Active Tab ----------
+      function syncSliders() {
+        document.getElementById('slider-u').value = state.u;
+        document.getElementById('slider-sigma').value = state.sigma;
+        document.getElementById('slider-t').value = state.t;
+        document.getElementById('slider-tp').value = state.tp;
+
+        document.getElementById('readout-u').textContent = `u = ${state.u.toFixed(3)}`;
+        document.getElementById('val-sigma').textContent = state.sigma.toFixed(3);
+        document.getElementById('val-t').textContent = state.t.toFixed(3);
+        document.getElementById('val-tp').textContent = state.tp.toFixed(3);
+
+        const s1 = s1Of(state.t), s2 = s2Of(state.t);
+        document.getElementById('sub-s1').textContent = `s₁(t)=${s1.toFixed(2)}`;
+        document.getElementById('sub-s2').textContent = `s₂(t)=${s2.toFixed(2)}`;
+        document.getElementById('sub-trans').textContent = `瞬态(s₁−s₂)=${(s1 - s2).toFixed(2)}`;
+
+        document.getElementById('sub-alpha').textContent = `α(t′)=${alphaOf(state.tp).toFixed(3)}`;
+        document.getElementById('sub-lac').textContent = state.tp >= 0.995 ? 'τ_max = ∞' : `τ_max = ${(1 / (1 - state.tp)).toFixed(2)} L`;
+        document.getElementById('sub-xy').textContent = `|x−y| = ${Math.round((1 - state.tp) * 100)}%`;
+
+        document.getElementById('sub-susy-brk').textContent = `[δ_susy, Q^GF] ∝ ${(1 - state.sigma).toFixed(2)}`;
+        document.getElementById('sub-b2').textContent = `B′² 权重 = ${(0.5 * (1 - state.sigma * state.sigma)).toFixed(2)}`;
+
+        let pillTxt = '';
+        if (state.u < 0.01) pillTxt = '① Q^GF_LF (Lorenz–Feynman 规范, σ=0)';
+        else if (state.u < 0.995) pillTxt = `Stage 0: Q_LF → Q_std (σ=${state.sigma.toFixed(2)})`;
+        else if (Math.abs(state.u - 1) <= 0.01) pillTxt = '② Q^GF_std (半超对称标准规范, t=0)';
+        else if (Math.abs(state.t - 0.5) <= 0.012 && state.tp === 0) pillTxt = '③ Q^GF_mid (块对角中间规范 t=½, ⟨VV⟩=0)';
+        else if (state.t < 0.995) pillTxt = `Stage 1–2: Q_std → Q_split (t=${state.t.toFixed(2)})`;
+        else if (state.tp < 0.01) pillTxt = '④ Q^GF_split (4D 分裂规范, t=1, t′=0)';
+        else if (state.tp < 0.995) pillTxt = `Stage 3: 固有时接触收缩 (t′=${state.tp.toFixed(2)})`;
+        else pillTxt = '⑤ 全纯扭转理论 (ℰ_hol, ∂̄*, x=y 局域接触)';
+        document.getElementById('stage-pill').textContent = pillTxt;
+
+        // Highlight active slider box
+        const activeStage = state.u < 1 ? 'sigma' : (state.u <= 2 && state.tp === 0 ? 't' : 'tp');
+        document.getElementById('box-slider-sigma').style.borderColor = activeStage === 'sigma' ? 'var(--primary)' : 'var(--card-border)';
+        document.getElementById('box-slider-t').style.borderColor = activeStage === 't' ? 'var(--primary)' : 'var(--card-border)';
+        document.getElementById('box-slider-tp').style.borderColor = activeStage === 'tp' ? 'var(--primary)' : 'var(--card-border)';
+      }
+
+      function renderAll() {
+        const pal = getPalette();
+        syncSliders();
+        if (state.activeTab === 'all16') renderTabAll16(pal);
+        else if (state.activeTab === 'konishi') renderTabKonishi(pal);
+        else if (state.activeTab === 'dressing') renderTabDressing(pal);
+        else if (state.activeTab === 'atlas') renderTabAtlas(pal);
+      }
+
+      // ---------- Event Listeners ----------
+      document.getElementById('slider-u').addEventListener('input', (e) => {
+        setFromU(parseFloat(e.target.value));
+        renderAll();
+      });
+      document.getElementById('slider-t').addEventListener('input', (e) => {
+        setFromT(parseFloat(e.target.value));
+        renderAll();
+      });
+      document.getElementById('slider-tp').addEventListener('input', (e) => {
+        setFromTp(parseFloat(e.target.value));
+        renderAll();
+      });
+      document.getElementById('slider-sigma').addEventListener('input', (e) => {
+        setFromSigma(parseFloat(e.target.value));
+        renderAll();
+      });
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.playing = false;
+          updatePlayButton();
+          setFromU(parseFloat(btn.getAttribute('data-preset')));
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('.quick-pair-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedPair = btn.getAttribute('data-pair');
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.getAttribute('data-tab');
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            const act = b.getAttribute('data-tab') === state.activeTab;
+            b.className = act
+              ? 'tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]'
+              : 'tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]';
+          });
+          ['all16', 'konishi', 'dressing', 'atlas'].forEach((id) => {
+            document.getElementById('panel-' + id).classList.toggle('hidden', id !== state.activeTab);
+          });
+          renderAll();
+        });
+      });
+
+      // Play / Pause 60fps Animation
+      function updatePlayButton() {
+        document.getElementById('play-icon').textContent = state.playing ? '⏸' : '▶';
+        document.getElementById('play-label').textContent = state.playing ? '暂停演化' : '自动演示 (t → t′)';
+      }
+
+      document.getElementById('btn-play').addEventListener('click', () => {
+        state.playing = !state.playing;
+        if (state.playing && state.u >= 2.995) {
+          setFromU(state.loopStartU);
+        }
+        state.lastTs = performance.now();
+        updatePlayButton();
+        if (state.playing) requestAnimationFrame(tick);
+      });
+
+      document.getElementById('btn-scope').addEventListener('click', () => {
+        state.loopStartU = state.loopStartU === 1.0 ? 0.0 : 1.0;
+        document.getElementById('scope-label').textContent =
+          state.loopStartU === 1.0 ? 't, t′ (Q_std → ∂̄*)' : 'σ, t, t′ (Q_LF → ∂̄*)';
+      });
+
+      const SPEEDS = [0.5, 1.0, 1.8];
+      document.getElementById('btn-speed').addEventListener('click', (e) => {
+        const idx = (SPEEDS.indexOf(state.speed) + 1) % SPEEDS.length;
+        state.speed = SPEEDS[idx];
+        e.currentTarget.textContent = `${state.speed.toFixed(1)}×`;
+      });
+
+      function tick(ts) {
+        if (!state.playing) return;
+        const dt = Math.min(0.06, (ts - state.lastTs) / 1000);
+        state.lastTs = ts;
+        let nextU = state.u + dt * 0.36 * state.speed;
+        if (nextU > 3.0) {
+          nextU = state.loopStartU;
+        }
+        setFromU(nextU);
+        renderAll();
+        requestAnimationFrame(tick);
+      }
+
+      window.addEventListener('themechange', renderAll);
+
+      // Initial render at Q_std (sigma=1, t=0, t'=0)
+      setFromU(1.0);
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
