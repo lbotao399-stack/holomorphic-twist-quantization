@@ -1,0 +1,31 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\begin{document}
+\begin{tikzpicture}[
+  inp/.style={draw=black!60, fill=black!5, rounded corners=2pt, align=center, font=\scriptsize, text width=3.3cm, inner sep=3pt},
+  cmp/.style={draw=BrickRed!70!black, fill=BrickRed!7, rounded corners=2pt, align=center, font=\scriptsize, text width=3.3cm, inner sep=3pt},
+  new/.style={draw=MidnightBlue!80!black, fill=MidnightBlue!8, rounded corners=2pt, align=center, font=\scriptsize, text width=3.6cm, inner sep=3pt},
+  phy/.style={draw=PineGreen!70!black, fill=PineGreen!8, rounded corners=2pt, align=center, font=\scriptsize, text width=3.6cm, inner sep=3pt},
+  ar/.style={-{Stealth[length=2mm]}, line width=0.5pt}, el/.style={font=\tiny, align=center, fill=white, inner sep=1pt}]
+  \node[inp] (main) at (0,4.2) {Input 5.9: main theorem $\widetilde{\mathcal S}=\mathcal S\circ Z$ \\ {[BDF, PS, HW]}; DR {[DFKR]}};
+  \node[inp] (amwi) at (0,2.4) {AMWI / action principle: $\hat s_{\mathcal S}$ on $\mathcal F[[\hbar]]$ \\ Prop.~5.3(1), eq.~(bmhv-s1)};
+  \node[inp] (obs) at (0,0.6) {Thm.~5.7 (gauge path), Thm.~7.1(1) ($\mathcal T_{\mathrm{twist},\hbar}$, $\bar W(\hbar)$)};
+  \node[new] (prop) at (5.4,2.4) {Prop.~5.11: three kinds of renormalized canonical transformations; $\widetilde s_1=s_1+\{z_1,-\}+[s,\zeta]$, $sz_1=0$};
+  \node[new] (thm) at (10.8,2.4) {Thm.~5.12: $d_1'=T_0d_1T_0^{-1}+D$, $D$ a derivation; the bracket $\langle\,,\rangle_1$ is universal};
+  \node[new] (lem) at (10.8,-0.4) {Lemma 5.13: $d_1$ is second order at $g^2$, $g\bar W$; $\langle\,,\rangle_1$ = two-site kernel};
+  \node[cmp] (bm) at (8.1,5.4) {Thms.~4.11, 4.16 (DR, both $\gamma_5$ continuations, exact) and Prop.~4.2 (heat kernel)};
+  \node[cmp] (one) at (5.4,-1.6) {stage27/onesite\_check: spectator graphs cancel in all 26 families};
+  \node[phy] (c1) at (16.2,4.4) {(i) scheme dependence = renormalization of letters and couplings};
+  \node[phy] (c2) at (16.2,2.9) {(ii) at matched couplings the one-loop lifting ($\mathrm{BPS}_2$) is the fan kernel, any scheme};
+  \node[phy] (c3) at (16.2,1.4) {(iii) Konishi anomaly $=\langle\bar\phi,\hat\psi_+\rangle_1\propto T(\mathcal R)\,\bar\lambda\bar\lambda$};
+  \node[phy] (c4) at (16.2,-0.1) {(iv) glueball relation $=\langle\hat{\mathfrak f},\hat{\mathfrak f}\rangle_1$};
+  \draw[ar] (main) -- node[el] {(1)} (prop); \draw[ar] (amwi) -- node[el] {defines $\hat s$} (prop); \draw[ar] (obs) -- node[el] {(3)} (prop);
+  \draw[ar] (prop) -- node[el, above=2pt] {order $\hbar$ on $\mathrm{BPS}_1$} (thm); \draw[ar] (thm) -- node[el] {graph count} (lem);
+  \draw[ar] (thm) -- (c1); \draw[ar] (thm) -- (c2); \draw[ar] (lem) -- (c2); \draw[ar] (lem) -- (c3); \draw[ar] (lem) -- (c4);
+  \draw[ar, dashed, BrickRed!70!black] (bm) -- node[el, right=3pt, text width=2.6cm] {checks: equal kernels, beyond what is required (open indices)} (thm);
+  \draw[ar, dashed, BrickRed!70!black] (one) -- node[el, above left=1pt, pos=0.62] {$D$ in MS-DR $=\{\delta S_{\mathrm{fin}},-\}$} (lem);
+\end{tikzpicture}
+\end{document}

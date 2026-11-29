@@ -1,0 +1,107 @@
+% Stage 27 drop-in: renormalized BV canonical transformations and the universal one-loop bracket.
+% Insert at the end of Section sec:paqft-transfer (after the summary of T_twist in sec5_paqft_transfer.tex):
+%     \input{ren_canonical.tex}
+% Uses the article macros and the labels of the Stage 26 drop-in (thm:bmhv-general, tab:bmhv-general-mechanisms,
+% fig:bmhv-sterile, lem:bmhv-representatives, eq:bmhv-colour-rules).  Add to the bibliography:
+% \bibitem{DFKR} M.~D\"utsch, K.~Fredenhagen, K.~J.~Keller, and K.~Rejzner, \emph{Dimensional regularization in position space, and a forest formula for Epstein--Glaser renormalization}, J.\ Math.\ Phys.\ \textbf{55} (2014), 122303, arXiv:1311.5424.
+% \bibitem{BDQAP} F.~Brennecke and M.~D\"utsch, \emph{The quantum action principle in the framework of causal perturbation theory}, arXiv:0801.1408.
+% \bibitem{Konishi} K.~Konishi, \emph{Anomalous supersymmetry transformation of some composite operators in SQCD}, Phys.\ Lett.\ B \textbf{135} (1984), 439--444.
+% Every statement is produced by stage26/chiral and stage27 (README there).
+
+\subsection{Renormalized BV canonical transformations and the universal one-loop bracket}\label{subsec:ren-canonical}
+
+Theorem~\ref{thm:bmhv-general} and Proposition~\ref{prop:allentries} compute $s_1$ on the same letter words in two quantizations that share no regulator, no gauge and no breaking mechanism: dimensional regularization with sterile partners in Lorenz--Feynman gauge $\QLF$, and the heat kernel in split gauge followed by $\Ttwist$. Even within dimensional regularization the mechanism depends on the $\gamma_5$ continuation. For a real $\cR$ the class of $\bar\phi\hat\psi_+$ comes from $[\Delta_{\mathrm{SUSY}}\otimes\mathcal O]$ in the Majorana continuation (Theorem~\ref{thm:bmhv-matter}) and from $[\Delta_{\mathrm{BRST}}\otimes\mathcal O]$ with sterile partners (Table~\ref{tab:bmhv-general-mechanisms}). The two kernels nevertheless agree network by network.
+
+Proposition~\ref{prop:amwi_op}(2) explains such agreement only for prescriptions $\mathcal S_L\circ Z$ inside the heat-kernel family, with $Z(S_{\mathrm{int}})=S_{\mathrm{int}}$. A regulator that breaks BRST or supersymmetry is repaired by finite counterterms, so the change of prescription also changes the action. This subsection extends the St\"uckelberg--Petermann covariance to such changes and to gauge homotopies. It shows that the one-loop supercharge changes only by derivations, and that its second-order part, a bracket on $\BPS_1$, is the same in every quantization. That bracket is the fan kernel~\eqref{eq:all-16-general}.
+
+\paragraph{Local operators and their quantum differential.}
+Let $\mathcal F$ be the graded-commutative algebra of local operators at a point: polynomials in the jets of fields, antifields and ghosts. The classical differential $s$ (including $\xi\,Q_-$) acts on $\mathcal F$ as a derivation, and $\BPS_1 = H(\mathcal F, s)$ is a graded-commutative algebra. A renormalization prescription $\mathcal S$ for the action $S$, in a fixed gauge, assigns to each $\mathcal O\in\mathcal F$ the Bogoliubov operator $\mathcal O_{\mathcal S}$ of~\eqref{eq:sum-bogoliubov}, obtained by coupling $\mathcal O$ to a position-dependent source. It also defines a local differential $\hat s_{\mathcal S} = s + \sum_{n\ge1}\hbar^ns_n$ on $\mathcal F[[\hbar]]$ through the anomalous Master Ward identity, $(\hat s_{\mathcal S}\mathcal O)_{\mathcal S} = \hat s_{\mathrm{eff}}(\mathcal O_{\mathcal S})$. For the heat kernel this is Proposition~\ref{prop:amwi_op}(1). For dimensional regularization it is the quantum action principle~\cite{BDQAP} in the form~\eqref{eq:bmhv-s1}. Since the source is position dependent, $\hat s_{\mathcal S}\mathcal O$ is determined as an operator at the point, not only up to total derivatives.
+
+\begin{inputthm}[Main theorem of renormalization~{\cite{SP,BDF,PS,HW}}; dimensional regularization~{\cite{DFKR}}]\label{inp:main-thm}
+Two renormalization prescriptions of the time-ordered products of $S$ in the same gauge that obey the Epstein--Glaser axioms are related by a unique $Z\in\SPG$, $\widetilde{\mathcal S} = \mathcal S\circ Z$, where $Z = \id + \mathcal O(\hbar)$ maps local functionals to local functionals. Dimensional regularization with minimal subtraction in position space is such a prescription for scalar fields~\cite{DFKR}; for the BMHV prescription of Section~\ref{subsec:bmhv-composite} we use the same statement, its counterterms being local.
+\end{inputthm}
+
+\begin{definition}[renormalized BV canonical transformation]\label{def:ren-canonical}
+A renormalized BV canonical transformation from $(\mathcal S, S)$ to $(\mathcal S', S')$ is a filtered linear isomorphism $T = T_0 + \hbar T_1 + \hbar^2T_2+\cdots$ of $\mathcal F[[\hbar]]$ with $\hat s_{\mathcal S'}\,T = T\,\hat s_{\mathcal S}$, whose leading part $T_0$ is an algebra automorphism of $\mathcal F$, possibly composed with a change $\delta S = \hbar z_1+\mathcal O(\hbar^2)$ of the action.
+\end{definition}
+
+\begin{proposition}[three kinds of renormalized canonical transformations]\label{prop:ren-canonical}
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item \emph{Change of prescription.} If $\widetilde{\mathcal S} = \mathcal S\circ Z$, then
+\begin{equation}\label{eq:ren-conj}
+\hat s_{\widetilde{\mathcal S}}[S] = (dZ_S)^{-1}\,\hat s_{\mathcal S}[Z(S)]\,dZ_S.
+\end{equation}
+With $Z(S) = S + \hbar z_1 + \mathcal O(\hbar^2)$ and $dZ_S = \id + \hbar\zeta + \mathcal O(\hbar^2)$, the one-loop parts are related by
+\begin{equation}\label{eq:ren-conj-1}
+\widetilde s_1 = s_1 + \{z_1, -\} + [s, \zeta],\qquad sz_1 = 0.
+\end{equation}
+\item \emph{Classical canonical transformations.} For a local $\Psi$ of degree $-1$, $e^{\{\Psi,-\}}$ is an algebra automorphism of $\mathcal F$. Composed with the change of prescription that Input~\ref{inp:main-thm} provides for the transformed action, which absorbs the renormalized Jacobian, it is a renormalized canonical transformation with $T_0 = e^{\{\Psi,-\}}$ and a change of action as in~(1).
+\item \emph{Homotopies of quantizations.} The gauge transport of Theorem~\ref{thm:path}, and the transfer $\mathcal T_{\mathrm{twist},\hbar} = \pi_\infty + \mathcal O(\hbar)$ of Theorem~\ref{thm:obs}(1) with its change of action $\Wb\mapsto\Wb(\hbar)$, intertwine the quantum differentials. Their leading parts are classical transports: the gauge-changing canonical transformation, and $\pi_\infty$, which substitutes letters and is multiplicative.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) The main theorem gives $\widetilde{\mathcal S}(S + J\mathcal O) = \mathcal S(Z(S + J\mathcal O)) = \mathcal S(Z(S) + J\,dZ_S\mathcal O) + \mathcal O(J^2)$, so $\mathcal O_{\widetilde{\mathcal S},S} = (dZ_S\mathcal O)_{\mathcal S, Z(S)}$. Both prescriptions produce the same effective theory, so they share $\hat s_{\mathrm{eff}}$. Then $(\hat s_{\widetilde{\mathcal S}}[S]\mathcal O)_{\widetilde{\mathcal S},S} = \hat s_{\mathrm{eff}}\big((dZ_S\mathcal O)_{\mathcal S,Z(S)}\big) = (\hat s_{\mathcal S}[Z(S)]\,dZ_S\mathcal O)_{\mathcal S,Z(S)}$, and the map $\mathcal O\mapsto\mathcal O_{\widetilde{\mathcal S},S}$ is injective, which gives~\eqref{eq:ren-conj}. The classical part of $\hat s_{\mathcal S}[S']$ is $\{S',-\}$, so $\hat s_{\mathcal S}[S+\hbar z_1] = s + \hbar(s_1 + \{z_1,-\}) + \mathcal O(\hbar^2)$. Conjugating by $\id + \hbar\zeta$ adds $\hbar[s,\zeta]$, which is~\eqref{eq:ren-conj-1}. Both $\hat s_{\widetilde{\mathcal S}}[S]$ and $\hat s_{\mathcal S}[S]$ square to zero, so at order $\hbar$ the difference $\{z_1,-\}+[s,\zeta]$ anticommutes with $s$; since $[s,[s,\zeta]]=0$, this leaves $\{sz_1,-\} = 0$, and $sz_1 = 0$ because $sz_1$ has no constant part. (2) $\{\Psi,-\}$ is a derivation of $\mathcal F$ of degree $0$, so its exponential is an algebra automorphism; the rest is~(1). (3) Theorem~\ref{thm:path} and Theorem~\ref{thm:obs}(1) give the intertwiners, and their $\hbar^0$ parts are the classical maps.
+\end{proof}
+
+\begin{theorem}[the one-loop bracket is universal]\label{thm:ren-bracket}
+Let $d_1 = [s_1]$ on $\BPS_1$ and define the one-loop bracket
+\begin{equation}\label{eq:ren-bracket}
+\langle\mathcal X,\mathcal Y\rangle_1 := d_1(\mathcal X\mathcal Y) - d_1(\mathcal X)\,\mathcal Y - (-1)^{|\mathcal X|}\mathcal X\,d_1(\mathcal Y),\qquad \mathcal X,\mathcal Y\in\BPS_1.
+\end{equation}
+Under every renormalized BV canonical transformation, $d_1' = T_0\,d_1\,T_0^{-1} + D$ on $\BPS_1$, where $D = \{z_1,-\}$ with $sz_1 = 0$ is the derivation produced by the change of action ($D=0$ if the action is unchanged). Hence $\langle T_0\mathcal X, T_0\mathcal Y\rangle_1' = T_0\langle\mathcal X,\mathcal Y\rangle_1$. In particular, the one-loop bracket is the same for every regularization, scheme, finite counterterm, coupling redefinition and gauge, and $\Ttwist$ carries it to the bracket of the holomorphic theory.
+\end{theorem}
+
+\begin{proof}
+For $s\mathcal X = 0$, the order-$\hbar$ part of $\hat s'T = T\hat s$ gives $s_1'T_0\mathcal X = T_0s_1\mathcal X + T_1s\mathcal X - s'(T_1\mathcal X) = T_0s_1\mathcal X - s'(T_1\mathcal X)$, so $[s_1']\,T_0 = T_0\,[s_1]$ on $\BPS_1$. A change of action $\hbar z_1$ adds $\{z_1,-\}$ to $s_1$, as in the proof of Proposition~\ref{prop:ren-canonical}(1); it commutes with $s$ because $sz_1 = 0$, and it is a derivation of $\mathcal F$, hence of $\BPS_1$. The term $[s,\zeta]$ maps closed elements to exact ones. A derivation has zero bracket~\eqref{eq:ren-bracket}, and an algebra isomorphism $T_0$ transports brackets.
+\end{proof}
+
+\begin{lemma}[the bracket is the two-site kernel]\label{lem:ren-two-site}
+At orders $g^2$ and $g\Wb$, $d_1$ is a second-order operator on words of letters:
+\begin{equation}\label{eq:ren-second-order}
+d_1(\mathcal X_1\cdots\mathcal X_n) = \sum_i\pm\,\mathcal X_1\cdots d_1(\mathcal X_i)\cdots\mathcal X_n + \sum_{i<j}\pm\,\langle\mathcal X_i,\mathcal X_j\rangle_1\,\mathcal X_1\cdots\widehat{\mathcal X_i}\cdots\widehat{\mathcal X_j}\cdots\mathcal X_n.
+\end{equation}
+On $\tr(e^{\theta_1\cdot\nabla}\mathcal X\,e^{\theta_2\cdot\nabla}\mathcal Y)$, the first sum consists of the graphs in which one letter is a spectator. These are the colour networks with a $\delta$ between an input and an output index. The bracket is the rest: the two-site kernel of Lemma~\ref{lem:bmhv-feynman-cell}, i.e.~\eqref{eq:all-16-general}.
+\end{lemma}
+
+\begin{proof}
+A one-loop graph contains $\mathcal O$ at one vertex, and the loop enters and leaves it through two of its letters. A third letter can join only through a tree attached to a vertex of the loop, which costs one more power of $g$. A letter that is not on the loop and carries no tree is a spectator, and the graph factorizes into $d_1$ of the remaining letter times the spectator; its colour network contains the spectator's $\delta$.
+\end{proof}
+
+Figure~\ref{fig:ren-groupoid} places the earlier computations in this picture. Theorem~\ref{thm:ren-bracket} predicts that the two-site kernels at the left and right ends agree on gauge-invariant words, for every $(\fg,\cR,W,\Wb)$. The computations show more. The kernels agree network by network on letters with open colour indices, and for both $\gamma_5$ continuations, even though the insertion that carries each class changes (Table~\ref{tab:bmhv-general-mechanisms}). The derivation part can also be read off in dimensional regularization. The graph terms in which a letter is a spectator cancel in each of the $26$ letter families once all insertions and both representatives of Lemma~\ref{lem:bmhv-representatives} are summed (\texttt{stage27/onesite\_check.py}). So with minimal subtraction $d_1 = \langle\,,\rangle_1 + \{\delta S_{\mathrm{fin}},-\}$ on letter pairs: the finite symmetry-restoring counterterms of~\cite{BIMS2020} reach the one-loop supercharge only through a derivation.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  q/.style={draw=black!70, rounded corners=2pt, fill=MidnightBlue!6, align=center, font=\scriptsize, inner sep=3pt, minimum height=0.9cm},
+  hol/.style={draw=PineGreen!70!black, rounded corners=2pt, fill=PineGreen!8, align=center, font=\scriptsize, inner sep=3pt, minimum height=0.9cm},
+  ar/.style={-{Stealth[length=2mm]}, line width=0.6pt},
+  lab/.style={font=\scriptsize, align=center}]
+  \node[q] (M) at (0,1.5) {BMHV, Majorana\\ $\delta_{IJ}$ hat term\\ (real $\cR$), $\QLF$};
+  \node[q] (S) at (0,-1.5) {BMHV, sterile\\ partners\\ (any $\cR$), $\QLF$};
+  \node[q] (H) at (3.6,0) {heat kernel\\ $\QLF$};
+  \node[q] (Hs) at (6.6,0) {heat kernel\\ $\Qstd$};
+  \node[q] (Sp) at (9.4,0) {split gauge\\ $\Qsplit$};
+  \node[hol] (Ho) at (12.3,0) {holomorphic\\ $(\Ehol,\dbar^*)$};
+  \draw[ar] (M) -- node[above, sloped, lab] {$Z$, $D=\{z_1,-\}$} (H);
+  \draw[ar] (S) -- node[below, sloped, lab] {$Z'$, $D=\{z_1',-\}$} (H);
+  \draw[ar] (H) -- node[above, lab] {$\sigma$-path} node[below, lab] {$D=0$} (Hs);
+  \draw[ar] (Hs) -- node[above, lab] {$t$-path} node[below, lab] {$D=0$} (Sp);
+  \draw[ar] (Sp) -- node[above, lab] {$t'$, $\pi$} node[below, lab] {$D=0$} (Ho);
+  \node[lab, text width=8.6cm] at (7.6,-1.75) {$\langle\,,\rangle_1$ is the same at every node (Theorem~\ref{thm:ren-bracket}).\\ Computed at the left: Theorems~\ref{thm:bmhv-matter} and~\ref{thm:bmhv-general}; at the right: Proposition~\ref{prop:allentries}.};
+\end{tikzpicture}
+\caption{The quantizations compared in this paper, joined by renormalized BV canonical transformations (Proposition~\ref{prop:ren-canonical}). Changes of prescription (left) may shift the one-loop supercharge by a derivation $D$; gauge transports and the transfer (right) only conjugate it. The bracket~\eqref{eq:ren-bracket} is invariant along every arrow.}
+\label{fig:ren-groupoid}
+\end{figure}
+
+\paragraph{Physical consequences.}
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \emph{Scheme dependence is a renormalization of letters and couplings.} By~\eqref{eq:ren-conj-1}, a change of regularization, scheme or finite counterterm changes the one-loop supercharge on $\BPS_1$ by $\{z_1,-\}$ with $sz_1=0$: a derivation, which renormalizes one letter at a time. The freedom in Theorem~\ref{thm:comparison} has this form: shifts $\Wb\mapsto\Wb+\hbar\Wb_1$ and flavour rotations $\exp(\hbar\ff^F)$ act on $\BPS_1$ as $\{\int\Omega\wedge\Wb_1,-\}$ and $\{\mathcal M(m),-\}$. Theorem~\ref{thm:ren-bracket} shows that no further freedom exists at one loop: the bracket cannot be changed by any scheme, counterterm, gauge or coupling redefinition.
+\item \emph{At matched couplings the one-loop lifting is the bracket.} When $z_1$ is $s$-exact, as it is once the couplings are matched, $\{z_1,-\} = [s,\{y,-\}]$ vanishes on $\BPS_1$. By~\eqref{eq:ren-second-order}, $d_1$ on a word is then the sum of the brackets of its letter pairs, so the page $\BPS_2$ of operators protected at one loop is computed by the fan kernel~\eqref{eq:all-16-general}. This holds in every scheme, including dimensional regularization with minimal subtraction.
+\item \emph{The Konishi anomaly is the bracket of $\bar\phi$ and $\hat\psi_+$.} The letter $\bar\phi_I\hat\psi_+{}^I$ is the $Q_+$-descendant of the Konishi current $K = \bar\Phi_I(e^V)^I{}_J\Phi^J$. Contracting~\eqref{eq:all-16-general} gives $\langle\bar\phi_I,\hat\psi_+{}^I\rangle_1 \propto \ii\sqrt2\,g^2\,\tr_{\cR}(t_Ct_E)\,\ghc^C_1\ghc^E_2$, which is proportional to the Dynkin index $T(\cR)$. Read through $\bar\lambda_{\dot a}\mapsto\frac12\partial_{+\dot a}\ghc$, it is the gaugino bilinear $\bar\lambda_{\dot a}{}^C\bar\lambda^{\dot aC}$, the lowest component of $\bar W_{\dot a}\bar W^{\dot a}$. This is the structure of Konishi's anomalous supersymmetry transformation of composite operators~\cite{Konishi}. Theorem~\ref{thm:ren-bracket} makes its scheme independence a property of the bracket, while its mechanism is scheme dependent: the $\beta\gamma$--$BF$ triangle for the heat kernel, $\Delta_{\mathrm{SUSY}}$ in the Majorana continuation, and $\Delta_{\mathrm{BRST}}$ with sterile partners (Figure~\ref{fig:bmhv-sterile}).
+\item \emph{The glueball relation is the bracket of $\fhat$ with itself.} The relation~\eqref{eq:glueball-q1} is $\langle\fhat{}_A,\fhat{}_B\rangle_1$ contracted with $\kappa^{AB}$, and it is therefore scheme independent in the same sense.
+\end{enumerate}
+
+\begin{remark}[scope]\label{rem:ren-scope}
+Theorem~\ref{thm:ren-bracket} concerns $\BPS_1$, that is, $s$-closed (in particular gauge-invariant) words. For words with open colour indices, a one-loop map $\zeta$ from three-letter to two-letter operators could contribute to the two-site part through $[s,\zeta]$, because $s$ does not annihilate open-index letters. The network-by-network agreement of Theorem~\ref{thm:bmhv-general} shows that between dimensional regularization and the heat kernel no such contribution survives. The second-order structure~\eqref{eq:ren-second-order} is stated at orders $g^2$ and $g\Wb$. At higher orders, trees attach further letters, and the covariant completion of Proposition~\ref{prop:bmhv-covariant} accounts for them on two-letter words.
+\end{remark}
