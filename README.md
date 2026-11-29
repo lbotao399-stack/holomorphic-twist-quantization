@@ -2,7 +2,15 @@
 
 Four-dimensional supersymmetric gauge theory on flat space, perturbation theory, and heat-kernel BV quantization. This repository develops the physical-to-holomorphic comparison and its component calculations.
 
-## Latest calculations: Stage 30
+## Latest calculations: Stage 31
+
+[Stage 31](stage31/README.md) continues the original BMHV dimensional-regularization calculation. The complete nonabelian one-loop `c/Psi/Psi` gauge breaking is cancelled by the previously calculated kinetic, vertex and gauge-generator counterterms for arbitrary representations. The calculation retains all 17 original graphs, both Majorana output indices and the full continued routed kernels; an independent universal-representation proof checks its barred local cancellation.
+
+The same stage evaluates all three primitive classes in the specified two-loop chiral ordinary-source census: two four-Yukawa classes and one original auxiliary-vertex class. Their full hatted finite terms, isolated off-shell phi-F Ward coefficients and an actual classical-source partner are retained. It also derives an exact Gamma-function formula for every ordinary ordered derivative word in the specified three-loop self-energy source family. Added source-containing proper counterterms are included: their contracted cographs are scaleless massless tadpoles. The tables contain 252 new derivative tensor blocks and 72 previous zero-derivative controls. Covariant-derivative connection vertices and the other three-loop topologies remain separate.
+
+These calculations do not yet give the full physical \(Q_1,Q_2,Q_3\). The Stage 31 guide records the remaining graph, finite restoration, contact and current-matching requirements. Existing assessment tables and weights are unchanged.
+
+## Previous calculations: Stage 30
 
 [Stage 30](stage30/README.md) now derives the complete local coefficients without external hatted tensors for all fifteen undifferentiated gaugeless bilinear input types formed from the original antiscalar, scalar, minus fermion, completed plus fermion and auxiliary field, with arbitrary linear, mass and cubic superpotential couplings. It includes all allowed barred-derivative outputs, the auxiliary and antifield companions required by the full Ward identity, every Majorana transpose, and the continued hatted kernels calculated in each packet. This is an input table, not closure of the larger original BV output algebra. The pure-Yukawa, mixed-Yukawa and mass-linear coefficients have explicit formulas for every finite ordered derivative word in their stated mass sectors.
 
@@ -18,7 +26,7 @@ The original auxiliary-source graph calculation also supplies all five undiffere
 
 The [remaining matter-pair calculation](stage30/chiral_remaining_pairs.md) evaluates eight scalar/mass words and twelve mixed-fermion words, including the nonzero Laplacians and the fixed-source-scheme mass-cubed contact. An independent free-associative-word proof verifies the flavour identities without specializing the mass matrices. The [all-word Laplacian extension](stage30/chiral_derivative_laplacian.md) gives the exact coefficient \(-i\sqrt2(r+1)!(s+1)!/[16\pi^2(r+s+3)!]\), with its complete meromorphic and hatted kernels; all antisymmetric ordinary Ward tensors are combined before derivative integration.
 
-The [auxiliary derivative extension](stage30/chiral_auxiliary_derivatives.md) evaluates every ordered derivative on the original contact edge in its stated two-Yukawa and mass-linear sectors, including derivatives on the actual external antiscalar. The [full quadratic open-source pole](stage30/q2_open_physical_finite.md) now cancels the direct original breaking pole for all dotted assignments and unreduced colour terms. The same calculation gives the exact finite ordinary-source coefficient at barred nonexceptional symmetric momenta, with a separate [independent endpoint and dilogarithm evaluation](stage30/q3_q2_p2_finite.md). It retains both hatted output indices and does not claim a full continued kernel for further insertion. The [interacting gauge-matter Ward calculation](stage30/q1_gauge_matter_interacting_ward.md) supplies the original order-\(g^3\) auxiliary/fermion/vector breaking, both individual finite vertex remainders, and local counterterms cancelling that supersymmetry channel; their joint gauge-BRST compatibility remains to be calculated.
+The [auxiliary derivative extension](stage30/chiral_auxiliary_derivatives.md) evaluates every ordered derivative on the original contact edge in its stated two-Yukawa and mass-linear sectors, including derivatives on the actual external antiscalar. The [full quadratic open-source pole](stage30/q2_open_physical_finite.md) now cancels the direct original breaking pole for all dotted assignments and unreduced colour terms. The same calculation gives the exact finite ordinary-source coefficient at barred nonexceptional symmetric momenta, with a separate [independent endpoint and dilogarithm evaluation](stage30/q3_q2_p2_finite.md). It retains both hatted output indices and does not claim a full continued kernel for further insertion. The [interacting gauge-matter Ward calculation](stage30/q1_gauge_matter_interacting_ward.md) supplies the original order-\(g^3\) auxiliary/fermion/vector breaking, both individual finite vertex remainders, and local counterterms cancelling that supersymmetry channel; the corresponding complete nonabelian local c/Psi/Psi gauge condition is now checked in [Stage 31](stage31/nonabelian_gauge_ward.md), while other joint bulk identities remain separate.
 
 [Stage 29](stage29/README.md) supplies the preceding arbitrary-word leading gauge/matter coefficient, complete ordinary open Majorana source poles, cubic-source raw/proper-forest sums, and exact dimensional integral families. The original assessment tables and rubric are preserved.
 
@@ -186,6 +194,7 @@ The current physical calculation theorem and direct-action certificates are in [
 ### Running the code
 
 Python 3 with sympy (used: Python 3.13, sympy 1.14); each script runs from its own folder, `python3 <name>.py`, and writes its JSON/log beside it. `stage20/feynarts/*.wl` need Mathematica (used: Wolfram 15) with FeynArts 3.12: `wolframscript -file konishi_draw.wl`. The documents build with pdfLaTeX (TeX Live 2025).
+
 
 
 

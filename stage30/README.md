@@ -7,6 +7,13 @@ retained. Its completed coefficients and remaining requirements are
 distinguished below. The full general-theory physical \(Q_1,Q_2,Q_3\)
 are not supplied by adjoining these coefficients.
 
+The [Stage 31 continuation](../stage31/README.md) adds the complete
+nonabelian local `c/Psi/Psi` gauge compatibility calculation, all three
+primitive chiral source classes with their full hatted terms,
+and every ordinary derivative word in the specified three-loop
+self-energy source family. The original source, restoring and
+physical-current distinctions below remain in force.
+
 The overall target includes arbitrary anomaly-free renormalizable
 matter content, relevant superpotential couplings, Abelian gauge
 factors and the full original local-source complex. The
@@ -886,8 +893,10 @@ C_d\bar{\slashed q}\gamma_5\rho^3=0.
 The three numbers are independently calculated from the original loop,
 kinetic counterterm and vertex counterterm. The complete continued
 remainder, hatted pole and Yukawa/scalar cancellation are retained.
-The replay checks 30,464 open matrix entries. Nonabelian ghost and
-vector-antifield terms and the remaining bulk identities are separate.
+The replay checks 30,464 open matrix entries. The [Stage 31 calculation](../stage31/nonabelian_gauge_ward.md) now checks
+the complete nonabelian local c/Psi/Psi condition, including the original
+internal-ghost family and gauge-generator counterterm. Other bulk
+identities and physical-current matching remain separate.
 
 ## Reproduction
 
@@ -907,3 +916,4 @@ and all eight complete open-breaking graph ledgers:
 The default runner includes the independent reviews and the source
 completeness censuses. Reviews are internal AI reviews, not external
 peer review. No new score or rubric change is assigned.
+
