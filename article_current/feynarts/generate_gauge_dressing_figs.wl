@@ -22,18 +22,19 @@ rmS[x_]  := Style[x, FontFamily -> font, FontSlant -> Plain,  FontSize -> 10.2];
 bar[x_]  := OverBar[x];
 dag      = "\[DoubleDagger]";
 
-psip   = Subscript["\[Psi]", Style["+", Plain]];
+psip   = Subscript["\[Psi]", up["+"]];
 psib   = bar["\[Psi]"];
-psibd  = Superscript[bar["\[Psi]"], Style[dag, Plain]];
+psibd  = Superscript[bar["\[Psi]"], up[dag]];
 phi    = "\[Phi]";
-phid   = Superscript["\[Phi]", Style[dag, Plain]];
+phid   = Superscript["\[Phi]", up[dag]];
 phib   = bar["\[Phi]"];
-Phib3  = Subscript[bar["\[CapitalPhi]"], Style["3", Plain]];
-cgh    = Style["\[GothicC]", FontSlant -> Plain];
-lbar   = Superscript[bar["\[Lambda]"], OverDot["a"]];
-Vmu    = Subscript["V", "\[Mu]"];
+Phib3  = Subscript[bar["\[CapitalPhi]"], rmS["3"]];
+cgh    = Superscript[Style[FromCharacterCode[16^^1D520], FontFamily -> font, FontSlant -> Plain], "A"];
+adotU  = Overscript[Style["a", FontFamily -> font, FontSlant -> Italic, FontSize -> 11.0], Style[".", FontFamily -> font, FontSlant -> Plain, FontSize -> 11.0]];
+lbar   = Superscript[bar["\[Lambda]"], Row[{adotU, "A"}]];
+Vmu    = Subsuperscript["V", "\[Mu]", "E"];
 Vnu    = Subscript["V", "\[Nu]"];
-Vp     = Subscript["V", Style["+", Plain]];
+Vp     = Subsuperscript["V", up["+"], "E"];
 
 tops = CreateTopologies[1, 1 -> 3, ExcludeTopologies -> {Tadpoles, SelfEnergies, WFCorrections}, Adjacencies -> {3, 4}];
 

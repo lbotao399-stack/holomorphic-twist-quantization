@@ -22,20 +22,22 @@ up[x_]   := Style[x, FontFamily -> font, FontSlant -> Plain,  FontSize -> 15];
 bar[x_]  := OverBar[x];
 dag      = "\[DoubleDagger]";
 
-psip  = Subscript["\[Psi]", Style["+", Plain]];
-psipd = Subsuperscript["\[Psi]", "", Row[{Style[dag, Plain], Style["+", Plain]}]];
+psip  = Subscript["\[Psi]", Style["+", FontFamily -> font, FontSlant -> Plain]];
+psipd = Subsuperscript["\[Psi]", "", Row[{Style[dag, FontFamily -> font, FontSlant -> Plain], Style["+", FontFamily -> font, FontSlant -> Plain]}]];
 psi   = "\[Psi]";
 psib  = bar["\[Psi]"];
-psibd = Superscript[bar["\[Psi]"], Style[dag, Plain]];
+psibd = Superscript[bar["\[Psi]"], Style[dag, FontFamily -> font, FontSlant -> Plain]];
 phi   = "\[Phi]";
-phid  = Superscript["\[Phi]", Style[dag, Plain]];
+phid  = Superscript["\[Phi]", Style[dag, FontFamily -> font, FontSlant -> Plain]];
 phib  = bar["\[Phi]"];
-phibd = Superscript[bar["\[Phi]"], Style[dag, Plain]];
+phibd = Superscript[bar["\[Phi]"], Style[dag, FontFamily -> font, FontSlant -> Plain]];
 Fb    = bar["F"];
-Fbd   = Superscript[bar["F"], Style[dag, Plain]];
-cA    = Superscript[Style["\[GothicC]", FontSlant -> Plain], "A"];
-cB    = Superscript[Style["\[GothicC]", FontSlant -> Plain], "B"];
-lbarB = Superscript[bar["\[Lambda]"], Row[{OverDot["a"], "B"}]];
+Fbd   = Superscript[bar["F"], Style[dag, FontFamily -> font, FontSlant -> Plain]];
+cgh    = Style[FromCharacterCode[16^^1D520], FontFamily -> font, FontSlant -> Plain];
+cA     = Superscript[cgh, "A"];
+cB     = Superscript[cgh, "B"];
+adotU  = Overscript[Style["a", FontFamily -> font, FontSlant -> Italic, FontSize -> 11.0], Style[".", FontFamily -> font, FontSlant -> Plain, FontSize -> 11.0]];
+lbarB  = Superscript[bar["\[Lambda]"], Row[{adotU, "B"}]];
 
 tops = CreateTopologies[1, 1 -> 2, ExcludeTopologies -> {Tadpoles, SelfEnergies, WFCorrections}, Adjacencies -> {3}];
 

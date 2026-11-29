@@ -2,9 +2,22 @@
 
 With the explicit gauges $\Qstd \to \Qmid \to \Qsplit$ and interpolating Feynman rules of Section~\ref{sec:action-gauges} in hand, we now evaluate the fundamental component Feynman diagrams directly from~\eqref{eq:L-vec}--\eqref{eq:L-bv-xi}: computing the standard- and split-gauge Konishi triangles and their continuous $(t, t')$-contraction onto the holomorphic twist, recovering the complete sixteen-pair one-loop supercharge kernel~\eqref{eq:all-16-general} of Theorem~\ref{thm:bmhv-general} directly from holomorphic $BF$--$\beta\gamma$ triangles without $\gamma_5$ or sterile-partner defects, evaluating the three-leg $V_\mu$ gluon diagrams that dress $\partial_{+\dot{a}} \mapsto \nabla_{+\dot{a}}$, and proving split-gauge dropout of quartic/bubble graphs and all-loop chiral-charge decoupling of $W = (\Wb)^\dagger$.
 
-\subsection{FeynArts Konishi calculation, continuous \texorpdfstring{$(t, t')$}{(t, t')} contraction, and sixteen-pair table}\label{subsec:konishi-cert}
+\subsection{Subtracted UV heat-kernel cut, FeynArts Konishi calculation, and sixteen-pair table}\label{subsec:konishi-cert}
 
-Route internal momenta around $\mathcal{O} \xrightarrow{e_1} I_1(p_1) \xrightarrow{e_2} I_2(p_2) \xrightarrow{e_3} \mathcal{O}$ as $k_1 := q$, $k_2 := q - p_1$, $k_3 := q - p_1 - p_2$ ($p_1, p_2$ incoming; $\partial_{+\dot{a}} \mapsto k_{+\dot{a}} = (k_0+\ii k_3,\; \ii k_1+k_2)$ on $\ee^{\ii k\cdot x}$). Since $C^A{}_{BC}\tr_\cR(t_A) = 0$ kills bridge-bubbles and $S^{(4)}$ lacks $(\ghc, \bar{\lambda})$ legs, the two-leg variation of $\mathcal{O}_{\mathrm{Kon}} := \bar{\phi}_I\hat{\psi}_+{}^I = \bar{\phi}_I(\psi_+{}^I - \ii\sqrt{2}\bar{F}^{\ddagger I})$ ($W = \Wb = 0$) reduces to triangles with one BV field--antifield heat-kernel cut $\check{K}_\eps(k) := \ee^{-\eps k^2} - 1$ (crimson double-rail slashed line $\boldsymbol{=\!\!//\!\!=}$) and two propagators $P(\eps,L)$ (Figure~\ref{fig:konishi-combined}).
+Before evaluating individual triangles, we derive directly from Section~\ref{sec:costello-primer} why one-loop composite-operator variations $s_1\mathcal{O}$ are computed by triangles carrying two propagators $P(\eps,L)$ and one \emph{pointwise-subtracted ultraviolet heat-kernel cut} $\check{K}_\eps(k) := K_\eps(k) - 1 = \ee^{-\eps k^2} - 1$ (rather than $K_L(k) = \ee^{-L k^2}$, which cancels at scale $L$). Coupling a classical $(\QBV+\dsusy)$-closed composite operator $\mathcal{O}$ ($\Delta_\tau\mathcal{O} = 0$, $s_0\mathcal{O} = \{S_{\mathrm{int}}, \mathcal{O}\}_0$) via $S_{\mathrm{int}}^B(\eps) + J\,\mathcal{O}^B(\eps)$ ($J^2 = 0$) and expanding the BV--RG intertwining identity~\eqref{eq:primer-qme-intertwine} to linear order in $J$ (with bulk QME already satisfied) gives
+\begin{equation}\label{eq:check-Keps-derivation}
+\begin{aligned}
+&\Big(\big(\QBV + \dsusy\big)\mathcal{O}[\eps,L] + \big\{S_{\mathrm{int}}[\eps,L],\, \mathcal{O}[\eps,L]\big\}_L - \hbar\Delta_L\mathcal{O}[\eps,L]\Big)\ee^{-S_{\mathrm{int}}[\eps,L]/\hbar}\\
+&\qquad = \ee^{\hbar\dP{P(\eps,L)}}\!\left[\Big(\big(\QBV+\dsusy\big)\mathcal{O}^B(\eps) + \big\{S_{\mathrm{int}}^B(\eps),\, \mathcal{O}^B(\eps)\big\}_\eps - \hbar\Delta_\eps\mathcal{O}^B(\eps)\Big)\ee^{-S_{\mathrm{int}}^B(\eps)/\hbar}\right].
+\end{aligned}
+\end{equation}
+On an unmarked three-propagator triangle of $\mathcal{O}[\eps,L]$, acting with $\QBV + \dsusy$ cuts one internal propagator $P(\eps,L) \mapsto K_\eps - K_L$ at a time (Figure~\ref{fig:primer-wick-graphs}(d)): its scale-$L$ piece $-K_L(k) = -\ee^{-L k^2}$ cancels identically against $+\{S_{\mathrm{int}}[\eps,L], \mathcal{O}[\eps,L]\}_L - \hbar\Delta_L\mathcal{O}[\eps,L]$ on the left-hand side of~\eqref{eq:check-Keps-derivation} (Figure~\ref{fig:primer-wick-graphs}(e)), leaving the short-distance $+K_\eps(k) = +\ee^{-\eps k^2}$ boundary from $\{S_{\mathrm{int}}, \mathcal{O}\}_\eps$ and $\frac{1}{2}\{S_{\mathrm{int}}, S_{\mathrm{int}}\}_\eps$ on the right-hand side. Subtracting the dressed classical variation $(s_0\mathcal{O})[\eps,L]$ and the $\log(L/\eps)$ UV operator/action counterterms $(\QBV+\dsusy)\mathcal{O}_1^{\mathrm{CT}}(\eps)$---which impose the zero-separation master equations $\{S_{\mathrm{int}}, \mathcal{O}\}_0 + (\QBV+\dsusy)\mathcal{O} = 0$ and $\frac{1}{2}\{S_{\mathrm{int}}, S_{\mathrm{int}}\}_0 + (\QBV+\dsusy)S_{\mathrm{int}} = 0$ at momentum kernel $K_0(k) = 1$ ($\delta^{(4)}(x-y)$)---replaces $K_\eps(k)$ on the cut edge by the UV- and $L$-finite subtracted cut kernel
+\begin{equation}\label{eq:check-Keps-def}
+\check{K}_\eps(k)\,\delta^\Lambda{}_\Sigma := \big(K_\eps(k) - K_0(k)\big)\,\delta^\Lambda{}_\Sigma = \big(\ee^{-\eps k^2} - 1\big)\,\delta^\Lambda{}_\Sigma,
+\end{equation}
+pairing $\varphi^\Lambda(k)$ with $\varphi^\ddagger_\Sigma(-k)$ (drawn below as a crimson double-rail slashed line $\boldsymbol{=\!\!//\!\!=}$).
+
+Route internal momenta around $\mathcal{O} \xrightarrow{e_1} I_1(p_1) \xrightarrow{e_2} I_2(p_2) \xrightarrow{e_3} \mathcal{O}$ as $k_1 := q$, $k_2 := q - p_1$, $k_3 := q - p_1 - p_2$ ($p_1, p_2$ incoming; $\partial_{+\dot{a}} \mapsto k_{+\dot{a}} = (k_0+\ii k_3,\; \ii k_1+k_2)$ on $\ee^{\ii k\cdot x}$). Since $C^A{}_{BC}\tr_\cR(t_A) = 0$ kills bridge-bubbles and $S^{(4)}$ lacks $(\ghc, \bar{\lambda})$ legs, the two-leg variation of $\mathcal{O}_{\mathrm{Kon}} := \bar{\phi}_I\hat{\psi}_+{}^I = \bar{\phi}_I(\psi_+{}^I - \ii\sqrt{2}\bar{F}^{\ddagger I})$ ($W = \Wb = 0$) reduces to triangles with one subtracted UV cut $\check{K}_\eps(k)$~\eqref{eq:check-Keps-def} and two propagators $P(\eps,L)$ (Figure~\ref{fig:konishi-combined}).
 
 \begin{figure}[H]
 \centering
@@ -12,14 +25,14 @@ Route internal momenta around $\mathcal{O} \xrightarrow{e_1} I_1(p_1) \xrightarr
 \includegraphics[width=0.98\textwidth]{fig_konishi_std.pdf}\\[4pt]
 {\footnotesize\textbf{(b) $\Qsplit$ ($\mathrm{A}_1, \mathrm{A}_2, \mathrm{B}, \mathrm{C}$)}}\\[2pt]
 \includegraphics[width=0.98\textwidth]{fig_konishi_split.pdf}
-\caption{Complete one-loop Konishi class insertions generated by \textsc{FeynArts}~3.12 from~\eqref{eq:L-vec}--\eqref{eq:L-bv-xi} in (a) standard gauge $\Qstd$ ($\mathcal{O}_{\mathrm{Kon}} \to \ghc^A(p_1)\,\bar{\lambda}^{\dot{a}B}(p_2)$) and (b) split gauge $\Qsplit$ ($\mathcal{O}_{\mathrm{Kon}} \to \ghc^A(p_1)\,\ghc^B(p_2)$): $\otimes$ denotes the composite operator $\mathcal{O}$; crimson double-rail slashed lines ($\boldsymbol{=\!\!//\!\!=}$, no arrow) denote the BV heat-kernel cut $\check{K}_\eps(k) = \ee^{-\eps k^2} - 1$; black arrows (solid fermionic, dashed bosonic) denote $P(\eps,L)$; dotted lines denote ghosts $\ghc$.}
+\caption{Complete one-loop Konishi class insertions generated by \textsc{FeynArts}~3.12 from~\eqref{eq:L-vec}--\eqref{eq:L-bv-xi} in (a) standard gauge $\Qstd$ ($\mathcal{O}_{\mathrm{Kon}} \to \ghc^A(p_1)\,\bar{\lambda}^{\dot{a}B}(p_2)$) and (b) split gauge $\Qsplit$ ($\mathcal{O}_{\mathrm{Kon}} \to \ghc^A(p_1)\,\ghc^B(p_2)$): $\otimes$ denotes the composite operator $\mathcal{O}$; crimson double-rail slashed lines ($\boldsymbol{=\!\!//\!\!=}$, no arrow) denote the subtracted BV UV cut $\check{K}_\eps(k) = \ee^{-\eps k^2} - 1$~\eqref{eq:check-Keps-def}; black arrows (solid fermionic, dashed bosonic) denote $P(\eps,L)$; dotted lines denote ghosts $\ghc$.}
 \label{fig:konishi-combined}
 \end{figure}
 
 \begin{proposition}[Diagram-by-diagram Konishi amplitudes in $\Qstd$ and $\Qsplit$, and exact agreement]\label{prop:konishi}
 Couple $J\,\mathcal{O}_{\mathrm{Kon}}$ ($|J|=1$) to~\eqref{eq:L-vec}--\eqref{eq:L-bv-xi} at $W = \Wb = 0$.
 \begin{enumerate}[label=(\arabic*),leftmargin=*]
-  \item \emph{Standard gauge $\Qstd$ ($\mathrm{S}_1,\dots,\mathrm{S}_4$):} Since $\Qstd\varphi^\ddagger_\Lambda = 0$, $-\ii\sqrt{2}\bar{\phi}_I\bar{F}^{\ddagger I}$ contributes zero graphs; with $\ghc^A(p_1)$ at $I_1$ and $\bar{\lambda}^{\dot{a}B}(p_2)$ at $I_2$, writing $\mathcal{C}_{\mathrm{std}} := -J\,\frac{\ii\sqrt{2}\,g^2}{16\pi^2}\,\tr_\cR(t_A t_B)$, Figure~\ref{fig:konishi-combined}(a) evaluates to
+  \item \emph{Standard gauge $\Qstd$ ($\mathrm{S}_1,\dots,\mathrm{S}_4$):} Since $\Qstd\bar{F}^{\ddagger I} = 0$ (as $\Qstd$ vanishes on all matter antifields), $-\ii\sqrt{2}\bar{\phi}_I\bar{F}^{\ddagger I}$ contributes zero graphs; with $\ghc^A(p_1)$ at $I_1$ and $\bar{\lambda}^{\dot{a}B}(p_2)$ at $I_2$, writing $\mathcal{C}_{\mathrm{std}} := -J\,\frac{\ii\sqrt{2}\,g^2}{16\pi^2}\,\tr_\cR(t_A t_B)$, Figure~\ref{fig:konishi-combined}(a) evaluates to
   \begin{align}
   \mathcal{A}(\mathrm{S}_1) &= \mathcal{C}_{\mathrm{std}}\Big[\!+\tfrac{1}{2}\big(\!\log\tfrac{3}{2}\big)\,\ghc^A(\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}B}) + \tfrac{1}{12}\big(2(\partial_{+\dot{a}}\ghc^A)\bar{\lambda}^{\dot{a}B} + \ghc^A(\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}B})\big)\Big],\label{eq:amp-S1}\\
   \mathcal{A}(\mathrm{S}_2) &= \mathcal{C}_{\mathrm{std}}\Big[\!-\tfrac{1}{2}\big(\!\log\tfrac{3}{2}\big)\,\ghc^A(\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}B}) + \tfrac{1}{12}\big(2(\partial_{+\dot{a}}\ghc^A)\bar{\lambda}^{\dot{a}B} + \ghc^A(\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}B})\big)\Big],\label{eq:amp-S2}\\
@@ -43,15 +56,15 @@ Couple $J\,\mathcal{O}_{\mathrm{Kon}}$ ($|J|=1$) to~\eqref{eq:L-vec}--\eqref{eq:
 \end{proposition}
 
 \begin{proof}
-In~(1), from Block~I ($t=0$), $P_{\phi\bar{\phi}}(k) = \delta^I{}_J\mathcal{D}_{\eps,L}(k)$ and $P_{\psi_+\bar{\psi}_{\dot{a}}}(k) = -\ii\delta^I{}_J k_{+\dot{a}}\mathcal{D}_{\eps,L}(k)$; contracting with $I_2$ and $I_1$ ($\widehat{\mathcal{C}} := -J\,\ii\sqrt{2}g^2\tr_\cR(t_A t_B)\ghc^A(p_1)\bar{\lambda}^{\dot{a}B}(p_2)$, $\check{D}_{ab}(k_m;k_a,k_b) := \check{K}_\eps(k_m)\mathcal{D}_{\eps,L}(k_a)\mathcal{D}_{\eps,L}(k_b)$) gives
+In~(1), at $t=0$ ($\Qstd$), $P_{\phi\bar{\phi}}(k) = \delta^I{}_J\mathcal{D}_{\eps,L}(k)$ and $P_{\psi_+\bar{\psi}_{\dot{a}}}(k) = -\ii\delta^I{}_J k_{+\dot{a}}\mathcal{D}_{\eps,L}(k)$; contracting with $I_2$ and $I_1$ ($\widehat{\mathcal{C}} := -J\,\ii\sqrt{2}g^2\tr_\cR(t_A t_B)\ghc^A(p_1)\bar{\lambda}^{\dot{a}B}(p_2)$, $\check{D}_{ab}(k_m;k_a,k_b) := \check{K}_\eps(k_m)\mathcal{D}_{\eps,L}(k_a)\mathcal{D}_{\eps,L}(k_b)$) gives
 \[
 \mathcal{I}(\mathrm{S}_{1,2}) = -\widehat{\mathcal{C}}\int\frac{\dd^4q}{(2\pi)^4}(k_{2,3})_{+\dot{a}}\check{D}_{23}(k_1;k_2,k_3),\qquad
 \mathcal{I}(\mathrm{S}_{3,4}) = +\widehat{\mathcal{C}}\int\frac{\dd^4q}{(2\pi)^4}(k_{1,3})_{+\dot{a}}\check{D}_{13}(k_2;k_1,k_3).
 \]
-Shifting $q \mapsto q' + \frac{(\tau_2+\tau_3)p_1+\tau_3 p_2}{T}$ ($T = \tau_1+\tau_2+\tau_3$), rescaling $(\tau_a,\tau_b) = (\eps u, \eps v)$ on $[1,\infty)^2$, and substituting $\int_1^\infty\!\int_1^\infty[(1+u+v)^{-2}-(u+v)^{-2}]\dd u\,\dd v = -\log\frac{3}{2}$, $\int_1^\infty\!\int_1^\infty(1+u+v)^{-3}\dd u\,\dd v = \frac{1}{6}$, and $\int_1^\infty\!\int_1^\infty[\frac{v}{(1+u+v)^3}-\frac{v}{(u+v)^3}]\dd u\,\dd v = -\frac{1}{2}\log\frac{3}{2} - \frac{1}{12}$ yields~\eqref{eq:amp-S1}--\eqref{eq:amp-S4}, whose sum cancels $\log\frac{3}{2}$ and $p_2$. In~(2), from Block~I ($t=1$), skew-symmetry of $\varepsilon_+(u,v) = u_{+\dot{a}}v_+{}^{\dot{a}}$ kills $(q')^2$ and every $\tau_m = 0$ subtraction term diagram by diagram, while $\int_1^\infty\!\int_1^\infty\frac{u}{(1+u+v)^3}\dd u\,\dd v = \frac{1}{6}$ yields $(\frac{1}{3}, \frac{2}{3}, 1, 1)\frac{1}{6}$ and proves~\eqref{eq:amp-split-four}.
+Shifting $q \mapsto q' + \frac{(\tau_2+\tau_3)p_1+\tau_3 p_2}{T}$ ($T = \tau_1+\tau_2+\tau_3$), rescaling $(\tau_a,\tau_b) = (\eps u, \eps v)$ on $[1,\infty)^2$, and substituting $\int_1^\infty\!\int_1^\infty[(1+u+v)^{-2}-(u+v)^{-2}]\dd u\,\dd v = -\log\frac{3}{2}$, $\int_1^\infty\!\int_1^\infty(1+u+v)^{-3}\dd u\,\dd v = \frac{1}{6}$, and $\int_1^\infty\!\int_1^\infty[\frac{v}{(1+u+v)^3}-\frac{v}{(u+v)^3}]\dd u\,\dd v = -\frac{1}{2}\log\frac{3}{2} - \frac{1}{12}$ yields~\eqref{eq:amp-S1}--\eqref{eq:amp-S4}, whose sum cancels $\log\frac{3}{2}$ and $p_2$. In~(2), at $t=1$ ($\Qsplit$), skew-symmetry of $\varepsilon_+(u,v) = u_{+\dot{a}}v_+{}^{\dot{a}}$ kills $(q')^2$ and every $\tau_m = 0$ subtraction term diagram by diagram, while $\int_1^\infty\!\int_1^\infty\frac{u}{(1+u+v)^3}\dd u\,\dd v = \frac{1}{6}$ yields $(\frac{1}{3}, \frac{2}{3}, 1, 1)\frac{1}{6}$ and proves~\eqref{eq:amp-split-four}.
 \end{proof}
 
-Applying Blocks~I--II of Subsection~\ref{subsec:feynman-rules-blocks} across arbitrary $(t, t') \in [0,1]^2$ exhibits continuously how $\mathrm{S}_1,\dots,\mathrm{S}_4$ deform into $\mathrm{A}_1,\mathrm{A}_2,\mathrm{B},\mathrm{C}$ and contract onto the single holomorphic $(\gamma,\beta,\ghc)$ triangle (Figure~\ref{fig:t-tp-konishi}):
+Applying the $(t, t')$-interpolating propagators of Subsections~\ref{subsec:split-homotopy}--\ref{subsec:feynman-rules-blocks} across arbitrary $(t, t') \in [0,1]^2$ exhibits continuously how $\mathrm{S}_1,\dots,\mathrm{S}_4$ deform into $\mathrm{A}_1,\mathrm{A}_2,\mathrm{B},\mathrm{C}$ and contract onto the single holomorphic $(\gamma,\beta,\ghc)$ triangle (Figure~\ref{fig:t-tp-konishi}):
 
 \begin{figure}[H]
 \centering
@@ -129,7 +142,7 @@ Applying Blocks~I--II of Subsection~\ref{subsec:feynman-rules-blocks} across arb
 \label{fig:t-tp-konishi}
 \end{figure}
 
-\begin{summaryblock}{Block III: Explicit Wick Contractions and $(t, t')$-Amplitudes for $Q_1(\mathcal{O}_{\mathrm{Kon}})$}
+\begin{summaryblock}{Explicit Wick Contractions and $(t, t')$-Amplitudes for $Q_1(\mathcal{O}_{\mathrm{Kon}})$}
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
   \item \textbf{Edge-by-edge Wick contraction across $t \in [0,1]$ ($t'=0$):}
   \begin{itemize}[leftmargin=*]
@@ -161,7 +174,7 @@ Applying Blocks~I--II of Subsection~\ref{subsec:feynman-rules-blocks} across arb
     \end{equation}
   \end{itemize}
   \item \textbf{Contraction across $t' \in [0,1]$ from $\Qsplit$ ($t'=0$) to the canonical twist $(\Ehol, \dbar^*)$ ($t'=1$):}
-  At $t = 1$, varying $t' \in [0,1]$ via Block~II shifts the $\psi_+$ vs.\ $-\ii\sqrt{2}\bar{F}^\ddagger$ propagators linearly:
+  At $t = 1$, varying $t' \in [0,1]$ via Subsection~\ref{subsec:feynman-rules-blocks} shifts the $\psi_+$ vs.\ $-\ii\sqrt{2}\bar{F}^\ddagger$ propagators linearly:
   \begin{equation}\label{eq:amp-Atp}
   \begin{aligned}
   \mathcal{A}_{t'}(\mathrm{A}_1) &= \frac{1 - t'}{9}\,\Theta_0 \;\xrightarrow{t'\to 1}\; 0,&\qquad
@@ -205,7 +218,7 @@ $\ghc\ghc,\; \ghc\bar{\phi},\; \bar{\phi}\ghc,\; \ghc\hat{\psi}_+,\; \hat{\psi}_
 \end{table}
 
 \begin{proof}
-In~(1), evaluating the three $(0,q)$-form cuts of the split-gauge triangle integral $\int_1^\infty\!\int_1^\infty\frac{u}{(1+u+v)^3}\dd u\,\dd v = \frac{1}{6}$ from Proposition~\ref{prop:konishi}(2) on the cubic holomorphic vertices of~\eqref{eq:sum-Ihol} via~\eqref{eq:sum-letter-lift}--\eqref{eq:sum-letter-proj} gives $s_1^{\mathrm{hol}}[X(x')Y(x'')] \allowbreak= \frac{1}{32\pi^2}\int_{T_2}\dd r_1\,\dd r_2\,\allowbreak\{\partial_{+\dot{a}}(\shol X)|_{x_1},\allowbreak \partial_+{}^{\dot{a}}(\shol Y)|_{x_2}\}$, yielding~\eqref{eq:all-16-general} and~\eqref{eq:glueball-q1}. In~(2), two affine propagators and one $t$-independent $\check{K}_\eps$ make $\Theta_t$ degree $\le 2$ over $\QQ(\ii,\sqrt{2})\oplus\QQ(\ii,\sqrt{2})\log\frac{3}{2}$, fixed by $t \in \{0, \frac{1}{2}, 1\}$ with $[\QBV+\dsusy, P_{\mathrm{ac},0}^{(2)}] = \id - \Pi_1\Pi_2$. For $f_{++}^{(2)} = \frac{g}{2}[V_{+\dot{a}}, V_+{}^{\dot{a}}]$ at order $g^2$, $\check{K}_\eps$ pairs $V_+$ solely with $V^{\ddagger\mu}$ in $-g C^A{}_{BC}V_\mu{}^B\ghc^C V^{\ddagger\mu}_A$, while $P_{\mathrm{std}}(V_\mu{}^A, V_\nu{}^B) = \kappa^{AB}\delta_{\mu\nu}\mathcal{D}_{\eps,L}$ (longitudinal $q_\mu$ terms miss $V^\ddagger$), vanishing by $(\sigma^\mu)_{+\dot{a}}(\sigma_\mu)_{+\dot{b}} = 0$.
+In~(1), evaluating the three $(0,q)$-form cuts of the split-gauge triangle integral $\int_1^\infty\!\int_1^\infty\frac{u}{(1+u+v)^3}\dd u\,\dd v = \frac{1}{6}$ from Proposition~\ref{prop:konishi}(2) on the cubic holomorphic vertices of~\eqref{eq:sum-Ihol} via~\eqref{eq:sum-letter-lift}--\eqref{eq:sum-letter-proj} gives $s_1^{\mathrm{hol}}[X(x')Y(x'')] \allowbreak= \frac{1}{32\pi^2}\int_{T_2}\dd r_1\,\dd r_2\,\allowbreak\{\partial_{+\dot{a}}(\shol X)|_{x_1},\allowbreak \partial_+{}^{\dot{a}}(\shol Y)|_{x_2}\}$, yielding~\eqref{eq:all-16-general} and~\eqref{eq:glueball-q1}. In~(2), two affine propagators and one $t$-independent $\check{K}_\eps$ make $\Theta_t$ degree $\le 2$ over $\QQ(\ii,\sqrt{2})\oplus\QQ(\ii,\sqrt{2})\log\frac{3}{2}$, fixed by $t \in \{0, \frac{1}{2}, 1\}$ with $[\QBV+\dsusy, P_{\mathrm{ac},0}^{(2)}] = \id - \Pi_1\Pi_2$. For $f_{++}^{(2)} = \frac{g}{2}[V_{+\dot{a}}, V_+{}^{\dot{a}}]$ at order $g^2$, $\check{K}_\eps$ pairs $V_+$ solely with $V^{\ddagger\mu}$ in $-g C^A{}_{BC}V_\mu{}^B\ghc^C V^{\ddagger\mu}_A$, while $P_{\mathrm{std}}(V_\mu{}^A, V_\nu{}^B) = \kappa^{AB}\delta_{\mu\nu}\mathcal{D}_{\eps,L}$ (and $P_{\mathrm{split}}(V_{+\dot{a}}{}^A, V_\nu{}^B) = 0$), vanishing before integration by $(\sigma^\mu)_{+\dot{a}}(\sigma_\mu)_{+\dot{b}} = 0$.
 \end{proof}
 
 \subsection{Three-leg gauge-field diagrams and covariant dressing into \texorpdfstring{$\nabla_{+\dot{a}}$}{nabla\_\{+a-dot\}}}\label{subsec:three-leg-dressing}
