@@ -1,0 +1,154 @@
+% Stage 29 drop-in: counterterms in the quantum supercharge, one loop and all loops.
+% Place in sec7_supercharge.tex before \subsection{All-loop fan integrals ...} (subsec:fan-reconstruct).
+% Uses: inp:costello, inp:main-thm, prop:amwi_op, eq:sum-bogoliubov, eq:dg-source-pair, eq:physical-shortcut-10,
+%       prop:ren-canonical, thm:ren-bracket, lem:ren-two-site, thm:physical-existence-full, thm:transfer, thm:def,
+%       thm:obs, thm:bmhv-s1, and the stage-28 drop-in (prop:delta-s, prop:one-loop-wbar, cor:all-order-wbar).
+% No new bibitems.
+
+\subsection{Counterterms in the quantum supercharge: one loop and all loops}\label{subsec:ct-independence}
+
+A Feynman-graph computation of $s_n$ contains the counterterm vertices of $S_{\mathrm{int}}$: the purely singular ones of Input~\ref{inp:costello}(1), and finite ones, which may be chosen freely as long as the quantum master equation holds. This subsection determines where these vertices enter. At one loop an exact decomposition of $s_1$ shows that the graphs whose heat-kernel cut joins only interaction vertices are fixed by the QME, and that the counterterms survive only as a contact derivation. To all loops, the finite counterterms change the pages $(\BPS_r, d_r)$ only through the matched coupling $\Wb(\hbar)$ of Proposition~\ref{prop:delta-s}, and they can always be chosen so that the physical pages are those of the counterterm-free holomorphic theory at the classical $\Wb$.
+
+\subsubsection{The one-loop differential}
+
+Write $S_{\mathrm{int}}[L] = \sum_{n\ge0}\hbar^nS_{\mathrm{int},n}[L]$, let $R_L := (\mathcal{O} \mapsto \mathcal{O}_R[L])$ be the Bogoliubov map of~\eqref{eq:sum-bogoliubov}, $R_L = \sum_{n\ge0}\hbar^nR_{L,n}$, and set $\hat{s}_{L,0} := \QBV + \{S_{\mathrm{int},0}[L], -\}_L$. The tree level is governed by the classical field map $\varphi \mapsto \varphi_L$, the sum of rooted trees
+\begin{equation}\label{eq:tree-field-map}
+\varphi_L = \varphi + P(0,L)\,\partial S_{\mathrm{int,cl}}(\varphi_L),\qquad G_L := \frac{\partial\varphi_L}{\partial\varphi} = \big(\id - P(0,L)\,\partial^2S_{\mathrm{int,cl}}(\varphi_L)\big)^{-1},
+\end{equation}
+for which $R_{L,0}\mathcal{O} = \mathcal{O}(\varphi_L)$. For a functional $A$ write $Y_A(\mathcal{O}) := \langle\partial\mathcal{O}(\varphi_L), P(0,L)\,\partial_\varphi A\rangle$, the tree that attaches $A$ to $\mathcal{O}$ through one propagator. The heat-kernel propagator obeys $[\QBV, P(\eps,L)] = K_\eps - K_L$, and the contact limit $K_{\eps\to0}$ gives the local bracket $\{-,-\}$. Throughout, signs of graded fields follow the Koszul rule.
+
+\begin{lemma}[Tree-level identities]\label{lem:tree-identities}
+For every interaction $S_{\mathrm{int,cl}}$ and local $\mathcal{O}$, with $D_0 := \QBV S_{\mathrm{int,cl}} + \frac{1}{2}\{S_{\mathrm{int,cl}}, S_{\mathrm{int,cl}}\}$:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item $\partial_\varphi S_{\mathrm{int},0}[L] = (\partial S_{\mathrm{int,cl}})(\varphi_L)$, and under $S_{\mathrm{int,cl}} \mapsto S_{\mathrm{int,cl}} + \tau\,\delta I$ one has $\frac{\dd}{\dd\tau}S_{\mathrm{int},0}[L] = \delta I(\varphi_L)$ and $\frac{\dd}{\dd\tau}\varphi_L = P(0,L)\,\partial_\varphi[\delta I(\varphi_L)]$;
+  \item $\QBV S_{\mathrm{int},0}[L] + \frac{1}{2}\{S_{\mathrm{int},0}[L], S_{\mathrm{int},0}[L]\}_L = D_0(\varphi_L)$, and $\hat{s}_{L,0}R_{L,0}\mathcal{O} = R_{L,0}(s\mathcal{O}) + Y_{D_0(\varphi_L)}(\mathcal{O})$;
+  \item $\Delta_LR_{L,0}\mathcal{O} = \frac{1}{2}\big\langle K_L, G_L^{\mathsf T}\,\partial^2\mathcal{O}(\varphi_L)\,G_L\big\rangle + Y_{\Delta_LS_{\mathrm{int},0}[L]}(\mathcal{O})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The tree sum is $S_{\mathrm{int},0}[L] = S_{\mathrm{int,cl}}(\varphi_L) - \frac{1}{2}\langle\partial S_{\mathrm{int,cl}}(\varphi_L), P\,\partial S_{\mathrm{int,cl}}(\varphi_L)\rangle$. With $V := \partial^2S_{\mathrm{int,cl}}(\varphi_L)$, its derivative is
+\[
+\partial_\varphi S_{\mathrm{int},0}[L] = \partial S_{\mathrm{int,cl}}(\varphi_L)\,(\id - PV)\,G_L = \partial S_{\mathrm{int,cl}}(\varphi_L).
+\] The $\tau$-derivatives follow the same way from stationarity and from the fixed-point equation~\eqref{eq:tree-field-map}, using $P(\id - VP)^{-1} = G_LP$. (2) This is the tree part of the flow identity $(\QBV - \hbar\Delta_L)\ee^{\hbar\dP{P(\eps,L)}} = \ee^{\hbar\dP{P(\eps,L)}}(\QBV - \hbar\Delta_\eps)$ applied to $\ee^{(S_{\mathrm{int,cl}} + J\mathcal{O})/\hbar}$ at orders $J^0$ and $J^1$. A single insertion of $D_0$ into the trees evaluates it at $\varphi_L$, and in the $J$-linear part it is joined to $\mathcal{O}$ by one propagator. (3) Twice differentiating~\eqref{eq:tree-field-map} gives $\partial^2\varphi_L = G_LP\,\partial^3S_{\mathrm{int,cl}}(\varphi_L)(G_L\cdot, G_L\cdot)$, so the second term of $\Delta_L(\mathcal{O}\circ\varphi_L)$ is $\langle\partial\mathcal{O}(\varphi_L), G_LPu\rangle$ with $u := \frac{1}{2}\partial^3S_{\mathrm{int,cl}}(\varphi_L)(G_LK_LG_L^{\mathsf T})$. Differentiating $\Delta_LS_{\mathrm{int},0}[L] = \frac{1}{2}\langle K_L, VG_L\rangle$ gives $\partial_\varphi\Delta_LS_{\mathrm{int},0}[L] = G_L^{\mathsf T}u$, and $G_LP(G_L^{\mathsf T})^{-1} = P$.
+\end{proof}
+
+All statements of the lemma are checked exactly, order by order in the coupling through $\lambda^5$, in a zero-dimensional model with random propagator, contact kernel and differential (\texttt{stage29/toy\_check.py}). Item~(3) splits the graphs in which the cut $K_L$ closes a loop into two classes. In the first the loop runs through $\mathcal{O}$. In the second the cut joins two interaction vertices on a single branch, which is attached to $\mathcal{O}$ by one propagator. These are the three classes of Figure~\ref{fig:s1-classes}. Write
+\[
+\widetilde{K}_L := \big(G_LK_LG_L^{\mathsf T}\big)\circ\varphi_L^{-1},\qquad
+\Delta_{\widetilde{K}_L}\mathcal{O} := \tfrac{1}{2}\big\langle\widetilde{K}_L, \partial^2\mathcal{O}\big\rangle,\qquad
+S_1^{(0)} := S_{\mathrm{int},1}[L]\circ\varphi_L^{-1}
+\]
+for the cut dressed by tree branches on both sides and for the one-loop effective interaction carried back to scale zero by the tree map.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.92,
+  op/.style={circle, draw, line width=0.7pt, inner sep=2.2pt, path picture={\draw[line width=0.6pt] (path picture bounding box.south west) -- (path picture bounding box.north east) (path picture bounding box.north west) -- (path picture bounding box.south east);}},
+  vx/.style={circle, fill=black, inner sep=1.3pt},
+  pr/.style={line width=0.65pt},
+  cut/.style={double, double distance=1.1pt, line width=0.45pt, BrickRed},
+  lab/.style={font=\scriptsize, align=center}]
+\begin{scope}[shift={(0,0)}]
+  \node[op] (O) at (0,0) {};
+  \node[vx] (a) at (-0.75,1.0) {}; \node[vx] (b) at (0.75,1.0) {};
+  \draw[pr] (O) -- (a); \draw[pr] (O) -- (b);
+  \draw[cut] (a) -- (b); \draw[BrickRed, line width=0.6pt] (-0.08,0.88) -- (0.08,1.12);
+  \draw[pr] (a) -- (-1.15,1.45); \draw[pr] (b) -- (1.15,1.45);
+  \node[lab] at (0,-0.85) {(a) loop through $\mathcal{O}$:\\ $-\Delta_{\widetilde{K}_L}$};
+\end{scope}
+\begin{scope}[shift={(4.6,0)}]
+  \node[op] (O) at (0,0) {};
+  \node[vx] (v) at (0,0.95) {}; \node[vx] (w) at (0,1.75) {};
+  \draw[pr] (O) -- (v);
+  \draw[pr] (v) to[bend left=50] (w); \draw[cut] (v) to[bend right=50] (w);
+  \draw[pr] (w) -- (0.45,2.15); \draw[pr] (v) -- (-0.6,1.05);
+  \node[lab] at (0,-0.85) {(b) cut between interaction\\ vertices: fixed by the QME};
+\end{scope}
+\begin{scope}[shift={(9.2,0)}]
+  \node[op] (O) at (0,0) {};
+  \fill[gray!25] (0,1.1) ellipse (0.62 and 0.42); \draw[line width=0.5pt] (0,1.1) ellipse (0.62 and 0.42);
+  \node[font=\scriptsize] at (0,1.1) {$S_1^{(0)}$};
+  \draw[pr] (O) -- (0,0.68);
+  \draw[pr] (-0.5,1.35) -- (-0.95,1.75); \draw[pr] (0.5,1.35) -- (0.95,1.75);
+  \node[lab] at (0,-0.85) {(c) contact of the one-loop\\ interaction: $\{S_1^{(0)}, -\}$};
+\end{scope}
+\end{tikzpicture}
+\caption{The three classes of one-loop graphs in $s_1\mathcal{O}$ ($\otimes$: the operator; crimson double line: the heat-kernel cut). (a) The cut, dressed by tree branches, closes a loop through $\mathcal{O}$. Its two ends sit on different letters (two-site) or on one letter (one-site). (b) The cut joins two interaction vertices of a branch attached to $\mathcal{O}$ by one propagator. By Lemma~\ref{lem:tree-identities}(3) and the QME, these graphs equal graphs of the one-loop interaction and combine with~(c). (c) The one-loop interaction, i.e.\ its loop graphs together with the singular and finite counterterms, touches $\mathcal{O}$ at a point.}
+\label{fig:s1-classes}
+\end{figure}
+
+\begin{proposition}[Exact one-loop decomposition]\label{prop:s1-decomposition}
+For every quantization $S_{\mathrm{int}}$, whatever its finite counterterms, and every scale $L$,
+\begin{equation}\label{eq:s1-decomposition}
+s_1 = \{S_1^{(0)}, -\} - \Delta_{\widetilde{K}_L} + [s, \zeta_L],\qquad \zeta_L := R_{L,0}^{-1}R_{L,1} - R_{L,0}^{-1}Y_{S_{\mathrm{int},1}[L]}.
+\end{equation}
+Consequently:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item the graphs of class~(b) never need to be computed;
+  \item every counterterm of $S_{\mathrm{int}}$ at order $\hbar$, singular or finite, enters $s_1$ only through the contact derivation $\{S_1^{(0)}, -\}$, which acts one letter at a time;
+  \item on $\BPS_1$ the Koszul bracket of Theorem~\ref{thm:ren-bracket} is the bracket of the dressed cut, $\langle\mathcal{X}, \mathcal{Y}\rangle_1 = -\langle\partial\mathcal{X}, \widetilde{K}_L\,\partial\mathcal{Y}\rangle$ up to $s$-exact terms and Koszul signs;
+  \item if two quantizations differ at order $\hbar$ by a finite closed $\delta S$, then $s_1' = s_1 + \{\delta S, -\} + [s, \zeta']$, so $d_1' = d_1 + [\{\delta S, -\}]$. By Proposition~\ref{prop:delta-s} only the antichiral class $P$ of $\delta S$ survives: $d_1'$ is the $d_1$ of the coupling $\Wb + \hbar P$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By~\eqref{eq:physical-shortcut-10} at order $\hbar$, using $\hat{s}_{L,0}R_{L,0} = R_{L,0}s$ (Lemma~\ref{lem:tree-identities}(2) with $D_0 = 0$),
+\[
+s_1 = R_{L,0}^{-1}\big(\{S_{\mathrm{int},1}[L], -\}_L - \Delta_L\big)R_{L,0} + [s, R_{L,0}^{-1}R_{L,1}].
+\]
+By Lemma~\ref{lem:tree-identities}(3), $\Delta_LR_{L,0}\mathcal{O}$ is the class-(a) term $R_{L,0}\Delta_{\widetilde{K}_L}\mathcal{O}$ plus $Y_{\Delta_LS_{\mathrm{int},0}[L]}(\mathcal{O})$, and the QME at order $\hbar$ reads $\Delta_LS_{\mathrm{int},0}[L] = \hat{s}_{L,0}S_{\mathrm{int},1}[L]$. Now linearize Lemma~\ref{lem:tree-identities}(2) along $S_{\mathrm{int,cl}} + \tau\,\delta I$ at $\tau = 0$, where $D_0 = 0$, with $\delta I := S_1^{(0)}$, so that $\delta I(\varphi_L) = S_{\mathrm{int},1}[L]$ and $\frac{\dd}{\dd\tau}D_0 = s\,\delta I$. With item~(1) this gives
+\[
+\{S_{\mathrm{int},1}[L], R_{L,0}\mathcal{O}\}_L - Y_{\hat{s}_{L,0}S_{\mathrm{int},1}[L]}(\mathcal{O}) = R_{L,0}\{S_1^{(0)}, \mathcal{O}\} + Y_{S_{\mathrm{int},1}[L]}(s\mathcal{O}) - \hat{s}_{L,0}Y_{S_{\mathrm{int},1}[L]}(\mathcal{O}).
+\]
+Applying $R_{L,0}^{-1}$ and $R_{L,0}^{-1}\hat{s}_{L,0} = sR_{L,0}^{-1}$ gives~\eqref{eq:s1-decomposition}. Item~(1) is the elimination just performed. For~(2): every order-$\hbar$ counterterm is a bare local term $c$ of $S_{\mathrm{int},1}$, and its tree flow is $c(\varphi_L)$ by Lemma~\ref{lem:tree-identities}(1), so it contributes $c$ to $S_1^{(0)}$; $\widetilde{K}_L$ is a tree-level object and contains none. For~(3): a first-order operator and $[s,\zeta_L]$ contribute only $s$-exact terms to the Koszul bracket of $s$-closed words, which leaves the second-order part of $-\Delta_{\widetilde{K}_L}$. For~(4): $S_1^{(0)}$ changes by $\delta S$, $\widetilde{K}_L$ is unchanged, and $\delta S = s\Psi + (\text{representative of }P)$ with $\{s\Psi, -\} = [s, \{\Psi, -\}]$.
+\end{proof}
+
+In dimensional regularization the same structure appears as Theorem~\ref{thm:bmhv-s1}. There the class-(a) graphs are the insertions $[E_{\mathcal{O}}]$ and $[\Delta\otimes\mathcal{O}]$, the bulk breaking $\Delta\cdot\Gamma$ plays the role of class~(b) and is cancelled by the restoring counterterms through the Slavnov--Taylor identity, and the counterterms meet $\mathcal{O}$ only at tree level.
+
+\subsubsection{All loops}
+
+The one-loop mechanism persists at the first order at which two quantizations differ.
+
+\begin{lemma}[Variation at the first differing order]\label{lem:first-order-variation}
+Let $S'_{\mathrm{int}} = S_{\mathrm{int}} + \hbar^n\delta S + \mathcal{O}(\hbar^{n+1})$ with $\delta S$ local, and let the operator prescriptions agree modulo $\hbar^n$. Then $s\,\delta S = 0$ and
+\begin{equation}\label{eq:first-order-variation}
+\hat{s}' - \hat{s} = \hbar^n\big(\{\delta S, -\} + [s, \zeta_n]\big) + \mathcal{O}(\hbar^{n+1})
+\end{equation}
+for a local map $\zeta_n$. Hence $d_r' = d_r$ for $r < n$. Writing $\delta S = s\Psi + (\text{representative of }P)$ as in Proposition~\ref{prop:delta-s}, $d_n'$ is the $d_n$ of the coupling $\Wb + \hbar^nP$.
+\end{lemma}
+
+\begin{proof}
+At order $\hbar^n$, $\delta S$ enters only at tree level: $S'_{\mathrm{int}}[L] - S_{\mathrm{int}}[L] = \hbar^n\delta S(\varphi_L) + \mathcal{O}(\hbar^{n+1})$ and $R'_L - R_L = \hbar^n(Y_{\delta S(\varphi_L)} + \text{operator counterterms}) + \mathcal{O}(\hbar^{n+1})$. The QME at order $\hbar^n$ gives $s\,\delta S = 0$, hence $\hat{s}_{L,0}(\delta S(\varphi_L)) = 0$ by Lemma~\ref{lem:tree-identities}(2). The linearized identity of the previous proof with $\delta I = \delta S$ then gives $R_{L,0}^{-1}\{\delta S(\varphi_L), R_{L,0}\,\cdot\,\}_L = \{\delta S, -\} - [s, R_{L,0}^{-1}Y_{\delta S(\varphi_L)}]$, and the remaining order-$\hbar^n$ terms of $R_L'^{-1}\hat{s}_L'R_L' - R_L^{-1}\hat{s}_LR_L$ form a commutator with $s$. A term $\hbar^n[s, X]$ is the first-order part of the conjugation by $\id + \hbar^nX$, which leaves every page unchanged. Moreover $\{s\Psi, -\} = [s, \{\Psi, -\}]$.
+\end{proof}
+
+To pass from the first differing order to all orders, one uses that homotopic quantizations have isomorphic operator complexes.
+
+\begin{lemma}[Homotopies of quantizations act on local operators]\label{lem:homotopy-operators}
+Let $S_{\mathrm{int}}(t) + \dd t\,\Psi(t)$ be a $1$-simplex of $\sT^{(\infty)}$ from $S_{\mathrm{int}}(0)$ to $S_{\mathrm{int}}(1)$ that is constant modulo $\hbar^n$. Then there is a filtered map $T = \id + \mathcal{O}(\hbar^n)$ on $\Oloc(\sE)[[\hbar]]$, unique up to homotopy, with $\hat{s}(1)\,T = T\,\hat{s}(0)$. It is the identity on $\BPS_1$ and intertwines the differentials $d_r$ on every page. At scale $L$ its generator is $-\{\Psi(t)[L], -\}_L$:
+\begin{equation}\label{eq:homotopy-generator}
+\partial_t S_{\mathrm{int}}(t)[L] = \hat{s}_{L,t}\Psi(t)[L],\qquad
+\partial_t\hat{s}_{L,t} = \big[\hat{s}_{L,t}, \{\Psi(t)[L], -\}_L\big],\qquad
+\partial_tT_{L,t} = -\{\Psi(t)[L], -\}_L\,T_{L,t}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The $\dd t$-component of the family QME $(\dd_t + \QBV - \hbar\Delta_L)\ee^{(S_{\mathrm{int}}(t)[L] + \dd t\,\Psi(t)[L])/\hbar} = 0$ is the first equation of~\eqref{eq:homotopy-generator}. Since $\QBV$, $\Delta_L$ and $\{S_{\mathrm{int}}(t)[L], -\}_L$ are derivations of $\{-,-\}_L$, $\partial_t\hat{s}_{L,t} = \{\hat{s}_{L,t}\Psi, -\}_L = [\hat{s}_{L,t}, \{\Psi, -\}_L]$. Then $X_t := \hat{s}_{L,t}T_{L,t} - T_{L,t}\hat{s}_{L,0}$ obeys $\partial_tX_t = -\{\Psi, -\}_LX_t$ with $X_0 = 0$, so $X_t = 0$. For local operators, apply Input~\ref{inp:costello}(3) over the base $\mathbb{A}\otimes\Omega^*(\Delta^1)$ with the dg source pair $\mathbb{A}$ of~\eqref{eq:dg-source-pair}, as in the construction of $\mathcal{T}_{\mathrm{twist},\hbar}$ in Theorem~\ref{thm:obs}. The source-deformed quantizations $S_{\mathrm{int}} + J\mathcal{O}_R + J'(\hat{s}\mathcal{O})_R$ form a Kan fibration over the bulk quantizations, so the path lifts. The lift can be taken constant modulo $\hbar^n$, and two lifts are homotopic. By Proposition~\ref{prop:amwi_op}(1), the $J$-component at $t = 1$ is $(T\mathcal{O})_R[L]$ for a unique local $T\mathcal{O}$, linear in $\mathcal{O}$, and the $J'$-component gives $\hat{s}(1)T = T\hat{s}(0)$. A filtered chain map of complete $\hbar$-filtered complexes whose leading term is the identity induces isomorphisms on all pages.
+\end{proof}
+
+\begin{theorem}[Counterterm independence of the pages and recovery of the holomorphic $Q_n$]\label{thm:ct-independence}
+Assume the hypotheses of Theorem~\ref{thm:def}. Let $S_{\mathrm{int}}$ and $S'_{\mathrm{int}}$ be $F$-equivariant quantizations of $S(\xi_0)$ in gauge $\Qstd$, with arbitrary finite counterterms compatible with the quantum master equation and arbitrary renormalizations of local operators. Let $\Wb(\hbar)$ and $\Wb'(\hbar)$ be their matched couplings (Theorem~\ref{thm:def}(2)).
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item If $\Wb'(\hbar) \in \exp(\hbar\ff^F[[\hbar]])\cdot\Wb(\hbar)$, there is a filtered isomorphism $T = \id + \mathcal{O}(\hbar)$ with $\hat{s}'T = T\hat{s}$, and the pages coincide: $\BPS_r' = \BPS_r$ and $d_r' = d_r$ for all $r \ge 1$.
+  \item For every such quantization, $\mathcal{T}_{\mathrm{twist},\hbar}$ identifies $(\BPS_r^{\mathrm{phys}}, d_r^{\mathrm{phys}})$ with $(\BPS_r^{\mathrm{hol}}(\Wb(\hbar)), d_r^{\mathrm{hol}}(\Wb(\hbar)))$ for all $r \ge 1$. The finite counterterms enter only through $\Wb(\hbar)$. At the first order where two quantizations differ, $\Wb(\hbar)$ changes by the antichiral class of the difference (Proposition~\ref{prop:delta-s}).
+  \item Every quantization can be modified by finite antichiral counterterms $-\hbar^n\!\int\dd^2\bar{\theta}\,\Wb_n(\bar{\Phi})$, order by order, into one with $\Wb(\hbar) = \Wb$. For every quantization with $\Wb(\hbar) \in \exp(\hbar\ff^F[[\hbar]])\cdot\Wb$, the physical pages, and hence the physical $Q_n$ on $Q_-$-cohomology, are those of the counterterm-free holomorphic theory at the classical $\Wb$.
+  \item Items (2)--(3) hold for BMHV dimensional regularization with arbitrary finite counterterms restoring the Slavnov--Taylor identities, given Input~\ref{inp:main-thm} for this prescription.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By Theorem~\ref{thm:def}(2), the twists of $S_{\mathrm{int}}$ and of $S'_{\mathrm{int}}$, the latter composed with the flavour rotation $\exp(\hbar m)$ (an $s$-exact canonical transformation), are homotopic to the same counterterm-free holomorphic quantization. Since $\Ttwist$ is a weak equivalence (Theorem~\ref{thm:transfer}(1)), it is bijective on path components, so $S_{\mathrm{int}}$ and $S'_{\mathrm{int}}$ are joined by a path in $\sT^{(\infty)}$. Lemma~\ref{lem:homotopy-operators} gives $T$. The two operator prescriptions differ by a local invertible map $\id + \mathcal{O}(\hbar)$ (Proposition~\ref{prop:amwi_op}(2)), which conjugates $\hat{s}$. (2) The identification is Theorem~\ref{thm:obs}(1); the remaining statements are~(1), Lemma~\ref{lem:first-order-variation} and Proposition~\ref{prop:delta-s}. (3) The counterterm $-\hbar^n\!\int\dd^2\bar{\theta}\,\Wb_n(\bar{\Phi})$ is a shift of the antichiral superpotential, hence $s$-closed. Adding it keeps the QME modulo $\hbar^{n+1}$, and the obstructions at higher orders vanish as in Theorem~\ref{thm:physical-existence-full}. By Proposition~\ref{prop:delta-s}, it lowers the matched coupling at order $\hbar^n$ by $\Wb_n$. Iterating gives $\Wb(\hbar) = \Wb$, and~(1)--(2) give the pages. (4) By Input~\ref{inp:main-thm}, a BMHV prescription is $\mathcal{S}\circ Z$ with $Z \in \SPG$ relative to the heat-kernel prescription $\mathcal{S}$, so by~\eqref{eq:ren-conj} its differential is $(dZ_S)^{-1}\hat{s}_{\mathcal{S}}[Z(S)]\,dZ_S$. Here $Z(S)$ is a heat-kernel quantization of the same classical action, to which~(2)--(3) apply.
+\end{proof}
+
+Theorem~\ref{thm:ct-independence} answers the question with which this subsection began. Graphs with counterterm vertices change the quantum supercharge by a conjugation, the derivation $\{s\Psi, -\}$ and the term $[s,\zeta]$ of Lemma~\ref{lem:first-order-variation}, plus a shift of the antichiral coupling, and nothing else. The pages are independent of the choice once $\Wb(\hbar)$ is fixed. When the finite counterterms are themselves produced by graphs, $\Wb(\hbar) \in \exp(\hbar\ff)\cdot\Wb$ at one loop for every theory (Proposition~\ref{prop:one-loop-wbar}) and to all orders when $\Wb$ is multiplicity free (Corollary~\ref{cor:all-order-wbar}). In these cases every such choice reproduces the holomorphic $Q_n$ at the classical coupling.

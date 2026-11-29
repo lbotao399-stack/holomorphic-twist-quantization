@@ -1,0 +1,29 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\begin{document}
+\begin{tikzpicture}[
+  inp/.style={draw=black!60, fill=black!5, rounded corners=2pt, align=center, font=\scriptsize, text width=3.5cm, inner sep=3pt},
+  cmp/.style={draw=BrickRed!70!black, fill=BrickRed!7, rounded corners=2pt, align=center, font=\scriptsize, text width=3.3cm, inner sep=3pt},
+  new/.style={draw=MidnightBlue!80!black, fill=MidnightBlue!8, rounded corners=2pt, align=center, font=\scriptsize, text width=3.9cm, inner sep=3pt},
+  ar/.style={-{Stealth[length=2mm]}, line width=0.5pt}, el/.style={font=\tiny, align=center, fill=white, inner sep=1pt}]
+  \node[inp] (rg) at (0,6.0) {RG flow $(Q-\hbar\Delta_L)e^{\hbar\partial_P}=e^{\hbar\partial_P}(Q-\hbar\Delta_\epsilon)$; $[Q,P(\epsilon,L)]=K_\epsilon-K_L$ (Costello)};
+  \node[cmp] (toy) at (0,3.9) {toy\_check.py: (T1)--(T5) exact to $\lambda^5$};
+  \node[new] (L5) at (5.0,5.0) {Lemma 9.5: tree identities: $\partial S_0[L]=\partial S(\varphi_L)$; defect flows by evaluation; $\Delta_LR_{L,0}=$ (loop through $\mathcal O$) $+\,Y_{\Delta_LS_0[L]}$};
+  \node[new] (P6) at (10.2,6.0) {Prop.~9.6: $s_1=\{S_1^{(0)},-\}-\Delta_{\widetilde K_L}+[s,\zeta_L]$; class (b) eliminated by QME; counterterms only as contact; bracket $=$ dressed cut};
+  \node[new] (L7) at (10.2,3.6) {Lemma 9.7: first differing order: $\hat s'-\hat s=\hbar^n(\{\delta S,-\}+[s,\zeta_n])$};
+  \node[inp] (cos) at (0,1.6) {Input 7.1(3) over $\mathbb A\otimes\Omega^*(\Delta^1)$; dg source pair (7.4); Prop.~7.3 (unique local $\hat s$)};
+  \node[new] (L8) at (5.0,1.6) {Lemma 9.8: homotopies act on local operators by $T=\mathrm{id}+O(\hbar^n)$; generator $-\{\Psi[L],-\}_L$};
+  \node[inp] (tw) at (0,-0.6) {Thm 8.5 (weak equivalence), Thm 8.6 (matching $\bar W(\hbar)$), Thm 9.1 ($\mathcal T_{\rm twist,\hbar}$ on pages)};
+  \node[inp] (p88) at (5.0,-0.6) {Prop.~8.8: $\delta S$ seen only via its $\bar W$ class};
+  \node[new] (T9) at (10.2,0.9) {Thm 9.9: pages depend only on $\bar W(\hbar)$; equal holomorphic pages at $\bar W(\hbar)$; a choice with $\bar W(\hbar)=\bar W$ always exists; DR via Input 7.9};
+  \node[inp] (dr) at (15.0,0.9) {Input 7.9 (main theorem), Prop.~7.11 (ren.\ canonical transf.)};
+  \node[inp] (gg) at (15.0,3.6) {Prop.~8.11, Cor.~8.12: graph-generated $\bar W$ classes are flavour rotations};
+  \draw[ar] (rg) -- (L5); \draw[ar, dashed, BrickRed!70!black] (toy) -- node[el] {checks} (L5);
+  \draw[ar] (L5) -- node[el, above, sloped] {+ QME at $\hbar$} (P6); \draw[ar] (L5) -- (L7);
+  \draw[ar] (cos) -- (L8); \draw[ar] (L8) -- (T9); \draw[ar] (L7) -- (T9); \draw[ar] (tw) -- (T9); \draw[ar] (p88) -- (T9);
+  \draw[ar] (p88) -- (L7); \draw[ar] (dr) -- node[el] {(4)} (T9); \draw[ar, dashed] (gg) -- node[el, right] {when} (T9);
+\end{tikzpicture}
+\end{document}
