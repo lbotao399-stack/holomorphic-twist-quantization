@@ -2,22 +2,120 @@
 
 With the explicit gauges $\Qstd \to \Qmid \to \Qsplit$ and interpolating Feynman rules of Section~\ref{sec:action-gauges} in hand, we now evaluate the fundamental component Feynman diagrams directly from~\eqref{eq:L-vec}--\eqref{eq:L-bv-xi}: computing the standard- and split-gauge Konishi triangles and their continuous $(t, t')$-contraction onto the holomorphic twist, recovering the complete sixteen-pair one-loop supercharge kernel~\eqref{eq:all-16-general} of Theorem~\ref{thm:bmhv-general} directly from holomorphic $BF$--$\beta\gamma$ triangles without $\gamma_5$ or sterile-partner defects, evaluating the three-leg $V_\mu$ gluon diagrams that dress $\partial_{+\dot{a}} \mapsto \nabla_{+\dot{a}}$, and proving split-gauge dropout of quartic/bubble graphs and all-loop chiral-charge decoupling of $W = (\Wb)^\dagger$.
 
-\subsection{Subtracted UV heat-kernel cut, FeynArts Konishi calculation, and sixteen-pair table}\label{subsec:konishi-cert}
+\subsection{Physical calculation of quantum supercharges, Konishi diagrams, and sixteen-pair table}\label{subsec:konishi-cert}
 
-Before evaluating individual triangles, we derive directly from Section~\ref{sec:costello-primer} why one-loop composite-operator variations $s_1\mathcal{O}$ are computed by triangles carrying two propagators $P(\eps,L)$ and one \emph{pointwise-subtracted ultraviolet heat-kernel cut} $\check{K}_\eps(k) := K_\eps(k) - 1 = \ee^{-\eps k^2} - 1$ (rather than $K_L(k) = \ee^{-L k^2}$, which cancels at scale $L$). Coupling a classical $(\QBV+\dsusy)$-closed composite operator $\mathcal{O}$ ($\Delta_\tau\mathcal{O} = 0$, $s_0\mathcal{O} = \{S_{\mathrm{int}}, \mathcal{O}\}_0$) via $S_{\mathrm{int}}^B(\eps) + J\,\mathcal{O}^B(\eps)$ ($J^2 = 0$) and expanding the BV--RG intertwining identity~\eqref{eq:primer-qme-intertwine} to linear order in $J$ (with bulk QME already satisfied) gives
-\begin{equation}\label{eq:check-Keps-derivation}
-\begin{aligned}
-&\Big(\big(\QBV + \dsusy\big)\mathcal{O}[\eps,L] + \big\{S_{\mathrm{int}}[\eps,L],\, \mathcal{O}[\eps,L]\big\}_L - \hbar\Delta_L\mathcal{O}[\eps,L]\Big)\ee^{-S_{\mathrm{int}}[\eps,L]/\hbar}\\
-&\qquad = \ee^{\hbar\dP{P(\eps,L)}}\!\left[\Big(\big(\QBV+\dsusy\big)\mathcal{O}^B(\eps) + \big\{S_{\mathrm{int}}^B(\eps),\, \mathcal{O}^B(\eps)\big\}_\eps - \hbar\Delta_\eps\mathcal{O}^B(\eps)\Big)\ee^{-S_{\mathrm{int}}^B(\eps)/\hbar}\right].
-\end{aligned}
-\end{equation}
-On an unmarked three-propagator triangle of $\mathcal{O}[\eps,L]$, acting with $\QBV + \dsusy$ cuts one internal propagator $P(\eps,L) \mapsto K_\eps - K_L$ at a time (Figure~\ref{fig:primer-wick-graphs}(d)): its scale-$L$ piece $-K_L(k) = -\ee^{-L k^2}$ cancels identically against $+\{S_{\mathrm{int}}[\eps,L], \mathcal{O}[\eps,L]\}_L - \hbar\Delta_L\mathcal{O}[\eps,L]$ on the left-hand side of~\eqref{eq:check-Keps-derivation} (Figure~\ref{fig:primer-wick-graphs}(e)), leaving the short-distance $+K_\eps(k) = +\ee^{-\eps k^2}$ boundary from $\{S_{\mathrm{int}}, \mathcal{O}\}_\eps$ and $\frac{1}{2}\{S_{\mathrm{int}}, S_{\mathrm{int}}\}_\eps$ on the right-hand side. Subtracting the dressed classical variation $(s_0\mathcal{O})[\eps,L]$ and the $\log(L/\eps)$ UV operator/action counterterms $(\QBV+\dsusy)\mathcal{O}_1^{\mathrm{CT}}(\eps)$---which impose the zero-separation master equations $\{S_{\mathrm{int}}, \mathcal{O}\}_0 + (\QBV+\dsusy)\mathcal{O} = 0$ and $\frac{1}{2}\{S_{\mathrm{int}}, S_{\mathrm{int}}\}_0 + (\QBV+\dsusy)S_{\mathrm{int}} = 0$ at momentum kernel $K_0(k) = 1$ ($\delta^{(4)}(x-y)$)---replaces $K_\eps(k)$ on the cut edge by the UV- and $L$-finite subtracted cut kernel
-\begin{equation}\label{eq:check-Keps-def}
-\check{K}_\eps(k)\,\delta^\Lambda{}_\Sigma := \big(K_\eps(k) - K_0(k)\big)\,\delta^\Lambda{}_\Sigma = \big(\ee^{-\eps k^2} - 1\big)\,\delta^\Lambda{}_\Sigma,
-\end{equation}
-pairing $\varphi^\Lambda(k)$ with $\varphi^\ddagger_\Sigma(-k)$ (drawn below as a crimson double-rail slashed line $\boldsymbol{=\!\!//\!\!=}$).
+Before evaluating explicit Feynman diagrams, we formulate from Section~\ref{sec:costello-primer} the general procedure for computing the quantum BV differential $\hat{s}\mathcal{O} = \sum_{\substack{n\ge 0\\\mathrm{loop\ orders}}}\hbar^n s_n\mathcal{O}$ and physical Noether supercharge $Q_\hbar\mathcal{O} = \sum_{\substack{n\ge 0\\\mathrm{loop\ orders}}}\hbar^n Q_n\mathcal{O}$ directly in the four-dimensional gauge theory, illustrated step by step at one loop in Figure~\ref{fig:q1-workflow}.
 
-Route internal momenta around $\mathcal{O} \xrightarrow{e_1} I_1(p_1) \xrightarrow{e_2} I_2(p_2) \xrightarrow{e_3} \mathcal{O}$ as $k_1 := q$, $k_2 := q - p_1$, $k_3 := q - p_1 - p_2$ ($p_1, p_2$ incoming; $\partial_{+\dot{a}} \mapsto k_{+\dot{a}} = (k_0+\ii k_3,\; \ii k_1+k_2)$ on $\ee^{\ii k\cdot x}$). Since $C^A{}_{BC}\tr_\cR(t_A) = 0$ kills bridge-bubbles and $S^{(4)}$ lacks $(\ghc, \bar{\lambda})$ legs, the two-leg variation of $\mathcal{O}_{\mathrm{Kon}} := \bar{\phi}_I\hat{\psi}_+{}^I = \bar{\phi}_I(\psi_+{}^I - \ii\sqrt{2}\bar{F}^{\ddagger I})$ ($W = \Wb = 0$) reduces to triangles with one subtracted UV cut $\check{K}_\eps(k)$~\eqref{eq:check-Keps-def} and two propagators $P(\eps,L)$ (Figure~\ref{fig:konishi-combined}).
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}]
+  % Panel (a): QBV + delta_susy cut on O_eps[L] and -K_L cancellation
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (0.05, 2.38) {(a)};
+    \node[fins, label=left:{\scriptsize$\mathcal{O}$}] (Oa) at (0.62, 1.25) {};
+    \node[fvtx] (Ia1) at (1.92, 1.92) {};
+    \node[fvtx] (Ia2) at (1.92, 0.58) {};
+    \draw[fcut] (Oa) -- node[above left=-1pt, lbl, text=BrickRed!85!black] {$K_\eps\!-\!K_L$} (Ia1);
+    \draw[ffer] (Ia1) -- node[right=1pt, lbl] {$P(\eps,L)$} (Ia2);
+    \draw[fbos] (Ia2) -- (Oa);
+    \draw[fgho] (Ia1) -- (2.68, 2.08);
+    \draw[ffer] (Ia2) -- (2.68, 0.42);
+    \node[lbl, text=RoyalBlue!85!black] at (1.58, -0.02) {$-K_L + (-\hbar\Delta_L) = 0$};
+  \end{scope}
+
+  % Panel (b): Subtracted UV cut kernel K_eps - K_0 = \check{K}_eps
+  \begin{scope}[shift={(3.82,0)}]
+    \node[tag] at (0.05, 2.38) {(b)};
+    \draw[BrickRed!85!black, line width=1.1pt] (0.35, 1.52) -- (1.35, 1.52);
+    \node[lbl, text=BrickRed!85!black] at (0.85, 1.80) {$+K_\eps(k)$};
+    \node[lbl] at (1.60, 1.52) {$-$};
+    \fill[black] (2.05, 1.52) circle (1.5pt);
+    \draw[black!70, line width=0.65pt] (1.82, 1.72) -- (2.05, 1.52) -- (1.82, 1.32);
+    \draw[black!70, line width=0.65pt] (2.28, 1.72) -- (2.05, 1.52) -- (2.28, 1.32);
+    \node[lbl] at (2.05, 1.92) {$K_0\!=\!1$};
+    \node[lbl] at (2.52, 1.52) {$=$};
+    \draw[fcut] (2.78, 1.52) -- (3.62, 1.52);
+    \node[lbl, text=BrickRed!85!black] at (3.20, 1.84) {$\check{K}_\eps(k)$};
+    \node[lbl] at (1.98, 0.56) {$\{A,B\}_{\check{K}_\eps}\!=\!\{A,B\}_\eps\!-\!\{A,B\}_0$};
+    \node[lbl, text=BrickRed!85!black] at (1.98, -0.02) {$\check{K}_\eps(k) = \ee^{-\eps k^2} - 1$};
+  \end{scope}
+
+  % Panel (c): Canonical momentum-routed one-loop diagram & sum over cuts
+  \begin{scope}[shift={(7.98,0)}]
+    \node[tag] at (0.05, 2.38) {(c)};
+    \node[fins, label=left:{\scriptsize$\mathcal{O}$}] (Oc) at (0.68, 1.25) {};
+    \node[fvtx, label={[yshift=1pt]above:{\scriptsize$I_1$}}] (Ic1) at (2.22, 2.02) {};
+    \node[fvtx, label={[yshift=-1pt]below:{\scriptsize$I_2$}}] (Ic2) at (2.22, 0.48) {};
+    \draw[fcut] (Oc) -- (Ic1);
+    \draw[-{Stealth[length=1.2mm,width=0.9mm]}, black!65, line width=0.45pt] (0.98, 1.62) -- node[above left=-2pt, lbl] {$k_1\!=\!q$} (1.72, 1.99);
+    \draw[ffer] (Ic1) -- (Ic2);
+    \draw[-{Stealth[length=1.2mm,width=0.9mm]}, black!65, line width=0.45pt] (2.42, 1.68) -- node[right=1pt, lbl] {$k_2\!=\!q\!-\!p_1$} (2.42, 0.82);
+    \draw[fbos] (Ic2) -- (Oc);
+    \draw[-{Stealth[length=1.2mm,width=0.9mm]}, black!65, line width=0.45pt] (1.72, 0.51) -- node[below left=-2pt, lbl] {$k_3\!=\!q\!-\!p_1\!-\!p_2$} (0.98, 0.88);
+    \draw[fgho] (Ic1) -- (3.25, 2.18);
+    \draw[-{Stealth[length=1.2mm,width=0.9mm]}, black!70, line width=0.5pt] (3.18, 2.34) -- node[above=-1pt, lbl] {$p_1$} (2.56, 2.24);
+    \draw[ffer] (Ic2) -- (3.25, 0.32);
+    \draw[-{Stealth[length=1.2mm,width=0.9mm]}, black!70, line width=0.5pt] (3.18, 0.16) -- node[below=-1pt, lbl] {$p_2$} (2.56, 0.26);
+    \node[lbl] at (2.02, -0.02) {sum $\check{K}_\eps$ over loop lines};
+  \end{scope}
+
+  % Panel (d): BRST representative soldering s_1 O -> Q_1 O
+  \begin{scope}[shift={(12.18,0)}]
+    \node[tag] at (0.05, 2.38) {(d)};
+    \node[fvtx] (vd1) at (0.58, 1.25) {};
+    \draw[fgho] (vd1) -- (1.32, 1.68) node[right, lbl] {$\partial_+\ghc^A$};
+    \draw[ffer] (vd1) -- (1.32, 0.82) node[right, lbl] {$\bar{\lambda}^{\dot{a}B}$};
+    \draw[-{Stealth[length=1.5mm,width=1.1mm]}, PineGreen!85!black, line width=0.7pt] (2.02, 1.25) -- node[above=1pt, lbl] {$+s_0\mathcal{R}_1$} (2.62, 1.25);
+    \node[fvtx, fill=PineGreen!85!black] (vd2) at (2.82, 1.25) {};
+    \draw[ffer] (vd2) -- (3.44, 1.65) node[right, lbl] {$\bar{\lambda}_{\dot{a}}$};
+    \draw[ffer] (vd2) -- (3.44, 0.85) node[right, lbl] {$\bar{\lambda}^{\dot{a}}$};
+    \node[lbl, text=PineGreen!85!black] at (1.96, -0.02) {$Q_1\mathcal{O} = (s_1\mathcal{O}\!+\!s_0\mathcal{R}_1)|_{\ghc=\varphi^\ddagger=0}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Physical calculation workflow for $s_1\mathcal{O}$ and $Q_1\mathcal{O}$ at one loop~\eqref{eq:check-Keps-derivation}--\eqref{eq:q1-from-s1-workflow}: (a) acting with $\QBV+\dsusy$ on $\mathcal{O}_\eps[L]$ cuts internal propagators $P(\eps,L) \mapsto K_\eps - K_L$, whose infrared $-K_L$ part cancels against $\{S_{\mathrm{int},\eps}[L], \mathcal{O}_\eps[L]\}_L - \hbar\Delta_L\mathcal{O}_\eps[L]$; (b) subtracting the zero-separation master equations ($K_0(k) = 1$) forms the crimson slashed cut $\check{K}_\eps(k) = \ee^{-\eps k^2} - 1$~\eqref{eq:check-Keps-def}; (c) canonical loop-momentum routing $(k_1, k_2, k_3) := (q,\, q-p_1,\, q-p_1-p_2)$ with incoming external momenta $(p_1, p_2)$ ($\partial_{+\dot{a}} \mapsto k_{+\dot{a}} = (k_0+\ii k_3,\; \ii k_1+k_2)$ on $\ee^{\ii k\cdot x}$), summed over all placements of $\check{K}_\eps$ around the loop~\eqref{eq:s1-master-workflow}; and (d) subtracting $s_0\mathcal{R}_1$ eliminates ghost legs ($\partial_{+\dot{a}}\ghc^A \mapsto 2\bar{\lambda}_{\dot{a}}{}^A$) to extract $Q_1\mathcal{O}$~\eqref{eq:q1-from-s1-workflow}.}
+\label{fig:q1-workflow}
+\end{figure}
+
+\begin{enumerate}[label=\textbf{Step~\arabic*.},leftmargin=*]
+  \item \textbf{Source-coupled BV--RG intertwining at UV cutoff $\eps$ and physical scale $L$:} Couple a classical $s_0$-closed local operator $\mathcal{O}$ ($s_0\mathcal{O} := (\QBV+\dsusy)\mathcal{O} + \{S_{\mathrm{int}}, \mathcal{O}\}_0 = 0$, $\Delta_\tau\mathcal{O} = 0$) via $S_{\mathrm{int},\eps}^B + J\,\mathcal{O}_\eps^B$ ($J^2 = 0$, $S_{\mathrm{int},\eps}^B := S_{\mathrm{int}} + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n S_{\mathrm{int},n}^{\mathrm{CT}}(\eps)$, $\mathcal{O}_\eps^B := \mathcal{O} + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n\mathcal{O}_n^{\mathrm{CT}}(\eps)$), where the subscript $\eps$ marks the UV regulator sent to $0^+$ and $[L]$ marks the physical Wilsonian scale:
+  \begin{equation}\label{eq:source-scale-L-def}
+  \ee^{-(S_{\mathrm{int},\eps}[L] + J\,\mathcal{O}_\eps[L])/\hbar} := \ee^{\hbar\dP{P(\eps,L)}}\ee^{-(S_{\mathrm{int},\eps}^B + J\,\mathcal{O}_\eps^B)/\hbar},
+  \qquad
+  S_{\mathrm{int}}[L] := \lim_{\eps\to 0^+}S_{\mathrm{int},\eps}[L],\quad
+  \mathcal{O}_R[L] := \lim_{\eps\to 0^+}\mathcal{O}_\eps[L].
+  \end{equation}
+  Expanding~\eqref{eq:primer-qme-intertwine} to order $J^1$ (keeping connected Wick contractions between $J\,\mathcal{O}_\eps^B$ and the finite-$\eps$ bare bulk defect $\mathcal{E}_{\mathrm{bulk},\eps} := (\QBV+\dsusy)S_{\mathrm{int},\eps}^B + \frac{1}{2}\{S_{\mathrm{int},\eps}^B, S_{\mathrm{int},\eps}^B\}_\eps - \hbar\Delta_\eps S_{\mathrm{int},\eps}^B$, whose standalone $\eps\to 0^+$ bulk limit vanishes) yields
+  \begin{equation}\label{eq:check-Keps-derivation}
+  \begin{aligned}
+  &\underbrace{\Big(\big(\QBV + \dsusy\big)\mathcal{O}_\eps[L] + \big\{S_{\mathrm{int},\eps}[L],\, \mathcal{O}_\eps[L]\big\}_L - \hbar\Delta_L\mathcal{O}_\eps[L]\Big)}_{=:\;\hat{s}_{L,\eps}\mathcal{O}_\eps[L]\;\xrightarrow{\eps\to 0^+}\;\hat{s}_L\mathcal{O}_R[L]\;=\;(\hat{s}\mathcal{O})_R[L]}\ee^{-S_{\mathrm{int},\eps}[L]/\hbar}\\
+  &\qquad = \ee^{\hbar\dP{P(\eps,L)}}\!\left[\left(
+    \big(\QBV+\dsusy\big)\mathcal{O}_\eps^B + \big\{S_{\mathrm{int},\eps}^B,\, \mathcal{O}_\eps^B\big\}_\eps - \hbar\Delta_\eps\mathcal{O}_\eps^B
+    - \frac{1}{\hbar}\,\mathcal{O}_\eps^B\,\mathcal{E}_{\mathrm{bulk},\eps}
+  \right)\ee^{-S_{\mathrm{int},\eps}^B/\hbar}\right]_{\mathcal{O}\text{-conn}}.
+  \end{aligned}
+  \end{equation}
+  \item \textbf{Subtracted UV cut $\check{K}_\eps$ and loop-cut sum:} On the left-hand side of~\eqref{eq:check-Keps-derivation}, every scale-$L$ cut $-K_L$ from $[\QBV+\dsusy, P(\eps,L)] = K_\eps - K_L$ cancels identically against $+\{S_{\mathrm{int},\eps}[L], \mathcal{O}_\eps[L]\}_L - \hbar\Delta_L\mathcal{O}_\eps[L]$ (Figure~\ref{fig:q1-workflow}(a)). On the right-hand side, substituting $(\QBV+\dsusy)\mathcal{O} = -\{S_{\mathrm{int}}, \mathcal{O}\}_0$ and $(\QBV+\dsusy)S_{\mathrm{int}} = -\frac{1}{2}\{S_{\mathrm{int}}, S_{\mathrm{int}}\}_0$ (zero-separation kernel $K_0(k) = 1$) combines $+K_\eps$ and $-K_0$ into the subtracted UV cut kernel pairing $\varphi^\Lambda(k)$ with $\varphi^\ddagger_\Sigma(-k)$ (Figure~\ref{fig:q1-workflow}(b)):
+  \begin{equation}\label{eq:check-Keps-def}
+  \check{K}_\eps(k)\,\delta^\Lambda{}_\Sigma := \big(K_\eps(k) - K_0(k)\big)\,\delta^\Lambda{}_\Sigma = \big(\ee^{-\eps k^2} - 1\big)\,\delta^\Lambda{}_\Sigma,
+  \qquad
+  \{A, B\}_{\check{K}_\eps} := \{A, B\}_\eps - \{A, B\}_0.
+  \end{equation}
+  Extracting order $\hbar^1$ ($\Delta_\eps\mathcal{O} = \Delta_\eps S_{\mathrm{int}} = 0$, where $\check{K}_\eps(k) = \mathcal{O}(\eps k^2)$ cancels both $\log(L/\eps)$ UV divergences and $L$-dependent IR tails at finite loop momentum) yields the master one-loop physical formula (Figure~\ref{fig:q1-workflow}(c)):
+  \begin{equation}\label{eq:s1-master-workflow}
+  s_1\mathcal{O}
+  = \lim_{\eps\to 0^+}\sum_{\substack{\Gamma\in\mathcal{G}_{1\text{-loop}}(\mathcal{O})\\\mathrm{1-loop\ rings}}}\sum_{\substack{c\in\mathrm{loop}(\Gamma)\\\mathrm{cut\ slots}}}\mathcal{I}_{\Gamma,c}\big(\check{K}_\eps;\, P(\eps,L)\big)
+  \;+\; s_0\mathcal{O}_{1,\mathrm{fin}} + \{S_{\mathrm{int},1,\mathrm{fin}},\, \mathcal{O}\}_0,
+  \end{equation}
+  cutting an edge adjacent to $\mathcal{O}$ via $+\{S_{\mathrm{int}}, \mathcal{O}\}_{\check{K}_\eps}$ and an edge between $S_{\mathrm{int}}$ vertices via $-\frac{1}{2}\{S_{\mathrm{int}}, S_{\mathrm{int}}\}_{\check{K}_\eps}$ while all remaining internal edges carry $P(\eps,L)$ (at $n$ loops, $s_n\mathcal{O} = \lim_{\eps\to 0^+}\big[\hat{s}_{L,\eps}\mathcal{O}_\eps[L] - \sum_{\substack{m=0\\\mathrm{lower\ loops}}}^{n-1}\hbar^m(s_m\mathcal{O})_\eps[L]\big]_{\hbar^n,\mathrm{loc}}$).
+  \item \textbf{Ghost elimination $s_n\mathcal{O} \mapsto Q_n\mathcal{O}$:} Since $\hat{s}^2 = 0 \implies s_0(s_1\mathcal{O}) = 0$, choosing a local representative shift $\widetilde{\mathcal{O}} = \mathcal{O} + \hbar\,\mathcal{R}_1(\mathcal{O})$ cancels Faddeev--Popov ghost legs ($\partial_{+\dot{a}}\ghc^A \mapsto 2\bar{\lambda}_{\dot{a}}{}^A$ via~\eqref{eq:Vplus-soldering}) to determine the physical Noether supercharge (Figure~\ref{fig:q1-workflow}(d); generalized to all loop orders $Q_n\mathcal{O}$ in Section~\ref{sec:supercharge}):
+  \begin{equation}\label{eq:q1-from-s1-workflow}
+  \widetilde{s}_1\mathcal{O} := s_1\mathcal{O} + s_0\,\mathcal{R}_1(\mathcal{O}),
+  \qquad
+  Q_1\mathcal{O} = \widetilde{s}_1\mathcal{O}\big|_{\ghc = \varphi^\ddagger = 0}\quad(\text{mod EOM}).
+  \end{equation}
+\end{enumerate}
+
+Applying~\eqref{eq:s1-master-workflow} to the two-leg variation of $\mathcal{O}_{\mathrm{Kon}} := \bar{\phi}_I\hat{\psi}_+{}^I = \bar{\phi}_I(\psi_+{}^I - \ii\sqrt{2}\bar{F}^{\ddagger I})$ at $W = \Wb = 0$ with the loop-momentum routing of Figure~\ref{fig:q1-workflow}(c): bridge-bubbles vanish by $C^A{}_{BC}\tr_\cR(t_A) = 0$ and quartic vertices $S^{(4)}$ carry zero antifield legs for $\check{K}_\eps$, reducing~\eqref{eq:s1-master-workflow} to the four triangles of Figure~\ref{fig:konishi-combined} in each gauge.
 
 \begin{figure}[H]
 \centering
@@ -25,7 +123,7 @@ Route internal momenta around $\mathcal{O} \xrightarrow{e_1} I_1(p_1) \xrightarr
 \includegraphics[width=0.98\textwidth]{fig_konishi_std.pdf}\\[4pt]
 {\footnotesize\textbf{(b) $\Qsplit$ ($\mathrm{A}_1, \mathrm{A}_2, \mathrm{B}, \mathrm{C}$)}}\\[2pt]
 \includegraphics[width=0.98\textwidth]{fig_konishi_split.pdf}
-\caption{Complete one-loop Konishi class insertions generated by \textsc{FeynArts}~3.12 from~\eqref{eq:L-vec}--\eqref{eq:L-bv-xi} in (a) standard gauge $\Qstd$ ($\mathcal{O}_{\mathrm{Kon}} \to \ghc^A(p_1)\,\bar{\lambda}^{\dot{a}B}(p_2)$) and (b) split gauge $\Qsplit$ ($\mathcal{O}_{\mathrm{Kon}} \to \ghc^A(p_1)\,\ghc^B(p_2)$): $\otimes$ denotes the composite operator $\mathcal{O}$; crimson double-rail slashed lines ($\boldsymbol{=\!\!//\!\!=}$, no arrow) denote the subtracted BV UV cut $\check{K}_\eps(k) = \ee^{-\eps k^2} - 1$~\eqref{eq:check-Keps-def}; black arrows (solid fermionic, dashed bosonic) denote $P(\eps,L)$; dotted lines denote ghosts $\ghc$.}
+\caption{Complete one-loop Konishi class insertions from~\eqref{eq:L-vec}--\eqref{eq:L-bv-xi} with momentum routing as in Figure~\ref{fig:q1-workflow}(c) in (a) standard gauge $\Qstd$ ($\mathcal{O}_{\mathrm{Kon}} \to \ghc^A(p_1)\,\bar{\lambda}^{\dot{a}B}(p_2)$) and (b) split gauge $\Qsplit$ ($\mathcal{O}_{\mathrm{Kon}} \to \ghc^A(p_1)\,\ghc^B(p_2)$): $\otimes$ denotes the composite operator $\mathcal{O}$; crimson double-rail slashed lines ($\boldsymbol{=\!\!//\!\!=}$, no arrow) denote the subtracted BV UV cut $\check{K}_\eps(k) = \ee^{-\eps k^2} - 1$~\eqref{eq:check-Keps-def}; black arrows (solid fermionic, dashed bosonic) denote $P(\eps,L)$; dotted lines denote ghosts $\ghc$.}
 \label{fig:konishi-combined}
 \end{figure}
 
@@ -146,10 +244,10 @@ Applying the $(t, t')$-interpolating propagators of Subsections~\ref{subsec:spli
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
   \item \textbf{Edge-by-edge Wick contraction across $t \in [0,1]$ ($t'=0$):}
   \begin{itemize}[leftmargin=*]
-    \item \emph{Physical Yukawa--BRST channel $\ghc^A(p_1)\bar{\lambda}^{\dot{a}B}(p_2)$:} Contracting $J\bar{\phi}\hat{\psi}_+$ with $I_{\mathrm{BRST}}(\ghc^A)$ and $I_{\mathrm{Yuk}}(\bar{\lambda}^{\dot{a}B})$ across $e_1, e_2, e_3$ (for cut $e_1$ in $\mathrm{S}_1(t) + \mathrm{S}_{1F}(t)$) gives
+    \item \emph{Physical Yukawa--BRST channel $\ghc^A(p_1)\bar{\lambda}^{\dot{a}B}(p_2)$:} Contracting $J\bar{\phi}\hat{\psi}_+$ with $I_{\mathrm{BRST}}(\ghc^A)$ and $I_{\mathrm{Yuk}}(\bar{\lambda}^{\dot{a}B})$ under the momentum routing $(k_1, k_2, k_3) = (q,\, q-p_1,\, q-p_1-p_2)$ of Figure~\ref{fig:q1-workflow}(c) (for $\mathrm{S}_1(t) + \mathrm{S}_{1F}(t)$) gives
     \[
     \begin{aligned}
-    &\int\!\frac{\dd^4q}{(2\pi)^4}\,\underbrace{\check{K}_\eps(k_1)}_{\text{cut }e_1:\;\psi_+\psi^{\ddagger +},\,\bar{F}^\ddagger\bar{F}}\;\underbrace{\Big[\!-\!\ii\big(1\!-\!\tfrac{2}{3}t\big) - (\ii\sqrt{2})\big(\!+\!\tfrac{\sqrt{2}}{3}t\big)\Big]k_{2,+\dot{a}}\mathcal{D}_{\eps,L}(k_2)}_{\text{edge }e_2:\;P_t(\hat{\psi}_+,\bar{\psi}_{\dot{a}})\;=\;-\ii k_{2,+\dot{a}}\mathcal{D}_{\eps,L}(k_2)\;\text{($t$-independent)}}\;\underbrace{(1 - t)\,\mathcal{D}_{\eps,L}(k_3)}_{\text{edge }e_3:\;P_t(\phi,\bar{\phi})}\\
+    &\int\!\frac{\dd^4q}{(2\pi)^4}\,\underbrace{\check{K}_\eps(k_1)}_{\psi_+\psi^{\ddagger +},\,\bar{F}^\ddagger\bar{F}\text{ cut}}\;\underbrace{\Big[\!-\!\ii\big(1\!-\!\tfrac{2}{3}t\big) - (\ii\sqrt{2})\big(\!+\!\tfrac{\sqrt{2}}{3}t\big)\Big]k_{2,+\dot{a}}\mathcal{D}_{\eps,L}(k_2)}_{P_t(\hat{\psi}_+,\bar{\psi}_{\dot{a}})(k_2)\;=\;-\ii k_{2,+\dot{a}}\mathcal{D}_{\eps,L}(k_2)\;\text{($t$-independent)}}\;\underbrace{(1 - t)\,\mathcal{D}_{\eps,L}(k_3)}_{P_t(\phi,\bar{\phi})(k_3)}\\
     &\qquad = (1 - t)\,\mathcal{A}(\mathrm{S}_1).
     \end{aligned}
     \]
@@ -223,12 +321,12 @@ In~(1), evaluating the three $(0,q)$-form cuts of the split-gauge triangle integ
 
 \subsection{Three-leg gauge-field diagrams and covariant dressing into \texorpdfstring{$\nabla_{+\dot{a}}$}{nabla\_\{+a-dot\}}}\label{subsec:three-leg-dressing}
 
-To see microscopically how $\partial_{+\dot{a}}$ in~\eqref{eq:all-16-general} is dressed into $\nabla_{+\dot{a}}$ in~\eqref{eq:glueball-q1} ($\nabla_\mu X = \partial_\mu X + g[V_\mu, X]$ in anti-Hermitian $T_A = \ii t_A$), we compute all three-leg one-loop diagrams carrying $V_\mu$---four-vertex boxes ($\mathrm{D}_1, \mathrm{D}_2$), quartic-seagull triangles ($\mathrm{D}_3$), and nonlinear-$f_{++}^{(2)}$ triangles ($\mathrm{D}_4$)---generated by \textsc{FeynArts}~3.12 in Figure~\ref{fig:gauge-dressing}.
+To see microscopically how $\partial_{+\dot{a}}$ in~\eqref{eq:all-16-general} is dressed into $\nabla_{+\dot{a}}$ in~\eqref{eq:glueball-q1} ($\nabla_\mu X = \partial_\mu X + g[V_\mu, X]$ in anti-Hermitian $T_A = \ii t_A$), we compute all three-leg one-loop diagrams carrying $V_\mu$---four-vertex boxes ($\mathrm{D}_1, \mathrm{D}_2$), quartic-seagull triangles ($\mathrm{D}_3$), and nonlinear-$f_{++}^{(2)}$ triangles ($\mathrm{D}_4$)---displayed in Figure~\ref{fig:gauge-dressing}.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.98\textwidth]{fig_gauge_dressing.pdf}
-\caption{Three-leg one-loop \textsc{FeynArts}~3.12 topologies carrying the gauge field $V_\mu$ (wavy line), with $\otimes$ operator vertex and crimson double-rail slashed BV cut $\check{K}_\eps$: ($\mathrm{D}_1, \mathrm{D}_2$) four-vertex boxes on $\mathcal{O}_{12} := \tr(\hat{\psi}_{+,1}\hat{\psi}_{+,2})$; ($\mathrm{D}_3$) scalar--gluon quartic-seagull triangle $S^{(4)}$; and ($\mathrm{D}_4$) nonlinear operator-connection triangle $\mathcal{O}^{(3)}$ from $f_{++}^{(2)} = \frac{g}{2}[V_{+\dot{a}}, V_+{}^{\dot{a}}]$.}
+\caption{Three-leg one-loop topologies carrying the gauge field $V_\mu$ (wavy line), with $\otimes$ operator vertex and crimson double-rail slashed BV cut $\check{K}_\eps$: ($\mathrm{D}_1, \mathrm{D}_2$) four-vertex boxes on $\mathcal{O}_{12} := \tr(\hat{\psi}_{+,1}\hat{\psi}_{+,2})$; ($\mathrm{D}_3$) scalar--gluon quartic-seagull triangle $S^{(4)}$; and ($\mathrm{D}_4$) nonlinear operator-connection triangle $\mathcal{O}^{(3)}$ from $f_{++}^{(2)} = \frac{g}{2}[V_{+\dot{a}}, V_+{}^{\dot{a}}]$.}
 \label{fig:gauge-dressing}
 \end{figure}
 
