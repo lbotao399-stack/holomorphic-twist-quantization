@@ -1,0 +1,345 @@
+# Independent review of the one-loop cubic-coupling DR calculation
+
+Reviewer: the `superpotential_proof` agent, independently of the authors of
+the dimensional-regularization engine, topology audit, and amplitude runner.
+This review concerns the original Stage 25 pure-SYM action in its stated
+BMHV continuation. It assigns no write-up credit.
+
+## 1. What was checked
+
+I read `stage25/model.py`, `bmhv.py`, `run_s1.py`, `test_restore.py`, and
+`report/dr_composite.tex`, together with the new `dr_g3_scope`,
+`dr_g3_engine`, `dr_g3_tensors`, `audit_dr_g3`, `dr_g3_f_vertices`,
+`dr_g3_f_scope`, and `audit_dr_g3_f` sources. I independently replayed
+the following certificates and exact identity check:
+
+| Certificate | Result |
+| --- | --- |
+| `python stage26/dr_g3_scope.py` | 109 checks passed |
+| `python stage26/dr_g3_f_vertices.py` | 41 checks passed |
+| `python stage26/dr_g3_f_scope.py` | 50 checks passed |
+| `spinor_tensor_identity` on the saved complete result | 1,024 original tensor entries agreed |
+
+These replays establish the topology/Fierz/integration audit and the
+literal normalization of the new source and three-gluon vertices. They
+do not, by themselves, establish the tensor amplitudes. The independent
+reconstruction of the completed amplitude certificates is recorded in
+Section 7.
+
+The four original Majorana components, both full barred vector indices,
+and unreduced colour tensors are retained in the proposed amplitude
+calculation. No field equation, holomorphic momentum restriction, or
+cohomological replacement is used in these coefficient calculations.
+
+## 2. Exhaustion is a one-particle-irreducible statement
+
+The graph claim must use the one-particle-irreducible source functions in
+the Stage 25 action principle. A connected graph can have trees attached
+to its loop and need not be a ring. For a one-particle-irreducible graph
+with one loop, every vertex has at least two internal half-edges and
+
+\[
+\#\text{internal edges}=\#\text{vertices}.
+\]
+
+Summing the internal degrees forces exactly two internal half-edges at
+each vertex. Thus all vertices lie on the ring. The new scope text now
+states this restriction explicitly.
+
+For the two-field source
+\(\bar\lambda_{\dot a}^{A}\bar\lambda_{\dot b}^{B}\), the cubic
+breaking insertion has three fermion slots, and the target has one
+fermion and two vector slots. The only compatible cubic vertices are
+two gaugino-gluon vertices. The three positions of the breaking
+insertion are therefore exhaustive. Each has 96 labelled attachments,
+with 48 of each Grassmann sign before the orientation factor \(1/2\).
+A quartic gauge vertex cannot join the fermionic source and breaking
+ends. The independent scope enumeration includes the competing cubic
+and quartic species and obtains zero for every alternative.
+
+The BMHV continuation's constant-spinor definition gives
+\(E_{\bar\lambda}=0\), as shown in the Stage 25 lemma. The source is
+even. Hence this channel needs no evanescent source-closure insertion
+and no odd-source reordering sign. The finite source prescription must
+still be stated: \(\delta\mathcal O_{\rm fin}=\delta P_{\rm fin}=0\).
+The displayed source is field-valued and its bracket with the
+field-valued restoring action vanishes. This last fact does **not**
+extend automatically to a source containing the completed
+\(\mathfrak f\) letter.
+
+## 3. Complete graph inventory for
+\(\mathfrak f^{A}\bar\lambda_{\dot a}^{B}\to\Lambda\Lambda V\)
+
+The completed Stage 25 letter is
+
+\[
+\mathfrak f^{A}
+=\frac{i}{2}\bigl(\partial_{+\dot1}V_{+\dot2}^{A}
+-\partial_{+\dot2}V_{+\dot1}^{A}
++g[V_{+\dot1},V_{+\dot2}]^{A}\bigr)
++\lambda_-^{A\ddagger}.
+\]
+
+The field source has a linear part of valence two and coupling order
+zero and a nonlinear part of valence three and coupling order one.
+The evanescent closure has the corresponding two parts, obtained from
+
+\[
+E_{\mathfrak f}^{A}
+=\bigl(C_d\widehat\gamma^{m}
+\widehat\nabla_m\Lambda^{A}\bigr)_{\lambda_-}.
+\]
+
+The coefficient of the antifield is exactly one: the free-action
+identity in `dr_g3_f_vertices.kappa_sigma` fixes it, independently of
+any loop amplitude.
+
+The following inventory is exhaustive at one loop, order \(g^3\), and
+one power of the rigid supersymmetry ghost. Each ordinary vertex in
+the table is either a gaugino-gluon vertex or a three-gluon vertex.
+Every order of the listed vertices must be evaluated; the propagator
+species and the coupling-degree filter discard impossible assignments.
+
+| Distinguished source part | Other vertices | Internal lines | Loop-momentum rank |
+| --- | --- | --- | --- |
+| Linear \(E_{\mathfrak f}\bar\lambda\) | Three ordinary cubic vertices | 4 | 4 |
+| Nonlinear \(E_{\mathfrak f}\bar\lambda\) | Two ordinary cubic vertices | 3 | 2 |
+| Linear \(\mathfrak f\bar\lambda\) | One \(\Delta_0\), two ordinary cubic vertices | 4 | 4 |
+| Nonlinear \(\mathfrak f\bar\lambda\) | One \(\Delta_0\), one ordinary cubic vertex | 3 | 2 |
+
+This is precisely the inventory generated by
+`dr_g3_f_vertices.sequences`: 12 evanescent-source words and 16
+double-insertion words before the source-order and species filters.
+It includes the nonlinear source pieces and all three-gluon placements.
+Keeping only gaugino-gluon vertices would be incomplete.
+The independent `dr_g3_f_scope.py` begins with all renormalizable
+original cubic and quartic competitors, including ghosts: its four
+source categories have 33, 10, 29, and 6 candidate words, of which
+2, 3, 5, and 2 admit attachments. Their 256, 80, 864, and 192
+labelled tensor branches total 1,392 before the orientation factor
+and tensor zeros. Its allowed words are all contained in the amplitude
+runner's inventory.
+
+A quartic gauge vertex would expose two vector slots in a ring; the
+target has only one. An ordinary ghost-gluon vertex with no external
+ghost must expose its vector slot and use its two ghost slots
+internally. This makes its entire connected ring ghost-valued,
+incompatible with the source and the external fermions. A rigid-ghost
+mixing insertion has another power of the supersymmetry ghost and is
+outside the specified linear order. The decoupled pure-SYM auxiliary
+field supplies no missing interaction.
+
+The source \(\mathfrak f\bar\lambda\) is odd. The engine orders the
+source first, whereas the action principle orders \(\Delta_0\) first.
+Every double-insertion contribution therefore has the additional
+factor \(-1\), exactly as in `stage25/run_s1.py`. The vertex preparation
+records and tests this sign.
+
+The local Taylor degree is exactly zero. With the supersymmetry ghost
+factored out, the input has mass dimension \(7/2\), its supercharge
+variation has dimension \(4\), and the target
+\(\Lambda\Lambda V\) has dimension \(4\). Thus setting the external
+Taylor degree to zero loses no coefficient in this specified channel.
+
+## 4. Finite bulk and source prescription
+
+The completed letter contains \(\lambda_-^{\ddagger}\). For a
+general finite restoring action, the term
+
+\[
+(\delta S_{\rm fin},\mathfrak f^{A}\bar\lambda_{\dot a}^{B})
+\]
+
+cannot be discarded merely because the displayed output has no
+antifield. A finite gaugino kinetic/covariant-derivative counterterm
+produces a term in the requested three-field channel by differentiating
+with respect to \(\lambda_-\).
+
+Stage 25 explicitly fixes only
+
+\[
+b-a=\frac{c_2}{24\pi^2}
+\]
+
+in its normalization of \(aS_V+bS_\lambda\), and leaves the common
+shift of \(a,b\) free. Adding the full classical supersymmetric action
+is an allowed finite invariant change. Starting with any restoring
+pair \((a,b)\), a common shift by \(-b\) gives the concrete choice
+
+\[
+b=0,\qquad a=-\frac{c_2}{24\pi^2}.
+\]
+
+Its gauge and auxiliary pieces contain no \(\lambda_-\), so their
+bracket with the completed source vanishes in the stated field-output
+channel. This is a legitimate way to evaluate the full formula in a
+specified prescription. It must be accompanied by
+\(\delta\mathcal O_{\rm fin}=\delta P_{\rm fin}=0\). It is not a
+proof that the raw coefficient is independent of finite source or bulk
+normalizations. This review uses Stage 25's stated elementary-restoration
+result; it does not provide a new all-orders elementary Slavnov-Taylor
+restoration theorem.
+
+## 5. Exact angular and radial extraction
+
+The computation retains \(n=-2\varepsilon\) in the angular
+denominator. For rank four, with the engine's unaveraged numerator
+\(R(n)=R_0+nR_1+\cdots\),
+
+\[
+\frac1{(4+n)(6+n)}
+=\frac1{24}-\frac{5n}{288}+O(n^2),
+\]
+
+\[
+\operatorname{pole}=\frac{R_0}{24},\qquad
+\operatorname{angular\ pole\ factor\ finite}
+=\frac{5R_0}{144}-\frac{R_1}{12},
+\]
+
+in units of \(1/(16\pi^2)\). This is an intermediate expansion of the
+angular factor multiplying a pole, not the full radial-integral finite
+answer when \(R_0\ne0\). The scope certificate's nonzero control checks
+this intermediate angular dependence. It must not be described as a
+physical missed finite term without also accounting for the radial
+factor.
+
+The ultraviolet residue must be distinguished from a massless scaleless
+integral. Introducing a positive infrared mass in the propagator
+denominators gives, for momentum rank \(2j\) and \(j+2\)
+denominators, the radial factor after tensor angular averaging
+
+\[
+\frac{(4\pi)^\varepsilon}{16\pi^2}
+\frac{\Gamma(\varepsilon)(m^2)^{-\varepsilon}}
+     {2^j(j+1)!}.
+\]
+
+This follows directly from
+\(\Gamma(j+2-\varepsilon)/\Gamma(2-\varepsilon)
+=\prod_{r=0}^{j-1}(2-\varepsilon+r)\), which cancels the
+angular denominator. The factors are \(1/24\) for the linear source
+pieces and \(1/4\) for the nonlinear source pieces.
+In particular the radial factor cancels the displayed
+\(5R_0/144\) angular contribution before the full finite part is read.
+When \(R_0=0\), as in every source/rank group evaluated here, the
+answer is exactly \(-R_1/12\) in the common-denominator representation
+used by the engine, independent of the auxiliary infrared mass.
+
+Consequently, when combining the two ranks in the
+\(\mathfrak f\bar\lambda\) channel, pole cancellation must be
+checked separately at each rank. Aggregate cancellation alone would
+not justify omitting rank-dependent finite radial terms. Here the
+evanescent source pieces contain contracted hat tensors, and the
+\(\Delta_0\) pieces obey the four-dimensional Fierz identity, so
+separate cancellation is the expected exact identity. The completed
+amplitude runner verifies it by source piece; I additionally checked
+the zero constant term in every stored topology polynomial before
+combining the ranks. The \(\bar\lambda\bar\lambda\) calculation has
+only rank four and does not have this additional mixed-rank issue.
+
+## 6. Arithmetic review
+
+The physical vertices are reconstructed from the exact Stage 25
+Clifford matrices. The inherited Wick evaluator has exactly one
+floating literal, the orientation factor `0.5`; the asserted syntax
+transformation replaces it with the rational half. The original
+floating momentum expansion and propagators are overridden.
+
+The new integer tensor kernel stores each tensor as integer real and
+imaginary arrays divided by a positive integer. Before a contraction
+it bounds both complex components by
+
+\[
+2\,(\text{number of contracted summands})
+\,(\text{largest input entry})
+\,(\text{largest second-input entry})<2^{62}.
+\]
+
+This bounds every machine-integer product, partial dot-product sum,
+and final real/imaginary combination. Addition and scalar
+multiplication have corresponding pre-operation bounds. Failure of a
+bound raises an assertion; it does not silently round or wrap. The
+dimensional polynomial is subsequently formed in \(\mathbb Q(i)[n]\).
+
+## 7. Amplitude and scoring boundary
+
+I inspected the completed `audit_dr_g3.json` and
+`audit_dr_g3_f.json`. In an independent SymPy calculation, separate
+from both amplitude runners, I reconstructed their stored dimensional
+polynomials and verified:
+
+1. All three insertion-position sums for the four dotted-gaugino source
+   pairs and the mixed-source control, and all 1,920 corresponding
+   pole/finite components.
+2. Every sequence sum for each of the four completed-source pieces,
+   their linear/nonlinear sums, the sum of the evanescent-closure
+   contribution and the negative double-insertion contribution, and
+   all 3,584 stored source-piece/final residue components.
+3. The constant dimensional-polynomial coefficient is zero separately
+   for every stored completed-source topology. Thus no mixed-rank
+   cancellation is used in the radial argument.
+4. Direct colour contractions using the three-index alternating tensor,
+   implemented independently of the runner's colour witness function,
+   reproduce both the mixed-source control and the two physical
+   completed-source witnesses. Exchanging the two output fermions and
+   their colour labels negates each physical witness.
+
+For each ordered dotted-gaugino pair, the six colour tensors and 64
+external components have exactly zero poles and finite parts. The
+mixed-source control has 56 nonzero finite entries. With its colour
+assignment \((A,B,C,D,E)=(0,0,1,0,2)\) and output indices
+\((i,\mu,\nu)=(2,1,2)\), its contracted coefficient is \(-1\)
+in units of \(g^3/(16\pi^2)\). This control is not being promoted to a
+complete Ward answer for the mixed source.
+
+The completed \(\mathfrak f\bar\lambda\) calculation has eight
+colour tensors, 64 external components per colour, and 36 nonzero
+finite entries for each dotted source. With colour assignment
+\((A,B,C,D,E)=(0,0,0,1,2)\), the independently contracted physical
+coefficients are
+
+\[
+\begin{array}{c|c|c}
+\text{source dotted index in the stored arrays}
+& (i,j,\mu)& \text{coefficient in units }g^3/(16\pi^2)\\ \hline
+0&(2,2,1)&5i/2\\
+1&(2,3,1)&-i
+\end{array}
+\]
+
+The common normalization of the three structure constants is factored
+out in this colour test, exactly as in the runner. These witnesses
+therefore prove that the answer survives Lie-algebra identities. The
+full unreduced tensors, not only these witnesses, are retained.
+
+I also reviewed and ran the new `spinor_tensor_identity` against the
+saved complete result. It compares
+\(2\cdot8\cdot4\cdot4\cdot4=1,024\) exact entries with the
+two-component spinor-index table in `audit_dr_g3_f.md`. The comparison
+includes every original undotted output, which is found to be zero;
+those outputs are not removed before the calculation. The eight-row
+table is therefore an equality of the full calculated tensor, with
+the original field indices retained. Its rational coefficients enter
+only this post-calculation equality check and never enter the loop
+numerators or finite-part extraction.
+
+After the root agent's final fresh replay of all eleven Stage 26
+scripts, I checked the regenerated certificates against the frozen
+code. All four recorded dependency hashes in `audit_dr_g3.json` and
+all six in `audit_dr_g3_f.json` agree with their actual files. The
+completed-source metadata has the correct finite-source terms
+\(+s_4\delta\mathcal O_{\rm fin}-\delta P_{\rm fin}\), the stated
+zero finite-source prescription, the separate zero-pole checks, and
+the successful 1,024-entry spinor identity. The final scope certificates
+record 109 and 50 successful checks. No stale-hash or formula-sign issue
+remains. I reviewed the graph and arithmetic implementation, but did
+not write a second independent complete Wick-contraction engine.
+
+**Recommendation: E4 increases from 0/2 to 1/2, a substantive gain of
+one point.** The evidence is a complete finite one-loop
+\(g^3\) field-output calculation in a concrete bulk/source
+prescription, including a nonzero completed-source channel. The
+antifield-dependent map, other cubic-coupling source pairs, and two-loop
+DR remain open. This earns no write-up points and no matter
+composite-supercharge matching points.
