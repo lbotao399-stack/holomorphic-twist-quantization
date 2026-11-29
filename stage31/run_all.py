@@ -25,6 +25,16 @@ LANES={
     'primitive-review':'chiral_primitive_review.py',
     'primitive-exchange-review':'chiral_primitive_exchange_review.py',
     'closed-triangle-zeros':'chiral_triangle_zero_sources.py',
+    'same-chirality-scalar-edge':'chiral_same_scalar_edge.py',
+    'bulk-vertex-integrals':'chiral_bulk_vertex_integrals.py',
+    'bulk-vertex-sources':'chiral_bulk_vertex_sources.py',
+    'bulk-vertex-review':'chiral_bulk_vertex_review.py',
+    'source-triangles':'chiral_source_triangle_sources.py',
+    'source-triangle-review':'chiral_source_triangle_review.py',
+    'complete-chiral-ordinary':'chiral_ordinary_complete.py',
+    'complete-chiral-partner':'chiral_partner_sources.py',
+    'complete-chiral-census-review':'chiral_complete_census_review.py',
+    'local-chiral-ward-review':'chiral_local_ward_review.py',
 }
 
 

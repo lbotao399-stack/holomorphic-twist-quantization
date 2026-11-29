@@ -1,4 +1,4 @@
-# Stage 31: original nonabelian restoration, primitive chiral integrals, and derivative source forests
+# Stage 31: nonabelian restoration, complete stated chiral source census, and derivative forests
 
 This stage continues in the original BMHV dimensional regularization
 prescription. The full physical \(Q_1,Q_2,Q_3\) of a general
@@ -40,7 +40,28 @@ open angular words with exact 8-by-8 and 16-by-16 gamma matrices and
 derives the action-breaking vertices and graded counterterm signs,
 then proves cancellation in the unreduced \(\rho,\rho^T\) algebra.
 
-## 2. Primitive original two-loop chiral source amplitudes
+## 2. Complete stated original two-loop chiral source census
+
+The [complete coefficient table](chiral_ordinary_complete.md) now
+evaluates **all eighteen ordinary topology/flavour classes**, with
+**1,504 original contractions**, in the specified massless,
+zero-gauge-coupling, degree-\(y^3\bar y\) source census. There are
+seventeen distinct flavour tensors: the mixed scalar self-energy
+and the auxiliary tadpole share a tensor but remain distinct graphs.
+Every actual proper counterterm, overall strict source pole, and
+fixed finite bulk insertion is included. The scalar output has
+momentum zero and the fermion output has full continued momentum.
+
+The new packets comprise all three primitive classes, two exact
+closed-triangle zeros, the same-chirality scalar self-energy, four
+bulk-Yukawa triangle classes, and both proper-source triangle classes.
+Together with the preceding mixed-scalar and four fermion-edge
+calculations, this closes the stated ordinary census.
+The [independent census review](chiral_complete_census_review.md)
+reconstructs every original pairing, flavour tensor and proper region
+without importing the primary graph or aggregation modules.
+
+### Primitive kernels and their actual partner
 
 The [primitive source calculation](chiral_primitive_sources.md) and
 [exact integral evaluator](chiral_primitive_integrals.py) retain the
@@ -124,8 +145,9 @@ of \(\phi^k\psi_+^\ell\) with flavour tensor
 These are all three primitive classes in the specified ordinary census:
 96+96+32 original contractions. The actual partner adds 96 contractions.
 The [independent primitive review](chiral_primitive_review.md) checks
-the tensor and integral reductions separately. Nonprimitive classes and
-the other source/output sectors remain separate.
+the tensor and integral reductions separately. The nonprimitive classes
+are calculated in the additional packets below; other source/output
+sectors remain separate.
 
 The isolated off-shell source-Ward \(\phi F\) outputs are
 
@@ -146,6 +168,128 @@ original Clifford trace. Their actual proper counterterms are separately
 evaluated and vanish. The proof retains unrestricted internal and
 external hatted momentum; it does not infer a continued zero from a
 four-dimensional numerator.
+
+### Complete actual two-fermion partner
+
+The [complete partner calculation](chiral_partner_sources.md) now
+includes all 288 original contractions, in three distinct flavour
+classes, at the same continued momenta. Its full two-Majorana vertex is
+
+\[
+\begin{aligned}
+&\frac{i\sqrt2}{(16\pi^2)^2}
+\left(\frac14-\frac{\hat p^2}{2p^2}\right)
+\sum_{a,b,c,d}\bar y^{jab}
+\left[
+y_{icd}y_{kac}y_{\ell bd}
++y_{ikc}y_{acd}y_{bd\ell}
++y_{i\ell c}y_{acd}y_{bdk}
+\right]
+\left[C_d\frac{1+\gamma_5}{2}\right]_{\alpha\beta}.
+\end{aligned}
+\]
+
+The Majorana density has one half this vertex coefficient.
+Every proper and overall pole is zero. The complete charge matrix
+remains distinct from the product of source and supersymmetry rows.
+The corresponding actual-partner \(\phi F\) census has zero
+one-particle-irreducible graphs.
+
+### All remaining nonprimitive classes
+
+The [same-chirality scalar edge](chiral_same_scalar_edge.md) retains
+the full open mixed tensor and has finite coefficient
+
+\[
+\left[
+\frac1{36}\left(1-\frac{\hat p^2}{p^2}\right)\log\frac{p^2}{\mu^2}
++\frac{\hat p^2}{24p^2}-\frac1{72}
+\right]\frac{s_+\hat{\slashed p}\bar{\slashed p}\Psi^\ell(p)}{p^2}.
+\]
+
+Its exact inner hatted counterterm and finite scalar restoration
+cancel its entire overall pole. The original flavour product and
+the common loop factor are explicit in that packet.
+
+The [four bulk-vertex classes](chiral_bulk_vertex_sources.md) have
+zero proper Yukawa poles but nonzero finite full continued kernels.
+Their local scalar coefficients are \(1/12,-1/12,1/12\);
+the fourth class retains an open mixed hatted/barred tensor.
+The [independent bulk review](chiral_bulk_vertex_review.md)
+reproduces every all-epsilon coefficient.
+
+The [two source-triangle classes](chiral_source_triangle_sources.md)
+include one nonzero proper source pole. Its actual cograph cancels
+all nonlocal hatted poles:
+
+\[
+\frac{1-2\hat p^2/p^2}{4\epsilon}
++\frac{\hat p^2/p^2-1}{2\epsilon}
+=-\frac1{4\epsilon}.
+\]
+
+The overall strict source counterterm is \(+1/(4\epsilon)\), with
+the original flavour tensor and loop factor. The finite local
+coefficient in that class is \(1/24\). Its other class retains a
+distinct open mixed tensor. The
+[independent source-triangle review](chiral_source_triangle_review.md)
+checks both complete kernels and the actual forest normalization.
+
+For one chiral multiplet, the full eighteen-class sum is
+
+\[
+\begin{aligned}
+\frac{\bar y y^3\phi(0)}{(16\pi^2)^2}\Bigg\{&
+\left[
+\frac{137}{216}
++\left(\frac{53\hat p^2}{36p^2}
+-\frac{13(\hat p^2)^2}{36(p^2)^2}\right)\log\frac{p^2}{\mu^2}
+-\left(\frac{29}{8}+2\zeta(3)\right)\frac{\hat p^2}{p^2}
++\frac{77(\hat p^2)^2}{72(p^2)^2}
+\right]\psi_+(p)
+\\
+&+\left[
+\frac{\zeta(3)}2-\frac59+\frac{7\hat p^2}{24p^2}
++\frac1{36}\left(1-\frac{\hat p^2}{p^2}\right)
+\log\frac{p^2}{\mu^2}
+\right]\frac{s_+\hat{\slashed p}\bar{\slashed p}\Psi(p)}{p^2}
+\Bigg\}.
+\end{aligned}
+\]
+
+The summed strict source counterterm has coefficient
+\(25/[36\epsilon(16\pi^2)^2]\) times \(\bar y y^3\phi\psi_+\).
+These are complete ordinary-source results at the declared kinematics.
+
+### Complete local auxiliary output and remaining antifield normalization
+
+The [independent local Ward audit](chiral_local_ward_review.md)
+separately enumerates the actual partner and all composed lower-source
+types. Every contribution to the local \(\phi F\) channel from
+those insertions is zero. Direct bulk brackets cannot produce this
+field content. Its complete coefficient is therefore \(i\sqrt2\)
+times each scalar coefficient in the eighteen-class local table.
+For one chiral multiplet it is exactly
+
+\[
+\frac{137i\sqrt2}{216(16\pi^2)^2}\bar y y^3\phi F.
+\]
+
+The auxiliary field remains off shell. This is the local source-Ward
+output at the specified coupling degree, not the physical \(Q_2\).
+
+For the local two-Majorana output, the calculated ordinary,
+actual-partner and composed-lower contributions are also recorded.
+The lower-source triangle retains one hatted and one barred index
+and has no local term without external hatted momentum. A possible
+two-loop finite antifield contribution to the direct bulk bracket
+is not fixed by the absence of original loop antifield graphs.
+Consequently the full two-Majorana source-Ward coefficient remains
+conditional on that additional normalization. It is not assigned
+zero by this stage.
+The [separate normalization audit](chiral_local_ward_normalization_audit.md)
+exhibits a finite canonical change that affects this two-fermion
+coefficient while leaving the calculated \(\phi F\) output unchanged.
 
 ## 3. Every ordinary derivative word in the specified three-loop family
 
@@ -234,7 +378,7 @@ not assigned its values.
 | Target | New completed input | Still required for the full physical charge |
 |---|---|---|
 | \(Q_1\) | Complete stated nonabelian gauge compatibility at \(g^3\) | Remaining interacting supersymmetry and mixed gauge/superpotential identities, complete source/contact normalization, and physical-current matching |
-| \(Q_2\) | All three primitive classes in the specified chiral source census, their isolated \(\phi F\) Ward coefficients, and an actual open classical partner | Other chiral and mixed gauge/Yukawa topologies, all prescribed finite insertions and composed lower-source terms, arbitrary derivative sectors, and physical-current matching |
+| \(Q_2\) | All eighteen classes in the specified chiral ordinary-source census, complete actual two-fermion partner, complete local \(\phi F\) source-Ward output, and calculated local two-fermion terms | Finite two-loop antifield normalization for the remaining two-fermion bulk bracket, other chiral outputs, full finite Ward recovery, mixed gauge/Yukawa and mass terms, general momenta/derivatives, and physical-current matching |
 | \(Q_3\) | Every ordinary derivative word in the stated self-energy family | Covariant-derivative connection graphs, arbitrary source momentum, other three-loop topologies, complete restoring/source/contact insertions, and physical-current matching |
 
 The full target keeps the anomaly-free quantum scope and all
@@ -249,7 +393,8 @@ Fayet-Iliopoulos source blocks.
 python stage31/run_all.py --check --jobs 2
 ```
 
-Each lane runs in a fresh interpreter and checks its stored certificate.
+All twenty verification lanes passed. Each lane runs in a fresh
+interpreter and checks its stored certificate.
 A missing file, failed equality, changed certificate or nonzero child
 exit makes the runner fail. The reviews are internal AI analytic and
 computational reviews. No hosted workflow or external peer review is

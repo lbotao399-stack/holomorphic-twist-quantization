@@ -5,13 +5,16 @@ what the calculation packets establish and which inputs of the original
 Ward recovery still remain. It does not add a physical charge
 coefficient or award a new assessment score.
 
-## Accepted scope of the three calculations
+## Accepted scope of the calculations
 
 | Packet | Calculated result | Boundary retained |
 |---|---|---|
 | Nonabelian matter gauge Ward identity | Complete specified one-loop, order-\(g^3\), antifield-free \(c\Psi\Psi\) local breaking and its cancellation by the previously calculated kinetic, vertex, and gauge-generator counterterms | \(W=0\), the stated original gauge and massless convention, nonexceptional barred external momenta. Unexpanded continued kernels are retained; finite form factors with general external hatted momenta and other Ward channels are separate |
 | Three-loop derivative self-energy family | All twelve assignments of two original gauge/matter self-energies to the two source gaugino lines, exact Gamma kernels for every ordinary derivative word, and complete scalar Laurent tables through derivative degree two | Zero total source momentum, zero matter masses and superpotential couplings, the specified order-\(g^6\) family. Overall regular open-basis subtraction, finite restoring insertions, other topologies, and physical-current matching remain separate |
-| Primitive chiral two-loop packets | All three ordinary primitive classes in the specified massless \(y^3\bar y\) census, the separately evaluated exchanged scalar/fermion momentum routing of the first primitive, an actual classical partner, two isolated local \(\phi F\) coefficients, and the selected finite open two-fermion source/partner comparison | Gauge coupling zero, one output momentum zero, full continued other momentum \(p^2>0\). The other topology/flavour classes, other output sectors, and physical-current matching remain separate |
+| Complete chiral two-loop ordinary source | All eighteen topology/flavour classes, 1,504 original contractions and seventeen distinct flavour tensors, including every actual proper subtraction, overall strict pole, fixed finite bulk insertion and full continued output row | Gauge coupling and masses zero, coupling degree \(y^3\bar y\), scalar-output momentum zero and full continued fermion momentum \(p^2>0\). General two-output momentum, other source/output sectors and current matching remain separate |
+| Actual cubic-antiscalar partner | All 288 original two-Majorana contractions, combined into three canonical flavour classes with complete open charge matrices | The same massless coupling sector and ordered momenta \(0,p\). The partner's zero \(\phi F\) channel is a separate complete species-census result |
+| Local scalar–auxiliary source Ward coefficient | All eleven nonzero \(\phi F\) flavour coefficients; one-multiplet coefficient \(137\,i\sqrt2\,\bar y y^3/[216(16\pi^2)^2]\) | The stated source and local tensor sector. The calculated two-fermion ordinary/partner/lower contribution retains a possible finite two-loop antifield term and is not promoted to a complete two-fermion Ward operation |
+| Exchanged primitive source routing | Both scalar/fermion momentum assignments of the first primitive, their exact unequal hatted coefficients, and the corrected selected finite source/partner comparison | This exchanged routing has not been calculated for every other ordinary class |
 | Closed-fermion-triangle ordinary source zeros | Two original ordinary flavour classes, 192 labelled contractions, and their actual proper triangle counterterms | The bare source zeros are established with scalar-output momentum zero; the proper triangle is evaluated at general subgraph momenta before subtraction. Actual partners and composed lower-source operations are separate |
 
 The derivative result concerns the ordinary-derivative terms in the
@@ -45,12 +48,44 @@ variation, and the actual classical-partner insertion are distinct
 terms. In particular the open source-row/rigid-ghost-row tensor is
 not equated to the partner's complete Majorana two-fermion matrix.
 The ordinary finite constants alone do not supply a Ward-recovered
-charge coefficient. The two isolated local \(\phi F\) outputs use the
-selected flavour channels' actual-partner and composed-lower-source
-audit, together with the stated direct-bulk and finite-insertion
-exclusions. The remaining open ordinary row retains its
-ordinary-source scope. The nonzero two-fermion partner is retained
-separately, with the explicit Majorana density/vertex factor.
+charge coefficient. The complete local \(\phi F\) result combines the
+eighteen-class ordinary table with a fresh all-flavour species census
+of the actual partner and lower sources. Both have zero irreducible
+\(\phi F\) output. The direct bulk bracket retains the original
+antiscalar spectator, while a possible finite antifield term acting
+on that spectator can produce two fermions but cannot produce
+\(\phi F\). Thus the eleven displayed scalar–auxiliary coefficients
+are complete in the stated sector without assuming a particular
+unknown two-loop antifield restoration.
+
+The complete actual partner has three nonzero two-fermion flavour
+classes, with 288 original contractions. The only nonzero composed
+local lower source has sixteen irreducible two-fermion contractions.
+Its exact mixed barred/hatted tensor retains an external hatted
+momentum, so it has no local coefficient without such a momentum.
+For one multiplet the calculated ordinary/partner/lower density is
+\[
+\frac{i\sqrt2\,\bar y y^3}{(16\pi^2)^2}
+\left[
+\frac{137}{216}(\psi_+\psi_-+\phi F)
+-\frac38\Psi^\alpha
+\left[C_d\frac{1+\gamma_5}{2}\right]_{\alpha\beta}\Psi^\beta
+\right].
+\]
+Its \(\phi F\) term is complete. The two-fermion term still requires
+\((\Gamma^{(2)}_{\mathrm{finite,antifield}},\bar\phi_i)\psi_+^j\).
+Original one-ended antifield vertices exclude ordinary loop corrections
+but do not determine every finite restoring vertex.
+
+In particular, a finite canonical generator proportional to
+\(\int\bar\phi^\ddagger\phi\) induces a
+\(\bar\phi^\ddagger Q_0\phi\) term and its canonical completion.
+It changes the two-fermion action on the fixed source while leaving
+the protected \(\phi F\) block unchanged. Zero independent
+homogeneous finite changes excludes an arbitrary additional mixing;
+it does not calculate the particular required two-loop restoring
+solution. A complete two-fermion source-Ward claim is therefore
+withheld until that sector is fixed.
 
 A full finite two-fermion Ward vertex at momenta \(0,p\) also
 requires the ordinary source kernel with the scalar and fermion
@@ -97,6 +132,15 @@ reuse the separate independent primitive reviewer, and its literal
 96-graph census is explicitly attributed to the original-source
 certificate.
 
+The source-triangle review independently derives all 120 angular
+monomials and four exact Gamma quotients, evaluates the mixed proper
+source counterterm, and verifies its nonzero local overall pole
+\(-1/(4\epsilon)\). The fresh local-Ward review imports no source
+graph engine: it re-enumerates the actual partner and all local
+lower-source species, retains the one-field evanescent source, and
+derives the complete mixed rank-two lower tensor before its local
+coefficient is read.
+
 The runner checks existing certificates in separate interpreters.
 A missing certificate or failed child process fails the runner.
 Its result certifies the declared calculations; it does not close
@@ -116,19 +160,16 @@ are concrete inputs to that calculation.
 The next calculations, ordered by direct reuse of the evaluated
 integrals, are:
 
-1. Finish the eighteen-class ordinary source census at the stated
-   zero-gauge-coupling, Yukawa-degree-four and one-zero-output-momentum
-   configuration. Every actual proper forest and prescribed finite
-   restoring insertion belongs in that comparison.
-2. Evaluate the corresponding actual classical-partner and composed
-   lower-source classes, and the remaining bulk-bracket terms in
-   \[
-   (\Gamma^{(2)},\mathcal O)+(\Gamma^{(1)},R^{(1)}\mathcal O)
-   +(S,R^{(2)}\mathcal O)-R^{(1)}s_1\mathcal O-R^{(2)}s_0\mathcal O.
-   \]
-   A complete ordinary census supplies only one input to this full
-   source identity.
-3. Evaluate the additional external-momentum assignments and ordered
+1. Determine the finite two-loop antifield restoring terms, or prove
+   that an explicitly fixed classical-linear-antifield normalization
+   is compatible with the required two-loop bulk restoration. This
+   resolves the remaining local two-fermion source-Ward ambiguity.
+2. Evaluate the remaining exchanged ordinary momentum assignments and
+   the complete weighted continued lower-source matrices. The actual
+   three-class partner is already complete, but the global finite
+   two-fermion comparison cannot use one ordinary routing in both
+   antisymmetrized positions.
+3. Evaluate general two-output momenta and ordered
    derivative sources, including their original connection vertices.
    The explicitly unequal exchanged primitive demonstrates why a
    finite momentum kernel cannot be inferred from flavour symmetry.

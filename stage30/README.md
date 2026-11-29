@@ -8,8 +8,8 @@ distinguished below. The full general-theory physical \(Q_1,Q_2,Q_3\)
 are not supplied by adjoining these coefficients.
 
 The [Stage 31 continuation](../stage31/README.md) adds the complete
-nonabelian local `c/Psi/Psi` gauge compatibility calculation, all three
-primitive chiral source classes with their full hatted terms,
+nonabelian local `c/Psi/Psi` gauge compatibility calculation, all eighteen
+classes in the specified chiral ordinary-source census with full hatted terms,
 and every ordinary derivative word in the specified three-loop
 self-energy source family. The original source, restoring and
 physical-current distinctions below remain in force.
