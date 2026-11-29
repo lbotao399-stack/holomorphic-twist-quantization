@@ -1,0 +1,31 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\begin{document}
+\begin{tikzpicture}[
+  inp/.style={draw=black!60, fill=black!5, rounded corners=2pt, align=center, font=\scriptsize, text width=3.4cm, inner sep=3pt},
+  cmp/.style={draw=BrickRed!70!black, fill=BrickRed!7, rounded corners=2pt, align=center, font=\scriptsize, text width=3.4cm, inner sep=3pt},
+  new/.style={draw=MidnightBlue!80!black, fill=MidnightBlue!8, rounded corners=2pt, align=center, font=\scriptsize, text width=3.8cm, inner sep=3pt},
+  opn/.style={draw=black!50, dashed, rounded corners=2pt, align=center, font=\scriptsize, text width=3.6cm, inner sep=3pt},
+  ar/.style={-{Stealth[length=2mm]}, line width=0.5pt}, el/.style={font=\tiny, align=center, fill=white, inner sep=1pt}]
+  \node[inp] (cos) at (0,5.6) {Input 7.1(3): quantizations mod $\hbar^{n+1}$ form a torsor over $H^0$ (Costello)};
+  \node[inp] (tr) at (0,4.0) {Thm 8.5(1): $\mathcal T_{\rm twist}$ map of Kan complexes; order-$\hbar^n$ change $\mapsto\pi_\infty\delta S$};
+  \node[inp] (def) at (0,2.3) {Thm 8.6(1), App.~C: $H^0\cong\mathcal W_R/(\mathfrak f\cdot\bar W)$; class $=$ $\gamma^3$ coefficient mod $\mathfrak f\cdot\bar W$};
+  \node[inp] (chi) at (0,0.6) {Thm 6.5(2): $\chi\ge0$ on vertices, lines neutral, $W$ in $F^1$};
+  \node[inp] (sdr) at (0,-1.0) {Lemma 8.4: $\pi_\infty(S_{\rm int})=S_{\rm hol,int}$, linear in $\bar W$};
+  \node[new] (A) at (5.6,3.2) {Prop.~8.8: $\bar W'(\hbar)=\bar W(\hbar)+\hbar^nP$; $s$-exact, $g$-, $W$-shifts invisible; $\delta\bar W$ seen mod $\mathfrak f\cdot\bar W$};
+  \node[inp] (kon) at (5.6,0.4) {Konishi number: only $W$ ($+3$), $\bar W$ ($-3$) charged; lines and $\iota,\pi$ flavour blind};
+  \node[new] (B) at (11.0,0.4) {Lemma 8.10: graph-generated $X$: $L_X$ linear in $\bar W$, $W$-independent, $\mathrm{Aut}_{\mathfrak g}(\mathcal R)^R$-equivariant};
+  \node[new] (C) at (11.0,3.2) {Prop.~8.11: one loop: $L_X(\bar W)=m_X\cdot\bar W$, $m_X=\sum_u a_uC_{(u)}$; $\bar W_1\in\mathfrak f\cdot\bar W$};
+  \node[cmp] (chk) at (11.0,5.6) {colour\_check.py: $\sum_{i<j}\Omega_{ij}\bar W=-\tfrac12\sum_iC^{(i)}\bar W$, $10^{-15}$};
+  \node[new] (D) at (16.4,0.4) {Cor.~8.12: multiplicity-free $\bar W$: $\bar W(\hbar)=\bar W$ to all orders; $\mathcal N=4$ without $\mathrm{SU}(3)$};
+  \node[opn] (E) at (16.4,3.2) {Rem.~8.13: general $\bar W$ beyond one loop: chiral-vertex non-renormalization; route via dilations};
+  \draw[ar] (cos) -- (A); \draw[ar] (tr) -- (A); \draw[ar] (def) -- (A); \draw[ar] (chi) -- node[el] {(1)} (A); \draw[ar] (sdr) -- node[el] {(2)} (A);
+  \draw[ar] (kon) -- (B); \draw[ar] (chi) -- node[el, pos=0.3] {no $W$} (kon.west);
+  \draw[ar] (B) -- node[el] {strings, Fig.~8.1} (C); \draw[ar] (A) -- node[el, above] {class of $m\cdot\bar W$ is $0$} (C);
+  \draw[ar] (B) -- node[el] {Schur} (D); \draw[ar, dashed, BrickRed!70!black] (chk) -- node[el, right] {eq.~(8.9)} (C);
+  \draw[ar, dashed] (B) -- (E);
+\end{tikzpicture}
+\end{document}

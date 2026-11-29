@@ -1,0 +1,123 @@
+% Stage 28 drop-in: what the twist sees of the physical counterterms.
+% Place at the end of subsection subsec:main-comparison (after Example ex:n4-stabilizer).
+% Uses: thm:def (= thm:comparison), thm:transfer, thm:chiral-W, inp:costello, lem:sdr-weights, lem:enum, app:def,
+%       ex:n4-stabilizer.  No new bibitems.
+
+\subsection{Physical counterterms seen through the twist}\label{subsec:counterterm-twist}
+
+A quantization of the physical theory is fixed only up to local counterterms, and in a scheme that breaks part of the symmetry the counterterms that restore it are themselves chosen. Theorem~\ref{thm:comparison} absorbs this freedom into the coupling $\Wb(\hbar)$. The statements below make the absorption explicit: a change $\delta S$ of the physical quantization reaches the twisted theory only through its antichiral-superpotential class, and for counterterms produced by graphs that class is a flavour rotation of $\Wb$, at one loop for every theory and to all orders when $\Wb$ is multiplicity free.
+
+\begin{proposition}[The twist sees $\delta S$ only through $\Wb$]\label{prop:delta-s}
+Under the hypotheses of Theorem~\ref{thm:def}, let $S_{\mathrm{int}}, S'_{\mathrm{int}} \in \sT^{(\infty)}_{\Qstd}(\sE, \SsusyBV+S^{(\ge 3)})$ be $F$-equivariant quantizations that agree modulo $\hbar^n$, so that their difference at order $\hbar^n$ is a closed local functional $\delta S \in \Oloc^{\mathrm{adm},0}(\sE)$. Let $P \in \Wmarg^F$ be the cubic for which $\pi_\infty\delta S$ contains $-\int_{\C^2}\Omega\wedge[P(\gamma)]_{(0,2)}$. Then the matching couplings of Theorem~\ref{thm:def}(2) satisfy
+\begin{equation}\label{eq:delta-s}
+\Wb'(\hbar) = \Wb(\hbar) + \hbar^n P + \mathcal{O}(\hbar^{n+1}) \qquad\text{modulo } \exp(\hbar\ff^F[[\hbar]]).
+\end{equation}
+In particular:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item a $\delta S$ whose image $\pi_\infty\delta S$ has no cubic term in $\gamma$ leaves the twisted theory unchanged up to homotopy. This covers every $s$-exact $\delta S$, i.e.\ field and antifield renormalizations and with them all counterterms of the kinetic and BV-transformation parts, every shift of the gauge coupling, and every $\delta S$ in the subcomplex $F^1$ of Theorem~\ref{thm:chiral-W}, which contains all $W$-dependent counterterms;
+  \item a shift $\Wb \mapsto \Wb + \hbar^n\delta\Wb$ of the physical antichiral superpotential shifts the twisted coupling by $\delta\Wb$ modulo $\ff\cdot\Wb$. It leaves the twisted theory unchanged up to homotopy exactly when $\delta\Wb = m\cdot\Wb$ with $m \in \ff^F$, i.e.\ when $\delta S$ is the flavour rotation $\gamma \mapsto (1 + \hbar^n m)\gamma$ of the antichiral letters.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:transfer}(1), $\Ttwist$ is a map of Kan complexes, and $\Ttwist(S'_{\mathrm{int}})$, $\Ttwist(S_{\mathrm{int}})$ agree modulo $\hbar^n$. At order $\hbar^n$ they differ by $\pi_\infty\delta S$: the trees of $\pi_\infty$ carry $\delta S$ at order $\hbar^n$, and any loop through it raises the order. By the proof of Theorem~\ref{thm:def}(1) in Appendix~\ref{app:def}, the class of a closed admissible functional in $H^0 \cong \Wmarg/(\ff\cdot\Wb)$ is the cubic coefficient of its $\gamma^3$ term modulo $\ff\cdot\Wb$. Indeed, Steps~1 and~2 remove the kinetic and gauge cochains by subtracting $\shol$ of combinations of $\mathcal{G}(\mu)$ and $\mathcal{M}(m)$. The former contains no $\gamma$, and $\shol\mathcal{M}(m)$ changes the cubic term by $-\int\Omega\wedge[(m\cdot\Wb)(\gamma)]_{(0,2)}$. Hence $[\pi_\infty\delta S]$ is represented by $P$. The counterterm-free holomorphic quantizations at $\Wb(\hbar)$ and at $\Wb(\hbar) + \hbar^nP$ differ at order $\hbar^n$ by the class of $-\int\Omega\wedge[P(\gamma)]_{(0,2)}$, since $\Wb$ enters no holomorphic loop (Theorem~\ref{thm:transfer}(2)). By Input~\ref{inp:costello}(3), quantizations that agree modulo $\hbar^n$ are classified at order $\hbar^n$ by $H^0$ up to homotopy. With the uniqueness in Theorem~\ref{thm:def}(2), this gives~\eqref{eq:delta-s}.
+
+For~(1): an $s$-exact $\delta S$ has zero class. The image of a gauge-coupling shift is a combination of the cochains $\lambda$ and $\tau$ of Lemma~\ref{lem:enum}, which contain no $\gamma^3$ term. For $\delta S \in F^1 = \{\chi \ge 1\}$ (Theorem~\ref{thm:chiral-W}(2)): every vertex of $S$ has $\chi \ge 0$, every line has $\chi = 0$, and a leg that survives $\pi$ has $\chi \le 0$, so the trees of $\pi_\infty$ send $F^1$ to zero. For~(2): Lemma~\ref{lem:sdr-weights} gives $\pi_\infty(S_{\mathrm{int}}) = \Ihol$, which depends linearly on $\Wb$ through $-\int\Omega\wedge[\Wb(\gamma)]_{(0,2)}$, so $P = \delta\Wb$; and $\delta\Wb \in \ff\cdot\Wb$ is the image of $\shol\mathcal{M}(m)$.
+\end{proof}
+
+Proposition~\ref{prop:delta-s} reduces the question of whether a physical counterterm affects the twist to a single cubic coefficient. For counterterms that come from graphs, this coefficient has a rigid form. The relevant grading is the charge of the classical symmetry $\Phi \mapsto \ee^{\ii\alpha}\Phi$, the Konishi number: $+1$ on $\phi, \psi_a, F$ and on the antifields of $\bar{\phi}, \bar{\psi}_{\dot{a}}, \bar{F}$; $-1$ on $\bar{\phi}, \bar{\psi}_{\dot{a}}, \bar{F}$ and on the antifields of $\phi, \psi_a, F$; and $0$ on the gauge multiplet, the ghosts and their antifields. All components of $\gamma$ have Konishi number $-1$, while $\beta$ and $\hat{\psi}_+$ have $+1$.
+
+\begin{definition}[Graph-generated local functionals]\label{def:graph-generated}
+A local functional is \emph{graph-generated} if it is a limit $\eps \to 0^+$ of finite sums of weights of connected graphs, or the purely singular part of such a sum. The vertices of these graphs are those of $S(\xi_0)$ and graph-generated local functionals of lower order in $\hbar$. Their lines are the heat-kernel propagators $P(\eps, L)$, $K_L$ and $\Pac$ of the gauge path $\Qstd \to \Qsplit$, and their external legs may carry $\iota$ or $\pi$.
+\end{definition}
+
+The purely singular counterterms of Input~\ref{inp:costello}(1), the finite local parts of graphs, and the trees of $\pi_\infty$ applied to such functionals are graph-generated. Graph-generated functionals depend on the scheme only through the kinematic weights of their graphs, never through a choice of colour or flavour structure.
+
+\begin{lemma}[One antichiral vertex at every loop order]\label{lem:one-wbar}
+Let $X$ be a graph-generated functional at any order in $\hbar$, and let $L_X(\Wb) \in (\Sym^3\cR)^\fg$ be the coefficient of the $\gamma^3$ term of $\pi_\infty X$. Then $L_X$ is independent of $W$, linear in $\Wb$, and commutes with $\mathrm{Aut}_\fg(\cR)^R$ acting on $\Wb$.
+\end{lemma}
+
+\begin{proof}
+The free action, the gauge fermions, $\SsusyBV$ and all vertices of $S(\xi_0)$ other than those of $W$ and $\Wb$ have Konishi number zero, and so do the lines, $\iota$ and $\pi$, which are built from the free differential. A cubic $W$-vertex has Konishi number $+3$ and a $\Wb$-vertex $-3$. In a graph contributing to a $\gamma^3$ term, whose external legs have total Konishi number $-3$, the numbers of $\Wb$- and $W$-vertices therefore differ by one. A graph with a $W$-vertex has $\chi \ge 2$ and is annihilated by $\pi_\infty$, as in the proof of Proposition~\ref{prop:delta-s}(1). Hence every contribution has exactly one $\Wb$-vertex and no $W$-vertex. Graph-generated vertices of lower order are unfolded into their graphs, which gives the same count. The flavour content of every vertex other than $\Wb$ is $\delta^I{}_J$, a generator $(t_A)^I{}_J$, or a product of two generators, and every line is diagonal in $I$. An element of $\mathrm{Aut}_\fg(\cR)^R$ commutes with all of these, so it passes through the graph onto the single coefficient tensor of $\Wb$.
+\end{proof}
+
+At one loop the colour of such a graph is fixed by its topology, and gauge invariance of $\Wb$ reduces it to Casimir operators. Write $\fg = \bigoplus_u \fg_u$ for the decomposition into simple ideals, $\kappa_{(u)}$ for the restriction of $\kappa$ to $\fg_u$, and
+\[
+C_{(u)} := \sum_{A, B \in \fg_u}\kappa_{(u)}^{AB}\,t_A t_B \in \ff,
+\]
+for the Casimir operator of $\fg_u$ on $\cR$. It commutes with $\fg$ and acts as a scalar on each isotypic component of $\cR$, so it preserves the $R$-charges.
+
+\begin{proposition}[One loop: antichiral counterterms are flavour rotations]\label{prop:one-loop-wbar}
+For every $(\fg, \cR, W, \Wb)$ as in Theorem~\ref{thm:def} and every graph-generated $X$ at order $\hbar$,
+\begin{equation}\label{eq:one-loop-wbar}
+L_X(\Wb) = m_X\cdot\Wb,\qquad m_X = \sum_u a_u\,C_{(u)} \in \ff,
+\end{equation}
+with numbers $a_u$ fixed by the kinematic weights of the graphs of $X$, independent of $\cR$ and $\Wb$. Consequently, if $S_{\mathrm{int}}, S'_{\mathrm{int}}$ agree modulo $\hbar$ and their order-$\hbar$ difference is graph-generated, they have the same twist up to homotopy. If the order-$\hbar$ local terms of $S_{\mathrm{int}}$ are graph-generated, then $\Wb_1 \in \ff\cdot\Wb$, so $\Wb(\hbar) = \Wb + \mathcal{O}(\hbar^2)$ modulo $\exp(\hbar\ff)$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:one-wbar}, a contributing graph has one $\Wb$-vertex. The flavour indices of its three legs are carried by three \emph{strings} that end on the three external $\gamma$ legs: every other vertex is bilinear in fields of nonzero Konishi number and passes the index on through $\delta^I{}_J$, $t_A$ or $t_At_B$. Deleting the strings leaves components made of gauge-multiplet and ghost lines, together with closed strings. A component attached to the strings at $k$ points and containing $b$ cycles contributes $b + k - 1$ cycles to the graph. A gauge tree attached at a single point would need further ends, and $S$ has no linear terms. A one-loop graph is therefore of one of the three types in Figure~\ref{fig:one-loop-wbar}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.9,
+  wb/.style={circle, fill=black, inner sep=1.6pt},
+  str/.style={line width=0.7pt},
+  gl/.style={decorate, decoration={snake, amplitude=1.2pt, segment length=4pt}, line width=0.6pt, BrickRed!80!black},
+  lab/.style={font=\scriptsize}]
+\begin{scope}[shift={(0,0)}]
+  \node[wb] (v) at (0,0) {};
+  \draw[str] (v) -- (1.6,0.9) node[right, lab] {$\gamma^{(1)}$};
+  \draw[str] (v) -- (1.6,-0.9) node[right, lab] {$\gamma^{(2)}$};
+  \draw[str] (v) -- (-1.4,0) node[left, lab] {$\gamma^{(3)}$};
+  \draw[gl] (0.95,0.53) -- (0.95,-0.53);
+  \node[lab, align=center] at (0.3,-1.55) {(a) $\Omega_{12} = \kappa^{AB}_{(u)}t_A^{(1)}t_B^{(2)}$};
+\end{scope}
+\begin{scope}[shift={(5.2,0)}]
+  \node[wb] (v) at (0,0) {};
+  \draw[str] (v) -- (1.6,0.9) node[right, lab] {$\gamma^{(1)}$};
+  \draw[str] (v) -- (1.6,-0.9) node[right, lab] {$\gamma^{(2)}$};
+  \draw[str] (v) -- (-1.4,0) node[left, lab] {$\gamma^{(3)}$};
+  \draw[gl] (0.45,0.25) .. controls (0.6,1.1) and (1.3,1.2) .. (1.25,0.7);
+  \node[lab, align=center] at (0.3,-1.55) {(b) $C^{(1)}_{(u)} = \kappa^{AB}_{(u)}t_A^{(1)}t_B^{(1)}$};
+\end{scope}
+\begin{scope}[shift={(10.4,0)}]
+  \node[wb] (v) at (0,0) {};
+  \draw[str] (v) -- (1.6,0.9) node[right, lab] {$\gamma^{(1)}$};
+  \draw[str] (v) -- (1.6,-0.9) node[right, lab] {$\gamma^{(2)}$};
+  \draw[str] (v) -- (-1.4,0) node[left, lab] {$\gamma^{(3)}$};
+  \draw[gl] (0.8,0.45) -- (0.8,1.25);
+  \draw[gl] (0.8,1.6) circle (0.35);
+  \node[lab, align=center] at (0.3,-1.55) {(c) one adjoint index: $0$};
+\end{scope}
+\end{tikzpicture}
+\caption{The one-loop colour structures of a graph with one $\Wb$-vertex (dot) and three external antichiral letters $\gamma$. The solid lines are the flavour strings, and the wavy lines stand for any chain of gauge-multiplet, gaugino, auxiliary or ghost lines. (a) A chain between two strings gives the pair exchange $\Omega_{ij}$. (b) A chain with both ends on one string, including a seagull vertex, gives the Casimir $C^{(i)}_{(u)}$. (c) A loop attached at one point carries an invariant tensor with a single adjoint index, which vanishes because $\fg$ is semisimple.}
+\label{fig:one-loop-wbar}
+\end{figure}
+
+In case~(c), a component with $k = 1$ and $b = 1$, or a closed string attached once, carries an invariant tensor with one adjoint index, which vanishes because $(\fg^*)^\fg = 0$. In cases~(a) and~(b), $k = 2$ and $b = 0$ with no closed string: the component is a chain of two-valent vertices whose two ends carry an invariant bilinear form on $\fg$, i.e.\ $\sum_u a'_u\kappa_{(u)}$. If both ends lie on string $i$, at two vertices or at one seagull vertex, the colour is $C^{(i)}_{(u)}$, the Casimir acting on leg $i$. If they lie on strings $i \ne j$, the colour is $\Omega^{(u)}_{ij} := \kappa^{AB}_{(u)}t_A^{(i)}t_B^{(j)}$. The $\gamma^3$ coefficient is symmetric, and $\Wb$ is symmetric, so symmetrizing over the three legs gives
+\[
+L_X(\Wb) = \sum_u\Big(\bar{a}_u\sum_{i}C^{(i)}_{(u)} + \bar{b}_u\sum_{i<j}\Omega^{(u)}_{ij}\Big)\Wb,
+\]
+with numbers $\bar{a}_u$ and $\bar{b}_u$ fixed by the kinematics. Invariance of $\Wb$ under $\fg_u$ reads $\sum_i t_A^{(i)}\Wb = 0$ for $A \in \fg_u$. Applying $\kappa^{AB}_{(u)}\sum_j t_B^{(j)}$ gives
+\begin{equation}\label{eq:pair-casimir}
+\sum_{i<j}\Omega^{(u)}_{ij}\Wb = -\frac{1}{2}\sum_i C^{(i)}_{(u)}\Wb.
+\end{equation}
+Hence $L_X(\Wb) = \sum_u(\bar{a}_u - \frac{1}{2}\bar{b}_u)\sum_i C^{(i)}_{(u)}\Wb = m_X\cdot\Wb$ with $a_u = \bar{a}_u - \frac{1}{2}\bar{b}_u$, which is~\eqref{eq:one-loop-wbar}. The consequences follow from Proposition~\ref{prop:delta-s}. A graph-generated order-$\hbar$ difference has $P = m_X\cdot\Wb \in \ff\cdot\Wb$. The order-$\hbar$ discrepancy of Theorem~\ref{thm:def}(2) is the sum of graph-generated terms, namely the local terms of $S_{\mathrm{int}}$ and the one-loop terms of $\Ttwist$, so its class $\Wb_1$ lies in $\ff\cdot\Wb$ and is removed by $\exp(-\hbar m_X)$.
+\end{proof}
+
+Beyond one loop, a graph with one $\Wb$-vertex can contain closed strings and longer gauge components, and its colour operator is no longer a sum of single-leg Casimirs. Lemma~\ref{lem:one-wbar} still makes $L_X$ an $\mathrm{Aut}_\fg(\cR)^R$-equivariant linear map, and Schur's lemma then settles the case in which $\Wb$ cannot mix with other marginal superpotentials.
+
+\begin{corollary}[All orders for a multiplicity-free superpotential]\label{cor:all-order-wbar}
+Suppose $\Wb$ lies in an irreducible $\mathrm{Aut}_\fg(\cR)^R$-subrepresentation of $\Wmarg$ whose isomorphism class occurs in $\Wmarg$ only once. Then for every graph-generated $X$, at every order, $L_X(\Wb) = c_X\Wb = \frac{c_X}{3}\,\mathbf{1}\cdot\Wb \in \ff\cdot\Wb$. Hence graph-generated changes of the physical quantization do not change the twist at any order. If all local terms of $S_{\mathrm{int}}$ beyond the classical action are graph-generated, then $\Wb(\hbar) = \Wb$ modulo $\exp(\hbar\ff[[\hbar]])$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:one-wbar}, $L_X$ commutes with $\mathrm{Aut}_\fg(\cR)^R$, so it maps the isotypic component of $\Wb$ to itself. That component is irreducible, so $L_X$ acts on it by a scalar $c_X$. The identity $\mathbf{1} \in \ff$ acts on cubics by $3$. The remaining statements follow from Proposition~\ref{prop:delta-s} order by order, as in the proof of Proposition~\ref{prop:one-loop-wbar}.
+\end{proof}
+
+For the $\mathcal{N}=4$ field content of Example~\ref{ex:n4-stabilizer}, $\mathrm{Aut}_\fg(\cR)^R = \mathrm{GL}_3(\C)$, and $\Wmarg = \Sym^3(\C^3)\otimes d_{(ABC)} \oplus \Lambda^3(\C^3)\otimes C_{ABC}$ is the sum of two non-isomorphic irreducible representations. The $\mathcal{N}=4$ superpotential spans $\Lambda^3(\C^3)\otimes C_{ABC}$. Corollary~\ref{cor:all-order-wbar} therefore gives $\Wb(\hbar) = \Wb$ for graph-generated quantizations without imposing $F = \SU(3)$. The $\beta$- and Leigh--Strassler directions $\Sym^3(\C^3)$ of $H^0$ are never generated by graphs. The same holds for a single irreducible chiral multiplet whose space of marginal cubic invariants is one-dimensional, such as one adjoint multiplet of $\mathfrak{sl}_N$ with $\Wb \propto d_{ABC}\gamma^A\gamma^B\gamma^C$.
+
+\begin{remark}[The general case]\label{rem:wbar-general}
+When the isotypic component of $\Wb$ in $\Wmarg$ has multiplicity larger than one, $L_X$ is an equivariant endomorphism that need not be a scalar there, and beyond one loop colour alone does not place $L_X(\Wb)$ in $\ff\cdot\Wb$. On irreducible legs the operators generated by the $\Omega^{(u)}_{ij}$ are still scalars, since $\Omega^{(u)}_{ij} = \frac{1}{2}(C^{(k)}_{(u)} - C^{(i)}_{(u)} - C^{(j)}_{(u)})$ on invariants; when $\Wb$ couples several irreducible summands, symmetric functions of their Casimirs need not be additive, and closed strings bring further invariants. Its vanishing in a supersymmetric scheme is the non-renormalization theorem for chiral vertices, which rests on cancellations among the component graphs. In Costello's framework one route is through dilations. The counterterm-free holomorphic theory at a marginal $\Wb$ is invariant under them. If $\Ttwist$ commutes with the dilation action on quantizations, then the physical flow of the couplings, read in the matched coordinate $\Wb(\hbar)$, is a flavour rotation at every order. Identity~\eqref{eq:pair-casimir} and the reduction of a symmetric one-loop colour structure to $m\cdot\Wb$ are checked numerically to $10^{-15}$ on $\mathfrak{su}_2$ and $\mathfrak{su}_3$ examples, including $\cR = \mathbf{8}\oplus\mathbf{3}\oplus\bar{\mathbf{3}}$ with a superpotential that mixes two invariants (\texttt{stage28/colour\_check.py}).
+\end{remark}
