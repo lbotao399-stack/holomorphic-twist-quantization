@@ -44,5 +44,7 @@ python3 ../writing_score/scripts/strict_audit.py main.tex --story ../writing_sco
   --math-files ch08 --skip-files appendix_a
 ```
 
-Current scores: 24-axis `1000.0 / 1000.0 [PASS]`; strict reader audit `98.5 / 100.0` (`L 35`, `M 28.5`, `S 20`,
+Current scores (stricter audit that also reads footnotes, captions, theorem titles and prose beside displays): 24-axis `1000.0 / 1000.0 [PASS]`; strict reader audit `98.5 / 100.0` (`L 35`, `M 28.5`, `S 20`,
 `J 15`; the two remaining findings sit in Proposition `prop:letter-grading-invariance`, awaiting the author).
+
+On `article_current/` (438b575) the stricter audit reads `88.0 / 100.0`: 45 inline-math paragraphs, two long footnotes and several count phrases in captions and theorem titles.

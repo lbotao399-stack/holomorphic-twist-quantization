@@ -135,3 +135,4 @@ Writing rules that the audit enforces:
 2. **Explain forced forms where they first appear** (C85).
 3. **Evidence stays with the author.** A computer check, a test suite or a numerical cross-check becomes a sentence about what is established, with no mention of how it was run (C86).
 4. **Pair every mechanism figure with its equation** and put the equation number in the caption (C83).
+5. **Coverage (2026-11-29 evening).** The audit reads prose inside paragraphs that also hold displays, footnotes (asides over 22 words), figure captions and formal-block titles; a count such as "eleven pure-SYM letter pairs" or "fourteen-diagram atlas" is a leak wherever it stands.

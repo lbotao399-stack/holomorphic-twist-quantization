@@ -142,6 +142,7 @@ class Para:
     text: str
     idx0: int
     idx1: int
+    ptext: str = ""
 
 
 def paragraphs(lines: list[Line]) -> list[Para]:
@@ -155,7 +156,8 @@ def paragraphs(lines: list[Line]) -> list[Para]:
         k = ("figure" if "figure" in ks else "display" if "display" in ks else "table" if "table" in ks
              else "skip" if 2 * sum(x == "skip" for x in ks) >= len(ks) else "prose")
         txt = "\n".join(lines[i].text for i in cur)
-        paras.append(Para(lines[cur[0]].file, lines[cur[0]].no, lines[cur[-1]].no, k, txt, cur[0], cur[-1]))
+        ptxt = "\n".join(lines[i].text for i in cur if kind(lines[i]) == "prose")
+        paras.append(Para(lines[cur[0]].file, lines[cur[0]].no, lines[cur[-1]].no, k, txt, cur[0], cur[-1], ptxt))
         cur.clear()
 
     for i, ln in enumerate(lines):
@@ -245,10 +247,11 @@ def audit(main: pathlib.Path, story: list[dict] | None, math_files: list[str], s
     paras = paragraphs(lines)
     body = [p for p in paras if not any(p.file.startswith(s) for s in skip_files)]
     prose = [p for p in body if p.kind == "prose"]
+    prose_like = [p for p in body if p.kind in ("prose", "display") and p.ptext.strip()]
 
     # ---------------- L: detail leaks
-    for p in prose:
-        txt = p.text
+    for p in prose_like:
+        txt = p.ptext
         where = f"{p.file}:{p.start}"
         for pat, lab in PROVENANCE:
             for m in re.finditer(pat, txt, re.I):
@@ -257,15 +260,27 @@ def audit(main: pathlib.Path, story: list[dict] | None, math_files: list[str], s
         plain = re.sub(r"\\(?:ref|eqref|cite)\{[^}]*\}", " ", plain)
         for m in re.finditer(r"(?<![\w\\{(=^_.\-/])(\d{2,})\s+(?:[a-z\-]+\s+)?" + COUNT_NOUNS + r"\b", plain):
             rep.add("L", 1.0, where, f"raw count in prose: '{m.group(0)}' (say what the set is, not how many)", "count")
-        for m in re.finditer(r"\b" + SPELLED + r"(?:[- ][a-z]+)?[- ]" + COUNT_NOUNS + r"\b", plain, re.I):
+        for m in re.finditer(r"\b" + SPELLED + r"(?:[- ][A-Za-z]+){0,2}[- ]" + COUNT_NOUNS + r"\b", plain, re.I):
             rep.add("L", 0.5, where, f"enumeration-size detail: '{m.group(0)}'", "count")
         nh = sum(len(re.findall(h, plain, re.I)) for h in HEDGES)
         if nh >= 2:
             rep.add("L", 0.5 * (nh - 1), where, f"{nh} hedges/defensive cues in one paragraph", "hedge")
+        for m in re.finditer(r"\\footnote\{((?:[^{}]|\{[^{}]*\})*)\}", txt):
+            w = len(plain_words(m.group(1)))
+            if w > 22:
+                rep.add("L", 0.75, where, f"footnote aside of {w} words; put the content in the text or drop it", "aside")
         for m in re.finditer(r"\(([^()]{0,800})\)", plain):
             w = len(plain_words(m.group(1)))
             if w > 22:
                 rep.add("L", 0.75, where, f"parenthetical aside of {w} words; make it a sentence or drop it", "aside")
+
+    # counts hidden in captions and formal-block titles
+    for p in body:
+        for m in re.finditer(r"\\caption\{|\\begin\{(?:theorem|proposition|lemma|corollary|definition|example|remark)\}\[", p.text):
+            seg = p.text[m.end(): m.end() + 400]
+            seg = re.sub(r"\$[^$]*\$", " ", seg)
+            for mm in re.finditer(r"\b" + SPELLED + r"(?:[- ][A-Za-z]+){0,2}[- ]" + COUNT_NOUNS + r"\b", seg, re.I):
+                rep.add("L", 0.5, f"{p.file}:{p.start}", f"enumeration-size detail in caption/title: '{mm.group(0)}'", "count")
 
     macros = preamble_macros(pre)
     cand = {n for n, b in macros.items()
