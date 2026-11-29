@@ -2,7 +2,13 @@
 
 Four-dimensional supersymmetric gauge theory on flat space, perturbation theory, and heat-kernel BV quantization. This repository develops the physical-to-holomorphic comparison and its component calculations.
 
-## Latest calculations: Stage 31
+## Latest calculations: Stage 32
+
+[Stage 32](stage32/README.md) proves that the original linear off-shell matter-antifield normalization is compatible with symmetry restoration at every loop at zero gauge coupling, for arbitrary renormalizable superpotentials. The proof combines the exact continued Legendre source identity with a lower-order-matched local transition to a supersymmetric reference regulator. It does not equate the reference with the nonlocal hatted BMHV amplitudes. In the constructed normalization the finite two-loop antiscalar-antifield term is exactly zero, completing the two local bilinear outputs calculated in Stage 31.
+
+The same stage calculates the missing auxiliary-source comparison in the massless \(y^3\bar y\) sector: all 288 original two-fermion contractions of the ordinary auxiliary partner correspond exactly to the completed partner through the original constant auxiliary propagator. A separate complete census and the local equation-of-motion source identity establish equality of their local scalar–auxiliary coefficients, including the required bulk/source counterterms. In the stated single-current Ward prescription, the eleven-term scalar–auxiliary polynomial therefore gives a partial physical \(Q_2(\bar\phi_i\psi_+^j)\) output. For one multiplet its coefficient is \(137i\sqrt2\bar y y^3/[216(16\pi^2)^2]\), with \(F\) retained off shell. The stage also supplies the complete one-loop connection contribution for every ordered covariant-derivative word in the specified two-gaugino source, with full poles, finite sums, open spinors and hatted momentum. All twenty-five Stage 31–32 verification lanes passed. The complete physical \(Q_1,Q_2,Q_3\) remains unfinished; the scope and explicit remaining sectors are in the guide.
+
+## Previous calculations: Stage 31
 
 [Stage 31](stage31/README.md) continues the original BMHV dimensional-regularization calculation. The complete nonabelian one-loop `c/Psi/Psi` gauge breaking is cancelled by the previously calculated kinetic, vertex and gauge-generator counterterms for arbitrary representations. The calculation retains all 17 original graphs, both Majorana output indices and the full continued routed kernels; an independent universal-representation proof checks its barred local cancellation.
 

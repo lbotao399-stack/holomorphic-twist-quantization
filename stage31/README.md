@@ -1,5 +1,7 @@
 # Stage 31: nonabelian restoration, complete stated chiral source census, and derivative forests
 
+Subsequent result: [Stage 32](../stage32/README.md) constructs a compatible original linear-antifield normalization and proves the auxiliary-source contact comparison. It closes the finite-antifield and auxiliary-source ambiguities of this stage's stated local chiral bilinear block. The original calculation packets and their historical scope statements below are retained. The full general-theory charges and the other continued-momentum and gauge sectors remain separate.
+
 This stage continues in the original BMHV dimensional regularization
 prescription. The full physical \(Q_1,Q_2,Q_3\) of a general
 renormalizable off-shell theory are still incomplete. The results below
