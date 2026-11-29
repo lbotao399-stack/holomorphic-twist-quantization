@@ -1,0 +1,172 @@
+\section{Conventions}\label{app:conventions}
+
+This appendix collects the Lie-algebra, spinor, bispinor, superspace and Batalin--Vilkovisky conventions used throughout the article. Spinors and supersymmetry follow~\cite[Ch.~26]{Weinberg}; the bispinor coordinates and the holomorphic twist follow~\cite[\S\S2--3, App.~A]{LLC}. We work on flat Euclidean $\RR^4$ with coordinates $x^\mu$ ($\mu \in \{0,1,2,3\}$) and metric $g_{\mu\nu} = \delta_{\mu\nu}$, so that $p^2 = \delta^{\mu\nu}p_\mu p_\nu \ge 0$ and vector indices are raised and lowered by $\delta$. The rigorous definitions of the functional spaces sketched in Subsection~\ref{app:conv-ledger} are given in Section~\ref{sec:foundations}.
+
+\subsection{Gauge Lie algebra, matter representations, and covariant derivatives}\label{app:conv-gauge}
+
+Let $G$ be a compact Lie group with complexified Lie algebra $\fg$ ($\dim_\C\fg = d_\fg$) and dual $\fg^*$. Uppercase Latin letters $A, B, C, E$ denote basis-independent tensor slots on $\fg$ ($x^A \in \fg$) and on $\fg^*$ ($\omega_A \in \fg^*$); a basis $(e_m)^A$ with dual basis $(e^m)_A$ ($m \in \{1,\dots,d_\fg\}$) gives components through $x^A = x^m(e_m)^A$ and $\omega_A = \omega_m(e^m)_A$. On semisimple $\fg$, $\kappa_{AB} \in \Sym^2(\fg^*)$ is a nondegenerate invariant bilinear form with inverse $\kappa^{AB}$. The Hermitian generators $t_A$ and the anti-Hermitian generators $T_A$ satisfy
+\begin{equation}\label{eq:app-generators}
+[t_B, t_C] = \ii C^A{}_{BC}t_A,\qquad
+T_A := \ii t_A,\qquad
+[T_B, T_C] = -C^A{}_{BC}T_A,\qquad
+C_{ABC} := \kappa_{AE}C^E{}_{BC},
+\end{equation}
+so that the adjoint action reads $[T_B, X^C T_C] = -C^A{}_{BC}X^C T_A$.
+
+Chiral matter transforms in a finite-dimensional representation $\cR = \bigoplus_{\substack{s \in \{1,\dots,M\}\\\mathrm{matter\ multiplets}}}\cR_s$ with indices $I, J, K \in \{1,\dots,\dim\cR\}$, dual $\cR^*$, Hermitian generators $(t_A)^I{}_J$ and anti-Hermitian generators $(T_A)^I{}_J := \ii(t_A)^I{}_J$. Each irreducible summand carries a $\mathrm{U}(1)_R$ charge $r_I \in (0,2)$ of its lowest component $\phi^I$. Infinitesimal gauge and BRST transformations act uniformly by $\delta_{\mathrm{gauge}}\phi^I = -\ii g\ghc^A(t_A)^I{}_J\phi^J$, $\delta_{\mathrm{gauge}}\bar{\phi}_I = \ii g\ghc^A\bar{\phi}_J(t_A)^J{}_I$, and $\delta_{\mathrm{gauge}}\lambda_a{}^A = g C^A{}_{BC}\ghc^B\lambda_a{}^C$. The gauge-covariant derivatives and the field strength are
+\begin{equation}\label{eq:sum-cov}
+\begin{aligned}
+(\nabla_\mu\phi)^I &:= \partial_\mu\phi^I + \ii g V_\mu{}^A(t_A)^I{}_J\phi^J, &\qquad
+(\nabla_\mu\bar{\phi})_I &:= \partial_\mu\bar{\phi}_I - \ii g V_\mu{}^A\bar{\phi}_J(t_A)^J{}_I,\\
+f_{\mu\nu}{}^A &:= \partial_\mu V_\nu{}^A - \partial_\nu V_\mu{}^A - g C^A{}_{BC}V_\mu{}^B V_\nu{}^C, &\qquad
+(\nabla_\mu\ghc)^A &:= \partial_\mu\ghc^A - g C^A{}_{BC}V_\mu{}^B\ghc^C.
+\end{aligned}
+\end{equation}
+In matrix notation with $V_\mu := V_\mu{}^A T_A$ and an adjoint field $X := X^A T_A$, these read $\nabla_\mu X = \partial_\mu X + g[V_\mu, X]$ and $f_{\mu\nu} = \partial_\mu V_\nu - \partial_\nu V_\mu + g[V_\mu, V_\nu]$. The gauge-covariant derivative $\nabla_\mu$ is distinct from the flat scalar Laplacian $-\nabla^2 := -\delta^{\mu\nu}\partial_\mu\partial_\nu$, which carries no gauge field.
+
+\subsection{Weyl spinors and Clifford algebra}\label{app:conv-weyl}
+
+Under $\Spin(4) \cong \SU(2)_+ \times \SU(2)_-$, chiral Weyl spinors $S_+ \cong \C^2$ carry indices $a, b \in \{+,-\}$ and antichiral Weyl spinors $S_- \cong \C^2$ carry $\dot{a}, \dot{b} \in \{\dot{+},\dot{-}\}$. The skew forms are $\varepsilon^{+-} = -\varepsilon^{-+} = +1 = -\varepsilon_{+-} = \varepsilon_{-+}$ and $\varepsilon^{\dot{+}\dot{-}} = -\varepsilon^{\dot{-}\dot{+}} = +1 = -\varepsilon_{\dot{+}\dot{-}} = \varepsilon_{\dot{-}\dot{+}}$. Indices move by $\psi^a = \varepsilon^{ab}\psi_b$, $\psi_b = \varepsilon_{bc}\psi^c$, $\bar{\psi}^{\dot{a}} = \varepsilon^{\dot{a}\dot{b}}\bar{\psi}_{\dot{b}}$ and $\bar{\psi}_{\dot{b}} = \varepsilon_{\dot{b}\dot{c}}\bar{\psi}^{\dot{c}}$. Undotted contractions pair an upper index with a lower one ($\xi^a\psi_a{}^I$, $\lambda^{aA}\psi_a{}^I$); dotted contractions pair a lower index with an upper one ($\bar{\psi}_{\dot{a}J}\bar{\lambda}^{\dot{a}A}$). With the Pauli matrices $\sigma_1, \sigma_2, \sigma_3$ and the Wick rotation $x^0_L = \ii x^0$, the intertwiners
+\begin{equation*}
+(\sigma^\mu)_{a\dot{b}} := (-\ii\mathbf{1}_2, \sigma_1, \sigma_2, \sigma_3)_{a\dot{b}},\qquad
+(\bar{\sigma}^\mu)^{\dot{a}b} := \varepsilon^{\dot{a}\dot{c}}\varepsilon^{bd}(\sigma^\mu)_{d\dot{c}} = (-\ii\mathbf{1}_2, -\sigma_1, -\sigma_2, -\sigma_3)^{\dot{a}b}
+\end{equation*}
+satisfy the Clifford relation and define the two chiral Lorentz generators:
+\begin{equation}\label{eq:clifford-plus}
+\begin{gathered}
+(\sigma^\mu)_{a\dot{c}}(\bar{\sigma}^\nu)^{\dot{c}b} + (\sigma^\nu)_{a\dot{c}}(\bar{\sigma}^\mu)^{\dot{c}b} = -2\delta^{\mu\nu}\delta_a{}^b,\\
+(\sigma^{\mu\nu})_a{}^b := \tfrac{1}{4}\big((\sigma^\mu)_{a\dot{c}}(\bar{\sigma}^\nu)^{\dot{c}b} - (\sigma^\nu)_{a\dot{c}}(\bar{\sigma}^\mu)^{\dot{c}b}\big) \in \mathfrak{su}(2)_+,\\
+(\bar{\sigma}^{\mu\nu})^{\dot{a}}{}_{\dot{b}} := \tfrac{1}{4}\big((\bar{\sigma}^\mu)^{\dot{a}c}(\sigma^\nu)_{c\dot{b}} - (\bar{\sigma}^\nu)^{\dot{a}c}(\sigma^\mu)_{c\dot{b}}\big) \in \mathfrak{su}(2)_-.
+\end{gathered}
+\end{equation}
+The explicit matrices also satisfy, entry by entry, the completeness relation and its index-lowered Fierz form
+\begin{equation}\label{eq:app-fierz}
+(\sigma^\mu)_{a\dot{a}}(\bar{\sigma}_\mu)^{\dot{b}b} = -2\delta_a{}^b\delta_{\dot{a}}{}^{\dot{b}},\qquad
+(\sigma^\mu)_{a\dot{a}}(\sigma_\mu)_{b\dot{b}} = -2\varepsilon_{ab}\varepsilon_{\dot{a}\dot{b}}.
+\end{equation}
+The second relation follows from the first by $(\bar{\sigma}_\mu)^{\dot{b}b} = \varepsilon^{\dot{b}\dot{c}}\varepsilon^{bd}(\sigma_\mu)_{d\dot{c}}$ together with $\varepsilon_{ad}\varepsilon^{bd} = -\delta_a{}^b$ and $\varepsilon_{\dot{a}\dot{c}}\varepsilon^{\dot{b}\dot{c}} = -\delta_{\dot{a}}{}^{\dot{b}}$. At $a = b = +$ it gives the null relation $(\sigma^\mu)_{+\dot{a}}(\sigma_\mu)_{+\dot{b}} = 0$, used repeatedly for the gauge-field components $V_{+\dot{a}}$.
+
+\subsection{Weinberg--Srednicki four-component spinors and the super-Poincar\'e algebra}\label{app:conv-ws}
+
+Section~\ref{sec:symmetry} uses Weinberg--Srednicki four-component Majorana notation with indices $\alpha, \beta \in \{1,2,3,4\}$. Column spinors carry a lower index, $\lambda_\alpha{}^A := (\lambda_a{}^A, \bar{\lambda}^{\dot{a}A})_\alpha$ and $\xi_\alpha := (\xi_a, \bar{\xi}^{\dot{a}})_\alpha$. The charge-conjugation tensors are $C^{\alpha\beta} := \diag(\varepsilon^{ab}, \varepsilon_{\dot{a}\dot{b}})^{\alpha\beta}$ and $C_{\alpha\beta} := -C^{\alpha\beta} = \diag(\varepsilon_{ab}, \varepsilon^{\dot{a}\dot{b}})_{\alpha\beta}$, with $C^{\alpha\rho}C_{\rho\beta} = \delta^\alpha{}_\beta$. Majorana row spinors carry an upper index, $\bar{\lambda}^{\alpha A} := \lambda_\beta{}^A C^{\beta\alpha}$ and $\bar{\xi}^\alpha := \xi_\beta C^{\beta\alpha}$; every spinor bilinear is written with explicit indices and no transpose. The gamma matrices and the chirality matrix are
+\begin{equation*}
+(\gamma^\mu)_\alpha{}^\beta := \begin{pmatrix}0 & \ii(\sigma^\mu)_{a\dot{b}} \\ \ii(\bar{\sigma}^\mu)^{\dot{a}b} & 0\end{pmatrix}_\alpha{}^\beta,\qquad
+(\gamma_5)_\alpha{}^\beta := \diag(\mathbf{1}_2, -\mathbf{1}_2)_\alpha{}^\beta,
+\end{equation*}
+with $(\gamma^\mu)_\alpha{}^\rho(\gamma^\nu)_\rho{}^\beta + (\gamma^\nu)_\alpha{}^\rho(\gamma^\mu)_\rho{}^\beta = 2g^{\mu\nu}\delta_\alpha{}^\beta$, symmetric $C^{\alpha\rho}(\gamma^\mu)_\rho{}^\beta$, and $(\Sigma^{\mu\nu})_\alpha{}^\beta := \frac{1}{4}[(\gamma^\mu)_\alpha{}^\rho(\gamma^\nu)_\rho{}^\beta - (\gamma^\nu)_\alpha{}^\rho(\gamma^\mu)_\rho{}^\beta]$. The gaugino kinetic terms of the two notations agree up to a total derivative, $\frac{1}{2}\kappa_{AB}\bar{\lambda}^{\alpha A}(\gamma^\mu)_\alpha{}^\beta(\nabla_\mu\lambda_\beta)^B = -\ii\kappa_{AB}\bar{\lambda}_{\dot{a}}{}^A(\bar{\sigma}^\mu)^{\dot{a}b}(\nabla_\mu\lambda_b)^B$.
+
+The $\mathcal{N}=1$ super-Poincar\'e algebra has $\{Q_a, Q_b\} = \{\bar{Q}_{\dot{a}}, \bar{Q}_{\dot{b}}\} = 0$ and $\{Q_a, \bar{Q}_{\dot{b}}\} = 2(\sigma^\mu)_{a\dot{b}}P_\mu$. Up to $\SU(2)_+ \times \C^\times_R$, every nonzero chiral spinor is equivalent to $\xi_0{}^a := \delta^a{}_- = (0,1)$, whose lowered components are $\xi_{0,+} = -1$ and $\xi_{0,-} = 0$. It selects the twisting supercharge $Q_- := \xi_0{}^a Q_a$ with $Q_-^2 = 0$, $J_L = -\frac{1}{2}$ and $R = -1$, whose stabilizer is $\mathrm{U}(2)_{\mathrm{tw}} = \SU(2)_- \times \mathrm{U}(1)_{\mathrm{tw}}$.
+
+\subsection{Bispinor coordinates on \texorpdfstring{$\RR^4 \cong \C^2$}{R\^4 = C\^2} and self-dual curvature}\label{app:conv-bispinor}
+
+Contracting $x^\mu$ and $\partial_\mu$ with the intertwiners defines the bispinor coordinates $x^{a\dot{a}} := x^\mu(\bar{\sigma}_\mu)^{\dot{a}a}$, with holomorphic coordinates $z^{\dot{a}} := x^{+\dot{a}}$ and antiholomorphic coordinates $\bar{z}^{\dot{a}} := x^{-\dot{a}}$, and the derivatives $\partial_{a\dot{a}} := (\sigma^\mu)_{a\dot{a}}\partial_\mu = -2\frac{\partial}{\partial x^{a\dot{a}}}$:
+\begin{equation}\label{eq:z-coords}
+\begin{aligned}
+x^{+\dot{+}} &= -(x^3 + \ii x^0), & x^{+\dot{-}} &= -(x^1 + \ii x^2), &
+x^{-\dot{+}} &= -(x^1 - \ii x^2), & x^{-\dot{-}} &= x^3 - \ii x^0,\\
+\partial_{+\dot{+}} &= \partial_3 - \ii\partial_0, & \partial_{+\dot{-}} &= \partial_1 - \ii\partial_2, &
+\partial_{-\dot{+}} &= \partial_1 + \ii\partial_2, & \partial_{-\dot{-}} &= -\partial_3 - \ii\partial_0.
+\end{aligned}
+\end{equation}
+These coordinates give $|x|^2 = x^-{}_{\dot{a}}x^{+\dot{a}}$, the holomorphic $(2,0)$-form $\Omega := 2\,\dd x^{+\dot{+}}\wedge\dd x^{+\dot{-}}$, and the Dolbeault operator $\dbar := \dd x^{-\dot{a}}\frac{\partial}{\partial x^{-\dot{a}}} = \frac{1}{2}\dd x^-_{\dot{a}}\partial_-{}^{\dot{a}}$ with $\dd x^-_{\dot{a}} := \varepsilon_{\dot{a}\dot{b}}\dd x^{-\dot{b}}$. On a plane wave $\ee^{\ii q_\mu x^\mu}$ the derivatives $(\partial_{+\dot{+}},\partial_{+\dot{-}}; \partial_{-\dot{+}},\partial_{-\dot{-}})$ act by $(k_{+\dot{+}}, k_{+\dot{-}}; k_{-\dot{+}}, k_{-\dot{-}}) = (q_0+\ii q_3, \ii q_1+q_2; \ii q_1-q_2, q_0-\ii q_3)$, that is, by $k_{a\dot{a}} = \ii(\sigma^\mu)_{a\dot{a}}q_\mu$.
+
+The gauge field has bispinor components $V_{a\dot{a}}{}^A := (\sigma^\mu)_{a\dot{a}}V_\mu{}^A$ and canonically dual bispinor antifields $V^{\ddagger a\dot{a}}{}_A := -\frac{1}{2}(\bar{\sigma}_\mu)^{\dot{a}a}V^{\mu\ddagger}{}_A$, so that $\{V^{\ddagger a\dot{a}}{}_A(x), V_{b\dot{b}}{}^B(y)\} = \delta_A{}^B\delta^a{}_b\delta^{\dot{a}}{}_{\dot{b}}\delta^{(4)}(x-y)$ and, by~\eqref{eq:app-fierz}, $V_{a\dot{a}}{}^A V^{\ddagger a\dot{a}}{}_B = V_\mu{}^A V^{\mu\ddagger}{}_B$. The bispinor covariant derivative is $\nabla_{a\dot{a}} := \partial_{a\dot{a}} + \ii g[V_{a\dot{a}}, -]$ for Hermitian $t_A$, equivalently $\partial_{a\dot{a}} + g[V_{a\dot{a}}, -]$ for anti-Hermitian $T_A$. The self-dual, anti-self-dual and mixed curvature components are
+\begin{equation}\label{eq:app-selfdual}
+\begin{aligned}
+f_{++}{}^A &:= -(\sigma^{\mu\nu})_+{}^- f_{\mu\nu}{}^A = \partial_{+\dot{a}}V_+{}^{\dot{a}A} - \tfrac{g}{2}C^A{}_{BC}V_{+\dot{a}}{}^B V_+{}^{\dot{a}C},\\
+f_{--}{}^A &:= +(\sigma^{\mu\nu})_-{}^+ f_{\mu\nu}{}^A = \partial_{-\dot{a}}V_-{}^{\dot{a}A} - \tfrac{g}{2}C^A{}_{BC}V_{-\dot{a}}{}^B V_-{}^{\dot{a}C},\\
+f_{+-}{}^A &:= +(\sigma^{\mu\nu})_+{}^+ f_{\mu\nu}{}^A = \tfrac{1}{2}\big(\partial_{+\dot{a}}V_-{}^{\dot{a}A} + \partial_{-\dot{a}}V_+{}^{\dot{a}A} - g C^A{}_{BC}V_{+\dot{a}}{}^B V_-{}^{\dot{a}C}\big),
+\end{aligned}
+\end{equation}
+and they assemble the Yang--Mills density as $\frac{1}{4}\kappa_{AB}f_{\mu\nu}{}^A f^{\mu\nu B} = \kappa_{AB}(\frac{1}{2}f_{++}{}^A f_{--}{}^B - \frac{1}{2}f_{+-}{}^A f_{+-}{}^B) + \frac{1}{8}\kappa_{AB}\varepsilon^{\mu\nu\rho\sigma}f_{\mu\nu}{}^A f_{\rho\sigma}{}^B$. In matrix notation the quadratic part of the self-dual curvature is $\frac{g}{2}[V_{+\dot{a}}, V_+{}^{\dot{a}}]$, built solely from the components $V_{+\dot{a}}$.
+
+The body uses three consequences of these definitions: the bispinor form of the Laplacian, the normalization of the volume form, and the way the twisting supercharge solders the gauge field to the gaugino. The following proposition records them.
+
+\begin{proposition}[Bispinor Laplacian, volume form, and gaugino--ghost soldering~{\cite[Table~8, Eq.~(3.15)]{LLC}}]\label{prop:spinor-soldering}\leavevmode
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item $\partial_{a\dot{a}}(x^{b\dot{b}}) = -2\delta_a{}^b\delta_{\dot{a}}{}^{\dot{b}}$, the flat scalar Laplacian is $-\nabla^2 := -\delta^{\mu\nu}\partial_\mu\partial_\nu = \partial_{+\dot{a}}\partial_-{}^{\dot{a}}$, and $\Omega\wedge\dd x^{-\dot{+}}\wedge\dd x^{-\dot{-}} = -8\,\dd^4x$ with $\dd^4x := \dd x^0\wedge\dd x^1\wedge\dd x^2\wedge\dd x^3$.
+  \item Under $s_{\mathrm{BRST}}V_\mu{}^A = (\nabla_\mu\ghc)^A$ and $Q_\xi V_\mu{}^A = -\xi^b(\sigma_\mu)_{b\dot{c}}\bar{\lambda}^{\dot{c}A}$, the specialization $\xi_0{}^b = \delta^b{}_-$ gives $(s_{\mathrm{BRST}}+Q_-)V_{+\dot{a}}{}^A = (\nabla_{+\dot{a}}\ghc)^A - 2\bar{\lambda}_{\dot{a}}{}^A$ and $Q_- V_{-\dot{a}}{}^A = 0$, as in~\eqref{eq:Vplus-soldering}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Contracting $\partial_{a\dot{a}} = (\sigma^\mu)_{a\dot{a}}\partial_\mu$ with $x^{b\dot{b}} = x^\nu(\bar{\sigma}_\nu)^{\dot{b}b}$ gives $(\sigma^\mu)_{a\dot{a}}(\bar{\sigma}_\mu)^{\dot{b}b} = -2\delta_a{}^b\delta_{\dot{a}}{}^{\dot{b}}$ by~\eqref{eq:app-fierz}. Raising the dotted index, $\partial_-{}^{\dot{+}} = \partial_{-\dot{-}}$ and $\partial_-{}^{\dot{-}} = -\partial_{-\dot{+}}$, so~\eqref{eq:z-coords} gives
+\begin{equation*}
+\partial_{+\dot{a}}\partial_-{}^{\dot{a}} = (\partial_3 - \ii\partial_0)(-\partial_3 - \ii\partial_0) - (\partial_1 - \ii\partial_2)(\partial_1 + \ii\partial_2) = -\partial_0^2 - \partial_1^2 - \partial_2^2 - \partial_3^2 = -\nabla^2.
+\end{equation*}
+For the volume form, the pairwise products of the coordinate differentials~\eqref{eq:z-coords} are $\dd x^{+\dot{+}}\wedge\dd x^{-\dot{-}} = -2\ii\,\dd x^0\wedge\dd x^3$ and $\dd x^{+\dot{-}}\wedge\dd x^{-\dot{+}} = -2\ii\,\dd x^1\wedge\dd x^2$. Moving $\dd x^{-\dot{-}}$ past two one-forms costs no sign, hence
+\begin{equation*}
+\Omega\wedge\dd x^{-\dot{+}}\wedge\dd x^{-\dot{-}} = 2\big(\dd x^{+\dot{+}}\wedge\dd x^{-\dot{-}}\big)\wedge\big(\dd x^{+\dot{-}}\wedge\dd x^{-\dot{+}}\big) = 2(-2\ii)^2\,\dd x^0\wedge\dd x^3\wedge\dd x^1\wedge\dd x^2 = -8\,\dd^4x.
+\end{equation*}
+(2) Contracting $Q_\xi V_\mu{}^A$ with $(\sigma^\mu)_{a\dot{a}}$ and using the Fierz relation~\eqref{eq:app-fierz},
+\begin{equation*}
+Q_\xi V_{a\dot{a}}{}^A = -(\sigma^\mu)_{a\dot{a}}(\sigma_\mu)_{b\dot{c}}\,\xi^b\bar{\lambda}^{\dot{c}A} = 2\,\varepsilon_{ab}\xi^b\,\varepsilon_{\dot{a}\dot{c}}\bar{\lambda}^{\dot{c}A} = 2\,\xi_a\bar{\lambda}_{\dot{a}}{}^A.
+\end{equation*}
+At $\xi_{0,+} = -1$ and $\xi_{0,-} = 0$ this is $Q_- V_{+\dot{a}}{}^A = -2\bar{\lambda}_{\dot{a}}{}^A$ and $Q_- V_{-\dot{a}}{}^A = 0$; adding $s_{\mathrm{BRST}}V_{+\dot{a}}{}^A = (\sigma^\mu)_{+\dot{a}}(\nabla_\mu\ghc)^A = (\nabla_{+\dot{a}}\ghc)^A$ gives~\eqref{eq:Vplus-soldering}.
+\end{proof}
+
+\subsection{\texorpdfstring{$\mathcal{N}=1$}{N=1} superspace, superfields, and half-superspace Berezin integration}\label{app:conv-superspace}
+
+Flat $\mathcal{N}=1$ superspace $\RR^{4|4}$ has coordinates $(x^\mu, \theta^a, \bar{\theta}^{\dot{a}})$. The Berezin integrals are normalized by $\int\dd^2\theta\,(\theta^a\theta_a) = 1$ and $\int\dd^2\bar{\theta}\,(\bar{\theta}_{\dot{a}}\bar{\theta}^{\dot{a}}) = 1$, with $\theta^a\theta_a = -2\theta^+\theta^-$, $\bar{\theta}_{\dot{a}}\bar{\theta}^{\dot{a}} = +2\bar{\theta}^{\dot{+}}\bar{\theta}^{\dot{-}}$, and $\int\dd^4\theta := -\int\dd^2\theta\,\dd^2\bar{\theta}$. The half-chiral Berezin integral is $\int\dd\theta^+\,F := \frac{1}{2}\frac{\partial F}{\partial\theta^+}\big|_{\theta^a=0}$, and $\int\dd\theta^+\,\dd^2\bar{\theta} := -\int\dd^2\bar{\theta}\int\dd\theta^+$. Supercovariant derivatives and supersymmetry generators act on superfields by
+\begin{equation}\label{eq:app-superspace-derivs}
+\begin{aligned}
+D_a &:= \frac{\partial}{\partial\theta^a} + \ii(\sigma^\mu)_{a\dot{b}}\bar{\theta}^{\dot{b}}\partial_\mu,&\;
+\bar{D}_{\dot{a}} &:= -\frac{\partial}{\partial\bar{\theta}^{\dot{a}}} - \ii\theta^b(\sigma^\mu)_{b\dot{a}}\partial_\mu,&\;
+\{D_a, \bar{D}_{\dot{b}}\} &= -2\ii\partial_{a\dot{b}},\\
+Q_a &:= \frac{\partial}{\partial\theta^a} - \ii(\sigma^\mu)_{a\dot{b}}\bar{\theta}^{\dot{b}}\partial_\mu,&\;
+\bar{Q}_{\dot{a}} &:= -\frac{\partial}{\partial\bar{\theta}^{\dot{a}}} + \ii\theta^b(\sigma^\mu)_{b\dot{a}}\partial_\mu,&\;
+\{Q_a, \bar{Q}_{\dot{b}}\} &= +2\ii\partial_{a\dot{b}}.
+\end{aligned}
+\end{equation}
+
+The chiral coordinates $y^\mu := x^\mu + \ii\theta^a(\sigma^\mu)_{a\dot{b}}\bar{\theta}^{\dot{b}}$ obey $\bar{D}_{\dot{a}}y^\mu = 0$, and the antichiral coordinates $\bar{y}^\mu := x^\mu - \ii\theta^a(\sigma^\mu)_{a\dot{b}}\bar{\theta}^{\dot{b}}$ obey $D_a\bar{y}^\mu = 0$. The chiral and antichiral matter superfields $\Phi^I$ ($\bar{D}_{\dot{a}}\Phi^I = 0$) and $\bar{\Phi}_I$ ($D_a\bar{\Phi}_I = 0$), the Wess--Zumino-gauge vector superfield $V = V^A t_A$ with Weinberg connection matrix $\Gamma = \ee^{-2gV}$~\cite[Eq.~(27.1.10)]{Weinberg}, and the chiral gaugino superfield $\mathcal{W}_a := -\frac{1}{8g}\bar{D}^2(\ee^{2gV}D_a\ee^{-2gV}) = \mathcal{W}_a{}^A t_A$ expand as
+\begin{equation}\label{eq:app-superfields}
+\begin{aligned}
+\Phi^I(y,\theta) &= \phi^I(y) - \ii\sqrt{2}\,\theta^a\psi_a{}^I(y) - (\theta^a\theta_a)F^I(y),\\
+\bar{\Phi}_I(\bar{y},\bar{\theta}) &= \bar{\phi}_I(\bar{y}) - \ii\sqrt{2}\,\bar{\theta}_{\dot{a}}\bar{\psi}^{\dot{a}}{}_I(\bar{y}) - (\bar{\theta}_{\dot{a}}\bar{\theta}^{\dot{a}})\bar{F}_I(\bar{y}),\\
+V_{\mathrm{WZ}}^A(x,\theta,\bar{\theta}) &= \big(\theta^a(\sigma^\mu)_{a\dot{b}}\bar{\theta}^{\dot{b}}\big)V_\mu{}^A - (\bar{\theta}_{\dot{b}}\bar{\theta}^{\dot{b}})(\theta^a\lambda_a{}^A) + (\theta^a\theta_a)(\bar{\theta}_{\dot{b}}\bar{\lambda}^{\dot{b}A}) - \tfrac{1}{2}(\theta^a\theta_a)(\bar{\theta}_{\dot{b}}\bar{\theta}^{\dot{b}})D^A,\\
+\mathcal{W}_a{}^A(y,\theta) &= \lambda_a{}^A(y) + \theta^b\big(-\varepsilon_{ba}D^A + \ii f_{ba}{}^A\big)(y) + (\theta^c\theta_c)\,\ii(\nabla_{a\dot{b}}\bar{\lambda}^{\dot{b}})^A(y),
+\end{aligned}
+\end{equation}
+where $f_{ba}{}^A = f_{ab}{}^A$ has the components $(f_{++}{}^A, f_{+-}{}^A, f_{--}{}^A)$ of~\eqref{eq:app-selfdual}. Direct Berezin integration of these expansions reproduces $\mathcal{L}_{\mathrm{vec}} + \mathcal{L}_{\mathrm{mat}} + \mathcal{L}_{\mathrm{pot}}$ of~\eqref{eq:L-vec}--\eqref{eq:L-pot} through~\eqref{eq:Sphys-superspace}.
+
+The half-superspace integral converts a chiral or full superspace integral into a $Q_-$-variation. On superfields, $Q_- := \xi_0{}^a Q_a = \frac{\partial}{\partial\theta^-} - \ii\bar{\theta}^{\dot{b}}\partial_{-\dot{b}}$. For any superfield $M$ with component $M \supset \theta^+\theta^- m$, the normalizations above give $\int\dd^2\theta\,M = -\frac{1}{2}m$ and $\int\dd\theta^+\frac{\partial M}{\partial\theta^-} = \frac{1}{2}\frac{\partial}{\partial\theta^+}(-\theta^+ m) = -\frac{1}{2}m$, while the term $-\ii\bar{\theta}^{\dot{b}}\partial_{-\dot{b}}M$ integrates to a total $x$-derivative. Since $Q_-$ anticommutes with $\frac{\partial}{\partial\theta^+}$, and $\int\dd^2\bar{\theta}$ commutes with $Q_-$ up to total derivatives,
+\begin{equation}\label{eq:app-half-superspace}
+Q_-\!\int_{\RR^4}\!\dd^4x\int\dd\theta^+\,M = -\int_{\RR^4}\!\dd^4x\int\dd^2\theta\,M,\qquad
+Q_-\!\int_{\RR^4}\!\dd^4x\int\dd\theta^+\dd^2\bar{\theta}\,M = -\int_{\RR^4}\!\dd^4x\int\dd^4\theta\,M.
+\end{equation}
+Applied to the chiral and full superspace terms of~\eqref{eq:Sphys-superspace}, these identities give the half-superspace form~\eqref{eq:Psi-tw-superspace} of the twisting fermion $\Psi_{\mathrm{tw}}$; the antichiral integral $\int\dd^2\bar{\theta}\,\Wb(\bar{\Phi})$ carries no $\theta$-integral and remains outside $Q_-\Psi_{\mathrm{tw}}$.
+
+\subsection{Canonical dimensions, gradings, BV coordinates, and functional spaces}\label{app:conv-ledger}
+
+The BV space $\sE$ of the $\mathcal{N}=1$ gauge theory has $24\,d_\fg$ vector and ghost coordinates and $16\dim\cR$ matter coordinates. Each field $\varphi^\Lambda$ has a paired antifield $\varphi^\ddagger_\Lambda$ of opposite parity, $|\varphi^\ddagger_\Lambda| \equiv |\varphi^\Lambda| + 1 \pmod 2$, whose gradings follow from those of the field~\cite[Table~1]{MPW}:
+\begin{equation}\label{eq:app-antifield-gradings}
+\mathrm{gh}(\varphi^\ddagger_\Lambda) = -1 - \mathrm{gh}(\varphi^\Lambda),\qquad
+R(\varphi^\ddagger_\Lambda) = -R(\varphi^\Lambda),\qquad
+\Delta_{\mathrm{can}}(\varphi^\ddagger_\Lambda) = 4 - \Delta_{\mathrm{can}}(\varphi^\Lambda).
+\end{equation}
+The twisted degree $\mathrm{tdeg} := \mathrm{gh} - R$ and the weight $\mathrm{wt} := \Delta_{\mathrm{can}} + \frac{1}{2}R + \mathrm{tdeg}$ of Definition~\ref{def:n1-bv-action} follow. Table~\ref{tab:app-gradings} lists them for the fields, and~\eqref{eq:app-antifield-gradings} gives $\mathrm{tdeg}(\varphi^\ddagger_\Lambda) = -1 - \mathrm{tdeg}(\varphi^\Lambda)$ and $\mathrm{wt}(\varphi^\ddagger_\Lambda) = 3 - \mathrm{wt}(\varphi^\Lambda)$. The twisting supercharge has $R(Q_-) = -1$, so the rigid spinor $\xi^-$ has $(\Delta_{\mathrm{can}}, R, \mathrm{tdeg}) = (-\frac{1}{2}, 1, 0)$ and weight $0$.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5.5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lccccccccccccc@{}}
+\toprule
+ & $V_\mu$ & $\lambda_a$ & $\bar{\lambda}_{\dot{a}}$ & $D$ & $\ghc$ & $\ghc'$ & $B'$ & $\phi$ & $\psi_a$ & $F$ & $\bar{\phi}$ & $\bar{\psi}_{\dot{a}}$ & $\bar{F}$ \\
+\midrule
+$\Delta_{\mathrm{can}}$ & $1$ & $\frac{3}{2}$ & $\frac{3}{2}$ & $2$ & $0$ & $2$ & $2$ & $1$ & $\frac{3}{2}$ & $2$ & $1$ & $\frac{3}{2}$ & $2$ \\
+$\mathrm{gh}$ & $0$ & $0$ & $0$ & $0$ & $1$ & $-1$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+$R$ & $0$ & $1$ & $-1$ & $0$ & $0$ & $0$ & $0$ & $r$ & $r-1$ & $r-2$ & $-r$ & $1-r$ & $2-r$ \\
+$\mathrm{tdeg}$ & $0$ & $-1$ & $1$ & $0$ & $1$ & $-1$ & $0$ & $-r$ & $1-r$ & $2-r$ & $r$ & $r-1$ & $r-2$ \\
+$\mathrm{wt}$ & $1$ & $1$ & $2$ & $2$ & $1$ & $1$ & $2$ & $1-\frac{r}{2}$ & $2-\frac{r}{2}$ & $3-\frac{r}{2}$ & $1+\frac{r}{2}$ & $1+\frac{r}{2}$ & $1+\frac{r}{2}$ \\
+\bottomrule
+\end{tabular}
+\caption{Canonical dimension, ghost number, $R$-charge, twisted degree $\mathrm{tdeg} = \mathrm{gh} - R$ and weight $\mathrm{wt} = \Delta_{\mathrm{can}} + \frac{1}{2}R + \mathrm{tdeg}$ of the fields of the $\mathcal{N}=1$ gauge theory; $r = r_I$ is the $R$-charge of the chiral multiplet. The three components $(\bar{\phi}, \bar{\psi}_{\dot{a}}, \bar{F})$ of the holomorphic superfield $\gamma$ share the weight $1 + \frac{r}{2}$ and step down in $\mathrm{tdeg}$ by one unit per form degree; so do $(\ghc, V_{-\dot{a}}, \lambda_-)$ of $\ghc$, with weight $1$.}
+\label{tab:app-gradings}
+\end{table}
+
+The canonical dimensions in Table~\ref{tab:app-gradings} bound the superficial degree of divergence of every graph, as in~\eqref{eq:physical-power-counting}. The weights are constant along each Dolbeault superfield of~\eqref{eq:dolbeault-assembly}, which is the property used in the enumeration of Appendix~\ref{app:def}.
+
+The functional spaces are those of Section~\ref{sec:foundations}. Writing $\mathcal{E}$ for the smooth sections of the total BV graded vector bundle $E \to \RR^4$, the space $\sO(\sE) := \bigoplus_{\substack{m \ge 0\\\mathrm{arities}}}\Hom_{\mathrm{cont}}(\mathcal{E}^{\hat{\otimes}m}, \C)$ consists of graded-symmetric distributional polynomial functionals of compact support. The local functionals $\Oloc(\sE) \subset \sO(\sE)$ are the single spacetime integrals $F(\varphi,\varphi^\ddagger) = \int_{\RR^4}\dd^4x\,\chi(x)\,\mathcal{L}_F(j^\infty_x(\varphi,\varphi^\ddagger))$ of finite-order jet polynomials, taken modulo total divergences $\partial_\mu\mathcal{J}^\mu$.

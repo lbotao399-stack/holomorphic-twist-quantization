@@ -1,0 +1,186 @@
+\section{Admissible weight enumeration and the deformation cohomology}\label{app:def}
+
+Theorem~\ref{thm:def} identifies the admissible cohomology of the holomorphic theory in degrees $-1$ and $0$. Its second item, proved in Section~\ref{sec:all-loop}, uses this identification to match every physical quantization with the counterterm-free holomorphic quantization at a coupling $\Wb(\hbar)$. This appendix proves the first item,~\eqref{eq:def-cohom}. The proof has two parts. A weight count (Lemma~\ref{lem:enum}) leaves a short list of field contents in degrees $k \le 0$. A three-step computation then evaluates the cohomology on that list, filtering by the number of fields.
+
+We use the admissible local complex $\Oloc^{\mathrm{adm},k}(\Ehol)$ of Section~\ref{subsec:main-equiv}: translation-, $G$- and $\mathrm{U}(2)_{\mathrm{tw}}$-invariant local functionals of twisted degree $\mathrm{tdeg} = \mathrm{gh} - R = k$ and density weight $4 + k$. Its elements are written with the Dolbeault superfields $(\ghc^A, \ghb_A, \gamma_I, \beta^I)$ of~\eqref{eq:dolbeault-assembly}, and $[X]_q$ denotes the $(0,q)$-form part of a superfield $X$. The differential and its three parts are
+\begin{equation}\label{eq:app-shol-split}
+\begin{aligned}
+\shol &= \{S_{\mathrm{hol}}, -\} = \dbar + s_{\mathrm{gauge}} + s_{\Wb},\qquad
+S_{\mathrm{hol}} = \int_{\C^2}\Omega\wedge\big[\ghb_A\dbar\ghc^A + (\dbar\gamma_I)\beta^I\big]_{(0,2)} + \Ihol,\\
+s_{\mathrm{gauge}} &= \Big\{\int_{\C^2}\Omega\wedge\Big[\tfrac{g}{2}C^A{}_{BC}\ghb_A\ghc^B\ghc^C + \ii g\,\ghc^A(t_A)^J{}_I\gamma_J\beta^I\Big]_{(0,2)},\; -\Big\},\qquad
+s_{\Wb} = \Big\{-\int_{\C^2}\Omega\wedge\big[\Wb(\gamma)\big]_{(0,2)},\; -\Big\},
+\end{aligned}
+\end{equation}
+with $\Ihol$ of~\eqref{eq:sum-Ihol}. The free part $\dbar$ acts on each superfield by the Dolbeault operator. Throughout, $\ff = \End_\fg(\cR)^R$ is the flavour algebra of Theorem~\ref{thm:def}, unrelated to the gauge letter $\ff^A$ of~\eqref{eq:bmhv-letters}.
+
+\subsection{Weights of the holomorphic letters and the balance equation}\label{app:def-weights}
+
+Each Dolbeault superfield has a constant total degree. Passing from a $(0,0)$-form component to its $(0,1)$-form partner lowers the component twisted degree by one and keeps the weight $\mathrm{wt} = \Delta_{\mathrm{can}} + \frac{1}{2}R + \mathrm{tdeg}$ (Table~\ref{tab:app-gradings}); for instance $\ghc^{(0)A}$, $V_-{}^{A\dot{a}}$ and $\lambda_-{}^A$ have $(\mathrm{tdeg}, \mathrm{wt}) = (1,1), (0,1), (-1,1)$. It therefore suffices to record $\mathrm{tdeg}$, $\mathrm{wt}$ and their difference $\nu := \mathrm{wt} - \mathrm{tdeg}$ on the lowest component of each superfield:
+\begin{equation}\label{eq:app-weights}
+\begin{aligned}
+\ghc^{(0)A} &: (1,\,1,\,0), &\qquad
+\ghb^{(0)}_A &: (0,\,2,\,2),\\
+\gamma^{(0)}_I = \bar{\phi}_I &: \big(r_I,\,1+\tfrac{1}{2}r_I,\,1-\tfrac{1}{2}r_I\big), &\qquad
+\beta^{(0)I} &: \big(1-r_I,\,2-\tfrac{1}{2}r_I,\,1+\tfrac{1}{2}r_I\big).
+\end{aligned}
+\end{equation}
+
+Consider one component monomial of an admissible functional $F = \int_{\C^2}\Omega\wedge[\mathcal{P}]_{(0,2)}$ of degree $k$. Its content is recorded by the numbers
+\begin{equation*}
+(p_\ghc,\, p_\ghb,\, p_\gamma,\, p_\beta)\ \text{factors of}\ (\ghc, \ghb, \gamma, \beta),\qquad
+d_+\ \text{derivatives}\ \partial_{+\dot{a}},\qquad
+d_{\dbar}\ \text{explicit operators}\ \dbar.
+\end{equation*}
+Each explicit $\dbar$ supplies one of the two antiholomorphic form degrees and raises the weight by one. The remaining $2 - d_{\dbar}$ form degrees sit on form components of the factors, each lowering $\mathrm{tdeg}$ by one. Each $\partial_{+\dot{a}}$ raises the weight by one. With $\mathrm{tdeg}_{\mathrm{sum}}$, $\mathrm{wt}_{\mathrm{sum}}$ and $\nu_{\mathrm{sum}}$ the sums of~\eqref{eq:app-weights} over the factors, the degree and the weight of $F$ impose
+\begin{equation}\label{eq:app-master-balance}
+\mathrm{tdeg}_{\mathrm{sum}} - (2 - d_{\dbar}) = k,\qquad
+\mathrm{wt}_{\mathrm{sum}} + d_+ + d_{\dbar} = 4 + k\qquad\implies\qquad
+\nu_{\mathrm{sum}} + d_+ = 2,
+\end{equation}
+the implication being the difference of the two equalities, where
+\begin{equation}\label{eq:app-nu-sum}
+\nu_{\mathrm{sum}} = 2\,p_\ghb + \sum_{\substack{a\in\{1,\dots,p_\gamma\}\\\gamma\text{-factors}}}\big(1 - \tfrac{1}{2}r_{I_a}\big) + \sum_{\substack{b\in\{1,\dots,p_\beta\}\\\beta\text{-factors}}}\big(1 + \tfrac{1}{2}r_{J_b}\big),\qquad
+k = \mathrm{tdeg}_{\mathrm{sum}} - 2 + d_{\dbar}.
+\end{equation}
+Because $r_I \in (0,2)$, every term of $\nu_{\mathrm{sum}} + d_+$ is non-negative: a $\gamma$-factor contributes a number in $(0,1)$, a $\beta$-factor a number in $(1,2)$, and a $\ghb$-factor exactly $2$. Explicit operators $\dbar$ leave $\nu_{\mathrm{sum}}$ unchanged and raise the degree $k$.
+
+\subsection{Enumeration in non-positive degree}\label{app:def-enum}
+
+The balance~\eqref{eq:app-master-balance} leaves very few field contents in degrees $k \le 0$. The lemma lists them, together with the superfield integrals of each content: the functionals in which all form components of each superfield enter with one common coefficient tensor.
+
+\begin{lemma}[Enumeration of admissible functionals in degrees $k \le 0$]\label{lem:enum}
+Assume $\fg$ is semisimple ($(\fg^*)^\fg = 0$) and $r_I \in (0,2)$ on every irreducible summand of $\cR$. Modulo total derivatives, $\Oloc^{\mathrm{adm},k}(\Ehol) = 0$ for all $k \le -2$, and no holomorphic derivative $\partial_{+\dot{a}}$ occurs in degrees $-1$ and $0$. Moreover:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item every element of $\Oloc^{\mathrm{adm},-1}(\Ehol)$ is a sum of derivative-free bilinears of content $(\ghb, \ghc)$ or $(\gamma_J, \beta^I)$ with $r_J = r_I$, and the superfield integrals of these contents are
+  \begin{equation}\label{eq:app-GM}
+  \mathcal{G}(\mu) := \int_{\C^2}\Omega\wedge\big[\mu^B{}_A\ghb_B\ghc^A\big]_{(0,2)}\quad(\mu \in \End_\fg(\fg)),\qquad
+  \mathcal{M}(m) := -\int_{\C^2}\Omega\wedge\big[m^J{}_I\gamma_J\beta^I\big]_{(0,2)}\quad(m \in \ff);
+  \end{equation}
+  \item every element of $\Oloc^{\mathrm{adm},0}(\Ehol)$ is a sum of monomials of the five contents
+  \begin{equation}\label{eq:app-contents}
+  (\ghb, \dbar, \ghc),\quad (\dbar, \gamma_J, \beta^I),\quad (\ghb, \ghc, \ghc),\quad (\ghc, \gamma_J, \beta^I)\quad(r_J = r_I),\qquad (\gamma_{I_1}, \gamma_{I_2}, \gamma_{I_3})\quad(r_{I_1} + r_{I_2} + r_{I_3} = 2),
+  \end{equation}
+  and their superfield integrals are the $\dbar$-kinetic terms, the cubic gauge vertices, the cubic gauge--matter vertices and the marginal antichiral superpotentials,
+  \begin{equation}\label{eq:app-deg0}
+  \begin{aligned}
+  &\int_{\C^2}\Omega\wedge\big[\kappa'_B{}^A\ghb_A\dbar\ghc^B + z^J{}_I(\dbar\gamma_J)\beta^I\big]_{(0,2)}, &\quad &\kappa' \in \End_\fg(\fg),\ z \in \ff,\\
+  &\int_{\C^2}\Omega\wedge\big[\lambda^A{}_{BC}\ghb_A\ghc^B\ghc^C\big]_{(0,2)}, & &\lambda \in \Hom_\fg(\Lambda^2\fg, \fg),\\
+  &\int_{\C^2}\Omega\wedge\big[\tau_{A,I}{}^J\ghc^A\gamma_J\beta^I\big]_{(0,2)}, & &\tau \in \Hom_\fg(\fg\otimes\cR^*, \cR^*)^R,\\
+  &\int_{\C^2}\Omega\wedge\big[P(\gamma)\big]_{(0,2)}, & &P \in \Wmarg = \{P(\gamma) \in (\Sym^3\cR)^\fg : R(P) = 2\}.
+  \end{aligned}
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $\nu(\ghb) = 2$ and $\nu(\beta) > 1$, the balance $\nu_{\mathrm{sum}} + d_+ = 2$ forces $p_\ghb + p_\beta \le 1$. An odd number of holomorphic derivatives is excluded by $\SU(2)_-$ invariance: the form components pair their dotted indices into the invariant $(0,2)$-form, so the dotted indices of the $\partial_{+\dot{a}}$ contract among themselves through $\varepsilon^{\dot{a}\dot{b}}$. Hence $d_+ \in \{0, 2\}$ and $d_{\dbar} \in \{0,1,2\}$, and three cases remain.
+
+\emph{Case $p_\ghb = 1$.} The balance gives $p_\beta = p_\gamma = d_+ = 0$, so the other factors are $p_\ghc$ ghosts and
+\begin{equation*}
+k = p_\ghc - 2 + d_{\dbar}.
+\end{equation*}
+Degrees $k \le -3$ are empty. At $k = -2$ the functional is $\int\Omega\wedge[v^A\ghb_A]$ with $v \in \fg^\fg \cong (\fg^*)^\fg = 0$. At $k = -1$, the choice $(p_\ghc, d_{\dbar}) = (1,0)$ is the content $(\ghb, \ghc)$, and $(0,1)$ is a linear invariant that vanishes for the same reason. At $k = 0$, $(2,0)$ gives $(\ghb, \ghc, \ghc)$, $(1,1)$ gives $(\ghb, \dbar, \ghc)$, and $(0,2)$ gives $\dbar^2 = 0$.
+
+\emph{Case $p_\beta = 1$, $p_\ghb = 0$.} The balance reads $\sum_{\substack{a\\\gamma\text{-factors}}}(1 - \frac{1}{2}r_{J_a}) + d_+ = 1 - \frac{1}{2}r_I < 1$, so $d_+ = 0$, and $p_\gamma = 0$ would force $r_I = 2$. For $p_\gamma \ge 1$ the balance and~\eqref{eq:app-nu-sum} give
+\begin{equation*}
+\sum_{\substack{a\\\gamma\text{-factors}}}r_{J_a} = 2(p_\gamma - 1) + r_I,\qquad
+\mathrm{tdeg}_{\mathrm{sum}} = p_\ghc + (1 - r_I) + \sum_{\substack{a\\\gamma\text{-factors}}}r_{J_a} = p_\ghc + 2p_\gamma - 1,
+\end{equation*}
+so that $k = p_\ghc + 2p_\gamma - 3 + d_{\dbar}$.
+For $p_\gamma \ge 2$ this is $k \ge 1$. Hence $p_\gamma = 1$ with $r_J = r_I$ and $k = p_\ghc - 1 + d_{\dbar} \ge -1$: the content is $(\gamma_J, \beta^I)$ at $k = -1$ and $(\ghc, \gamma_J, \beta^I)$ or $(\dbar, \gamma_J, \beta^I)$ at $k = 0$.
+
+\emph{Case $p_\ghb = p_\beta = 0$, $d_+ = 2$.} The balance gives $\nu_{\mathrm{sum}} = 0$, so $p_\gamma = 0$, the factors are ghosts, and $k = p_\ghc - 2 + d_{\dbar}$. At $k = -2$ no field remains, and at $k = -1$ the candidates are linear in $\ghc$ or field-free and vanish by $(\fg^*)^\fg = 0$. At $k = 0$ the bilinear vanishes after one integration by parts,
+\begin{equation*}
+\int\Omega\wedge\big[\kappa''_{AB}\varepsilon^{\dot{a}\dot{b}}\partial_{+\dot{a}}\ghc^A\,\partial_{+\dot{b}}\ghc^B\big]_{(0,2)} = -\int\Omega\wedge\big[\kappa''_{AB}\varepsilon^{\dot{a}\dot{b}}\ghc^A\,\partial_{+\dot{a}}\partial_{+\dot{b}}\ghc^B\big]_{(0,2)} = 0,
+\end{equation*}
+since $\varepsilon^{\dot{a}\dot{b}}$ is antisymmetric; the other choices are linear or field-free.
+
+\emph{Case $p_\ghb = p_\beta = 0$, $d_+ = 0$.} The balance and~\eqref{eq:app-nu-sum} give
+\begin{equation*}
+\sum_{\substack{a\\\gamma\text{-factors}}}\big(1 - \tfrac{1}{2}r_{I_a}\big) = 2,\qquad
+\sum_{\substack{a\\\gamma\text{-factors}}}r_{I_a} = 2p_\gamma - 4,\qquad
+k = p_\ghc + 2(p_\gamma - 3) + d_{\dbar}.
+\end{equation*}
+Positivity of the $r_{I_a}$ forces $p_\gamma \ge 3$, so $k \ge 0$. At $k = 0$ this forces $p_\ghc = d_{\dbar} = 0$, $p_\gamma = 3$ and $r_{I_1} + r_{I_2} + r_{I_3} = 2$: the content of $P(\gamma)$ with $P \in \Wmarg$.
+
+In every surviving content $d_+ = 0$. The coefficient tensors are $\fg$-equivariant and $R$-preserving by $G$- and $\mathrm{U}(2)_{\mathrm{tw}}$-invariance, which gives the tensor spaces of~\eqref{eq:app-GM} and~\eqref{eq:app-deg0}.
+\end{proof}
+
+\subsection{Proof of the deformation cohomology}\label{app:def-proof}
+
+The lemma reduces Theorem~\ref{thm:def}(1) to linear algebra on the contents~\eqref{eq:app-GM} and~\eqref{eq:app-contents}. The number of fields $N$ organizes the computation: $\dbar$ preserves $N$, while $s_{\mathrm{gauge}}$ and $s_{\Wb}$ raise it by one. By Lemma~\ref{lem:enum}, degree $-1$ has $N = 2$ and degree $0$ has $N \in \{2,3\}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:def}(1)]
+\begin{enumerate}[label=\textbf{Step~\arabic*.},leftmargin=*]
+  \item \emph{The free differential $\dbar$.} Three facts about $\dbar$ are needed.
+  \begin{enumerate}[label=(\alph*),leftmargin=*]
+    \item \emph{Superfield integrals are closed.} For a polynomial $\mathcal{P}$ in the superfields and their holomorphic derivatives, $\dbar$ acts on the integrand as the Dolbeault operator, which commutes with $\partial_{+\dot{a}}$. Since $\Omega$ is closed and of type $(2,0)$, $\dd(\Omega\wedge\omega) = \Omega\wedge\dbar\omega$ for every $(0,1)$-form $\omega$, and
+    \begin{equation*}
+    \dbar\int_{\C^2}\Omega\wedge[\mathcal{P}]_{(0,2)} = \int_{\C^2}\Omega\wedge\dbar[\mathcal{P}]_{(0,1)} = \int_{\C^2}\dd\big(\Omega\wedge[\mathcal{P}]_{(0,1)}\big) = 0.
+    \end{equation*}
+
+    \item \emph{On derivative-free contents, closed functionals are superfield integrals.} A functional of derivative-free content $(X_1, \dots, X_m)$ distributes the two form degrees over its factors with independent constant equivariant tensors $T_q$; for identical factors the tensors carry the symmetry of the factors. Since $[\dbar X]_q = \dbar[X]_{q-1}$ and $\dbar$ is a derivation of degree one for the total degree, which is constant along each superfield,
+    \begin{equation*}
+    \begin{aligned}
+    F &= \sum_{\substack{|q| = 2\\\mathrm{form\ degrees}}}\int_{\C^2}\Omega\wedge T_q\big([X_1]_{q_1}, \dots, [X_m]_{q_m}\big),\\
+    \dbar F &= \sum_{\substack{|r| = 1\\\mathrm{form\ degrees}}}\sum_{\substack{i\in\{1,\dots,m\}\\\mathrm{factors}}}\epsilon_i\int_{\C^2}\Omega\wedge T_{r + e_i}\big([X_1]_{r_1}, \dots, \dbar[X_i]_{r_i}, \dots, [X_m]_{r_m}\big),
+    \end{aligned}
+    \end{equation*}
+    with $|q| := q_1 + \dots + q_m$, $e_i$ the $i$-th unit vector and $\epsilon_i$ the Koszul sign of moving $\dbar$ past the first $i-1$ factors. The right-hand side is linear in first antiholomorphic derivatives of derivative-free factors and contains no holomorphic derivative. It is therefore a total derivative exactly when it equals $\int\Omega\wedge\dbar J$ for a derivative-free $(0,1)$-form $J = \sum_{\substack{|r| = 1\\\mathrm{form\ degrees}}}U_r([X_1]_{r_1}, \dots, [X_m]_{r_m})$ of the same content.
+
+    Expanding $\dbar J$ by the same Leibniz rule and comparing the coefficients of the independent jet monomials $[X_1]_{r_1}\cdots\dbar[X_i]_{r_i}\cdots[X_m]_{r_m}$ gives
+    \begin{equation*}
+    T_{r + e_i} = U_r\qquad\text{for every factor } i \text{ and every } |r| = 1,\qquad\text{hence}\qquad T_{r+e_i} = T_{r+e_j}.
+    \end{equation*}
+    Any two distributions with $|q| = 2$ are joined by such moves of one form degree between factors, so all $T_q$ equal one tensor $T$, and $F = \int_{\C^2}\Omega\wedge[T(X_1,\dots,X_m)]_{(0,2)}$ is a superfield integral. The converse is~(a).
+
+    \item \emph{Kinetic contents are exact.} A bilinear of content $(\ghb, \ghc)$ in degree $-1$, and the kinetic content $(\ghb, \dbar, \ghc)$ in degree $0$ modulo the integrations by parts $\int\Omega\wedge\dbar(\kappa([\ghb]_r, [\ghc]_{1-r})) = 0$, are
+    \begin{equation*}
+    \begin{aligned}
+    x &= \sum_{\substack{q\in\{0,1,2\}\\\mathrm{form\ degrees}}}\int\Omega\wedge\mu_q\big([\ghb]_{2-q}, [\ghc]_q\big), &\qquad (\mu_0,\mu_1,\mu_2) &\in \End_\fg(\fg)^{\oplus 3},\\
+    y_{\mathrm{kin}} &= \sum_{\substack{r\in\{0,1\}\\\mathrm{form\ degrees}}}\int\Omega\wedge\kappa_r\big([\ghb]_r, \dbar[\ghc]_{1-r}\big), &\qquad (\kappa_0,\kappa_1) &\in \End_\fg(\fg)^{\oplus 2}.
+    \end{aligned}
+    \end{equation*}
+    The map $\dbar$ between them has kernel the superfield integrals $\mathcal{G}(\mu)$ by~(b), of dimension $\dim\End_\fg(\fg)$. Its image therefore has dimension $2\dim\End_\fg(\fg)$ and fills the kinetic content. The same count with $\ff$ in place of $\End_\fg(\fg)$ shows that $\dbar$ maps the content $(\gamma, \beta)$ onto $(\dbar, \gamma, \beta)$ with kernel $\{\mathcal{M}(m)\}$. Every element of the kinetic contents is therefore $\dbar$-exact.
+  \end{enumerate}
+
+  \item \emph{Gauge and representation cohomology ($s_{\mathrm{gauge}}$).} The superfield integrals $\mathcal{G}(\mu)$ and $\mathcal{M}(m)$ generate the canonical rotations $\ghc \mapsto \mu\ghc$, $\ghb \mapsto -\ghb\,\mu$ and $\gamma \mapsto m\gamma$, $\beta \mapsto -m^{\mathsf{t}}\beta$, with $m^{\mathsf{t}}$ the dual matrix acting on $\cR$. On the cubic gauge vertex an equivariant $\mu$, which obeys $\mu^A{}_E C^E{}_{BC} = C^A{}_{EC}\mu^E{}_B = C^A{}_{BE}\mu^E{}_C$, acts by $-\mu[\ghc,\ghc] + [\mu\ghc,\ghc] + [\ghc,\mu\ghc] = \mu[\ghc,\ghc]$. Up to an overall sign,
+  \begin{equation*}
+  s_{\mathrm{gauge}}\mathcal{G}(\mu) = \int_{\C^2}\Omega\wedge\Big[\tfrac{g}{2}\mu^A{}_E C^E{}_{BC}\ghb_A\ghc^B\ghc^C + \ii g\,\mu^E{}_A\ghc^A(t_E)^J{}_I\gamma_J\beta^I\Big]_{(0,2)},\qquad
+  s_{\mathrm{gauge}}\mathcal{M}(m) = 0,
+  \end{equation*}
+  the second because $m \in \End_\fg(\cR)$ commutes with every $t_A$. Since $[\fg,\fg] = \fg$ for semisimple $\fg$, the pure-gauge part of $s_{\mathrm{gauge}}\mathcal{G}(\mu)$ vanishes exactly when $\mu = 0$.
+
+  On cubic superfield integrals, the quartic components of $s_{\mathrm{gauge}}$ are the first-order deformation conditions of the Lie bracket and of the representation. The component of content $(\ghb,\ghc,\ghc,\ghc)$ of $s_{\mathrm{gauge}}\int\Omega\wedge[\lambda\,\ghb\ghc\ghc]$ is $\int\Omega\wedge[\ghb_A(d_{\mathrm{CE}}\lambda)^A(\ghc,\ghc,\ghc)]$, with $d_{\mathrm{CE}}$ the Chevalley--Eilenberg differential of $\fg$ with coefficients in the adjoint module. With the pure-gauge part removed, the component of content $(\ghc,\ghc,\gamma,\beta)$ of $s_{\mathrm{gauge}}\int\Omega\wedge[\tau\,\ghc\gamma\beta]$ is $\int\Omega\wedge[(d_{\mathrm{CE}}\tau)(\ghc,\ghc)\gamma\beta]$, where $\tau$ is read as a $1$-cochain on $\fg$ with values in the module $\End(\cR)^R$. Whitehead's lemmas $H^2(\fg, \fg) = 0$ and $H^1(\fg, \End(\cR)^R) = 0$~\cite[\S7.8]{Weibel}, together with averaging over the compact form $G$, give
+  \begin{equation*}
+  \begin{aligned}
+  d_{\mathrm{CE}}\lambda = 0\ &\Longrightarrow\ \lambda = d_{\mathrm{CE}}\nu,\quad (d_{\mathrm{CE}}\nu)(x,y) = \nu[x,y], &\qquad &\nu \in \End_\fg(\fg),\\
+  d_{\mathrm{CE}}\tau = 0\ &\Longrightarrow\ \tau(x) = [t(x), m'] = 0, & &m' \in \ff.
+  \end{aligned}
+  \end{equation*}
+  In the first implication, averaging makes $\nu$ equivariant and then $(d_{\mathrm{CE}}\nu)(x,y) = [x,\nu y] - [y,\nu x] - \nu[x,y] = \nu[x,y]$. Every closed pure-gauge cubic vertex is thus the pure-gauge part of $s_{\mathrm{gauge}}\mathcal{G}(\mu)$ for an equivariant $\mu$: all pure-gauge coupling shifts are exact. In the second implication, averaging makes $m'$ equivariant, so it commutes with $t(x)$. Finally $s_{\mathrm{gauge}}\int\Omega\wedge[P(\gamma)] = 0$ for every $\fg$-invariant $P$.
+
+  \item \emph{Superpotential differential ($s_{\Wb}$) and the two cohomology groups.} The bracket with $-\int\Omega\wedge[\Wb(\gamma)]_{(0,2)}$ annihilates $\mathcal{G}(\mu)$, $\int\Omega\wedge[P(\gamma)]$ and the gauge vertices without $\beta$. On $\mathcal{M}(m)$ it gives the formula recorded before Theorem~\ref{thm:def},
+  \begin{equation*}
+  \shol\mathcal{M}(m) = -\int_{\C^2}\Omega\wedge\big[(m\cdot\Wb)(\gamma)\big]_{(0,2)},\qquad (m\cdot\Wb)(\gamma) := \partial^I\Wb(\gamma)\,m^J{}_I\gamma_J \in \Wmarg.
+  \end{equation*}
+
+  \emph{Degree $-1$.} A closed $x \in \Oloc^{\mathrm{adm},-1}(\Ehol)$ has $N = 2$, so its $N = 2$ and $N = 3$ parts $\dbar x$ and $(s_{\mathrm{gauge}} + s_{\Wb})x$ vanish separately. By Step~1(b), $x = \mathcal{G}(\mu) + \mathcal{M}(m)$. By Step~2 and the formula above, $(s_{\mathrm{gauge}} + s_{\Wb})x = 0$ forces $\mu = 0$ and $m\cdot\Wb = 0$. Since $\Oloc^{\mathrm{adm},-2}(\Ehol) = 0$,
+  \begin{equation*}
+  H^{-1}\big(\Oloc^{\mathrm{adm}}(\Ehol), \shol\big) \cong \{m \in \ff : m\cdot\Wb = 0\} = \Stab_{\ff}(\Wb).
+  \end{equation*}
+
+  \emph{Degree $0$.} Write a closed $y = y_2 + y_3$ by field number. The parts with $N = 2, 3, 4$ of $\shol y = 0$ read
+  \begin{equation*}
+  \dbar y_2 = 0,\qquad \dbar y_3 + (s_{\mathrm{gauge}} + s_{\Wb})y_2 = 0,\qquad (s_{\mathrm{gauge}} + s_{\Wb})y_3 = 0.
+  \end{equation*}
+  By Step~1(c), $y_2 = \dbar x'$ with $x' \in \Oloc^{\mathrm{adm},-1}(\Ehol)$, and $y' := y - \shol x'$ is a closed cubic functional. Its parts with $N = 3$ and $N = 4$ give $\dbar y' = 0$ and $(s_{\mathrm{gauge}} + s_{\Wb})y' = 0$, so by Step~1(b) $y'$ is the sum of the superfield integrals of~\eqref{eq:app-deg0} with tensors $(\lambda, \tau, P)$. Step~2 shows that, after subtracting $\shol\mathcal{G}(\mu)$ for a suitable $\mu$, first $\lambda = 0$ and then $\tau = 0$, leaving $y' = \int\Omega\wedge[P(\gamma)]$ with arbitrary $P \in \Wmarg$. An exact cubic functional is $\shol x$ with $\dbar x = 0$, since a nonzero kinetic part of $\shol x$ has nothing to cancel against; thus $x = \mathcal{G}(\mu) + \mathcal{M}(m)$, and keeping $\lambda = \tau = 0$ requires $\mu = 0$. The remaining exact terms are $-\int\Omega\wedge[(m\cdot\Wb)(\gamma)]$ with $m \in \ff$, so
+  \begin{equation*}
+  H^{0}\big(\Oloc^{\mathrm{adm}}(\Ehol), \shol\big) \cong \Wmarg\big/(\ff\cdot\Wb).
+  \end{equation*}
+
+  A compact flavour group $F \subset \mathrm{Aut}_\fg(\cR)^R$ preserving $\Wb$ acts on the whole complex and commutes with $\shol$. Averaging over $F$ is exact, so the $F$-invariant cohomology in degree $0$ is $(\Wmarg/\ff\cdot\Wb)^F$.\qedhere
+\end{enumerate}
+\end{proof}
+
+Steps~1 and~2 also show which directions of the classical action are trivial. The $\dbar$-kinetic normalizations are $\dbar$-exact, and the pure-gauge and gauge--matter coupling shifts are exact through $\mathcal{G}(\mu)$. The marginal antichiral couplings modulo flavour rotations, $\Wmarg/(\ff\cdot\Wb)$, are the sole degree-$0$ classes, and they are the directions along which the matched coupling $\Wb(\hbar)$ of Theorem~\ref{thm:def}(2) can move.
