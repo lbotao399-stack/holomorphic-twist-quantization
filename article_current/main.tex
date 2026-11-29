@@ -32,24 +32,31 @@
 \setlength{\intextsep}{6pt plus 1.5pt minus 1.5pt}
 \setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
 
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
 \makeatletter
 \renewcommand\section{\@startsection{section}{1}{\z@}%
-  {-2.1ex \@plus -0.5ex \@minus -0.2ex}%
+  {-3.4ex \@plus -0.8ex \@minus -0.2ex}%
+  {1.6ex \@plus 0.3ex}%
+  {\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2.5ex \@plus -0.5ex \@minus -0.2ex}%
   {1.0ex \@plus 0.2ex}%
   {\normalfont\large\bfseries}}
-\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
-  {-1.5ex \@plus -0.35ex \@minus -0.15ex}%
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-1.8ex \@plus -0.4ex \@minus -0.15ex}%
   {0.65ex \@plus 0.15ex}%
   {\normalfont\normalsize\bfseries}}
 \renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
   {1.0ex \@plus 0.25ex \@minus 0.15ex}%
   {-0.8em}%
-  {\normalfont\normalsize\bfseries}}
+  {\normalfont\normalsize\itshape}}
 \renewcommand*\l@section[2]{%
   \ifnum \c@tocdepth >\z@
     \addpenalty\@secpenalty
-    \addvspace{0.25em \@plus\p@}%
-    \setlength\@tempdima{1.5em}%
+    \addvspace{0.35em \@plus\p@}%
+    \setlength\@tempdima{1.6em}%
     \begingroup
       \parindent \z@ \rightskip \@pnumwidth
       \parfillskip -\@pnumwidth
@@ -80,38 +87,22 @@
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{example}[theorem]{Example}
 
-% ---- Breakable light-framed proof and structured summary/Feynman-rule blocks
-\tcolorboxenvironment{proof}{
-  breakable,
-  enhanced,
-  colback=black!1.5,
-  colframe=black!30,
-  boxrule=0.4pt,
-  arc=1.2pt,
-  left=6pt,
-  right=6pt,
-  top=3.5pt,
-  bottom=3.5pt,
-  before skip=4.5pt,
-  after skip=5.5pt,
-  parbox=false
-}
-
+% ---- Clean arXiv/JHEP-style structured summary and Feynman-rule reference frames
 \newtcolorbox{summaryblock}[1]{
   breakable,
   enhanced,
   colback=white,
-  colframe=MidnightBlue!55!black,
-  colbacktitle=MidnightBlue!8,
-  coltitle=MidnightBlue!90!black,
-  boxrule=0.5pt,
-  titlerule=0.4pt,
-  arc=1.5pt,
+  colframe=black!48,
+  colbacktitle=black!5,
+  coltitle=black,
+  boxrule=0.45pt,
+  titlerule=0.35pt,
+  arc=0pt,
   left=6.5pt,
   right=6.5pt,
   top=4.5pt,
   bottom=4.5pt,
-  before skip=6pt,
+  before skip=6.5pt,
   after skip=7pt,
   fonttitle=\small\bfseries,
   title={#1},
@@ -181,6 +172,10 @@
 \newcommand{\Qstd}{Q^{\mathrm{GF}}_{\mathrm{std}}}
 \newcommand{\Qmid}{Q^{\mathrm{GF}}_{\mathrm{mid}}}
 \newcommand{\Qsplit}{Q^{\mathrm{GF}}_{\mathrm{split}}}
+\newcommand{\Qholb}{Q^{\mathrm{GF}}_{\mathrm{hol}}}
+\newcommand{\Qinb}{Q^{\mathrm{GF}}_{\mathrm{in}}}
+\newcommand{\Qoutb}{Q^{\mathrm{GF}}_{\mathrm{out}}}
+\newcommand{\Qacb}{Q^{\mathrm{GF}}_{\mathrm{ac}}}
 \newcommand{\SfreeBV}{S_{\mathrm{free}}}
 \newcommand{\SsusyBV}{S_{\mathrm{susy}}^{(2)}}
 \newcommand{\dsusy}{\delta_{\mathrm{susy}}}
@@ -221,8 +216,12 @@
 Loop-corrected supersymmetry transformations determine which classical BPS composite operators survive in four-dimensional supersymmetric gauge theories, where all-loop evaluations rely on the holomorphic twist~\cite{LLC}. In this self-contained, pedagogically oriented article, we first explain in physical terms how anomalous supersymmetry transformations arise from ultraviolet regularization and Ward identities, and apply Breitenlohner--Maison--'t~Hooft--Veltman (BMHV) dimensional regularization to derive directly the complete one-loop supercharge across all general $\mathcal{N}=1$ gauge theories prior to introducing Costello's BV formalism. We then prove that perturbative quantization commutes with taking the holomorphic twist via a ``half-step plus two-step'' path---shifting elementary fields by antifields to absorb quadratic $Q_-$ terms in a half-supersymmetric covariant gauge, deforming to an intermediate split gauge, and contracting onto the holomorphic theory---demonstrating this process on fundamental Feynman diagrams and recovering the physical Noether supercharge $Q_\hbar$. Finally, we develop the Batalin--Vilkovisky and pAQFT framework proving that the one-loop Koszul bracket is universal across all gauges and renormalization schemes.
 \end{abstract}
 
-{\small\setcounter{tocdepth}{1}\tableofcontents}
-\smallskip
+\vspace{0.4em}
+\noindent\rule{\textwidth}{0.45pt}
+{\small\tableofcontents}
+\vspace{0.3em}
+\noindent\rule{\textwidth}{0.45pt}
+\medskip
 
 \input{sec1_intro}
 \input{sec2_primer}
