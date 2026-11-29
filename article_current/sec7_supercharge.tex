@@ -1,6 +1,6 @@
 \section{Quantum Observables, Physical Supercharge Matching, and Fan Kernels}\label{sec:supercharge}
 
-We now pass from bulk quantizations to local composite operators: establishing the completed observable quasi-isomorphism, constructing $\iota_{\infty,\hbar}$ and $\pi_{\mathrm{BRST},\infty}$ to compute the physical Noether supercharge $Q_\hbar$ prior to $Q_-$-cohomology, proving the $(n+1)$-spoke fan formula on $R_n$, and establishing universal gauge/scheme invariance of the letter-preserving $Q_1^{(0)}$ density and all letter-lowering $Q_n^{(1-n)}$ fans.
+We now pass from bulk quantizations to local composite operators: establishing the completed observable quasi-isomorphism (§\ref{subsec:obs-comp}), constructing $\iota_{\infty,\hbar}$ and $\pi_{\mathrm{BRST},\infty}$ to compute the physical Noether supercharge $Q_\hbar$ prior to $Q_-$-cohomology (§\ref{subsec:physical-shortcut}), proving the $(n+1)$-spoke resistor-fan formula on the ordered Kirchhoff chamber (§\ref{subsec:fan-reconstruct}), and establishing universal gauge/scheme invariance of the letter-preserving $Q_1^{(0)}$ density and all letter-lowering $Q_n^{(1-n)}$ fans.
 
 \subsection{Completed observable comparison, \texorpdfstring{$\pi_\infty V_{+\dot{a}} = 0$}{pi\_infinity V\_+ = 0}, and source precomposition}\label{subsec:obs-comp}
 
@@ -139,13 +139,17 @@ Two concrete examples clarify how the raw physical supercharge $Q_n$, the total-
 (1) For two adjoint chirals ($r_I = \frac{1}{2}$, $W = \Wb = 0$), $Q_\hbar(\bar{\phi}_I\hat{\psi}_+{}^I) = \hbar\frac{\ii\sqrt{2}g^2}{16\pi^2}\tr_\cR(\bar{\lambda}_{\dot{a}}\bar{\lambda}^{\dot{a}})$ stops at one loop, yet rescaling this source by $(1-\hbar g^2)^{-1}$ turns $\widetilde{Q}_\hbar$ into $\sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n\frac{\ii\sqrt{2}g^{2n}}{16\pi^2}\tr_\cR(\bar{\lambda}_{\dot{a}}\bar{\lambda}^{\dot{a}})$. (2) On $\mathrm{span}\{x,a,b,y\}$ with $sa = s_1 x = b$, $s_1 a = y$, and $s_{n\ge 2} = 0$, $(s+\hbar s_1)(x-\hbar a) = -\hbar^2 y$ gives $d_2[x] = -[y] \neq 0$ even though $s_2 = 0$ identically.
 \end{example}
 
-\subsection{All-loop fan integrals on \texorpdfstring{$R_n$}{R\_n} and letter-grading invariance}\label{subsec:fan-reconstruct}
+\subsection{All-loop resistor-fan integrals and letter-grading invariance}\label{subsec:fan-reconstruct}
 
 On holomorphic zero-form letters $X \in \{\ghc^A, \ghb_A, \gamma_I, \beta^I\}$ ($X(x+w) := \ee^{-\frac{1}{2}w^{+\dot{a}}\partial_{+\dot{a}}}X(x)$, $\{\ghb_A, \ghc^B\} = \delta_A{}^B$, $\{\beta^I, \gamma_J\} = \delta^I{}_J$, $\shol X = \{S_{\mathrm{hol}}, X\}$), form-degree neutrality $2V = E + 1$ with $n = E - V$ loops fixes $V = n + 1$ cubic vertices and $E = 2n + 1$ edges ($s_n^{\mathrm{hol}}\mathcal{O} = 0$ for $n > \#(\ghb,\beta)$), reproducing at $n = 1$~\cite{BK,LLC}:
 \begin{equation}\label{eq:Q1-simplex}
 s_1^{\mathrm{hol}}\big[X(x')\,Y(x'')\big] = \frac{1}{32\pi^2}\int_{\substack{r_1,r_2 \ge 0\\r_1+r_2 \le 1}}\dd r_1\,\dd r_2\;\Big\{\partial_{+\dot{a}}(\shol X)\big|_{x_1},\;\partial_+{}^{\dot{a}}(\shol Y)\big|_{x_2}\Big\}.
 \end{equation}
-For general $n \ge 1$, Ohm-law Laman sparsity $|\Gamma_1[S]| \le 2|S| - 3$~\cite{Mathews,BGKWY,Wang,LLC} excludes cycles among cubic vertices (self-loops short-circuit; parallel resistors carry proportional currents), forcing an $(n+1)$-spoke fan $v_0 - v_1 - \dots - v_n$ with spoke resistances $t_0,\dots,t_n > 0$ and chain resistances $u_1,\dots,u_n > 0$ (Figure~\ref{fig:fan-circuit}).
+For general $n \ge 1$, Ohm-law Laman sparsity $|\Gamma_1[S]| \le 2|S| - 3$~\cite{Mathews,BGKWY,Wang,LLC} excludes cycles among cubic vertices (self-loops short-circuit; parallel resistors carry proportional currents), forcing an $(n+1)$-spoke fan $v_0 - v_1 - \dots - v_n$ with spoke resistances $t_0,\dots,t_n > 0$ and chain resistances $u_1,\dots,u_n > 0$ (Figure~\ref{fig:fan-circuit}), parameterized on the ordered Kirchhoff chamber
+\begin{equation}\label{eq:sum-Rn}
+R_n := \Big\{(\alpha,\beta) \in \Delta^n \times \Delta^n : \frac{\alpha_0}{\beta_0} \ge \dots \ge \frac{\alpha_n}{\beta_n}\Big\},\qquad
+\vol(R_n) = \frac{1}{(n!)^2(n+1)!}\;\;\big(\tfrac{1}{2}, \tfrac{1}{24}, \tfrac{1}{864}\text{ at }n\!=\!1,2,3\big).
+\end{equation}
 
 \begin{proposition}[One-step inverse Kirchhoff map onto $R_n$ and fan formula~{\cite[Theorem~5.1]{LLC}}]\label{prop:sn-fan}
 With external momenta $k, k'$ at $v_0, v_n$, spoke currents $q_r = \alpha_r k + \beta_r k'$ and chain currents $r_r = -a_r k + b_r k'$ ($\alpha, \beta \in \Delta^n$), define $p_r := (a_r, b_r) \in \RR^2$ ($p_0 = (1,0), p_{n+1} = (0,1)$) and $u \times v := u_1 v_2 - u_2 v_1$:
@@ -162,7 +166,7 @@ Then $(t_r, u_r) \in \RR_{>0}^{2n+1}$ holds iff $\mu_r > 0$ for all $1 \le r \le
 t_r = \frac{\tau}{\nu_r}\quad(0 \le r \le n),\qquad
 u_r = \frac{\tau\,\mu_r}{\nu_{r-1}\,\nu_r}\quad(1 \le r \le n),
 \end{equation}
-whose spanning-tree polynomial $U(t,u) = \tau^n / \prod_{\substack{r\in\{0,\dots,n\}\\\mathrm{spokes}}}\nu_r$ cancels $|\det\partial(t,u)/\partial(\tau,\alpha,\beta)| = \tau^{2n}/\prod_r\nu_r^3$ identically to leave flat Lebesgue measure $\dd^n\alpha\,\dd^n\beta$ on $R_n$ and yield~\eqref{eq:sum-fan}.
+whose spanning-tree polynomial $U(t,u) = \tau^n / \prod_{r=0}^n\nu_r$ cancels $|\det\partial(t,u)/\partial(\tau,\alpha,\beta)| \allowbreak= \tau^{2n}/\prod_{r=0}^n\nu_r^3$ identically to leave flat Lebesgue measure $\dd^n\alpha\,\dd^n\beta$ on $R_n$.
 \end{proposition}
 
 \begin{proof}
@@ -222,25 +226,20 @@ Kirchhoff's loop law $t_{r-1}q_{r-1} + u_r r_r - t_r q_r = 0$ reads $(t_{r-1}+t_
 \begin{summaryblock}{All-Loop $(n+1)$-Spoke Fan Formula, Physical Jet Reconstruction, and Universal Invariance}
 \label{cor:physn}\label{prop:letter-grading-invariance}
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
-  \item \textbf{Closed-form $n$-loop fan on $R_n$ ($\zeta := \sum_{\substack{r\in\{0,\dots,n\}\\\mathrm{spokes}}}\alpha_r x_r$, $\zeta' := \sum_{\substack{r\in\{0,\dots,n\}\\\mathrm{spokes}}}\beta_r x_r$):} Expanding $\shol X_r = \sum_{\substack{U_r, W_r\\\mathrm{letters}}}(\shol X_r)_{U_r W_r}U_r W_r$,
-  \begin{equation}\label{eq:sum-Rn}
-  R_n := \Big\{(\alpha,\beta) \in \Delta^n \times \Delta^n : \frac{\alpha_0}{\beta_0} \ge \dots \ge \frac{\alpha_n}{\beta_n}\Big\},\quad
-  \vol(R_n) = \frac{1}{(n!)^2(n+1)!}\;\big(\tfrac{1}{2}, \tfrac{1}{24}, \tfrac{1}{864}\text{ at }n\!=\!1,2,3\big),
-  \end{equation}
+  \item \textbf{Closed-form $n$-loop fan on $R_n$ ($\zeta := \sum_{\substack{r\in\{0,\dots,n\}\\\mathrm{spokes}}}\alpha_r x_r$, $\zeta' := \sum_{\substack{r\in\{0,\dots,n\}\\\mathrm{spokes}}}\beta_r x_r$):} Expanding $\shol X_r = \sum_{\substack{U_r, W_r\\\mathrm{letters}}}(\shol X_r)_{U_r W_r}U_r W_r$ on $R_n$~\eqref{eq:sum-Rn} for arbitrary $(\fg, \cR, W, \Wb)$,
   \begin{equation}\label{eq:sum-fan}
   s_n^{\mathrm{hol}}\bigl[X_0(x_0)\cdots X_n(x_n)\bigr] = \frac{1}{(32\pi^2)^n}\!\sum_{\substack{\gamma \in \mathcal{W}_n\\\mathrm{chain\ contractions}}}\!\! B_n^{(\gamma)}\!\!\int_{R_n}\!\!\dd^n\alpha\,\dd^n\beta\,\bigl(\partial_{+\dot{a}} \otimes \partial_+{}^{\dot{a}}\bigr)^n E_\gamma(\zeta)E'_\gamma(\zeta'),
   \end{equation}
   \begin{equation}\label{eq:sum-Bn-def}
   B_n^{(\gamma)} := \bigl(\shol X_0\bigr)_{E_\gamma U_0}\{U_0, V_1\}\bigl(\shol X_1\bigr)_{V_1 U_1}\{U_1, V_2\}\cdots\{U_{n-1}, V_n\}\bigl(\shol X_n\bigr)_{V_n E'_\gamma}.
   \end{equation}
-  Under $(\Wmarg/\ff\cdot\Wb)^F = 0$, projecting physical words via~\eqref{eq:sum-letter-proj} and reconstructing $\gamma_I \mapsto \bar{\phi}_I$, $\beta^I \mapsto -\frac{\ii}{\sqrt{2}}\hat{\psi}_+{}^I$, $\ghb_A \mapsto \frac{1}{4}\kappa_{AB}\fhat{}^B$, $\partial_{+\dot{a}_1}\cdots\partial_{+\dot{a}_k}\ghc^A \mapsto 2\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_{k-1}}\bar{\lambda}_{\dot{a}_k)}{}^A$ replaces $\partial_{+\dot{a}} \mapsto \nabla_{+\dot{a}}$ in~\eqref{eq:sum-fan}. For planar $\mathfrak{gl}_N$ SYM with an adjoint chiral ($\Wb = \frac{\bar{y}}{3}\tr\bar{\phi}^3$) in the letter basis $(\ghc, \ff := \frac{\ii}{2}\fhat, \bar{\phi}, \hat{\psi}_+)$, telescoping along the chain writes $Q_n$ for every $n \ge 1$ as a product of $4\times 4$ matrices (verified symbolically through $n = 6$, nonzero on $\binom{n+3}{3}$ words):
+  On the graded letter space $\mathcal{V}_{\mathrm{hol}} := \fg_{\ghc} \oplus \fg^*_{\ghb} \oplus \cR^*_\gamma \oplus \cR_\beta$ with vertex matrices $(\mathcal{S}_X)_{EU} := (\shol X)_{EU}$ and odd-symplectic pairing $\mathcal{M}^{UV} := \{U, V\}$ ($\mathcal{M}^{\ghb_A\ghc^B} = \delta_A{}^B$, $\mathcal{M}^{\beta^I\gamma_J} = \delta^I{}_J$), telescoping~\eqref{eq:sum-Bn-def} along the chain writes $s_n^{\mathrm{hol}}$---and under $(\Wmarg/\ff\cdot\Wb)^F = 0$, the physical supercharge $Q_n$ reconstructed via $\gamma_I \mapsto \bar{\phi}_I$, $\beta^I \mapsto -\frac{\ii}{\sqrt{2}}\hat{\psi}_+{}^I$, $\ghb_A \mapsto \frac{1}{4}\kappa_{AB}\fhat{}^B$, $\partial_{+\dot{a}_1}\cdots\partial_{+\dot{a}_k}\ghc^A \mapsto 2\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_{k-1}}\bar{\lambda}_{\dot{a}_k)}{}^A$, and $\partial_{+\dot{a}} \mapsto \nabla_{+\dot{a}}$---as a transfer-matrix product across $\mathcal{V}_{\mathrm{BPS}} := \fg_{\ghc} \oplus \fg^*_{\fhat} \oplus \cR^*_{\bar{\phi}} \oplus \cR_{\hat{\psi}_+}$ for every $(\fg, \cR, W, \Wb)$ and every $n \ge 1$:
   \begin{equation}\label{eq:qn-matrix-chain}
   \begin{aligned}
-  Q_n\big[X_0(z_0)\cdots X_n(z_n)\big] &= \Big(\frac{N}{16\pi^2}\Big)^n\sum_{\substack{E, E'\in\{\ghc,\ff,\bar{\phi},\hat{\psi}_+\}\\\mathrm{output\ letters}}}\!\big(S_{X_0}M S_{X_1}M\cdots M S_{X_n}\big)_{EE'}\\
-  &\quad\times \int_{R_n}\!\!\dd^n\alpha\,\dd^n\beta\,\big(\varepsilon^{\dot{a}\dot{b}}\nabla_{+\dot{a}}\otimes\nabla_{+\dot{b}}\big)^n E(\zeta)E'(\zeta'),
+  Q_n\big[\mathcal{X}_0(z_0)\cdots\mathcal{X}_n(z_n)\big] &= \frac{1}{(32\pi^2)^n}\sum_{\substack{\mathcal{E}, \mathcal{E}'\in\mathcal{V}_{\mathrm{BPS}}\\\mathrm{output\ letters}}}\!\big(\mathcal{S}_{\pi\mathcal{X}_0}\mathcal{M}\mathcal{S}_{\pi\mathcal{X}_1}\mathcal{M}\cdots\mathcal{M}\mathcal{S}_{\pi\mathcal{X}_n}\big)_{\mathcal{E}\mathcal{E}'}\\
+  &\quad\times \int_{R_n}\!\!\dd^n\alpha\,\dd^n\beta\,\big(\varepsilon^{\dot{a}\dot{b}}\nabla_{+\dot{a}}\otimes\nabla_{+\dot{b}}\big)^n \mathcal{E}(\zeta)\,\mathcal{E}'(\zeta')\Big|_{\partial_+\ghc\,\mapsto\,2\bar{\lambda}}.
   \end{aligned}
   \end{equation}
-  where $(S_X)_{EU}$ encodes tree-level $Q_0 X = \sum_{\substack{E,U\\\mathrm{letters}}}(S_X)_{EU}EU$ and $M_{\ghc\ff} = -M_{\ff\ghc} = -\ii$, $M_{\bar{\phi}\hat{\psi}_+} = -M_{\hat{\psi}_+\bar{\phi}} = -\frac{\ii}{\sqrt{2}}$ is the universal one-loop pairing.
-  \item \textbf{Letter-grading rigidity (universal vs.\ scheme-dependent pieces):} On every physical BPS letter $(\bar{\phi}_I, \bar{\lambda}_{\dot{a}}{}^A, \hat{\psi}_+{}^I, \fhat{}^A)$ (and $\partial_{+\dot{a}}\ghc^A$), $\Delta_{\mathrm{can}} + J_L = 1$, while each $\nabla_{+\dot{a}}$ adds $+\frac{1}{2}$, so $\Delta_{\mathrm{can}} + J_L = \#\text{letters} + \frac{1}{2}\#\text{derivatives}$ without assuming $\mathrm{U}(1)_R$. By $\SU(2)_-$ invariance ($\varepsilon_+(q_i, q_j)$), any on-shell local Lorentz-covariant dimension-$0$ redefinition $\psi'$ (operator mixing $dZ_{S_{\mathrm{int}}}$, gauge change $U_1$, coupling shift, or normal ordering) removes $2r \ge 0$ derivatives and raises letter count by $r \ge 0$, whereas off-shell equation-of-motion mixings (such as $\fpp\bar{\lambda} \to \partial_+(\mathrm{EOM}_{\bar{\lambda}})$ in Theorem~\ref{thm:bmhv-vs-hk}(3)) can lower field count solely via $s_0$-exact antifield terms. Since $Q_0$ raises letter count by $+1$, $[Q_0, \psi']$ raises letter count by $\ge +1$ modulo $s_0$-exact EOM terms; inductively, \emph{both the one-loop $2\to 2$ two-site density $Q_1^{(0)}$ and every $n$-loop $(n+1)\to 2$ fan $Q_n^{(1-n)}$ ($n \ge 2$) are invariant across gauges, regulators, and normal-ordering schemes}, while $1\to 2$ and letter-raising parts are scheme choices.
+  \item \textbf{Letter-grading rigidity (universal vs.\ scheme-dependent pieces):} On every physical BPS letter $(\bar{\phi}_I, \bar{\lambda}_{\dot{a}}{}^A, \hat{\psi}_+{}^I, \fhat{}^A)$ (and $\partial_{+\dot{a}}\ghc^A$), $\Delta_{\mathrm{can}} + J_L = 1$, while each $\nabla_{+\dot{a}}$ adds $+\frac{1}{2}$, so $\Delta_{\mathrm{can}} + J_L = \#\text{letters} + \frac{1}{2}\#\text{derivatives}$ without assuming $\mathrm{U}(1)_R$. By $\SU(2)_-$ invariance ($\varepsilon_+(q_i, q_j)$), any on-shell local Lorentz-covariant dimension-$0$ redefinition $\psi'$ (operator mixing $dZ_{S_{\mathrm{int}}}$, gauge-homotopy coboundaries, coupling shifts, or normal ordering) removes $2r \ge 0$ derivatives and raises letter count by $r \ge 0$, whereas off-shell equation-of-motion mixings (such as $\fpp\bar{\lambda} \to \partial_+(\mathrm{EOM}_{\bar{\lambda}})$ in Theorem~\ref{thm:bmhv-vs-hk}(3)) can lower field count solely via $s_0$-exact antifield terms. Since $Q_0$ raises letter count by $+1$, $[Q_0, \psi']$ raises letter count by $\ge +1$ modulo $s_0$-exact EOM terms; inductively, \emph{both the one-loop $2\to 2$ two-site density $Q_1^{(0)}$ and every $n$-loop $(n+1)\to 2$ fan $Q_n^{(1-n)}$ ($n \ge 2$) are invariant across gauges, regulators, and normal-ordering schemes}, while $1\to 2$ and letter-raising parts are scheme choices.
 \end{enumerate}
 \end{summaryblock}

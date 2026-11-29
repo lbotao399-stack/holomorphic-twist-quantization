@@ -57,6 +57,7 @@ dmucA = Row[{Subscript[up["\[PartialD]", 13.2], lab["\[Mu]", 10.2]], cA}];
 dpc   = Row[{Subscript[up["\[PartialD]", 13.0], up["+", 9.8]], cgh}];
 dV    = Row[{up["\[PartialD]", 13.0], up["\[CenterDot]", 12.5], lab["V"]}];
 phidd = Superscript[lab["\[CurlyPhi]"], up[dag, 10.4]];
+Slc   = Subscript[lab["S", 12.2], Row[{lab["\[Lambda]", 9.4], Superscript[up[FromCharacterCode[16^^1D520], 9.8], up["\[Prime]", 8.8]]}]];
 
 (* Primitives *)
 cutEdge[p1_, p2_] := Module[{u = Normalize[p2 - p1], n, mid = (p1 + p2)/2, sep = 0.19, gap = 0.42, sl = 0.68},
@@ -227,7 +228,7 @@ rowTreeWard = Graphics[{
   opVertex[cL, 0.60, opcol], insDisk[cM, 0.48, cutc], {Black, Disk[cR, 0.28]},
   Text[up[Style["(c)", Bold, FontSize -> 14.2]], {40.4, 14.3}],
   Text[dmucA, {42.8, 7.0}],
-  Text[Style[Subscript[lab["A", 13.0], rmS["1"]], FontColor -> cutc], {49.8, 7.15}],
+  Text[Style[Slc, FontColor -> cutc], {49.8, 7.15}],
   Text[Subscript[lab["P", 11.8], Row[{cgh, cghp}]], {46.3, 11.2}],
   Text[Subscript[lab["P", 11.8], lab["\[Lambda]\[Lambda]", 10.0]], {53.3, 11.2}],
   Text[lamSB, {58.5, 9.4}],
@@ -455,7 +456,7 @@ swG1a = Graphics[{
   ghostArc[{8.6, 10.0}, 3.4, 3.0, Pi, 0, True], wavyArc[{8.6, 10.0}, 3.4, 3.0, Pi, 2 Pi, 6, 0.32],
   ghostSeg[{12.0, 10.0}, {15.2, 10.0}, True], fermSeg[{15.2, 10.0}, {18.8, 10.0}, False],
   opVertex[{1.2, 10.0}, 0.54, opcol], {Black, Disk[{5.2, 10.0}, 0.31], Disk[{12.0, 10.0}, 0.31]}, insDisk[{15.2, 10.0}, 0.44, cutc],
-  tag["(G1a)"], Text[dmucA, {1.6, 7.4}], Text[Style[Subscript[lab["A", 11.8], rmS["1"]], FontColor -> cutc], {15.2, 11.9}], Text[lamSB, {20.2, 10.0}],
+  tag["(G1a)"], Text[dmucA, {1.6, 7.4}], Text[Style[Slc, FontColor -> cutc], {15.2, 11.9}], Text[lamSB, {20.2, 10.0}],
   bot[Row[{Superscript[Subscript[calG, rmS["1"]], rmS["lin"]], up[" (+1/2)", 11.0]}]]}, PlotRange -> swRange, ImageSize -> swSize];
 
 swG1b = Graphics[{
@@ -464,7 +465,7 @@ swG1b = Graphics[{
   wavyArc[{10.0, 10.0}, 4.0, 3.2, Pi, 2 Pi, 6, 0.32],
   fermSeg[{14.0, 10.0}, {18.6, 10.0}, False],
   opVertex[{1.4, 10.0}, 0.54, opcol], {Black, Disk[{6.0, 10.0}, 0.31], Disk[{14.0, 10.0}, 0.31]}, insDisk[{10.0, 13.2}, 0.44, cutc],
-  tag["(G1b)"], Text[dmucA, {1.8, 7.4}], Text[Style[Subscript[lab["A", 11.8], rmS["1"]], FontColor -> cutc], {10.0, 15.0}], Text[lamSB, {20.1, 10.0}],
+  tag["(G1b)"], Text[dmucA, {1.8, 7.4}], Text[Style[Slc, FontColor -> cutc], {10.0, 15.0}], Text[lamSB, {20.1, 10.0}],
   bot[Row[{Superscript[Subscript[calG, rmS["1"]], rmS["lin"]], up[" (+1)", 11.0]}]]}, PlotRange -> swRange, ImageSize -> swSize];
 
 swG1c = Graphics[{
@@ -472,7 +473,7 @@ swG1c = Graphics[{
   fermArc[{11.4, 10.0}, 3.4, 3.0, 0, Pi], wavyArc[{11.4, 10.0}, 3.4, 3.0, Pi, 2 Pi, 6, 0.32],
   fermSeg[{14.8, 10.0}, {18.8, 10.0}, False],
   opVertex[{1.2, 10.0}, 0.54, opcol], insDisk[{4.8, 10.0}, 0.44, cutc], {Black, Disk[{8.0, 10.0}, 0.31], Disk[{14.8, 10.0}, 0.31]},
-  tag["(G1c)"], Text[dmucA, {1.6, 7.4}], Text[Style[Subscript[lab["A", 11.8], rmS["1"]], FontColor -> cutc], {4.8, 11.9}], Text[lamSB, {20.2, 10.0}],
+  tag["(G1c)"], Text[dmucA, {1.6, 7.4}], Text[Style[Slc, FontColor -> cutc], {4.8, 11.9}], Text[lamSB, {20.2, 10.0}],
   bot[Row[{Superscript[Subscript[calG, rmS["1"]], rmS["lin"]], up[" (\[Minus]1)", 11.0]}]]}, PlotRange -> swRange, ImageSize -> swSize];
 
 (* Row 3: G2a, G2b, G3a, G3b *)
@@ -480,7 +481,7 @@ swG2a = Graphics[{
   ghostArc[{8.2, 10.0}, 3.6, 3.1, Pi, 0, True], wavyArc[{8.2, 10.0}, 3.6, 3.1, Pi, 2 Pi, 6, 0.32],
   ghostSeg[{11.8, 10.0}, {15.2, 10.0}, True], fermSeg[{15.2, 10.0}, {18.8, 10.0}, False],
   opVertex[{4.6, 10.0}, 0.56, opcol], {Black, Disk[{11.8, 10.0}, 0.31]}, insDisk[{15.2, 10.0}, 0.44, cutc],
-  tag["(G2a)"], Text[Row[{up["["], Vmu, up[","], cgh, up["]"]}], {3.4, 7.2}], Text[Style[Subscript[lab["A", 11.8], rmS["1"]], FontColor -> cutc], {15.2, 11.9}], Text[lamSB, {20.2, 10.0}],
+  tag["(G2a)"], Text[Row[{up["["], Vmu, up[","], cgh, up["]"]}], {3.4, 7.2}], Text[Style[Slc, FontColor -> cutc], {15.2, 11.9}], Text[lamSB, {20.2, 10.0}],
   bot[Row[{Superscript[Subscript[calG, rmS["1"]], rmS["quad"]], up[" (\[Minus]1/2)", 11.0]}]]}, PlotRange -> swRange, ImageSize -> swSize];
 
 swG2b = Graphics[{
@@ -488,7 +489,7 @@ swG2b = Graphics[{
   wavyArc[{9.4, 10.0}, 4.0, 3.2, Pi, 2 Pi, 6, 0.32],
   fermSeg[{13.4, 10.0}, {18.6, 10.0}, False],
   opVertex[{5.4, 10.0}, 0.56, opcol], {Black, Disk[{13.4, 10.0}, 0.31]}, insDisk[{9.4, 13.2}, 0.44, cutc],
-  tag["(G2b)"], Text[Row[{up["["], Vmu, up[","], cgh, up["]"]}], {4.0, 7.2}], Text[Style[Subscript[lab["A", 11.8], rmS["1"]], FontColor -> cutc], {9.4, 15.0}], Text[lamSB, {20.1, 10.0}],
+  tag["(G2b)"], Text[Row[{up["["], Vmu, up[","], cgh, up["]"]}], {4.0, 7.2}], Text[Style[Slc, FontColor -> cutc], {9.4, 15.0}], Text[lamSB, {20.1, 10.0}],
   bot[Row[{Superscript[Subscript[calG, rmS["1"]], rmS["quad"]], up[" (\[Minus]2)", 11.0]}]]}, PlotRange -> swRange, ImageSize -> swSize];
 
 swG3a = Graphics[{
@@ -496,7 +497,7 @@ swG3a = Graphics[{
   ghostArc[{10.4, 10.0}, 4.0, 3.2, Pi, 0, True],
   ghostArc[{10.4, 10.0}, 4.0, 3.2, Pi, 3 Pi/2, True], fermArc[{10.4, 10.0}, 4.0, 3.2, 3 Pi/2, 2 Pi],
   {Black, Disk[{6.4, 10.0}, 0.31]}, opVertex[{14.4, 10.0}, 0.56, opcol], insDisk[{10.4, 6.8}, 0.44, cutc],
-  tag["(G3a)"], Text[VmuA, {0.2, 10.0}], Text[Style[Subscript[lab["A", 11.8], rmS["1"]], FontColor -> cutc], {10.4, 8.5}],
+  tag["(G3a)"], Text[VmuA, {0.2, 10.0}], Text[Style[Slc, FontColor -> cutc], {10.4, 8.5}],
   Text[Row[{up["["], cgh, up[","], lamSB, up["]"]}], {17.9, 10.0}],
   bot[Row[{Subscript[calG, rmS["2"]], up[" (\[Minus]1/2)", 11.0]}]]}, PlotRange -> swRange, ImageSize -> swSize];
 
@@ -505,7 +506,7 @@ swG3b = Graphics[{
   fermArc[{10.4, 10.0}, 4.0, 3.2, 0, Pi],
   fermArc[{10.4, 10.0}, 4.0, 3.2, Pi, 3 Pi/2], ghostArc[{10.4, 10.0}, 4.0, 3.2, 3 Pi/2, 2 Pi, True],
   {Black, Disk[{6.4, 10.0}, 0.31]}, opVertex[{14.4, 10.0}, 0.56, opcol], insDisk[{10.4, 6.8}, 0.44, cutc],
-  tag["(G3b)"], Text[VmuA, {0.2, 10.0}], Text[Style[Subscript[lab["A", 11.8], rmS["1"]], FontColor -> cutc], {10.4, 8.5}],
+  tag["(G3b)"], Text[VmuA, {0.2, 10.0}], Text[Style[Slc, FontColor -> cutc], {10.4, 8.5}],
   Text[Row[{up["["], cgh, up[","], lamSB, up["]"]}], {17.9, 10.0}],
   bot[Row[{Subscript[calG, rmS["2"]], up[" (+1)", 11.0]}]]}, PlotRange -> swRange, ImageSize -> swSize];
 
@@ -598,9 +599,9 @@ cP5 = Graphics[{
   Text[up[Style["(e)", Bold, FontSize -> 14.5]], {3.2, 15.4}],
   Text[Row[{fpp, dpc}], B0c - {2.2, 0}],
   Text[EcutLbl, {8.1, 13.8}],
-  Text[Style[Subscript[lab["A", 12.4], rmS["1"]], FontColor -> cutc], B3c + {-1.5, -0.5}],
+  Text[Style[Slc, FontColor -> cutc], B3c + {-1.5, -0.5}],
   Text[cA, {21.2, 15.5}], Text[cB, {21.4, 10.2}],
-  Text[Row[{calO, up["(", 12.0], Superscript[lab["\[Xi]", 12.0], rmS["2"]], up[") ", 12.0], Subscript[lab["A", 12.0], rmS["1"]], up[" half", 12.0]}], {12.2, 3.3}]
+  Text[Row[{calO, up["(", 12.0], Superscript[lab["\[Xi]", 12.0], rmS["2"]], up[") ", 12.0], Slc, up[" half", 12.0]}], {12.2, 3.3}]
 }, PlotRange -> compRange, ImageSize -> compSz];
 
 cP6 = Graphics[{

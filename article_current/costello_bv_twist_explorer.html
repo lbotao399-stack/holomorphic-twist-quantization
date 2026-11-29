@@ -38,16 +38,6 @@
       font-variant-numeric: tabular-nums;
     }
   </style>
-  <script>
-    (function(){
-      var v = getComputedStyle(document.documentElement).getPropertyValue('--background').trim();
-      if (!v) {
-        var st = document.createElement('style');
-        st.textContent = 'html { --background:#0b1120; --content:#111827; --card:#162033; --card-border:#26354d; --border:#2b3b55; --foreground:#f1f5f9; --muted-foreground:#94a3b8; --primary:#38bdf8; --primary-foreground:#082f49; --success:#34d399; --warning:#fbbf24; --error:#f87171; --chart-1:#38bdf8; --chart-2:#34d399; --chart-3:#fbbf24; --chart-4:#fb7185; --chart-5:#a78bfa; } html.light { --background:#f8fafc; --content:#f1f5f9; --card:#ffffff; --card-border:#e2e8f0; --border:#cbd5e1; --foreground:#0f172a; --muted-foreground:#64748b; --primary:#0284c7; --primary-foreground:#ffffff; --success:#059669; --warning:#d97706; --error:#dc2626; --chart-1:#0284c7; --chart-2:#059669; --chart-3:#d97706; --chart-4:#e11d48; --chart-5:#7c3aed; }';
-        document.head.appendChild(st);
-      }
-    })();
-  </script>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 md:p-5">
   <div class="max-w-[1440px] mx-auto space-y-4">
@@ -308,28 +298,28 @@
               Konishi 反常八张单圈三角形精确变形对照 · <span class="math-serif">𝒪<sub>Kon</sub> = φ̄<sub>I</sub> ψ̂<sub>+</sub><sup>I</sup> = φ̄<sub>I</sub>(ψ<sub>+</sub><sup>I</sup> − i√2 F̄<sup>‡I</sup>)</span>
             </h2>
             <p class="text-xs text-[var(--muted-foreground)]">
-              完整复现正文章节 §6.1 (Proposition 6.1 &amp; Figure 6.1–6.2)：上方四张物理 Yukawa–BRST 图 <span class="math-serif">S₁–S₄</span> 随 <span class="math-serif">(1−t)</span> 退场，下方四张分裂规范图 <span class="math-serif">A₁, A₂, B, C</span> 随 <span class="math-serif">t</span> 点亮并在 <span class="math-serif">t′ → 1</span> 下坍缩为单一全纯 <span class="math-serif">(γ, β, c)</span> 三角形的三个 <span class="math-serif">(0,q)</span>-形式割线
+              完整复现正文章节 §6.1 (Proposition 6.2 &amp; Figure 6.1–6.2)：上方四张物理 Yukawa–BRST 图 <span class="math-serif">Γ<sup>std</sup><sub>𝒪,ψ+</sub>, Γ<sup>std</sup><sub>𝒪,φ̄</sub>, Γ<sup>std</sup><sub>QME,ψ̄</sub>, Γ<sup>std</sup><sub>QME,φ</sub></span> 随 <span class="math-serif">(1−t)</span> 退场，下方四张分裂规范图 <span class="math-serif">Γ<sup>split</sup><sub>𝒪,ψ+</sub>, Γ<sup>split</sup><sub>𝒪,F̄‡</sub>, Γ<sup>split</sup><sub>QME,ψ̄</sub>, Γ<sup>split</sup><sub>𝒪,φ̄</sub></span> 随 <span class="math-serif">t</span> 点亮并在 <span class="math-serif">t′ → 1</span> 下坍缩为单一全纯 <span class="math-serif">(γ, β, c)</span> 三角形的三个 <span class="math-serif">(0,q)</span>-形式割线
             </p>
           </div>
           <div id="konishi-total-badge" class="px-3 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--content)] font-mono text-xs tabular-nums"></div>
         </div>
 
-        <!-- Row A: S1, S2, S3, S4 -->
+        <!-- Row A: Standard-gauge Konishi triangles -->
         <div class="space-y-2">
           <div class="flex items-center justify-between text-xs">
             <span class="font-bold text-[var(--foreground)]">
-              (a) 物理 Yukawa–BRST 通道 <span class="math-serif">c<sup>A</sup>(p₁) λ̄<sup>ȧB</sup>(p₂)</span>：四张标准规范图 <span class="math-serif">S₁, S₂, S₃, S₄</span>（总权重 <span class="font-mono" id="kon-w-std">1.000</span>）
+              (a) 物理 Yukawa–BRST 通道 <span class="math-serif">c<sup>A</sup>(p₁) λ̄<sup>ȧB</sup>(p₂)</span>：四张标准规范图 <span class="math-serif">Γ<sup>std</sup><sub>𝒪,ψ+</sub>, Γ<sup>std</sup><sub>𝒪,φ̄</sub>, Γ<sup>std</sup><sub>QME,ψ̄</sub>, Γ<sup>std</sup><sub>QME,φ</sub></span>（总权重 <span class="font-mono" id="kon-w-std">1.000</span>）
             </span>
             <span id="kon-log-cancel-pill" class="font-mono text-xs px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)]"></span>
           </div>
           <div id="konishi-s-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
         </div>
 
-        <!-- Row B: A1, A2, B, C -->
+        <!-- Row B: Split-gauge Konishi triangles -->
         <div class="space-y-2 pt-2 border-t border-[var(--card-border)]">
           <div class="flex items-center justify-between text-xs">
             <span class="font-bold text-[var(--foreground)]">
-              (b) 分裂 Dolbeault / 辅助割线通道 <span class="math-serif">c<sup>A</sup>(p₁) c<sup>B</sup>(p₂)</span>：四张图 <span class="math-serif">A₁(t,t′), A₂(t,t′), B(t), C(t)</span>（总权重 <span class="font-mono" id="kon-w-split">0.000</span>）
+              (b) 分裂 Dolbeault / 辅助割线通道 <span class="math-serif">c<sup>A</sup>(p₁) c<sup>B</sup>(p₂)</span>：四张图 <span class="math-serif">Γ<sup>split</sup><sub>𝒪,ψ+</sub>, Γ<sup>split</sup><sub>𝒪,F̄‡</sub>, Γ<sup>split</sup><sub>QME,ψ̄</sub>, Γ<sup>split</sup><sub>𝒪,φ̄</sub></span>（总权重 <span class="font-mono" id="kon-w-split">0.000</span>）
             </span>
             <span id="kon-quad-cancel-pill" class="font-mono text-xs px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)]"></span>
           </div>
@@ -341,16 +331,16 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: 3-LEG GLUON COVARIANT DRESSING (D1-D4) ==================== -->
+    <!-- ==================== TAB 3: 3-LEG GLUON COVARIANT DRESSING ==================== -->
     <section id="panel-dressing" class="hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-2.5">
           <div>
             <h2 class="text-base font-bold text-[var(--foreground)]">
-              三腿胶子 <span class="math-serif">V<sub>μ</sub></span> 费曼图与协变导数修饰 <span class="math-serif">∂<sub>+ȧ</sub> ↦ ∇<sub>+ȧ</sub> = ∂<sub>+ȧ</sub> + g[V<sub>+ȧ</sub>, −]</span>（§6.2 Proposition 6.3）
+              三腿胶子 <span class="math-serif">V<sub>μ</sub></span> 费曼图与协变导数修饰 <span class="math-serif">∂<sub>+ȧ</sub> ↦ ∇<sub>+ȧ</sub></span>（§6.2 Proposition 6.4，任意 <span class="math-serif">(𝔤, ℛ, W, W̄)</span>）
             </h2>
             <p class="text-xs text-[var(--muted-foreground)]">
-              由于胶子传播子 <span class="math-serif">⟨V<sub>μ</sub> V<sub>ν</sub>⟩<sub>t</sub> = (1 − s₁(t)) κ<sup>AB</sup> δ<sub>μν</sub> 𝒟<sub>ε,L</sub></span> 纯属非对角混合块 <span class="math-serif">Q<sub>in</sub> + Q<sub>out</sub></span>，拖动 <span class="math-serif">t</span> 至 <span class="math-serif">t ≥ 0.5 (Q<sub>mid</sub> → Q<sub>split</sub>)</span> 时，全部箱图 <span class="math-serif">D₁, D₂</span>、海鸥图 <span class="math-serif">D₃</span> 与非线性曲率图 <span class="math-serif">D₄</span> 精确归零！
+              由于胶子传播子 <span class="math-serif">⟨V<sub>μ</sub> V<sub>ν</sub>⟩<sub>t</sub> = (1 − s₁(t)) κ<sup>AB</sup> δ<sub>μν</sub> 𝒟<sub>ε,L</sub></span> 纯属非对角混合块 <span class="math-serif">Q<sub>in</sub> + Q<sub>out</sub></span>，拖动 <span class="math-serif">t</span> 至 <span class="math-serif">t ≥ 0.5 (Q<sub>mid</sub> → Q<sub>split</sub>)</span> 时，全部箱图 <span class="math-serif">Γ<sub>box,λ̄</sub>, Γ<sub>box,𝔠</sub></span>、海鸥图 <span class="math-serif">Γ<sub>seagull</sub></span> 与非线性曲率图 <span class="math-serif">Γ<sub>f<sub>++</sub><sup>(2)</sup></sub></span> 精确归零！
             </p>
           </div>
           <div id="dressing-status-pill" class="px-3 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--content)] font-mono text-xs tabular-nums"></div>
@@ -524,10 +514,10 @@
           planarClass: '−i√2 g² (∂_+ c₁)(∂_+ c₂)  ≃  +2√2 i g² λ̄_ȧ λ̄^ȧ',
           generalKernel: 'ℬ_phys(φ̄_I, ψ̂_+^J) = +i√2 g² (t_C)^K_I (t_E)^J_K c_1^C c_2^E',
           coboundaryPrim: '−ℏ (i√2 g² / 32π²) tr_R(V_+ȧ λ̄^ȧ)  +  (1−t)(Q^BV+δ_susy)[(i√2 g²/64π²) tr_R(V_+ȧ ∂_+^ȧ c)]',
-          summary: '物理标准规范下由 4 张 Yukawa–BRST 三角形 S₁–S₄ 给出（单图携带 ±½ log(3/2)，在 S₁+S₂ 与 S₃+S₄ 中成对相消）；沿 t→1 连续切换为分裂规范 Dolbeault 割线 A₁, A₂, B, C，再沿 t′→1 将辅助 ψ_+ 割线 A₁=(1−t′)/9 压缩为零，同时 P_ac^(t′)(λ̄, V^‡+) 收缩焊接 ∂_+c ↦ 2λ̄。',
+          summary: '物理标准规范下由 4 张 Yukawa–BRST 三角形 Γ^std_{𝒪,ψ+}, Γ^std_{𝒪,φ̄}, Γ^std_{QME,ψ̄}, Γ^std_{QME,φ} 给出（单图携带 ±½ log(3/2)，在算符割对与 QME 割对中成对相消）；沿 t→1 连续切换为分裂规范割线 Γ^split_{𝒪,ψ+}, Γ^split_{𝒪,F̄‡}, Γ^split_{QME,ψ̄}, Γ^split_{𝒪,φ̄}，再沿 t′→1 将辅助 ψ_+ 割线 Γ^split_{𝒪,ψ+}=(1−t′)/9 压缩为零，同时 P_ac^(t′)(λ̄, V^‡+) 收缩焊接 ∂_+c ↦ 2λ̄。',
           diagrams: [
             {
-              id: 'S12', name: 'S₁ + S₂ (Yukawa–BRST 割 e₁)',
+              id: 'S12', name: 'Γ^std_{𝒪,ψ+} + Γ^std_{𝒪,φ̄} (+{S_int, 𝒪} 割)',
               kind: 'std', cutEdge: 1,
               e1: { type: 'cut', lbl: 'Ǩ_ε(ψ_+ ψ^‡+)' },
               e2: { type: 'fer', lbl: 'ψ̂_+ ψ̄ (恒 1)' },
@@ -539,7 +529,7 @@
               ampTextFn: (sig, t, tp) => `${((1 - t) / 3).toFixed(3)} Θ_std  [±½(1−t)log(3/2) 成对抵消]`
             },
             {
-              id: 'S34', name: 'S₃ + S₄ (Yukawa–BRST 割 e₂)',
+              id: 'S34', name: 'Γ^std_{QME,ψ̄} + Γ^std_{QME,φ} (−½{S_int,S_int} 割)',
               kind: 'std', cutEdge: 2,
               e1: { type: 'fer', lbl: 'ψ̂_+ ψ̄' },
               e2: { type: 'cut', lbl: 'Ǩ_ε(ψ̄ ψ^‡)' },
@@ -551,7 +541,7 @@
               ampTextFn: (sig, t, tp) => `${((1 - t) / 6).toFixed(3)} Θ_std  [∓½(1−t)log(3/2) 成对抵消]`
             },
             {
-              id: 'A1', name: 'A₁(t, t′) (辅助 ψ_+ 割线 → 0)',
+              id: 'A1', name: 'Γ^split_{𝒪,ψ+}(t, t′) (辅助 ψ_+ 割线 → 0)',
               kind: 'aux', cutEdge: 1,
               e1: { type: 'cut', lbl: 'Ǩ_ε(ψ_+ ψ^‡+)' },
               e2: { type: 'fer', lbl: 'ψ_+ ψ̄ [(1−t′)/3]' },
@@ -566,7 +556,7 @@
               }
             },
             {
-              id: 'A2', name: 'A₂(t, t′) (β^(0)–γ^(2) 全纯割 e₁)',
+              id: 'A2', name: 'Γ^split_{𝒪,F̄‡} → Γ^hol_{𝒪,β^(0)} (β^(0)–γ^(2) 割)',
               kind: 'hol', cutEdge: 1,
               e1: { type: 'cut', lbl: 'Ǩ_ε(F̄ F̄^‡)' },
               e2: { type: 'hol', lbl: 'F̄^‡ ψ̄ [(2+t′)/3]' },
@@ -581,7 +571,7 @@
               }
             },
             {
-              id: 'B', name: 'B(t, t′) (β^(1)–γ^(1) 全纯割 e₂)',
+              id: 'B', name: 'Γ^split_{QME,ψ̄} → Γ^hol_{QME,β^(1)} (β^(1)–γ^(1) 割)',
               kind: 'hol', cutEdge: 2,
               e1: { type: 'hol', lbl: 'β^(0) γ^(1)' },
               e2: { type: 'cut', lbl: 'Ǩ_ε(ψ̄ ψ̄^‡)' },
@@ -593,7 +583,7 @@
               ampTextFn: (sig, t, tp) => `${(t / 3).toFixed(3)} Θ₀  →  1/3 Θ₀`
             },
             {
-              id: 'C', name: 'C(t, t′) (γ^(0)–β^(2) 全纯割 e₃ + x=y 融合)',
+              id: 'C', name: 'Γ^split_{𝒪,φ̄} → Γ^hol_{𝒪,γ^(0)} (γ^(0)–β^(2) 割)',
               kind: 'hol', cutEdge: 3,
               e1: { type: 'hol', lbl: 'β^(0) γ^(1)' },
               e2: { type: 'hol', lbl: 'γ^(1) β^(1)' },
@@ -1515,17 +1505,17 @@
         document.getElementById('konishi-total-badge').innerHTML =
           `总有效类 = <span style="color:var(--success)" class="font-bold">${(wStd + sumSplit).toFixed(4)}</span> × (+i√2 g² / 16π²) tr_R(λ̄_ȧ λ̄^ȧ)  [全路径严格守恒 = 1.0000]`;
         document.getElementById('kon-log-cancel-pill').innerHTML =
-          `S₁+S₂: (+${(0.5 * wStd).toFixed(2)} − ${(0.5 * wStd).toFixed(2)}) ln(3/2) = <strong style="color:var(--success)">0</strong> · S₃+S₄: (−${(0.5 * wStd).toFixed(2)} + ${(0.5 * wStd).toFixed(2)}) ln(3/2) = <strong style="color:var(--success)">0</strong>`;
+          `Γ^std_{𝒪,ψ+}+Γ^std_{𝒪,φ̄}: (+${(0.5 * wStd).toFixed(2)} − ${(0.5 * wStd).toFixed(2)}) ln(3/2) = <strong style="color:var(--success)">0</strong> · Γ^std_{QME,ψ̄}+Γ^std_{QME,φ}: (−${(0.5 * wStd).toFixed(2)} + ${(0.5 * wStd).toFixed(2)}) ln(3/2) = <strong style="color:var(--success)">0</strong>`;
         document.getElementById('kon-quad-cancel-pill').innerHTML =
           t < 1
-            ? `二次项相消: A₁(t)+A₂(t) = [⅓t − ⅔t²/3] + [⅔t²/3] = <strong style="color:var(--success)">${(t / 3).toFixed(3)} Θ₀</strong> (严格仿射！)`
-            : `t′ 旋转: A₁(t′)+A₂(t′) = ${(wA1).toFixed(3)} + ${(wA2).toFixed(3)} = <strong style="color:var(--success)">0.333 Θ₀</strong>`;
+            ? `二次项相消: Γ^split_{𝒪,ψ+}+Γ^split_{𝒪,F̄‡} = [⅓t − ⅔t²/3] + [⅔t²/3] = <strong style="color:var(--success)">${(t / 3).toFixed(3)} Θ₀</strong> (严格仿射！)`
+            : `t′ 旋转: Γ^split_{𝒪,ψ+}+Γ^split_{𝒪,F̄‡} = ${(wA1).toFixed(3)} + ${(wA2).toFixed(3)} = <strong style="color:var(--success)">0.333 Θ₀</strong>`;
 
         const sCards = [
-          { id: 'S₁', cut: 1, sign: '+½', rat: '+⅙(∂_+c)λ̄ + 1/12 c(∂_+λ̄)', e1: { type: 'cut', lbl: 'Ǩ_ε(ψ_+ψ^‡+)' }, e2: { type: 'fer', lbl: 'ψ̂_+ ψ̄ (k₂)' }, e3: { type: 'bos', lbl: '(1−t)φ φ̄' } },
-          { id: 'S₂', cut: 1, sign: '−½', rat: '+⅙(∂_+c)λ̄ + 1/12 c(∂_+λ̄)', e1: { type: 'cut', lbl: 'Ǩ_ε(φ φ^‡)' }, e2: { type: 'fer', lbl: 'ψ̂_+ ψ̄ (k₃)' }, e3: { type: 'bos', lbl: '(1−t)φ φ̄' } },
-          { id: 'S₃', cut: 2, sign: '−½', rat: '+1/12(∂_+c)λ̄ − 1/12 c(∂_+λ̄)', e1: { type: 'fer', lbl: 'ψ̂_+ ψ̄ (k₁)' }, e2: { type: 'cut', lbl: 'Ǩ_ε(ψ̄ ψ^‡)' }, e3: { type: 'bos', lbl: '(1−t)φ φ̄' } },
-          { id: 'S₄', cut: 2, sign: '+½', rat: '+1/12(∂_+c)λ̄ − 1/12 c(∂_+λ̄)', e1: { type: 'fer', lbl: 'ψ̂_+ ψ̄ (k₃)' }, e2: { type: 'cut', lbl: 'Ǩ_ε(ψ̄ ψ^‡)' }, e3: { type: 'bos', lbl: '(1−t)φ φ̄' } }
+          { id: 'Γ^std_{𝒪,ψ+}', cut: 1, sign: '+½', rat: '+⅙(∂_+c)λ̄ + 1/12 c(∂_+λ̄)', e1: { type: 'cut', lbl: 'Ǩ_ε(ψ_+ψ^‡+)' }, e2: { type: 'fer', lbl: 'ψ̂_+ ψ̄ (k₂)' }, e3: { type: 'bos', lbl: '(1−t)φ φ̄' } },
+          { id: 'Γ^std_{𝒪,φ̄}', cut: 1, sign: '−½', rat: '+⅙(∂_+c)λ̄ + 1/12 c(∂_+λ̄)', e1: { type: 'cut', lbl: 'Ǩ_ε(φ φ^‡)' }, e2: { type: 'fer', lbl: 'ψ̂_+ ψ̄ (k₃)' }, e3: { type: 'bos', lbl: '(1−t)φ φ̄' } },
+          { id: 'Γ^std_{QME,ψ̄}', cut: 2, sign: '−½', rat: '+1/12(∂_+c)λ̄ − 1/12 c(∂_+λ̄)', e1: { type: 'fer', lbl: 'ψ̂_+ ψ̄ (k₁)' }, e2: { type: 'cut', lbl: 'Ǩ_ε(ψ̄ ψ^‡)' }, e3: { type: 'bos', lbl: '(1−t)φ φ̄' } },
+          { id: 'Γ^std_{QME,φ}', cut: 2, sign: '+½', rat: '+1/12(∂_+c)λ̄ − 1/12 c(∂_+λ̄)', e1: { type: 'fer', lbl: 'ψ̂_+ ψ̄ (k₃)' }, e2: { type: 'cut', lbl: 'Ǩ_ε(ψ̄ ψ^‡)' }, e3: { type: 'bos', lbl: '(1−t)φ φ̄' } }
         ];
 
         document.getElementById('konishi-s-grid').innerHTML = sCards.map((c) => {
@@ -1538,7 +1528,7 @@
           return `
             <div class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-2.5 space-y-1.5 ${wStd < 0.01 ? 'opacity-55' : ''}">
               <div class="flex items-center justify-between text-xs font-mono">
-                <span class="font-bold text-[var(--foreground)]">图 ${c.id}(t)</span>
+                <span class="font-bold text-[var(--foreground)]">${c.id}(t)</span>
                 <span style="color:var(--warning)">(1−t) = ${wStd.toFixed(3)}</span>
               </div>
               <div class="rounded bg-[var(--card)] border border-[var(--card-border)]">${renderTriangleSVG(diag, pal)}</div>
@@ -1550,10 +1540,10 @@
         }).join('');
 
         const aCards = [
-          { id: 'A₁(t, t′)', w: wA1 * 3, val: wA1, hasCon: false, formula: '⅓t(1−⅔t)Θ₀ → (1−t′)/9 Θ₀', e1: { type: 'cut', lbl: 'Ǩ_ε(ψ_+ψ^‡+)' }, e2: { type: 'fer', lbl: 'ψ_+ ψ̄' }, e3: { type: 'hol', lbl: 't φ̄ ψ̄^‡' }, note: '辅助 ψ_+ 割线：t′=1 时精确坍缩为 0' },
-          { id: 'A₂(t, t′)', w: wA2 * 3, val: wA2, hasCon: true, formula: '2/9 t² Θ₀ → (2+t′)/9 Θ₀', e1: { type: 'cut', lbl: 'Ǩ_ε(F̄ F̄^‡)' }, e2: { type: 'hol', lbl: 'F̄^‡ ψ̄' }, e3: { type: 'hol', lbl: 't φ̄ ψ̄^‡' }, note: '全纯 (0,q) 割 #1：β^(0)–γ^(2) 割 → 1/3 Θ₀' },
-          { id: 'B(t, t′)', w: wB * 3, val: wB, hasCon: true, formula: '⅓ t Θ₀ → ⅓ Θ₀', e1: { type: 'hol', lbl: 'β^(0) γ^(1)' }, e2: { type: 'cut', lbl: 'Ǩ_ε(ψ̄ ψ̄^‡)' }, e3: { type: 'hol', lbl: 't γ^(0) β^(1)' }, note: '全纯 (0,q) 割 #2：β^(1)–γ^(1) 割 → 1/3 Θ₀' },
-          { id: 'C(t, t′)', w: wC * 3, val: wC, hasCon: true, formula: '⅓ t Θ₀ → ⅓ Θ₀', e1: { type: 'hol', lbl: 'β^(0) γ^(1)' }, e2: { type: 'hol', lbl: 'γ^(1) β^(1)' }, e3: { type: 'cut', lbl: 'Ǩ_ε(φ̄ φ̄^‡)' }, note: '全纯 (0,q) 割 #3：γ^(0)–β^(2) 割 → 1/3 Θ₀' }
+          { id: 'Γ^split_{𝒪,ψ+}(t, t′)', w: wA1 * 3, val: wA1, hasCon: false, formula: '⅓t(1−⅔t)Θ₀ → (1−t′)/9 Θ₀', e1: { type: 'cut', lbl: 'Ǩ_ε(ψ_+ψ^‡+)' }, e2: { type: 'fer', lbl: 'ψ_+ ψ̄' }, e3: { type: 'hol', lbl: 't φ̄ ψ̄^‡' }, note: '辅助 ψ_+ 割线：t′=1 时精确坍缩为 0' },
+          { id: 'Γ^split_{𝒪,F̄‡} → Γ^hol_{𝒪,β^(0)}', w: wA2 * 3, val: wA2, hasCon: true, formula: '2/9 t² Θ₀ → (2+t′)/9 Θ₀', e1: { type: 'cut', lbl: 'Ǩ_ε(F̄ F̄^‡)' }, e2: { type: 'hol', lbl: 'F̄^‡ ψ̄' }, e3: { type: 'hol', lbl: 't φ̄ ψ̄^‡' }, note: '全纯 (0,q) 割 #1：β^(0)–γ^(2) 割 → 1/3 Θ₀' },
+          { id: 'Γ^split_{QME,ψ̄} → Γ^hol_{QME,β^(1)}', w: wB * 3, val: wB, hasCon: true, formula: '⅓ t Θ₀ → ⅓ Θ₀', e1: { type: 'hol', lbl: 'β^(0) γ^(1)' }, e2: { type: 'cut', lbl: 'Ǩ_ε(ψ̄ ψ̄^‡)' }, e3: { type: 'hol', lbl: 't γ^(0) β^(1)' }, note: '全纯 (0,q) 割 #2：β^(1)–γ^(1) 割 → 1/3 Θ₀' },
+          { id: 'Γ^split_{𝒪,φ̄} → Γ^hol_{𝒪,γ^(0)}', w: wC * 3, val: wC, hasCon: true, formula: '⅓ t Θ₀ → ⅓ Θ₀', e1: { type: 'hol', lbl: 'β^(0) γ^(1)' }, e2: { type: 'hol', lbl: 'γ^(1) β^(1)' }, e3: { type: 'cut', lbl: 'Ǩ_ε(φ̄ φ̄^‡)' }, note: '全纯 (0,q) 割 #3：γ^(0)–β^(2) 割 → 1/3 Θ₀' }
         ];
 
         document.getElementById('konishi-a-grid').innerHTML = aCards.map((c) => {
@@ -1566,7 +1556,7 @@
           return `
             <div class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-2.5 space-y-1.5 ${c.val < 0.004 ? 'opacity-55' : ''}">
               <div class="flex items-center justify-between text-xs font-mono">
-                <span class="font-bold text-[var(--foreground)]">图 ${c.id}</span>
+                <span class="font-bold text-[var(--foreground)]">${c.id}</span>
                 <span style="color:${c.hasCon ? 'var(--success)' : 'var(--warning)'}">${c.val.toFixed(4)} Θ₀</span>
               </div>
               <div class="rounded bg-[var(--card)] border border-[var(--card-border)]">${renderTriangleSVG(diag, pal)}</div>
@@ -1578,7 +1568,7 @@
         }).join('');
 
         document.getElementById('konishi-soldering-box').innerHTML = `
-          <div class="font-bold text-[var(--foreground)]">规范无关性焊接恒等式 (式 6.8 &amp; 式 6.13)：为何外腿 <span class="math-serif">(∂_+ c)λ̄</span> 与 <span class="math-serif">(∂_+ c)(∂_+ c)</span> 给出同一个物理 Konishi 反常？</div>
+          <div class="font-bold text-[var(--foreground)]">规范无关性焊接恒等式 (式 6.16 &amp; 式 6.24)：为何外腿 <span class="math-serif">(∂_+ c)λ̄</span> 与 <span class="math-serif">(∂_+ c)(∂_+ c)</span> 给出同一个物理 Konishi 反常？</div>
           <div class="font-mono text-xs text-[var(--foreground)] bg-[var(--card)] border border-[var(--card-border)] rounded p-2.5 leading-relaxed">
             • 仿射同伦桥 (t ∈ [0,1]):  Θ(t) = ${wStd.toFixed(3)} Θ_std + ${sumSplit.toFixed(3)} Θ_split = Θ_split + ${(1 - t).toFixed(3)} · (Q^BV + δ_susy)[ J (i√2 g² / 64π²) tr_R(V_{+ȧ} ∂_+^ȧ c) ]<br/>
             • 焊接映射 (t′ → 1):  P_ac^{(t′)}(λ̄_ȧ, V^{‡+ȧ})(p) = +½(e^{−εp²} − ${(1 - tp).toFixed(2)} e^{−Lp²}) ⟶ +½   ⟹   π(λ̄_ȧ) = ½ ∂_{+ȧ} c<br/>
@@ -1586,41 +1576,41 @@
           </div>`;
       }
 
-      // ---------- Render Tab 3: 3-Leg Gluon Covariant Dressing (D1-D4) ----------
+      // ---------- Render Tab 3: 3-Leg Gluon Covariant Dressing ----------
       function renderTabDressing(pal) {
         const wGlu = Math.max(0, 1 - s1Of(state.t)); // Vanishes for ALL t >= 0.5!
         const pill = document.getElementById('dressing-status-pill');
         if (wGlu < 0.005) {
-          pill.innerHTML = `<span style="color:var(--success)" class="font-bold">✓ t = ${state.t.toFixed(2)} ≥ 0.5：⟨V_μ V_ν⟩_t ≡ 0，全部三腿胶子圈图 D₁–D₄ 严格脱落为零！</span>`;
+          pill.innerHTML = `<span style="color:var(--success)" class="font-bold">✓ t = ${state.t.toFixed(2)} ≥ 0.5：⟨V_μ V_ν⟩_t ≡ 0，全部三腿胶子圈图 Γ_{box,λ̄}, Γ_{box,𝔠}, Γ_{seagull}, Γ_{f_{++}^{(2)}} 严格脱落为零！</span>`;
         } else {
-          pill.innerHTML = `胶子传播子活跃度 (1 − s₁(t)) = <span class="font-bold" style="color:var(--warning)">${wGlu.toFixed(3)}</span> · 三腿箱图与海鸥图贡献 4/3 协变系数`;
+          pill.innerHTML = `胶子传播子活跃度 (1 − s₁(t)) = <span class="font-bold" style="color:var(--warning)">${wGlu.toFixed(3)}</span> · 三腿箱图与海鸥图贡献 ⅓ 协变补项 (⅔ + ⅓ = 1)`;
         }
 
         const dCards = [
           {
-            id: 'D₁ (24 张四顶点胶子箱图)',
-            sub: '𝒪₁₂ → tr(λ̄_ȧ [V_+^ȧ, Φ̄₃])',
-            amp: `−(4g²ȳN / 16π²) ln(4/3) × ${wGlu.toFixed(3)}`,
-            note: '与无割线算符混合 (−4 ln 3/2) 合并：ln(4/3) + ln(3/2) = ln 2，精确抵消局部抵消项！',
-            box: true, extLbl: 'V_μ, λ̄, Φ̄₃'
+            id: 'Γ_{box,λ̄} (24 张四顶点胶子–胶微子箱图)',
+            sub: '𝒪_ω → −g C^B_{AE} λ̄_ȧ^A V_+^{ȧE} 𝒲_B(φ̄)',
+            amp: `−(g / 16π²) ln(4/3) C^B_{AE} λ̄_ȧ^A V_+^{ȧE} 𝒲_B × ${wGlu.toFixed(3)}`,
+            note: '与无割线算符混合 (−ln 3/2) 合并：ln(4/3) + ln(3/2) = ln 2，精确抵消局部抵消项！',
+            box: true, extLbl: 'V_μ, λ̄, φ̄_K'
           },
           {
-            id: 'D₂ (24 张鬼–胶子四顶点箱图)',
-            sub: '𝒪₁₂ → tr((∂_{+ȧ}c)[V_+^ȧ, Φ̄₃])',
-            amp: `+(g²ȳN / 16π²)(2 ln 4/3 − ⅓) × ${wGlu.toFixed(3)}`,
-            note: '经 s F_std 上边缘减除后向 ∇_+ 贡献关键有理数 +4/3（与双腿 8/3 拼成 8/3 + 4/3 = 4）！',
-            box: true, extLbl: 'V_μ, c, Φ̄₃'
+            id: 'Γ_{box,𝔠} (24 张四顶点胶子–鬼箱图)',
+            sub: '𝒪_ω → C^B_{AE}(∂_{+ȧ}c^A)V_+^{ȧE} 𝒲_B(φ̄)',
+            amp: `+(g / 64π²)(2 ln 4/3 − ⅓) C^B_{AE}(∂_+c^A)V_+^E 𝒲_B × ${wGlu.toFixed(3)}`,
+            note: '经 s₀ F_std 上边缘减除后向 (∇_+ 𝒲)_A 贡献剩余有理数 +⅓（与双腿 ⅔ 拼成 ⅔ + ⅓ = 1）！',
+            box: true, extLbl: 'V_μ, c, φ̄_K'
           },
           {
-            id: 'D₃ (标量–胶子四次海鸥图 S^(4))',
-            sub: 'V² φ̄ φ 四次规范顶点三角形',
-            amp: `(g³N / 16π²)[6 ln(3/2) λ̄ − (3 ln 3/2 + 3/2)∂_+c] × ${(wGlu * (1 - state.t)).toFixed(3)}`,
-            note: '满足精确 −2 : 1 BRST 上边缘比；在 Q_split 下因 π(V_+)=π(φ)=0 逐点消失！',
+            id: 'Γ_{seagull} (标量–胶子四次海鸥图 S^(4))',
+            sub: 'V² φ̄ φ 四次规范顶点三角形 (𝒪_η)',
+            amp: `[λ̄_ȧ^A V_+^{ȧE} : (∂_{+ȧ}c^A)V_+^{ȧE} = −2 : 1] × ${(wGlu * (1 - state.t)).toFixed(3)}`,
+            note: '满足精确 −2 : 1 BRST 上边缘比组装 (∇_+ φ̄)_I；在 Q_split 下因 π(V_+)=π(φ)=0 逐点消失！',
             box: false, extLbl: 'V_+, λ̄, φ̄'
           },
           {
-            id: 'D₄ (非线性曲率算符三角形 𝒪^(3))',
-            sub: '来自 f_{++}^{(2)} = ½g[V_{+ȧ}, V_+^ȧ]',
+            id: 'Γ_{f_{++}^{(2)}} (非线性曲率算符三角形 𝒪^(3))',
+            sub: '来自 f_{++}^{(2)A} = −½g C^A_{BC} V_{+ȧ}^B V_+^{ȧC}',
             amp: `[−4 ln(3/2) + 4 ln(3/2)] × ${wGlu.toFixed(3)} = 0.000`,
             note: '相邻割线成对抵消 (−4 ln 3/2 + 4 ln 3/2 = 0)，在 t ≥ ½ 时内线胶子传播子本身亦恒为零！',
             box: false, extLbl: 'V_+, c, φ̄'
