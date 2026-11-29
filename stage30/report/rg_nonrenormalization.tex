@@ -1,0 +1,62 @@
+% Stage 30 drop-in: scale dependence and the non-renormalization of Wbar.
+% Place directly after the stage-29 drop-in (end of subsection subsec:ct-independence in sec7_supercharge.tex).
+% Uses: lem:sdr-weights, lem:enum, app:def, app:conventions (half-superspace formula), thm:chiral-W, thm:transfer, thm:def,
+%       inp:costello, inp:williams, thm:path, lem:homotopy-operators, thm:ct-independence, prop:one-loop-wbar,
+%       cor:all-order-wbar, eq:dil-bulk-anomaly.
+% Bibitems needed:
+% \bibitem{GRS} M.~T.~Grisaru, W.~Siegel, and M.~Ro\v{c}ek, \emph{Improved methods for supergraphs}, Nucl.\ Phys.\ B \textbf{159} (1979), 429--450.
+% \bibitem{SeibergNR} N.~Seiberg, \emph{Naturalness versus supersymmetric non-renormalization theorems}, Phys.\ Lett.\ B \textbf{318} (1993), 469--475, arXiv:hep-ph/9309335.
+% \bibitem{MartinVaughn} S.~P.~Martin and M.~T.~Vaughn, \emph{Two-loop renormalization group equations for soft supersymmetry-breaking couplings}, Phys.\ Rev.\ D \textbf{50} (1994), 2282--2292, arXiv:hep-ph/9311340.
+
+\subsubsection{Scale dependence and the non-renormalization of \texorpdfstring{$\Wb$}{W-bar}}\label{subsubsec:rg-wbar}
+
+Theorem~\ref{thm:ct-independence} leaves a single parameter, the matched coupling $\Wb(\hbar)$. Finite counterterms move it at will, since $\int\dd^2\bar{\theta}\,P(\bar{\Phi})$ is closed for every $P \in \Wmarg$. The remaining question is whether loops make it run. In Costello's framework running is the action of dilations on the space of quantizations~\cite[Ch.~4]{Costello}. The holomorphic theory has no scale: its quantization needs no counterterms. Because the twist transfer commutes with dilations, the matched coupling cannot run, and the scale dependence of every counterterm is a redefinition of fields.
+
+The relevant dilation is the one that fixes the twisting spinor. Let $D_\lambda$ ($\lambda > 0$) act by $x \mapsto \lambda x$ and by rescaling every field and antifield with $\lambda^{\mathrm{wt}}$, where $\mathrm{wt} = \Delta_{\mathrm{can}} + \frac{1}{2}R + \mathrm{tdeg}$ is the weight of Definition~\ref{def:n1-bv-action}. The constant ghost $\xi^-$ has $(\Delta_{\mathrm{can}}, R, \mathrm{tdeg}) = (-\frac{1}{2}, 1, 0)$, so its weight is $0$ and $D_\lambda$ fixes $\xi_0$. On a quantization set
+\begin{equation}\label{eq:dilation-flow}
+(\rho_\lambda S_{\mathrm{int}})[L] := D_\lambda^*\big(S_{\mathrm{int}}[\lambda^2L]\big),
+\end{equation}
+and define $\rho_\lambda$ in the same way on holomorphic quantizations with the weights of~\eqref{eq:app-weights}.
+
+\begin{lemma}[Dilations and the twist]\label{lem:dilations}
+Under the hypotheses of Theorem~\ref{thm:def}:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item $\rho_\lambda$ maps $F$-equivariant quantizations of $S(\xi_0)$ in gauge $\Qstd$ to $F$-equivariant quantizations of $S(\xi_0)$ in gauge $\Qstd$;
+  \item $\Ttwist\circ\rho_\lambda$ and $\rho_\lambda\circ\Ttwist$ are homotopic;
+  \item the counterterm-free holomorphic quantization at every $\Wb \in \Wmarg$ is fixed by $\rho_\lambda$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $S(\xi_0)$ has weight $4$ and the gauge fermions of the path $\Qstd \to \Qmid \to \Qsplit$ are weight homogeneous, so $D_\lambda^*$ preserves the classical action and the gauge-fixed BV structure. The heat kernel obeys $D_\lambda^*K_t = K_{t/\lambda^2}$, hence $D_\lambda^*P(\eps, L) = P(\eps/\lambda^2, L/\lambda^2)$. The image of a quantization is therefore again a solution of the QME at every scale, whose purely singular counterterms are those of Input~\ref{inp:costello}(1) at the rescaled cutoff. $D_\lambda$ commutes with the flavour group. (2) By Lemma~\ref{lem:sdr-weights}, $\iota$ and $\pi$ have weight $0$ and $\PacZ$ has weight $-1$. The transfer pairs $\PacZ$ with vertices of weight $+1$, and the heat-kernel cutoffs of $\Pac$ and $\Phol$ rescale as in~(1). Hence every step of $\Ttwist$ (the dressing, the transport along the gauge path of Theorem~\ref{thm:path} and the pushforward of Proposition~\ref{prop:push}) intertwines $D_\lambda^*$ with the corresponding change of scale. The Kan lifts in Theorem~\ref{thm:path} are unique up to homotopy. (3) The classical holomorphic action at a marginal $\Wb$ has weight $4$ (Lemma~\ref{lem:enum}). The quantization needs no counterterms (Input~\ref{inp:williams}, Theorem~\ref{thm:transfer}(2)), so $D_\lambda^*$ fixes the bare action and maps $\Phol(\eps, L)$ to $\Phol(\eps/\lambda^2, L/\lambda^2)$. The limits $\eps \to 0^+$ therefore agree.
+\end{proof}
+
+\begin{theorem}[The renormalization group acts on twisted quantizations by flavour rotations]\label{thm:rg-wbar}
+Assume the hypotheses of Theorem~\ref{thm:def}, and let $S_{\mathrm{int}}$ be an $F$-equivariant quantization of $S(\xi_0)$ in gauge $\Qstd$, with any finite counterterms. For every $\lambda > 0$,
+\begin{equation}\label{eq:rg-wbar}
+\Wb_{\rho_\lambda S_{\mathrm{int}}}(\hbar) \in \exp\big(\hbar\ff^F[[\hbar]]\big)\cdot\Wb_{S_{\mathrm{int}}}(\hbar).
+\end{equation}
+Equivalently, $\rho_\lambda S_{\mathrm{int}}$ is homotopic to the image of $S_{\mathrm{int}}$ under a flavour rotation $\bar{\phi} \mapsto \bar{\phi}\,\ee^{\hbar m_\lambda}$, $m_\lambda \in \ff^F[[\hbar]]$. Consequently:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item at every loop order, the scale dependence of the counterterms of $S_{\mathrm{int}}$ is a field and antifield redefinition followed by a flavour rotation of the antichiral letters. This covers the logarithms of the antichiral superpotential, of the BV-transformation part, of the gauge coupling and of $W$;
+  \item the pages $(\BPS_r, d_r)$ of $\rho_\lambda S_{\mathrm{int}}$ and of $S_{\mathrm{int}}$ are isomorphic for all $r \ge 1$: the twisted supercharge does not depend on the scale;
+  \item take the quantizations $S_{\mathrm{int}}^{\Wb}$ of Theorem~\ref{thm:ct-independence}(3), whose matched coupling is the classical $\Wb$. Then the running coupling defined by $\rho_\lambda S_{\mathrm{int}}^{\Wb} \simeq S_{\mathrm{int}}^{\Wb(\lambda)}$ is a flavour rotation, $\Wb(\lambda) \in \exp(\hbar\ff^F[[\hbar]])\cdot\Wb$. Hence $\beta_{\Wb} = \gamma\cdot\Wb$ with $\gamma \in \ff^F[[\hbar]]$, at every loop order and for every $(\fg, \cR, \Wb)$;
+  \item for any quantization, the difference $\Wb(\hbar) - \Wb$ is invariant under the renormalization group modulo $\exp(\hbar\ff^F)$: it is a scale-independent reparametrization of the coupling, which Theorem~\ref{thm:ct-independence}(3) removes.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:dilations}(2)--(3) and Theorem~\ref{thm:def}(2),
+\[
+\Ttwist(\rho_\lambda S_{\mathrm{int}}) \simeq \rho_\lambda\,\Ttwist(S_{\mathrm{int}}) \simeq \rho_\lambda\,\Ihol\big(\Wb_{S_{\mathrm{int}}}(\hbar)\big) = \Ihol\big(\Wb_{S_{\mathrm{int}}}(\hbar)\big),
+\]
+and the uniqueness in Theorem~\ref{thm:def}(2) gives~\eqref{eq:rg-wbar}. Since $\Ttwist$ is a weak equivalence (Theorem~\ref{thm:transfer}(1)) and twisted quantizations are classified up to homotopy by $\Wb(\hbar)$ modulo $\exp(\hbar\ff^F)$, $\rho_\lambda S_{\mathrm{int}}$ is homotopic to the flavour rotation of $S_{\mathrm{int}}$. (1) By Lemma~\ref{lem:homotopy-operators}, a homotopy is a filtered canonical transformation. In the twisted complex the gauge-coupling directions are $s$-exact (Steps~1--2 of Appendix~\ref{app:def}) and the $W$-directions lie in the contractible $F^1$ (Theorem~\ref{thm:chiral-W}(2)), so their running is part of that transformation. (2) This follows from Theorem~\ref{thm:ct-independence}(1), since a flavour rotation acts on letters by an isomorphism. (3) By Theorem~\ref{thm:ct-independence}(1), quantizations with the same matched coupling are homotopic, so $\Wb(\lambda) = \Wb_{\rho_\lambda S^{\Wb}_{\mathrm{int}}}(\hbar)$ up to flavour rotations, and~\eqref{eq:rg-wbar} gives $\Wb(\lambda) \in \exp(\hbar\ff^F)\cdot\Wb$. Differentiating at $\lambda = 1$ gives $\beta_{\Wb} = \gamma\cdot\Wb$ with $\gamma = \hbar\,\partial_{\log\lambda}m_\lambda|_{\lambda=1}$. (4) This is~\eqref{eq:rg-wbar} read for a single quantization.
+\end{proof}
+
+In the untwisted complex the dilatation has the non-exact bulk anomaly~\eqref{eq:dil-bulk-anomaly}, proportional to $\beta(g)\int F^2$. After twisting, $\int F^2$ is the gauge-coupling direction $g\,\partial_gS$ modulo $s$-exact terms, which Appendix~\ref{app:def} shows to be exact. The running of $g$ therefore survives in the twisted theory only as a canonical transformation, which is item~(1).
+
+\begin{remark}[Relation to the supersymmetric non-renormalization theorems]\label{rem:nr-literature}
+In superspace perturbation theory every loop correction is a $D$-term~\cite{GRS}. Seiberg derived the non-renormalization of the superpotential from holomorphy in the couplings~\cite{SeibergNR}. In dimensional reduction the general two-loop superpotential $\beta$-function is $\beta_{Y^{ijk}} = Y^{ijp}\gamma_p{}^k + (k \leftrightarrow i) + (k \leftrightarrow j)$~\cite{MartinVaughn}, a flavour rotation as in Theorem~\ref{thm:rg-wbar}(3). Theorem~\ref{thm:rg-wbar} is the twisted form of these statements. $D$-terms and chiral $F$-terms are $Q_-$-exact by the half-superspace formula of Appendix~\ref{app:conventions}, so the only coupling the twist sees is $\Wb$, and the twisted theory has no scale. The proof uses neither superspace nor a supersymmetric regulator: the heat-kernel quantization in gauge $\Qstd$ preserves only $Q_-$ and the BRST symmetry. Its scope is the massless marginal sector of Theorem~\ref{thm:def}. A finite counterterm along $\Wmarg/(\ff\cdot\Wb)$ is never generated by the running: it is a choice of coordinate on the space of theories. For graph-generated choices it lies in $\ff\cdot\Wb$ at one loop (Proposition~\ref{prop:one-loop-wbar}) and to all orders when $\Wb$ is multiplicity free (Corollary~\ref{cor:all-order-wbar}).
+\end{remark}
+
+Together, Theorems~\ref{thm:ct-independence} and~\ref{thm:rg-wbar} give the following answer. Quantize the physical theory in Costello's BV formalism with arbitrary finite counterterms subject only to the quantum master equation. The pages of the physical supercharge are the holomorphic pages at the matched coupling $\Wb(\hbar)$. This coupling does not run, and every scale-dependent counterterm is a field redefinition. The one remaining freedom, a finite shift of $\Wb$, is fixed by the antichiral counterterms of Theorem~\ref{thm:ct-independence}(3), after which the physical $Q_n$ is the holomorphic $Q_n$ at the classical coupling.
