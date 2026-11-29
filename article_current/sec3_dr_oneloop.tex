@@ -1,6 +1,117 @@
 \section{One-Loop Composite-Operator Supercharge in Dimensional Regularization}\label{sec:dr-oneloop}\label{subsec:bmhv-composite}
 
-Before introducing Costello's proper-time BV formalism (Section~\ref{sec:costello-primer}) or taking the four-dimensional holomorphic twist (Sections~\ref{sec:action-gauges}--\ref{sec:diagrams}), we determine the complete one-loop anomalous supersymmetry transformation $s_1\mathcal{O}$ ($Q_1$) of composite $\frac{1}{16}$-BPS operators directly in standard Feynman-gauge ($\xi_{\mathrm{gf}} = 1$) BMHV dimensional regularization. Fixing the constant chiral spinor $\xi_0{}^a := \delta^a{}_- = (0,1)$ ($\xi_{0,+} = -1$, $\xi_{0,-} = 0$, four-component $\xi_\alpha = (-1, 0, 0, 0)_\alpha$) selects the nilpotent chiral supercharge $Q_- := \xi_0{}^a Q_a$ ($Q_-^2 = 0$, $s_4 := s_{\mathrm{BRST}} + Q_-$) and splits $\RR^4 \cong \C^2$ in the bispinor conventions of Appendix~\ref{app:conventions}~\eqref{eq:z-coords} into holomorphic coordinates $z^{\dot{a}} := x^{+\dot{a}}$ with covariant derivatives $\nabla_{+\dot{a}} = \partial_{+\dot{a}} + \ii g[V_{+\dot{a}}, -]$ and self-dual curvature $f_{++}{}^A = -(\sigma^{\mu\nu})_+{}^- f_{\mu\nu}{}^A$. Subsection~\ref{subsec:bmhv-pure-sym} establishes the BMHV composite-operator action principle and evaluates all eleven pure-SYM letter pairs; Subsection~\ref{subsec:bmhv-allorders} extends the calculation to arbitrary $\nabla_{+\dot{a}}$ derivative patterns---identifying the Feynman parameters of BMHV triangles with the coordinates of the two-site simplex $R_1$---and to all orders in $g$; and Subsection~\ref{subsec:bmhv-general} establishes the complete sixteen-pair one-loop supercharge kernel for arbitrary $\mathcal{N}=1$ gauge theories $(\fg, \cR, W, \Wb)$ via sterile-partner Dirac completion (deferring the two-loop BMHV evaluation of $Q_2$ on $\tr(\ff\ff\ff)$ to Appendix~\ref{app:dr-higherloop}).
+Before introducing Costello's proper-time BV formalism (Section~\ref{sec:costello-primer}) or taking the four-dimensional holomorphic twist (Sections~\ref{sec:action-gauges}--\ref{sec:diagrams}), we formulate the physical working definition of the loop-corrected supercharge on composite operators in any regularization, determine what renormalization leaves free and what remains invariant, and compute the complete one-loop supercharge directly in standard Feynman-gauge ($\xi_{\mathrm{gf}} = 1$) BMHV dimensional regularization. Fixing the constant chiral spinor $\xi_0{}^a := \delta^a{}_- = (0,1)$ ($\xi_{0,+} = -1$, $\xi_{0,-} = 0$, four-component $\xi_\alpha = (-1, 0, 0, 0)_\alpha$) selects the nilpotent chiral supercharge $Q_- := \xi_0{}^a Q_a$ ($Q_-^2 = 0$, $s_4 := s_{\mathrm{BRST}} + Q_-$) and splits $\RR^4 \cong \C^2$ in the bispinor conventions of Appendix~\ref{app:conventions}~\eqref{eq:z-coords} into holomorphic coordinates $z^{\dot{a}} := x^{+\dot{a}}$, covariant derivatives $\nabla_{+\dot{a}}$, and self-dual curvature $f_{++}{}^A = -(\sigma^{\mu\nu})_+{}^- f_{\mu\nu}{}^A$:
+\begin{equation}\label{eq:ch3-open-s4}
+s_4 := s_{\mathrm{BRST}} + Q_-,\qquad s_{\mathrm{BRST}}^2 = s_{\mathrm{BRST}}Q_- + Q_- s_{\mathrm{BRST}} = Q_-^2 = 0.
+\end{equation}
+Subsection~\ref{subsec:working-def} states the general physical definition of $s_n$ and $Q_n$, their finite counterterm conjugation ambiguity, and their invariant BPS spectral-sequence pages; Subsection~\ref{subsec:bmhv-pure-sym} establishes the BMHV composite-operator action principle across pure $\mathcal{N}=1$ SYM letter pairs; Subsection~\ref{subsec:bmhv-allorders} extends the calculation to every derivative pattern on the Feynman-parameter simplex $R_1$ and to all orders in $g$; and Subsection~\ref{subsec:bmhv-general} determines the complete one-loop supercharge across all ordered pairs of BPS letters for arbitrary $\mathcal{N}=1$ gauge theories $(\fg, \cR, W, \overline{W})$ (with two-loop BMHV evaluated in Appendix~\ref{app:dr-higherloop}).
+
+\subsection{Working definition of \texorpdfstring{$s_n$}{s\_n}, renormalization freedom, and invariant BPS pages}\label{subsec:working-def}
+
+Section~\ref{sec:ward-bv-primer} introduced loop corrections to symmetry operators through separated-point Ward identities. Before evaluating graphs in BMHV, we state the general source-coupled definition used in every regularization, classify what finite counterterms leave free, and identify the invariant cohomology pages compared in later sections.
+
+\subsubsection{Source coupling, two kinds of counterterms, and the renormalized master equation}
+To define the quantum variation of a local operator $\mathcal{O}$, couple it to a position-dependent source $J(x)$ of opposite ghost number ($|J| \equiv |\mathcal{O}|\bmod 2$) and renormalize the sourced theory. Two distinct families of local counterterms enter: action counterterms $S_n^{\mathrm{CT}}$, which render elementary-field correlators finite, and composite-operator counterterms $\mathcal{O}_n^{\mathrm{CT}}$, which cancel the additional short-distance divergences arising when fields approach the composite vertex $x$. To first order in $J$, the bare sourced action under $\ee^{-S_J/\hbar}$ reads
+\begin{equation}\label{eq:working-source}
+S_J := S + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n S_n^{\mathrm{CT}} + \int_{\RR^4}\dd^4x\,J(x)\,[\mathcal{O}](x),\qquad
+[\mathcal{O}](x) := \mathcal{O}(x) + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n\mathcal{O}_n^{\mathrm{CT}}(x),
+\end{equation}
+as illustrated at one loop in Figure~\ref{fig:working-source}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[lab/.style={font=\scriptsize}, gl/.style={line width=0.65pt, draw=black!85}, ctv/.style={circle, draw=RoyalBlue!85!black, fill=white, minimum size=2.9mm, inner sep=0pt, line width=0.6pt, path picture={\draw[RoyalBlue!85!black, line width=0.5pt] (path picture bounding box.south west) -- (path picture bounding box.north east) (path picture bounding box.north west) -- (path picture bounding box.south east);}}]
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\scriptsize\bfseries] at (-0.55,1.15) {(a)};
+    \node[fins] (O) at (0,0) {};
+    \node[lab, anchor=north] at (0,-0.2) {$\mathcal{O}$};
+    \node[fvtx] (v1) at (1.25,0.65) {};
+    \node[fvtx] (v2) at (1.25,-0.65) {};
+    \draw[gl] (O) -- (v1); \draw[gl] (O) -- (v2); \draw[gl] (v1) -- (v2);
+    \draw[gl] (v1) -- (2.1,0.95); \draw[gl] (v2) -- (2.1,-0.95);
+    \node[lab, anchor=west] at (2.1,0.95) {$\Phi_1$};
+    \node[lab, anchor=west] at (2.1,-0.95) {$\Phi_2$};
+  \end{scope}
+  \begin{scope}[shift={(4.2,0)}]
+    \node[font=\scriptsize\bfseries] at (-0.55,1.15) {(b)};
+    \node[fins] (O) at (0,0) {};
+    \node[lab, anchor=north] at (0,-0.2) {$\hbar\,\mathcal{O}^{\mathrm{CT}}_1$};
+    \draw[gl] (O) -- (1.6,0.75); \draw[gl] (O) -- (1.6,-0.75);
+    \node[lab, anchor=west] at (1.6,0.75) {$\Phi_1$};
+    \node[lab, anchor=west] at (1.6,-0.75) {$\Phi_2$};
+  \end{scope}
+  \begin{scope}[shift={(8.0,0)}]
+    \node[font=\scriptsize\bfseries] at (-0.55,1.15) {(c)};
+    \node[fins] (O) at (0,0) {};
+    \node[lab, anchor=north] at (0,-0.2) {$\mathcal{O}$};
+    \node[ctv] (c) at (0.95,0.45) {};
+    \draw[gl] (O) -- (c); \draw[gl] (c) -- (1.9,0.9);
+    \draw[gl] (O) -- (1.9,-0.9);
+    \node[lab, anchor=south] at (0.95,0.62) {$-S^{\mathrm{CT}}_1$};
+    \node[lab, anchor=west] at (1.9,0.9) {$\Phi_1$};
+    \node[lab, anchor=west] at (1.9,-0.9) {$\Phi_2$};
+  \end{scope}
+\end{tikzpicture}
+\caption{One-loop contributions to $\langle[\mathcal{O}](x)\,\Phi_1\Phi_2\rangle$ from the sourced action~\eqref{eq:working-source} ($\otimes$: composite vertex at $x$; blue $\otimes$: action counterterm): (a) bare loop graph of $\mathcal{O}$; (b) local composite counterterm $\hbar\mathcal{O}_1^{\mathrm{CT}}$; and (c) action counterterm $-S_1^{\mathrm{CT}}$ on a leg propagator, whose finite parts encode the freedom~\eqref{eq:working-freedom}.}
+\label{fig:working-source}
+\end{figure}
+
+Imposing the renormalized master equation on $S_J$ at order $J^0$ enforces the bulk Slavnov--Taylor identity and determines $S_n^{\mathrm{CT}}$ up to finite closed counterterms. At order $J^1$, for elementary fields $\Phi_i(x_i)$ outside $\Supp(J)$, the master-equation insertion localizes on $\Supp(J)$ to define $\hat{s}\mathcal{O}$:
+\begin{equation}\label{eq:working-source-qme}
+\lim_{\eps\to 0}\Big\langle\Phi_1(x_1)\cdots\Phi_m(x_m)\Big(\tfrac{1}{2}\{S_J, S_J\}_\eps - \hbar\Delta_\eps S_J\Big)\Big\rangle_J
+= \int_{\RR^4}\dd^4x\,\Big\langle\Phi_1(x_1)\cdots\Phi_m(x_m)\,J(x)\,[\hat{s}\mathcal{O}](x)\Big\rangle + \mathcal{O}(J^2).
+\end{equation}
+
+\begin{definition}[Quantum BV differential $\hat{s}$ and quantum supercharge $Q_\hbar$]\label{def:working-shat}
+Fix a regularization and all counterterms in~\eqref{eq:working-source} preserving the bulk master equation at order $J^0$. The \emph{quantum BV differential} $\hat{s} = s_0 + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n s_n$ ($s_0 := s$, $\hat{s}^2 = 0$) is the local operator map defined by~\eqref{eq:working-source-qme}. Writing $\hat{s}|_{\xi^k}$ for the part of order $k$ in the supersymmetry ghost $\xi$, the \emph{quantum supercharge} $Q_\hbar = Q_0 + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n Q_n$ is the action induced by $\hat{s}|_{\xi^1}$ on the ghost-number-zero cohomology of the quantum BRST differential $\hat{s}|_{\xi^0}$ (gauge-invariant local operators modulo equations of motion).
+\end{definition}
+
+\subsubsection{Renormalization freedom and the conjugation ambiguity of \texorpdfstring{$s_n$}{s\_n}}
+Ultraviolet finiteness and the Slavnov--Taylor identity leave two kinds of finite local counterterm choices free at every loop order:
+\begin{equation}\label{eq:working-freedom}
+\begin{aligned}
+&\text{action:} && S \;\longmapsto\; S + \hbar^n z,\quad s_0 z = 0\quad\big(\text{exact field redefinition }\{S, F\}\text{ or coupling shift}\big);\\
+&\text{operator:} && [\mathcal{O}] \;\longmapsto\; [\mathcal{Z}\mathcal{O}],\quad \mathcal{Z}\mathcal{O} := \mathcal{O} + \sum_{\substack{n\ge 1\\\mathrm{shifts}}}\hbar^n\zeta_n(\mathcal{O}),
+\end{aligned}
+\end{equation}
+matching the six-parameter BMHV family~\eqref{eq:bmhv-full-finite-ct} ($z_g\,g\,\partial_g S_4$ plus $\{S_4, z_V\widehat{\mathcal{N}}_V + \cdots\}$). Because $[\mathcal{O}]' = [\mathcal{Z}\mathcal{O}]$ obeys $[\hat{s}'\mathcal{O}]' = [\hat{s}\mathcal{Z}\mathcal{O}] = [\mathcal{Z}^{-1}\hat{s}\mathcal{Z}\mathcal{O}]'$, a finite operator redefinition conjugates $\hat{s}$:
+\begin{equation}\label{eq:working-ambiguity}
+\begin{aligned}
+\hat{s}' &= \mathcal{Z}^{-1}\hat{s}\mathcal{Z},\qquad
+s_1' = s_1 + [s_0, \zeta_1],\\
+s_2' &= s_2 + [s_0, \zeta_2] + [s_1, \zeta_1] - \zeta_1[s_0, \zeta_1],\\
+s_n' &= s_n + [s_0, \zeta_n] + \big(\text{polynomial in }s_1,\dots,s_{n-1}\text{ and }\zeta_1,\dots,\zeta_{n-1}\big),
+\end{aligned}
+\end{equation}
+while a finite action counterterm $\hbar^n z$ first entering at order $\hbar^n$ shifts $\hat{s}$ by (Lemma~\ref{lem:first-order-variation})
+\begin{equation}\label{eq:working-action-ambiguity}
+\hat{s}' - \hat{s} = \hbar^n\big(\{z, -\} + [s_0, \zeta_n]\big) + \mathcal{O}(\hbar^{n+1}),
+\end{equation}
+where $\{z, -\} = [s_0, \{F, -\}]$ for any field redefinition $z = \{S, F\}$. Thus raw loop coefficients $s_n$ move under finite counterterms (for instance, on $s_0\mathcal{O} = s_0 Y = 0$ with $\hat{s}\mathcal{O} = \hbar Y$, rescaling $\zeta_1\mathcal{O} = c\,\mathcal{O}, \zeta_1 Y = 0$ leaves $s_1'\mathcal{O} = Y$ fixed while generating $s_2'\mathcal{O} = [s_1, \zeta_1]\mathcal{O} = c\,Y \neq 0$).
+
+\subsubsection{The invariant content: BPS spectral-sequence pages}
+Because commutators $[s_0, \zeta]$ map $s_0$-closed operators to $s_0$-exact ones, the conjugation ambiguity~\eqref{eq:working-ambiguity} disappears on the spectral-sequence pages of the $\hbar$-filtration on the local operator algebra $\mathcal{F}$.
+
+\begin{summaryblock}{Background Card: Spectral Sequence of a Complete Filtered Complex}
+Let $(C, D)$ be a cochain complex with a complete decreasing filtration $C = F^0 C \supset F^1 C \supset F^2 C \supset \cdots$ preserved by $D$ ($D F^p C \subset F^p C$). Its spectral sequence~\cite[\S5.4]{Weibel} consists of pages $(E_r, d_r)_{r\ge 0}$ where $d_r$ raises filtration degree by $+r$:
+\begin{equation}\label{eq:ss-pages}
+E_0 := \bigoplus_{\substack{p\ge 0\\\mathrm{filtration}}} F^p C / F^{p+1} C,\qquad E_{r+1} \cong H^\bullet(E_r, d_r)\quad(r \ge 0).
+\end{equation}
+Any filtration-preserving cochain map $T : C \to C'$ whose graded leading map $E_0(T)$ is a quasi-isomorphism induces isomorphisms $(E_r(C), d_r) \xrightarrow{\cong} (E_r(C'), d'_r)$ on every page $r \ge 1$.
+\end{summaryblock}
+
+Specializing $(C, D) = (\mathcal{F}[[\hbar]], \hat{s})$ with $F^p C = \hbar^p\mathcal{F}[[\hbar]]$ defines the invariant BPS pages.
+
+\begin{definition}[BPS pages $(\BPS_r, d_r)$]\label{def:bps-pages}
+Set $\BPS_1 := H^\bullet(\mathcal{F}, s_0)$. For $r \ge 1$, call $x_0 \in \mathcal{F}$ an \emph{$r$-cycle} if $\hat{s}(x_0 + \hbar x_1 + \cdots + \hbar^{r-1}x_{r-1}) \in \hbar^r\mathcal{F}[[\hbar]]$ for some $x_1,\dots,x_{r-1} \in \mathcal{F}$, and call $y_0 \in \mathcal{F}$ an \emph{$r$-boundary} if $\hat{s}w \in \hbar^k y_0 + \hbar^{k+1}\mathcal{F}[[\hbar]]$ for some $w \in \mathcal{F}[[\hbar]]$ and $0 \le k \le r-1$. The \emph{$r$-th BPS page} and its differential are
+\begin{equation}\label{eq:bps-pages}
+\BPS_r := \frac{\{r\text{-cycles}\}}{\{r\text{-boundaries}\}},\qquad
+d_r[x_0] := \big[s_r x_0 + s_{r-1}x_1 + \cdots + s_1 x_{r-1}\big],\qquad
+\BPS_{r+1} = H^\bullet(\BPS_r, d_r).
+\end{equation}
+\end{definition}
+
+Under any finite operator redefinition $\mathcal{Z} = \id + \sum_{\substack{n\ge 1\\\mathrm{shifts}}}\hbar^n\zeta_n$ or field redefinition $z = \{S, F\}$, conjugation $\hat{s}' = \mathcal{Z}^{-1}\hat{s}\mathcal{Z}$ leaves $(\BPS_r, d_r)$ invariant for every $r \ge 1$ (for instance $d_1'[x_0] = [s_1 x_0 + s_0(\zeta_1 x_0) - \zeta_1(s_0 x_0)] = d_1[x_0]$ on $s_0 x_0 = 0$), while a coupling redefinition re-expresses the pages at the redefined coupling (proved across general prescription changes in Proposition~\ref{prop:amwi_op}(2) and Section~\ref{sec:supercharge}).
 
 \subsection{Composite-operator action principle and pure \texorpdfstring{$\mathcal{N}=1$}{N=1} SYM letter pairs in BMHV}\label{subsec:bmhv-pure-sym}
 
@@ -218,17 +329,21 @@ $\bar{\lambda}_{\dot{a}}\,\ff$ & $\tfrac{1}{2}g^2\varepsilon_+\big((1-\tfrac{1}{
 \label{tab:bmhv-split-density}
 \end{table}
 
-\begin{proposition}[Covariant completion to all orders in $g$ on two-letter words]\label{prop:bmhv-covariant}
-In pure $\mathcal{N}=1$ SYM in BMHV, the two-letter part of $[s_1\tr(\nabla_+^I\mathcal{X}\,\nabla_+^J\mathcal{Y})]$ equals~\eqref{eq:bmhv-alld} with $\partial_+ \mapsto \nabla_+$ on the output letters to all orders in $g$; higher powers of $g$ modify exclusively words of three or more covariant letters.
+\begin{proposition}[Forced symmetrized covariant derivatives and all-orders-in-$g$ completion]\label{prop:bmhv-covariant}
+For any finite-dimensional representation $(\mathcal{V}, \rho_{\mathcal{V}})$ of $\fg$ ($\nabla_{+\dot{a}}X := \partial_{+\dot{a}}X + \ii g V_{+\dot{a}}{}^A\rho_{\mathcal{V}}(t_A)X$), the commutator of holomorphic covariant derivatives is the self-dual field-strength letter $f_{++}{}^A$:
+\begin{equation}\label{eq:bmhv-nabla-commutator}
+\big[\nabla_{+\dot{a}},\, \nabla_{+\dot{b}}\big]X = -\ii g\,\varepsilon_{\dot{a}\dot{b}}\,f_{++}{}^A\rho_{\mathcal{V}}(t_A)X.
+\end{equation}
+Consequently, antisymmetrizing any pair of dotted indices in $\nabla_{+\dot{a}_1}\cdots\nabla_{+\dot{a}_k}X$ trades two derivatives for an extra curvature letter $f_{++}{}^A$, making symmetrized strings $\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_k)}X$ the unique letter-preserving covariant completion of commuting $\partial_{+(\dot{a}_1}\cdots\partial_{+\dot{a}_k)}X$. In pure $\mathcal{N}=1$ SYM in BMHV, the two-letter part of $[s_1\tr(\nabla_+^I\mathcal{X}\,\nabla_+^J\mathcal{Y})]$ equals~\eqref{eq:bmhv-alld} with $\partial_{+(\dot{a}_1}\cdots\partial_{+\dot{a}_k)} \mapsto \nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_k)}$ on the output letters to all orders in $g$; higher powers of $g$ modify exclusively words of three or more covariant letters.
 \end{proposition}
 
 \begin{proof}
-In the adjoint representation, $s_{\mathrm{BRST}}$ holds identically in $d$ dimensions without hat breaking. By $\hat{s}^2 = 0$, $s_1$ maps $s_0$-cohomology---the ring of words in covariant pure-SYM letters $(\ghc, \ff)$ and $\nabla_{+\dot{a}}$ derivatives, with $\bar{\lambda}_{\dot{a}} \simeq \frac{1}{2}\nabla_{+\dot{a}}\ghc$---to itself. Because any two-letter word $\tr(\nabla_+^I E\,\nabla_+^J E')$ is uniquely determined by its two-field truncation $\tr(\partial_+^I E_{\mathrm{lin}}\,\partial_+^J E'_{\mathrm{lin}})$ while words of $\ge 3$ letters have zero two-field part, the two-letter coefficients of $[s_1\mathcal{O}]$ are fixed to all orders in $g$ by the two-external-field one-loop graphs at order $g^2$~\eqref{eq:bmhv-alld}.
+Expanding $[\nabla_{+\dot{a}}, \nabla_{+\dot{b}}] = -\varepsilon_{\dot{a}\dot{b}}\nabla_{+\dot{c}}\nabla_+{}^{\dot{c}}$ via $\partial_{+\dot{c}}\partial_+{}^{\dot{c}} = 0$ and $[\rho_{\mathcal{V}}(t_B), \rho_{\mathcal{V}}(t_C)] = \ii C^A{}_{BC}\rho_{\mathcal{V}}(t_A)$ gives~\eqref{eq:bmhv-nabla-commutator}. In the adjoint representation, $s_{\mathrm{BRST}}$ holds identically in $d$ dimensions without hat breaking, so by $\hat{s}^2 = 0$, $s_1$ maps $s_0$-cohomology---the ring of words in $(\ghc, \ff)$ and symmetrized $\nabla_+$ strings---to itself. Because every symmetrized two-letter word $\tr(\nabla_+^{(I)}E\,\nabla_+^{(J)}E')$ is uniquely determined by its two-field truncation $\tr(\partial_+^I E_{\mathrm{lin}}\,\partial_+^J E'_{\mathrm{lin}})$ while words of three or more letters have zero two-field part, the two-letter coefficients are fixed to all orders in $g$ by the order-$g^2$ graphs~\eqref{eq:bmhv-alld}.
 \end{proof}
 
 \subsection{General \texorpdfstring{$\mathcal{N}=1$}{N=1} gauge theories \texorpdfstring{$(\fg, \cR, W, \Wb)$}{(g, R, W, W-bar)} at one loop in BMHV}\label{subsec:bmhv-general}
 
-We now couple the vector multiplet on any compact Lie algebra $\fg$ ($[t_A, t_B] = \ii C^C{}_{AB}t_C$, $\kappa_{AB}$) to chiral and antichiral matter $(\phi^I, \psi_a{}^I, F^I; \bar{\phi}_I, \bar{\psi}_{\dot{a}I}, \bar{F}_I)$ in an arbitrary finite-dimensional unitary representation $\cR$ ($\nabla_\mu\phi^I = \partial_\mu\phi^I + \ii g V_\mu{}^A(t_A)^I{}_J\phi^J$) with renormalizable superpotentials $W(\phi) = \frac{1}{6}y_{IJK}\phi^I\phi^J\phi^K$ (plus mass and linear terms) and $\Wb(\bar{\phi}) = \frac{1}{6}\Wb^{IJK}\bar{\phi}_I\bar{\phi}_J\bar{\phi}_K$, governed in four dimensions by the matter and Yukawa densities (written out in full BV form in Definition~\ref{def:n1-bv-action})
+We now couple the vector multiplet on any compact Lie algebra $\fg$ ($[t_A, t_B] = \ii C^C{}_{AB}t_C$, $\kappa_{AB}$) to chiral and antichiral matter $(\phi^I, \psi_a{}^I, F^I; \bar{\phi}_I, \bar{\psi}_{\dot{a}I}, \bar{F}_I)$ in an arbitrary finite-dimensional unitary representation $\cR$ ($\nabla_\mu\phi^I = \partial_\mu\phi^I + \ii g V_\mu{}^A(t_A)^I{}_J\phi^J$) with renormalizable superpotentials $W(\phi) := \frac{1}{6}y_{IJK}\phi^I\phi^J\phi^K$ (plus mass and linear terms) and $\Wb(\bar{\phi}) := \frac{1}{6}\Wb^{IJK}\bar{\phi}_I\bar{\phi}_J\bar{\phi}_K$, governed in four dimensions by the matter and Yukawa densities (written out in full BV form in Definition~\ref{def:n1-bv-action})
 \begin{equation}\label{eq:dr-matter-lag}
 \begin{aligned}
 \mathcal{L}_{\mathrm{mat}+\mathrm{pot}} &= \delta^{\mu\nu}(\nabla_\mu\bar{\phi})_I(\nabla_\nu\phi)^I - \ii\bar{\psi}_{\dot{a}I}(\bar{\sigma}^\mu)^{\dot{a}b}(\nabla_\mu\psi_b)^I - \bar{F}_I F^I - g\,D^A\bar{\phi}_J(t_A)^J{}_I\phi^I\\
@@ -236,22 +351,35 @@ We now couple the vector multiplet on any compact Lie algebra $\fg$ ($[t_A, t_B]
 &\quad - F^I\partial_I W(\phi) + \tfrac{1}{2}\partial_I\partial_J W(\phi)\,\psi^{aI}\psi_a{}^J - \bar{F}_I\partial^I\Wb(\bar{\phi}) + \tfrac{1}{2}\partial^I\partial^J\Wb(\bar{\phi})\,\bar{\psi}_{\dot{a}I}\bar{\psi}^{\dot{a}}{}_J.
 \end{aligned}
 \end{equation}
-Alongside $(\ghc^A, \fhat{}_A := \kappa_{AB}\fhat{}^B)$, the matter sector contributes two off-shell $s_4$-covariant $\frac{1}{16}$-BPS letters: the antichiral scalar $\bar{\phi}_I$ ($Q_-\bar{\phi}_I = 0$) and the BV-completed chiral fermion $\hat{\psi}_+{}^I := \psi_+{}^I - \ii\sqrt{2}\,\bar{F}^{\ddagger I}$, whose antifield term cancels $Q_-\psi_+{}^I = +\ii\sqrt{2}\,F^I$ off shell against $s_4(-\ii\sqrt{2}\,\bar{F}^{\ddagger I}) = -\ii\sqrt{2}(F^I + \partial^I\Wb) + \cdots$ to leave $s_4\hat{\psi}_+{}^I = -\ii g\ghc^A(t_A)^I{}_J\hat{\psi}_+{}^J - \ii\sqrt{2}\,\partial^I\Wb(\bar{\phi})$ (while matter Yukawa terms add $+2\sqrt{2}\,g\,\bar{\phi}_J(t_A)^J{}_I\hat{\psi}_+{}^I$ to $s_4\fhat{}_A$).
+Alongside $(\ghc^A, \fhat{}_A := \kappa_{AB}\fhat{}^B)$, the matter sector contributes two off-shell $s_4$-covariant $\frac{1}{16}$-BPS letters: the antichiral scalar $\bar{\phi}_I$ ($Q_-\bar{\phi}_I = 0$) and the BV-completed chiral fermion
+\begin{equation}\label{eq:bmhv-psihat}
+\hat{\psi}_+{}^I := \psi_+{}^I - \ii\sqrt{2}\,\bar{F}^{\ddagger I},\qquad
+s_4\hat{\psi}_+{}^I = -\ii g\ghc^A(t_A)^I{}_J\hat{\psi}_+{}^J - \ii\sqrt{2}\,\partial^I\Wb(\bar{\phi}),
+\end{equation}
+whose antifield term cancels $Q_-\psi_+{}^I = +\ii\sqrt{2}\,F^I$ off shell, while matter Yukawa couplings add $+2\sqrt{2}\,g\,\bar{\phi}_J(t_A)^J{}_I\hat{\psi}_+{}^I$ to $s_4\fhat{}_A$.
 
 \subsubsection{Real chiral representations in Majorana form}
-Consider first any real representation $\cR$ ($\delta_{IJ}$ $\fg$-invariant) with renormalizable superpotentials $W(\phi), \Wb(\bar{\phi})$, assembled into four-component Majorana spinors $\Psi_{\mathcal{A}}{}^I := (\psi_a{}^I,\; \delta^{IJ}\bar{\psi}^{\dot{a}}{}_J)_{\mathcal{A}}$ ($\bar{\Psi}^{\mathcal{A}I} := \Psi_{\mathcal{B}}{}^I C_d^{\mathcal{B}\mathcal{A}}$) so that $-\ii\bar{\psi}_{\dot{a}I}(\bar{\sigma}^\mu)^{\dot{a}b}(\nabla_\mu\psi_b)^I = \frac{1}{2}\delta_{IJ}\bar{\Psi}^{\mathcal{A}I}(\gamma^\mu)_{\mathcal{A}}{}^{\mathcal{B}}(\nabla_\mu\Psi_{\mathcal{B}})^J$ up to a total divergence. Because the gaugino--matter Yukawa couplings $\bar{\Lambda}^{\mathcal{A}}(P_L)_{\mathcal{A}}{}^{\mathcal{B}}\Psi_{\mathcal{B}}$ and $\bar{\Psi}^{\mathcal{A}}(P_R)_{\mathcal{A}}{}^{\mathcal{B}}\Lambda_{\mathcal{B}}$ ($P_{L,R} := \frac{1}{2}(\mathbf{1} \pm \gamma_5)$) carry zero $\gamma^\mu$ factors, their $d$-dimensional continuation is unique, and continuing $\gamma^\mu \mapsto \gamma^M, \nabla_\mu \mapsto \nabla_M$ in the $\mathcal{O}(\xi)$ transformations ($s_d\phi = -\ii\sqrt{2}\xi^a\psi_a$, $s_d\Psi_{\mathcal{A}} = (\Xi_F)_{\mathcal{A}}F + (\gamma^M\Xi_\phi)_{\mathcal{A}}\nabla_M\bar{\phi}$, $s_d\bar{\phi} = s_d F = 0$, $s_d\bar{F} = \bar{\Xi}_{\bar{F}}{}^{\mathcal{A}}(\gamma^M)_{\mathcal{A}}{}^{\mathcal{B}}\nabla_M\Psi_{\mathcal{B}} - 2\ii g\xi^a t_A\lambda_a{}^A\bar{\phi}$) preserves the free $d$-dimensional action identically.
+Consider first a real representation $\cR$ ($\delta_{IJ}$ $\fg$-invariant) with renormalizable superpotentials $W(\phi), \Wb(\bar{\phi})$. Assembling four-component Majorana spinors $\Psi_{\mathcal{A}}{}^I := (\psi_a{}^I,\; \delta^{IJ}\bar{\psi}^{\dot{a}}{}_J)_{\mathcal{A}}$ ($\bar{\Psi}^{\mathcal{A}I} := \Psi_{\mathcal{B}}{}^I C_d^{\mathcal{B}\mathcal{A}}$) rewrites $-\ii\bar{\psi}_{\dot{a}I}(\bar{\sigma}^\mu)^{\dot{a}b}(\nabla_\mu\psi_b)^I = \frac{1}{2}\delta_{IJ}\bar{\Psi}^{\mathcal{A}I}(\gamma^\mu)_{\mathcal{A}}{}^{\mathcal{B}}(\nabla_\mu\Psi_{\mathcal{B}})^J$ modulo total divergences. Continuing $\gamma^\mu \mapsto \gamma^M$ and $\nabla_\mu \mapsto \nabla_M$ in the chiral-projected $\mathcal{O}(\xi)$ variations ($P_{L,R} := \frac{1}{2}(\mathbf{1} \pm \gamma_5)$),
+\begin{equation}\label{eq:bmhv-majorana-susy}
+\begin{gathered}
+s_d\phi = -\ii\sqrt{2}\xi^a\psi_a,\qquad s_d\bar{\phi} = s_d F = 0,\qquad
+s_d\Psi_{\mathcal{A}} = (\Xi_F)_{\mathcal{A}}F + (\gamma^M\Xi_\phi)_{\mathcal{A}}\nabla_M\bar{\phi},\\
+s_d\bar{F} = \bar{\Xi}_{\bar{F}}{}^{\mathcal{A}}(\gamma^M)_{\mathcal{A}}{}^{\mathcal{B}}\nabla_M\Psi_{\mathcal{B}} - 2\ii g\xi^a t_A\lambda_a{}^A\bar{\phi},
+\end{gathered}
+\end{equation}
+preserves the free $d$-dimensional action identically, while the Clifford-free Yukawa couplings admit a unique continuation.
 
 \begin{lemma}[BMHV properties of the real Majorana matter continuation]\label{lem:bmhv-matter}
-For any real representation $\cR$ under the Majorana continuation above:
+For any real representation $\cR$ under~\eqref{eq:bmhv-majorana-susy}:
 \begin{enumerate}[label=(\alph*),leftmargin=*]
   \item The free $d$-dimensional matter action is $s_d$-invariant across every barred and hat structure, and both $\bar{\phi}_I$ and $\hat{\psi}_+{}^I = \bar{\zeta}^{\mathcal{A}}\Psi_{\mathcal{A}}{}^I - \ii\sqrt{2}\,\bar{F}^{\ddagger I}$ are strictly $s_d$-closed in $d$ dimensions ($E_{\bar{\phi}} = E_{\hat{\psi}_+} = 0$).
-  \item Because $\hat{\gamma}^m = \gamma_5 \otimes \Gamma^m$ commutes with $\gamma_5$, the hat part of $(\gamma^M\Xi_\phi)_{\mathcal{A}}\nabla_M\bar{\phi}$ lands in left-handed $\psi_a$ (killed by $\bar{\zeta}^{\mathcal{A}}$ via Lemma~\ref{lem:bmhv-pp}) while its barred part lands in $\bar{\psi}^{\dot{a}}$; likewise the hat part of $s_d\bar{F}_I$ carries $\psi_a$, placing a left-handed fermion inside the antiholomorphic $-\bar{F}_I\partial^I\Wb(\bar{\phi})$ vertex.
-  \item The cubic breaking $\Delta := \frac{1}{2}\{S_d, S_d\}\big|_{\Phi^\ddagger=0} = s_d S_d$ has zero $1/\eps$ pole across every elementary two-field channel ($V\Lambda, \bar{\phi}\Psi, \phi\Psi, F\Psi, \bar{F}\Psi, D\Lambda, \bar{\phi}\Lambda$).
+  \item Because $\hat{\gamma}^m = \gamma_5 \otimes \Gamma^m$ commutes with $\gamma_5$, the hat part of $(\gamma^M\Xi_\phi)_{\mathcal{A}}\nabla_M\bar{\phi}$ lands in left-handed $\psi_a$ (killed by $\bar{\zeta}^{\mathcal{A}}$ via Lemma~\ref{lem:bmhv-pp}) while its barred part lands in $\bar{\psi}^{\dot{a}}$; likewise the hat part of $s_d\bar{F}_I$ carries $\psi_a$, placing a left-handed fermion inside $-\bar{F}_I\partial^I\Wb(\bar{\phi})$.
+  \item The cubic breaking $\Delta := \frac{1}{2}\{S_d, S_d\}\big|_{\Phi^\ddagger=0} = s_d S_d$ has zero $1/\eps$ pole across every elementary two-field channel.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Antisymmetry of $(\hat{C}\Gamma^m)^{\hat{\alpha}\hat{\beta}}$ and $\Gamma^m\hat{p}_m\Gamma^n\hat{p}_n = -\hat{p}^2$ verify free $s_d$-invariance term by term in~(a), while $\bar{\zeta}^{\mathcal{A}}(\hat{\gamma}^m)_{\mathcal{A}}{}^{\mathcal{B}}(\Xi_\phi)_{\mathcal{B}} = 0$ (Lemma~\ref{lem:bmhv-pp}) kills the hat variation of $\psi_+$ and $s_d\bar{F}^\ddagger$ cancels the four-dimensional $F$ piece. Item~(b) follows from $[\hat{\gamma}^m, \gamma_5] = 0$ and $\{\bar{\gamma}^\mu, \gamma_5\} = 0$, and direct one-loop evaluation of $s_d S_d$ across all seven elementary channels confirms pole cancellation in~(c).
+Antisymmetry of $(\hat{C}\Gamma^m)^{\hat{\alpha}\hat{\beta}}$ and $\Gamma^m\hat{p}_m\Gamma^n\hat{p}_n = -\hat{p}^2$ verify free $s_d$-invariance term by term in~(a), while $\bar{\zeta}^{\mathcal{A}}(\hat{\gamma}^m)_{\mathcal{A}}{}^{\mathcal{B}}(\Xi_\phi)_{\mathcal{B}} = 0$ (Lemma~\ref{lem:bmhv-pp}) kills the hat variation of $\psi_+$ and $s_d\bar{F}^\ddagger$ cancels the four-dimensional $F$ piece. Item~(b) follows from $[\hat{\gamma}^m, \gamma_5] = 0$ and $\{\bar{\gamma}^\mu, \gamma_5\} = 0$, and direct one-loop evaluation of $s_d S_d$ across each elementary two-field channel confirms pole cancellation in~(c).
 \end{proof}
 
 With $E_{\bar{\phi}} = E_{\hat{\psi}_+} = 0$ and pole-free cubic $\Delta$ established by Lemma~\ref{lem:bmhv-matter}, evaluating the simplex generating integrals determines $s_1$ across all real-representation matter pairs.
@@ -261,7 +389,17 @@ For any compact Lie algebra $\fg$, real representation $\cR$, renormalizable sup
 \end{theorem}
 
 \begin{proof}
-Every Feynman-parametrized graph integrates over the simplex as $\int_{\Delta} P(x)\,\ee^{\sum_{\substack{i\\\mathrm{lines}}} x_i L_i}\dd x$; iterated analytic integration and comparison across linearly independent corner exponentials confirms exact cancellation of all $(\alpha_1, \beta_0)$-dependent weights: in particular, on $\ff\,\bar{\phi}$ the $[E_{\mathcal{O}}]$ density $\ii g^2\varepsilon_+(\alpha_1\bar{\phi}(u)\ghc(v) - \ghc(u)\bar{\phi}(v))$ and $-[\Delta\otimes\mathcal{O}]$ density $\ii g^2\varepsilon_+(1-\alpha_1)\bar{\phi}(u)\ghc(v)$ sum to $\ii g^2\varepsilon_+(\bar{\phi}(u)\ghc(v) - \ghc(u)\bar{\phi}(v))$, while on $\ff\,\ff \to \bar{\phi}\,\hat{\psi}_+$ the $[E_{\mathcal{O}}]$ weight $(\alpha_1+\beta_0)$ and $-[\Delta\otimes\mathcal{O}]$ weight $(1-\alpha_1-\beta_0)$ sum to $-\ii\sqrt{2}\,g^2\varepsilon_+(\bar{\phi}(u)\hat{\psi}_+(v) - \hat{\psi}_+(u)\bar{\phi}(v))$ (and Proposition~\ref{prop:bmhv-covariant} extends verbatim to all real representations $\cR$).
+Every Feynman-parametrized graph integrates over the simplex as $\int_{\Delta} P(x)\,\ee^{\sum_{\substack{i\\\mathrm{lines}}} x_i L_i}\dd x$, and analytic integration across linearly independent corner exponentials cancels every $(\alpha_1, \beta_0)$-dependent weight:
+\begin{equation}\label{eq:bmhv-matter-simplex-cancel}
+\begin{aligned}
+\ff\,\bar{\phi} &: \quad
+\ii g^2\varepsilon_+\Big[\big(\alpha_1\bar{\phi}(u)\ghc(v) - \ghc(u)\bar{\phi}(v)\big)_{[E_{\mathcal{O}}]} + (1-\alpha_1)\bar{\phi}(u)\ghc(v)_{-[\Delta\otimes\mathcal{O}]}\Big]\\
+&\qquad\quad = \ii g^2\varepsilon_+\big(\bar{\phi}(u)\ghc(v) - \ghc(u)\bar{\phi}(v)\big),\\
+\ff\,\ff \to \bar{\phi}\hat{\psi}_+ &: \quad
+(\alpha_1+\beta_0)_{[E_{\mathcal{O}}]} + (1-\alpha_1-\beta_0)_{-[\Delta\otimes\mathcal{O}]} = 1,
+\end{aligned}
+\end{equation}
+yielding $-\ii\sqrt{2}\,g^2\varepsilon_+(\bar{\phi}(u)\hat{\psi}_+(v) - \hat{\psi}_+(u)\bar{\phi}(v))$ on $\ff\,\ff \to \bar{\phi}\hat{\psi}_+$, while Proposition~\ref{prop:bmhv-covariant} extends verbatim to all real representations $\cR$.
 \end{proof}
 
 \subsubsection{Sterile-partner BMHV continuation for arbitrary complex representations $\cR$}
@@ -340,38 +478,40 @@ At $x = e_i$, zero momentum on line $i$ fixes $(q_0, q_1)$ by vertex momentum co
 Pushing all BMHV graphs forward via Lemma~\ref{lem:bmhv-general-cells} yields the complete one-loop composite-operator supercharge of the general four-dimensional $\mathcal{N}=1$ gauge theory directly in dimensional regularization.
 
 \begin{theorem}[Complete one-loop supercharge $s_1$ of the general $\mathcal{N}=1$ gauge theory in BMHV]\label{thm:bmhv-general}
-Let $\fg$ be any compact Lie algebra, $\cR$ any finite-dimensional unitary representation, and $W, \Wb$ any renormalizable superpotentials. Parameterize the two-simplex $\{(r_1, r_2) \in \RR_{\ge 0}^2 : r_1 + r_2 \le 1\}$ (identified with $R_1$ via $(\alpha_1, \beta_0) = (r_2, 1 - r_1 - r_2)$) by $x_1 := x' + r_1(x''-x')$ and $x_2 := x' + (r_1+r_2)(x''-x')$. In Definition~\ref{def:bmhv-general} at orders $g^2$, $g\Wb$, and $gy$, the BMHV class of $s_1$ on $\tr(\ee^{\theta_1\cdot\nabla}\mathcal{X}\,\ee^{\theta_2\cdot\nabla}\mathcal{Y})$---and on all ten gaugino families $(\bar{\lambda}_{\dot{a}}, \mathcal{Y}), (\mathcal{Y}, \bar{\lambda}_{\dot{a}}), (\bar{\lambda}_{\dot{a}}, \bar{\lambda}_{\dot{b}})$ read via $\bar{\lambda}_{\dot{a}} \mapsto \frac{1}{2}\partial_{+\dot{a}}\ghc$---vanishes identically on the six pairs $(\ghc,\ghc), (\ghc,\bar{\phi}), (\bar{\phi},\ghc), (\ghc,\hat{\psi}_+), (\hat{\psi}_+,\ghc), (\bar{\phi},\bar{\phi})$ and equals network by network in the normal form of~\eqref{eq:bmhv-colour-rules}, identically in $(\theta_1, \theta_2, u, v)$, the position-space kernel
-\[
-s_1\big[\mathcal{X}(x')\,\mathcal{Y}(x'')\big] = \frac{1}{32\pi^2}\int_{\substack{r_1,r_2\ge 0\\r_1+r_2\le 1}}\dd r_1\,\dd r_2\;\mathcal{B}_{\mathrm{phys}}\big(\mathcal{X}(x_1),\, \mathcal{Y}(x_2)\big)
-\]
-on the ten nonzero pairs:
+Let $\fg$ be any compact Lie algebra, $\cR$ any finite-dimensional unitary representation, and $W, \Wb$ any renormalizable superpotentials. Parameterize the two-simplex $\{(r_1, r_2) \in \RR_{\ge 0}^2 : r_1 + r_2 \le 1\}$ (identified with $R_1$ via $(\alpha_1, \beta_0) = (r_2, 1 - r_1 - r_2)$) by $x_1 := x' + r_1(x''-x')$ and $x_2 := x' + (r_1+r_2)(x''-x')$. In Definition~\ref{def:bmhv-general} at orders $g^2$, $g\Wb$, and $gy$, the BMHV class of $s_1$ on $\tr(\ee^{\theta_1\cdot\nabla}\mathcal{X}\,\ee^{\theta_2\cdot\nabla}\mathcal{Y})$---and on all gaugino pairs $(\bar{\lambda}_{\dot{a}}, \mathcal{Y}), (\mathcal{Y}, \bar{\lambda}_{\dot{a}}), (\bar{\lambda}_{\dot{a}}, \bar{\lambda}_{\dot{b}})$ read via $\bar{\lambda}_{\dot{a}} \mapsto \frac{1}{2}\partial_{+\dot{a}}\ghc$---vanishes identically on the six pairs $(\ghc,\ghc), (\ghc,\bar{\phi}), (\bar{\phi},\ghc), (\ghc,\hat{\psi}_+), (\hat{\psi}_+,\ghc), (\bar{\phi},\bar{\phi})$ and acts on the remaining ordered pairs $(\mathcal{X}, \mathcal{Y})$, network by network in the normal form of~\eqref{eq:bmhv-colour-rules} and identically in $(\theta_1, \theta_2, u, v)$, by applying $\frac{1}{32\pi^2}\int_{\substack{r_1,r_2\ge 0\\r_1+r_2\le 1}}\dd r_1\,\dd r_2$ to the following two-point integrands of $32\pi^2\,s_1\big[\mathcal{X}(x')\,\mathcal{Y}(x'')\big]$ (modulo $s_0$):
 \begin{align}
-\mathcal{B}_{\mathrm{phys}}(\bar{\phi}_I, \hat{\psi}_+{}^J) &= \ii\sqrt{2}\,g^2(t_C)^K{}_I(t_E)^J{}_K\,(\partial_{+\dot{a}}\ghc^C|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2}),\nonumber\\
-\mathcal{B}_{\mathrm{phys}}(\hat{\psi}_+{}^I, \bar{\phi}_J) &= \ii\sqrt{2}\,g^2(t_C)^I{}_K(t_E)^K{}_J\,(\partial_{+\dot{a}}\ghc^C|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2}),\nonumber\\
-\mathcal{B}_{\mathrm{phys}}(\ghc^A, \fhat{}_B) &= 4g^2\,C^A{}_{FC}C^F{}_{BE}\,(\partial_{+\dot{a}}\ghc^C|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2}),\nonumber\\
-\mathcal{B}_{\mathrm{phys}}(\fhat{}_A, \ghc^B) &= 4g^2\,C^F{}_{AC}C^B{}_{FE}\,(\partial_{+\dot{a}}\ghc^C|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2}),\nonumber\\
-\mathcal{B}_{\mathrm{phys}}(\bar{\phi}_I, \fhat{}_B) &= 4g^2(t_E)^L{}_I(t_B)^K{}_L\,(\partial_{+\dot{a}}\ghc^E|_{x_1})(\partial_+{}^{\dot{a}}\bar{\phi}_K|_{x_2})\nonumber\\
+\big(\bar{\phi}_I, \hat{\psi}_+{}^J\big) &\longmapsto \ii\sqrt{2}\,g^2(t_C)^K{}_I(t_E)^J{}_K\,(\partial_{+\dot{a}}\ghc^C|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2}),\nonumber\\
+\big(\hat{\psi}_+{}^I, \bar{\phi}_J\big) &\longmapsto \ii\sqrt{2}\,g^2(t_C)^I{}_K(t_E)^K{}_J\,(\partial_{+\dot{a}}\ghc^C|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2}),\nonumber\\
+\big(\ghc^A, \fhat{}_B\big) &\longmapsto 4g^2\,C^A{}_{FC}C^F{}_{BE}\,(\partial_{+\dot{a}}\ghc^C|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2}),\nonumber\\
+\big(\fhat{}_A, \ghc^B\big) &\longmapsto 4g^2\,C^F{}_{AC}C^B{}_{FE}\,(\partial_{+\dot{a}}\ghc^C|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2}),\nonumber\\
+\big(\bar{\phi}_I, \fhat{}_B\big) &\longmapsto 4g^2(t_E)^L{}_I(t_B)^K{}_L\,(\partial_{+\dot{a}}\ghc^E|_{x_1})(\partial_+{}^{\dot{a}}\bar{\phi}_K|_{x_2})\nonumber\\
 &\quad - 4\ii g^2(t_F)^K{}_I C^F{}_{BE}\,(\partial_{+\dot{a}}\bar{\phi}_K|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2}),\nonumber\\
-\mathcal{B}_{\mathrm{phys}}(\fhat{}_A, \bar{\phi}_J) &= 4\ii g^2 C^F{}_{AE}(t_F)^K{}_J\,(\partial_{+\dot{a}}\ghc^E|_{x_1})(\partial_+{}^{\dot{a}}\bar{\phi}_K|_{x_2})\nonumber\\
+\big(\fhat{}_A, \bar{\phi}_J\big) &\longmapsto 4\ii g^2 C^F{}_{AE}(t_F)^K{}_J\,(\partial_{+\dot{a}}\ghc^E|_{x_1})(\partial_+{}^{\dot{a}}\bar{\phi}_K|_{x_2})\nonumber\\
 &\quad - 4g^2(t_A)^K{}_L(t_E)^L{}_J\,(\partial_{+\dot{a}}\bar{\phi}_K|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2}),\label{eq:all-16-general}\\
-\mathcal{B}_{\mathrm{phys}}(\hat{\psi}_+{}^I, \fhat{}_B) &= 4g^2(t_E)^I{}_L(t_B)^L{}_K\,(\partial_{+\dot{a}}\ghc^E|_{x_1})(\partial_+{}^{\dot{a}}\hat{\psi}_+{}^K|_{x_2}) - 4\ii g^2(t_F)^I{}_K C^F{}_{BE}\,(\partial_{+\dot{a}}\hat{\psi}_+{}^K|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2})\nonumber\\
+\big(\hat{\psi}_+{}^I, \fhat{}_B\big) &\longmapsto 4g^2(t_E)^I{}_L(t_B)^L{}_K\,(\partial_{+\dot{a}}\ghc^E|_{x_1})(\partial_+{}^{\dot{a}}\hat{\psi}_+{}^K|_{x_2}) - 4\ii g^2(t_F)^I{}_K C^F{}_{BE}\,(\partial_{+\dot{a}}\hat{\psi}_+{}^K|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2})\nonumber\\
 &\quad - 4\sqrt{2}\,g\,\Wb^{IKM}(t_B)^L{}_M\,(\partial_{+\dot{a}}\bar{\phi}_K|_{x_1})(\partial_+{}^{\dot{a}}\bar{\phi}_L|_{x_2}),\nonumber\\
-\mathcal{B}_{\mathrm{phys}}(\fhat{}_A, \hat{\psi}_+{}^J) &= -4\ii g^2 C^F{}_{AE}(t_F)^J{}_K\,(\partial_{+\dot{a}}\ghc^E|_{x_1})(\partial_+{}^{\dot{a}}\hat{\psi}_+{}^K|_{x_2}) + 4g^2(t_A)^L{}_K(t_E)^J{}_L\,(\partial_{+\dot{a}}\hat{\psi}_+{}^K|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2})\nonumber\\
+\big(\fhat{}_A, \hat{\psi}_+{}^J\big) &\longmapsto -4\ii g^2 C^F{}_{AE}(t_F)^J{}_K\,(\partial_{+\dot{a}}\ghc^E|_{x_1})(\partial_+{}^{\dot{a}}\hat{\psi}_+{}^K|_{x_2}) + 4g^2(t_A)^L{}_K(t_E)^J{}_L\,(\partial_{+\dot{a}}\hat{\psi}_+{}^K|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2})\nonumber\\
 &\quad + 4\sqrt{2}\,g\,(t_A)^K{}_M\Wb^{MJL}\,(\partial_{+\dot{a}}\bar{\phi}_K|_{x_1})(\partial_+{}^{\dot{a}}\bar{\phi}_L|_{x_2}),\nonumber\\
-\mathcal{B}_{\mathrm{phys}}(\hat{\psi}_+{}^I, \hat{\psi}_+{}^J) &= -2\ii g\,(t_E)^I{}_M\Wb^{MJK}\,(\partial_{+\dot{a}}\ghc^E|_{x_1})(\partial_+{}^{\dot{a}}\bar{\phi}_K|_{x_2})\nonumber\\
+\big(\hat{\psi}_+{}^I, \hat{\psi}_+{}^J\big) &\longmapsto -2\ii g\,(t_E)^I{}_M\Wb^{MJK}\,(\partial_{+\dot{a}}\ghc^E|_{x_1})(\partial_+{}^{\dot{a}}\bar{\phi}_K|_{x_2})\nonumber\\
 &\quad - 2\ii g\,\Wb^{IKM}(t_E)^J{}_M\,(\partial_{+\dot{a}}\bar{\phi}_K|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2}),\nonumber\\
-\mathcal{B}_{\mathrm{phys}}(\fhat{}_A, \fhat{}_B) &= -4g^2 C^E{}_{AF}C^F{}_{BG}\,(\partial_{+\dot{a}}\fhat{}_E|_{x_1})(\partial_+{}^{\dot{a}}\ghc^G|_{x_2}) + 4g^2 C^F{}_{AE}C^G{}_{BF}\,(\partial_{+\dot{a}}\ghc^E|_{x_1})(\partial_+{}^{\dot{a}}\fhat{}_G|_{x_2})\nonumber\\
+\big(\fhat{}_A, \fhat{}_B\big) &\longmapsto -4g^2 C^E{}_{AF}C^F{}_{BG}\,(\partial_{+\dot{a}}\fhat{}_E|_{x_1})(\partial_+{}^{\dot{a}}\ghc^G|_{x_2}) + 4g^2 C^F{}_{AE}C^G{}_{BF}\,(\partial_{+\dot{a}}\ghc^E|_{x_1})(\partial_+{}^{\dot{a}}\fhat{}_G|_{x_2})\nonumber\\
 &\quad - 8\sqrt{2}\,\ii g^2(t_A)^M{}_K(t_B)^L{}_M\,(\partial_{+\dot{a}}\hat{\psi}_+{}^K|_{x_1})(\partial_+{}^{\dot{a}}\bar{\phi}_L|_{x_2})\nonumber\\
 &\quad + 8\sqrt{2}\,\ii g^2(t_A)^K{}_M(t_B)^M{}_L\,(\partial_{+\dot{a}}\bar{\phi}_K|_{x_1})(\partial_+{}^{\dot{a}}\hat{\psi}_+{}^L|_{x_2}).\nonumber
 \end{align}
-The chiral superpotential $W(\phi)$, mass terms, and linear terms drop out identically. Replacing $\partial_{+\dot{a}}\ghc^E \mapsto 2\bar{\lambda}_{\dot{a}}{}^E$ and $\partial_{+\dot{a}} \mapsto \nabla_{+\dot{a}}$ gives $Q_1$ on gauge-invariant operators modulo equations of motion; in particular, on the coincident glueball bilinear $\kappa_{AB}f_{++}{}^A f_{++}{}^B$,
+The chiral superpotential $W(\phi)$, mass terms, and linear terms drop out identically. Replacing symmetrized $\partial_{+(\dot{a}_1}\cdots\partial_{+\dot{a}_k)} \mapsto \nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_k)}$ and $\partial_{+\dot{a}_1}\cdots\partial_{+\dot{a}_k}\ghc^E \mapsto 2\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_{k-1}}\bar{\lambda}_{\dot{a}_k)}{}^E$ gives $Q_1$ on gauge-invariant operators modulo equations of motion (proved across all representations in Theorem~\ref{prop:gauge-dressing}); in particular, on the coincident glueball bilinear $\kappa_{AB}f_{++}{}^A f_{++}{}^B$,
 \begin{equation}\label{eq:glueball-q1}
 Q_1\big(\kappa_{AB}f_{++}{}^A f_{++}{}^B\big) = \frac{g^2 C_2(\fg)}{4\pi^2}\,\kappa_{AB}\big(\nabla_{+\dot{a}}f_{++}{}^A\big)\bar{\lambda}^{\dot{a}B} - \frac{\ii\sqrt{2}\,g^2 C_2(\cR)}{4\pi^2}\,\big(\nabla_{+\dot{a}}\psi_+{}^I\big)\big(\nabla_+{}^{\dot{a}}\bar{\phi}_I\big).
 \end{equation}
 \end{theorem}
 
 \begin{proof}
-Summing all one-loop graphs of $S_d$ with one insertion of $[E_{\mathcal{O}}]$, $-[\Delta_{\mathrm{SUSY}}\otimes\mathcal{O}]$, or $-[\Delta_{\mathrm{BRST}}\otimes\mathcal{O}]$ (each with and without one $\mathcal{O}(\xi^2)$ $S_{\lambda\ghc'}$-mixing vertex, and summing both $\ghc$ and $\bar{\lambda}$ output representatives of Lemma~\ref{lem:bmhv-representatives}(b); Table~\ref{tab:bmhv-general-mechanisms}) and reducing colour networks to canonical form via~\eqref{eq:bmhv-colour-rules} pushes every network forward to polynomial densities on $R_1$ and $\bar{R}_1$ by Lemma~\ref{lem:bmhv-general-cells}. Out of $37$ nonzero network--cell entries, $31$ match the Fourier transform of~\eqref{eq:all-16-general} pointwise as polynomials in $(\alpha_1, \beta_0)$. In the remaining six entries (inside $\fhat\hat{\psi}_+, \hat{\psi}_+\fhat, \ghc\fhat, \fhat\ghc$), the DR density carries $\delta := \theta_1 - \theta_2$; writing the cell exponent in barycentric coordinates $(y_C, y_Z, y_W)$ ($q := u + v$, $p = u$ on $R_1$ or $v$ on $\bar{R}_1$) as $E = \ii\theta_2\cdot q + \ii y_C\,\delta\cdot p + \ii y_W\,\delta\cdot q$ expresses $\delta\cdot p = -\ii\partial_{y_C}E$ and $\delta\cdot q = -\ii\partial_{y_W}E$, and integrating by parts across the cell and along its edges cancels all boundary terms and identifies the canonical $\delta$-free densities identically with~\eqref{eq:all-16-general}. Zero networks containing $y_{IJK}$ survive, while mass and linear terms lower the superficial divergence degree by $\ge 1$ so evanescent insertions carry zero $1/\eps$ pole and vanish as $\eps \to 0^+$.
+Summing all one-loop graphs of $S_d$ with one insertion of $[E_{\mathcal{O}}]$, $-[\Delta_{\mathrm{SUSY}}\otimes\mathcal{O}]$, or $-[\Delta_{\mathrm{BRST}}\otimes\mathcal{O}]$ (with and without one $\mathcal{O}(\xi^2)$ $S_{\lambda\ghc'}$-mixing vertex, and summing both $\ghc$ and $\bar{\lambda}$ output representatives of Lemma~\ref{lem:bmhv-representatives}(b); Table~\ref{tab:bmhv-general-mechanisms}) and reducing colour networks via~\eqref{eq:bmhv-colour-rules} pushes every network forward to polynomial densities on $R_1$ and $\bar{R}_1$ by Lemma~\ref{lem:bmhv-general-cells}. On all channels free of $\delta := \theta_1 - \theta_2$, the polynomial densities match the Fourier transform of~\eqref{eq:all-16-general} pointwise in $(\alpha_1, \beta_0)$. On the remaining channels carrying $\delta$ (inside $\fhat\hat{\psi}_+, \hat{\psi}_+\fhat, \ghc\fhat, \fhat\ghc$), writing the cell exponent in barycentric coordinates $(y_C, y_Z, y_W)$ ($q := u + v$, $p = u$ on $R_1$ or $v$ on $\bar{R}_1$) as
+\[
+E = \ii\theta_2\cdot q + \ii y_C\,\delta\cdot p + \ii y_W\,\delta\cdot q,\qquad
+\delta\cdot p = -\ii\partial_{y_C}E,\qquad
+\delta\cdot q = -\ii\partial_{y_W}E,
+\]
+and integrating by parts across the cell and along its edges cancels all boundary terms and identifies the canonical $\delta$-free densities identically with~\eqref{eq:all-16-general}. Zero networks containing $y_{IJK}$ survive, while mass and linear terms lower the superficial divergence degree by $\ge 1$ so evanescent insertions carry zero $1/\eps$ pole and vanish as $\eps \to 0^+$.
 \end{proof}
 
 \begin{table}[H]
@@ -390,12 +530,12 @@ $\ghc\fhat,\; \fhat\ghc$ & $\checkmark$ & & & & $\checkmark$ & \\
 Six vanishing pairs \& remaining $\bar{\lambda}$ pairs & & & & & & \\
 \bottomrule
 \end{tabular}
-\caption{BMHV mechanisms contributing to each normal-form colour network in Theorem~\ref{thm:bmhv-general} (subscript $\lambda\ghc'$ denotes one $\mathcal{O}(\xi^2)$ $S_{\lambda\ghc'}$-mixing insertion; outputs summed across both Lemma~\ref{lem:bmhv-representatives}(b) representatives). Notice that $\bar{\phi}\hat{\psi}_+$ shifts from $[\Delta_{\mathrm{SUSY}}\otimes\mathcal{O}]$ in the real Majorana scheme (Theorem~\ref{thm:bmhv-matter}) entirely to $[\Delta_{\mathrm{BRST}}\otimes\mathcal{O}]$ in the sterile-partner scheme (Figure~\ref{fig:bmhv-sterile}).}
+\caption{BMHV mechanisms contributing to each normal-form colour network in Theorem~\ref{thm:bmhv-general}~\eqref{eq:all-16-general} (subscript $\lambda\ghc'$ denotes one $\mathcal{O}(\xi^2)$ $S_{\lambda\ghc'}$-mixing insertion; outputs summed across both Lemma~\ref{lem:bmhv-representatives}(b) representatives). Notice that $\bar{\phi}\hat{\psi}_+$ shifts from $[\Delta_{\mathrm{SUSY}}\otimes\mathcal{O}]$ in the real Majorana scheme (Theorem~\ref{thm:bmhv-matter}) entirely to $[\Delta_{\mathrm{BRST}}\otimes\mathcal{O}]$ in the sterile-partner scheme (Figure~\ref{fig:bmhv-sterile}).}
 \label{tab:bmhv-general-mechanisms}
 \end{table}
 
 Table~\ref{tab:bmhv-general-mechanisms} highlights both the scheme-invariant content of the one-loop two-site kernel and the rapidly growing combinatorics of direct dimensional regularization beyond one loop.
 
 \begin{remark}[Independence from cubic gauge anomaly at one loop and higher-loop complexity]\label{rem:bmhv-general}
-At one loop, the two-site kernel~\eqref{eq:all-16-general} depends neither on the cubic gauge-anomaly trace $\kappa^{\cR}_{(ABC)}$ nor on the finite counterterms restoring elementary Slavnov--Taylor identities~\cite{BIMS2020}: an order-$\hbar$ counterterm meets $\mathcal{O}$ at tree level and shifts at most one letter at a time (a derivation on BPS words, proved conceptually in Theorem~\ref{thm:ren-bracket}), whereas $\kappa^{\cR}_{(ABC)} = 0$ governs all-order existence of the bulk quantization (Section~\ref{sec:existence}). Extending direct BMHV evaluation even to two loops on $\tr(\ff\ff\ff)$ at zero derivatives already requires $26\,544$ Wick contractions and graph-by-graph BPHZ subdivergence subtraction (carried out in Appendix~\ref{app:dr-higherloop}), motivating Costello's proper-time BV formalism (Section~\ref{sec:costello-primer}) and the holomorphic twist (Sections~\ref{sec:action-gauges}--\ref{sec:supercharge}) where all $n$-loop supercharges collapse to $(n+1)$-spoke resistor fans.
+At one loop, the two-site kernel~\eqref{eq:all-16-general} is independent of both the cubic gauge-anomaly trace $\kappa^{\cR}_{(ABC)}$ and the finite counterterms restoring elementary Slavnov--Taylor identities~\cite{BIMS2020}: an order-$\hbar$ counterterm meets $\mathcal{O}$ at tree level and shifts at most one letter at a time (a derivation on BPS words, proved conceptually in Theorem~\ref{thm:ren-bracket}), whereas $\kappa^{\cR}_{(ABC)} = 0$ governs all-order existence of the bulk quantization (Section~\ref{sec:existence}). Extending direct BMHV evaluation even to two loops on $\tr(\ff\ff\ff)$ at zero derivatives already requires multi-propagator hat-algebra contractions and graph-by-graph BPHZ subdivergence subtractions (evaluated explicitly in Appendix~\ref{app:dr-higherloop}), motivating Costello's proper-time BV formalism (Section~\ref{sec:costello-primer}) and the holomorphic twist (Sections~\ref{sec:action-gauges}--\ref{sec:supercharge}) where all $n$-loop supercharges collapse to $(n+1)$-spoke resistor fans.
 \end{remark}

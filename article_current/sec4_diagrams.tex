@@ -1,8 +1,8 @@
 \section{Twist-and-Contraction Feynman Diagrams and Split-Gauge Reduction}\label{sec:diagrams}\label{sec:certificates}
 
-With the explicit gauges $\Qstd \to \Qmid \to \Qsplit$ and interpolating Feynman rules of Section~\ref{sec:action-gauges} in hand, we now evaluate the fundamental component Feynman diagrams directly from~\eqref{eq:L-vec}--\eqref{eq:L-bv-xi}: computing the standard- and split-gauge Konishi triangles and their continuous $(t, t')$-contraction onto the holomorphic twist, recovering the complete sixteen-pair one-loop supercharge kernel~\eqref{eq:all-16-general} of Theorem~\ref{thm:bmhv-general} directly from holomorphic $BF$--$\beta\gamma$ triangles without $\gamma_5$ or sterile-partner defects, evaluating the three-leg $V_\mu$ gluon diagrams that dress $\partial_{+\dot{a}} \mapsto \nabla_{+\dot{a}}$, and proving split-gauge dropout of quartic/bubble graphs and all-loop chiral-charge decoupling of $W = (\Wb)^\dagger$.
+With the explicit gauges $\Qstd \to \Qmid \to \Qsplit$ and interpolating Feynman rules of Section~\ref{sec:action-gauges} in hand, we now evaluate the fundamental component Feynman diagrams directly from~\eqref{eq:L-vec}--\eqref{eq:L-bv-xi}: deriving the all-loop cut workflow and exact one-loop counterterm decomposition, computing the standard- and split-gauge Konishi triangles and their continuous $(t, t')$-contraction onto the holomorphic twist, proving geometrically that the three holomorphic cuts tile the Feynman-parameter simplex to recover every entry of Theorem~\ref{thm:bmhv-general}, proving all-pair, all-loop symmetrized covariantization $\partial_{+\dot{a}} \mapsto \nabla_{+\dot{a}}$ across arbitrary representations alongside the microscopic three-leg gluon diagrams, and establishing split-gauge dropout of quartic/bubble graphs and all-loop decoupling of $W = (\Wb)^\dagger$.
 
-\subsection{Physical calculation of quantum supercharges, Konishi diagrams, and sixteen-pair table}\label{subsec:konishi-cert}
+\subsection{All-loop cut workflow, counterterm decomposition, and two-letter triangles}\label{subsec:konishi-cert}
 
 Before evaluating explicit Feynman diagrams, we derive from the Wilsonian renormalization flow of Section~\ref{sec:costello-primer} the general all-loop procedure for computing the quantum BV differential $\hat{s}\mathcal{O} = \sum_{\substack{n\ge 0\\\mathrm{loop\ orders}}}\hbar^n s_n\mathcal{O}$ and physical Noether supercharge $Q_\hbar\mathcal{O} = \sum_{\substack{n\ge 0\\\mathrm{loop\ orders}}}\hbar^n Q_n\mathcal{O}$ directly in the four-dimensional gauge theory, illustrated across one and two loops in Figure~\ref{fig:q1-workflow}.
 
@@ -225,10 +225,77 @@ Let $\mathcal{O}$ be a local composite operator with classical variation $P := s
 \end{lemma}
 
 \begin{proof}
-In~(1), when $P = s_0\mathcal{O} \neq 0$, $(\QBV+\dsusy)\mathcal{O} + \{S_{\mathrm{int}}, \mathcal{O}\}_\eps = P + \{S_{\mathrm{int}}, \mathcal{O}\}_{\check{K}_\eps}$; adding and subtracting $\hbar(s_0\mathcal{O})_1^{\mathrm{CT}}(\eps)$ renormalizes $\ee^{\hbar\dP{P(\eps,L)}}(P + \hbar P_1^{\mathrm{CT}}(\eps))\ee^{-S_{\mathrm{int}}/\hbar} = [s_0\mathcal{O}]_\eps[L]$ into the $\hbar^0$ coefficient of $\hat{s}\mathcal{O}$ and leaves~\eqref{eq:s1-master-workflow} and~\eqref{eq:three-ct-div-lock} at $\hbar^1$. In~(2), in $\Qstd$ the 1PI gluon-exchange triangle on $\bar{\phi}_I\psi_+{}^I$ has UV integrand $-g^2 C_2(\cR)(\sigma\cdot q)_{+\dot{a}}(\bar{\sigma}\cdot q)^{\dot{a}c}\mathcal{D}_{\eps,L}(q)^3 = +g^2 C_2(\cR)\delta_+{}^c q^2\mathcal{D}_{\eps,L}(q)^3$, and the gluon and gaugino antifield triangles on $-\ii\sqrt{2}\bar{\phi}_I\bar{F}^{\ddagger I}$ match with the same factor $(1 - 2) = -1$ on $\bar{F}^{\ddagger I}$, giving $+\frac{g^2 C_2(\cR)}{16\pi^2}\log(\frac{L}{\eps})\,\mathcal{O}_{\mathrm{Kon}}$ canceled by~\eqref{eq:konishi-O-ct}. In the $\mathcal{O}_{\mathrm{Kon}} \to V_\mu{}^A\bar{\lambda}^{\dot{c}B}$ channel at zero external momenta, the scalar--gluon ($+2q_\mu(\sigma\cdot q)_{+\dot{c}}$) and fermion--gluon ($-q^2(\sigma_\mu)_{+\dot{c}} + 2q_\mu(\sigma\cdot q)_{+\dot{c}}$) triangles sum to the loop-momentum derivative $\big(-q^2(\sigma_\mu)_{+\dot{c}} + 4q_\mu(\sigma\cdot q)_{+\dot{c}}\big)\mathcal{D}_{\eps,L}(q)^3$, whose $S^3$ angular average $(-1 + 4\cdot\frac{1}{4}) = 0$ vanishes identically at every $|q|$. In $\Qsplit$, $P^{\mathrm{split}}_{VV} = P^{\mathrm{split}}_{\phi\bar{\phi}} = P^{\mathrm{split}}_{\lambda\bar{\lambda}} = 0$ kills every one-loop UV pole of $\mathcal{O}_{\mathrm{Kon}}$ identically.
+In~(1), when $P = s_0\mathcal{O} \neq 0$, $(\QBV+\dsusy)\mathcal{O} + \{S_{\mathrm{int}}, \mathcal{O}\}_\eps = P + \{S_{\mathrm{int}}, \mathcal{O}\}_{\check{K}_\eps}$; adding and subtracting $\hbar(s_0\mathcal{O})_1^{\mathrm{CT}}(\eps)$ renormalizes $\ee^{\hbar\dP{P(\eps,L)}}(P + \hbar P_1^{\mathrm{CT}}(\eps))\ee^{-S_{\mathrm{int}}/\hbar} = [s_0\mathcal{O}]_\eps[L]$ into the $\hbar^0$ coefficient of $\hat{s}\mathcal{O}$ and leaves~\eqref{eq:s1-master-workflow} and~\eqref{eq:three-ct-div-lock} at $\hbar^1$. In~(2), in $\Qstd$ the 1PI gluon-exchange triangle on $\bar{\phi}_I\psi_+{}^I$ has UV integrand $+g^2 C_2(\cR)(\sigma\cdot q)_{+\dot{a}}(\bar{\sigma}\cdot q)^{\dot{a}c}\mathcal{D}_{\eps,L}(q)^3 = -g^2 C_2(\cR)\delta_+{}^c q^2\mathcal{D}_{\eps,L}(q)^3$:
+\[
+\begin{aligned}
+-g^2 C_2(\cR)\int_{\RR^4}\frac{\dd^4q}{(2\pi)^4}\,q^2\,\mathcal{D}_{\eps,L}(q)^3
+&= -\frac{g^2 C_2(\cR)}{16\pi^2}\log\frac{L}{\eps} + \mathcal{O}(1)\\
+&= +\frac{g^2 C_2(\cR)}{16\pi^2}\log(\eps\mu^2) - \frac{g^2 C_2(\cR)}{16\pi^2}\log(L\mu^2) + \mathcal{O}(1).
+\end{aligned}
+\]
+The gluon and gaugino antifield triangles on $-\ii\sqrt{2}\bar{\phi}_I\bar{F}^{\ddagger I}$ carry the same logarithm with factor $(1 - 2) = -1$ on $\bar{F}^{\ddagger I}$, so the $+\frac{g^2 C_2(\cR)}{16\pi^2}\log(\eps\mu^2)\,\mathcal{O}_{\mathrm{Kon}}$ pole is canceled identically by~\eqref{eq:konishi-O-ct}. In the $\mathcal{O}_{\mathrm{Kon}} \to V_\mu{}^A\bar{\lambda}^{\dot{c}B}$ channel at zero external momenta, the scalar--gluon ($+2q_\mu(\sigma\cdot q)_{+\dot{c}}$) and fermion--gluon ($-q^2(\sigma_\mu)_{+\dot{c}} + 2q_\mu(\sigma\cdot q)_{+\dot{c}}$) triangles sum to $\big(-q^2(\sigma_\mu)_{+\dot{c}} + 4q_\mu(\sigma\cdot q)_{+\dot{c}}\big)\mathcal{D}_{\eps,L}(q)^3$, whose $S^3$ angular average $(-1 + 4\cdot\frac{1}{4}) = 0$ vanishes at every $|q|$. In $\Qsplit$, $P^{\mathrm{split}}_{VV} = P^{\mathrm{split}}_{\phi\bar{\phi}} = P^{\mathrm{split}}_{\lambda\bar{\lambda}} = 0$ kills every one-loop UV pole of $\mathcal{O}_{\mathrm{Kon}}$ identically.
 \end{proof}
 
-Applying~\eqref{eq:s1-master-workflow} and Lemma~\ref{lem:composite-ct-trio} to $\mathcal{O}_{\mathrm{Kon}} = \bar{\phi}_I(\psi_+{}^I - \ii\sqrt{2}\bar{F}^{\ddagger I})$ at $W = \Wb = 0$ with the momentum routing $(k_1, k_2, k_3) = (q,\, q-p_1,\, q-p_1-p_2)$ of Figure~\ref{fig:q1-workflow}(c): bridge-bubbles vanish by $C^A{}_{BC}\tr_\cR(t_A) = 0$ and quartic vertices $S^{(4)}$ carry zero antifield legs for $\check{K}_\eps$, reducing~\eqref{eq:s1-master-workflow} across the entire two-stage homotopy $(t, t') \in [0,1]^2$ to the unified three-tier diagram atlas of Figure~\ref{fig:konishi-combined}.
+Before evaluating explicit Konishi diagrams, we establish a general structural simplification at one loop: graphs whose cut joins two interaction vertices on a branch attached to $\mathcal{O}$ by a tree propagator are fixed identically by the bulk quantum master equation, while action counterterms enter $s_1\mathcal{O}$ solely through a local contact derivation (Figure~\ref{fig:s1-classes}). Write $R_L := (\mathcal{O} \mapsto \mathcal{O}_R[L]) = \sum_{\substack{n\ge 0\\\mathrm{loop\ orders}}}\hbar^n R_{L,n}$, $S_{\mathrm{int}}[L] = \sum_{\substack{n\ge 0\\\mathrm{loop\ orders}}}\hbar^n S_{\mathrm{int},n}[L]$, $\hat{s}_{L,0} := \QBV + \dsusy + \{S_{\mathrm{int},0}[L], -\}_L$, and let $\Phi \mapsto \Phi_L$ denote the rooted-tree field map
+\begin{equation}\label{eq:tree-field-map}
+\Phi_L = \Phi + P(0,L)\,\partial S_{\mathrm{int}}(\Phi_L),\qquad
+G_L := \frac{\partial\Phi_L}{\partial\Phi} = \big(\id - P(0,L)\,\partial^2 S_{\mathrm{int}}(\Phi_L)\big)^{-1},\qquad
+R_{L,0}\mathcal{O} = \mathcal{O}(\Phi_L),
+\end{equation}
+with single-propagator tree attachment $Y_A(\mathcal{O}) := \langle\partial\mathcal{O}(\Phi_L),\, P(0,L)\,\partial_\Phi A\rangle$, tree-dressed cut $\widetilde{K}_L := ((G_L\otimes G_L)K_L)\circ\Phi_L^{-1}$, $\Delta_{\widetilde{K}_L}\mathcal{O} := \frac{1}{2}\langle\widetilde{K}_L, \partial^2\mathcal{O}\rangle$, and pullback one-loop interaction $S_1^{(0)} := S_{\mathrm{int},1}[L]\circ\Phi_L^{-1}$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-1.20, 2.05) {(a)};
+    \node[fins] (O) at (0,0) {};
+    \node[fvtx] (a) at (-0.78, 1.02) {};
+    \node[fvtx] (b) at (0.78, 1.02) {};
+    \draw[line width=0.65pt, black!85] (O) -- (a) (O) -- (b);
+    \draw[fcut] (a) -- (b);
+    \draw[line width=0.65pt, black!85] (a) -- (-1.25, 1.55) (b) -- (1.25, 1.55);
+    \node[lbl] at (0, -0.48) {$-\Delta_{\widetilde{K}_L}$ loop through $\mathcal{O}$};
+  \end{scope}
+  \begin{scope}[shift={(4.65,0)}]
+    \node[tag] at (-1.20, 2.05) {(b)};
+    \node[fins] (O) at (0,0) {};
+    \node[fvtx] (v) at (0, 0.88) {};
+    \node[fvtx] (w) at (0, 1.72) {};
+    \draw[line width=0.65pt, black!85] (O) -- (v);
+    \draw[line width=0.65pt, black!85] (v) to[bend left=52] (w);
+    \draw[fcut] (v) to[bend right=52] (w);
+    \draw[line width=0.65pt, black!85] (w) -- (0.52, 2.12) (v) -- (-0.65, 0.96);
+    \node[lbl] at (0, -0.48) {branch cut fixed by QME};
+  \end{scope}
+  \begin{scope}[shift={(9.30,0)}]
+    \node[tag] at (-1.20, 2.05) {(c)};
+    \node[fins] (O) at (0,0) {};
+    \fill[black!10] (0, 1.05) ellipse (0.62 and 0.40);
+    \draw[line width=0.5pt] (0, 1.05) ellipse (0.62 and 0.40);
+    \node[lbl] at (0, 1.05) {$S_1^{(0)}$};
+    \draw[line width=0.65pt, black!85] (O) -- (0, 0.65) (-0.48, 1.30) -- (-0.92, 1.70) (0.48, 1.30) -- (0.92, 1.70);
+    \node[lbl] at (0, -0.48) {contact $\{S_1^{(0)}, -\}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Three classes of scale-$L$ one-loop graphs in $s_1\mathcal{O}$~\eqref{eq:s1-decomposition} ($\otimes$: operator; black lines: tree propagators $P(0,L)$; crimson slashed line: $K_L$ cut): (a) tree-dressed cut $-\Delta_{\widetilde{K}_L}$ closing a loop through $\mathcal{O}$; (b) branch cut joining two interaction vertices, canceled against~(c) by the one-loop QME; and (c) contact derivation $\{S_1^{(0)}, -\}$ carrying all singular and finite action counterterms.}
+\label{fig:s1-classes}
+\end{figure}
+
+\begin{proposition}[Exact one-loop counterterm and cut decomposition]\label{lem:tree-identities}\label{prop:s1-decomposition}
+For every quantization $S_{\mathrm{int}}$ obeying the quantum master equation (with arbitrary finite counterterms) and every scale $L > 0$,
+\begin{equation}\label{eq:s1-decomposition}
+s_1 = \big\{S_1^{(0)},\, -\big\} - \Delta_{\widetilde{K}_L} + \big[s_0,\, \zeta_L\big],\qquad
+\zeta_L := R_{L,0}^{-1}R_{L,1} - R_{L,0}^{-1}Y_{S_{\mathrm{int},1}[L]}.
+\end{equation}
+Consequently: (1)~branch-cut graphs of Figure~\ref{fig:s1-classes}(b) cancel identically via the QME; (2)~every order-$\hbar$ counterterm of $S_{\mathrm{int}}$ (singular or finite) enters $s_1$ solely through the first-order contact derivation $\{S_1^{(0)}, -\}$, shifting at most one letter at a time; and (3)~on $\BPS_1$, a finite closed shift $\delta S$ changes $d_1$ solely by $d_1' = d_1 + [\{\delta S, -\}]$, while the second-order Koszul bracket $\langle\mathcal{X}, \mathcal{Y}\rangle_1 := s_1(\mathcal{X}\mathcal{Y}) - (s_1\mathcal{X})\mathcal{Y} - (-1)^{|\mathcal{X}|}\mathcal{X}(s_1\mathcal{Y}) = -\langle\partial\mathcal{X}, \widetilde{K}_L\partial\mathcal{Y}\rangle \pmod{s_0}$ is completely free of counterterms.
+\end{proposition}
+
+\begin{proof}
+Differentiating~\eqref{eq:tree-field-map} gives $\partial_\Phi S_{\mathrm{int},0}[L] = (\partial S_{\mathrm{int}})(\Phi_L)$, $\hat{s}_{L,0}R_{L,0} = R_{L,0}s_0$, and $\Delta_L R_{L,0}\mathcal{O} = R_{L,0}\Delta_{\widetilde{K}_L}\mathcal{O} + Y_{\Delta_L S_{\mathrm{int},0}[L]}(\mathcal{O})$. Expanding $\hat{s}_L R_L = R_L\hat{s}$ at order $\hbar$ gives $s_1 = R_{L,0}^{-1}(\{S_{\mathrm{int},1}[L], -\}_L - \Delta_L)R_{L,0} + [s_0, R_{L,0}^{-1}R_{L,1}]$. Substituting the order-$\hbar$ QME $\Delta_L S_{\mathrm{int},0}[L] = \hat{s}_{L,0}S_{\mathrm{int},1}[L]$ and the linearized tree identity $\{S_{\mathrm{int},1}[L], R_{L,0}\mathcal{O}\}_L - Y_{\hat{s}_{L,0}S_{\mathrm{int},1}[L]}(\mathcal{O}) = R_{L,0}\{S_1^{(0)}, \mathcal{O}\} - \hat{s}_{L,0}Y_{S_{\mathrm{int},1}[L]}(\mathcal{O}) + Y_{S_{\mathrm{int},1}[L]}(s_0\mathcal{O})$ yields~\eqref{eq:s1-decomposition}. Since $\{S_1^{(0)}, -\}$ is first-order and $[s_0, \zeta_L]$ is $s_0$-exact on closed words, their Koszul brackets vanish on $\BPS_1$, leaving $-\langle\partial\mathcal{X}, \widetilde{K}_L\partial\mathcal{Y}\rangle$.
+\end{proof}
+
+Symbolic graph evaluation of~\eqref{eq:s1-master-workflow} across the full component action (companion repository \href{https://github.com/lbotao399-stack/holomorphic-twist-quantization}{github.com/lbotao399-stack/holomorphic-twist-quantization}) first revealed that individual standard-gauge triangle amplitudes evaluate to combinations of $\ii\sqrt{2}$ and $\log\frac{3}{2}$ whose $\log\frac{3}{2}$ terms cancel in pairs. Applying~\eqref{eq:s1-master-workflow}, Lemma~\ref{lem:composite-ct-trio}, and Proposition~\ref{prop:s1-decomposition} to $\mathcal{O}_{\mathrm{Kon}} = \bar{\phi}_I(\psi_+{}^I - \ii\sqrt{2}\bar{F}^{\ddagger I})$ at $W = \Wb = 0$ with the momentum routing $(k_1, k_2, k_3) = (q,\, q-p_1,\, q-p_1-p_2)$ of Figure~\ref{fig:q1-workflow}(c)---where bridge-bubbles vanish by $C^A{}_{BC}\tr_\cR(t_A) = 0$ and quartic vertices $S^{(4)}$ carry zero antifield legs for $\check{K}_\eps$---reduces~\eqref{eq:s1-master-workflow} across $(t, t') \in [0,1]^2$ to the unified three-tier diagram atlas of Figure~\ref{fig:konishi-combined}.
 
 \begin{figure}[H]
 \centering
@@ -581,22 +648,79 @@ Two physical features of Figure~\ref{fig:konishi-combined}(b)--(c) clarify how s
 \end{enumerate}
 \end{summaryblock}
 
-Having tracked $\mathcal{O}_{\mathrm{Kon}}$ across $(t, t') \in [0,1]^2$, we extend the same evaluation to all sixteen ordered BPS letter pairs $\big(\mathcal{X}(x'), \mathcal{Y}(x'')\big)$ of the general $\mathcal{N}=1$ gauge theory $(\fg, \cR, W, \Wb)$ at arbitrary separated points $x', x'' \in \RR^4$. Parameterize the two-simplex $\{(r_1, r_2) \in \RR_{\ge 0}^2 : r_1 + r_2 \le 1\}$ by interpolated spacetime positions $x_1 := x' + r_1(x'' - x')$ and $x_2 := x' + (r_1 + r_2)(x'' - x')$ as in Theorem~\ref{thm:bmhv-general}, and extend the single-site cohomology projector $\iota\pi : \sE \to \sE$ and backward contraction $\PacZ : \sE \to \sE$ of Theorem~\ref{thm:split}(1) ($[\QBV+\dsusy, \PacZ] = \id - \iota\pi$) to two-site bilinears on $\sE_{x_1} \otimes \sE_{x_2}$ via
+Having tracked $\mathcal{O}_{\mathrm{Kon}}$ across $(t, t') \in [0,1]^2$, we extend the evaluation to every ordered pair of BPS letters $\big(\mathcal{X}(x'), \mathcal{Y}(x'')\big)$ in the general $\mathcal{N}=1$ gauge theory $(\fg, \cR, W, \Wb)$ at arbitrary separated points $x', x'' \in \RR^4$. Geometrically, normalizing the three Schwinger proper times by $x_i := \tau_i/T$ ($T = \tau_1 + \tau_2 + \tau_3$) identifies them with the Feynman parameters of Section~\ref{sec:dr-oneloop}, and the three holomorphic cut placements tile the Feynman-parameter simplex $\Delta_2 := \{x \in \RR_{\ge 0}^3 : x_1 + x_2 + x_3 = 1\}$ along its medians (Figure~\ref{fig:simplex-sectors}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.30, 2.75) {(a)};
+    \coordinate (E1) at (1.65, 2.65);
+    \coordinate (E2) at (0.00, 0.00);
+    \coordinate (E3) at (3.30, 0.00);
+    \coordinate (G) at (1.65, 0.8833);
+    \fill[BrickRed!14] (E2) -- (E3) -- (G) -- cycle;
+    \fill[PineGreen!14] (E1) -- (E3) -- (G) -- cycle;
+    \fill[RoyalBlue!14] (E1) -- (E2) -- (G) -- cycle;
+    \draw[line width=0.7pt] (E1) -- (E2) -- (E3) -- cycle;
+    \draw[black!55, densely dashed, line width=0.5pt] (E1) -- (G) (E2) -- (G) (E3) -- (G);
+    \fill (G) circle (1.2pt);
+    \node[lbl, anchor=south] at (E1) {$x_1 = 1$};
+    \node[lbl, anchor=north east] at (E2) {$x_2 = 1$};
+    \node[lbl, anchor=north west] at (E3) {$x_3 = 1$};
+    \node[lbl] at (1.65, 0.34) {$\Sigma_1$};
+    \node[lbl] at (2.28, 1.24) {$\Sigma_2$};
+    \node[lbl] at (1.02, 1.24) {$\Sigma_3$};
+  \end{scope}
+  \begin{scope}[shift={(5.8,0.15)}]
+    \node[tag] at (-0.30, 2.60) {(b)};
+    \node[fins] (O) at (0.35, 1.20) {};
+    \node[lbl, anchor=east] at (0.20, 1.20) {$\mathcal{O}$};
+    \node[fvtx, fill=PineGreen!85!black] (I1) at (2.15, 2.18) {};
+    \node[fvtx, fill=PineGreen!85!black] (I2) at (2.15, 0.22) {};
+    \node[lbl, anchor=south] at (2.15, 2.22) {$I_1$};
+    \node[lbl, anchor=north] at (2.15, 0.18) {$I_2$};
+    \draw[fhol] (O) -- (I1);
+    \draw[fhol] (I1) -- (I2);
+    \draw[fhol] (I2) -- (O);
+    \node[lbl, anchor=south east] at (1.22, 1.72) {$x_1 = \tau_1/T$};
+    \node[lbl, anchor=west] at (2.25, 1.20) {$x_2 = \tau_2/T$};
+    \node[lbl, anchor=north east] at (1.22, 0.68) {$x_3 = \tau_3/T$};
+    \draw[fgho] (I1) -- (3.20, 2.40);
+    \draw[fgho] (I2) -- (3.20, 0.00);
+  \end{scope}
+\end{tikzpicture}
+\caption{Geometric simplex tiling by the three holomorphic cut placements (Lemma~\ref{lem:simplex-sectors}): (a) the medians divide $\Delta_2 = \{x_1 + x_2 + x_3 = 1\}$ into three equal-area sectors $\Sigma_m = \{x_m \le x_a, x_b\}$ ($\vol\Sigma_m = \frac{1}{6}$), covered bijectively by the cut on edge $m$~\eqref{eq:simplex-tiling}; (b) normalized proper times $x_i = \tau_i/T$ on the holomorphic triangle.}
+\label{fig:simplex-sectors}
+\end{figure}
+
+\begin{lemma}[Simplex tiling by the three holomorphic cut placements]\label{lem:simplex-sectors}
+For each cut edge $m \in \{1,2,3\}$ with uncut edges $a < b$, rescaling $\tau_m = \eps$ and $(\tau_a, \tau_b) = (\eps u, \eps v)$ maps $[1,\infty)^2$ bijectively onto $\Sigma_m := \{x \in \Delta_2 : x_m \le x_a,\, x_m \le x_b\}$ via $x_i = \tau_i/T$, with Jacobian $\dd x_a\,\dd x_b = \frac{\dd u\,\dd v}{(1+u+v)^3}$ and $\vol(\Sigma_m) = \frac{1}{6}$. Summing over the three cut placements tiles $\Delta_2$:
+\begin{equation}\label{eq:simplex-tiling}
+\sum_{\substack{m\in\{1,2,3\}\\\mathrm{cut\ edges}}}\int_{[1,\infty)^2}f\big(x(u,v)\big)\frac{\dd u\,\dd v}{(1+u+v)^3} = \int_{\Delta_2}f(x)\,\dd x_1\,\dd x_2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Setting $S := 1 + u + v$ gives $x_m = \frac{1}{S}, x_a = \frac{u}{S}, x_b = \frac{v}{S}$ with inverse $u = x_a/x_m, v = x_b/x_m$, so $u, v \ge 1 \iff x_m \le x_a, x_b$, and $\det\frac{\partial(x_a, x_b)}{\partial(u, v)} = \frac{(1+u)(1+v) - uv}{S^4} = \frac{1}{S^3}$; since $\Sigma_1, \Sigma_2, \Sigma_3$ cover $\Delta_2$ with measure-zero median overlaps, summing over $m$ yields~\eqref{eq:simplex-tiling}.
+\end{proof}
+
+Parameterizing $\Delta_2$ via $\{(r_1, r_2) \in \RR_{\ge 0}^2 : r_1 + r_2 \le 1\}$ at interpolated positions $x_1 := x' + r_1(x'' - x')$ and $x_2 := x' + (r_1 + r_2)(x'' - x')$ as in Theorem~\ref{thm:bmhv-general}, extend the single-site cohomology projector $\iota\pi : \sE \to \sE$ and backward contraction $\PacZ : \sE \to \sE$ of Theorem~\ref{thm:split}(1) ($[\QBV+\dsusy, \PacZ] = \id - \iota\pi$) to two-site bilinears on $\sE_{x_1} \otimes \sE_{x_2}$ via
 \begin{equation}\label{eq:two-leg-homotopy-def}
 h_{\mathrm{ac},0}^{(2)} := \tfrac{1}{2}\big(\PacZ \otimes \id + \id \otimes \PacZ + (\iota\pi) \otimes \PacZ + \PacZ \otimes (\iota\pi)\big),
 \qquad
 \big[\QBV+\dsusy,\, h_{\mathrm{ac},0}^{(2)}\big] = \id \otimes \id - (\iota\pi) \otimes (\iota\pi).
 \end{equation}
 
-\begin{proposition}[General sixteen-pair one-loop supercharge along $\Qstd \to \Qmid \to \Qsplit$]\label{prop:allentries}
+\begin{proposition}[General two-letter one-loop supercharge along $\Qstd \to \Qmid \to \Qsplit$]\label{prop:allentries}
 Let $\fg$ be any compact Lie algebra, $\cR$ any finite-dimensional unitary representation, and $W, \Wb$ any renormalizable superpotentials:
 \begin{enumerate}[label=(\arabic*),leftmargin=*]
-  \item Across all sixteen ordered BPS letter pairs $\mathcal{X}, \mathcal{Y} \in \{\ghc^A, \bar{\phi}_I, \hat{\psi}_+{}^I, \fhat{}_A := \kappa_{AB}\fhat{}^B\}$ (plus all twenty gaugino pairs via $\bar{\lambda}_{\dot{a}}{}^A \mapsto \frac{1}{2}\partial_{+\dot{a}}\ghc^A$; Table~\ref{tab:all-16-pairs}), the three $(0,q)$-form cuts of the holomorphic $BF$--$\beta\gamma$ triangle at $(t, t') = (1, 1)$ evaluate at $x_1 = x' + r_1(x''-x')$, $x_2 = x' + (r_1+r_2)(x''-x')$ to
+  \item Across all ordered pairs of BPS letters $\mathcal{X}, \mathcal{Y} \in \{\ghc^A, \bar{\phi}_I, \hat{\psi}_+{}^I, \fhat{}_A := \kappa_{AB}\fhat{}^B\}$ (together with all gaugino pairs via $\bar{\lambda}_{\dot{a}}{}^A \mapsto \frac{1}{2}\partial_{+\dot{a}}\ghc^A$; Table~\ref{tab:all-16-pairs}), the three $(0,q)$-form cuts of the holomorphic $BF$--$\beta\gamma$ triangle at $(t, t') = (1, 1)$ evaluate at $x_1 = x' + r_1(x''-x')$, $x_2 = x' + (r_1+r_2)(x''-x')$ to
   \begin{equation}\label{eq:hol-triangle-simplex}
   s_1^{\mathrm{hol}}\big[X(x')\,Y(x'')\big] = \frac{1}{32\pi^2}\int_{\substack{r_1,r_2\ge 0\\r_1+r_2\le 1}}\dd r_1\,\dd r_2\,\Big\{\partial_{+\dot{a}}\big(\shol X\big)\big|_{x_1},\;\partial_+{}^{\dot{a}}\big(\shol Y\big)\big|_{x_2}\Big\},
   \end{equation}
-  reproducing every vanishing and nonvanishing colour-covariant entry of $\mathcal{B}_{\mathrm{phys}}\big(\mathcal{X}(x_1), \mathcal{Y}(x_2)\big)$ in~\eqref{eq:all-16-general} and the glueball variation~\eqref{eq:glueball-q1} with ratio $\mathrm{DR}/\mathrm{HK} = 1$.
-  \item For every ordered pair $(\mathcal{X}, \mathcal{Y})$ and arbitrary $(\fg, \cR, W, \Wb)$, the two-site one-loop cut amplitude $\Theta_t(\mathcal{X}, \mathcal{Y})$ along $\Qstd \to \Qmid \to \Qsplit$ ($t \in [0,1]$) is a polynomial of degree $\le 2$ in $t$, free of $1/\eps$ and $\log(\eps/L)$ poles, and satisfies the two-site gauge-homotopy decomposition
+  reproducing every vanishing and nonvanishing colour-covariant entry of $s_1\big[\mathcal{X}(x')\,\mathcal{Y}(x'')\big]$ in~\eqref{eq:all-16-general} and the glueball variation~\eqref{eq:glueball-q1} with ratio $\mathrm{DR}/\mathrm{HK} = 1$.
+  \item For every ordered pair $(\mathcal{X}, \mathcal{Y})$ and arbitrary $(\fg, \cR, W, \Wb)$, the two-site one-loop cut amplitude $\Theta_t(\mathcal{X}, \mathcal{Y})$ along $\Qstd \to \Qmid \to \Qsplit$ ($t \in [0,1]$) is quadratic in $t$ on each segment of~\eqref{eq:s1-s2-schedule}, free of $1/\eps$ and $\log(\eps/L)$ poles, and satisfies the two-site gauge-homotopy decomposition
   \begin{equation}\label{eq:two-leg-Theta-homotopy}
   \Theta_t(\mathcal{X}, \mathcal{Y}) = \big(\iota\pi \otimes \iota\pi\big)\Theta_t(\mathcal{X}, \mathcal{Y}) + (\QBV+\dsusy)\,h_{\mathrm{ac},0}^{(2)}\big(\Theta_t(\mathcal{X}, \mathcal{Y})\big)
   \end{equation}
@@ -611,7 +735,7 @@ Let $\fg$ be any compact Lie algebra, $\cR$ any finite-dimensional unitary repre
 \renewcommand{\arraystretch}{1.18}
 \begin{tabularx}{\textwidth}{@{}l l l X@{}}
 \toprule
-\textbf{Pair $(\mathcal{X}, \mathcal{Y})$} & \textbf{$\Qstd$ Cuts} & \textbf{$\Qsplit \to (\Ehol, \dbar^*)$} & \textbf{General $(\fg, \cR, \Wb)$ Kernel $\mathcal{B}_{\mathrm{phys}}\big(\mathcal{X}(x_1), \mathcal{Y}(x_2)\big)$~\eqref{eq:all-16-general}} \\
+\textbf{Pair $(\mathcal{X}, \mathcal{Y})$} & \textbf{$\Qstd$ Cuts} & \textbf{$\Qsplit \to (\Ehol, \dbar^*)$} & \textbf{Simplex Integrand of $32\pi^2\,s_1\big[\mathcal{X}(x'), \mathcal{Y}(x'')\big]$~\eqref{eq:all-16-general}} \\
 \midrule
 $\bar{\phi}_I\,\hat{\psi}_+{}^J,\; \hat{\psi}_+{}^I\,\bar{\phi}_J$ & $4$ ($\pm\log\frac{3}{2}$) & $4 \to 3$ $\beta\gamma$--$BF$ cuts & $\ii\sqrt{2}\,g^2(t_C\text{--}t_E)\,(\partial_{+\dot{a}}\ghc^C|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2})$ \\
 $\ghc^A\,\fhat{}_B,\; \fhat{}_A\,\ghc^B$ & $7$ ($\pm\log\frac{3}{2}$) & $3$ $BF$ $(0,q)$-cuts & $4g^2(C\text{--}C)\,(\partial_{+\dot{a}}\ghc^C|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2})$ \\
@@ -619,40 +743,49 @@ $\bar{\phi}_I\,\fhat{}_B,\; \fhat{}_A\,\bar{\phi}_J$ & $6$ ($\pm\log\frac{3}{2}$
 $\hat{\psi}_+{}^I\,\fhat{}_B,\; \fhat{}_A\,\hat{\psi}_+{}^J$ & $13$ ($6$ antifld) & $BF$ $+\,\Pac^{(t')}(\bar{F},\bar{\phi}^\ddagger)$ & $4g^2(\partial_+\ghc)(\partial_+\hat{\psi}_+) \mp 4\sqrt{2}\,g(\Wb\text{--}t)\,(\partial_{+\dot{a}}\bar{\phi}_K|_{x_1})(\partial_+{}^{\dot{a}}\bar{\phi}_L|_{x_2})$ \\
 $\hat{\psi}_+{}^I\,\hat{\psi}_+{}^J$ & $6$ (Yuk--$\Wb$) & $\Pac^{(t')}(\bar{F},\bar{\phi}^\ddagger) \to \gamma^3$ & $-2\ii g\big[(t_E)^I{}_M\Wb^{MJK}(\partial_{+\dot{a}}\ghc^E|_{x_1})(\partial_+{}^{\dot{a}}\bar{\phi}_K|_{x_2}) + (I\!\leftrightarrow\!J,\,x_1\!\leftrightarrow\!x_2)\big]$ \\
 $\fhat{}_A\,\fhat{}_B$ & $34$ ($8$ antifld) & $BF$ $+$ $\beta\gamma$ cuts & $4g^2(C\text{--}C)\big[(\partial_+\ghc)(\partial_+\fhat)-(1\!\leftrightarrow\!2)\big] + 8\sqrt{2}\,\ii g^2(t\text{--}t)\big[(\partial_+\bar{\phi})(\partial_+\hat{\psi}_+)-(1\!\leftrightarrow\!2)\big]$ \\
-$6$ remaining pairs & $0$ & $0$ ($(\ghb,\beta)=0$) & $0\quad\big(\ghc\ghc,\; \ghc\bar{\phi},\; \bar{\phi}\ghc,\; \ghc\hat{\psi}_+,\; \hat{\psi}_+\ghc,\; \bar{\phi}\bar{\phi}\big)$ \\
+Remaining $6$ pairs & $0$ & $0$ ($(\ghb,\beta)=0$) & $0\quad\big(\ghc\ghc,\; \ghc\bar{\phi},\; \bar{\phi}\ghc,\; \ghc\hat{\psi}_+,\; \hat{\psi}_+\ghc,\; \bar{\phi}\bar{\phi}\big)$ \\
 \bottomrule
 \end{tabularx}
-\caption{Summary of all sixteen ordered BPS letter pairs $(\mathcal{X}, \mathcal{Y})$ for general $(\fg, \cR, W, \Wb)$ across $\Qstd \to \Qsplit \to (\Ehol, \dbar^*)$ (Proposition~\ref{prop:allentries}), contrasting standard-gauge cut-triangle counts (where every $\log\frac{3}{2}$ cancels pairwise) with the three Dolbeault $(0,q)$-form cuts and $\Pac^{(t')}$ auxiliary-$\bar{F}$ contact-tree reductions that assemble~\eqref{eq:all-16-general}.}
+\caption{Summary of all ordered BPS letter pairs $(\mathcal{X}, \mathcal{Y})$ for general $(\fg, \cR, W, \Wb)$ across $\Qstd \to \Qsplit \to (\Ehol, \dbar^*)$ (Proposition~\ref{prop:allentries}), contrasting standard-gauge cut-triangle counts (where every $\log\frac{3}{2}$ cancels pairwise) with the three Dolbeault $(0,q)$-form cuts and $\Pac^{(t')}$ auxiliary-$\bar{F}$ contact-tree reductions that assemble~\eqref{eq:all-16-general}.}
 \label{tab:all-16-pairs}
 \end{table}
 
 \begin{proof}
-In~(1), evaluating the three $(0,q)$-form cuts of the holomorphic triangle integral $\int_{[1,\infty)^2}\frac{\dd u\,\dd v}{(1+u+v)^3} \allowbreak= \frac{1}{6}$ from Proposition~\ref{prop:konishi}(2) on the cubic holomorphic vertices of~\eqref{eq:sum-Ihol}---together with the $\Pac^{(t')}(\bar{F}_M, \bar{\phi}^{\ddagger N}) \to -\delta_M{}^N$ auxiliary contact contraction fusing $-\bar{F}_M\partial^M\Wb(\bar{\phi})$ into $\frac{1}{6}\Wb^{MJK}\gamma_M\gamma_J\gamma_K$ on $(\hat{\psi}_+, \fhat), (\fhat, \hat{\psi}_+), (\hat{\psi}_+, \hat{\psi}_+)$---yields~\eqref{eq:hol-triangle-simplex} and reproduces every colour tensor in~\eqref{eq:all-16-general} and~\eqref{eq:glueball-q1}. In~(2), each triangle along $t \in [0,1]$ contains two $t$-affine propagators and one $t$-independent $\check{K}_\eps$ cut, making $\Theta_t(\mathcal{X},\mathcal{Y})$ a polynomial of degree $\le 2$ in $t$ free of UV/IR poles; applying~\eqref{eq:two-leg-homotopy-def} to the $(\QBV+\dsusy)$-closed one-loop class $\Theta_t$ gives~\eqref{eq:two-leg-Theta-homotopy}. For $f_{++}^{(2)A} = -\frac{g}{2}C^A{}_{BC}V_{+\dot{a}}{}^B V_+{}^{\dot{a}C}$ at order $g^2$, $\check{K}_\eps$ pairs $V_+$ exclusively with $V^{\mu\ddagger}$ in $-g C^A{}_{BC}V_\mu{}^B\ghc^C V^{\mu\ddagger}{}_A$, while $P_{\mathrm{std}}(V_\mu{}^E, V_\nu{}^F) \allowbreak= \kappa^{EF}\delta_{\mu\nu}\mathcal{D}_{\eps,L}$ (and $P_{\mathrm{split}}(V_{+\dot{a}}{}^E, V_\nu{}^F) \allowbreak= 0$), vanishing before integration by $(\sigma^\mu)_{+\dot{a}}(\sigma_\mu)_{+\dot{b}} = 0$.
+In~(1), by Lemma~\ref{lem:simplex-sectors} and $(\sigma^\mu)_{+\dot{a}}(\sigma_\mu)_{+\dot{b}} = 0$ (which sets $q'_{+\dot{a}} \mapsto 0$ in arbitrary derivative numerators), summing the three $(0,q)$-form cuts on the cubic holomorphic vertices of~\eqref{eq:sum-Ihol}---together with the $\Pac^{(t')}(\bar{F}_M, \bar{\phi}^{\ddagger N}) \to -\delta_M{}^N$ auxiliary contact contraction fusing $-\bar{F}_M\partial^M\Wb(\bar{\phi})$ into $\frac{1}{6}\Wb^{MJK}\gamma_M\gamma_J\gamma_K$ on $(\hat{\psi}_+, \fhat), (\fhat, \hat{\psi}_+), (\hat{\psi}_+, \hat{\psi}_+)$---integrates one density over $\Delta_2$ via~\eqref{eq:simplex-tiling} to give~\eqref{eq:hol-triangle-simplex}, reproducing every entry in~\eqref{eq:all-16-general} and~\eqref{eq:glueball-q1}. In~(2), each triangle along $t \in [0,1]$ contains two $t$-piecewise-affine propagators and one $t$-independent $\check{K}_\eps$ cut, and applying~\eqref{eq:two-leg-homotopy-def} to the $(\QBV+\dsusy)$-closed one-loop class $\Theta_t$ gives~\eqref{eq:two-leg-Theta-homotopy}. For $f_{++}^{(2)A} = -\frac{g}{2}C^A{}_{BC}V_{+\dot{a}}{}^B V_+{}^{\dot{a}C}$ at order $g^2$, $\check{K}_\eps$ pairs $V_+$ exclusively with $V^{\mu\ddagger}$ in $-g C^A{}_{BC}V_\mu{}^B\ghc^C V^{\mu\ddagger}{}_A$, vanishing against $P_{\mathrm{std}}(V_\mu{}^E, V_\nu{}^F) = \kappa^{EF}\delta_{\mu\nu}\mathcal{D}_{\eps,L}$ before integration by $(\sigma^\mu)_{+\dot{a}}(\sigma_\mu)_{+\dot{b}} = 0$.
 \end{proof}
 
-\subsection{Three-leg gauge-field diagrams and covariant dressing into \texorpdfstring{$\nabla_{+\dot{a}}$}{nabla\_\{+a-dot\}}}\label{subsec:three-leg-dressing}
+\subsection{All-pair, all-loop covariantization on arbitrary representations and standard-gauge gluon diagrams}\label{subsec:three-leg-dressing}
 
-To see microscopically how $\partial_{+\dot{a}}$ in~\eqref{eq:all-16-general} is dressed into the full gauge-covariant derivative $\nabla_{+\dot{a}}$ in~\eqref{eq:glueball-q1} across any $(\fg, \cR, W, \Wb)$, we evaluate all three-leg one-loop diagrams carrying an external gauge field $V_\mu{}^E$---four-vertex gaugino- and ghost-output boxes ($\Gamma_{\mathrm{box},\bar{\lambda}}, \Gamma_{\mathrm{box},\ghc}$), scalar--gluon quartic-seagull triangles ($\Gamma_{\mathrm{seagull}}$), and nonlinear-$f_{++}^{(2)}$ operator-connection triangles ($\Gamma_{f_{++}^{(2)}}$)---displayed in Figure~\ref{fig:gauge-dressing}.
+The two-site integrands~\eqref{eq:all-16-general} and~\eqref{eq:hol-triangle-simplex} carry ordinary holomorphic partial derivatives $\partial_{+\dot{a}}$, whereas physical gauge-invariant operators---such as the glueball--matter output~\eqref{eq:glueball-q1}, where $(\nabla_{+\dot{a}}\psi_+{}^I)(\nabla_+{}^{\dot{a}}\bar{\phi}_I)$ acts on letters in the matter representations $\cR$ and $\cR^*$---carry full gauge-covariant derivatives $\nabla_{+\dot{a}}$. A reader comparing the twisted and physical theories therefore faces a general structural question: across all ordered pairs of BPS letters in every $\mathcal{N}=1$ gauge theory $(\fg, \cR, W, \Wb)$, for output fields transforming in \emph{arbitrary} representations $\mathcal{V}$ of $\fg$, and at both one loop and higher loops, why does the physical calculation replace every commuting partial-derivative string $\partial_{+(\dot{a}_1}\cdots\partial_{+\dot{a}_k)}$ by the symmetrized gauge-covariant derivative string $\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_k)}$ to all orders in $g$, and how do physical gluon Feynman diagrams (Figure~\ref{fig:gauge-dressing}) assemble those $V_{+\dot{a}}$ tails?
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.98\textwidth]{fig_gauge_dressing.pdf}
-\caption{Three-leg one-loop topologies carrying the gauge field $V_\mu{}^E$ (wavy line), with $\otimes$ operator vertex and crimson double-rail slashed BV cut $\check{K}_\eps$: ($\Gamma_{\mathrm{box},\bar{\lambda}}, \Gamma_{\mathrm{box},\ghc}$) four-vertex gaugino- and ghost-output boxes on a general $\fg$-invariant fermion bilinear $\mathcal{O}_\omega := \frac{1}{2}\omega_{IJ}\hat{\psi}_+{}^I\hat{\psi}_+{}^J$; ($\Gamma_{\mathrm{seagull}}$) scalar--gluon quartic-seagull triangle $S^{(4)}$; and ($\Gamma_{f_{++}^{(2)}}$) nonlinear operator-connection triangle $\mathcal{O}^{(3)}$ from $f_{++}^{(2)A} = -\frac{g}{2}C^A{}_{BC}V_{+\dot{a}}{}^B V_+{}^{\dot{a}C}$.}
+\caption{Three-leg one-loop topologies carrying the gauge field $V_\mu{}^E$ (wavy line), with $\otimes$ operator vertex and crimson double-rail slashed BV cut $\check{K}_\eps$~\eqref{eq:O12-std-3leg}: ($\Gamma_{\mathrm{box},\bar{\lambda}}, \Gamma_{\mathrm{box},\ghc}$) four-vertex gaugino- and ghost-output boxes on a general $\fg$-invariant fermion bilinear $\mathcal{O}_\omega := \frac{1}{2}\omega_{IJ}\hat{\psi}_+{}^I\hat{\psi}_+{}^J$; ($\Gamma_{\mathrm{seagull}}$) scalar--gluon quartic-seagull triangle $S^{(4)}$; and ($\Gamma_{f_{++}^{(2)}}$) nonlinear operator-connection triangle $\mathcal{O}^{(3)}$ from $f_{++}^{(2)A} = -\frac{g}{2}C^A{}_{BC}V_{+\dot{a}}{}^B V_+{}^{\dot{a}C}$.}
 \label{fig:gauge-dressing}
 \end{figure}
 
-\begin{proposition}[Complete one-loop gauge-field diagrams and covariant dressing $\partial_{+\dot{a}} \mapsto \nabla_{+\dot{a}}$]\label{prop:gauge-dressing}
-Let $\fg$ be any compact Lie algebra and $\cR$ any finite-dimensional unitary representation with conventions~\eqref{eq:sum-cov} ($s_0 V_{+\dot{a}}{}^A = \partial_{+\dot{a}}\ghc^A - g C^A{}_{BC}V_{+\dot{a}}{}^B\ghc^C - 2\bar{\lambda}_{\dot{a}}{}^A$, $s_0\ghc^A = \frac{g}{2}C^A{}_{BC}\ghc^B\ghc^C$, $s_0\bar{\lambda}_{\dot{a}}{}^A = g C^A{}_{BC}\ghc^B\bar{\lambda}_{\dot{a}}{}^C$, and $s_0 X_A = +g C^B{}_{AE}\ghc^E X_B$, $(\nabla_{+\dot{a}}X)_A = \partial_{+\dot{a}}X_A - g C^B{}_{AE}V_{+\dot{a}}{}^E X_B$ for any $Q_-$-closed coadjoint composite $X_A \in \fg^*$):
+\begin{theorem}[All-pair, all-loop symmetrized covariantization across arbitrary representations and gluon-diagram realization]\label{prop:gauge-dressing}
+Let $\fg$ be any compact semisimple Lie algebra, $\cR$ any finite-dimensional representation with $\kappa^{\cR}_{(ABC)} = 0$, and $(W, \Wb)$ any renormalizable superpotentials (with matched coupling $\Wb(\hbar)$ in Section~\ref{sec:existence}). Let $(\mathcal{V}, \rho_{\mathcal{V}})$ be \emph{any} finite-dimensional representation of $\fg$---including $\cR, \cR^*, \fg, \fg^*$ and arbitrary tensor products---with gauge variation $s_{\mathrm{BRST}}X = -\ii g\ghc^A\rho_{\mathcal{V}}(t_A)X$ and holomorphic covariant derivative $\nabla_{+\dot{a}}X := \partial_{+\dot{a}}X + \ii g V_{+\dot{a}}{}^A\rho_{\mathcal{V}}(t_A)X$:
 \begin{enumerate}[label=(\arabic*),leftmargin=*]
-  \item \emph{Universal half-covariant BRST primitive and $\Qsplit$ dropout:} For every coadjoint composite $X_A$, the functional
+  \item \emph{Forced symmetrized covariant-derivative completion on arbitrary representations $\mathcal{V}$ at all loop orders:} On every representation $\mathcal{V}$, commuting partial derivatives $\partial_{+\dot{a}}$ lift to noncommuting $\nabla_{+\dot{a}}$ whose commutator is the self-dual curvature letter $f_{++}{}^A$, while the classical nonlinear tree projection $\pi_\infty$ of~\eqref{eq:pi-infty-def} ($\pi_\infty V_{+\dot{a}}{}^A = 0$) strips all $V_{+\dot{a}}$ tails identically:
+  \begin{equation}\label{eq:nabla-commutator}
+  \begin{gathered}
+  \big[\nabla_{+\dot{a}},\, \nabla_{+\dot{b}}\big]X = -\ii g\,\varepsilon_{\dot{a}\dot{b}}\,f_{++}{}^A\rho_{\mathcal{V}}(t_A)X,\\
+  \pi_\infty\Big(\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_k)}X\Big) = \partial_{+(\dot{a}_1}\cdots\partial_{+\dot{a}_k)}\big(\pi_\infty X\big),\qquad
+  \pi_\infty\Big(2\,\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_{k-1}}\bar{\lambda}_{\dot{a}_k)}{}^A\Big) = \partial_{+\dot{a}_1}\cdots\partial_{+\dot{a}_k}\ghc^A.
+  \end{gathered}
+  \end{equation}
+  Because antisymmetrizing any pair of dotted indices trades two derivatives for an extra curvature letter $f_{++}{}^A$, symmetrized strings $\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_k)}X$ form the unique minimal-letter gauge-covariant preimages of holomorphic derivative towers on $\mathcal{V}$. By $\hat{s}_{\mathrm{BRST}}Q_\hbar + Q_\hbar\hat{s}_{\mathrm{BRST}} = 0$ and conservation of $w_{\mathrm{BPS}} := \Delta_{\mathrm{can}} - J_3^+ + \mathrm{gh}$ (Section~\ref{sec:supercharge}), for \emph{every} ordered BPS letter pair at one loop ($n = 1$) and \emph{every} $(n+1)$-letter word at $n$ loops ($n \ge 1$), the minimal-letter physical supercharge $Q_n^{(1-n)}$ on gauge-invariant operators modulo equations of motion is obtained \emph{to all orders in $g$} by replacing $\partial_{+(\dot{a}_1}\cdots\partial_{+\dot{a}_k)}X \mapsto \nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_k)}X$ on every representation $\mathcal{V}$ and $\partial_{+\dot{a}_1}\cdots\partial_{+\dot{a}_k}\ghc^A \mapsto 2\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_{k-1}}\bar{\lambda}_{\dot{a}_k)}{}^A$ in~\eqref{eq:all-16-general} and~\eqref{eq:qn-matrix-chain}.
+  \item \emph{Universal half-covariant BRST soldering primitive and all-loop $\Qsplit$ gluon dropout:} Whenever a ghost output $\partial_{+\dot{a}}\ghc^A$ pairs against a coadjoint composite $J_A \in \fg^*$---such as the representation current $J_A(Y, X) := \ii g\,Y_\alpha\rho_{\mathcal{V}}(t_A)^\alpha{}_\beta X^\beta$ built from $Q_-$-closed composites $Y \in \mathcal{V}^*, X \in \mathcal{V}$ in \emph{any} representation $\mathcal{V}$ ($s_0 J_A = +g C^B{}_{AE}\ghc^E J_B$, $(\nabla_{+\dot{a}}J)_A = \partial_{+\dot{a}}J_A - g C^B{}_{AE}V_{+\dot{a}}{}^E J_B$)---the half-covariant functional
   \begin{equation}\label{eq:rosetta-K}
   \begin{aligned}
-  \mathcal{K}(V_+, X) &:= V_{+\dot{a}}{}^A\Big(\partial_+{}^{\dot{a}}X_A - \tfrac{g}{2}C^B{}_{AE}V_+{}^{\dot{a}E}X_B\Big),\\
-  s_0\,\mathcal{K}(V_+, X) &= \big(\partial_{+\dot{a}}\ghc^A\big)\big(\partial_+{}^{\dot{a}}X_A\big) - 2\,\bar{\lambda}_{\dot{a}}{}^A\big(\nabla_+{}^{\dot{a}}X\big)_A
+  \mathcal{K}(V_+, J) &:= V_{+\dot{a}}{}^A\Big(\partial_+{}^{\dot{a}}J_A - \tfrac{g}{2}C^B{}_{AE}V_+{}^{\dot{a}E}J_B\Big),\\
+  s_0\,\mathcal{K}(V_+, J) &= \big(\partial_{+\dot{a}}\ghc^A\big)\big(\partial_+{}^{\dot{a}}J_A\big) - 2\,\bar{\lambda}_{\dot{a}}{}^A\big(\nabla_+{}^{\dot{a}}J\big)_A
   \end{aligned}
   \end{equation}
-  holds pointwise to all arities by the Jacobi identity without integration by parts. In $\Qsplit$, $\Gamma_{\mathrm{box},\bar{\lambda}}, \Gamma_{\mathrm{box},\ghc}, \Gamma_{\mathrm{seagull}}, \Gamma_{f_{++}^{(2)}}$ all vanish identically, so subtracting $\hbar\,\mathcal{K}(V_+, X)$ simultaneously cancels $\ghc^A$ and dresses $\partial_+{}^{\dot{a}}X_A \mapsto (\nabla_+{}^{\dot{a}}X)_A$.
-  \item \emph{Standard-gauge $\Qstd$ boxes, operator mixing, and $\frac{1}{3}+\frac{2}{3}=1$ assembly:} Rescaling $\tau_r = \eps u_r$ on $[1,\infty)^3$ reduces all local $\mathcal{O}(p^{\le 1})$ four-vertex cut boxes to three convergent proper-time constants:
+  holds pointwise to all orders in $g$ without integration by parts. In $\Qsplit$, all loop diagrams with external $V_\mu$ legs (including $\Gamma_{\mathrm{box},\bar{\lambda}}, \Gamma_{\mathrm{box},\ghc}, \Gamma_{\mathrm{seagull}}, \Gamma_{f_{++}^{(2)}}$) vanish identically at every loop order, so subtracting $\hbar\,\mathcal{K}(V_+, J)$ simultaneously eliminates $\ghc^A$ and dresses $\partial_+{}^{\dot{a}}J_A \mapsto (\nabla_+{}^{\dot{a}}J)_A$.
+  \item \emph{Microscopic three-leg gluon realization in standard gauge $\Qstd$ (Figure~\ref{fig:gauge-dressing}):} Rescaling $\tau_r = \eps u_r$ on $[1,\infty)^3$ reduces all local $\mathcal{O}(p^{\le 1})$ four-vertex cut boxes to three convergent proper-time constants:
   \begin{equation}\label{eq:box-proper-time}
   \begin{aligned}
   H_3^{\mathrm{conv}}(4) &:= \int_{[1,\infty)^3}\dd^3u\,\frac{1}{(1+u_1+u_2+u_3)^4} = \frac{1}{24},\\
@@ -660,30 +793,77 @@ Let $\fg$ be any compact Lie algebra and $\cR$ any finite-dimensional unitary re
   K_3^{\mathrm{sub}}(1) &:= \int_{[1,\infty)^3}\dd^3u\,u_1\Big[\frac{1}{(1+u_1+u_2+u_3)^4}-\frac{1}{(u_1+u_2+u_3)^4}\Big] = -\frac{1}{72} - \frac{1}{6}\log\frac{4}{3}.
   \end{aligned}
   \end{equation}
-  In $\Qstd$, all $V_{-\dot{a}}{}^E$ components cancel algebraically, and:
-  \begin{enumerate}[label=(\alph*),leftmargin=*]
-    \item On $\mathcal{O}_{\mathrm{Kon}} \to \ghc^A V_\mu{}^E\bar{\lambda}^{\dot{a}B}$, the $12$ nonzero boxes ($\pm\frac{\ii\sqrt{2}g^3}{64\pi^2}(\log\frac{4}{3})\tr_\cR(t_A[t_E,t_B])V_+{}^{\dot{a}E}\bar{\lambda}_{\dot{a}}{}^B\ghc^A$) cancel in $6$ adjacent-cut pairs, matching $s_0\,\tr_\cR(V_{+\dot{a}}\bar{\lambda}^{\dot{a}}) = \tr_\cR((\partial_{+\dot{a}}\ghc)\bar{\lambda}^{\dot{a}} - 2\bar{\lambda}_{\dot{a}}\bar{\lambda}^{\dot{a}})$.
-    \item For any $\omega_{IJ} \in (\wedge^2\cR^*)^\fg$ and cubic $\Wb(\bar{\phi}) = \frac{1}{6}\Wb^{MJK}\bar{\phi}_M\bar{\phi}_J\bar{\phi}_K$, set $\mathcal{O}_\omega := \frac{1}{2}\omega_{IJ}\hat{\psi}_+{}^I\hat{\psi}_+{}^J$ and $\mathcal{W}_A(\bar{\phi}) := -\ii g\,\omega_{IJ}(t_A)^I{}_M\Wb^{MJK}\bar{\phi}_K \in \fg^*$. The two-leg $\Qstd$ sum $\frac{1}{48\pi^2}\big[(\partial_{+\dot{a}}\ghc^A)(\partial_+{}^{\dot{a}}\mathcal{W}_A) \allowbreak+\allowbreak \bar{\lambda}_{\dot{a}}{}^A(\partial_+{}^{\dot{a}}\mathcal{W}_A) \allowbreak-\allowbreak \frac{1}{2}(6\log\frac{3}{2}-1)(\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}A})\mathcal{W}_A\big]$ receives $\frac{2}{3}$ of $-g C^B{}_{AE}\bar{\lambda}_{\dot{a}}{}^A V_+{}^{\dot{a}E}\mathcal{W}_B$ from $-\frac{1}{48\pi^2}s_0\mathcal{K}(V_+,\mathcal{W})$, while the $24$ boxes in each of $\Gamma_{\mathrm{box},\bar{\lambda}}, \Gamma_{\mathrm{box},\ghc}$ plus unmarked three-propagator mixing $\mathcal{O}_\omega \to f_{++}{}^A\mathcal{W}_A$ ($\int_\eps^L\dd^3t\,(t_1+t_2+t_3)^{-3} = \frac{1}{2}\log\frac{L}{\eps} - \log 2 + o(1)$) evaluate to
-    \begin{equation}\label{eq:O12-std-3leg}
-    \begin{aligned}
-    \mathcal{A}(\Gamma_{\mathrm{box},\bar{\lambda}}) &= -\frac{g}{16\pi^2}\big(\!\log\tfrac{4}{3}\big)\,C^B{}_{AE}\,\bar{\lambda}_{\dot{a}}{}^A V_+{}^{\dot{a}E}\mathcal{W}_B(\bar{\phi}),\\
-    \mathcal{A}_{\mathrm{mix}} &= -\frac{g}{16\pi^2}\big(\!\log\tfrac{3}{2}\big)\,C^B{}_{AE}\,\bar{\lambda}_{\dot{a}}{}^A V_+{}^{\dot{a}E}\mathcal{W}_B(\bar{\phi}),\\
-    \mathcal{A}(\Gamma_{\mathrm{box},\ghc}) &= +\frac{g}{64\pi^2}\Big(2\log\tfrac{4}{3} - \tfrac{1}{3}\Big)\,C^B{}_{AE}\,\big(\partial_{+\dot{a}}\ghc^A\big)V_+{}^{\dot{a}E}\mathcal{W}_B(\bar{\phi}).
-    \end{aligned}
-    \end{equation}
-    Subtracting $s_0(F_{\mathrm{std}})$ for $F_{\mathrm{std}} := \frac{1}{16\pi^2}\big[\frac{1}{3}\mathcal{K}(V_+,\mathcal{W}) \allowbreak+\allowbreak \frac{1}{12}(6\log\frac{3}{2}-1)(\partial_{+\dot{a}}V_+{}^{\dot{a}A})\mathcal{W}_A \allowbreak+\allowbreak (\frac{1}{2}\log 2 - \frac{1}{6})\frac{g}{2}C^B{}_{AE}V_{+\dot{a}}{}^A V_+{}^{\dot{a}E}\mathcal{W}_B\big]$ cancels $\log\frac{3}{2}, \log\frac{4}{3}, \log 2$ and supplies the remaining $\frac{1}{3}$ to yield $+\frac{1}{16\pi^2}\bar{\lambda}_{\dot{a}}{}^A(\nabla_+{}^{\dot{a}}\mathcal{W})_A$.
-    \item On any $\fg$-invariant scalar--gluon bilinear $\mathcal{O}_\eta := \eta^{AI}\bar{\phi}_I\fhat{}_A$ ($\eta^{AI} \in (\fg\otimes\cR)^\fg$, $W = \Wb = 0$), all four-vertex $\log\frac{4}{3}$ boxes cancel pairwise across adjacent cuts, $\Gamma_{f_{++}^{(2)}}$ cancels $(-4\log\frac{3}{2}) + (+4\log\frac{3}{2}) = 0$, and the quartic seagull $\Gamma_{\mathrm{seagull}}$ yields $\bar{\lambda}_{\dot{a}}{}^A V_+{}^{\dot{a}E}$ and $(\partial_{+\dot{a}}\ghc^A)V_+{}^{\dot{a}E}$ in the exact $-2 : 1$ coboundary ratio assembling $(\nabla_{+\dot{a}}\bar{\phi})_I$.
-  \end{enumerate}
+  In $\Qstd$, all $V_{-\dot{a}}{}^E$ components cancel algebraically, and: (a)~on $\mathcal{O}_{\mathrm{Kon}} \to \ghc^A V_\mu{}^E\bar{\lambda}^{\dot{a}B}$, the nonzero $\log\frac{4}{3}$ boxes cancel in adjacent-cut pairs; (b)~for any $\omega_{IJ} \in (\wedge^2\cR^*)^\fg$ and cubic $\Wb$, setting $\mathcal{O}_\omega := \frac{1}{2}\omega_{IJ}\hat{\psi}_+{}^I\hat{\psi}_+{}^J$ and $\mathcal{W}_A(\bar{\phi}) := -\ii g\,\omega_{IJ}(t_A)^I{}_M\Wb^{MJK}\bar{\phi}_K \in \fg^*$, the two-leg $\Qstd$ sum $\frac{1}{48\pi^2}\big[(\partial_{+\dot{a}}\ghc^A)(\partial_+{}^{\dot{a}}\mathcal{W}_A) + \bar{\lambda}_{\dot{a}}{}^A(\partial_+{}^{\dot{a}}\mathcal{W}_A) - \frac{1}{2}(6\log\frac{3}{2}-1)(\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}A})\mathcal{W}_A\big]$ receives $\frac{2}{3}$ of $-g C^B{}_{AE}\bar{\lambda}_{\dot{a}}{}^A V_+{}^{\dot{a}E}\mathcal{W}_B$ from $-\frac{1}{48\pi^2}s_0\mathcal{K}(V_+,\mathcal{W})$, while $\Gamma_{\mathrm{box},\bar{\lambda}}, \Gamma_{\mathrm{box},\ghc}$ plus unmarked three-propagator mixing $\mathcal{O}_\omega \to f_{++}{}^A\mathcal{W}_A$ ($\int_{[\eps,L]^3}\dd^3t\,(t_1+t_2+t_3)^{-3} = \frac{1}{2}\log\frac{L}{\eps} - \frac{3}{2}\log 2 + o(1)$) evaluate to
+  \begin{equation}\label{eq:O12-std-3leg}
+  \begin{aligned}
+  \mathcal{A}(\Gamma_{\mathrm{box},\bar{\lambda}}) &= -\frac{g}{16\pi^2}\big(\!\log\tfrac{4}{3}\big)\,C^B{}_{AE}\,\bar{\lambda}_{\dot{a}}{}^A V_+{}^{\dot{a}E}\mathcal{W}_B(\bar{\phi}),\\
+  \mathcal{A}_{\mathrm{mix}} &= -\frac{g}{16\pi^2}\big(\!\log\tfrac{3}{2}\big)\,C^B{}_{AE}\,\bar{\lambda}_{\dot{a}}{}^A V_+{}^{\dot{a}E}\mathcal{W}_B(\bar{\phi}),\\
+  \mathcal{A}(\Gamma_{\mathrm{box},\ghc}) &= +\frac{g}{64\pi^2}\Big(2\log\tfrac{4}{3} - \tfrac{1}{3}\Big)\,C^B{}_{AE}\,\big(\partial_{+\dot{a}}\ghc^A\big)V_+{}^{\dot{a}E}\mathcal{W}_B(\bar{\phi}),
+  \end{aligned}
+  \end{equation}
+  so subtracting $s_0(F_{\mathrm{std}})$ for
+  \[
+  F_{\mathrm{std}} := \frac{1}{16\pi^2}\Big[\tfrac{1}{3}\mathcal{K}(V_+,\mathcal{W}) + \tfrac{1}{12}\big(6\log\tfrac{3}{2}-1\big)\big(\partial_{+\dot{a}}V_+{}^{\dot{a}A}\big)\mathcal{W}_A + c_{VV}\tfrac{g}{2}C^B{}_{AE}V_{+\dot{a}}{}^A V_+{}^{\dot{a}E}\mathcal{W}_B\Big]
+  \]
+  cancels $\log\frac{4}{3} + \log\frac{3}{2} = \log 2$ and supplies the remaining $\frac{1}{3}$ to yield $+\frac{1}{16\pi^2}\bar{\lambda}_{\dot{a}}{}^A(\nabla_+{}^{\dot{a}}\mathcal{W})_A$; and (c)~on any $\fg$-invariant scalar--gluon bilinear $\mathcal{O}_\eta := \eta^{AI}\bar{\phi}_I\fhat{}_A$ ($\eta^{AI} \in (\fg\otimes\cR)^\fg$, $W = \Wb = 0$), adjacent-cut boxes and $\Gamma_{f_{++}^{(2)}}$ cancel pairwise while the quartic seagull $\Gamma_{\mathrm{seagull}}$ yields $\bar{\lambda}_{\dot{a}}{}^A V_+{}^{\dot{a}E}$ and $(\partial_{+\dot{a}}\ghc^A)V_+{}^{\dot{a}E}$ in the $-2 : 1$ coboundary ratio assembling $(\nabla_{+\dot{a}}\bar{\phi})_I$.
 \end{enumerate}
-\end{proposition}
+\end{theorem}
 
 \begin{proof}
-In~(1), $s_0(V_{+\dot{a}}{}^A\partial_+{}^{\dot{a}}X_A) = \allowbreak (\partial_{+\dot{a}}\ghc^A)\allowbreak(\partial_+{}^{\dot{a}}X_A) - \allowbreak 2\bar{\lambda}_{\dot{a}}{}^A(\partial_+{}^{\dot{a}}X_A) + \allowbreak g C^B{}_{EA}(\partial_{+\dot{a}}\ghc^E)V_+{}^{\dot{a}A}X_B$, while $s_0(-\frac{g}{2}C^B{}_{AE}V_{+\dot{a}}{}^A V_+{}^{\dot{a}E}X_B)$ cancels $-g C^B{}_{EA}(\partial_{+\dot{a}}\ghc^E)V_+{}^{\dot{a}A}X_B$, adds $+2g C^B{}_{AE}\bar{\lambda}_{\dot{a}}{}^A V_+{}^{\dot{a}E}X_B$, and kills the $g^2\ghc V_+ V_+ X$ terms by the Jacobi identity, proving~\eqref{eq:rosetta-K}; quartic $V_+$ dropout, $\pi V_+ = P^{\mathrm{split}}V_+ = 0$, and $(\ghb,\beta)$-counting below extinguish $\Gamma_{\mathrm{box},\bar{\lambda}}$, $\Gamma_{\mathrm{box},\ghc}$, $\Gamma_{\mathrm{seagull}}$, and $\Gamma_{f_{++}^{(2)}}$ in $\Qsplit$. In~(2), Laplace-transforming $(1+u_1+u_2+u_3)^{-m}$ gives~\eqref{eq:box-proper-time}, and opposite Koszul signs on adjacent cuts kill the $12$ Konishi boxes in~(a). In~(b), $\fg$-invariance $\omega_{LN}(t_E)^L{}_I + \allowbreak \omega_{IL}(t_E)^L{}_N = 0$ and $\omega_{JI} = -\omega_{IJ}$ identify the two-leg gluon insertion $\omega_{IJ}(t_A)^I{}_M(t_E)^J{}_N\Wb^{MNK} = \allowbreak -\omega_{IJ}(t_E t_A)^I{}_M\Wb^{MJK}$, so adding $\omega_{IJ}(t_A t_E)^I{}_M\Wb^{MJK}$ projects every box colour factor onto $\omega_{IJ}[t_A, t_E]^I{}_M\Wb^{MJK} = \allowbreak \ii C^B{}_{AE}\omega_{IJ}(t_B)^I{}_M\Wb^{MJK}$; combining $K_3^{\mathrm{sub}}(0)$, $H_3^{\mathrm{conv}}(4)$, and $K_3^{\mathrm{sub}}(1)$ with $s_0((\partial_{+\dot{a}}V_+{}^{\dot{a}A})\mathcal{W}_A) = \allowbreak -2(\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}A})\mathcal{W}_A - \allowbreak g C^B{}_{AE}(\partial_{+\dot{a}}\ghc^A)V_+{}^{\dot{a}E}\mathcal{W}_B$ cancels $\log 2 = \log\frac{3}{2} + \log\frac{4}{3}$ and sums $\frac{2}{3} + \frac{1}{3} = 1$ on $\frac{1}{16\pi^2}\bar{\lambda}_{\dot{a}}{}^A(\nabla_+{}^{\dot{a}}\mathcal{W})_A$.
+In~(1), expanding $[\nabla_{+\dot{a}}, \nabla_{+\dot{b}}] = -\varepsilon_{\dot{a}\dot{b}}\nabla_{+\dot{c}}\nabla_+{}^{\dot{c}}$ via $\partial_{+\dot{c}}\partial_+{}^{\dot{c}} = 0$ and $[\rho_{\mathcal{V}}(t_B), \rho_{\mathcal{V}}(t_C)] = \ii C^A{}_{BC}\rho_{\mathcal{V}}(t_A)$ gives the first line of~\eqref{eq:nabla-commutator}, while $\PacZ V_\mu{}^A = 0$ gives $\pi_\infty V_{+\dot{a}}{}^A = 0$ to all field arities by Proposition~\ref{prop:bps-letter-dict}, proving the second line on every representation $\mathcal{V}$. By $\hat{s}^2 = 0$, $Q_\hbar$ maps $H^0(\hat{s}_{\mathrm{BRST}})$ to itself; combining $\Pi_{\mathrm{comp},\hbar}\circ\hat{s}^{\mathrm{hol}}(\Wb(\hbar)) = Q_\hbar\circ\Pi_{\mathrm{comp},\hbar}$ (Theorem~\ref{thm:physical-shortcut}) with $w_{\mathrm{BPS}} = \Delta_{\mathrm{can}} - J_3^+ + \mathrm{gh}$---under which any difference between two gauge-covariant lifts of the same $\pi_\infty$-image carries higher letter count via~\eqref{eq:nabla-commutator}---fixes $Q_n^{(1-n)}$ to all orders in $g$ across all pairs and all $n \ge 1$.
+
+In~(2), $s_0(V_{+\dot{a}}{}^A\partial_+{}^{\dot{a}}J_A) = (\partial_{+\dot{a}}\ghc^A)\allowbreak(\partial_+{}^{\dot{a}}J_A) - \allowbreak 2\bar{\lambda}_{\dot{a}}{}^A(\partial_+{}^{\dot{a}}J_A) + \allowbreak g C^B{}_{EA}(\partial_{+\dot{a}}\ghc^E)V_+{}^{\dot{a}A}J_B$, while $s_0(-\frac{g}{2}C^B{}_{AE}V_{+\dot{a}}{}^A V_+{}^{\dot{a}E}J_B)$ cancels $-g C^B{}_{EA}(\partial_{+\dot{a}}\ghc^E)V_+{}^{\dot{a}A}J_B$, adds $+2g C^B{}_{AE}\bar{\lambda}_{\dot{a}}{}^A V_+{}^{\dot{a}E}J_B$, and kills all $g^2\ghc V_+ V_+ J$ terms by the Jacobi identity, proving~\eqref{eq:rosetta-K}; quartic $V_+$ dropout, $\pi V_+ = P^{\mathrm{split}}_{V_+\bullet} = 0$, and $(\ghb,\beta)$-counting extinguish all external-$V_\mu$ loop graphs in $\Qsplit$. In~(3), integrating $(1+u_1+u_2+u_3)^{-m}$ gives~\eqref{eq:box-proper-time}, while $\int_{[1,\Lambda]^3}\dd^3u\,(u_1+u_2+u_3)^{-3} = \frac{1}{2}\big[\log\frac{\Lambda+2}{3} - 2\log\frac{2\Lambda+1}{\Lambda+2} + \log\frac{3\Lambda}{2\Lambda+1}\big] = \frac{1}{2}\log\Lambda - \frac{3}{2}\log 2 + o(1)$ ($\Lambda := L/\eps$). In~(b), $\fg$-invariance $\omega_{LN}(t_E)^L{}_I + \allowbreak \omega_{IL}(t_E)^L{}_N = 0$ and $\omega_{JI} = -\omega_{IJ}$ give $\omega_{IJ}(t_A)^I{}_M(t_E)^J{}_N\Wb^{MNK} = \allowbreak -\omega_{IJ}(t_E t_A)^I{}_M\Wb^{MJK}$, so adding $\omega_{IJ}(t_A t_E)^I{}_M\Wb^{MJK}$ projects every box colour factor onto $\omega_{IJ}[t_A, t_E]^I{}_M\Wb^{MJK} = \allowbreak \ii C^B{}_{AE}\omega_{IJ}(t_B)^I{}_M\Wb^{MJK}$, assembling $\frac{2}{3} + \frac{1}{3} = 1$ on $\frac{1}{16\pi^2}\bar{\lambda}_{\dot{a}}{}^A(\nabla_+{}^{\dot{a}}\mathcal{W})_A$.
 \end{proof}
 
 \subsection{Split-gauge quartic/bubble dropout and all-loop decoupling of physical \texorpdfstring{$W = (\Wb)^\dagger$}{W = (W-bar)\^dagger}}\label{subsec:cubic-cert}\label{subsec:cond-bridge}
 
-With~\eqref{eq:sum-cov} and the $+\ii\sqrt{2}g\bar{\psi}_{\dot{a}J}(t_A)^J{}_I\bar{\lambda}^{\dot{a}A}\phi^I$ sign in~\eqref{eq:L-mat} uniquely fixed by $s_{\mathrm{BRST}}\phi^I = -\ii g\ghc^A(t_A)^I{}_J\phi^J$ and $(s_{\mathrm{BRST}}+Q_-)\Psi_{\mathrm{tw}} = -S_{\mathrm{phys}} + \int\dd^4x\,\mathcal{L}_{\Wb}$, the cubic classical master equation holds identically.
+With~\eqref{eq:sum-cov} and the $+\ii\sqrt{2}g\bar{\psi}_{\dot{a}J}(t_A)^J{}_I\bar{\lambda}^{\dot{a}A}\phi^I$ sign in~\eqref{eq:L-mat} uniquely fixed by $s_{\mathrm{BRST}}\phi^I = -\ii g\ghc^A(t_A)^I{}_J\phi^J$ and $(s_{\mathrm{BRST}}+Q_-)\Psi_{\mathrm{tw}} = -S_{\mathrm{phys}} + \int\dd^4x\,\mathcal{L}_{\Wb}$, the cubic classical master equation holds identically, and three visual mechanisms---including conservation of the chiral charge $\chi := \sum_{\substack{I\in\{1,\dots,\dim\cR\}\\\mathrm{matter\ components}}}(\#\phi^I + \#\psi_-{}^I - \#\phi^\ddagger_I - \#\psi^{\ddagger -}{}_I)$---eliminate all non-holomorphic split-gauge diagrams (Figure~\ref{fig:split-dropout}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}, xkill/.style={line width=0.85pt, draw=BrickRed!85!black}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.10, 2.55) {(a)};
+    \node[fvtx] (v) at (1.35, 1.20) {};
+    \draw[fglu] (v) -- (0.38, 2.05);
+    \draw[fglu] (v) -- (0.38, 0.35);
+    \draw[fglu] (v) -- (2.32, 2.05);
+    \draw[fcut] (v) -- (2.50, 0.45);
+    \node[lbl, anchor=east] at (0.36, 2.08) {$V_{+\dot{a}}$};
+    \node[lbl, anchor=east] at (0.36, 0.32) {$V_{-}$};
+    \node[lbl, anchor=west] at (2.34, 2.08) {$V_{+\dot{b}}$};
+    \node[lbl, anchor=west, text=BrickRed!85!black] at (2.52, 0.42) {$K_L$};
+    \draw[xkill] (0.18, 1.85) -- (0.58, 2.25) (0.18, 2.25) -- (0.58, 1.85);
+    \node[lbl, text=BrickRed!85!black] at (1.35, -0.08) {$\pi V_+ = P^{\mathrm{split}}_{V_+\bullet} = 0$};
+  \end{scope}
+  \begin{scope}[shift={(5.15,0)}]
+    \node[tag] at (-0.10, 2.55) {(b)};
+    \node[fins] (O) at (0.30, 1.20) {};
+    \node[fvtx, fill=PineGreen!85!black] (v1) at (1.45, 1.20) {};
+    \node[fvtx, fill=PineGreen!85!black] (v2) at (2.50, 1.95) {};
+    \node[fvtx, fill=PineGreen!85!black] (v3) at (2.50, 0.45) {};
+    \draw[fhol] (v1) -- (O) (v2) -- (v1) (v3) -- (v1);
+    \draw[fgho] (v2) -- (3.35, 2.30) (v2) -- (3.35, 1.65) (v3) -- (3.35, 0.75) (v3) -- (3.35, 0.10);
+    \node[lbl] at (0.88, 1.45) {$E_{\mathrm{out}}$};
+    \node[lbl] at (1.95, -0.08) {$b_1(C) = 0$ tree};
+  \end{scope}
+  \begin{scope}[shift={(10.30,0)}]
+    \node[tag] at (-0.10, 2.55) {(c)};
+    \node[fvtx] (w) at (1.35, 1.20) {};
+    \draw[fbos] (0.30, 1.95) -- (w);
+    \draw[ffer] (0.30, 0.45) -- (w);
+    \draw[ffer] (w) -- (2.40, 1.20);
+    \node[lbl, anchor=east] at (0.28, 1.98) {$\phi$};
+    \node[lbl, anchor=east] at (0.28, 0.42) {$\psi_+$};
+    \node[lbl, anchor=west] at (2.42, 1.20) {$\psi_-$};
+    \node[lbl] at (1.35, 1.68) {$\chi = +2$};
+    \draw[xkill] (1.15, 1.00) -- (1.55, 1.40) (1.15, 1.40) -- (1.55, 1.00);
+    \node[lbl] at (1.35, -0.08) {lines $\chi = 0$, legs $\chi \le 0$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Three split-gauge dropout mechanisms (Proposition~\ref{prop:quartic-vertex-check} and Theorem~\ref{thm:bridge-bare}): (a) quartic vertices~\eqref{eq:quartic-offshell} carry two $(V_+, \phi)$ legs, of which $K_L$ absorbs at most one while $\pi$ and $P^{\mathrm{split}}$ kill the other; (b) $(\ghb,\beta)$ counting~\eqref{eq:B-count-ineq} forces $b_1(C) = 0$ on components with $E_{\mathrm{out}}(C) \ge 1$; and (c) matter-leg conservation~\eqref{eq:chiral-charge} excludes chiral $W(\phi)$-vertices at all loops.}
+\label{fig:split-dropout}
+\end{figure}
 
 \begin{proposition}[Analytic quartic dropout and cubic/bubble identities]\label{prop:quartic-vertex-check}\label{prop:manuscript-cubic-identities}
 In Definition~\ref{def:n1-bv-action} with $\Psi_\xi$ and Theorem~\ref{thm:split}, for every finite-dimensional representation $\cR$:
@@ -706,12 +886,16 @@ Combining the quartic vertex dropout and two-vertex bubble cancellations of Prop
 \begin{theorem}[Bare split-gauge reduction and chiral-charge decoupling of $W = (\Wb)^\dagger$]\label{thm:bridge-bare}\label{thm:bcount}\label{thm:chiral-W}
 Work in gauge $\Qsplit$ for semisimple $\fg$ and finite-dimensional $\cR$.
 \begin{enumerate}[label=(\arabic*),leftmargin=*]
-  \item \emph{Dropout of acyclic loops at $W = 0$:} Under the cubic/quartic vertex and bubble properties certified in Proposition~\ref{prop:quartic-vertex-check}, any connected holomorphic vertex component $C$ obeys
+  \item \emph{Dropout of acyclic loops at $W = 0$:} Under the cubic/quartic vertex and bubble properties established in Proposition~\ref{prop:quartic-vertex-check}, any connected holomorphic vertex component $C$ obeys
   \begin{equation}\label{eq:B-count-ineq}
   0 \le \#\{\text{external $(\ghb,\beta)$ legs of }C\} = 1 - b_1(C) - V_{\Wb}(C) - E_{\mathrm{out}}(C),
   \end{equation}
   so $E_{\mathrm{out}}(C) \ge 1$ forces $b_1(C) = V_{\Wb}(C) = 0$ and $E_{\mathrm{out}}(C) = 1$, collapsing all cycles into vanishing bubbles or tadpoles; on any composite operator built from the completed BPS letters $(\ghc^A, \bar{\phi}_I, \hat{\psi}_+{}^I, \fhat{}^A)$ and $\partial_{+\dot{a}}$, each bare $\Qsplit$ amplitude equals pointwise the holomorphic graph of $\pi_\infty\mathcal{O}$.
-  \item \emph{All-loop decoupling of physical $W(\phi) = (\Wb(\bar{\phi}))^\dagger$:} For $W(\phi) = \frac{1}{2}m_{IJ}\phi^I\phi^J + \frac{1}{6}W_{IJK}\phi^I\phi^J\phi^K$, define the chiral charge $\chi := \sum_{\substack{I\in\{1,\dots,\dim\cR\}\\\mathrm{matter\ components}}}(\#\phi^I + \#\psi_-{}^I - \#\phi^\ddagger_I - \#\psi^{\ddagger -}{}_I)$. Then $\chi(P^{\mathrm{split}}) = \chi(K_L) = 0$, $\chi(\mathcal{L}_{W,\mathrm{mass}}) = +1$, $\chi(\mathcal{L}_{W,\mathrm{cubic}}) = +2$, $\chi(v) \ge 0$ on all vertices, and $\chi \le 0$ on cohomology projections ($\chi = 0$ on BPS letters), so $\sum_{\substack{v\in V(\Gamma)\\\mathrm{vertices}}}\chi(v) = \chi_{\mathrm{ext}} \le 0$ excludes all $W$-vertices from bare graphs and traps all $W$-counterterms inside the contractible subcomplex $F^1 := \{\chi \ge 1\}$.
+  \item \emph{All-loop decoupling of physical $W(\phi) = (\Wb(\bar{\phi}))^\dagger$:} For $W(\phi) = \frac{1}{2}m_{IJ}\phi^I\phi^J + \frac{1}{6}W_{IJK}\phi^I\phi^J\phi^K$, define the chiral charge
+  \begin{equation}\label{eq:chiral-charge}
+  \chi := \sum_{\substack{I\in\{1,\dots,\dim\cR\}\\\mathrm{matter\ components}}}\big(\#\phi^I + \#\psi_-{}^I - \#\phi^\ddagger_I - \#\psi^{\ddagger -}{}_I\big).
+  \end{equation}
+  Then $\chi(P^{\mathrm{split}}) = \chi(K_L) = 0$, $\chi(\mathcal{L}_{W,\mathrm{mass}}) = +1$, $\chi(\mathcal{L}_{W,\mathrm{cubic}}) = +2$, $\chi(v) \ge 0$ on all vertices, and $\chi \le 0$ on cohomology projections ($\chi = 0$ on BPS letters), so $\sum_{\substack{v\in V(\Gamma)\\\mathrm{vertices}}}\chi(v) = \chi_{\mathrm{ext}} \le 0$ excludes all $W$-vertices from bare graphs and traps all $W$-counterterms inside the contractible subcomplex $F^1 := \{\chi \ge 1\}$.
 \end{enumerate}
 \end{theorem}
 

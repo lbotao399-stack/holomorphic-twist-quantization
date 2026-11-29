@@ -1,10 +1,10 @@
 \section{Quantum Observables, Physical Supercharge Matching, and Fan Kernels}\label{sec:supercharge}
 
-We now pass from bulk quantizations to local composite operators: establishing the completed observable quasi-isomorphism (§\ref{subsec:obs-comp}), constructing $\iota_{\infty,\hbar}$ and $\pi_{\mathrm{BRST},\infty}$ to compute the physical Noether supercharge $Q_\hbar$ prior to $Q_-$-cohomology (§\ref{subsec:physical-shortcut}), proving the $(n+1)$-spoke resistor-fan formula on the ordered Kirchhoff chamber (§\ref{subsec:fan-reconstruct}), and establishing universal gauge/scheme invariance of the letter-preserving $Q_1^{(0)}$ density and all letter-lowering $Q_n^{(1-n)}$ fans.
+We now pass from bulk quantizations to local composite operators: establishing the completed observable cohomology equivalence (§\ref{subsec:obs-comp}), constructing $\iota_{\infty,\hbar}$ and $\pi_{\mathrm{BRST},\infty}$ to compute the physical Noether supercharge $Q_\hbar$ prior to $Q_-$-cohomology (§\ref{subsec:physical-shortcut}), proving all-loop counterterm independence of the BPS spectral-sequence pages and renormalization-group invariance of $\Wb(\hbar)$ (§\ref{subsec:ct-independence}), and deriving the $(n+1)$-spoke resistor-fan formula on the ordered Kirchhoff chamber together with collinear-twist rigidity (§\ref{subsec:fan-reconstruct}).
 
 \subsection{Completed observable comparison, \texorpdfstring{$\pi_\infty V_{+\dot{a}} = 0$}{pi\_infinity V\_+ = 0}, and source precomposition}\label{subsec:obs-comp}
 
-Linearizing $\Ttwist$~\eqref{eq:sum-push} over the square-zero dg source pair~\eqref{eq:dg-source-pair} ($S_{\mathrm{push}}[L] := \mathcal{T}_{\mathrm{push}}(S_{\mathrm{int}})[L]$) gives at $J = 0$:
+Linearizing $\Ttwist$~\eqref{eq:sum-push} over the square-zero source algebra~\eqref{eq:dg-source-pair} ($S_{\mathrm{push}}[L] := \mathcal{T}_{\mathrm{push}}(S_{\mathrm{int}})[L]$) gives at $J = 0$:
 \begin{equation}\label{eq:operator-push-corrected}
 \begin{aligned}
 \big(\mathcal{T}_{\mathrm{push},\hbar}\mathcal{O}\big)_R[L]\,\ee^{-S_{\mathrm{push}}[L]/\hbar} &= \pi\,\ee^{\hbar\dP{\Pac(L,\infty)}}\big(\mathcal{O}_R[L]\,\ee^{-S_{\mathrm{int}}[L]/\hbar}\big),\\
@@ -13,10 +13,10 @@ Linearizing $\Ttwist$~\eqref{eq:sum-push} over the square-zero dg source pair~\e
 \end{equation}
 converging with finite-jet local source coefficients by Propositions~\ref{prop:dressing} and~\ref{prop:push}(3).
 
-\begin{theorem}[Completed observable quasi-isomorphism and primitive recursion]\label{thm:obs}\label{prop:exact-completion}
+\begin{theorem}[Completed observable cohomology equivalence and primitive recursion]\label{thm:obs}\label{prop:exact-completion}
 For a quantization $S_{\mathrm{int}}$ of $S(\xi_0)$ ($r_I \in (0,2)$) matched to $\Ihol(\Wb(\hbar))$ under Theorem~\ref{thm:comparison}:
 \begin{enumerate}[label=(\arabic*),leftmargin=*]
-  \item $\mathcal{T}_{\mathrm{twist},\hbar} := \frac{\dd}{\dd J}\Ttwist(S_{\mathrm{int}} + \int\dd^4x\,J\mathcal{O})\big|_{J=0} = \pi_\infty + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n\mathcal{T}_{\mathrm{twist}}^{(n)}$ intertwines $\mathcal{T}_{\mathrm{twist},\hbar}\hat{s}^{\mathrm{phys}} = \hat{s}^{\mathrm{hol}}(\Wb(\hbar))\mathcal{T}_{\mathrm{twist},\hbar}$, is a quasi-isomorphism of $\hbar$-completed local observable complexes, and induces isomorphisms $\Ttwistr{r} : (\BPS_r^{\mathrm{phys}}, d_r^{\mathrm{phys}}) \xrightarrow{\cong} (\BPS_r^{\mathrm{hol}}(\Wb(\hbar)), d_r^{\mathrm{hol}}(\Wb(\hbar)))$ on all pages $r \ge 1$.
+  \item $\mathcal{T}_{\mathrm{twist},\hbar} := \frac{\dd}{\dd J}\Ttwist(S_{\mathrm{int}} + \int\dd^4x\,J\mathcal{O})\big|_{J=0} = \pi_\infty + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n\mathcal{T}_{\mathrm{twist}}^{(n)}$ intertwines $\mathcal{T}_{\mathrm{twist},\hbar}\hat{s}^{\mathrm{phys}} = \hat{s}^{\mathrm{hol}}(\Wb(\hbar))\mathcal{T}_{\mathrm{twist},\hbar}$, induces an isomorphism on cohomology of the $\hbar$-completed local observable complexes, and induces page isomorphisms $\Ttwistr{r} : (\BPS_r^{\mathrm{phys}}, d_r^{\mathrm{phys}}) \xrightarrow{\cong} (\BPS_r^{\mathrm{hol}}(\Wb(\hbar)), d_r^{\mathrm{hol}}(\Wb(\hbar)))$ across all pages $r \ge 1$ (Definition~\ref{def:bps-pages}).
   \item Loop coefficients obey $\pi_\infty s_1^{\mathrm{phys}} - s_1^{\mathrm{hol}}\pi_\infty = \shol\mathcal{T}_{\mathrm{twist}}^{(1)} - \mathcal{T}_{\mathrm{twist}}^{(1)}s$ and $\pi_\infty s_2^{\mathrm{phys}} - s_2^{\mathrm{hol}}\pi_\infty = \shol\mathcal{T}_{\mathrm{twist}}^{(2)} - \mathcal{T}_{\mathrm{twist}}^{(2)}s + s_1^{\mathrm{hol}}\mathcal{T}_{\mathrm{twist}}^{(1)} - \mathcal{T}_{\mathrm{twist}}^{(1)}s_1^{\mathrm{phys}}$. Any $\mathcal{O}_0$ with $[\pi_\infty\mathcal{O}_0] = 0$ completes to $\hat{s}^{\mathrm{phys}}F_0$, and a quantum cocycle $\sum_{\substack{n\ge 0\\\mathrm{loop\ orders}}}\hbar^n\mathcal{O}_n$ is exact precisely when $sF_n = \mathcal{O}_n - \sum_{\substack{r\in\{1,\dots,n\}\\\mathrm{subtractions}}}s_r F_{n-r}$ vanishes recursively.
 \end{enumerate}
 \end{theorem}
@@ -139,6 +139,94 @@ Two concrete examples clarify how the raw physical supercharge $Q_n$, the total-
 (1) For two adjoint chirals ($r_I = \frac{1}{2}$, $W = \Wb = 0$), $Q_\hbar(\bar{\phi}_I\hat{\psi}_+{}^I) = \hbar\frac{\ii\sqrt{2}g^2}{16\pi^2}\tr_\cR(\bar{\lambda}_{\dot{a}}\bar{\lambda}^{\dot{a}})$ stops at one loop, yet rescaling this source by $(1-\hbar g^2)^{-1}$ turns $\widetilde{Q}_\hbar$ into $\sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n\frac{\ii\sqrt{2}g^{2n}}{16\pi^2}\tr_\cR(\bar{\lambda}_{\dot{a}}\bar{\lambda}^{\dot{a}})$. (2) On $\mathrm{span}\{x,a,b,y\}$ with $sa = s_1 x = b$, $s_1 a = y$, and $s_{n\ge 2} = 0$, $(s+\hbar s_1)(x-\hbar a) = -\hbar^2 y$ gives $d_2[x] = -[y] \neq 0$ even though $s_2 = 0$ identically.
 \end{example}
 
+\subsection{All-loop counterterm independence and renormalization-group invariance of \texorpdfstring{$\Wb(\hbar)$}{W-bar(hbar)}}\label{subsec:ct-independence}
+
+At one loop, Proposition~\ref{prop:s1-decomposition} (mirroring Theorem~\ref{thm:bmhv-s1} in dimensional regularization) showed that branch-cut graphs cancel identically via the bulk QME and that singular and finite action counterterms enter $s_1$ solely through the contact derivation $\{S_1^{(0)}, -\}$. Extending this mechanism to all loop orders shows that finite counterterms affect the spectral-sequence pages $(\BPS_r, d_r)$ solely through the matched coupling $\Wb(\hbar)$ of Proposition~\ref{prop:delta-s}, and that scale dilations act on $\Wb(\hbar)$ purely by matter flavour rotations.
+
+\begin{lemma}[Variation at the first differing loop order]\label{lem:first-order-variation}
+Let $S'_{\mathrm{int}} = S_{\mathrm{int}} + \hbar^n\delta S + \mathcal{O}(\hbar^{n+1})$ be two quantizations agreeing modulo $\hbar^n$ with local difference $\delta S$ and operator prescriptions agreeing modulo $\hbar^n$. Then $s\,\delta S = 0$ and there exists a local map $\zeta_n$ such that
+\begin{equation}\label{eq:first-order-variation}
+\hat{s}' - \hat{s} = \hbar^n\big(\{\delta S, -\} + [s, \zeta_n]\big) + \mathcal{O}(\hbar^{n+1}).
+\end{equation}
+Consequently $d_r' = d_r$ for all $r < n$, and decomposing $\delta S = s\Psi + (\text{representative of }P)$ as in Proposition~\ref{prop:delta-s} identifies $d_n'$ with the page-$n$ differential at coupling $\Wb + \hbar^n P$.
+\end{lemma}
+
+\begin{proof}
+At order $\hbar^n$, $\delta S$ enters at tree level via $S'_{\mathrm{int}}[L] - S_{\mathrm{int}}[L] = \hbar^n\delta S(\Phi_L) + \mathcal{O}(\hbar^{n+1})$ along the rooted-tree map~\eqref{eq:tree-field-map}, and the order-$\hbar^n$ QME forces $s\,\delta S = 0$. Applying the linearized tree identity of Proposition~\ref{prop:s1-decomposition} to $\delta I = \delta S$ gives $R_{L,0}^{-1}\{\delta S(\Phi_L), R_{L,0}(-)\}_L = \{\delta S, -\} - [s, R_{L,0}^{-1}Y_{\delta S(\Phi_L)}]$, while all remaining order-$\hbar^n$ terms of $(R'_L)^{-1}\hat{s}'_L R'_L - R_L^{-1}\hat{s}_L R_L$ assemble into a commutator $[s, \widetilde{\zeta}_n]$, proving~\eqref{eq:first-order-variation}. Conjugation by $\id + \hbar^n\zeta_n$ fixes every spectral-sequence page, and $\{s\Psi, -\} = [s, \{\Psi, -\}]$.
+\end{proof}
+
+Passing from the first differing loop order to all orders uses the action of bulk quantization homotopies on the local operator complex.
+
+\begin{lemma}[Action of quantization homotopies on local operators]\label{lem:homotopy-operators}
+Let $S_{\mathrm{int}}(t) + \dd t\,\Psi(t)$ be a path in $\sT^{(\infty)}$ from $S_{\mathrm{int}}(0)$ to $S_{\mathrm{int}}(1)$ that is constant modulo $\hbar^n$. Then there exists a filtered isomorphism $T = \id + \mathcal{O}(\hbar^n)$ on $\Oloc(\sE)[[\hbar]]$, unique up to homotopy, intertwining $\hat{s}(1)\,T = T\,\hat{s}(0)$, acting as the identity on $\BPS_1$, and intertwining $d_r$ on every page $r \ge 1$; at scale $L$, its generator is $-\{\Psi(t)[L], -\}_L$:
+\begin{equation}\label{eq:homotopy-generator}
+\partial_t S_{\mathrm{int}}(t)[L] = \hat{s}_{L,t}\Psi(t)[L],\qquad
+\partial_t\hat{s}_{L,t} = \big[\hat{s}_{L,t},\, \{\Psi(t)[L], -\}_L\big],\qquad
+\partial_t T_{L,t} = -\{\Psi(t)[L], -\}_L\,T_{L,t}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Extracting the $\dd t$-component of $(\dd_t + \QBV + \dsusy - \hbar\Delta_L)\ee^{-(S_{\mathrm{int}}(t)[L] + \dd t\,\Psi(t)[L])/\hbar} = 0$ yields the first identity of~\eqref{eq:homotopy-generator}; derivation compatibility of $\hat{s}_{L,t}$ with $\{-,-\}_L$ gives $\partial_t\hat{s}_{L,t} = \{\hat{s}_{L,t}\Psi, -\}_L = [\hat{s}_{L,t}, \{\Psi, -\}_L]$, so $X_t := \hat{s}_{L,t}T_{L,t} - T_{L,t}\hat{s}_{L,0}$ solves $\partial_t X_t = -\{\Psi, -\}_L X_t$ with $X_0 = 0$ and vanishes identically. Lifting the path over the square-zero source algebra~\eqref{eq:dg-source-pair} via Input~\ref{inp:costello}(3) and Proposition~\ref{prop:amwi_op}(1) produces $T = \id + \mathcal{O}(\hbar^n)$ obeying $\hat{s}(1)T = T\hat{s}(0)$ and inducing page isomorphisms across all $r \ge 1$.
+\end{proof}
+
+Combining Lemmas~\ref{lem:first-order-variation} and~\ref{lem:homotopy-operators} with Proposition~\ref{prop:delta-s} establishes all-loop counterterm independence of the spectral-sequence pages across both heat-kernel and BMHV quantizations.
+
+\begin{theorem}[All-loop counterterm independence of BPS pages and recovery of $Q_n$]\label{thm:ct-independence}
+Under the hypotheses of Theorem~\ref{thm:def}, let $S_{\mathrm{int}}, S'_{\mathrm{int}}$ be $F$-equivariant quantizations of $S(\xi_0)$ in gauge $\Qstd$ with arbitrary QME-compatible finite counterterms and arbitrary local operator renormalizations, matched to $\Wb(\hbar)$ and $\Wb'(\hbar)$ under Theorem~\ref{thm:def}(2).
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item Whenever $\Wb'(\hbar) \in \exp(\hbar\ff^F[[\hbar]])\cdot\Wb(\hbar)$, there exists a filtered isomorphism $T = \id + \mathcal{O}(\hbar)$ intertwining $\hat{s}' T = T\hat{s}$, so $(\BPS_r', d_r') \cong (\BPS_r, d_r)$ for all $r \ge 1$.
+  \item For every such quantization, $\mathcal{T}_{\mathrm{twist},\hbar}$ identifies $(\BPS_r^{\mathrm{phys}}, d_r^{\mathrm{phys}})$ with $(\BPS_r^{\mathrm{hol}}(\Wb(\hbar)), d_r^{\mathrm{hol}}(\Wb(\hbar)))$ for all $r \ge 1$; finite counterterms enter the pages solely through $\Wb(\hbar)$.
+  \item Subtracting finite antichiral counterterms $-\hbar^n\int\dd^4x\,\dd^2\bar{\theta}\,\Wb_n(\bar{\Phi})$ order by order modifies any quantization into one with $\Wb(\hbar) = \Wb$; for every quantization satisfying $\Wb(\hbar) \in \exp(\hbar\ff^F[[\hbar]])\cdot\Wb$, the physical pages $(\BPS_r^{\mathrm{phys}}, d_r^{\mathrm{phys}})$ coincide with those of the counterterm-free holomorphic theory at the classical superpotential $\Wb$.
+  \item Given Input~\ref{inp:main-thm}, items~(2)--(3) hold equally for BMHV dimensional regularization with arbitrary Slavnov--Taylor-restoring finite counterterms.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In~(1), composing $S'_{\mathrm{int}}$ with the $s$-exact flavour rotation $\exp(\hbar m)$ matches both twists to the same holomorphic quantization; bijection of $\Ttwist$ on path components (Theorem~\ref{thm:transfer}(1)), Lemma~\ref{lem:homotopy-operators}, and Proposition~\ref{prop:amwi_op}(2) yield $T = \id + \mathcal{O}(\hbar)$ with $\hat{s}' T = T\hat{s}$. Item~(2) combines Theorem~\ref{thm:obs}(1), Lemma~\ref{lem:first-order-variation}, and Proposition~\ref{prop:delta-s}. In~(3), $-\hbar^n\int\dd^4x\,\dd^2\bar{\theta}\,\Wb_n(\bar{\Phi})$ is $s$-closed, preserves QME solvability at higher orders by Theorem~\ref{thm:physical-existence-full}, and shifts the order-$\hbar^n$ matched coupling by $-\Wb_n$ via Proposition~\ref{prop:delta-s}. Item~(4) follows from~\eqref{eq:ren-conj} applied to the heat-kernel partner $Z(S)$.
+\end{proof}
+
+To determine whether loop logarithms cause the matched coupling $\Wb(\hbar)$ to run with the renormalization scale, let $D_\lambda$ ($\lambda > 0$) rescale $x \mapsto \lambda x$ and rescale every field and antifield by $\lambda^{\mathrm{wt}}$ with $\mathrm{wt} = \Delta_{\mathrm{can}} + \mathrm{gh} - \frac{1}{2}R = \Delta_{\mathrm{can}} + \mathrm{tdeg} + \frac{1}{2}R$ as in Section~\ref{subsec:main-equiv} and~\eqref{eq:app-weights} ($\mathrm{wt}(\xi^-) = -\frac{1}{2} + 1 - \frac{1}{2} = 0$, fixing $\xi_0$). Following~\cite[Ch.~4]{Costello}, the renormalization-group dilation action on quantizations is
+\begin{equation}\label{eq:dilation-flow}
+(\rho_\lambda S_{\mathrm{int}})[L] := D_\lambda^*\big(S_{\mathrm{int}}[\lambda^2 L]\big).
+\end{equation}
+
+\begin{lemma}[Intertwining of scale dilations with $\Ttwist$]\label{lem:dilations}
+Under the hypotheses of Theorem~\ref{thm:def}: (1)~$\rho_\lambda$ preserves $F$-equivariant quantizations of $S(\xi_0)$ in gauge $\Qstd$; (2)~$\Ttwist\circ\rho_\lambda$ and $\rho_\lambda\circ\Ttwist$ are homotopic; and (3)~at every $\Wb \in \Wmarg$, the counterterm-free holomorphic quantization is fixed identically by $\rho_\lambda$.
+\end{lemma}
+
+\begin{proof}
+Since $S(\xi_0)$ has weight $4$, the gauge fermions along $\Qstd \to \Qmid \to \Qsplit$ are weight homogeneous, and $D_\lambda^* K_t = K_{t/\lambda^2}$ implies $D_\lambda^* P(\eps,L) = P(\eps/\lambda^2, L/\lambda^2)$, $D_\lambda^*$ preserves the QME across cutoffs and commutes with $F$, proving~(1). By Lemma~\ref{lem:sdr-weights}, $\iota, \pi$ have weight $0$ and $\PacZ$ has weight $-1$ (paired with weight-$+1$ vertices), so dressing, gauge transport (Theorem~\ref{thm:path}), and pushforward (Proposition~\ref{prop:push}) intertwine $D_\lambda^*$ up to homotopy, proving~(2). In~(3), $\Ihol(\Wb)$ has weight $4$ (Lemma~\ref{lem:enum}) and zero counterterms (Input~\ref{inp:williams}), so $D_\lambda^*\Phol(\eps,L) = \Phol(\eps/\lambda^2, L/\lambda^2)$ has $\lambda$-independent $\eps \to 0^+$ limit.
+\end{proof}
+
+Because $\Ttwist$ intertwines $\rho_\lambda$ with the scale-invariant holomorphic quantization, renormalization-group flow on physical quantizations reduces after twisting to matter flavour rotations.
+
+\begin{theorem}[Renormalization-group action on $\Wb(\hbar)$ by flavour rotations]\label{thm:rg-wbar}
+Under the hypotheses of Theorem~\ref{thm:def}, for every $F$-equivariant quantization $S_{\mathrm{int}}$ of $S(\xi_0)$ in gauge $\Qstd$ (with arbitrary finite counterterms) and every $\lambda > 0$,
+\begin{equation}\label{eq:rg-wbar}
+\Wb_{\rho_\lambda S_{\mathrm{int}}}(\hbar) \in \exp\big(\hbar\ff^F[[\hbar]]\big)\cdot\Wb_{S_{\mathrm{int}}}(\hbar),
+\end{equation}
+so $\rho_\lambda S_{\mathrm{int}}$ is homotopic to $S_{\mathrm{int}}$ rotated by $\bar{\phi} \mapsto \bar{\phi}\,\ee^{\hbar m_\lambda}$ ($m_\lambda \in \ff^F[[\hbar]]$). Consequently:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item At every loop order, the scale dependence of all counterterms of $S_{\mathrm{int}}$ (including logarithms of $\Wb$, BV transformations, the gauge coupling $g$~\eqref{eq:dil-bulk-anomaly}, and $W$) acts on the twisted theory as a canonical field/antifield redefinition composed with a flavour rotation in $\exp(\hbar\ff^F[[\hbar]])$.
+  \item For all $r \ge 1$, the spectral-sequence pages $(\BPS_r, d_r)$ of $\rho_\lambda S_{\mathrm{int}}$ and $S_{\mathrm{int}}$ are canonically isomorphic, and on the family $S_{\mathrm{int}}^{\Wb}$ of Theorem~\ref{thm:ct-independence}(3) the running superpotential obeys $\beta_{\Wb} := \partial_{\log\lambda}\Wb(\lambda)\big|_{\lambda=1} = \gamma\cdot\Wb$ for an anomalous-dimension matrix $\gamma \in \ff^F[[\hbar]]$ at every loop order; meanwhile $\Wb(\hbar) - \Wb$ modulo $\exp(\hbar\ff^F[[\hbar]])$ is a scale-independent coordinate shift removable via Theorem~\ref{thm:ct-independence}(3).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{lem:dilations}(2)--(3) and Theorem~\ref{thm:def}(2) give
+\[
+\Ttwist(\rho_\lambda S_{\mathrm{int}}) \simeq \rho_\lambda\Ttwist(S_{\mathrm{int}}) \simeq \rho_\lambda\Ihol\big(\Wb_{S_{\mathrm{int}}}(\hbar)\big) = \Ihol\big(\Wb_{S_{\mathrm{int}}}(\hbar)\big),
+\]
+whose uniqueness modulo $\exp(\hbar\ff^F[[\hbar]])$ yields~\eqref{eq:rg-wbar}. Weak equivalence of $\Ttwist$ (Theorem~\ref{thm:transfer}(1)) and Lemma~\ref{lem:homotopy-operators} lift this homotopy to a filtered canonical transformation absorbing the $\shol$-exact gauge-coupling anomaly~\eqref{eq:dil-bulk-anomaly} (Appendix~\ref{app:def}) and the contractible $F^1$ chiral-$W$ running (Theorem~\ref{thm:chiral-W}(2)), proving~(1). Theorem~\ref{thm:ct-independence}(1) gives the page isomorphisms in~(2), and differentiating $\Wb(\lambda) = \exp(\hbar m_\lambda)\cdot\Wb$ at $\lambda = 1$ gives $\beta_{\Wb} = \gamma\cdot\Wb$ with $\gamma := \hbar\,\partial_{\log\lambda}m_\lambda\big|_{\lambda=1}$.
+\end{proof}
+
+Theorem~\ref{thm:rg-wbar} provides a regulator-minimal counterpart to the classical superspace non-renormalization theorems in the physics literature.
+
+\begin{remark}[Twisted realization of supersymmetric non-renormalization]\label{rem:nr-literature}
+In $\mathcal{N}=1$ superspace perturbation theory every loop correction is a $D$-term~\cite{GRS}, Seiberg deduced superpotential non-renormalization from coupling holomorphy~\cite{SeibergNR}, and explicit renormalization-group equations express $\beta_{\Wb}$ purely through matter anomalous dimensions $\gamma\cdot\Wb$~\cite{MartinVaughn}. Theorem~\ref{thm:rg-wbar} recovers this structure without superspace or a supersymmetric regulator, using a heat-kernel gauge $\Qstd$ that preserves $Q_-$ and BRST symmetry alone: $D$-terms and chiral $F$-terms are $Q_-$-exact (Appendix~\ref{app:conventions}), while scale-free UV finiteness of $(\Ehol, \dbar^*)$ prevents $\Wb(\hbar)$ from running outside $\exp(\hbar\ff^F[[\hbar]])$.
+\end{remark}
+
 \subsection{All-loop resistor-fan integrals and letter-grading invariance}\label{subsec:fan-reconstruct}
 
 On holomorphic zero-form letters $X \in \{\ghc^A, \ghb_A, \gamma_I, \beta^I\}$ ($X(x+w) := \ee^{-\frac{1}{2}w^{+\dot{a}}\partial_{+\dot{a}}}X(x)$, $\{\ghb_A, \ghc^B\} = \delta_A{}^B$, $\{\beta^I, \gamma_J\} = \delta^I{}_J$, $\shol X = \{S_{\mathrm{hol}}, X\}$), form-degree neutrality $2V = E + 1$ with $n = E - V$ loops fixes $V = n + 1$ cubic vertices and $E = 2n + 1$ edges ($s_n^{\mathrm{hol}}\mathcal{O} = 0$ for $n > \#(\ghb,\beta)$), reproducing at $n = 1$~\cite{BK,LLC}:
@@ -240,6 +328,6 @@ Kirchhoff's loop law $t_{r-1}q_{r-1} + u_r r_r - t_r q_r = 0$ reads $(t_{r-1}+t_
   &\quad\times \int_{R_n}\!\!\dd^n\alpha\,\dd^n\beta\,\big(\varepsilon^{\dot{a}\dot{b}}\nabla_{+\dot{a}}\otimes\nabla_{+\dot{b}}\big)^n \mathcal{E}(\zeta)\,\mathcal{E}'(\zeta')\Big|_{\partial_+\ghc\,\mapsto\,2\bar{\lambda}}.
   \end{aligned}
   \end{equation}
-  \item \textbf{Letter-grading rigidity (universal vs.\ scheme-dependent pieces):} On every physical BPS letter $(\bar{\phi}_I, \bar{\lambda}_{\dot{a}}{}^A, \hat{\psi}_+{}^I, \fhat{}^A)$ (and $\partial_{+\dot{a}}\ghc^A$), $\Delta_{\mathrm{can}} + J_L = 1$, while each $\nabla_{+\dot{a}}$ adds $+\frac{1}{2}$, so $\Delta_{\mathrm{can}} + J_L = \#\text{letters} + \frac{1}{2}\#\text{derivatives}$ without assuming $\mathrm{U}(1)_R$. By $\SU(2)_-$ invariance ($\varepsilon_+(q_i, q_j)$), any on-shell local Lorentz-covariant dimension-$0$ redefinition $\psi'$ (operator mixing $dZ_{S_{\mathrm{int}}}$, gauge-homotopy coboundaries, coupling shifts, or normal ordering) removes $2r \ge 0$ derivatives and raises letter count by $r \ge 0$, whereas off-shell equation-of-motion mixings (such as $\fpp\bar{\lambda} \to \partial_+(\mathrm{EOM}_{\bar{\lambda}})$ in Theorem~\ref{thm:bmhv-vs-hk}(3)) can lower field count solely via $s_0$-exact antifield terms. Since $Q_0$ raises letter count by $+1$, $[Q_0, \psi']$ raises letter count by $\ge +1$ modulo $s_0$-exact EOM terms; inductively, \emph{both the one-loop $2\to 2$ two-site density $Q_1^{(0)}$ and every $n$-loop $(n+1)\to 2$ fan $Q_n^{(1-n)}$ ($n \ge 2$) are invariant across gauges, regulators, and normal-ordering schemes}, while $1\to 2$ and letter-raising parts are scheme choices.
+  \item \textbf{Collinear-twist and page rigidity (universal vs.\ scheme-dependent pieces):} Without assuming $\mathrm{U}(1)_R$, every root generator $(\bar{\phi}_I, \hat{\psi}_+{}^I, \fhat{}^A, \ghc^A)$ carries exact BPS weight $w_{\mathrm{BPS}} := \Delta_{\mathrm{can}} - J_3^+ + \mathrm{gh} = 1$, each $\nabla_{+\dot{a}}$ adds $+\frac{1}{2}$, $\bar{\lambda}_{\dot{a}}{}^A \simeq \frac{1}{2}\nabla_{+\dot{a}}\ghc^A$ carries $w_{\mathrm{BPS}} = \frac{3}{2}$, and $w_{\mathrm{BPS}}(Q_0) = +1$. Moreover, with $J_{\dot{a}} \ge 0$ denoting dotted $\SU(2)_-$ spin, the superadditive collinear twist $\tau_{\mathrm{BPS}} := \Delta_{\mathrm{can}} - J_3^+ - J_{\dot{a}}$ equals $1$ on every non-$s_0$-exact single-letter operator $\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_k)}Z$ ($\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}} \in \im s_0$) and satisfies $\tau_{\mathrm{BPS}} \ge 2$ on every two-letter composite operator, forbidding $2 \to 1$ local operator mixing and rendering the one-loop $2 \to 2$ density $Q_1^{(0)}$ invariant across all gauges, regulators, and local operator mixings. At arbitrary loop order $n \ge 1$, Theorem~\ref{thm:ct-independence} establishes gauge, regulator, and counterterm invariance of all spectral-sequence pages $(\BPS_r, d_r)$ once $\Wb(\hbar)$ is matched (and at classical $\Wb$ whenever $\Wb(\hbar) \in \exp(\hbar\ff^F[[\hbar]])\cdot\Wb$), while $\tau_{\mathrm{BPS}}(\mathcal{X}_r) = 1$ on single-letter sources renders the multi-local $(n+1)$-spoke fan kernel~\eqref{eq:qn-matrix-chain} universal across prescriptions, leaving coincident-point operator mixings as finite normal-ordering choices (Example~\ref{rem:raw-loop-versus-page}).
 \end{enumerate}
 \end{summaryblock}
