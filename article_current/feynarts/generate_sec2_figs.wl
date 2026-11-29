@@ -239,26 +239,38 @@ Export[FileNameJoin[{artDir, "fig_tree_ward.pdf"}], rowTreeWard];
 Export[FileNameJoin[{here, "preview_tree_ward.png"}], rowTreeWard, ImageResolution -> 170, Background -> White];
 
 (* ==========================================================================
-   2. Three separated-point correlator scale-QME figures:
+   2. Three separated-point correlator scale-QME figures (with delta^(d) BV cuts):
       - fig_scale_bulk.pdf      : (a1)-(a4) bulk QME -> beta-function trace anomaly
       - fig_scale_letter.pdf    : (b1)-(b4) single-letter QME -> gamma_Phi^(1)
       - fig_scale_composite.pdf : (c1)-(c4) composite QME -> gamma_{bar_lam lam}^(1)
    ========================================================================== *)
-Ddil = Style[Subscript[up["\[CapitalDelta]", 11.6], rmS["dil,0"]], FontColor -> cutc];
+Ddil = Style[Subscript[up["\[CapitalDelta]", 11.4], rmS["dil,0"]], FontColor -> cutc];
 
-(* Part 1: Bulk QME *)
-scA1 = Graphics[{paintFA[Take[insVVglu, 1]], insDisk[{6.0, 10.0}, 0.50, cutc],
-  tag["(a1)"], Text[VmuA, {-0.4, 11.7}], Text[VnuB, {20.4, 11.7}], Text[Ddil, {5.5, 12.6}],
+(* Part 1: Bulk QME with explicit delta^(d) antibracket cut edge *)
+scA1 = Graphics[{
+  wavySeg[{0.8, 10.0}, {4.2, 10.0}, 3, 0.36], cutEdge[{4.2, 10.0}, {7.8, 10.0}],
+  wavyArc[{11.4, 10.0}, 3.6, 3.0, 0, Pi, 6, 0.32], wavyArc[{11.4, 10.0}, 3.6, 3.0, Pi, 2 Pi, 6, 0.32],
+  wavySeg[{15.0, 10.0}, {19.0, 10.0}, 3, 0.36],
+  {Black, Disk[{4.2, 10.0}, 0.30], Disk[{7.8, 10.0}, 0.30], Disk[{15.0, 10.0}, 0.30]},
+  tag["(a1)"], Text[VmuA, {-0.4, 10.0}], Text[VnuB, {20.4, 10.0}], Text[Ddil, {6.0, 12.3}],
   bot[Row[{up["gluon (+19/6)", 11.2]}]]}, PlotRange -> seRange, ImageSize -> seSize];
-scA2 = Graphics[{paintFA[Take[insVVgho, 1]], insDisk[{6.0, 10.0}, 0.50, cutc],
-  tag["(a2)"], Text[VmuA, {-0.4, 11.7}], Text[VnuB, {20.4, 11.7}], Text[Ddil, {5.5, 12.6}],
+scA2 = Graphics[{
+  wavySeg[{0.8, 10.0}, {4.2, 10.0}, 3, 0.36], cutEdge[{4.2, 10.0}, {7.8, 10.0}],
+  ghostArc[{11.4, 10.0}, 3.6, 3.0, Pi, 0, True], ghostArc[{11.4, 10.0}, 3.6, 3.0, 0, -Pi, True],
+  wavySeg[{15.0, 10.0}, {19.0, 10.0}, 3, 0.36],
+  {Black, Disk[{4.2, 10.0}, 0.30], Disk[{7.8, 10.0}, 0.30], Disk[{15.0, 10.0}, 0.30]},
+  tag["(a2)"], Text[VmuA, {-0.4, 10.0}], Text[VnuB, {20.4, 10.0}], Text[Ddil, {6.0, 12.3}],
   bot[Row[{up["ghost (+1/6)", 11.2]}]]}, PlotRange -> seRange, ImageSize -> seSize];
-scA3 = Graphics[{paintFA[Take[insVVlam, 1]], insDisk[{6.0, 10.0}, 0.50, cutc],
-  tag["(a3)"], Text[VmuA, {-0.4, 11.7}], Text[VnuB, {20.4, 11.7}], Text[Ddil, {5.5, 12.6}],
+scA3 = Graphics[{
+  wavySeg[{0.8, 10.0}, {4.2, 10.0}, 3, 0.36], cutEdge[{4.2, 10.0}, {7.8, 10.0}],
+  fermArc[{11.4, 10.0}, 3.6, 3.0, 0, 2 Pi],
+  wavySeg[{15.0, 10.0}, {19.0, 10.0}, 3, 0.36],
+  {Black, Disk[{4.2, 10.0}, 0.30], Disk[{7.8, 10.0}, 0.30], Disk[{15.0, 10.0}, 0.30]},
+  tag["(a3)"], Text[VmuA, {-0.4, 10.0}], Text[VnuB, {20.4, 10.0}], Text[Ddil, {6.0, 12.3}],
   bot[Row[{up["gaugino (\[Minus]4/3)", 11.2]}]]}, PlotRange -> seRange, ImageSize -> seSize];
 scA4 = Graphics[{
   wavySeg[{2.0, 10.0}, {10.0, 10.0}, 5, 0.40], wavySeg[{10.0, 10.0}, {18.0, 10.0}, 5, 0.40],
-  insDisk[{10.0, 10.0}, 0.60, cutc],
+  opVertex[{10.0, 10.0}, 0.60, cutc],
   tag["(a4)"], Text[VmuA, {0.2, 10.0}], Text[VnuB, {19.8, 10.0}],
   Text[Style[Row[{up["+", 11.8], Subscript[lab["\[Beta]", 12.2], rmS["1"]], up["/(2", 11.6], lab["g", 12.0], up[") ", 11.6], Superscript[lab["F", 12.2], rmS["2"]]}], FontColor -> cutc], {10.0, 12.6}],
   bot[Style[up["trace anomaly", 11.4], FontColor -> cutc]]}, PlotRange -> seRange, ImageSize -> seSize];
@@ -267,17 +279,23 @@ rowScaleBulk = GraphicsGrid[{{scA1, scA2, scA3, scA4}}, Spacings -> {0, 0}, Imag
 Export[FileNameJoin[{artDir, "fig_scale_bulk.pdf"}], rowScaleBulk];
 Export[FileNameJoin[{here, "preview_scale_bulk.png"}], rowScaleBulk, ImageResolution -> 170, Background -> White];
 
-(* Part 2: Single-letter QME *)
+(* Part 2: Single-letter QME with explicit delta^(d) BV cut *)
 gC2u = Row[{Superscript[lab["g", 11.2], rmS["2"]], Subscript[lab["C", 11.2], rmS["2"]], up["/(16", 11.0], Superscript[up["\[Pi]", 11.2], rmS["2"]], up[")", 11.0]}];
 scB1 = Graphics[{
-  paintFA[Take[insLamSE, 1]], insDisk[{6.0, 10.0}, 0.50, cutc],
+  fermSeg[{1.0, 10.0}, {4.2, 10.0}, False], cutEdge[{4.2, 10.0}, {7.8, 10.0}],
+  wavyArc[{11.4, 10.0}, 3.6, 2.9, 0, Pi, 6, 0.32], fermArc[{11.4, 10.0}, 3.6, 2.9, Pi, 2 Pi],
+  fermSeg[{15.0, 10.0}, {18.8, 10.0}, False],
+  {Black, Disk[{4.2, 10.0}, 0.30], Disk[{7.8, 10.0}, 0.30], Disk[{15.0, 10.0}, 0.30]},
   tag["(b1)"], Text[lab["\[Lambda]"], {-0.2, 10.0}], Text[lbar, {20.2, 10.0}],
-  Text[Ddil, {5.5, 12.5}],
+  Text[Ddil, {6.0, 12.3}],
   bot[Row[{up["left (\[Minus]", 11.0], gC2u, up[")", 11.0]}]]}, PlotRange -> seRange, ImageSize -> seSize];
 scB2 = Graphics[{
-  paintFA[Take[insLamSE, 1]], insDisk[{14.0, 10.0}, 0.50, cutc],
+  fermSeg[{1.0, 10.0}, {5.0, 10.0}, False],
+  wavyArc[{8.6, 10.0}, 3.6, 2.9, 0, Pi, 6, 0.32], fermArc[{8.6, 10.0}, 3.6, 2.9, Pi, 2 Pi],
+  cutEdge[{12.2, 10.0}, {15.8, 10.0}], fermSeg[{15.8, 10.0}, {18.8, 10.0}, False],
+  {Black, Disk[{5.0, 10.0}, 0.30], Disk[{12.2, 10.0}, 0.30], Disk[{15.8, 10.0}, 0.30]},
   tag["(b2)"], Text[lab["\[Lambda]"], {-0.2, 10.0}], Text[lbar, {20.2, 10.0}],
-  Text[Ddil, {14.5, 12.5}],
+  Text[Ddil, {14.0, 12.3}],
   bot[Row[{up["right (\[Minus]", 11.0], gC2u, up[")", 11.0]}]]}, PlotRange -> seRange, ImageSize -> seSize];
 scB3 = Graphics[{
   fermSeg[{2.0, 10.0}, {10.0, 10.0}, False], fermSeg[{10.0, 10.0}, {18.0, 10.0}, False],
@@ -297,24 +315,28 @@ rowScaleLetter = GraphicsGrid[{{scB1, scB2, scB3, scB4}}, Spacings -> {0, 0}, Im
 Export[FileNameJoin[{artDir, "fig_scale_letter.pdf"}], rowScaleLetter];
 Export[FileNameJoin[{here, "preview_scale_letter.png"}], rowScaleLetter, ImageResolution -> 170, Background -> White];
 
-(* Part 3: Composite-operator QME in separated-point correlators *)
+(* Part 3: Composite-operator QME in separated-point correlators (with delta^(d) BV cuts) *)
 O0c = {6.5, 10.0}; I1c = {13.0, 14.0}; I2c = {13.0, 6.0};
 scC1 = Graphics[{
-  paintFA[Take[DiagramSelect[insTriOLam, !FreeQ[List @@ #, S[1]] &], 1]],
-  opVertex[O0c, 0.60, opcol], insDisk[I1c, 0.46, cutc], insDisk[I2c, 0.46, cutc],
+  fermSeg[O0c, {10.8, 14.0}, False], cutEdge[{10.8, 14.0}, {14.6, 14.0}],
+  fermSeg[O0c, I2c, False], wavySeg[{14.6, 14.0}, I2c, 4, 0.34],
+  fermSeg[{14.6, 14.0}, {19.8, 15.0}, False], fermSeg[I2c, {19.8, 5.0}, False],
+  opVertex[O0c, 0.60, opcol], {Black, Disk[{10.8, 14.0}, 0.30], Disk[{14.6, 14.0}, 0.30], Disk[I2c, 0.30]},
   Text[up[Style["(c1)", Bold, FontSize -> 13.5]], {2.0, 15.2}],
   Text[Subscript[calO, lab["\[Lambda]", 10.2]], O0c - {1.85, 0}],
-  Text[Ddil, {11.6, 15.5}], Text[lbar, {21.0, 15.0}], Text[lab["\[Lambda]"], {21.0, 5.0}],
-  Text[Row[{up["+8  (", 11.4], Subscript[up["\[CapitalDelta]", 11.4], rmS["dil,0"]], up[" loop)", 11.4]}], {11.8, 3.7}]
+  Text[Ddil, {12.7, 15.7}], Text[lbar, {21.0, 15.0}], Text[lab["\[Lambda]"], {21.0, 5.0}],
+  Text[Row[{up["+8  (", 11.4], Subscript[up["\[CapitalDelta]", 11.4], rmS["dil,0"]], up[" cut)", 11.4]}], {11.8, 3.7}]
 }, PlotRange -> {{0.6, 22.4}, {2.6, 16.6}}, ImageSize -> seSize];
 
 scC2 = Graphics[{
-  paintFA[Take[DiagramSelect[insTriOLam, !FreeQ[List @@ #, S[1]] &], 1]],
-  opVertex[O0c, 0.62, cutc],
+  cutEdge[O0c, I1c], fermSeg[O0c, I2c, False], wavySeg[I1c, I2c, 4, 0.34],
+  fermSeg[I1c, {19.8, 15.0}, False], fermSeg[I2c, {19.8, 5.0}, False],
+  opVertex[O0c, 0.60, opcol], {Black, Disk[I1c, 0.31], Disk[I2c, 0.31]},
   Text[up[Style["(c2)", Bold, FontSize -> 13.5]], {2.0, 15.2}],
-  Text[Style[Row[{up["+2", 11.8], lab["\[CurlyEpsilon]", 12.0], Subscript[calO, lab["\[Lambda]", 9.8]]}], FontColor -> cutc], {3.4, 10.0}],
+  Text[Subscript[calO, lab["\[Lambda]", 10.2]], O0c - {1.85, 0}],
+  Text[Style[Subscript[lab["E", 11.6], calOs], FontColor -> cutc], {9.1, 13.3}],
   Text[lbar, {21.0, 15.0}], Text[lab["\[Lambda]"], {21.0, 5.0}],
-  Text[Row[{up["+8  (", 11.4], Subscript[lab["E", 11.4], calOs], up[" loop)", 11.4]}], {11.8, 3.7}]
+  Text[Row[{up["+8  (", 11.4], Subscript[lab["E", 11.4], calOs], up[" cut)", 11.4]}], {11.8, 3.7}]
 }, PlotRange -> {{0.6, 22.4}, {2.6, 16.6}}, ImageSize -> seSize];
 
 scC3 = Graphics[{
@@ -487,14 +509,14 @@ swG3b = Graphics[{
   Text[Row[{up["["], cgh, up[","], lamSB, up["]"]}], {17.9, 10.0}],
   bot[Row[{Subscript[calG, rmS["2"]], up[" (+1)", 11.0]}]]}, PlotRange -> swRange, ImageSize -> swSize];
 
-(* Row 4: R1 (Delta_0 bubble) and R2 (delta S_recover susy) + summary sum equation *)
+(* Row 4: R1 (Delta_0 delta^(d) BV cut bubble) and R2 (delta S_recover susy) *)
 swR1 = Graphics[{
-  fermSeg[{1.8, 10.0}, {6.4, 10.0}, False],
-  {Black, AbsoluteThickness[1.32], Circle[{10.0, 10.0}, 3.6]},
-  wavySeg[{13.6, 10.0}, {18.4, 10.0}, 4, 0.38],
-  insDisk[{6.4, 10.0}, 0.48, cutc], {Black, Disk[{13.6, 10.0}, 0.32]},
-  tag["(R1)"], Text[lamS, {0.3, 10.0}], Text[Vmu, {20.0, 10.0}],
-  Text[Style[Subscript[up["\[CapitalDelta]", 12.2], rmS["0"]], FontColor -> cutc], {5.3, 12.2}],
+  fermSeg[{1.4, 10.0}, {4.6, 10.0}, False], cutEdge[{4.6, 10.0}, {8.2, 10.0}],
+  {Black, AbsoluteThickness[1.32], Circle[{11.5, 10.0}, {3.3, 3.0}]},
+  wavySeg[{14.8, 10.0}, {18.6, 10.0}, 4, 0.36],
+  {Black, Disk[{4.6, 10.0}, 0.30], Disk[{8.2, 10.0}, 0.30], Disk[{14.8, 10.0}, 0.30]},
+  tag["(R1)"], Text[lamS, {0.1, 10.0}], Text[Vmu, {20.1, 10.0}],
+  Text[Style[Subscript[up["\[CapitalDelta]", 12.0], rmS["0"]], FontColor -> cutc], {6.4, 12.2}],
   bot[Style[Row[{up["\[LeftAngleBracket]", 11.8], Vmu, lamS, Subscript[up["\[CapitalDelta]", 11.8], rmS["0"]], up["\[RightAngleBracket]", 11.8]}], FontColor -> cutc]]}, PlotRange -> swRange, ImageSize -> swSize];
 
 swR2 = Graphics[{
@@ -516,57 +538,66 @@ Export[FileNameJoin[{artDir, "fig_sym_susy_ward_12.pdf"}], gridSUSY12];
 Export[FileNameJoin[{here, "preview_sym_susy_ward_12.png"}], gridSUSY12, ImageResolution -> 160, Background -> White];
 
 (* ==========================================================================
-   6. fig_bmhv_composite.pdf: 6 concrete FeynArts composite-operator diagrams
+   6. fig_bmhv_composite.pdf: 6 concrete BMHV composite-operator diagrams
+      with explicit Dirac-delta BV antibracket cuts (cutEdge)
    ========================================================================== *)
 compRange = {{1.5, 22.8}, {2.6, 16.8}};
 compSz = 345;
+EcutLbl = Style[Subscript[lab["E", 12.2], calOs], FontColor -> cutc];
 
 cP1 = Graphics[{
-  paintFA[Take[DiagramSelect[insTriOVL, !FreeQ[List @@ #, S[1]] &], 1]],
-  opVertex[O0c, 0.62, cutc],
+  cutEdge[O0c, I1c], wavySeg[O0c, I2c, 4, 0.36], fermSeg[I1c, I2c, False],
+  fermSeg[I1c, {19.8, 15.0}, False], wavySeg[I2c, {19.8, 5.0}, 4, 0.36],
+  opVertex[O0c, 0.62, opcol], {Black, Disk[I1c, 0.33], Disk[I2c, 0.33]},
   Text[up[Style["(a)", Bold, FontSize -> 14.5]], {3.2, 15.4}],
-  Text[Style[Subscript[lab["E", 13.8], Row[{fpp, fpp}]], FontColor -> cutc], O0c - {2.3, 0}],
+  Text[Row[{fpp, fpp}], O0c - {2.3, 0}],
+  Text[EcutLbl, {9.2, 13.4}],
   Text[lbarC, {21.2, 15.1}], Text[fpp, {21.2, 4.9}],
-  Text[Row[{up["[", 12.0], Subscript[lab["E", 12.0], calOs], up["] on ", 12.0], fpp, fpp}], {12.2, 3.3}]
+  Text[Row[{up["[", 12.0], Subscript[lab["E", 12.0], calOs], up["] cut on ", 12.0], fpp, fpp}], {12.2, 3.3}]
 }, PlotRange -> compRange, ImageSize -> compSz];
 
 cP2 = Graphics[{
-  paintFA[Take[DiagramSelect[insTriOLam, !FreeQ[List @@ #, S[1]] &], 1]],
-  opVertex[O0c, 0.62, cutc],
+  cutEdge[O0c, I1c], fermSeg[O0c, I2c, False], wavySeg[I1c, I2c, 4, 0.36],
+  fermSeg[I1c, {19.8, 15.0}, False], fermSeg[I2c, {19.8, 5.0}, False],
+  opVertex[O0c, 0.62, opcol], {Black, Disk[I1c, 0.33], Disk[I2c, 0.33]},
   Text[up[Style["(b)", Bold, FontSize -> 14.5]], {3.2, 15.4}],
-  Text[Style[Subscript[lab["E", 13.8], Row[{fpp, lbar}]], FontColor -> cutc], O0c - {2.2, 0}],
+  Text[Row[{fpp, lbar}], O0c - {2.2, 0}],
+  Text[EcutLbl, {9.2, 13.4}],
   Text[lbarC, {21.2, 15.1}], Text[lbarE, {21.2, 4.9}],
-  Text[Row[{up["[", 12.0], Subscript[lab["E", 12.0], calOs], up["] on ", 12.0], fpp, lbar}], {12.2, 3.3}]
+  Text[Row[{up["[", 12.0], Subscript[lab["E", 12.0], calOs], up["] cut on ", 12.0], fpp, lbar}], {12.2, 3.3}]
 }, PlotRange -> compRange, ImageSize -> compSz];
 
 cP3 = Graphics[{
-  fermSeg[O0c, I1c, False], wavySeg[O0c, I2c, 4, 0.36], fermSeg[I2c, I1c, False],
-  fermSeg[I1c, {19.8, 15.0}, False], fermSeg[I2c, {19.8, 5.0}, False],
-  opVertex[O0c, 0.62, opcol], insDisk[I1c, 0.48, cutc], {Black, Disk[I2c, 0.33]},
+  fermSeg[O0c, {10.6, 14.0}, False], cutEdge[{10.6, 14.0}, {14.6, 14.0}],
+  wavySeg[O0c, I2c, 4, 0.36], fermSeg[I2c, {14.6, 14.0}, False],
+  fermSeg[{14.6, 14.0}, {19.8, 15.0}, False], fermSeg[I2c, {19.8, 5.0}, False],
+  opVertex[O0c, 0.62, opcol], {Black, Disk[{10.6, 14.0}, 0.31], Disk[{14.6, 14.0}, 0.33], Disk[I2c, 0.33]},
   Text[up[Style["(c)", Bold, FontSize -> 14.5]], {3.2, 15.4}],
   Text[Row[{fpp, lbar}], O0c - {2.2, 0}],
-  Text[Style[Subscript[up["\[CapitalDelta]", 12.6], rmS["0"]], FontColor -> cutc], I1c + {-0.6, 1.4}],
+  Text[Style[Subscript[up["\[CapitalDelta]", 12.2], rmS["0"]], FontColor -> cutc], {12.6, 15.7}],
   Text[lbarC, {21.2, 15.1}], Text[lbarE, {21.2, 4.9}],
-  Text[Row[{up["\[Minus][", 12.0], Subscript[up["\[CapitalDelta]", 12.0], rmS["0"]], up["\[CircleTimes]", 12.0], calO, up["]", 12.0]}], {12.2, 3.3}]
+  Text[Row[{up["\[Minus][", 12.0], Subscript[up["\[CapitalDelta]", 12.0], rmS["0"]], up["\[CircleTimes]", 12.0], calO, up["] QME cut", 12.0]}], {12.2, 3.3}]
 }, PlotRange -> compRange, ImageSize -> compSz];
 
 cP4 = Graphics[{
-  wavySeg[O0c, I1c, 4, 0.36], ghostSeg[O0c, I2c, True], fermSeg[I2c, I1c, False],
+  cutEdge[O0c, I1c], ghostSeg[O0c, I2c, True], fermSeg[I2c, I1c, False],
   fermSeg[I1c, {19.8, 15.0}, False], ghostSeg[I2c, {19.8, 5.0}, True],
   opVertex[O0c, 0.62, opcol], {Black, Disk[I1c, 0.33], Disk[I2c, 0.33]},
   Text[up[Style["(d)", Bold, FontSize -> 14.5]], {3.2, 15.4}],
   Text[Row[{fpp, dpc}], O0c - {2.3, 0}],
+  Text[EcutLbl, {9.2, 13.4}],
   Text[lbarC, {21.2, 15.1}], Text[cB, {21.2, 4.9}],
-  Text[Row[{calO, up["(", 12.0], lab["\[Xi]", 12.0], up[") half", 12.0]}], {12.2, 3.3}]
+  Text[Row[{calO, up["(", 12.0], lab["\[Xi]", 12.0], up[") cut half", 12.0]}], {12.2, 3.3}]
 }, PlotRange -> compRange, ImageSize -> compSz];
 
 B0c = {6.0, 10.2}; B1c = {11.3, 14.6}; B2c = {15.5, 10.2}; B3c = {11.3, 5.8};
 cP5 = Graphics[{
-  fermSeg[B0c, B1c, False], wavySeg[B1c, B2c, 5, 0.35], fermSeg[B2c, B3c, False], ghostSeg[B3c, B0c, True],
+  cutEdge[B0c, B1c], wavySeg[B1c, B2c, 5, 0.35], fermSeg[B2c, B3c, False], ghostSeg[B3c, B0c, True],
   ghostSeg[B1c, {19.8, 15.4}, True], ghostSeg[B2c, {20.2, 10.2}, True],
-  opVertex[B0c, 0.62, cutc], {Black, Disk[B1c, 0.33], Disk[B2c, 0.33]}, insDisk[B3c, 0.48, cutc],
+  opVertex[B0c, 0.62, opcol], {Black, Disk[B1c, 0.33], Disk[B2c, 0.33]}, insDisk[B3c, 0.46, cutc],
   Text[up[Style["(e)", Bold, FontSize -> 14.5]], {3.2, 15.4}],
   Text[Row[{fpp, dpc}], B0c - {2.2, 0}],
+  Text[EcutLbl, {8.1, 13.8}],
   Text[Style[Subscript[lab["A", 12.4], rmS["1"]], FontColor -> cutc], B3c + {-1.5, -0.5}],
   Text[cA, {21.2, 15.5}], Text[cB, {21.4, 10.2}],
   Text[Row[{calO, up["(", 12.0], Superscript[lab["\[Xi]", 12.0], rmS["2"]], up[") ", 12.0], Subscript[lab["A", 12.0], rmS["1"]], up[" half", 12.0]}], {12.2, 3.3}]
@@ -869,15 +900,15 @@ rgB2 = Graphics[{
 }, PlotRange -> regRange, ImageSize -> regSz];
 
 rgB3 = Graphics[{
-  fermSeg[{1.8, 10.0}, {5.2, 10.0}, False],
-  {Black, AbsoluteThickness[1.32], Circle[{8.4, 10.0}, {3.2, 2.6}]},
-  wavySeg[{11.6, 10.0}, {15.4, 10.0}, 3, 0.36],
-  wavySeg[{15.4, 10.0}, {19.0, 10.0}, 3, 0.36],
-  insDisk[{5.2, 10.0}, 0.48, cutc], {Black, Disk[{11.6, 10.0}, 0.31]},
-  opVertex[{15.4, 10.0}, 0.52, ctcol],
+  fermSeg[{1.2, 10.0}, {3.6, 10.0}, False], cutEdge[{3.6, 10.0}, {6.4, 10.0}],
+  {Black, AbsoluteThickness[1.32], Circle[{9.3, 10.0}, {2.9, 2.5}]},
+  wavySeg[{12.2, 10.0}, {15.6, 10.0}, 3, 0.36],
+  wavySeg[{15.6, 10.0}, {19.0, 10.0}, 3, 0.36],
+  {Black, Disk[{3.6, 10.0}, 0.28], Disk[{6.4, 10.0}, 0.28], Disk[{12.2, 10.0}, 0.31]},
+  opVertex[{15.6, 10.0}, 0.52, ctcol],
   tag["(b3)"],
-  Text[Style[Subscript[up["\[CapitalDelta]", 11.8], rmS["0"]], FontColor -> cutc], {5.2, 12.1}],
-  Text[Style[Row[{lab["\[Delta]S", 11.8], Subscript["", rmS["susy"]]}], FontColor -> ctcol], {15.4, 12.2}],
+  Text[Style[Subscript[up["\[CapitalDelta]", 11.8], rmS["0"]], FontColor -> cutc], {5.0, 12.1}],
+  Text[Style[Row[{lab["\[Delta]S", 11.8], Subscript["", rmS["susy"]]}], FontColor -> ctcol], {15.6, 12.2}],
   bot[up["gauge + SUSY (cohomological)", 11.4]]
 }, PlotRange -> regRange, ImageSize -> regSz];
 
