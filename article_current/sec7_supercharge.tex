@@ -1,0 +1,246 @@
+\section{Quantum Observables, Physical Supercharge Matching, and Fan Kernels}\label{sec:supercharge}
+
+We now pass from bulk quantizations to local composite operators: establishing the completed observable quasi-isomorphism, constructing $\iota_{\infty,\hbar}$ and $\pi_{\mathrm{BRST},\infty}$ to compute the physical Noether supercharge $Q_\hbar$ prior to $Q_-$-cohomology, proving the $(n+1)$-spoke fan formula on $R_n$, and establishing universal gauge/scheme invariance of the letter-preserving $Q_1^{(0)}$ density and all letter-lowering $Q_n^{(1-n)}$ fans.
+
+\subsection{Completed observable comparison, \texorpdfstring{$\pi_\infty V_{+\dot{a}} = 0$}{pi\_infinity V\_+ = 0}, and source precomposition}\label{subsec:obs-comp}
+
+Linearizing $\Ttwist$~\eqref{eq:sum-push} over the square-zero dg source pair~\eqref{eq:dg-source-pair} ($S_{\mathrm{push}}[L] := \mathcal{T}_{\mathrm{push}}(S_{\mathrm{int}})[L]$) gives at $J = 0$:
+\begin{equation}\label{eq:operator-push-corrected}
+\begin{aligned}
+\big(\mathcal{T}_{\mathrm{push},\hbar}\mathcal{O}\big)_R[L]\,\ee^{-S_{\mathrm{push}}[L]/\hbar} &= \pi\,\ee^{\hbar\dP{\Pac(L,\infty)}}\big(\mathcal{O}_R[L]\,\ee^{-S_{\mathrm{int}}[L]/\hbar}\big),\\
+\hat{s}_L^{\mathrm{hol}}\big(\mathcal{T}_{\mathrm{push},\hbar}\mathcal{O}\big)_R[L]\,\ee^{-S_{\mathrm{push}}[L]/\hbar} &= \pi\,\ee^{\hbar\dP{\Pac(L,\infty)}}\Big(\big(\hat{s}_L^{\mathrm{phys}}\mathcal{O}_R[L]\big)\ee^{-S_{\mathrm{int}}[L]/\hbar}\Big),
+\end{aligned}
+\end{equation}
+converging with finite-jet local source coefficients by Propositions~\ref{prop:dressing} and~\ref{prop:push}(3).
+
+\begin{theorem}[Completed observable quasi-isomorphism and primitive recursion]\label{thm:obs}\label{prop:exact-completion}
+For a quantization $S_{\mathrm{int}}$ of $S(\xi_0)$ ($r_I \in (0,2)$) matched to $\Ihol(\Wb(\hbar))$ under Theorem~\ref{thm:comparison}:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item $\mathcal{T}_{\mathrm{twist},\hbar} := \frac{\dd}{\dd J}\Ttwist(S_{\mathrm{int}} + \int\dd^4x\,J\mathcal{O})\big|_{J=0} = \pi_\infty + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n\mathcal{T}_{\mathrm{twist}}^{(n)}$ intertwines $\mathcal{T}_{\mathrm{twist},\hbar}\hat{s}^{\mathrm{phys}} = \hat{s}^{\mathrm{hol}}(\Wb(\hbar))\mathcal{T}_{\mathrm{twist},\hbar}$, is a quasi-isomorphism of $\hbar$-completed local observable complexes, and induces isomorphisms $\Ttwistr{r} : (\BPS_r^{\mathrm{phys}}, d_r^{\mathrm{phys}}) \xrightarrow{\cong} (\BPS_r^{\mathrm{hol}}(\Wb(\hbar)), d_r^{\mathrm{hol}}(\Wb(\hbar)))$ on all pages $r \ge 1$.
+  \item Loop coefficients obey $\pi_\infty s_1^{\mathrm{phys}} - s_1^{\mathrm{hol}}\pi_\infty = \shol\mathcal{T}_{\mathrm{twist}}^{(1)} - \mathcal{T}_{\mathrm{twist}}^{(1)}s$ and $\pi_\infty s_2^{\mathrm{phys}} - s_2^{\mathrm{hol}}\pi_\infty = \shol\mathcal{T}_{\mathrm{twist}}^{(2)} - \mathcal{T}_{\mathrm{twist}}^{(2)}s + s_1^{\mathrm{hol}}\mathcal{T}_{\mathrm{twist}}^{(1)} - \mathcal{T}_{\mathrm{twist}}^{(1)}s_1^{\mathrm{phys}}$. Any $\mathcal{O}_0$ with $[\pi_\infty\mathcal{O}_0] = 0$ completes to $\hat{s}^{\mathrm{phys}}F_0$, and a quantum cocycle $\sum_{\substack{n\ge 0\\\mathrm{loop\ orders}}}\hbar^n\mathcal{O}_n$ is exact precisely when $sF_n = \mathcal{O}_n - \sum_{\substack{r\in\{1,\dots,n\}\\\mathrm{subtractions}}}s_r F_{n-r}$ vanishes recursively.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Equation~\eqref{eq:operator-push-corrected}, Proposition~\ref{prop:dressing}, and Theorem~\ref{thm:path} give $\mathcal{T}_{\mathrm{twist},\hbar}\hat{s}^{\mathrm{phys}} = \hat{s}^{\mathrm{hol}}\mathcal{T}_{\mathrm{twist},\hbar}$; acyclicity of the mapping cone modulo $\hbar$ yields $\hbar$-adic primitives over $\C[[\hbar]]$, proving~(1), and extracting $\hbar^n$ gives~(2).
+\end{proof}
+
+To express $\mathcal{T}_{\mathrm{twist},\hbar}$ directly on covariant gauge-invariant operators and absorb its loop corrections $\mathcal{T}_{\mathrm{twist}}^{(n)}$ into a local source reparametrization, we verify that $\pi_\infty$ annihilates $V_{+\dot{a}}{}^A$ to all arities and construct the source precomposition $dZ_{S_{\mathrm{int}}}$.
+
+\begin{proposition}[All-arity vanishing $\pi_\infty V_{+\dot{a}}{}^A = 0$ and source precomposition $dZ_{S_{\mathrm{int}}}$]\label{prop:connection}\label{prop:finite-source-realization}
+\leavevmode
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item $\pi_\infty = \pi(\id + \{S^{(\ge 3)}, \PacZ(-)\})^{-1}$ satisfies $\pi_\infty V_{+\dot{a}}{}^A = 0$, $\pi_\infty\fpp{}^A = 0$, and $\pi_\infty\bar{\lambda}_{\dot{a}}{}^A = \frac{1}{2}\partial_{+\dot{a}}\ghc^A$ to all arities, giving~\eqref{eq:sum-letter-proj} and $\pi_\infty(\nabla_{+\dot{a}_1}\cdots\nabla_{+\dot{a}_k}X) = \partial_{+\dot{a}_1}\cdots\partial_{+\dot{a}_k}\pi_\infty X$.
+  \item Given $\iota_\infty$ with $\pi_\infty\iota_\infty = \id$, setting $dZ_{S_{\mathrm{int}}} := (\id + \iota_\infty(\mathcal{T}_{\mathrm{twist},\hbar} - \pi_\infty))^{-1} = \id + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n Z_n$ ($Z_n = -\iota_\infty\sum_{\substack{k\in\{1,\dots,n\}\\\mathrm{splits}}}\mathcal{T}_{\mathrm{twist}}^{(k)}Z_{n-k}$) obeys $\mathcal{T}_{\mathrm{twist},\hbar}\,dZ_{S_{\mathrm{int}}} = \pi_\infty$; source precomposition $J_b \mapsto J_a(dZ_{S_{\mathrm{int}}})^b{}_a$ fixes the bulk action and conjugates $\widetilde{\hat{s}}^{\mathrm{phys}} = (dZ_{S_{\mathrm{int}}})^{-1}\hat{s}^{\mathrm{phys}}dZ_{S_{\mathrm{int}}}$ so that $\pi_\infty\widetilde{s}_n^{\mathrm{phys}} = s_n^{\mathrm{hol}}\pi_\infty$ for all $n \ge 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In~(1), $\pi V_{+\dot{a}}{}^A = \PacZ V_\mu{}^A = 0$ kills the tree recursion at step zero on $V_{+\dot{a}}{}^A$ and $\fpp{}^A$, while $\PacZ\bar{\lambda}_{\dot{a}}{}^A = -\frac{1}{2}V_{+\dot{a}}{}^A$ pairs solely with $-g C^A{}_{BC}V_{+\dot{a}}{}^B\ghc^C V^{\ddagger +\dot{a}}{}_A$, killed by $\pi_\infty V_+ = 0$. In~(2), $\pi_\infty(\id + \iota_\infty(\mathcal{T}_{\mathrm{twist},\hbar}-\pi_\infty)) = \mathcal{T}_{\mathrm{twist},\hbar}$ implies $\mathcal{T}_{\mathrm{twist},\hbar}\,dZ_{S_{\mathrm{int}}} = \pi_\infty$ and $\pi_\infty\widetilde{\hat{s}}^{\mathrm{phys}} = \hat{s}^{\mathrm{hol}}\pi_\infty$.
+\end{proof}
+
+\subsection{Constructive calculation of the physical Noether supercharge}\label{subsec:physical-shortcut}
+
+Because $\pi_\infty$ annihilates $\ker\pi_\infty$, computing the physical operator variation prior to $Q_-$-cohomology requires lifting $\hat{s}^{\mathrm{hol}}$ into $\Oloc(\sE)[[\hbar]]$ first. From~\eqref{eq:amwi-intertwine} ($R_L^{\mathrm{phys}}\mathcal{O} := \mathcal{O}_R^{\mathrm{phys}}[L]$),
+\begin{equation}\label{eq:physical-shortcut-10}
+\hat{s}^{\mathrm{phys}} - s = (R_L^{\mathrm{phys}})^{-1}\big(\QBV + \{S_{\mathrm{int}}^{\mathrm{phys}}[L], -\}_L - \hbar\Delta_L\big)R_L^{\mathrm{phys}} - s,
+\end{equation}
+so both $\hat{s}^{\mathrm{phys}} - s$ and $\mathcal{T}_{\mathrm{twist},\hbar}$ are evaluated purely from \emph{ordinary unmarked bulk and single-source graphs}. Applying Input~\ref{inp:hpl}(1) to $(\iota_\infty, \pi_\infty, P_{\mathrm{ac},\infty})$ gives $\iota_{\infty,\hbar}^{\mathrm{HPL}} := (\id + P_{\mathrm{ac},\infty}(\hat{s}^{\mathrm{phys}} - s))^{-1}\iota_\infty$ and $P_{\mathrm{ac},\infty,\hbar}^{\mathrm{HPL}} := P_{\mathrm{ac},\infty}(\id + (\hat{s}^{\mathrm{phys}} - s)P_{\mathrm{ac},\infty})^{-1}$, normalized via
+\begin{equation}\label{eq:matched-qsection}
+\iota_{\infty,\hbar} := \iota_{\infty,\hbar}^{\mathrm{HPL}}\big(\mathcal{T}_{\mathrm{twist},\hbar}\,\iota_{\infty,\hbar}^{\mathrm{HPL}}\big)^{-1},\qquad
+P_{\mathrm{ac},\infty,\hbar} := \big(\id - \iota_{\infty,\hbar}\mathcal{T}_{\mathrm{twist},\hbar}\big)P_{\mathrm{ac},\infty,\hbar}^{\mathrm{HPL}}.
+\end{equation}
+Retaining $\xi^-$ expands $\mathbf{D}(\xi^-) = \sum_{\substack{k\ge 0\\\mathrm{ghost\ powers}}}(\xi^-)^k D_k$ ($\hat{s}^{\mathrm{phys}} = \mathbf{D}(1)$, $D_0^2 = 0$, $D_0 D_1 + D_1 D_0 = 0$)~\cite[App.~B]{LLC}, while promoting $\xi^- \mapsto \xi^-(x) \in C^\infty_c(\RR^4)$ defines the Noether supercurrent $j_-^\mu(x)$.
+
+\begin{theorem}[Constructive representative comparison and quantum BRST reduction to $Q_\hbar$]\label{thm:physical-shortcut}\label{lem:physical-current-localization}\label{prop:physical-noether-identification}\label{prop:physical-shortcut-brst}\label{cor:physical-shortcut-noether}
+Consider gauge-invariant local composite operators built from physical fields and covariant derivatives (without bare Faddeev--Popov ghosts $\ghc^A$), on which each $2(\Delta_{\mathrm{can}}+J_L)$ eigenspace is finite dimensional and renormalized current/source insertions satisfy the quantum action principle~\cite{BD,Froeb}.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item $\mathcal{T}_{\mathrm{twist},\hbar}\iota_{\infty,\hbar} = \id$, $\hat{s}^{\mathrm{phys}}P_{\mathrm{ac},\infty,\hbar} + P_{\mathrm{ac},\infty,\hbar}\hat{s}^{\mathrm{phys}} = \id - \iota_{\infty,\hbar}\mathcal{T}_{\mathrm{twist},\hbar}$, and for every $\mathcal{O}$ and physical $\mathcal{P}$,
+  \begin{equation}\label{eq:physical-shortcut-17}
+  \hat{s}^{\mathrm{phys}}\big(\iota_{\infty,\hbar}\mathcal{O}\big) = \iota_{\infty,\hbar}\big(\hat{s}^{\mathrm{hol}}(\Wb(\hbar))\,\mathcal{O}\big),\qquad
+  \hat{s}^{\mathrm{phys}}\mathcal{P} = \iota_{\infty,\hbar}\hat{s}^{\mathrm{hol}}(\Wb(\hbar))\mathcal{T}_{\mathrm{twist},\hbar}\mathcal{P} + \hat{s}^{\mathrm{phys}}P_{\mathrm{ac},\infty,\hbar}\hat{s}^{\mathrm{phys}}\mathcal{P}.
+  \end{equation}
+  \item Imposing the localized supercurrent Ward identity identifies $Q_\hbar := [D_1]$ on $P := H^0(D_0)$ with the outward Noether flux $\hbar^{-1}\int_{\partial B}\dd\Sigma_\mu\,j_{-,R}^\mu$. Perturbing a quantum $D_0$-retraction $(\iota_{\mathrm{BRST}}, \pi_{\mathrm{BRST}}, h_{\mathrm{BRST}})$ onto $P$ by $\sum_{\substack{k\ge 1\\\mathrm{ghost\ powers}}}D_k$ defines $\pi_{\mathrm{BRST},\infty} := \pi_{\mathrm{BRST}}(\id + \sum_{\substack{k\ge 1\\\mathrm{ghost\ powers}}}D_k h_{\mathrm{BRST}})^{-1}$ obeying
+  \begin{align}
+  Q_\hbar &= \pi_{\mathrm{BRST}} D_1 \iota_{\mathrm{BRST}},\qquad
+  \pi_{\mathrm{BRST},\infty}\hat{s}^{\mathrm{phys}} = Q_\hbar\,\pi_{\mathrm{BRST},\infty},\label{eq:physical-brst-transfer}\\
+  Q_\hbar\big(\Pi_{\mathrm{comp},\hbar}\mathcal{O}\big) &= \Pi_{\mathrm{comp},\hbar}\big(\hat{s}^{\mathrm{hol}}(\Wb(\hbar))\,\mathcal{O}\big),\label{eq:physical-shortcut-22}
+  \end{align}
+  where $\Pi_{\mathrm{comp},\hbar} := \pi_{\mathrm{BRST},\infty}\iota_{\infty,\hbar} = \sum_{\substack{n\ge 0\\\mathrm{loop\ orders}}}\hbar^n\Pi_{\mathrm{comp}}^{(n)}$ (Figure~\ref{fig:shortcut-pipeline}), yielding at orders $\hbar^{1,2,3}$:
+  \begin{equation}\label{eq:physical-shortcut-24}
+  \begin{aligned}
+  Q_1\,\Pi_{\mathrm{comp}}^{(0)} &= \Pi_{\mathrm{comp}}^{(0)}s_1^{\mathrm{hol}} + \Pi_{\mathrm{comp}}^{(1)}\shol - Q_0\,\Pi_{\mathrm{comp}}^{(1)},\\
+  Q_2\,\Pi_{\mathrm{comp}}^{(0)} &= \Pi_{\mathrm{comp}}^{(0)}s_2^{\mathrm{hol}} + \Pi_{\mathrm{comp}}^{(1)}s_1^{\mathrm{hol}} + \Pi_{\mathrm{comp}}^{(2)}\shol - Q_1\,\Pi_{\mathrm{comp}}^{(1)} - Q_0\,\Pi_{\mathrm{comp}}^{(2)},\\
+  Q_3\,\Pi_{\mathrm{comp}}^{(0)} &= \Pi_{\mathrm{comp}}^{(0)}s_3^{\mathrm{hol}} + \Pi_{\mathrm{comp}}^{(1)}s_2^{\mathrm{hol}} + \Pi_{\mathrm{comp}}^{(2)}s_1^{\mathrm{hol}} + \Pi_{\mathrm{comp}}^{(3)}\shol - Q_2\,\Pi_{\mathrm{comp}}^{(1)} - Q_1\,\Pi_{\mathrm{comp}}^{(2)} - Q_0\,\Pi_{\mathrm{comp}}^{(3)}.
+  \end{aligned}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Invertibility of $\mathcal{T}_{\mathrm{twist},\hbar}\iota_{\infty,\hbar}^{\mathrm{HPL}} = \id + \mathcal{O}(\hbar)$ proves~(1). For~(2), constant-$\xi^-$ invariance forces the zero-derivative localized breaking $B_{n,0}$ to integrate to zero, giving $B_{n,0} = \partial_\mu C_n^\mu$ by the algebraic Poincar\'e lemma~\cite[Theorem~4.1]{BBH} so current redefinition restores the localized Ward identity~\cite{RS2001,RSS2001}. In the HPL transfer onto $P$ ($\mathrm{gh}=0$), $r$ factors $D_{a_1},\dots,D_{a_r}$ ($a_j \ge 1$) and $r-1$ homotopies $h_{\mathrm{BRST}}$ shift $\mathrm{gh}$ by $1 - \sum_{\substack{j\in\{1,\dots,r\}\\\mathrm{HPL\ factors}}} a_j = 0 \implies r = a_1 = 1$, collapsing the induced differential to $\pi_{\mathrm{BRST}}D_1\iota_{\mathrm{BRST}}$ and proving~\eqref{eq:physical-shortcut-22}--\eqref{eq:physical-shortcut-24}.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  sub/.style={font=\scriptsize},
+  ar/.style={-{Stealth[length=2.1mm,width=1.5mm]}, line width=0.75pt, draw=MidnightBlue!85!black}
+]
+  % Panel (a): Holomorphic fan + unmarked source-dressing lift \iota_{\infty,\hbar}
+  \begin{scope}[shift={(-4.4, 0)}]
+    \node[fins, label=below:{\scriptsize$\mathcal{O}$}] (Oh) at (-1.35, -0.45) {};
+    \node[fvtx] (v0) at (-2.05, 0.72) {};
+    \node[fvtx] (v1) at (-0.65, 0.72) {};
+    \draw[fcut] (Oh) -- (v0);
+    \draw[fhol] (v0) -- (v1);
+    \draw[fhol] (Oh) -- (v1);
+    \draw[fhol] (v0) -- (-2.55, 1.15);
+    \draw[fhol] (v1) -- (-0.15, 1.15);
+    \node[sub, text=PineGreen!85!black] at (-1.35, -1.18) {(a) $\hat{s}^{\mathrm{hol}}\mathcal{O}$};
+
+    \draw[ar] (-0.05, 0.15) -- node[above=1pt, sub] {$\iota_{\infty,\hbar}$} (1.05, 0.15);
+
+    \node[fins, label=below:{\scriptsize$\iota_{\infty,\hbar}\mathcal{O}$}] (Op) at (2.25, -0.45) {};
+    \node[fvtx] (u1) at (1.75, 0.45) {};
+    \node[fvtx] (u2) at (2.75, 0.45) {};
+    \draw[ffer] (Op) -- (u1);
+    \draw[fbos] (Op) -- (u2);
+    \draw[fglu] (u1) -- (u2);
+    \draw[fcon] (u1) -- (1.35, 1.10);
+    \draw[ffer] (u2) -- (3.15, 1.10);
+    \node[sub, text=MidnightBlue!90!black] at (2.25, -1.18) {unmarked lift};
+  \end{scope}
+
+  \draw[ar] (-0.45, 0.15) -- node[above=1pt, sub] {$\pi_{\mathrm{BRST},\infty}$} (0.75, 0.15);
+
+  % Panel (b): Noether flux sphere \partial B_r(x) around physical operator \Pi_{\mathrm{comp},\hbar}\mathcal{O}(x)
+  \begin{scope}[shift={(3.25, 0.12)}]
+    \fill[MidnightBlue!4] (0,0) circle (1.02cm);
+    \draw[line width=0.75pt, draw=MidnightBlue!80!black] (0,0) circle (1.02cm);
+    \draw[densely dashed, draw=MidnightBlue!45!black, line width=0.5pt] (-1.02,0) arc (180:360:1.02cm and 0.28cm);
+    \draw[dotted, draw=MidnightBlue!35!black, line width=0.45pt] (1.02,0) arc (0:180:1.02cm and 0.28cm);
+    \node[fins, label=below:{\scriptsize$\Pi_{\mathrm{comp},\hbar}\mathcal{O}(x)$}] at (0,0) {};
+    \foreach \ang in {35, 145, 225, 315} {
+      \draw[-{Stealth[length=1.5mm,width=1.1mm]}, BrickRed!85!black, line width=0.6pt] (\ang:1.02cm) -- (\ang:1.42cm);
+    }
+    \node[sub, text=BrickRed!85!black] at (1.88, 0.85) {$j^\mu_{-,R}$};
+    \node[sub, text=MidnightBlue!90!black] at (1.52, -0.78) {$\partial B$};
+    \node[sub] at (0, -1.30) {(b) $Q_\hbar$ Noether flux};
+  \end{scope}
+\end{tikzpicture}
+\caption{Diagrammatic realization of $\Pi_{\mathrm{comp},\hbar} = \pi_{\mathrm{BRST},\infty}\iota_{\infty,\hbar}$ (Theorem~\ref{thm:physical-shortcut}): (a) unmarked source graphs lift $\hat{s}^{\mathrm{hol}}\mathcal{O}$ into $\Oloc(\sE)[[\hbar]]$; (b) quantum BRST projection identifies $Q_\hbar$ on $P = H^0(D_0)$ with the outward supercurrent flux $\hbar^{-1}\int_{\partial B}\dd\Sigma_\mu\,j_{-,R}^\mu$.}
+\label{fig:shortcut-pipeline}
+\end{figure}
+
+Two concrete examples clarify how the raw physical supercharge $Q_n$, the total-BV differential $s_n^{\mathrm{phys}}$, and the spectral-sequence differentials $d_r$ behave under source reparametrizations and higher-page cancellations.
+
+\begin{example}[Separation of raw $Q_n$, total-BV $s_n^{\mathrm{phys}}$, and page differentials $d_r$]\label{rem:raw-loop-versus-page}
+(1) For two adjoint chirals ($r_I = \frac{1}{2}$, $W = \Wb = 0$), $Q_\hbar(\bar{\phi}_I\hat{\psi}_+{}^I) = \hbar\frac{\ii\sqrt{2}g^2}{16\pi^2}\tr_\cR(\bar{\lambda}_{\dot{a}}\bar{\lambda}^{\dot{a}})$ stops at one loop, yet rescaling this source by $(1-\hbar g^2)^{-1}$ turns $\widetilde{Q}_\hbar$ into $\sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n\frac{\ii\sqrt{2}g^{2n}}{16\pi^2}\tr_\cR(\bar{\lambda}_{\dot{a}}\bar{\lambda}^{\dot{a}})$. (2) On $\mathrm{span}\{x,a,b,y\}$ with $sa = s_1 x = b$, $s_1 a = y$, and $s_{n\ge 2} = 0$, $(s+\hbar s_1)(x-\hbar a) = -\hbar^2 y$ gives $d_2[x] = -[y] \neq 0$ even though $s_2 = 0$ identically.
+\end{example}
+
+\subsection{All-loop fan integrals on \texorpdfstring{$R_n$}{R\_n} and letter-grading invariance}\label{subsec:fan-reconstruct}
+
+On holomorphic zero-form letters $X \in \{\ghc^A, \ghb_A, \gamma_I, \beta^I\}$ ($X(x+w) := \ee^{-\frac{1}{2}w^{+\dot{a}}\partial_{+\dot{a}}}X(x)$, $\{\ghb_A, \ghc^B\} = \delta_A{}^B$, $\{\beta^I, \gamma_J\} = \delta^I{}_J$, $\shol X = \{S_{\mathrm{hol}}, X\}$), form-degree neutrality $2V = E + 1$ with $n = E - V$ loops fixes $V = n + 1$ cubic vertices and $E = 2n + 1$ edges ($s_n^{\mathrm{hol}}\mathcal{O} = 0$ for $n > \#(\ghb,\beta)$), reproducing at $n = 1$~\cite{BK,LLC}:
+\begin{equation}\label{eq:Q1-simplex}
+s_1^{\mathrm{hol}}\big[X(x')\,Y(x'')\big] = \frac{1}{32\pi^2}\int_{\substack{r_1,r_2 \ge 0\\r_1+r_2 \le 1}}\dd r_1\,\dd r_2\;\Big\{\partial_{+\dot{a}}(\shol X)\big|_{x_1},\;\partial_+{}^{\dot{a}}(\shol Y)\big|_{x_2}\Big\}.
+\end{equation}
+For general $n \ge 1$, Ohm-law Laman sparsity $|\Gamma_1[S]| \le 2|S| - 3$~\cite{Mathews,BGKWY,Wang,LLC} excludes cycles among cubic vertices (self-loops short-circuit; parallel resistors carry proportional currents), forcing an $(n+1)$-spoke fan $v_0 - v_1 - \dots - v_n$ with spoke resistances $t_0,\dots,t_n > 0$ and chain resistances $u_1,\dots,u_n > 0$ (Figure~\ref{fig:fan-circuit}).
+
+\begin{proposition}[One-step inverse Kirchhoff map onto $R_n$ and fan formula~{\cite[Theorem~5.1]{LLC}}]\label{prop:sn-fan}
+With external momenta $k, k'$ at $v_0, v_n$, spoke currents $q_r = \alpha_r k + \beta_r k'$ and chain currents $r_r = -a_r k + b_r k'$ ($\alpha, \beta \in \Delta^n$), define $p_r := (a_r, b_r) \in \RR^2$ ($p_0 = (1,0), p_{n+1} = (0,1)$) and $u \times v := u_1 v_2 - u_2 v_1$:
+\begin{equation}\label{eq:nu-mu-def}
+\begin{aligned}
+a_r &:= \sum_{\substack{j\in\{r,\dots,n\}\\\mathrm{right\ spokes}}}\alpha_j,\qquad
+b_r := \sum_{\substack{j\in\{0,\dots,r-1\}\\\mathrm{left\ spokes}}}\beta_j,\qquad
+\mu_r := \alpha_{r-1}\beta_r - \alpha_r\beta_{r-1}\quad(1 \le r \le n),\\
+\nu_r &:= p_r \times p_{r+1} = \Big(\sum_{\substack{j\in\{r,\dots,n\}\\\mathrm{right\ spokes}}}\alpha_j\Big)\beta_r + \alpha_r\Big(\sum_{\substack{j\in\{0,\dots,r-1\}\\\mathrm{left\ spokes}}}\beta_j\Big)\quad(0 \le r \le n).
+\end{aligned}
+\end{equation}
+Then $(t_r, u_r) \in \RR_{>0}^{2n+1}$ holds iff $\mu_r > 0$ for all $1 \le r \le n$, inverted explicitly ($\tau > 0$) onto $R_n$~\eqref{eq:sum-Rn} by
+\begin{equation}\label{eq:kirchhoff-inv}
+t_r = \frac{\tau}{\nu_r}\quad(0 \le r \le n),\qquad
+u_r = \frac{\tau\,\mu_r}{\nu_{r-1}\,\nu_r}\quad(1 \le r \le n),
+\end{equation}
+whose spanning-tree polynomial $U(t,u) = \tau^n / \prod_{\substack{r\in\{0,\dots,n\}\\\mathrm{spokes}}}\nu_r$ cancels $|\det\partial(t,u)/\partial(\tau,\alpha,\beta)| = \tau^{2n}/\prod_r\nu_r^3$ identically to leave flat Lebesgue measure $\dd^n\alpha\,\dd^n\beta$ on $R_n$ and yield~\eqref{eq:sum-fan}.
+\end{proposition}
+
+\begin{proof}
+Kirchhoff's loop law $t_{r-1}q_{r-1} + u_r r_r - t_r q_r = 0$ reads $(t_{r-1}+t_r+u_r)p_r = t_{r-1}p_{r-1} + t_r p_{r+1}$; crossing with $p_r$ gives $t_{r-1}\nu_{r-1} = t_r\nu_r =: \tau$ and crossing with $p_{r-1}$ gives $u_r = \tau\mu_r/(\nu_{r-1}\nu_r)$, so $t_r, u_r > 0 \iff \mu_r > 0$. Diagonal $S_{n+1}$ permutations partition $\Delta^n\times\Delta^n$ (volume $(n!)^{-2}$) into $(n+1)!$ chambers of equal volume $\vol(R_n) = ((n!)^2(n+1)!)^{-1}$.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  res/.style={rectangle, draw=black!85, fill=white, minimum width=4.6mm, minimum height=1.6mm, inner sep=0pt, line width=0.55pt},
+  vtx/.style={circle, fill=black, inner sep=1.35pt},
+  ins/.style={circle, draw=black!85, fill=white, minimum size=3.4mm, inner sep=0pt, line width=0.65pt, path picture={\draw[black!85, line width=0.55pt] (path picture bounding box.south west) -- (path picture bounding box.north east) (path picture bounding box.north west) -- (path picture bounding box.south east);}},
+  sub/.style={font=\scriptsize}
+]
+  % (a) IEC resistor fan network
+  \begin{scope}[shift={(-2.3, 0)}]
+    \node[ins, label=below:{\scriptsize$\mathcal{O}$}] (O) at (0.45, -0.15) {};
+    \node[vtx, label=above:{\scriptsize$v_0$}] (v0) at (-2.4, 1.45) {};
+    \node[vtx, label=above:{\scriptsize$v_1$}] (v1) at (-0.75, 1.45) {};
+    \node[font=\footnotesize] (dots) at (0.75, 1.45) {$\cdots$};
+    \node[vtx, label=above:{\scriptsize$v_{n-1}$}] (vn1) at (2.25, 1.45) {};
+    \node[vtx, label=above:{\scriptsize$v_n$}] (vn) at (3.9, 1.45) {};
+
+    \draw[line width=0.58pt] (v0) -- node[res] {} node[above=2pt, sub] {$u_1$} (v1);
+    \draw[line width=0.58pt] (v1) -- (0.3, 1.45);
+    \draw[line width=0.58pt] (1.2, 1.45) -- (vn1);
+    \draw[line width=0.58pt] (vn1) -- node[res] {} node[above=2pt, sub] {$u_n$} (vn);
+
+    \draw[line width=0.58pt] (O) -- node[res, sloped] {} node[pos=0.70, below left=0.5pt, sub] {$t_0$} (v0);
+    \draw[line width=0.58pt] (O) -- node[res, sloped] {} node[pos=0.72, left=1.5pt, sub] {$t_1$} (v1);
+    \draw[line width=0.58pt] (O) -- node[res, sloped] {} node[pos=0.74, above left=-0.5pt, sub] {$t_{n-1}$} (vn1);
+    \draw[line width=0.58pt] (O) -- node[res, sloped] {} node[pos=0.70, below right=0.5pt, sub] {$t_n$} (vn);
+
+    \draw[-{Stealth[length=1.7mm,width=1.2mm]}, teal!65!black, line width=0.65pt] (v0) -- ++(-0.65, 0.48) node[left, sub] {$E_\gamma(\zeta)$};
+    \draw[-{Stealth[length=1.7mm,width=1.2mm]}, teal!65!black, line width=0.65pt] (vn) -- ++(0.65, 0.48) node[right, sub] {$E'_\gamma(\zeta')$};
+    \node[sub] at (0.75, -1.12) {(a) $(n+1)$-spoke circuit};
+  \end{scope}
+
+  % (b) Geometric chamber R_1 inside \Delta^1 \times \Delta^1
+  \begin{scope}[shift={(4.9, -0.15)}]
+    \fill[Emerald!12] (0,0) -- (1.85,0) -- (1.85,1.85) -- cycle;
+    \draw[line width=0.6pt, draw=black!75] (0,0) rectangle (1.85,1.85);
+    \draw[line width=0.7pt, draw=PineGreen!85!black] (0,0) -- (1.85,1.85);
+    \draw[-{Stealth[length=1.4mm,width=1.0mm]}, black!80] (0,0) -- (2.18,0) node[right, sub] {$\alpha_0$};
+    \draw[-{Stealth[length=1.4mm,width=1.0mm]}, black!80] (0,0) -- (0,2.15) node[above, sub] {$\beta_0$};
+    \node[sub, text=PineGreen!85!black] at (1.28, 0.55) {$R_1$};
+    \node[sub, text=black!55] at (0.55, 1.35) {$\alpha_0 < \beta_0$};
+    \node[sub] at (1.85, -0.22) {$1$};
+    \node[sub] at (-0.18, 1.85) {$1$};
+    \node[sub] at (0.95, -0.97) {(b) chamber $R_1 \subset [0,1]^2$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Electrical-network geometry of $s_n^{\mathrm{hol}}$ (Proposition~\ref{prop:sn-fan}): (a) the $(n+1)$-spoke resistor fan with spoke resistances $t_r = \tau/\nu_r$ and chain resistances $u_r = \tau\mu_r/(\nu_{r-1}\nu_r)$; (b) the ordered Kirchhoff image $R_n = \{\alpha_0/\beta_0 \ge \dots \ge \alpha_n/\beta_n\} \subset \Delta^n \times \Delta^n$ shown at $n = 1$ ($\vol R_1 = \frac{1}{2}$).}
+\label{fig:fan-circuit}
+\end{figure}
+
+\begin{summaryblock}{All-Loop $(n+1)$-Spoke Fan Formula, Physical Jet Reconstruction, and Universal Invariance}
+\label{cor:physn}\label{prop:letter-grading-invariance}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
+  \item \textbf{Closed-form $n$-loop fan on $R_n$ ($\zeta := \sum_{\substack{r\in\{0,\dots,n\}\\\mathrm{spokes}}}\alpha_r x_r$, $\zeta' := \sum_{\substack{r\in\{0,\dots,n\}\\\mathrm{spokes}}}\beta_r x_r$):} Expanding $\shol X_r = \sum_{\substack{U_r, W_r\\\mathrm{letters}}}(\shol X_r)_{U_r W_r}U_r W_r$,
+  \begin{equation}\label{eq:sum-Rn}
+  R_n := \Big\{(\alpha,\beta) \in \Delta^n \times \Delta^n : \frac{\alpha_0}{\beta_0} \ge \dots \ge \frac{\alpha_n}{\beta_n}\Big\},\quad
+  \vol(R_n) = \frac{1}{(n!)^2(n+1)!}\;\big(\tfrac{1}{2}, \tfrac{1}{24}, \tfrac{1}{864}\text{ at }n\!=\!1,2,3\big),
+  \end{equation}
+  \begin{equation}\label{eq:sum-fan}
+  s_n^{\mathrm{hol}}\bigl[X_0(x_0)\cdots X_n(x_n)\bigr] = \frac{1}{(32\pi^2)^n}\!\sum_{\substack{\gamma \in \mathcal{W}_n\\\mathrm{chain\ contractions}}}\!\! B_n^{(\gamma)}\!\!\int_{R_n}\!\!\dd^n\alpha\,\dd^n\beta\,\bigl(\partial_{+\dot{a}} \otimes \partial_+{}^{\dot{a}}\bigr)^n E_\gamma(\zeta)E'_\gamma(\zeta'),
+  \end{equation}
+  \begin{equation}\label{eq:sum-Bn-def}
+  B_n^{(\gamma)} := \bigl(\shol X_0\bigr)_{E_\gamma U_0}\{U_0, V_1\}\bigl(\shol X_1\bigr)_{V_1 U_1}\{U_1, V_2\}\cdots\{U_{n-1}, V_n\}\bigl(\shol X_n\bigr)_{V_n E'_\gamma}.
+  \end{equation}
+  Under $(\Wmarg/\ff\cdot\Wb)^F = 0$, projecting physical words via~\eqref{eq:sum-letter-proj} and reconstructing $\gamma_I \mapsto \bar{\phi}_I$, $\beta^I \mapsto -\frac{\ii}{\sqrt{2}}\hat{\psi}_+{}^I$, $\ghb_A \mapsto \frac{1}{4}\kappa_{AB}\fhat{}^B$, $\partial_{+\dot{a}_1}\cdots\partial_{+\dot{a}_k}\ghc^A \mapsto 2\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_{k-1}}\bar{\lambda}_{\dot{a}_k)}{}^A$ replaces $\partial_{+\dot{a}} \mapsto \nabla_{+\dot{a}}$ in~\eqref{eq:sum-fan}. For planar $\mathfrak{gl}_N$ SYM with an adjoint chiral ($\Wb = \frac{\bar{y}}{3}\tr\bar{\phi}^3$) in the letter basis $(\ghc, \ff := \frac{\ii}{2}\fhat, \bar{\phi}, \hat{\psi}_+)$, telescoping along the chain writes $Q_n$ for every $n \ge 1$ as a product of $4\times 4$ matrices (verified symbolically through $n = 6$, nonzero on $\binom{n+3}{3}$ words):
+  \begin{equation}\label{eq:qn-matrix-chain}
+  \begin{aligned}
+  Q_n\big[X_0(z_0)\cdots X_n(z_n)\big] &= \Big(\frac{N}{16\pi^2}\Big)^n\sum_{\substack{E, E'\in\{\ghc,\ff,\bar{\phi},\hat{\psi}_+\}\\\mathrm{output\ letters}}}\!\big(S_{X_0}M S_{X_1}M\cdots M S_{X_n}\big)_{EE'}\\
+  &\quad\times \int_{R_n}\!\!\dd^n\alpha\,\dd^n\beta\,\big(\varepsilon^{\dot{a}\dot{b}}\nabla_{+\dot{a}}\otimes\nabla_{+\dot{b}}\big)^n E(\zeta)E'(\zeta'),
+  \end{aligned}
+  \end{equation}
+  where $(S_X)_{EU}$ encodes tree-level $Q_0 X = \sum_{\substack{E,U\\\mathrm{letters}}}(S_X)_{EU}EU$ and $M_{\ghc\ff} = -M_{\ff\ghc} = -\ii$, $M_{\bar{\phi}\hat{\psi}_+} = -M_{\hat{\psi}_+\bar{\phi}} = -\frac{\ii}{\sqrt{2}}$ is the universal one-loop pairing.
+  \item \textbf{Letter-grading rigidity (universal vs.\ scheme-dependent pieces):} On every physical BPS letter $(\bar{\phi}_I, \bar{\lambda}_{\dot{a}}{}^A, \hat{\psi}_+{}^I, \fhat{}^A)$ (and $\partial_{+\dot{a}}\ghc^A$), $\Delta_{\mathrm{can}} + J_L = 1$, while each $\nabla_{+\dot{a}}$ adds $+\frac{1}{2}$, so $\Delta_{\mathrm{can}} + J_L = \#\text{letters} + \frac{1}{2}\#\text{derivatives}$ without assuming $\mathrm{U}(1)_R$. By $\SU(2)_-$ invariance ($\varepsilon_+(q_i, q_j)$), any on-shell local Lorentz-covariant dimension-$0$ redefinition $\psi'$ (operator mixing $dZ_{S_{\mathrm{int}}}$, gauge change $U_1$, coupling shift, or normal ordering) removes $2r \ge 0$ derivatives and raises letter count by $r \ge 0$, whereas off-shell equation-of-motion mixings (such as $\fpp\bar{\lambda} \to \partial_+(\mathrm{EOM}_{\bar{\lambda}})$ in Theorem~\ref{thm:bmhv-vs-hk}(3)) can lower field count solely via $s_0$-exact antifield terms. Since $Q_0$ raises letter count by $+1$, $[Q_0, \psi']$ raises letter count by $\ge +1$ modulo $s_0$-exact EOM terms; inductively, \emph{both the one-loop $2\to 2$ two-site density $Q_1^{(0)}$ and every $n$-loop $(n+1)\to 2$ fan $Q_n^{(1-n)}$ ($n \ge 2$) are invariant across gauges, regulators, and normal-ordering schemes}, while $1\to 2$ and letter-raising parts are scheme choices.
+\end{enumerate}
+\end{summaryblock}

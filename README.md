@@ -10,6 +10,7 @@ This revision updates the English notes, scripts and LaTeX source. The compiled 
 
 | Material | Location |
 |---|---|
+| Current unified article (all one-loop BMHV DR in Chapter 3 ahead of Costello's BV Chapter 4, Stage 27 universal bracket in Chapter 7, two-loop BMHV in Appendix B) | [article_current/main.pdf](article_current/main.pdf), [article_current/main.tex](article_current/main.tex) |
 | Current monograph source | [monograph/main.tex](monograph/main.tex), including the Stage 23 theorem and physical Ward construction |
 | Constructive physical calculation theorem | [stage23/physical-shortcut-theorem.md](stage23/physical-shortcut-theorem.md) |
 | Physical Noether charge, BRST reduction and source conventions | [stage23/physical-ward-identity.md](stage23/physical-ward-identity.md) |

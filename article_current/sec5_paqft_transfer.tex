@@ -1,0 +1,265 @@
+\section{BV-pAQFT Transfer, All-Order Twist Map, and the Universal One-Loop Bracket}\label{sec:paqft-transfer}\label{sec:review}
+
+Having seen at the level of concrete gauges, propagators, and component Feynman diagrams how dimensional regularization (Section~\ref{sec:dr-oneloop}) and split-gauge twist contraction (Sections~\ref{sec:action-gauges}--\ref{sec:diagrams}) produce the exact same one-loop supercharge kernel~\eqref{eq:all-16-general}, we now formulate the mathematical BV-pAQFT framework needed to establish the quantum twist equivalence to all loop orders and prove that the second-order one-loop Koszul bracket is strictly universal across all regularizations, finite counterterms, and gauges.
+
+\subsection{Heat-kernel BV renormalization, BV-pAQFT, and the source-linear AMWI}\label{subsec:rev-paqft}
+
+Building on the physical primer in Section~\ref{subsec:costello-primer}, let $\sO(\sE) = \bigoplus_{\substack{m \ge 0\\\mathrm{arities}}}\Hom_{\mathrm{cont}}(\mathcal{E}^{\hat{\otimes}m}, \C)$ denote the algebra of graded-symmetric distributional polynomial functionals on smooth BV field/antifield configurations $\mathcal{E}$, and let $\Oloc(\sE) \subset \sO(\sE)$ denote the subspace of local functionals---single spacetime integrals $\int_{\RR^4}\dd^4x\,\mathcal{L}_F(j^\infty_x(\varphi,\varphi^\ddagger))$ of finite-order jet polynomials modulo total divergences (Appendix~\ref{app:conventions}). On $\sO(\sE)$ we work with the canonical antibracket and signed scale-$L$ BV Laplacian~\cite[\S3.1]{LLC}:
+\begin{equation}\label{eq:antibracket-def}
+\begin{aligned}
+\{F, G\} &:= \int_{\RR^4}\dd^4x\,\Big(\frac{\delta_r F}{\delta\varphi^\ddagger_\Lambda}\frac{\delta_l G}{\delta\varphi^\Lambda} - \frac{\delta_r F}{\delta\varphi^\Lambda}\frac{\delta_l G}{\delta\varphi^\ddagger_\Lambda}\Big),\\
+\Delta_L &:= \sum_{\substack{\Lambda\\\mathrm{coords}}}(-1)^{|\varphi^\Lambda|+1}\int_{\RR^4\times\RR^4}\dd^4x\,\dd^4y\,K_L(x,y)\frac{\delta_l}{\delta\varphi^\Lambda(x)}\frac{\delta_l}{\delta\varphi^\ddagger_\Lambda(y)},
+\end{aligned}
+\end{equation}
+which generates $\{F, G\}_L := (-1)^{|F|}(\Delta_L(FG) - (\Delta_L F)G - (-1)^{|F|}F(\Delta_L G))$ ($\{\varphi^\ddagger_\Lambda(x), \varphi^\Sigma(y)\} = +\delta_\Lambda{}^\Sigma\delta^{(4)}(x-y)$). For any degree-$(-1)$ gauge-fixing operator $\QGF : \sE \to \sE$ obeying~\eqref{eq:costello-qgf-axioms} ($[\QBV, \QGF] = (-\nabla^2)\,\mathbf{1}_{\sE}$), the Gaussian heat kernel $K_t(x,y) := (4\pi t)^{-2}\ee^{-|x-y|^2/(4t)}\mathbf{1}_{\mathrm{BV}}$ and cutoff propagator $P(\eps, L)(x,y) := \int_\eps^L\QGF_x K_t(x,y)\,\dd t$ define the Wick contraction operator $\dP{P(\eps,L)} := +\frac{1}{2}\int_\eps^L(\QGF\Delta_t + \Delta_t\QGF)\,\dd t$ acting on pairs by $\dP{P(\eps,L)}(z_1 z_2) = +\{z_1, P(\eps,L)z_2\}$ and obeying
+\begin{equation}\label{eq:QdP}
+[\QBV, \dP{P(\eps, L)}] = -(\Delta_\eps - \Delta_L),\qquad
+(\QBV - \hbar\Delta_L)\,\ee^{\hbar\dP{P(\eps,L)}} = \ee^{\hbar\dP{P(\eps,L)}}\,(\QBV - \hbar\Delta_\eps).
+\end{equation}
+Setting $\mathcal{W}(P, \mathcal{V}) := -\hbar\log(\ee^{\hbar\dP{P}}\ee^{-\mathcal{V}/\hbar})$, an effective BV interaction family $\{S_{\mathrm{int}}[L]\}_{L>0}$~\cite[Ch.~5]{Costello} obeys RG compatibility $S_{\mathrm{int}}[L'] = \mathcal{W}(P(L,L'), S_{\mathrm{int}}[L])$, the scale-$L$ QME $(\QBV - \hbar\Delta_L)\ee^{-S_{\mathrm{int}}[L]/\hbar} = 0$, and asymptotic locality as $L \to 0^+$.
+
+\begin{inputthm}[Local counterterms, parametrices, and simplicial obstructions~{\cite[Chs.~2, 5]{Costello}, \cite[\S7.2, \S8.2, Ch.~14]{CG2}}]\label{inp:costello}\leavevmode
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item Every local series $\mathcal{V} \in \Oloc(\sE)\otimes\mathbb{A}[[\hbar]]$ over a pro-nilpotent dg-commutative base $(\mathbb{A}, \dd_{\mathbb{A}})$ without constant or linear terms modulo $(\hbar, \mathfrak{m}_{\mathbb{A}})$ admits a unique purely singular local counterterm series $\mathcal{V}^{\mathrm{CT}}(\eps)$ such that $S_{\mathrm{int}}[L] := \lim_{\eps\to 0^+}\mathcal{W}(P(\eps,L), \mathcal{V} - \mathcal{V}^{\mathrm{CT}}(\eps))$ converges for all $L > 0$.
+  \item For a short-distance cutoff Green's function $\mathcal{G}(x,y) = \chi_{\mathrm{cut}}(x-y)/(4\pi^2|x-y|^2)$ obeying $(-\nabla^2_x)\mathcal{G}(x,y) = \delta^{(4)}(x-y) - K_{\mathcal{G}}(x,y)$ ($K_{\mathcal{G}} \in C^\infty_c$), scale-$L$ theories correspond via $S_{\mathrm{int}}[L] = \mathcal{W}(P(0,L)-P(\mathcal{G}), S_{\mathrm{int}}[\mathcal{G}])$ to parametrix families $\{S_{\mathrm{int}}[\mathcal{G}]\}$ ($P(\mathcal{G})(x,y) := \frac{1}{2}(\QGF_x+\QGF_y)\mathcal{G}(x,y)\mathbf{1}_{\mathrm{BV}}$) obeying $\Supp(S_{\mathrm{int},\ell,m}[\mathcal{G}]) \subset \{(x_1,\dots,x_m) : (x_r,x_s) \in \Supp(\mathcal{G})^{3\ell+m}\}$.
+  \item In the Kan complex $\sT^{(n)}(\sE, S_{\mathrm{int,cl}})$ of quantizations modulo $\hbar^{n+1}$ over $\Omega^*(\Delta^k)$, $-(\QBV-\hbar\Delta_L)\ee^{-S_{\mathrm{int}}[L]/\hbar} = (\hbar^n O_{n+1}[L] + \mathcal{O}(\hbar^{n+1}))\ee^{-S_{\mathrm{int}}[L]/\hbar}$ defines an $s$-closed obstruction $O_{n+1} := \lim_{L\to 0^+}O_{n+1}[L] \in \Oloc^1(\sE)$ ($s := \QBV + \{S_{\mathrm{int,cl}}, -\}$) lifting to $\hbar^{n+1}$ iff $[O_{n+1}] = 0 \in H^1(\Oloc(\sE), s)$, with homotopy fibres governed by $H^0$ and $H^{-1}$.
+\end{enumerate}
+\end{inputthm}
+
+To combine heat-kernel renormalization with our constant retraction $(\iota, \pi, \PacZ)$ from Section~\ref{subsec:split-homotopy}, we pair Input~\ref{inp:costello} with homological perturbation of BV strong deformation retractions and odd-symplectic Gaussian integration.
+
+\begin{inputthm}[Homological perturbation of BV retractions and Gaussian integration~{\cite[\S2]{Crainic}, \cite{Mnev}}]\label{inp:hpl}\leavevmode
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item Given a strong deformation retraction (SDR) $(\iota, \pi, \PacZ)$ from $(\sE, Q)$ onto $(\sE_{\mathrm{red}}, Q_{\mathrm{red}})$ ($\pi\iota = \id$, $Q\PacZ + \PacZ Q = \id - \iota\pi$, $\PacZ^2 = 0$, $\PacZ\iota = 0$, $\pi\PacZ = 0$) and a perturbation $\delta'$ with $(Q+\delta')^2 = 0$ and $\delta'\PacZ$ locally nilpotent, $\mathcal{M}_{\mathrm{deriv}} := \delta'(\id+\PacZ\delta')^{-1}$ deforms the SDR to $Q_{\mathrm{red}} + \pi\mathcal{M}_{\mathrm{deriv}}\iota$, $\iota' := (\id-\PacZ\mathcal{M}_{\mathrm{deriv}})\iota$, $\pi' := \pi(\id-\mathcal{M}_{\mathrm{deriv}}\PacZ)$, and $\PacZ' := \PacZ - \PacZ\mathcal{M}_{\mathrm{deriv}}\PacZ$ ($\PacZ' = \PacZ$ whenever $\PacZ\mathcal{M}_{\mathrm{deriv}}\PacZ = 0$).
+  \item When $(\iota,\pi,\PacZ)$ preserves the odd Poisson brackets, Gaussian integration over $\Eac = \ker\pi$ with acyclic propagator $\Pac$ intertwines BV differentials: $\pi\,\ee^{\hbar\dP{\Pac}}(Q - \hbar\Delta) = (Q_{\mathrm{red}} - \hbar\Delta_{\mathrm{red}})\,\pi\,\ee^{\hbar\dP{\Pac}}$.
+\end{enumerate}
+\end{inputthm}
+
+In post-cutoff BV-pAQFT~\cite{SP,HW,BDF,Hollands,FR1,FR2,RejznerBook,PS} ($Z_\eps(\mathcal{V}) := \mathcal{V} - \mathcal{V}^{\mathrm{CT}}(\eps)$), any two renormalization prescriptions $\mathcal{S}_L(\mathcal{V}) := \ee^{-S_{\mathrm{int}}[L;\mathcal{V}]/\hbar} = \lim_{\eps\to 0^+}\ee^{\hbar\dP{P(\eps,L)}}\ee^{-Z_\eps(\mathcal{V})/\hbar}$ and $\widetilde{\mathcal{S}}_L$ are related by a unique cutoff-independent map $Z \in \SPG$ of the St\"uckelberg--Petermann group (the formal group of local finite counterterm reparametrizations) via $\widetilde{\mathcal{S}}_L = \mathcal{S}_L \circ Z$. Coupling a local operator $\mathcal{O}$ to a source $J(x)$ inside $S + \int\dd^4x\,J\mathcal{O}$ defines Bogoliubov's renormalized composite operator $\mathcal{O}_R[L]$ and scale-$L$ quantum BV differential $\hat{s}_L$:
+\begin{equation}\label{eq:sum-bogoliubov}
+\mathcal{O}_R[L] := \partial_J S_{\mathrm{int}}\Bigl[L;\,S_{\mathrm{int}} + \!\int\!\dd^4x\,J\mathcal{O}\Bigr]\Big|_{J=0},\qquad
+\hat{s}_L := \QBV + \{S_{\mathrm{int}}[L], -\}_L - \hbar\Delta_L\quad(\hat{s}_L^2 = 0),
+\end{equation}
+transforming via $\widetilde{\mathcal{O}}_{\widetilde{R}}[L] = (dZ_{S_{\mathrm{int}}}(\mathcal{O}))_R[L]$ when $Z(S_{\mathrm{int}}) = S_{\mathrm{int}}$ ($Z(S_{\mathrm{int}}+J\mathcal{O}) = Z(S_{\mathrm{int}}) + J\,dZ_{S_{\mathrm{int}}}(\mathcal{O})$). For non-closed cochains ($s\mathcal{O} \neq 0$), attaching the square-zero dg source pair
+\begin{equation}\label{eq:dg-source-pair}
+\begin{aligned}
+\mathbb{A} &:= \C[J, J']/(J^2, JJ', (J')^2),\qquad
+\dd_{\mathbb{A}}J = 0,\qquad \dd_{\mathbb{A}}J' = (-1)^{|\mathcal{O}|+1}J,\\
+S_{\mathrm{int}}[L; J, J'] &:= S_{\mathrm{int}}[L] + J\,\mathcal{O}_R[L] + J'\,\hat{s}_L\mathcal{O}_R[L]
+\end{aligned}
+\end{equation}
+restores $(\dd_{\mathbb{A}} + \hat{s}_L)(J\mathcal{O}_R[L] + J'\hat{s}_L\mathcal{O}_R[L]) = 0$.
+
+\begin{proposition}[Source-linear Anomalous Master Ward Identity and $\SPG$-covariance]\label{prop:amwi_op}
+In any fixed scheme $\mathcal{S}_L$ for $\{S_{\mathrm{int}}[L]\}_{L>0}$: (1) there exists a unique local differential $\hat{s} = s + \sum_{\substack{n \ge 1\\\mathrm{loop\ orders}}}\hbar^n s_n$ on $\Oloc(\sE)[[\hbar]]$ obeying
+\begin{equation}\label{eq:amwi-intertwine}
+\hat{s}_L\big(\mathcal{O}_R[L]\big) = \big(\hat{s}\,\mathcal{O}\big)_R[L]\quad\forall\,L > 0,\qquad
+\hat{s}^2 = 0;
+\end{equation}
+and (2) under $\widetilde{\mathcal{S}}_L = \mathcal{S}_L \circ Z$ ($Z(S_{\mathrm{int}}) = S_{\mathrm{int}}$), $\widetilde{\hat{s}} = (dZ_{S_{\mathrm{int}}})^{-1}\hat{s}\,dZ_{S_{\mathrm{int}}}$, inducing canonical isomorphisms on all $\hbar$-filtration pages $(\BPS_r, d_r)_{r \ge 1}$ ($\BPS_1 := H^*(\Oloc(\sE), s)$).
+\end{proposition}
+
+\begin{proof}
+Differentiating $S_{\mathrm{int}}[L'; S_{\mathrm{int}}+J\mathcal{O}] = \mathcal{W}(P(L,L'), S_{\mathrm{int}}[L; S_{\mathrm{int}}+J\mathcal{O}])$ and the QME at $J = 0$ shows that $D_{S_{\mathrm{int}}[L]}\mathcal{W}(P(L,L'), -)$ maps $\mathcal{O}_R[L] \mapsto \mathcal{O}_R[L']$ and intertwines $\hat{s}_L$ with $\hat{s}_{L'}$. Input~\ref{inp:costello}(1) over $\C[J]/(J^2)$ reconstructs a unique local $\hat{s}\,\mathcal{O}$ obeying~\eqref{eq:amwi-intertwine}, with $\hat{s}^2 = 0$ from $\hat{s}_L^2 = 0$. When $Z(S_{\mathrm{int}}) = S_{\mathrm{int}}$, $\widetilde{\mathcal{O}}_{\widetilde{R}}[L] = (dZ_{S_{\mathrm{int}}}(\mathcal{O}))_R[L]$ gives $dZ_{S_{\mathrm{int}}}\circ\widetilde{\hat{s}} = \hat{s}\circ dZ_{S_{\mathrm{int}}}$, whose invertibility ($dZ_{S_{\mathrm{int}}} = \id + \mathcal{O}(\hbar)$) induces isomorphisms on every page $\BPS_r$.
+\end{proof}
+
+On the target holomorphic side $(\Ehol, \dbar^*)$, holomorphic propagators enjoy dramatically stronger ultraviolet convergence than four-dimensional covariant propagators.
+
+\begin{inputthm}[Ultraviolet finiteness of holomorphic theories~{\cite[Theorem~3.4, Proposition~4.4]{Williams}, \cite[Theorem~5, Corollary~4]{Wang}}]\label{inp:williams}
+On $\C^2$ in gauge $\dbar^*$: (1) every one-loop graph in $\mathcal{W}(\Phol(\eps,L), \Ihol)$ converges as $\eps \to 0^+$ with $\Ihol^{\mathrm{CT}}(\eps) = 0$; (2) $\lim_{L\to 0^+}O_1[L]$ equals the sum of $3$-vertex wheel graphs; and (3) every connected self-loop-free decorated holomorphic graph paired with compactly supported test forms has a distributional $\eps \to 0^+$ limit.
+\end{inputthm}
+
+Extending Input~\ref{inp:williams} from the bulk action $\Ihol$ to composite-operator insertions shows that smeared finite-jet BPS sources require zero singular ultraviolet counterterms on $\C^2$.
+
+\begin{proposition}[Distributional UV convergence of smeared finite-jet BPS sources]\label{prop:hol-source-finite}
+Multiply $\mathcal{L}_{\mathrm{hol,int}}(x)$ by an adiabatic IR cutoff $\chi_{\mathrm{IR}} \in C^\infty_c(\RR^4)$ equal to $1$ on a neighbourhood of all operator supports at scale $L > 0$. For finitely many polynomial insertions in $(\ghc^{(0)A}, \ghb^{(0)}_A, \gamma^{(0)}_I, \beta^{(0)I})$ and $\partial_{+\dot{a}}$ smeared against compactly supported test densities, every graph weight converges as $\eps \to 0^+$ without singular source counterterms and with no bound on $(\ghb, \beta)$ arity at a source vertex.
+\end{proposition}
+
+\begin{proof}
+Translation invariance moves $\partial_{+\dot{a}}$ onto edges via $(\partial_{x,+\dot{a}})^r(\partial_{y,+\dot{a}})^s\Phol(\eps,L)(x-y) = (-1)^s(\partial_{x,+\dot{a}})^{r+s}\Phol(\eps,L)(x-y)$, zero-form test densities select $(0,0)$ components without $\partial_{-\dot{a}}$ derivatives, and self-loops vanish at $\eps > 0$ via the antiholomorphic numerator $(x-y)^-_{\dot{a}}$~\cite[\S2.3]{Wang}, satisfying Input~\ref{inp:williams}(3).
+\end{proof}
+
+\subsection{Elementary field--antifield shift, gauge-interval homotopy, and local pushforward}\label{subsec:transfer-three}
+
+In the physical 4D gauge theory, diagrams are renormalized with kinetic operator $\QBV$ and interaction $\SsusyBV + \mathcal{V}$; to split $(\sE, \QBV+\dsusy)$, the quadratic $Q_-$ functional $\SsusyBV$ must first move into the free kinetic operator. Attaching $\SsusyBV$ to the scale-$[0,L]$ propagator $P(0,L) = \mathcal{K}_L\Qstd$ ($\mathcal{K}_L := \int_0^L\ee^{t\nabla^2}\dd t$, $\mathcal{K}_L(-\nabla^2) = \id - \ee^{L\nabla^2}$) defines the elementary field--antifield coordinate shift $\Xi_L := \id_{\sE} + \mathcal{K}_L\dsusy\Qstd$ ($\Xi_\infty\psi_+{}^I = \hat{\psi}_+{}^I$, $\Xi_\infty f^{(1)}_{++}{}^A = \fhat^{(1)A}$), which acts by a first-degree shift on individual coordinate letters $\varphi^\Lambda \mapsto \Xi_L\varphi^\Lambda$ and multiplicatively (hence nonlinearly in the fields) on polynomial composite operators $\mathcal{O}(\varphi)$.
+
+\begin{proposition}[Explicit action of $\Xi_L$ and exact $Z_{\mathrm{dress}} = \id$ in gauge $\Qstd$]\label{prop:dressing}
+In gauge $\Qstd$, $\Xi_L = \id_{\sE} + \mathcal{K}_L\dsusy\Qstd$ ($\Xi_L^{-1} = \id_{\sE} - \mathcal{K}_L\dsusy\Qstd$) fixes all $20$ antifields and $(\psi_-{}^I, F^I, \bar{\phi}_I, V_{-\dot{a}}{}^A, \bar{\lambda}_{\dot{a}}{}^A, \ghc^A, \ghc'_A, B'_A)$, and shifts the remaining $8$ field species into antifields by
+\begin{equation}\label{eq:XiL-explicit}
+\begin{aligned}
+\Xi_L\phi^I &= \phi^I - \sqrt{2}\,\mathcal{K}_L\partial_{-\dot{a}}\bar{\psi}^{\ddagger\dot{a}I},&\quad
+\Xi_L\bar{\psi}_{\dot{a}I} &= \bar{\psi}_{\dot{a}I} + \sqrt{2}\,\mathcal{K}_L\partial_{-\dot{a}}\phi^\ddagger_I,\\
+\Xi_L\psi_+{}^I &= \psi_+{}^I - \ii\sqrt{2}\,(\id - \ee^{L\nabla^2})\bar{F}^{\ddagger I},&\quad
+\Xi_L\bar{F}_I &= \bar{F}_I - \ii\sqrt{2}\,(\id - \ee^{L\nabla^2})\psi^{\ddagger +}{}_I,\\
+\Xi_L V_{+\dot{a}}{}^A &= V_{+\dot{a}}{}^A + 2\ii\kappa^{AB}\mathcal{K}_L\big(\partial_{+\dot{a}}\lambda^{\ddagger +}{}_B + \partial_{-\dot{a}}\lambda^{\ddagger -}{}_B\big),&\quad
+\Xi_L D^A &= D^A + \kappa^{AB}(\id - \ee^{L\nabla^2})\lambda^{\ddagger +}{}_B,\\
+\Xi_L\lambda_+{}^A &= \lambda_+{}^A + \kappa^{AB}\big(-2\ii\mathcal{K}_L\partial_{+\dot{a}}V^{\ddagger +\dot{a}}{}_B + (\id - \ee^{L\nabla^2})D^\ddagger_B\big),&\quad
+\Xi_L\lambda_-{}^A &= \lambda_-{}^A - 2\ii\kappa^{AB}\mathcal{K}_L\partial_{-\dot{a}}V^{\ddagger +\dot{a}}{}_B.
+\end{aligned}
+\end{equation}
+$\Xi_L$ preserves $\{-,-\}$ and $\Delta_L$, obeys $(\QBV+\dsusy)\Xi_L = \Xi_L(\QBV+\ee^{L\nabla^2}\dsusy)$, and satisfies at any $0 < \eps < L$
+\begin{equation}\label{eq:cutoff-dressing}
+\Xi_L\Big(\ee^{+\SsusyBV/\hbar}\,\ee^{\hbar\dP{P(\eps,L)}}\ee^{-(\SsusyBV + \mathcal{V}^B(\eps))/\hbar}\Big) = \ee^{\hbar\dP{P(\eps,L)}}\exp\!\Big(-\tfrac{1}{\hbar}\Xi_\eps\big(\mathcal{V}^B(\eps)\big)\Big).
+\end{equation}
+In minimal heat-kernel subtraction in $\Qstd$, $(\SsusyBV + \mathcal{V})^{\mathrm{CT}}(\eps) = \mathcal{V}^{\mathrm{CT}}(\eps)$, giving perturbative agreement~\cite{HW,DHP}
+\begin{equation}\label{eq:sum-agreement}
+\Xi_L\Big(\ee^{+\SsusyBV/\hbar}\mathcal{S}_L^{(\QBV)}\big(\SsusyBV + \mathcal{V}\big)\Big) = \mathcal{S}_L^{(\QBV+\dsusy)}\big(Z_{\mathrm{dress}}(\mathcal{V})\big),\qquad Z_{\mathrm{dress}}^{\mathrm{min}} = \id
+\end{equation}
+($Z_{\mathrm{dress}} = Z_{\mathrm{scheme}} \in \SPG$ relative to any non-minimal physical renormalization scheme $\widetilde{\mathcal{S}}_L^{(\QBV)} = \mathcal{S}_L^{(\QBV)}\circ Z_{\mathrm{scheme}}$).
+\end{proposition}
+
+\begin{proof}
+Since $\dsusy\Qstd$ maps fields strictly into antifields, $(\dsusy\Qstd)^2 = 0$, $\tr(\dsusy\Qstd) = 0$, and $[\QBV, \mathcal{K}_L\dsusy\Qstd] = (\ee^{L\nabla^2}-\id)\dsusy$. Every $\SsusyBV$ monomial has one field leg and one antifield leg while $P(\eps,L)$ contracts purely field pairs, so $-\SsusyBV$ attaches solely as an external field-leg shift $\varphi \mapsto (\id - (\mathcal{K}_L - \mathcal{K}_\eps)\dsusy\Qstd)\varphi$; applying $\Xi_L$ leaves $\Xi_\eps$, which commutes with $\dP{P(\eps,L)}$ and proves~\eqref{eq:cutoff-dressing}. Setting $\mathcal{V}^B(\eps) = \mathcal{V} - \mathcal{V}^{\mathrm{CT}}(\eps)$ cancels $+\eps\dsusy\Qstd(\eps^{-1}C_{\mathrm{quad}}^{(1)})$ from the UV divergence of $\mathcal{V}$ against $-\eps\dsusy\Qstd(\eps^{-1}C_{\mathrm{quad}}^{(1)})$ from $-\mathcal{V}^{\mathrm{CT}}(\eps)$, proving $\Xi_\eps \to \id$ and~\eqref{eq:sum-agreement}.
+\end{proof}
+
+Once $\Xi_L$ has absorbed $\SsusyBV$ into the kinetic differential $\QBV + \dsusy$ inside gauge $\Qstd$, the second stage transports renormalized interactions along the two commuting gauge segments $\Qstd \to \Qmid \to \Qsplit$ of Lemma~\ref{lem:gauges}.
+
+\begin{theorem}[Gauge-interval homotopy lifting along $\Qstd \to \Qmid \to \Qsplit$]\label{thm:path}
+Along either commuting segment $\QGF_t := (1-t)\QGF_0 + t\QGF_1$ ($t \in [0,1]$, $[\QGF_0, \QGF_1] = 0$) of Lemma~\ref{lem:gauges}, the marked-edge propagator $P'_t(\eps,L)(x,y) := \QGF_t(\QGF_1 - \QGF_0)\int_\eps^L \ell\,K_\ell(x,y)\,\dd\ell$ and boundary kernel $R_t(\ell)(x,y) := (\QGF_1 - \QGF_0)\,\ell\,K_\ell(x,y)$ satisfy
+\begin{equation}\label{eq:Pt-prime-homotopy}
+\big[\QBV+\dsusy,\; \dP{P'_t(\eps,L)}\big] = \partial_t\big(\dP{P_t(\eps,L)}\big) - \dP{R_t(\eps)} + \dP{R_t(L)}.
+\end{equation}
+Every quantization $\{S_{\mathrm{int},0}[L]\}$ modulo $\hbar^{n+1}$ at $\QGF_0$ transports along $t \in [0,1]$ to $\{S_{\mathrm{int},1}[L]\}$ at $\QGF_1$ (unique up to BV homotopy via single-$P'_t$-marked graphs), preserving QME obstructions and finite-jet source locality.
+\end{theorem}
+
+\begin{proof}
+Integrating $\int_\eps^L\ell(-\partial_\ell K_\ell)\,\dd\ell = \eps K_\eps - L K_L + \int_\eps^L K_\ell\,\dd\ell$ by parts yields~\eqref{eq:Pt-prime-homotopy}. Differentiating $\ee^{-S_{\mathrm{int},t}[\eps,L]/\hbar} = \ee^{\hbar\dP{P_t(\eps,L)}}\ee^{-S_{\mathrm{int},t}^B(\eps)/\hbar}$ in $t$ expresses $\partial_t\ee^{-S_{\mathrm{int},t}[\eps,L]/\hbar}$ as a $(\QBV+\dsusy-\hbar\Delta_L)$-homotopy; subtracting UV poles via Input~\ref{inp:costello}(1) and shifting $S_{\mathrm{int},t} \mapsto S_{\mathrm{int},t} - \int_0^t O'_u\,\dd u$ inductively cancels homotopy and QME defects across $t \in [0,1]$.
+\end{proof}
+
+Having reached $\Qsplit$ at $t = 1$, the third stage performs the $t' \in [0,1]$ Gaussian BV pushforward over $\Eac = \ker\pi$ at finite cutoff $L$ while preserving parametrix locality.
+
+\begin{proposition}[Gaussian BV pushforward over $\Eac$ and parametrix locality]\label{prop:push}\label{prop:local}\label{lem:shrinking-source-jets}
+In gauge $\Qsplit$, since $\Pac(L,\infty) + P^{\mathrm{split}}(\eps, L) = (\iota\otimes\iota)\Phol(\eps, L) + \Pac(\eps, \infty)$ with $\Pac(\eps,\infty)(x,y) = K_\eps(x,y)\PacZ$:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item $\mathcal{T}_{\mathrm{push}}(S_{\mathrm{int}})[L] \allowbreak:=\allowbreak -\hbar\log\big(\pi\,\ee^{\hbar\dP{\Pac(L,\infty)}}\ee^{-S_{\mathrm{int}}[L]/\hbar}\big)$ intertwines RG flows across $0 < L < L'$, satisfies $\pi\,\ee^{\hbar\dP{\Pac(L,\infty)}}(\QBV \allowbreak+\allowbreak \dsusy \allowbreak-\allowbreak \hbar\Delta_L) \allowbreak=\allowbreak (\dbar-\hbar\Dhol_L)\,\pi\,\ee^{\hbar\dP{\Pac(L,\infty)}}$, and evaluates from bare cutoffs without new counterterms via $\ee^{-\mathcal{T}_{\mathrm{push}}(S_{\mathrm{int}})[L]/\hbar} \allowbreak=\allowbreak \lim_{\eps\to 0^+}\ee^{\hbar\dP{\Phol(\eps,L)}}\pi\,\ee^{\hbar\dP{\Pac(\eps,\infty)}}\ee^{-S_{\mathrm{int}}^B(\eps)/\hbar}$.
+  \item For any short-distance cutoff scalar Green's function $\mathcal{G}$ of Input~\ref{inp:costello}(2) ($\mathcal{G}^{\sE} := \mathcal{G}\mathbf{1}_{\mathrm{BV}}$, $\mathcal{G}^{\mathrm{hol}} := (\pi\otimes\pi)\mathcal{G}^{\sE}$), $\Pac(\mathcal{G},\infty)(x,y) := \delta^{(4)}(x-y)\PacZ \allowbreak-\allowbreak (\id - \iota\pi\otimes\iota\pi)P^{\mathrm{split}}(\mathcal{G}^{\sE})(x,y)$ is smooth and supported inside $\Supp(\mathcal{G})$, and $\widetilde{S}_{\mathrm{int}}[\mathcal{G}^{\mathrm{hol}}] := -\hbar\log\big(\pi\,\ee^{\hbar\dP{\Pac(\mathcal{G},\infty)}}\ee^{-S_{\mathrm{int}}[\mathcal{G}^{\sE}]/\hbar}\big)$ obeys $\Supp(\widetilde{S}_{\mathrm{int},\ell,m}[\mathcal{G}^{\mathrm{hol}}]) \subset \{(x_1,\dots,x_m) : (x_r,x_s) \in \Supp(\mathcal{G})^{9\ell+4m}\}$.
+  \item On $r$ source insertions with $\eps^{-p}(\log\eps)^q$ bare coefficients of bounded pole order $p$, Taylor-expanding test functions in relative Gaussian coordinates $x_v = x_0 + \sqrt{\eps}\,y_v$ to order $N > 4(E-V+1) + d + 2p - 1$ proves that every convergent $\eps \to 0^+$ sum of connected $\Pac(\eps,\infty)$-graphs is a finite-jet local source functional.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Item~(1) follows from $\Pac(L',\infty) + P^{\mathrm{split}}(L,L') = (\iota\otimes\iota)\Phol(L,L') + \Pac(L,\infty)$ and Input~\ref{inp:hpl}(2). In~(2), $\PacZ$ has order zero so $\delta^{(4)}(x-y)\PacZ$ sits on $x=y \subset \Supp(\mathcal{G})$; applying $(\QBV+\dsusy)_x + (\QBV+\dsusy)_y$ cancels $\delta^{(4)}(x-y)$ against $\mathcal{D}P^{\mathrm{split}}(\mathcal{G}^{\sE})$ to leave smooth $(\id - \iota\pi\otimes\iota\pi)K_{\mathcal{G}}\mathbf{1}_{\mathrm{BV}}$, elliptic regularity on $\Eac\boxtimes\Eac$ proves smoothness of $\Pac(\mathcal{G},\infty)$, and summing vertex diameters $(3\ell_v + m_v)$ across $V_0 \le 2\ell + m - 2$ gives diameter $< 9\ell + 4m$. Item~(3) follows by integrating Gaussian moments of $y_v$ after bounding the order-$(N+1)$ Taylor remainder by $\mathcal{O}(\eps^{(N+1)/2-2(E-V+1)-d/2-p}|\log\eps|^q) \to 0$.
+\end{proof}
+
+\begin{summaryblock}{Summary of the Three-Stage Regularized Quantum Twist Map}
+Composing Proposition~\ref{prop:dressing}, Theorem~\ref{thm:path}, and Proposition~\ref{prop:push} defines $\Ttwist : \sT^{(n)}_{\Qstd}(\sE, \SsusyBV+S_{\mathrm{int}}) \to \sT^{(n)}_{\dbar^*}(\Ehol, \Ihol)$:
+\begin{enumerate}[label=\textbf{Stage~\arabic*.},leftmargin=*]
+  \item \textbf{Dressing ($\Xi_L$):} Absorb $\SsusyBV$ into $\QBV+\dsusy$ in gauge $\Qstd$ via~\eqref{eq:sum-agreement} ($Z_{\mathrm{dress}}^{\mathrm{min}} = \id$).
+  \item \textbf{Gauge deformation ($t \in [0,1]$):} Transport $S_{\mathrm{int}}[L] \mapsto S_{\mathrm{split}}[L]$ along $\Qstd \to \Qmid \to \Qsplit$ via Theorem~\ref{thm:path}.
+  \item \textbf{Acyclic pushforward ($t' \in [0,1]$):} Integrate out $\Eac = \ker\pi$ from $L$ to $\infty$ via $\Pac(L,\infty) = K_L\PacZ$:
+  \begin{equation}\label{eq:sum-push}
+  \begin{aligned}
+  \Ttwist(S_{\mathrm{int}})[L] &:= -\hbar\log\!\Bigl(\pi\,\ee^{\hbar\dP{\Pac(L,\infty)}}\ee^{-S_{\mathrm{split}}[L]/\hbar}\Bigr)\\
+  &\phantom{:}= -\hbar\log\!\left(\lim_{\eps\to 0^+}\ee^{\hbar\dP{\Phol(\eps,L)}}\pi\!\Bigl(\ee^{\hbar\dP{\Pac(\eps,\infty)}}\ee^{-S_{\mathrm{split}}^B(\eps)/\hbar}\Bigr)\right).
+  \end{aligned}
+  \end{equation}
+\end{enumerate}
+\end{summaryblock}
+
+\subsection{Renormalized BV canonical transformations and the universal one-loop bracket}\label{subsec:ren-canonical}
+
+Theorem~\ref{thm:bmhv-general} and Proposition~\ref{prop:allentries} evaluate $s_1$ on the same BPS letter words in two quantizations that share zero common regulator, gauge, or symmetry-breaking mechanism: BMHV dimensional regularization with sterile partners in Lorenz--Feynman gauge $\QLF$, and proper-time heat-kernel regularization in split gauge $\Qsplit$ followed by $\Ttwist$. Even within dimensional regularization, the microscopic mechanism shifts with the $\gamma_5$ continuation---carrying $\bar{\phi}\hat{\psi}_+$ entirely via $[\Delta_{\mathrm{SUSY}}\otimes\mathcal{O}]$ in the real Majorana scheme (Theorem~\ref{thm:bmhv-matter}) and entirely via $[\Delta_{\mathrm{BRST}}\otimes\mathcal{O}]$ in the sterile-partner scheme (Table~\ref{tab:bmhv-general-mechanisms})---yet the resulting two-site kernels agree network by network.
+
+Proposition~\ref{prop:amwi_op}(2) accounts for scheme covariance among prescriptions $\mathcal{S}_L \circ Z$ keeping $Z(S_{\mathrm{int}}) = S_{\mathrm{int}}$, whereas repairing regulator-broken BRST or supersymmetry via finite counterterms also shifts the renormalized action ($Z(S) \neq S$). Extending Stückelberg--Petermann covariance to action-shifting prescriptions, classical canonical transformations, and gauge/twist homotopies shows that $d_1 := [s_1]$ on classical $s$-cohomology $\BPS_1 := H^\bullet(\mathcal{F}, s)$ changes solely by conjugation and derivations, making its second-order Koszul bracket strictly universal across all quantizations.
+
+Let $\mathcal{F}$ denote the graded-commutative algebra of local point operators (polynomials in field, antifield, and ghost jets at a point), on which the classical BV differential $s = \{S(\xi_0), -\}$ acts as a derivation with cohomology algebra $\BPS_1 = H^\bullet(\mathcal{F}, s)$. Coupling $\mathcal{O} \in \mathcal{F}$ to a position-dependent source defines the renormalized Bogoliubov insertion $\mathcal{O}_{\mathcal{S}}$~\eqref{eq:sum-bogoliubov} and the point-operator quantum differential $\hat{s}_{\mathcal{S}} = s + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n s_n$ on $\mathcal{F}[[\hbar]]$ via $(\hat{s}_{\mathcal{S}}\mathcal{O})_{\mathcal{S}} = \hat{s}_{\mathrm{eff}}(\mathcal{O}_{\mathcal{S}})$---realized for the heat kernel by Proposition~\ref{prop:amwi_op}(1) and for dimensional regularization by the quantum action principle~\cite{BDQAP} in~\eqref{eq:bmhv-s1} (position-dependent sources fix $\hat{s}_{\mathcal{S}}\mathcal{O}$ pointwise prior to integration). Comparing BMHV dimensional regularization against heat-kernel prescriptions invokes the Epstein--Glaser main theorem of renormalization.
+
+\begin{inputthm}[Main theorem of renormalization~{\cite{SP,BDF,PS,HW}} and dimensional regularization~{\cite{Keller,DFKR}}]\label{inp:main-thm}
+Any two renormalization prescriptions of the time-ordered products of $S$ in a fixed gauge obeying the causal Epstein--Glaser locality axioms satisfy $\widetilde{\mathcal{S}} = \mathcal{S} \circ Z$ for a unique $Z = \id + \mathcal{O}(\hbar) \in \SPG$ mapping local functionals to local functionals. Minimal-subtraction dimensional regularization in position space is such an Epstein--Glaser prescription for scalar theories~\cite{Keller,DFKR}; we apply the same local-counterterm comparison input to the BMHV prescription of Section~\ref{sec:dr-oneloop}.
+\end{inputthm}
+
+To place prescription changes, classical canonical shifts, and gauge/twist homotopies on one footing, we package them as renormalized BV canonical transformations on $\mathcal{F}[[\hbar]]$.
+
+\begin{definition}[Renormalized BV canonical transformation]\label{def:ren-canonical}
+A \emph{renormalized BV canonical transformation} from $(\mathcal{S}, S)$ to $(\mathcal{S}', S')$ is a filtered linear isomorphism $T = T_0 + \hbar T_1 + \hbar^2 T_2 + \cdots : \mathcal{F}[[\hbar]] \xrightarrow{\cong} \mathcal{F}'[[\hbar]]$ intertwining $\hat{s}_{\mathcal{S}'}\,T = T\,\hat{s}_{\mathcal{S}}$ whose tree-level part $T_0$ is a graded-algebra isomorphism, optionally accompanied by a closed renormalized action shift $\delta S = \hbar z_1 + \mathcal{O}(\hbar^2)$.
+\end{definition}
+
+Three distinct field-theoretic operations generate renormalized BV canonical transformations in this sense.
+
+\begin{proposition}[Three sources of renormalized BV canonical transformations]\label{prop:ren-canonical}
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item \emph{Prescription changes with finite counterterms:} Whenever $\widetilde{\mathcal{S}} = \mathcal{S} \circ Z$ ($Z \in \SPG$),
+  \begin{equation}\label{eq:ren-conj}
+  \hat{s}_{\widetilde{\mathcal{S}}}[S] = (dZ_S)^{-1}\,\hat{s}_{\mathcal{S}}[Z(S)]\,dZ_S;
+  \end{equation}
+  expanding $Z(S) = S + \hbar z_1 + \mathcal{O}(\hbar^2)$ and $dZ_S = \id + \hbar\zeta + \mathcal{O}(\hbar^2)$ relates the one-loop differentials by
+  \begin{equation}\label{eq:ren-conj-1}
+  \widetilde{s}_1 = s_1 + \{z_1, -\} + [s, \zeta],\qquad s z_1 = 0.
+  \end{equation}
+  \item \emph{Classical canonical transformations:} For any local degree-$(-1)$ functional $\Psi$, $\ee^{\{\Psi, -\}}$ is an algebra automorphism of $\mathcal{F}$; composed with the prescription map of Input~\ref{inp:main-thm} absorbing the renormalized measure Jacobian, it defines a renormalized canonical transformation with $T_0 = \ee^{\{\Psi, -\}}$ and an action shift as in~(1).
+  \item \emph{Gauge and twist homotopies:} Both the gauge-path transport of Theorem~\ref{thm:path} and the observable twist transfer $\mathcal{T}_{\mathrm{twist},\hbar} = \pi_\infty + \mathcal{O}(\hbar)$ (established together with $\Wb \mapsto \Wb(\hbar)$ in Theorems~\ref{thm:comparison} and~\ref{thm:obs} below) intertwine the quantum BV differentials, with multiplicative classical leading maps $T_0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In~(1), $\widetilde{\mathcal{S}}(S + J\mathcal{O}) = \mathcal{S}(Z(S) + J\,dZ_S\mathcal{O}) + \mathcal{O}(J^2)$ gives $\mathcal{O}_{\widetilde{\mathcal{S}},S} = (dZ_S\mathcal{O})_{\mathcal{S},Z(S)}$ with shared $\hat{s}_{\mathrm{eff}}$; injectivity of $\mathcal{O} \mapsto \mathcal{O}_{\widetilde{\mathcal{S}},S}$ yields~\eqref{eq:ren-conj}. Expanding $\hat{s}_{\mathcal{S}}[S+\hbar z_1] = s + \hbar(s_1 + \{z_1,-\}) + \mathcal{O}(\hbar^2)$ and conjugating by $\id + \hbar\zeta$ gives~\eqref{eq:ren-conj-1}, while $\hat{s}^2 = 0$ forces $[s, \{z_1,-\}+[s,\zeta]] = \{s z_1, -\} = 0$ and hence $s z_1 = 0$. Item~(2) follows since $\{\Psi,-\}$ is a degree-$0$ derivation of $\mathcal{F}$, and item~(3) follows from Theorem~\ref{thm:path} and Theorem~\ref{thm:obs}(1).
+\end{proof}
+
+Passing to the second-order Koszul failure of $d_1 = [s_1]$ to be a derivation eliminates every $\{z_1, -\}$ shift automatically.
+
+\begin{theorem}[Universality of the one-loop Koszul bracket]\label{thm:ren-bracket}
+On $\BPS_1 = H^\bullet(\mathcal{F}, s)$ with induced one-loop differential $d_1 := [s_1]$, define the \emph{one-loop Koszul bracket}
+\begin{equation}\label{eq:ren-bracket}
+\langle\mathcal{X}, \mathcal{Y}\rangle_1 := d_1(\mathcal{X}\mathcal{Y}) - d_1(\mathcal{X})\,\mathcal{Y} - (-1)^{|\mathcal{X}|}\mathcal{X}\,d_1(\mathcal{Y}),\qquad \mathcal{X}, \mathcal{Y} \in \BPS_1.
+\end{equation}
+Under every renormalized BV canonical transformation, $d'_1 = T_0\,d_1\,T_0^{-1} + D$ on $\BPS_1$, where $D = \{z_1, -\}$ ($s z_1 = 0$) is a derivation of $\BPS_1$ ($D = 0$ when $\delta S = 0$). Consequently,
+\begin{equation}\label{eq:ren-bracket-inv}
+\langle T_0\mathcal{X},\, T_0\mathcal{Y}\rangle'_1 = T_0\langle\mathcal{X}, \mathcal{Y}\rangle_1:
+\end{equation}
+the one-loop bracket is invariant across every regularization, subtraction scheme, finite counterterm, coupling redefinition, and gauge, and $\Ttwist$ transports it directly to the holomorphic bracket on $\C^2$.
+\end{theorem}
+
+\begin{proof}
+For $s\mathcal{X} = 0$, the $\mathcal{O}(\hbar)$ part of $\hat{s}' T = T\hat{s}$ reads $s'_1 T_0\mathcal{X} = T_0 s_1\mathcal{X} - s'(T_1\mathcal{X})$, giving $[s'_1]T_0 = T_0[s_1]$ at $\delta S = 0$. Adding $\hbar z_1$ ($s z_1 = 0$) shifts $s_1$ by the $s$-chain derivation $\{z_1, -\}$ while $[s, \zeta]$ is $s$-exact on closed classes; since every derivation has vanishing Koszul bracket~\eqref{eq:ren-bracket} and multiplicative $T_0$ preserves products,~\eqref{eq:ren-bracket-inv} holds.
+\end{proof}
+
+At leading two-field loop orders $g^2$ and $g\Wb$, $d_1$ decomposes cleanly into single-letter spectator derivations plus the universal two-site bracket~\eqref{eq:ren-bracket}.
+
+\begin{lemma}[Identification of the Koszul bracket with the two-site kernel]\label{lem:ren-two-site}
+At orders $g^2$ and $g\Wb$, $d_1$ acts as a second-order differential operator on words of BPS letters:
+\begin{equation}\label{eq:ren-second-order}
+d_1(\mathcal{X}_1\cdots\mathcal{X}_m)
+= \sum_{\substack{i\in\{1,\dots,m\}\\\mathrm{single\ letters}}}\pm\,\mathcal{X}_1\cdots d_1(\mathcal{X}_i)\cdots\mathcal{X}_m
++ \sum_{\substack{1 \le i < j \le m\\\mathrm{letter\ pairs}}}\pm\,\langle\mathcal{X}_i, \mathcal{X}_j\rangle_1\,\mathcal{X}_1\cdots\widehat{\mathcal{X}_i}\cdots\widehat{\mathcal{X}_j}\cdots\mathcal{X}_m.
+\end{equation}
+On $\tr(\ee^{\theta_1\cdot\nabla}\mathcal{X}\,\ee^{\theta_2\cdot\nabla}\mathcal{Y})$, the first sum comprises spectator graphs (colour networks carrying an input--output Kronecker $\delta$), whereas $\langle\mathcal{X}, \mathcal{Y}\rangle_1$ equals the two-site kernel~\eqref{eq:all-16-general} of Theorem~\ref{thm:bmhv-general}.
+\end{lemma}
+
+\begin{proof}
+At one loop, the loop enters and exits $\mathcal{O}$ through at most two letters at orders $g^2, g\Wb$ (attaching a third letter via a tree costs an extra power of $g$); any unattached letter is a spectator whose colour index passes straight through via $\delta$, leaving the connected two-site graphs to form $\langle\mathcal{X}, \mathcal{Y}\rangle_1$.
+\end{proof}
+
+Figure~\ref{fig:ren-groupoid} summarizes the web of quantizations joined by Proposition~\ref{prop:ren-canonical}. Moreover, in minimal-subtraction BMHV dimensional regularization, explicit evaluation across all $26$ letter and gaugino families confirms that all one-site spectator graph terms cancel once the insertions and Lemma~\ref{lem:bmhv-representatives}(b) representatives are summed, leaving $d_1 = \langle -, -\rangle_1 + \{\delta S_{\mathrm{fin}}, -\}$: the finite symmetry-restoring counterterms of~\cite{BIMS2020} enter $d_1$ purely as a derivation.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  nd/.style={circle, draw=MidnightBlue!80!black, fill=white, inner sep=2.0pt, line width=0.8pt},
+  hnd/.style={circle, draw=PineGreen!85!black, fill=PineGreen!12, inner sep=2.2pt, line width=0.9pt},
+  ar/.style={-{Stealth[length=1.9mm,width=1.4mm]}, line width=0.65pt, draw=MidnightBlue!80!black},
+  har/.style={-{Stealth[length=1.9mm,width=1.4mm]}, line width=0.7pt, draw=PineGreen!85!black},
+  lab/.style={font=\scriptsize}]
+  \node[nd, label=left:{\scriptsize$(\mathrm{BMHV}_{\mathrm{Maj}}, \QLF)$}] (M) at (0, 1.10) {};
+  \node[nd, label=left:{\scriptsize$(\mathrm{BMHV}_{\mathrm{ster}}, \QLF)$}] (S) at (0, -1.10) {};
+  \node[nd, label={[yshift=3.5pt]above:{\scriptsize$(\mathrm{HK}, \QLF)$}}] (H) at (3.45, 0) {};
+  \node[nd, label={[yshift=3.5pt]above:{\scriptsize$(\mathrm{HK}, \Qstd)$}}] (Hs) at (6.55, 0) {};
+  \node[nd, label={[yshift=3.5pt]above:{\scriptsize$(\mathrm{HK}, \Qsplit)$}}] (Sp) at (9.65, 0) {};
+  \node[hnd, label=right:{\scriptsize$(\Ehol, \dbar^*)$}] (Ho) at (12.85, 0) {};
+  \draw[ar] (M) -- node[pos=0.44, above=1pt, sloped, lab] {$Z,\; D=\{z_1,-\}$} (H);
+  \draw[ar] (S) -- node[pos=0.44, below=1pt, sloped, lab] {$Z',\; D=\{z'_1,-\}$} (H);
+  \draw[ar] (H) -- node[above=0.5pt, lab] {$\sigma\in[0,1]$} node[below=1pt, lab] {$D=0$} (Hs);
+  \draw[ar] (Hs) -- node[above=0.5pt, lab] {$t\in[0,1]$} node[below=1pt, lab] {$D=0$} (Sp);
+  \draw[har] (Sp) -- node[above=0.5pt, lab] {$t'\in[0,1],\;\pi_\infty$} node[below=1pt, lab] {$D=0$} (Ho);
+\end{tikzpicture}
+\caption{Web of quantizations connected by renormalized BV canonical transformations (Proposition~\ref{prop:ren-canonical}): prescription changes from Majorana and sterile-partner BMHV to heat-kernel $\QLF$ shift $d_1$ by derivations $D = \{z_1, -\}$, whereas the $(\sigma, t, t')$ gauge/twist homotopies conjugate $d_1$ with $D = 0$, keeping the Koszul bracket $\langle\mathcal{X}, \mathcal{Y}\rangle_1$~\eqref{eq:ren-bracket} identical at every node (Theorem~\ref{thm:ren-bracket}).}
+\label{fig:ren-groupoid}
+\end{figure}
+
+Theorem~\ref{thm:ren-bracket} and Lemma~\ref{lem:ren-two-site} entail four direct physical consequences:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+  \item \emph{Scheme dependence reduces to single-letter and coupling renormalization:} Changing the regulator, subtraction scheme, or finite counterterms shifts $d_1$ by a derivation $\{z_1, -\}$ ($s z_1 = 0$) acting one letter at a time---precisely matching the marginal superpotential shifts $\Wb \mapsto \Wb + \hbar\Wb_1$ and infinitesimal flavour rotations classified in Theorem~\ref{thm:comparison}, while leaving zero scheme freedom in $\langle\mathcal{X}, \mathcal{Y}\rangle_1$.
+  \item \emph{Matched-coupling BPS lifting is universal:} Once couplings are matched so $z_1$ is $s$-exact, $\{z_1, -\} = [s, \{y, -\}]$ vanishes on $\BPS_1$, reducing $d_1$ via~\eqref{eq:ren-second-order} to the sum of pairwise brackets $\langle\mathcal{X}_i, \mathcal{X}_j\rangle_1$ and computing the two-loop page $\BPS_2 := H^\bullet(\BPS_1, d_1)$ by~\eqref{eq:all-16-general} in every scheme (including $\overline{\mathrm{MS}}$ dimensional regularization).
+  \item \emph{The Konishi anomaly is the universal bracket $\langle\bar{\phi}_I, \hat{\psi}_+{}^I\rangle_1$:} Contracting~\eqref{eq:all-16-general} on the $Q_+$-descendant $\bar{\phi}_I\hat{\psi}_+{}^I$ of the Konishi superfield $\bar{\Phi}_I(\ee^{-2gV})^I{}_J\Phi^J$ gives $\langle\bar{\phi}_I, \hat{\psi}_+{}^I\rangle_1$ as a fixed universal multiple of the Dynkin index $T(\cR)\,\bar{\lambda}_{\dot{a}}{}^C\bar{\lambda}^{\dot{a}C}$~\cite{Konishi}, even as its diagrammatic carrier moves across regulators ($\beta\gamma$--$BF$ triangle in $\Qsplit$, $\Delta_{\mathrm{SUSY}}$ in Majorana BMHV, and $\Delta_{\mathrm{BRST}}$ in sterile-partner BMHV).
+  \item \emph{Universal glueball relation:} Similarly,~\eqref{eq:glueball-q1} equals $\kappa^{AB}\langle\fhat{}_A, \fhat{}_B\rangle_1$ and is strictly scheme- and gauge-invariant.
+\end{enumerate}
+(While Theorem~\ref{thm:ren-bracket} is formulated on $s$-closed words in $\BPS_1$, Theorem~\ref{thm:bmhv-general} establishes the even stronger open-colour-index equality network by network between BMHV and the heat kernel, extended to all orders in $g$ on two-letter words by Proposition~\ref{prop:bmhv-covariant}.)

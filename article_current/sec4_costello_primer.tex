@@ -1,0 +1,131 @@
+\section{Costello's Proper-Time BV Formalism and Finite-Scale Renormalization}\label{sec:costello-primer}\label{subsec:costello-primer}
+
+Sections~\ref{sec:ward-bv-primer}--\ref{sec:dr-oneloop} determined the complete one-loop composite-operator supercharge directly in Feynman-gauge BMHV dimensional regularization, while also exposing why direct covariant dimensional regularization rapidly grows intricate once sterile partners, $\gamma_5$ evanescent defects, and multi-loop subdivergences enter (Appendix~\ref{app:dr-higherloop}). To bypass regulator-induced Fierz and $\gamma_5$ breakings at all loop orders, we now introduce Costello's proper-time (heat-kernel) Batalin--Vilkovisky formalism~\cite{Costello,CG2}---in which four-dimensional holomorphic twists~\cite{CostelloNotes,Williams,SW,ESW,BGKWY,BGKWWY,GKW,BK,LLC} admit direct homological gauge-fixing reductions. Costello's framework unifies \textbf{ultraviolet regularization}, \textbf{Wilsonian renormalization-group (RG) flow}, and \textbf{gauge fixing} by realizing the \emph{propagator itself as a chain-homotopy contraction} of the free BV differential. \emph{Reader's note:} This section is written for readers new to Costello's BV formalism and builds from familiar QFT propagators and Ward identities rather than following the axiomatic sequence of the original definitions in~\cite{Costello,CG2}; readers already familiar with Costello's framework may skip directly to Section~\ref{sec:action-gauges}.
+
+\subsection{Schwinger proper-time regularization, Lagrangian slices, and gauge-fixing operator \texorpdfstring{$\QGF$}{Q\^GF}}\label{subsec:costello-qgf}
+
+\paragraph{1. Schwinger proper-time (heat-kernel) regularization.}
+On flat $\RR^4$ ($-\nabla^2 := -\delta^{\mu\nu}\partial_\mu\partial_\nu$ with momentum eigenvalue $p^2 \ge 0$, Boltzmann weight $\ee^{-S/\hbar}$), Costello represents the ordinary massless scalar propagator $\frac{1}{p^2} = \int_0^\infty\ee^{-t p^2}\,\dd t$ via Schwinger proper time $t \in (0,\infty)$ and regulates it by truncating $t$ to $[\eps, L]$ ($0 < \eps < L < \infty$):
+\begin{equation}\label{eq:schwinger-scalar-prop}
+\mathcal{D}_{\eps,L}(p) := \int_\eps^L \ee^{-t p^2}\,\dd t = \frac{\ee^{-\eps p^2} - \ee^{-L p^2}}{p^2} \;\xrightarrow[\eps\to 0^+,\;L\to\infty]{}\; \frac{1}{p^2}.
+\end{equation}
+\emph{Comment (Schwinger proper time in introductory QFT and $x \to 0, 1$ infrared corners):} Every student of quantum field theory already encounters Schwinger proper time in disguise when introducing Feynman parameters. Writing a two-propagator one-loop bubble such as~\eqref{eq:bmhv-vv-four} as $\frac{1}{k^2(k+p)^2} = \int_0^\infty\dd t_1\int_0^\infty\dd t_2\,\ee^{-t_1 k^2 - t_2(k+p)^2}$, completing the square in $k$, and changing variables to total proper time $T := t_1 + t_2 \in (0,\infty)$ and $x := \frac{t_1}{t_1+t_2} \in [0,1]$ ($t_1 = xT$, $t_2 = (1-x)T$) produces $\int_0^1\dd x\int_0^\infty T\,\dd T\,(4\pi T)^{-d/2}\ee^{-T\Delta_x}$ ($\Delta_x = x(1-x)p^2$): the familiar Feynman parameter $x$ is literally a \textbf{normalized Schwinger proper time} measuring the fraction of total proper time spent on the first internal line. At $T \to 0^+$ both $t_1, t_2 \to 0^+$ shrink together, capturing the ultraviolet ($k \to \infty$) divergence cut off by $t_i \ge \eps$. Conversely, as $x \to 1$ ($t_1 \gg t_2$) or $x \to 0$ ($t_2 \gg t_1$), the off-shell damping factor $x(1-x)p^2 \to 0$ switches off because one internal line propagates for an arbitrarily long proper time $t_i \to \infty$ (going soft or on shell at $k \to 0$ in momentum space), exposing the $T \to \infty$ infrared tail whenever singular numerators or massless on-shell kinematics occur---precisely what the upper proper-time bound $t_i \le L < \infty$ regulates smoothly.
+
+\paragraph{2. Free BV differential $\QBV$, Lagrangian submanifolds, and gauge-fixing operator $\QGF$.}
+Let $\sE$ be the graded space of fields and antifields $\Phi = (\varphi^\Lambda, \varphi^\ddagger_\Lambda)$ with odd $(-1)$-shifted pairing $\omega_{\mathrm{BV}}$ inducing $\{F, G\}$~\eqref{eq:primer-bv-ops}. Splitting $S = \SfreeBV + S_{\mathrm{int}}$, the linear BV differential $\QBV := \{\SfreeBV, -\}$ ($\QBV^2 = 0$, degree $+1$) encodes free gauge symmetries and free equations of motion: for a free real scalar $(\phi, \phi^\ddagger)$ with $\SfreeBV = \frac{1}{2}\int\dd^4x\,\phi(-\nabla^2)\phi$, $\QBV\phi = 0$ and $\QBV\phi^\ddagger = -(-\nabla^2)\phi$, so $H^0(\sE, \QBV) = \ker(-\nabla^2)$---precisely the free on-shell condition $(-\nabla^2)\phi = 0$, i.e.\ the space of classical solutions of $\phi$ (modulo linearized gauge transformations in gauge theories).
+
+Because $\QBV^2 = 0$, $\QBV$ is non-invertible prior to gauge fixing. Physically, gauge fixing restricts the path integral to a half-dimensional \textbf{Lagrangian submanifold} $\mathcal{L} \subset \sE$ ($\omega_{\mathrm{BV}}|_{\mathcal{L}} = 0$), often written via a gauge fermion $\Psi(\varphi)$ as $\varphi^\ddagger_\Lambda = \delta_l\Psi/\delta\varphi^\Lambda$ or---after shifting $\varphi^\ddagger_\Lambda \mapsto \varphi^\ddagger_\Lambda + \delta_l\Psi/\delta\varphi^\Lambda$ inside $S$---as $\mathcal{L}_{\mathrm{ord}} = \{\varphi^\ddagger_\Lambda = 0\}$. Costello encodes $\mathcal{L}$ algebraically via a degree-$(-1)$ differential operator $\QGF : \sE \to \sE$ obeying
+\begin{equation}\label{eq:costello-qgf-axioms}
+(\QGF)^2 = 0,\qquad
+\{\QGF z_1, z_2\} + (-1)^{|z_1|}\{z_1, \QGF z_2\} = 0,\qquad
+[\QBV, \QGF] := \QBV\QGF + \QGF\QBV = H,
+\end{equation}
+where $H : \sE \to \sE$ is a generalized Laplacian with positive-definite principal symbol on $\RR^4$; in most massless flat-space theories (including all gauges below), $H = (-\nabla^2)\,\mathbf{1}_{\sE}$. Both $\QBV$ and $\QGF$ preserve the BV antibracket as odd derivations~\cite[Ch.~5]{Costello}, ensuring graded symmetry of $P$ and isotropy of $\mathcal{L} := \im(\QGF)$ ($\omega_{\mathrm{BV}}(\QGF u, \QGF v) = \mp\omega_{\mathrm{BV}}(u, (\QGF)^2 v) = 0$, maximally isotropic on nonzero modes $\sE_{\neq 0} = \im\QBV \oplus \im\QGF$). After shifting $\varphi^\ddagger_\Lambda \mapsto \varphi^\ddagger_\Lambda + \delta_l\Psi^{(2)}/\delta\varphi^\Lambda$, the ordinary-field quadratic action $\frac{1}{2}\int\varphi^\Sigma(H_\Psi)_{\Sigma\Lambda}\varphi^\Lambda$ has positive kinetic Hessian $H_\Psi$ with $\QBV\varphi^\ddagger_\Lambda = -(H_\Psi\varphi)_\Lambda + \cdots$, and requiring $\QGF\varphi^\ddagger_\Lambda = 0$ with $[\QBV, \QGF] = (-\nabla^2)\,\mathbf{1}_{\sE}$ \textbf{uniquely fixes $\QGF$ as the local differential cofactor of $H_\Psi$}:
+\begin{equation}\label{eq:qgf-from-psi}
+\QGF\varphi^\Lambda = -(-\nabla^2)\,\big(H_\Psi^{-1}\big)^{\Lambda\Sigma}\varphi^\ddagger_\Sigma,\qquad
+\QGF\varphi^\ddagger_\Lambda = 0.
+\end{equation}
+
+\begin{summaryblock}{Example Block A: Physical Feynman-Gauge $\QGF$ in $4\mathrm{D}$ $\mathcal{N}=1$ SYM}
+In $\mathcal{N}=1$ SYM with Lorenz--Feynman gauge fermion $\Psi_{\mathrm{LF}} = \int_{\RR^4}\dd^4x\,\ghc'_A(\partial^\mu V_\mu{}^A - \frac{1}{2}\kappa^{AB}B'_B)$, $H_{\Psi_{\mathrm{LF}}}$ equals $\kappa_{AB}(-\nabla^2)\delta^{\mu\nu}$ on $V_\mu{}^A$, the Weyl operators $-\ii\kappa_{AB}(\bar{\sigma}^\mu)^{\dot{a}b}\partial_\mu$ on $(\lambda_b{}^B, \bar{\lambda}_{\dot{a}}{}^A)$, $(-\nabla^2)$ on $(\ghc'_A, \ghc^A)$, and $-\kappa_{AB}$ on $D^A$. Formula~\eqref{eq:qgf-from-psi} defines the Lorenz--Feynman gauge-fixing operator $\QLF$ via $\QLF\varphi^\ddagger_\Lambda := 0$ and
+\begin{equation}\label{eq:primer-qlf-sym}
+\begin{aligned}
+\QLF V_\mu{}^A &= -\kappa^{AB}\delta_{\mu\nu}V^{\nu\ddagger}{}_B + \partial_\mu B'^{\ddagger A}, &\qquad
+\QLF D^A &= \kappa^{AB}(-\nabla^2)D^\ddagger_B,\\
+\QLF B'_A &= -\partial_\mu V^{\mu\ddagger}{}_A, &\qquad
+\QLF\ghc^A &= \ghc'^{\ddagger A},\qquad
+\QLF\ghc'_A = -\ghc^\ddagger_A,\\
+\QLF\lambda_a{}^A &= \ii\kappa^{AB}(\sigma^\mu)_{a\dot{b}}\partial_\mu\bar{\lambda}^{\ddagger\dot{b}}{}_B, &\qquad
+\QLF\bar{\lambda}_{\dot{a}}{}^A &= \ii\kappa^{AB}(\sigma^\mu)_{b\dot{a}}\partial_\mu\lambda^{\ddagger b}{}_B,
+\end{aligned}
+\end{equation}
+obeying $(\QLF)^2 = 0$ and $[\QBV, \QLF] = (-\nabla^2)\,\mathbf{1}_{\sE}$ across all fields and antifields.
+\end{summaryblock}
+
+\subsection{Homotopy contraction, Polchinski RG at finite \texorpdfstring{$L$}{L}, and the scale-\texorpdfstring{$L$}{L} QME}\label{subsec:costello-rg-qme}
+
+\paragraph{3. Propagator $P$ as homotopy inverse of $\QBV$, where finite $L$ comes from, and $(\QBV - \hbar\Delta_L)\ee^{\hbar\dP{P}}$.}
+Since $\QBV\varphi^\ddagger_\Lambda = -(H_\Psi\varphi)_\Lambda + \cdots$ packages the kinetic operator, a propagator $P$ plays the role of an inverse $\QBV^{-1}$ along the gauge slice $\mathcal{L} = \im\QGF$. Because $\QBV^2 = 0$ has nontrivial cohomology $H^\bullet(\sE, \QBV)$, $\QBV$ admits a \textbf{chain-homotopy inverse} $h := \QGF H^{-1}\Pi_{H>0} = \int_0^\infty\QGF\ee^{-t H}\Pi_{H>0}\,\dd t$ turning $[\QBV, \QGF] = H$ into the \textbf{strong deformation retraction (homotopy contraction)}
+\begin{equation}\label{eq:primer-sdr-homotopy}
+\QBV h + h\QBV = \id_{\sE} - \iota_{\mathrm{coh}}\pi_{\mathrm{coh}},
+\end{equation}
+which decomposes $\sE = \im\QBV \oplus H^\bullet(\sE,\QBV) \oplus \im\QGF$ with harmonic projection $\iota_{\mathrm{coh}}\pi_{\mathrm{coh}}$ onto classical on-shell states modulo gauge transformations (Figure~\ref{fig:bv-contraction}(a)). Consequently, the formal BV path integral over $\mathcal{L} = \im\QGF$ (with formal uncutoff propagator $P := (h\otimes\id)\Omega_{\mathrm{BV}}$),
+\begin{equation}\label{eq:primer-path-integral-contraction}
+\int_{\mathcal{L}\subset\sE}\mathcal{D}\Phi_{\mathcal{L}}\;\ee^{-(\SfreeBV(\Phi) + S_{\mathrm{int}}(\Phi))/\hbar}\,\mathcal{O}(\Phi)
+\;\stackrel{\mathrm{formal}}{=}\;
+\pi_{\mathrm{coh}}\!\Big(\ee^{\hbar\dP{P}}\big(\ee^{-S_{\mathrm{int}}(\Phi)/\hbar}\mathcal{O}(\Phi)\big)\Big),
+\end{equation}
+has the direct physical interpretation of \textbf{homotopically contracting the full off-shell field--antifield algebra onto the cohomology $H^\bullet(\QBV)$ of physical observables}: BRST-closed operators modulo BRST-exact gauge artefacts and modulo Euler--Lagrange equations of motion (Figure~\ref{fig:bv-contraction}(b)).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{fig_bv_contraction.pdf}
+\caption{Homological meaning of BV gauge fixing and path integration: (a) $\QGF$ selects the fluctuating slice $\mathcal{L} = \im\QGF$ so $h = \QGF H^{-1}$ contracts $\im\QBV$ (BRST-exact artefacts and equations of motion) via $\QBV h + h\QBV = \id - \iota_{\mathrm{coh}}\pi_{\mathrm{coh}}$~\eqref{eq:primer-sdr-homotopy}; (b) the Gaussian path integral $\ee^{\hbar\dP{P}}$~\eqref{eq:primer-path-integral-contraction} contracts internal $\mathcal{L}$-fluctuations along $P \leftrightarrow \QBV^{-1}$ onto physical cohomology $H^\bullet(\QBV)$.}
+\label{fig:bv-contraction}
+\end{figure}
+
+Pairing $\ee^{-t H} : \sE \to \sE$ with $\Omega_{\mathrm{BV}} = \omega_{\mathrm{BV}}^{-1}$ defines the smooth heat kernel $K_t(x,y) := (\ee^{-t H_x}\Omega_{\mathrm{BV}})(x,y)$ and the regulated Schwinger propagator
+\begin{equation}\label{eq:primer-P-def}
+P(\eps, L)(x, y) := \int_\eps^L \dd t\,\big(\QGF_x \ee^{-t H_x}\Omega_{\mathrm{BV}}\big)(x, y),
+\end{equation}
+acting on field/antifield pairs via $\dP{P(\eps,L)}(z_1 z_2) = +\{z_1, P(\eps,L)z_2\}$.
+
+\begin{summaryblock}{Example Block B: Reading Off $\mathcal{N}=1$ SYM Propagators from $P(\eps,L) = \int_\eps^L \QGF\ee^{-t H}\Omega_{\mathrm{BV}}\,\dd t$}
+For right-to-left momentum $k_\mu$ ($\langle\varphi_1(-k)\,\varphi_2(k)\rangle_{\eps,L}$, with $\mathcal{D}_{\eps,L}(k) = \frac{\ee^{-\eps k^2}-\ee^{-L k^2}}{k^2}$), substituting~\eqref{eq:primer-qlf-sym} into~\eqref{eq:primer-P-def} produces every propagator directly from matrix blocks of $\QGF$:
+\begin{equation}\label{eq:primer-sym-props}
+\begin{aligned}
+\big\langle V_\mu{}^A(-k)\,V_\nu{}^B(k)\big\rangle_{\eps,L} &= \kappa^{AB}\delta_{\mu\nu}\,\frac{\ee^{-\eps k^2} - \ee^{-L k^2}}{k^2},\\
+\big\langle \lambda_a{}^A(-k)\,\bar{\lambda}_{\dot{b}}{}^B(k)\big\rangle_{\eps,L} &= \kappa^{AB}(\sigma^\mu)_{a\dot{b}}k_\mu\,\frac{\ee^{-\eps k^2} - \ee^{-L k^2}}{k^2},\\
+\big\langle \ghc^A(-k)\,\ghc'_B(k)\big\rangle_{\eps,L} &= \delta^A{}_B\,\frac{\ee^{-\eps k^2} - \ee^{-L k^2}}{k^2} = -\big\langle \ghc'_B(-k)\,\ghc^A(k)\big\rangle_{\eps,L},\\
+\big\langle D^A(-k)\,D^B(k)\big\rangle_{\eps,L} &= \big(-\kappa^{AC}k^2\big)\,\frac{\ee^{-\eps k^2} - \ee^{-L k^2}}{k^2}\,\delta_C{}^B = -\kappa^{AB}\big(\ee^{-\eps k^2} - \ee^{-L k^2}\big),
+\end{aligned}
+\end{equation}
+where $k^2$ from $(-\nabla^2)$ cancels $1/k^2$ on $\langle DD\rangle_{\eps,L}$ to yield a pole-free Gaussian contact kernel approaching $-\kappa^{AB}\delta^{(4)}(x-y)$ as $\eps \to 0^+, L \to \infty$.
+\end{summaryblock}
+
+Writing $\dP{P(\eps,L)}$ for the second-order functional differential operator contracting pairs via $P(\eps,L)$, \textbf{all connected Feynman graphs with arbitrary uncontracted external field and antifield legs} arise simultaneously by acting with $\ee^{\hbar\dP{P(\eps,L)}}$ on $\ee^{-S_{\mathrm{int}}^B(\eps)/\hbar}$ ($S_{\mathrm{int}}^B(\eps) := S_{\mathrm{int}} + S_{\mathrm{int}}^{\mathrm{CT}}(\eps)$; Figure~\ref{fig:primer-wick-graphs}(a)--(c)):
+\begin{equation}\label{eq:primer-wick-exp}
+S_{\mathrm{int}}[\eps,L](\Phi) := -\hbar\log\!\Big(\ee^{\hbar\dP{P(\eps,L)}}\ee^{-S_{\mathrm{int}}^B(\eps)(\Phi)/\hbar}\Big) = -\sum_{\substack{\Gamma\text{ connected}\\\ell = E - V + 1}}\frac{\hbar^\ell}{|\mathrm{Aut}(\Gamma)|}\,w_\Gamma\big(P(\eps,L), -S_{\mathrm{int}}^B(\eps)\big)(\Phi).
+\end{equation}
+
+At this point a natural physical question arises: \emph{where does the finite scale $L$ come from, given that standard perturbative QFT integrates proper time straight to $L = \infty$?} On $[\eps, L]$, the truncated homotopy $h_{\eps,L} := \int_\eps^L\QGF\ee^{-t H}\,\dd t$ satisfies $\QBV h_{\eps,L} + h_{\eps,L}\QBV = \ee^{-\eps H} - \ee^{-L H}$: rather than jumping directly to the singular $L \to \infty$ projection onto $H^\bullet(\QBV)$ (where massless loops develop $p \to 0$ infrared divergences and nonlocal $1/p^2$ effective vertices), stopping at finite $L$ integrates out \textbf{solely short-time modes $t \in [\eps, L]$} ($p^2 \gtrsim 1/L$) into a smooth \textbf{Wilsonian effective interaction $S_{\mathrm{int}}[\eps,L]$} for the remaining coarse-grained fields at wavelength $\sqrt{L}$ ($t > L$; Figure~\ref{fig:rg-flow-L}(a)). Sliding $L$ integrates out the next infinitesimal shell $[L, L+\dd L]$ via the single-scale propagator slice $\dot{P}_L := \frac{\partial P(\eps,L)}{\partial L} = \QGF K_L$, yielding \textbf{Polchinski's exact Wilsonian RG differential equation}
+\begin{equation}\label{eq:primer-polchinski-rg}
+\frac{\partial}{\partial L}\ee^{-S_{\mathrm{int}}[\eps,L]/\hbar} = \hbar\,\dP{\dot{P}_L}\ee^{-S_{\mathrm{int}}[\eps,L]/\hbar}
+\iff
+\frac{\partial S_{\mathrm{int}}[\eps,L]}{\partial L}
+= -\frac{1}{2}\dP{\dot{P}_L}^{\mathrm{tree}}\!\big(S_{\mathrm{int}}[\eps,L],\, S_{\mathrm{int}}[\eps,L]\big) + \hbar\,\dP{\dot{P}_L}S_{\mathrm{int}}[\eps,L],
+\end{equation}
+which sews two $S_{\mathrm{int}}[\eps,L]$ vertices across a single $\dot{P}_L$ bridge at tree level (Figure~\ref{fig:rg-flow-L}(b)) and closes one $\dot{P}_L$ loop on a single $S_{\mathrm{int}}[\eps,L]$ vertex at order $\hbar$ (Figure~\ref{fig:rg-flow-L}(c)).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{fig_rg_flow_L.pdf}
+\caption{Physical origin of the Wilsonian proper-time scale $L$ and differential RG flow~\eqref{eq:primer-polchinski-rg}: (a) $L$ separates short-time modes $t \in [\eps, L]$ already integrated into $S_{\mathrm{int}}[\eps,L]$ from unintegrated long-wavelength modes $t > L$, with shell derivative $\dot{P}_L = \frac{\partial P(\eps,L)}{\partial L} = \QGF K_L$; (b) tree-level RG sewing $-\frac{1}{2}\dP{\dot{P}_L}^{\mathrm{tree}}(S_L, S_L)$ joining two effective vertices across $\dot{P}_L$; and (c) one-loop RG self-sewing $+\hbar\dP{\dot{P}_L}S_L$ closing a single $\dot{P}_L$ loop.}
+\label{fig:rg-flow-L}
+\end{figure}
+
+To see how Ward identities evolve from the UV cutoff $\eps$ to scale $L$, first replace the singular coincidence delta $\delta^{(4)}(x-y)$ in~\eqref{eq:primer-bv-ops} at any proper time $\tau > 0$ ($\tau = \eps$ or $\tau = L$) by the smooth Gaussian kernel $K_\tau(x,y) = (4\pi\tau)^{-2}\ee^{-|x-y|^2/(4\tau)}\Omega_{\mathrm{BV}}$. This defines the UV-finite odd \textbf{scale-$\tau$ BV Laplacian} $\Delta_\tau$ ($\Delta_\tau^2 = 0$, $[\QBV, \Delta_\tau] = 0$) and \textbf{scale-$\tau$ antibracket} $\{F, G\}_\tau := (-1)^{|F|}(\Delta_\tau(FG) - (\Delta_\tau F)G - (-1)^{|F|}F(\Delta_\tau G))$, obeying $(\QBV - \hbar\Delta_\tau)\ee^{-F/\hbar} = -\frac{1}{\hbar}(\QBV F + \frac{1}{2}\{F, F\}_\tau - \hbar\Delta_\tau F)\ee^{-F/\hbar}$. Differentiating~\eqref{eq:primer-P-def} with $\QBV$ turns $[\QBV, \QGF]\ee^{-t H} = H\ee^{-t H} = -\frac{\dd}{\dd t}\ee^{-t H}$ into the proper-time boundary commutator $[\QBV, \dP{P(\eps,L)}] = -(\Delta_\eps - \Delta_L)$, which exponentiates to the \textbf{BV--RG intertwining identity}
+\begin{equation}\label{eq:primer-qme-intertwine}
+\begin{aligned}
+&\big(\QBV - \hbar\Delta_L\big)\,\ee^{\hbar\dP{P(\eps,L)}} = \ee^{\hbar\dP{P(\eps,L)}}\,\big(\QBV - \hbar\Delta_\eps\big),\\[3pt]
+&\Big(\QBV S_{\mathrm{int}}[\eps,L] + \tfrac{1}{2}\big\{S_{\mathrm{int}}[\eps,L], S_{\mathrm{int}}[\eps,L]\big\}_L - \hbar\Delta_L S_{\mathrm{int}}[\eps,L]\Big)\ee^{-S_{\mathrm{int}}[\eps,L]/\hbar}\\
+&\qquad = \ee^{\hbar\dP{P(\eps,L)}}\!\left[\Big(\QBV S_{\mathrm{int}}^B(\eps) + \tfrac{1}{2}\big\{S_{\mathrm{int}}^B(\eps), S_{\mathrm{int}}^B(\eps)\big\}_\eps - \hbar\Delta_\eps S_{\mathrm{int}}^B(\eps)\Big)\ee^{-S_{\mathrm{int}}^B(\eps)/\hbar}\right].
+\end{aligned}
+\end{equation}
+Physically and diagrammatically (Figure~\ref{fig:primer-wick-graphs}(d)--(f)), acting with $\QBV$ on any graph of $S_{\mathrm{int}}[\eps,L]$ replaces one internal propagator $P(\eps,L)$ at a time by the boundary difference $K_\eps - K_L$ (panel~(d)). Every scale-$L$ cut $-K_L$ either severs a bridge into two $S_{\mathrm{int}}[\eps,L]$ subgraphs joined by $K_L$ or opens a loop into a $K_L$ chord, canceling identically against $+\frac{1}{2}\{S_{\mathrm{int}}[\eps,L], S_{\mathrm{int}}[\eps,L]\}_L - \hbar\Delta_L S_{\mathrm{int}}[\eps,L]$ on the left-hand side of~\eqref{eq:primer-qme-intertwine} (panel~(e)). What survives is purely the short-distance $K_\eps$ boundary on the right-hand side: normal $P(\eps,L)$ graphs dressing a single UV defect vertex $\QBV S_{\mathrm{int}}^B(\eps) + \frac{1}{2}\{S_{\mathrm{int}}^B(\eps), S_{\mathrm{int}}^B(\eps)\}_\eps - \hbar\Delta_\eps S_{\mathrm{int}}^B(\eps)$ at distance $\sqrt{\eps}$ (panel~(f)), which shrinks as $\eps \to 0^+$ to a local counterterm or anomaly independent of $L$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{fig_wick_cut.pdf}
+\caption{Wick expansion~\eqref{eq:primer-wick-exp} and graphical mechanism of the UV-to-scale-$L$ QME identity~\eqref{eq:primer-qme-intertwine}: (a)--(c) connected graphs of $S_{\mathrm{int}}[\eps,L]$ with external fields $\varphi$ and antifields $\varphi^\ddagger$; (d) $\QBV$ cutting an internal propagator $P(\eps,L) \mapsto K_\eps - K_L$; (e) cancellation of $-K_L$ bridge and loop cuts against $+\frac{1}{2}\{S_L, S_L\}_L - \hbar\Delta_L S_L$; and (f) surviving short-distance UV defect $\QBV S^B + \frac{1}{2}\{S^B, S^B\}_\eps - \hbar\Delta_\eps S^B$ dressed by $P(\eps,L)$.}
+\label{fig:primer-wick-graphs}
+\end{figure}
+
+\paragraph{4. Summary of the four roles of finite $L < \infty$ in the remainder of the paper.}
+Keeping $t \le L < \infty$ in~\eqref{eq:schwinger-scalar-prop} thus serves four roles simultaneously across Sections~\ref{sec:action-gauges}--\ref{sec:supercharge}:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item \textbf{Smooth infrared behavior at $p = 0$:} Since $\lim_{p\to 0}\frac{\ee^{-\eps p^2}-\ee^{-L p^2}}{p^2} = L - \eps < \infty$, every graph $w_\Gamma(P(\eps,L), -S_{\mathrm{int}}^B(\eps))$ converges in the infrared, cleanly separating UV counterterms ($\eps \to 0^+$) from long-distance physics.
+  \item \textbf{Finite-step RG semigroup and $L$-independent UV counterterms:} Integrating~\eqref{eq:primer-polchinski-rg} across $[L, L']$ ($P(\eps,L') = P(\eps,L) + P(L,L')$) evolves $S_{\mathrm{int}}[L] \mapsto S_{\mathrm{int}}[L'] = -\hbar\log(\ee^{\hbar\dP{P(L,L')}}\ee^{-S_{\mathrm{int}}[L]/\hbar})$ via the UV- and IR-smooth kernel $P(L,L')$, keeping $S_{\mathrm{int}}^{\mathrm{CT}}(\eps)$ independent of $L$.
+  \item \textbf{UV-finite scale-$L$ Quantum Master Equation:} Once $S_{\mathrm{int}}^{\mathrm{CT}}(\eps)$ cancels the $\eps \to 0^+$ right-hand side of~\eqref{eq:primer-qme-intertwine}, $S_{\mathrm{int}}[L] := \lim_{\eps\to 0^+}S_{\mathrm{int}}[\eps,L]$ satisfies $\QBV S_{\mathrm{int}}[L] + \frac{1}{2}\{S_{\mathrm{int}}[L], S_{\mathrm{int}}[L]\}_L - \hbar\Delta_L S_{\mathrm{int}}[L] = 0$ at every $L > 0$ without $\delta^{(4)}(0)$ singularities.
+  \item \textbf{Selective $L \to \infty$ Gaussian integration of contact modes:} Non-propagating auxiliary or $Q_-$-exact field pairs whose $1/k^2$ poles cancel against $(-\nabla^2)$---just like $\langle D^A(-k)\,D^B(k)\rangle_{\eps,L} = -\kappa^{AB}(\ee^{-\eps k^2}-\ee^{-L k^2})$ in~\eqref{eq:primer-sym-props}---carry smooth Gaussian kernels and integrate all the way to $L = \infty$ without infrared singularities while massless physical fields remain regulated at finite $L < \infty$.
+\end{enumerate}

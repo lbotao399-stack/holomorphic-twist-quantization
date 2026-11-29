@@ -1,0 +1,116 @@
+\section{Physical Perturbative Quantization, All-Order Equivalence, and Coupling Matching}\label{sec:existence}
+
+We first establish that the physical four-dimensional gauge theory admits an all-order perturbative quantization obeying the full super-Poincar\'e Ward identities and that specializing its rigid ghosts produces a valid fixed-$Q_-$ quantization, before proving weak homotopy equivalence of $\Ttwist$ and marginal coupling matching.
+
+\subsection{Extended-BRST physical quantization and rigid-ghost restriction}\label{subsec:physical-existence-full}
+
+Let $\mathbb{A}_{\mathrm{sp}}$ be the polynomial algebra in the constant $\mathrm{gh}=+1$ rigid $\mathcal{N}=1$ super-Poincar\'e ghosts: commuting spinors $(\xi^a, \bar{\xi}^{\dot{a}})$ ($\Delta_{\mathrm{can}} = -\frac{1}{2}$) and anticommuting translation/Lorentz ghosts $(a^\mu, \omega^{\mu\nu})$ ($\Delta_{\mathrm{can}} = -1, 0$). With $(\sigma^{\mu\nu})_a{}^b, (\bar{\sigma}^{\mu\nu})^{\dot{a}}{}_{\dot{b}}$ of~\eqref{eq:clifford-plus}, the Chevalley--Eilenberg differential $\dd_{\mathbb{A}}$ ($\dd_{\mathbb{A}}^2 = 0$)~\cite{MPW,Brandt} acts by
+\begin{equation}\label{eq:dA-explicit}
+\begin{aligned}
+\dd_{\mathbb{A}}\omega^{\mu\nu} &= -\omega^\mu{}_\rho\,\omega^{\rho\nu},&\qquad
+\dd_{\mathbb{A}} a^\mu &= -\omega^\mu{}_\nu\,a^\nu + 2\ii\,\xi^a(\sigma^\mu)_{a\dot{b}}\,\bar{\xi}^{\dot{b}},\\
+\dd_{\mathbb{A}}\xi^a &= -\tfrac{1}{2}\omega_{\mu\nu}\,\xi^b(\sigma^{\mu\nu})_b{}^a,&\qquad
+\dd_{\mathbb{A}}\bar{\xi}^{\dot{a}} &= +\tfrac{1}{2}\omega_{\mu\nu}\,(\bar{\sigma}^{\mu\nu})^{\dot{a}}{}_{\dot{b}}\,\bar{\xi}^{\dot{b}}.
+\end{aligned}
+\end{equation}
+Extending $S(\xi)$ to $S_{\mathrm{ext}} = \SfreeBV + S_{\mathrm{int,ext}}$ by coupling $(a^\mu + \omega^\mu{}_\nu x^\nu)\partial_\mu + \frac{1}{2}\omega_{\mu\nu}\Sigma^{\mu\nu}$ and $\bar{\xi}^{\dot{a}}\bar{Q}_{\dot{a}}$ linearly to antifields plus $\int\dd^4x\,(2\ii\,\xi^a(\sigma^\rho)_{a\dot{b}}\bar{\xi}^{\dot{b}} V_\rho{}^A)\ghc^\ddagger_A$ solves $(\QBV + \dd_{\mathbb{A}})S_{\mathrm{int,ext}} + \frac{1}{2}\{S_{\mathrm{int,ext}}, S_{\mathrm{int,ext}}\} = 0$, so $s_{\mathrm{ext}} := \QBV + \dd_{\mathbb{A}} + \{S_{\mathrm{int,ext}}, -\}$ obeys $s_{\mathrm{ext}}^2 = 0$ off shell. Constant ghosts carry no Wick propagators; in $\QLF$, canonical dimensions (Appendix~\ref{app:conventions}) bound the superficial divergence degree of any connected graph $\Gamma$ by
+\begin{equation}\label{eq:physical-power-counting}
+4 - \sum_{\substack{\ell \in \mathrm{Ext}(\Gamma)\\\mathrm{external\ factors}}}\Delta_{\mathrm{can}}(\ell) + \sum_{\substack{v \in V(\Gamma)\\\mathrm{graph\ vertices}}}\big(\Delta_{\mathrm{can}}(\mathcal{L}_v) - 4\big) \;\le\; 4 - \sum_{\substack{\ell \in \mathrm{Ext}(\Gamma)\\\mathrm{external\ factors}}}\Delta_{\mathrm{can}}(\ell),
+\end{equation}
+keeping the dimension-$\le 4$ counterterm space at fixed ghost number finite dimensional.
+
+\begin{theorem}[Existence with full $\mathcal{N}=1$ super-Poincar\'e symmetry]\label{thm:physical-existence-full}
+For compact semisimple $\fg$, finite-dimensional $\cR$, and $W \in (\Sym^{\le 3}\cR^*)^\fg$, $\Wb \in (\Sym^{\le 3}\cR)^\fg$ on flat $\RR^4$, assume the summed cubic gauge-anomaly trace vanishes:
+\begin{equation}\label{eq:sum-anomaly}
+\kappa^{\cR}_{(ABC)} := \frac{1}{2}\tr_{\cR}\!\big(T_A\{T_B, T_C\}\big) = \sum_{\substack{s \in \{1,\dots,M\}\\\mathrm{matter\ multiplets}}} \frac{1}{2}\tr_{\cR_s}\!\Big(T^{(s)}_A\{T^{(s)}_B, T^{(s)}_C\}\Big) = 0.
+\end{equation}
+Then there exists an all-order formal perturbative renormalization polynomial in $\mathbb{A}_{\mathrm{sp}}$ solving the extended QME
+\begin{equation}\label{eq:sum-full-qme}
+(\QBV + \dd_{\mathbb{A}})S_{\mathrm{int}}[L] + \tfrac{1}{2}\{S_{\mathrm{int}}[L], S_{\mathrm{int}}[L]\}_L - \hbar\Delta_L S_{\mathrm{int}}[L] = 0\qquad\forall\,L > 0,
+\end{equation}
+with local dimension-$\le 4$ counterterms and stable couplings modulo field/antifield renormalizations.
+\end{theorem}
+
+\begin{proof}
+Subtract UV poles coefficientwise in $\mathbb{A}_{\mathrm{sp}}$ via Input~\ref{inp:costello}(1). If~\eqref{eq:sum-full-qme} holds through $\hbar^n$, the defect $\mathcal{E}[L] = \hbar^{n+1}O_{n+1}[L] + \mathcal{O}(\hbar^{n+2})$ obeys $(\QBV + \dd_{\mathbb{A}} + \{S_{\mathrm{int}}[L], -\}_L - \hbar\Delta_L)\mathcal{E}[L] \equiv 0$, whose $\hbar^{n+1}$ coefficient as $L \to 0^+$ yields $s_{\mathrm{ext}}O_{n+1} = 0$ ($\mathrm{gh}=1, \Delta_{\mathrm{can}}\le 4$). By Brandt's cohomology theorem~\cite[\S7, \S9(a), \S10]{Brandt}, $O_{n+1} = \sum_{\substack{d \in \mathsf{B}_{\mathrm{inv}}\\\mathrm{cubic\ invariants}}} r_d^{(n+1)}\,\Omega^{\mathrm{anom}}_d + s_{\mathrm{ext}}F_{n+1}$, where for $\chi_\mu{}^A(\xi, \bar{\xi}) := -\xi^a(\sigma_\mu)_{a\dot{b}}\bar{\lambda}^{\dot{b}A} - \lambda^{aA}(\sigma_\mu)_{a\dot{b}}\bar{\xi}^{\dot{b}}$,
+\begin{equation}\label{eq:Omega-anom-explicit}
+\begin{aligned}
+\Omega^{\mathrm{anom}}_d = \int_{\RR^4}\dd^4x\,\Big[
+  &\varepsilon^{\mu\nu\rho\sigma}\,d_{ABC}\,\ghc^A\,\partial_\mu\!\Big(V_\nu{}^B\partial_\rho V_\sigma{}^C - \tfrac{g}{4}C^C{}_{EF}V_\nu{}^B V_\rho{}^E V_\sigma{}^F\Big)\\
+  &+ \varepsilon^{\mu\nu\rho\sigma}\,d_{ABC}\,\chi_\mu{}^A(\xi, \bar{\xi})\Big(2\,V_\nu{}^B\partial_\rho V_\sigma{}^C - \tfrac{3g}{4}C^C{}_{EF}V_\nu{}^B V_\rho{}^E V_\sigma{}^F\Big)\\
+  &- 3\ii\,d_{ABC}\,\big(\xi^a\lambda_a{}^C\big)\big(\bar{\lambda}_{\dot{b}}{}^A\bar{\lambda}^{\dot{b}B}\big)
+   + 3\ii\,d_{ABC}\,\big(\bar{\lambda}_{\dot{a}}{}^C\bar{\xi}^{\dot{a}}\big)\big(\lambda^{bA}\lambda_b{}^B\big)\Big].
+\end{aligned}
+\end{equation}
+Setting $(\xi,\bar{\xi},a,\omega) = 0$ restricts $\Omega^{\mathrm{anom}}_d$ injectively to the Bardeen--Zumino anomaly. At one loop, $\tr_{\fg_{\mathrm{ad}}}(\ad_x^3) = 0$ makes the Bardeen--Zumino coefficient a constant multiple of $\tr_\cR(T(x)^3) = 0$ by~\eqref{eq:sum-anomaly}; for $n+1 \ge 2$ with $r_d^{(\le n)} = 0$, the non-Abelian Adler--Bardeen theorem~\cite[\S5]{MPW} ($\gamma_{\mathrm{CS}} = 0$ on the Chern--Simons descent ladder) forces $r_d^{(n+1)} = 0$. Shifting $S_{\mathrm{int},n+1} \mapsto S_{\mathrm{int},n+1} - F_{n+1}$ cancels $O_{n+1}$, and $\mathrm{gh}=0$ stability~\cite[\S3.1 and erratum]{MPW} completes the induction.
+\end{proof}
+
+Specializing Theorem~\ref{thm:physical-existence-full} to maximal supersymmetry immediately establishes all-order existence for $\mathcal{N}=4$ super Yang--Mills theory.
+
+\begin{corollary}[Poincar\'e-supercharge existence for $\mathcal{N}=4$ super Yang--Mills]\label{cor:n4-full-existence}
+At $\mathcal{N}=4$ couplings ($\cR = \C^3 \otimes \fg_{\mathrm{ad}}$, $W = -\frac{g}{6}\varepsilon_{ijk}\kappa_{AE}C^E{}_{BC}\Phi^{iA}\Phi^{jB}\Phi^{kC}$, $\Wb = W^\dagger$; $32$ supercharges in $\mathfrak{psu}(2,2|4)$), compact semisimple $\fg$ admits an all-order quantization preserving all $16$ Poincar\'e supersymmetries~\cite{BBS2006,BB2006}.\footnote{At $r_i = \frac{2}{3}$, both the mixed $R$--gauge--gauge trace $(1 + 3(\frac{2}{3}-1))\tr_{\fg_{\mathrm{ad}}}(t_A t_B) = 0$ and $\mathfrak{su}(3)$--gauge--gauge trace vanish~\cite[\S2.1]{IW2003}.}
+\end{corollary}
+
+\begin{proof}
+$3\tr_{\fg_{\mathrm{ad}}}(\ad_x^3) = 0$ yields manifest $\mathcal{N}=1$ symmetries by Theorem~\ref{thm:physical-existence-full}, and~\cite[\S3.1--3.2]{BBS2006}, \cite[\S3.2]{BB2006} exclude obstructions for the remaining twelve Poincar\'e supercharges to all orders.
+\end{proof}
+
+To feed a Poincaré-supersymmetric quantization of Theorem~\ref{thm:physical-existence-full} into the chiral twist map $\Ttwist$ at $\xi_0{}^a = \delta^a{}_-$, we restrict the constant rigid-symmetry ghosts to the single nilpotent supercharge $Q_-$.
+
+\begin{proposition}[Restriction of rigid ghosts commutes with renormalization]\label{prop:rigid-ghost-restriction}
+Transporting a quantization of Theorem~\ref{thm:physical-existence-full} along $\Psi_\sigma$ ($\sigma \in [0,1]$) to $\Qstd$, setting $\xi^+ = \bar{\xi}^{\dot{a}} = a^\mu = \omega^{\mu\nu} = 0$ retains solely $\xi^-$ ($\dd_{\mathbb{A}} \to 0$), commutes identically with Wick contraction, counterterm subtraction, $\Delta_L$, and sources, and evaluates finitely at $\xi^- = 1$ at every fixed external arity to a quantization of $S(\xi_0)$.
+\end{proposition}
+
+\begin{proof}
+Since $\{Q_-, Q_-\} = 0$, the discarded-ghost ideal is $\dd_{\mathbb{A}}$-closed. Because $P(\eps,L)$ is independent of constant ghosts, $\dP{P}$, $Z_\eps$, $\{-,-\}_L$, and $\Delta_L$ commute coefficientwise with restriction, and ghost-number conservation bounds the degree in $\xi^-$ at each external field/antifield arity.
+\end{proof}
+
+\subsection{Weak homotopy equivalence of \texorpdfstring{$\Ttwist$}{T\_twist} and marginal coupling matching}\label{subsec:main-equiv}\label{subsec:main-comparison}
+
+In the massless marginal sector ($W \in (\Sym^3\cR^*)^\fg$, $\Wb \in (\Sym^3\cR)^\fg$), define the \emph{admissible local complex} $\Oloc^{\mathrm{adm},k}(\sE) \subset \Oloc^k(\sE)$ (and $\Oloc^{\mathrm{adm},k}(\Ehol)$) of translation-, $G$-, and $\mathrm{U}(2)_{\mathrm{tw}}$-invariant functionals of twisted degree $\mathrm{tdeg} = \mathrm{gh} - R = k$ and density weight $\mathrm{wt}(\mathcal{L}_F) = 4 + k$ ($\mathrm{wt} = \Delta_{\mathrm{can}} + \mathrm{gh} - \frac{1}{2}R$).
+
+\begin{lemma}[Scaling weights of $(\iota, \pi, \PacZ)$ and classical tree termination]\label{lem:sdr-weights}
+$\PacZ$ has order $0$ and weight $-1$, while $\iota, \pi$ have weight $0$. Hence $\{S^{(\ge 3)}, \PacZ(-)\}$ has weight $0$, preserves $\Oloc^{\mathrm{adm},k}(\sE)$, and gives $\pi_\infty(S_{\mathrm{int}}) = \Ihol$ when $r_I \in (0,2)$ (including perturbative superpotential mass terms).
+\end{lemma}
+
+\begin{proof}
+Since $\mathrm{wt}(\varphi^\Lambda) + \mathrm{wt}(\varphi^\ddagger_\Lambda) = 3$ and $Q_{\mathrm{alg}}, \delta_{\mathrm{deriv}}$ have weight $+1$, $\PacZ$ has weight $-1$ and $\iota, \pi$ have weight $0$, making $\{S^{(\ge 3)}, \PacZ(-)\}$ weight $0$. By Lemma~\ref{lem:enum}, $\Oloc^{\mathrm{adm},0}(\Ehol)$ has arity $\le 3$, killing all $V \ge 2$ trees of arity-$\ge 3$ vertices (and $\PacZ\bar{\phi} = \PacZ\bar{\psi} = \pi\phi = \pi\psi = 0$ kills mass trees).
+\end{proof}
+
+Combining Lemma~\ref{lem:sdr-weights} with the three-stage map $\Ttwist$ of Section~\ref{subsec:transfer-three} establishes weak homotopy equivalence on the full tower of Kan quantization complexes and matches their one-loop gauge/matter anomaly criteria.
+
+\begin{theorem}[All-order weak homotopy equivalence and anomaly criterion]\label{thm:transfer}\label{thm:existence}
+For $W \in (\Sym^{\le 3}\cR^*)^\fg$, $\Wb \in (\Sym^{\le 3}\cR)^\fg$ (with $r_I \in (0,2)$ in the massless case and $\fg$ semisimple in~(2)):
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item For every $1 \le n \le \infty$, $\Ttwist : \sT^{(n)}_{\Qstd}(\sE, \SsusyBV+S_{\mathrm{int}}) \to \sT^{(n)}_{\dbar^*}(\Ehol, \Ihol)$ is a weak homotopy equivalence of Kan complexes, mapping QME obstructions via $[O_{n+1}(\Ttwist(S_{\mathrm{int}}))] = \pi_\infty[O_{n+1}(S_{\mathrm{int}})] \in H^1(\Oloc(\Ehol), \shol)$.
+  \item In gauge $\dbar^*$, $\Ihol[L]$ terminates at one loop ($S_{\mathrm{hol,int},n}[L] = 0$ for all $n \ge 2$), and $\sT^{(\infty)}_{\Qstd}(\sE, \SsusyBV+S_{\mathrm{int}}) \neq \emptyset$ precisely when $\kappa^{\cR}_{(ABC)} = 0$~\eqref{eq:sum-anomaly}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In~(1), Proposition~\ref{prop:push}(1) gives $O_{n+1}(\Ttwist(S_{\mathrm{int}})) = \pi_\infty O_{n+1}(S_{\mathrm{int}})$ as $L \to 0^+$; since $(\iota_\infty, \pi_\infty, P_{\mathrm{ac},\infty})$ induces $H^k(\Oloc(\sE), s) \cong H^k(\Oloc(\Ehol), \shol)$, Input~\ref{inp:costello}(3) and the Postnikov $5$-lemma / Milnor $\varprojlim^1$ sequence yield weak equivalence for all $n \le \infty$. In~(2), orienting $\Phol$ from $(\ghb,\beta)$ to $(\ghc,\gamma)$ gives out-degree $\le 1$ at every vertex ($0$ on $\Wb$), forcing $E \le V \implies b_1(\Gamma) \le 1$. By Input~\ref{inp:williams}(1)--(2), the sole obstruction is the $3$-vertex wheel $\int_{\C^2}\Omega\wedge[\kappa^{\cR}_{(ABC)}\ghc^A\wedge\partial_{+\dot{a}}\ghc^B\wedge\partial_+{}^{\dot{a}}\ghc^C]_{(0,2)}$, which injects into $H^1$~\cite[\S4.2]{Williams}.
+\end{proof}
+
+Write $\ff := \End_\fg(\cR)^R$ for gauge- and $R$-preserving matter flavour-mixing matrices $m = (m^J{}_I)$ (generating $\mathcal{M}(m) := -\int_{\C^2}\Omega\wedge[m^J{}_I\gamma_J\beta^I]_{(0,2)} \in \Oloc^{\mathrm{adm},-1}(\Ehol)$ with $\shol\mathcal{M}(m) = -\int_{\C^2}\Omega\wedge[(m\cdot\Wb)(\gamma)]_{(0,2)}$, $(m\cdot\Wb)(\gamma) := \partial^I\Wb(\gamma)\,m^J{}_I\gamma_J$) and $\Wmarg := \{P(\gamma) \in (\Sym^3\cR)^\fg : R(P) = 2\}$ for marginal cubic antichiral superpotentials.
+
+\begin{theorem}[Admissible deformation cohomology and coupling comparison]\label{thm:def}\label{thm:comparison}\label{cor:formal-rigidity-corrected}
+Assume $\fg$ is semisimple, $r_I \in (0,2)$, and $\kappa^{\cR}_{(ABC)} = 0$.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item The admissible cohomology of $(\Oloc^{\mathrm{adm}}(\Ehol), \shol)$ in degrees $k = -1, 0$ is
+  \begin{equation}\label{eq:def-cohom}
+  H^{-1}\big(\Oloc^{\mathrm{adm}}(\Ehol), \shol\big) \cong \Stab_{\ff}(\Wb),\qquad
+  H^{0}\big(\Oloc^{\mathrm{adm}}(\Ehol), \shol\big) \cong \Wmarg \big/ (\ff \cdot \Wb),
+  \end{equation}
+  taking $F$-invariants $(\Wmarg/\ff\cdot\Wb)^F$ under any preserved compact flavour group $F \subset \mathrm{Aut}_\fg(\cR)^R$.
+  \item Every $F$-equivariant quantization $S_{\mathrm{int}} \in \sT^{(\infty)}_{\Qstd}(\sE, \SsusyBV+S^{(\ge 3)})$ matches counterterm-free holomorphic quantization at $\Wb(\hbar) = \Wb + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n\Wb_n$ ($\Wb_n \in \Wmarg^F$, unique up to $\exp(\hbar\ff^F[[\hbar]])$ and BV homotopy): $\mathcal{S}_L^{\Ttwist}(S_{\mathrm{int}}) - \mathcal{S}_L^{\mathrm{hol}}(\Wb(\hbar)) \in \im(\dbar - \hbar\Dhol_L)$ for all $L > 0$, with $\Wb(\hbar) = \Wb$ whenever $(\Wmarg/\ff\cdot\Wb)^F = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Item~(1) is proved in Appendix~\ref{app:def}. In~(2), each discrepancy class $j_n$ in $H^0\big(\Oloc^{\mathrm{adm}}(\Ehol), \shol\big)^F \allowbreak\cong\allowbreak (\Wmarg/\ff\cdot\Wb)^F$ is absorbed by $\Wb^{(n)} := \Wb^{(n-1)} + \hbar^n\Wb_n$ because $\Wb$ has out-degree $0$ and never enters holomorphic loops; when $(\Wmarg/\ff\cdot\Wb)^F = 0$, $\Wb_n = 0$ for all $n \ge 1$.
+\end{proof}
+
+\begin{summaryblock}{Moduli Example and Coupling Rigidity ($\mathcal{N}=4$ vs.\ $\beta$/Leigh--Strassler)}
+\label{ex:n4-stabilizer}
+For $\fg = \mathfrak{sl}_N$ ($N \ge 3$) and $\cR = \C^3\otimes\fg_{\mathrm{ad}}$ ($r_i = \frac{2}{3}$, $\Wb = -\frac{g}{6}\varepsilon^{ijk}C_{ABC}\gamma_i{}^A\gamma_j{}^B\gamma_k{}^C$), $\ff = \mathfrak{gl}_3(\C)$ ($\dim 9$) and $\Wmarg = (\Sym^3(\C^3)\otimes d_{(ABC)}) \oplus (\Lambda^3(\C^3)\otimes C_{ABC})$ ($\dim 11$), giving $\Stab_\ff(\Wb) = \mathfrak{sl}_3(\C)$ and $H^0 \cong \Sym^3(\C^3)$ ($\dim 10$: $\beta$- and Leigh--Strassler deformations). Imposing $F = \SU(3)$ forces $(\Sym^3(\C^3))^{\SU(3)} = 0 \implies \Wb(\hbar) = \Wb$, whereas without $\SU(3)$ formal rotations $\exp(\hbar m) \in \exp(\hbar\Stab_\ff(\Wb))$ act nonlinearly across loop orders ($\Wb + \hbar\tr\gamma_1^3 \allowbreak\mapsto\allowbreak \Wb + \hbar\tr\gamma_1^3 + 3\hbar^2\tr\gamma_1^3 + \cdots$).
+\end{summaryblock}
