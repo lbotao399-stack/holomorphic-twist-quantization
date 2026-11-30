@@ -156,6 +156,7 @@ PROMPT_RUBRIC_LEAKS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bIn[- ]Situ\s+(?:Graphical|Interpolating|Background|Feynman)|\bsummarized\s+in\s+situ\b"), "Skill buzzword leak ('In-Situ ...' / 'summarized in situ'); present the rules directly without meta-labels."),
     (re.compile(r"\b(?:scoring\s+axis|hard\s+gate|rubric)\b", re.IGNORECASE), "Scoring-system meta-leak inside manuscript."),
     (re.compile(r"\bWeinberg(?:--|–|-)\s*Srednicki\b|\bWeinberg\s+connection\s+matrix\b", re.IGNORECASE), "Prompt-coined notation-system name leak ('Weinberg-Srednicki' / 'Weinberg connection matrix'); cite Appendix conventions directly without inventing named notation systems (C107)."),
+    (re.compile(r"\bwithout\s+(?:invoking|resorting\s+to)\s+(?:a\s+)?1PI\b|opaque\s+point[- ]like\s+blob|(?:``|\"|')tree\s+minus\s+tree(?:''|\"|')", re.IGNORECASE), "Negative prompt-constraint echo leak ('without invoking a 1PI...' / 'opaque point-like blob' / 'tree minus tree'); never echo negative prompt instructions in prose (C113)."),
 ]
 
 # Defensive writing ("防御性写作") and Detail-Leak / Code-Name Pollution detectors in Main Content (Axis B1)
@@ -207,6 +208,7 @@ FORWARD_DEF_SYMBOLS: list[tuple[str, re.Pattern[str], re.Pattern[str]]] = [
     ("\\pi_\\infty", re.compile(r"\\pi_\\infty\b"), re.compile(r"\\pi_\\infty\s*:=")),
     ("\\iota_\\infty", re.compile(r"\\iota_\\infty\b"), re.compile(r"\\iota_\\infty\s*:=")),
     ("P_{\\mathrm{ac},\\infty}", re.compile(r"P_\{\\mathrm\{ac\},\\infty\}"), re.compile(r"P_\{\\mathrm\{ac\},\\infty\}\s*:=")),
+    ("heat-kernel limit K_0", re.compile(r"\bK_0\s*(?:\(|=)"), re.compile(r"K_0\s*:=\s*\\lim_\{t\\to\s*0")),
     ("\\Xi_L", re.compile(r"\\Xi_L\b"), re.compile(r"\\Xi_L\s*:=")),
     ("\\Ttwist", re.compile(r"\\Ttwist\b"), re.compile(r"\\Ttwist\s*:")),
     ("\\Ehol", re.compile(r"\\Ehol\b"), re.compile(r"\\Ehol\s*:=")),
@@ -931,8 +933,8 @@ def evaluate_24_axes(records: list[LineRec], missing_bg: list[str], preamble_tex
             continue
         if in_scale_sub and r.clean.lstrip().startswith("\\subsection"):
             in_scale_sub = False
-        if in_scale_sub and re.search(r"\\Gamma\(\\vartheta\)|\\mathrm\{1PI\}", r.clean):
-            d_c2.append((f"{r.file}:{r.lineno}", 1.5, "Unnecessary 1PI ('\\Gamma(\\vartheta)' / '\\mathrm{1PI}') detour in scale-anomaly warm-up; derive directly via separated-point correlation functions (x_i != x_j)."))
+        if in_scale_sub and re.search(r"\\Gamma\(\\vartheta\)|\\mathrm\{1PI\}|\b1PI\b", r.clean):
+            d_c2.append((f"{r.file}:{r.lineno}", 1.5, "Unnecessary 1PI mention or detour ('\\Gamma(\\vartheta)' / '1PI') in scale-anomaly warm-up; derive directly via separated-point correlation functions without mentioning 1PI (C113)."))
             break
     out.append(mk_axis("C2", 3, "Problem-First Ward-Identity Motivation", 3.0, d_c2))
 

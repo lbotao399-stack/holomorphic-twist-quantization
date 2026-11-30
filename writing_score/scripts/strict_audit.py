@@ -200,6 +200,7 @@ PROVENANCE = [
     (r"\b(?:constant\s+)?algebraic\s+(?:retraction|backward\s+contraction|contact\s+propagator)\b", "unexplained 'algebraic' qualifier; write 'algebraic (local, non-propagating)'"),
     (r"\bWeinberg(?:--|–|-)\s*Srednicki\b|\bWeinberg\s+connection\s+matrix\b", "coined author-named notation label ('Weinberg-Srednicki' / 'Weinberg connection matrix'); cite Appendix conventions directly (C107)"),
     (r"(?-i:\\Sigma)\s*(?:\^|_)\s*\{?(?-i:\\mu\\nu|MN|\\rho\\tau|\\rho\\sigma)\b", "forbidden '\\Sigma^{\\mu\\nu}' spin generator; always use S^{\\mu\\nu} := -(i/4)[\\gamma^\\mu, \\gamma^\\nu]_- (C108)"),
+    (r"\bwithout\s+(?:invoking|resorting\s+to)\s+(?:a\s+)?1PI\b|opaque\s+point[- ]like\s+blob|(?:``|\"|')tree\s+minus\s+tree(?:''|\"|')", "negative prompt-constraint echo ('without invoking a 1PI...' / 'opaque point-like blob' / 'tree minus tree'); state affirmatively what is used (C113)"),
 ]
 HEDGES = [r"\bwe (?:stress|emphasize|emphasise|remark|caution|warn)\b", r"\bit (?:is|should be) (?:important|worth) (?:to )?(?:note|stress|emphasi[sz]e)",
           r"\bnote that\b", r"\bof course\b", r"\bclearly\b", r"\bobviously\b", r"\btrivially\b", r"\bit should be noted\b",
