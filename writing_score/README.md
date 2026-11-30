@@ -1,10 +1,10 @@
 # Article Writing & Dual-Scorer Audit System (`writing_score/`)
 
-This directory archives the quantitative manuscript writing, zero-leak & notation-economy exposition, and unified dual-ceiling automated audit system (`C1–C118`) accompanying [`article_current/main.pdf`](../article_current/main.pdf), its 13 standalone per-chapter review PDFs [`article_current/chapters/`](../article_current/chapters/), and [`article_rewrite/article_rewrite.pdf`](../article_rewrite/article_rewrite.pdf).
+This directory archives the quantitative manuscript writing, zero-leak & notation-economy exposition, and unified dual-ceiling automated audit system (`C1–C120`) accompanying [`article_current/main.pdf`](../article_current/main.pdf), its 13 standalone per-chapter review PDFs [`article_current/chapters/`](../article_current/chapters/), and [`article_rewrite/article_rewrite.pdf`](../article_rewrite/article_rewrite.pdf).
 
 ## Components
 
-- [`SKILL.md`](SKILL.md): Complete specification of the 24-axis 1000-point rubric + integrated 100-point Strict Reader Audit, 4 mandatory pass/fail hard gates (`Gates A–D`), dual-ceiling saturation mandate (`1000.0/1000.0` + `100.0/100.0`), and reader-first zero-leak, unconditional first-appearance symbol definition, pedagogical analogy isolation, epistemic order, and notation-economy rules (`C1–C118`).
+- [`SKILL.md`](SKILL.md): Complete specification of the 24-axis 1000-point rubric + integrated 100-point Strict Reader Audit, 4 mandatory pass/fail hard gates (`Gates A–D`), dual-ceiling saturation mandate (`1000.0/1000.0` + `100.0/100.0`), and reader-first zero-leak, unconditional first-appearance symbol definition, pedagogical analogy isolation, epistemic order, and notation-economy rules (`C1–C120`).
 - [`scripts/score_article.py`](scripts/score_article.py): Unified 24-axis scorer enforcing Gates A–C (`S^{\mu\nu}`, minus-sign BRST variation $s_{\mathrm{BRST}}V_\mu{}^A = -(\nabla_\mu\ghc)^A$, zero `"Weinberg–Srednicki"` prompt-label leaks, clean build with zero `Overfull \hbox`, bibliographic citation integrity) and automatically executing & cross-deducting [`scripts/strict_audit.py`](scripts/strict_audit.py).
 - [`scripts/strict_audit.py`](scripts/strict_audit.py): Article-agnostic second reader audit across five pillars:
   - `[L]` Detail leaks (`25` pts): provenance/tooling talk, internal negative-contrast jargon (`unmarked`, `untwisted`), combinatorial/slot/canonicalization leaks (`ordered BPS`, `slot order`, `largest free index`, `normal-form network`, `LIM`), premature presuppositions (`defined as they are`, `why define ... this way`), unexplained `algebraic retraction`, raw and `$N$`-wrapped enumeration counts, defensive hedges, overlong parentheticals/footnotes, symbol-local front-matter & body forward macro uses, and prose forward `\eqref` jumps;
@@ -12,7 +12,7 @@ This directory archives the quantitative manuscript writing, zero-leak & notatio
   - `[M]` Communication mode (`25` pts): display equations vs. word walls, inline-math density, figure-to-equation pairing, and visual coverage;
   - `[S]` Story (`15` pts): verification that required physical claims (including physical coupling shifts vs. exact coordinate redefinitions and natural $\hbar^n\delta S_n, \mathcal{O}_n$ variations) appear in reader language where needed (configured via [`story_article.json`](story_article.json));
   - `[J]` Jargon placement (`15` pts): keeping formal homotopy/pAQFT vocabulary inside the foundations chapter and `Background Card` / summary blocks.
-- [`references/comment-evolution-log.md`](references/comment-evolution-log.md): Chronological rule-evolution ledger (`C1–C118`) distilled from author review comments.
+- [`references/comment-evolution-log.md`](references/comment-evolution-log.md): Chronological rule-evolution ledger (`C1–C120`) distilled from author review comments.
 - [`references/zettelkasten-notation-ledger.md`](references/zettelkasten-notation-ledger.md): Canonical symbol, index-variance, and sign ledger synchronized between the manuscript and the Zettelkasten vault.
 
 ## Running Both Audits (`article_current/`)
