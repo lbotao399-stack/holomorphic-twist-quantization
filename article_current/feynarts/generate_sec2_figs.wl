@@ -53,9 +53,9 @@ fpp   = Subscript[lab["f"], up["++", 9.6]];
 Qxi   = Subscript[lab["Q"], lab["\[Xi]", 10.2]];
 Qlin  = Subscript[lab["Q"], rmS["lin"]];
 Qquad = Subscript[lab["Q"], rmS["quad"]];
-dmucA = Row[{Subscript[up["\[PartialD]", 13.2], lab["\[Mu]", 10.2]], cA}];
-dpc   = Row[{Subscript[up["\[PartialD]", 13.0], up["+", 9.8]], cgh}];
-dV    = Row[{up["\[PartialD]", 13.0], up["\[CenterDot]", 12.5], lab["V"]}];
+dmucA = Row[{up["\[Minus]", 12.6], Subscript[up["\[PartialD]", 13.2], lab["\[Mu]", 10.2]], cA}];
+dpc   = Row[{up["\[Minus]", 12.4], Subscript[up["\[PartialD]", 13.0], up["+", 9.8]], cgh}];
+dV    = Row[{up["\[Minus]", 12.6], up["\[PartialD]", 13.0], up["\[CenterDot]", 12.5], lab["V"]}];
 phidd = Superscript[lab["\[CurlyPhi]"], up[dag, 10.4]];
 Slc   = Subscript[lab["S", 12.2], Row[{lab["\[Lambda]", 9.4], Superscript[up[FromCharacterCode[16^^1D520], 9.8], up["\[Prime]", 8.8]]}]];
 
@@ -402,22 +402,22 @@ Export[FileNameJoin[{here, "preview_sym_selfenergies.png"}], gridSE, ImageResolu
    4. fig_sym_brst_ward.pdf: All tree & 1-loop pure-BRST transversality graphs
    ========================================================================== *)
 br1 = Graphics[{ghostSeg[{2.4, 10.0}, {17.6, 10.0}, True], opVertex[{2.4, 10.0}, 0.58, opcol], {Black, Disk[{17.6, 10.0}, 0.30]},
-  tag["(a1)"], Text[dmucA, {2.8, 7.5}], Text[cpB, {19.4, 10.0}], bot[Row[{up["tree +i/", 11.6], Superscript[lab["p", 11.6], rmS["2"]]}]]}, PlotRange -> seRange, ImageSize -> seSize];
+  tag["(a1)"], Text[dmucA, {2.8, 7.5}], Text[cpB, {19.4, 10.0}], bot[Row[{up["tree \[Minus]i/", 11.6], Superscript[lab["p", 11.6], rmS["2"]]}]]}, PlotRange -> seRange, ImageSize -> seSize];
 br2 = Graphics[{wavySeg[{2.4, 10.0}, {17.6, 10.0}, 6, 0.40], {Black, Disk[{2.4, 10.0}, 0.30]}, opVertex[{17.6, 10.0}, 0.58, opcol],
-  tag["(a2)"], Text[VmuA, {0.6, 10.0}], Text[dV, {17.4, 7.5}], bot[Row[{up["tree \[Minus]i/", 11.6], Superscript[lab["p", 11.6], rmS["2"]]}]]}, PlotRange -> seRange, ImageSize -> seSize];
+  tag["(a2)"], Text[VmuA, {0.6, 10.0}], Text[dV, {17.4, 7.5}], bot[Row[{up["tree +i/", 11.6], Superscript[lab["p", 11.6], rmS["2"]]}]]}, PlotRange -> seRange, ImageSize -> seSize];
 br3 = Graphics[{paintFA[Take[insGhSE, 1]], opVertex[{0.5, 10.0}, 0.58, opcol],
-  tag["(a3)"], Text[dmucA, {1.4, 7.5}], Text[cpB, {20.6, 10.0}], bot[up["\[Minus]1/2", 11.8]]}, PlotRange -> seRange, ImageSize -> seSize];
+  tag["(a3)"], Text[dmucA, {1.6, 7.5}], Text[cpB, {20.6, 10.0}], bot[up["+1/2", 11.8]]}, PlotRange -> seRange, ImageSize -> seSize];
 br4 = Graphics[{
   wavyArc[{9.4, 10.0}, 3.6, 3.2, Pi, 2 Pi, 6, 0.34], ghostArc[{9.4, 10.0}, 3.6, 3.2, Pi, 0, True],
   ghostSeg[{13.0, 10.0}, {18.2, 10.0}, True], opVertex[{5.8, 10.0}, 0.58, opcol], {Black, Disk[{13.0, 10.0}, 0.33]},
-  tag["(a4)"], Text[Row[{up["["], Vmu, up[","], cgh, up["]"]}], {4.2, 7.3}], Text[cpB, {19.9, 10.0}], bot[Row[{up["+", 11.8], lab["x", 12.0]}]]}, PlotRange -> seRange, ImageSize -> seSize];
+  tag["(a4)"], Text[Row[{up["["], Vmu, up[","], cgh, up["]"]}], {4.2, 7.3}], Text[cpB, {19.9, 10.0}], bot[Row[{up["\[Minus]", 11.8], lab["x", 12.0]}]]}, PlotRange -> seRange, ImageSize -> seSize];
 
 br5 = Graphics[{paintFA[Take[insVVgho, 1]], opVertex[{19.5, 10.0}, 0.58, opcol],
-  tag["(b1)"], Text[VmuA, {0.3, 12.0}], Text[dV, {18.8, 7.4}], bot[up["+1/4", 11.8]]}, PlotRange -> seRange, ImageSize -> seSize];
+  tag["(b1)"], Text[VmuA, {0.3, 12.0}], Text[dV, {18.6, 7.4}], bot[up["\[Minus]1/4", 11.8]]}, PlotRange -> seRange, ImageSize -> seSize];
 br6 = Graphics[{paintFA[Take[insVVglu, 1]], opVertex[{19.5, 10.0}, 0.58, opcol],
-  tag["(b2)"], Text[VmuA, {0.3, 12.0}], Text[dV, {18.8, 7.4}], bot[up["\[Minus]1/4", 11.8]]}, PlotRange -> seRange, ImageSize -> seSize];
+  tag["(b2)"], Text[VmuA, {0.3, 12.0}], Text[dV, {18.6, 7.4}], bot[up["+1/4", 11.8]]}, PlotRange -> seRange, ImageSize -> seSize];
 br7 = Graphics[{paintFA[Take[insVVlam, 1]], opVertex[{19.5, 10.0}, 0.58, opcol],
-  tag["(b3)"], Text[VmuA, {0.3, 12.0}], Text[dV, {18.8, 7.4}], bot[up["0", 11.8]]}, PlotRange -> seRange, ImageSize -> seSize];
+  tag["(b3)"], Text[VmuA, {0.3, 12.0}], Text[dV, {18.6, 7.4}], bot[up["0", 11.8]]}, PlotRange -> seRange, ImageSize -> seSize];
 br8 = Graphics[{
   wavySeg[{2.2, 10.0}, {10.0, 10.0}, 4, 0.40], wavySeg[{10.0, 10.0}, {17.8, 10.0}, 4, 0.40],
   opVertex[{10.0, 10.0}, 0.60, ctcol], opVertex[{17.8, 10.0}, 0.58, opcol],

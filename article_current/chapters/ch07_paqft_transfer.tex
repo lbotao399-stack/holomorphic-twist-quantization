@@ -1,0 +1,262 @@
+\ifdefined\pdfoutput\pdfoutput=1\fi
+\ifdefined\pdfsuppresswarningpagegroup\pdfsuppresswarningpagegroup=1\fi
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,left=2.05cm,right=2.05cm,top=2.00cm,bottom=2.00cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,slashed}
+\let\Bbbk\relax
+\IfFileExists{newpxtext.sty}{\usepackage{newpxtext}\usepackage{newpxmath}}{\usepackage{mathpazo}\usepackage{mathrsfs}\usepackage{courier}}
+\usepackage{microtype}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.markings,decorations.pathmorphing,decorations.pathreplacing,shapes.geometric}
+\usepackage[most]{tcolorbox}
+\usepackage{xr-hyper}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=PineGreen!80!black,urlcolor=RoyalBlue]{hyperref}
+
+\setlist{itemsep=2pt,topsep=3.5pt,parsep=0pt}
+\captionsetup{font=small,labelfont=bf,aboveskip=4.5pt,belowskip=2.5pt}
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parskip}{2.6pt plus 0.8pt minus 0.4pt}
+\setlength{\intextsep}{6pt plus 1.5pt minus 1.5pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.4ex \@plus -0.8ex \@minus -0.2ex}%
+  {1.6ex \@plus 0.3ex}%
+  {\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2.5ex \@plus -0.5ex \@minus -0.2ex}%
+  {1.0ex \@plus 0.2ex}%
+  {\normalfont\large\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-1.8ex \@plus -0.4ex \@minus -0.15ex}%
+  {0.65ex \@plus 0.15ex}%
+  {\normalfont\normalsize\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {1.0ex \@plus 0.25ex \@minus 0.15ex}%
+  {-0.8em}%
+  {\normalfont\normalsize\itshape}}
+\renewcommand*\l@section[2]{%
+  \ifnum \c@tocdepth >\z@
+    \addpenalty\@secpenalty
+    \addvspace{0.35em \@plus\p@}%
+    \setlength\@tempdima{1.6em}%
+    \begingroup
+      \parindent \z@ \rightskip \@pnumwidth
+      \parfillskip -\@pnumwidth
+      \leavevmode \bfseries
+      \advance\leftskip\@tempdima
+      \hskip -\leftskip
+      #1\nobreak\hfil \nobreak\hb@xt@\@pnumwidth{\hss #2}\par
+    \endgroup
+  \fi}
+\makeatother
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{5.5pt plus 1.5pt minus 2pt}%
+  \setlength{\belowdisplayskip}{5.5pt plus 1.5pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 1pt minus 1pt}%
+}
+
+% ---- Numbered mathematical environments (shared section counter)
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{inputthm}[theorem]{Input}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+% ---- Clean arXiv/JHEP-style structured summary, Feynman-rule, and breakable Proof blocks
+\tcolorboxenvironment{proof}{
+  breakable,
+  enhanced,
+  colback=black!1.5,
+  colframe=black!40,
+  boxrule=0.35pt,
+  leftrule=1.5pt,
+  arc=0pt,
+  left=6.5pt,
+  right=6.5pt,
+  top=4pt,
+  bottom=4pt,
+  before skip=5pt,
+  after skip=6pt,
+  parbox=false
+}
+
+\newtcolorbox{summaryblock}[1]{
+  breakable,
+  enhanced,
+  colback=white,
+  colframe=black!48,
+  colbacktitle=black!5,
+  coltitle=black,
+  boxrule=0.45pt,
+  titlerule=0.35pt,
+  arc=0pt,
+  left=6.5pt,
+  right=6.5pt,
+  top=4.5pt,
+  bottom=4.5pt,
+  before skip=6.5pt,
+  after skip=7pt,
+  fonttitle=\small\bfseries,
+  title={#1},
+  parbox=false
+}
+
+% ---- Inline TikZ pictograms for graphical Feynman-rule blocks
+\tikzset{
+  fpict/.style={baseline={(0,-0.55ex)}, line width=0.6pt, font=\scriptsize},
+  ffer/.style={line width=0.65pt, draw=black!85, postaction={decorate}, decoration={markings, mark=at position 0.56 with {\arrow{Stealth[length=1.7mm,width=1.2mm]}}}},
+  fbos/.style={line width=0.65pt, densely dashed, draw=black!85, postaction={decorate}, decoration={markings, mark=at position 0.56 with {\arrow{Stealth[length=1.7mm,width=1.2mm]}}}},
+  fhol/.style={line width=0.7pt, draw=PineGreen!85!black, postaction={decorate}, decoration={markings, mark=at position 0.56 with {\arrow{Stealth[length=1.7mm,width=1.2mm]}}}},
+  fcon/.style={line width=0.65pt, densely dashed, draw=RoyalBlue!85!black},
+  faux/.style={line width=0.65pt, densely dashed, draw=black!85},
+  fglu/.style={line width=0.6pt, draw=black!85, decorate, decoration={coil, aspect=0.38, segment length=3.0pt, amplitude=1.25pt}},
+  fgho/.style={line width=0.7pt, densely dotted, draw=MidnightBlue!85!black},
+  fghoa/.style={line width=0.7pt, densely dotted, draw=MidnightBlue!85!black, postaction={decorate}, decoration={markings, mark=at position 0.56 with {\arrow[MidnightBlue!85!black]{Stealth[length=1.6mm,width=1.15mm]}}}},
+  fcut/.style={double=white, double distance=1.05pt, line width=0.55pt, draw=BrickRed!85!black, postaction={decorate}, decoration={markings, mark=at position 0.50 with {\fill[white] (-1.2pt,-2.2pt) rectangle (1.2pt,2.2pt); \draw[BrickRed!85!black, line width=0.65pt, solid] (-1.5pt,-2.2pt) -- (-0.1pt,2.2pt) (0.1pt,-2.2pt) -- (1.5pt,2.2pt);}}},
+  fvtx/.style={circle, fill=black, inner sep=1.2pt},
+  fins/.style={circle, draw=black!85, fill=white, minimum size=2.9mm, inner sep=0pt, line width=0.6pt, path picture={\draw[black!85, line width=0.5pt] (path picture bounding box.south west) -- (path picture bounding box.north east) (path picture bounding box.north west) -- (path picture bounding box.south east);}}
+}
+
+% ---- Typed mathematical macros (aligned with arXiv:2611.24160 & Stage 23)
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\GL}{\mathrm{GL}}
+
+\newcommand{\fg}{\mathfrak{g}}
+\newcommand{\ff}{\mathfrak{f}}
+\newcommand{\ghc}{\mathfrak{c}}
+\newcommand{\ghb}{\mathfrak{b}}
+
+\newcommand{\sE}{\mathscr{E}}
+\newcommand{\sO}{\mathscr{O}}
+\newcommand{\Oloc}{\mathscr{O}_{\mathrm{loc}}}
+\newcommand{\sT}{\mathscr{T}}
+\newcommand{\SPG}{\mathscr{R}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\Wmarg}{\mspace{1.5mu}\mathcal{W}_R}
+\newcommand{\Obs}{\mathrm{Obs}}
+\newcommand{\BPS}{\mathrm{BPS}}
+
+\newcommand{\QBV}{Q_{\mathrm{BV}}}
+\newcommand{\QGF}{Q^{\mathrm{GF}}}
+\newcommand{\QLF}{Q^{\mathrm{GF}}_{\mathrm{LF}}}
+\newcommand{\Qstd}{Q^{\mathrm{GF}}_{\mathrm{std}}}
+\newcommand{\Qmid}{Q^{\mathrm{GF}}_{\mathrm{mid}}}
+\newcommand{\Qsplit}{Q^{\mathrm{GF}}_{\mathrm{split}}}
+\newcommand{\Qholb}{Q^{\mathrm{GF}}_{\mathrm{hol}}}
+\newcommand{\Qinb}{Q^{\mathrm{GF}}_{\mathrm{in}}}
+\newcommand{\Qoutb}{Q^{\mathrm{GF}}_{\mathrm{out}}}
+\newcommand{\Qacb}{Q^{\mathrm{GF}}_{\mathrm{ac}}}
+\newcommand{\SfreeBV}{S_{\mathrm{free}}}
+\newcommand{\SsusyBV}{S_{\mathrm{susy}}^{(2)}}
+\newcommand{\dsusy}{\delta_{\mathrm{susy}}}
+\newcommand{\Pac}{P_{\mathrm{ac}}}
+\newcommand{\PacZ}{P_{\mathrm{ac},0}}
+
+\newcommand{\Ehol}{\sE_{\mathrm{hol}}}
+\newcommand{\Eac}{\sE_{\mathrm{ac}}}
+\newcommand{\Ihol}{S_{\mathrm{hol,int}}}
+\newcommand{\Phol}{P^{\mathrm{hol}}}
+\newcommand{\Khol}{K^{\mathrm{hol}}}
+\newcommand{\Dhol}{\Delta^{\mathrm{hol}}}
+\newcommand{\shol}{s_{\mathrm{hol}}}
+\newcommand{\dbar}{\bar{\partial}}
+\newcommand{\Wb}{\overline{W}}
+\newcommand{\dP}[1]{\partial_{#1}}
+\newcommand{\Ttwist}{\mathcal{T}_{\mathrm{twist}}}
+\newcommand{\fpp}{f_{++}}
+\newcommand{\fhat}{\hat{f}_{++}}
+
+\hypersetup{
+  pdftitle={Perturbative Quantization, the Four-Dimensional Holomorphic Twist, and the Physical Supercharge},
+  pdfauthor={Botao Li},
+  pdfsubject={Renormalized BV-pAQFT, the 4d holomorphic twist, and the physical supercharge}
+}
+
+\title{\vspace{-1.0em}\textbf{Perturbative Quantization, the Four-Dimensional Holomorphic Twist,\\ and the Physical Supercharge}}
+\author{Botao Li}
+\date{}
+
+
+\graphicspath{{../}}
+\externaldocument{ch07_paqft_transfer_ext}[../main.pdf]
+\begin{document}
+\noindent{\footnotesize\color{black!65}\textit{Perturbative Quantization, the Four-Dimensional Holomorphic Twist, and the Physical Supercharge}\hfill \textbf{Chapter 7}}\par\vspace{2pt}\noindent\rule{\textwidth}{0.4pt}\vspace{4pt}
+\setcounter{section}{6}
+\input{../sec5_paqft_transfer}
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0.2pt}\setlength{\parskip}{0pt}
+\bibitem[1]{Adler} S.~L.~Adler, \emph{Axial-vector vertex in spinor electrodynamics}, Phys.\ Rev.\ \textbf{177} (1969), 2426--2438.
+\bibitem[5]{BellJackiw} J.~S.~Bell and R.~Jackiw, \emph{A PCAC puzzle: $\pi^0\to\gamma\gamma$ in the $\sigma$-model}, Nuovo Cim.\ A \textbf{60} (1969), 47--61.
+\bibitem[6]{BIMS2020} H.~B\'elusca-Ma\"ito, A.~Ilakovac, M.~Ma\dj or-Bo\v{z}inovi\'c, and D.~St\"ockinger, \emph{Dimensional regularization and Breitenlohner--Maison/'t~Hooft--Veltman scheme for $\gamma_5$ applied to chiral YM theories: full one-loop counterterm and RGE structure}, JHEP \textbf{08} (2020), 024, arXiv:2004.14398.
+\bibitem[12]{BDQAP} F.~Brennecke and M.~D\"utsch, \emph{The quantum action principle in the framework of causal perturbation theory}, in \emph{Quantum Field Theory: Competitive Models}, Birkh\"auser, Basel (2009), 177--196, arXiv:0801.1408.
+\bibitem[13]{BDF} R.~Brunetti, M.~D\"utsch, and K.~Fredenhagen, \emph{Perturbative algebraic quantum field theory and the renormalization groups}, Adv.\ Theor.\ Math.\ Phys.\ \textbf{13} (2009), 1541--1599, arXiv:0901.2038.
+\bibitem[16]{BK} K.~Budzik and J.~Kulp, \emph{Loop corrected supercharges from holomorphic anomalies}, arXiv:2512.07771v3.
+\bibitem[17]{CDSW} F.~Cachazo, M.~R.~Douglas, N.~Seiberg, and E.~Witten, \emph{Chiral rings and anomalies in supersymmetric gauge theory}, JHEP \textbf{12} (2002), 071, arXiv:hep-th/0211170.
+\bibitem[22]{Costello} K.~Costello, \emph{Renormalization and Effective Field Theory}, Mathematical Surveys and Monographs \textbf{170}, American Mathematical Society, 2011.
+\bibitem[24]{CG2} K.~Costello and O.~Gwilliam, \emph{Factorization Algebras in Quantum Field Theory, Vol.~2}, Cambridge University Press, 2021.
+\bibitem[26]{DHP} N.~Drago, T.-P.~Hack, and N.~Pinamonti, \emph{The generalised principle of perturbative agreement and the thermal mass}, Ann.\ Henri Poincar\'e \textbf{18} (2017), 807--868, arXiv:1502.02705.
+\bibitem[27]{DFKR} M.~D\"utsch, K.~Fredenhagen, K.~J.~Keller, and K.~Rejzner, \emph{Dimensional regularization in position space, and a forest formula for Epstein--Glaser renormalization}, J.\ Math.\ Phys.\ \textbf{55} (2014), 122303, arXiv:1311.5424.
+\bibitem[29]{FR1} K.~Fredenhagen and K.~Rejzner, \emph{Batalin--Vilkovisky formalism in the functional approach to classical field theory}, Commun.\ Math.\ Phys.\ \textbf{314} (2012), 93--127, arXiv:1101.5112.
+\bibitem[30]{FR2} K.~Fredenhagen and K.~Rejzner, \emph{Batalin--Vilkovisky formalism in perturbative algebraic quantum field theory}, Commun.\ Math.\ Phys.\ \textbf{317} (2013), 697--725, arXiv:1110.5232.
+\bibitem[32]{Fujikawa} K.~Fujikawa, \emph{Path-integral measure for gauge-invariant fermion theories}, Phys.\ Rev.\ Lett.\ \textbf{42} (1979), 1195--1198.
+\bibitem[36]{Hollands} S.~Hollands, \emph{Renormalized quantum Yang--Mills fields in curved spacetime}, Rev.\ Math.\ Phys.\ \textbf{20} (2008), 1033--1172, arXiv:0705.3340.
+\bibitem[37]{HW} S.~Hollands and R.~M.~Wald, \emph{Conservation of the stress tensor in interacting quantum field theory in curved spacetimes}, Rev.\ Math.\ Phys.\ \textbf{17} (2005), 227--312, arXiv:gr-qc/0404074.
+\bibitem[39]{Keller} K.~J.~Keller, \emph{Dimensional Regularization in Position Space and a Forest Formula for Regularized Epstein--Glaser Renormalization}, Ph.D.\ thesis, Universit\"at Hamburg, 2010, arXiv:1006.2148.
+\bibitem[41]{Konishi} K.~Konishi, \emph{Anomalous supersymmetry transformation of some composite operators in SQCD}, Phys.\ Lett.\ B \textbf{135} (1984), 439--444.
+\bibitem[42]{KonishiShizuya} K.~Konishi and K.~Shizuya, \emph{Functional-integral approach to chiral anomalies in supersymmetric gauge theories}, Nuovo Cim.\ A \textbf{90} (1985), 111--134.
+\bibitem[45]{LLC} B.~Li, K.~Liu, and C.-M.~Chang, \emph{Holomorphic Feynman diagrams in four dimensions and the quantum BPS ring}, arXiv:2611.24160.
+\bibitem[49]{Mnev} P.~Mnev, \emph{Discrete BF theory}, arXiv:0809.1160.
+\bibitem[50]{PS} G.~Popineau and R.~Stora, \emph{A pedagogical remark on the main theorem of perturbative renormalization theory}, Nucl.\ Phys.\ B \textbf{912} (2016), 70--78.
+\bibitem[51]{RejznerBook} K.~Rejzner, \emph{Perturbative Algebraic Quantum Field Theory}, Springer, 2016.
+\bibitem[56]{SP} E.~C.~G.~Stueckelberg and A.~Petermann, \emph{La normalisation des constantes dans la th\'eorie des quanta}, Helv.\ Phys.\ Acta \textbf{26} (1953), 499--520.
+\bibitem[58]{Wang} M.~Wang, \emph{Feynman graph integrals on $\mathbb{C}^d$}, arXiv:2401.08113v4 (2025).
+\bibitem[62]{Williams} B.~R.~Williams, \emph{Renormalization for holomorphic field theories}, Commun.\ Math.\ Phys.\ \textbf{374} (2020), 1693--1742, arXiv:1809.02661.
+\end{thebibliography}
+\end{document}

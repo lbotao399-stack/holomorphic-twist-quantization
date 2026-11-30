@@ -198,6 +198,8 @@ PROVENANCE = [
     (r"\\mathrm\{LIM\}|\bcompanions?\s+scripts?\b", "internal operator/script shorthand ('LIM' / 'companion scripts')"),
     (r"\bdefined\s+as\s+(?:they\s+are|it\s+is)\b|\bwhy\s+define\b[^?.]{0,45}\bthis\s+way\b", "premature presupposition before definition ('defined as they are' / 'why define ... this way')"),
     (r"\b(?:constant\s+)?algebraic\s+(?:retraction|backward\s+contraction|contact\s+propagator)\b", "unexplained 'algebraic' qualifier; write 'algebraic (local, non-propagating)'"),
+    (r"\bWeinberg(?:--|–|-)\s*Srednicki\b|\bWeinberg\s+connection\s+matrix\b", "coined author-named notation label ('Weinberg-Srednicki' / 'Weinberg connection matrix'); cite Appendix conventions directly (C107)"),
+    (r"(?-i:\\Sigma)\s*(?:\^|_)\s*\{?(?-i:\\mu\\nu|MN|\\rho\\tau|\\rho\\sigma)\b", "forbidden '\\Sigma^{\\mu\\nu}' spin generator; always use S^{\\mu\\nu} := -(i/4)[\\gamma^\\mu, \\gamma^\\nu]_- (C108)"),
 ]
 HEDGES = [r"\bwe (?:stress|emphasize|emphasise|remark|caution|warn)\b", r"\bit (?:is|should be) (?:important|worth) (?:to )?(?:note|stress|emphasi[sz]e)",
           r"\bnote that\b", r"\bof course\b", r"\bclearly\b", r"\bobviously\b", r"\btrivially\b", r"\bit should be noted\b",

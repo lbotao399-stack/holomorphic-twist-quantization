@@ -155,6 +155,7 @@ PROMPT_RUBRIC_LEAKS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bnon[- ]defensive\b", re.IGNORECASE), "Prompt/rubric meta-phrase leak ('non-defensive') in manuscript prose."),
     (re.compile(r"\bIn[- ]Situ\s+(?:Graphical|Interpolating|Background|Feynman)|\bsummarized\s+in\s+situ\b"), "Skill buzzword leak ('In-Situ ...' / 'summarized in situ'); present the rules directly without meta-labels."),
     (re.compile(r"\b(?:scoring\s+axis|hard\s+gate|rubric)\b", re.IGNORECASE), "Scoring-system meta-leak inside manuscript."),
+    (re.compile(r"\bWeinberg(?:--|–|-)\s*Srednicki\b|\bWeinberg\s+connection\s+matrix\b", re.IGNORECASE), "Prompt-coined notation-system name leak ('Weinberg-Srednicki' / 'Weinberg connection matrix'); cite Appendix conventions directly without inventing named notation systems (C107)."),
 ]
 
 # Defensive writing ("防御性写作") and Detail-Leak / Code-Name Pollution detectors in Main Content (Axis B1)
@@ -397,6 +398,10 @@ def check_gate_a(records: list[LineRec], signature: str, vault_dir: pathlib.Path
             violations.append(GateViolation("Gate A", loc, "Forbidden sign-flipped action '-S'; work purely in S (e^{-S/\\hbar}, s\\mathcal{O} := \\{S, \\mathcal{O}\\})."))
         if re.search(r"(?:\\QBV|Q_\{\\mathrm\{BV\}\})\s*\(\s*\\sigma\s*\)", c):
             violations.append(GateViolation("Gate A", loc, "Forbidden gauge-shifted '\\QBV(\\sigma)'; Q_BV := \\{S_free, -\\} is intrinsic and gauge-fixing independent."))
+        if re.search(r"\\Sigma\s*(?:\^|_)\s*\{?(?:\\mu\\nu|MN|\\rho\\tau|\\rho\\sigma)\b", c):
+            violations.append(GateViolation("Gate A", loc, "Forbidden '\\Sigma^{\\mu\\nu}' spin generator; always use S^{\\mu\\nu} := -(i/4)[\\gamma^\\mu, \\gamma^\\nu]_- (C108)."))
+        if re.search(r"\\delta_\{\\mathrm\{gauge\}\}\\phi\^I\s*=\s*-\s*\\(?:ii|mathrm\{i\})\s*g|s_\{\\mathrm\{BRST\}\}V_\\mu(?:\{\}\^A|\^A)\s*=\s*\+?\(\\nabla_\\mu\\ghc\)", c):
+            violations.append(GateViolation("Gate A", loc, "Old gauge/BRST transformation sign; use s_{\\mathrm{BRST}}V_\\mu{}^A = -(\\nabla_\\mu\\ghc)^A and \\delta_{\\mathrm{gauge}}\\phi^I = +\\ii g\\ghc^A(t_A)^I{}_J\\phi^J globally (C111)."))
 
     if vault_dir is not None and vault_dir.exists():
         twist_note = vault_dir / "notes" / "22-4d-holomorphic-twist.md"
@@ -408,6 +413,13 @@ def check_gate_a(records: list[LineRec], signature: str, vault_dir: pathlib.Path
                 violations.append(GateViolation("Gate A (Z Sync)", twist_note.name, "Propagator '<V_mu V_nu>_t' not fed back into 22-4d-holomorphic-twist.md."))
             if r"S(\varphi; \xi_0)" not in vtxt or r"S_E" in vtxt:
                 violations.append(GateViolation("Gate A (Z Sync)", twist_note.name, "Default '_E'-free action 'S(\\varphi; \\xi_0)' not synced into 22-4d-holomorphic-twist.md."))
+            if r"s_{\mathrm{BRST}}V_\mu{}^A = -(\nabla_\mu\ghc)^A" not in vtxt:
+                violations.append(GateViolation("Gate A (Z Sync)", twist_note.name, "Minus-sign BRST variation 's_BRST V_mu^A = -(nabla_mu c)^A' not synced into 22-4d-holomorphic-twist.md (C111)."))
+        spin_note = vault_dir / "notes" / "20-spinors-twists.md"
+        if spin_note.exists():
+            stxt = spin_note.read_text(encoding="utf-8")
+            if "Weinberg–Srednicki" in stxt or "Weinberg--Srednicki" in stxt:
+                violations.append(GateViolation("Gate A (Z Sync)", spin_note.name, "Stale 'Weinberg-Srednicki' label in 20-spinors-twists.md (C107)."))
     return violations
 
 
@@ -1105,6 +1117,9 @@ def main() -> int:
     ap.add_argument("--signature", choices=["euclidean", "lorentzian", "mixed"], default="euclidean")
     ap.add_argument("--missing-bg", default="bv,costello,paqft,twist,sdr,bmhv")
     ap.add_argument("--vault", type=pathlib.Path, default=pathlib.Path("/Users/libotao/.gemini/antigravity/scratch/knowledge-vault"))
+    ap.add_argument("--story", type=pathlib.Path, default=None, help="Optional story spec JSON for integrated Strict Reader Audit (auto-detected if omitted)")
+    ap.add_argument("--math-files", default=None, help="Comma-separated foundations file stems for Strict Reader Audit (auto-detected if omitted)")
+    ap.add_argument("--skip-files", default=None, help="Comma-separated conventions file stems for Strict Reader Audit (auto-detected if omitted)")
     ap.add_argument("--json", type=pathlib.Path, default=None)
     args = ap.parse_args()
 
@@ -1121,6 +1136,60 @@ def main() -> int:
     all_gates = gate_a + gate_b + gate_c
 
     axes = evaluate_24_axes(records, bg_tags, args.main_tex.read_text(encoding="utf-8", errors="replace"))
+
+    # Integrated Strict Reader Audit (migrated into 24-axis scorer per C112):
+    # Every finding in [L], [N], [M], [S], [J] feeds directly into the 24-axis score so
+    # 1000.0/1000.0 requires 100.0/100.0 (0 findings) on Strict Reader Audit as well.
+    strict_summary: dict | None = None
+    strict_script = pathlib.Path(__file__).with_name("strict_audit.py")
+    if strict_script.exists():
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("strict_audit", strict_script)
+        if spec and spec.loader:
+            sa = importlib.util.module_from_spec(spec)
+            sys.modules["strict_audit"] = sa
+            spec.loader.exec_module(sa)  # type: ignore[union-attr]
+            base_dir = args.main_tex.parent
+            story_path = args.story
+            if story_path is None:
+                for cand_name in ("story_article.json", "story.json"):
+                    cp = base_dir / cand_name
+                    if cp.exists():
+                        story_path = cp
+                        break
+            story_data = json.loads(story_path.read_text(encoding="utf-8")) if (story_path and story_path.exists()) else None
+            if args.math_files is not None:
+                math_list = [x.strip() for x in args.math_files.split(",") if x.strip()]
+            else:
+                math_list = [s for s in ("sec5_paqft_transfer", "ch08_foundations", "appendix_def") if (base_dir / f"{s}.tex").exists()]
+            if args.skip_files is not None:
+                skip_list = [x.strip() for x in args.skip_files.split(",") if x.strip()]
+            else:
+                skip_list = [s for s in ("appendix_conventions", "appA") if (base_dir / f"{s}.tex").exists()]
+            s_res, s_rep = sa.audit(args.main_tex, story_data, math_list, skip_list, sa.DEFAULT_JARGON, set())
+            strict_summary = {**s_res, "items": [dataclasses.asdict(it) for it in s_rep.items]}
+            axis_by_code = {a.code: a for a in axes}
+            for it in s_rep.items:
+                if it.cat in ("L", "N"):
+                    target_code = "B1"
+                elif it.cat == "M" and it.sub == "pair":
+                    target_code = "D5"
+                elif it.cat == "M" and it.sub == "cover":
+                    target_code = "D3"
+                elif it.cat == "M":
+                    target_code = "B6"
+                elif it.cat == "S":
+                    target_code = "A6"
+                else:
+                    target_code = "C3"
+                ax = axis_by_code.get(target_code)
+                if ax is not None:
+                    ded_pts = round(it.pts * 2.0, 2)
+                    ax.deductions.append((it.where, ded_pts, f"[Strict {it.cat}] {it.msg}"))
+            for ax in axes:
+                tot_d = min(ax.max_pts, sum(p for _, p, _ in ax.deductions))
+                ax.earned = round(max(0.0, ax.max_pts - tot_d), 2)
+
     cat_meta = {
         1: ("Category I   (Abstract, Intro, Obstacles & Summary)", 300.0, 240.0),
         2: ("Category II  (Main Content, Zero-Leak & Diagrams)", 300.0, 240.0),
@@ -1130,10 +1199,16 @@ def main() -> int:
     cat_totals = {c: round(sum(a.earned for a in axes if a.category == c), 2) for c in cat_meta}
     total = round(sum(cat_totals.values()), 2)
 
+    strict_ok = True
+    if strict_summary is not None:
+        has_prov = any(it.get("cat") == "L" and it.get("sub") == "prov" for it in strict_summary["items"])
+        strict_ok = strict_summary["total"] >= 85.0 and not has_prov
+
     passed = (
         len(all_gates) == 0
         and total >= 920.0
         and all(cat_totals[c] >= cat_meta[c][2] for c in cat_meta)
+        and strict_ok
     )
 
     print("=" * 86)
@@ -1142,6 +1217,10 @@ def main() -> int:
     print(f"  [GATE A] Zettelkasten Bidirectional Notation: {'PASS (0)' if not gate_a else f'FAIL ({len(gate_a)})'}")
     print(f"  [GATE B] Clean Build & Direct Prose Hygiene:  {'PASS (0)' if not gate_b else f'FAIL ({len(gate_b)})'}")
     print(f"  [GATE C] Citation Integrity & Bibliography:   {'PASS (0)' if not gate_c else f'FAIL ({len(gate_c)})'}")
+    if strict_summary is not None:
+        sc = strict_summary["categories"]
+        s_parts = " ".join(f"[{k}] {v:.1f}" for k, v in sc.items() if v is not None)
+        print(f"  [STRICT] Integrated Strict Reader Audit:      {strict_summary['total']:.1f} / 100.0 ({strict_summary['n_items']} findings; {s_parts})")
     print("-" * 86)
     for c, (cname, cmax, cfloor) in cat_meta.items():
         print(f"  {cname}: {cat_totals[c]:6.1f} / {cmax:5.1f}  (floor {cfloor:.1f})")
@@ -1160,7 +1239,7 @@ def main() -> int:
             any_ded = True
             print(f"  [Axis {a.code} · -{pts:.1f} pt] {loc}: {msg}")
     if not all_gates and not any_ded:
-        print("All 3 Hard Gates PASSED and all 24 Axes achieved full marks (1000.0 / 1000.0)!")
+        print("All 3 Hard Gates PASSED, Integrated Strict Reader Audit = 100.0 / 100.0, and all 24 Axes achieved full marks (1000.0 / 1000.0)!")
 
     if args.json:
         args.json.write_text(
@@ -1174,6 +1253,7 @@ def main() -> int:
                         "gate_c": len(gate_c) == 0,
                         "violations": [dataclasses.asdict(v) for v in all_gates],
                     },
+                    "strict_audit": strict_summary,
                     "categories": cat_totals,
                     "axes": [dataclasses.asdict(a) for a in axes],
                 },
