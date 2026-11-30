@@ -9,7 +9,7 @@ with general tensors, in the twisted letters (c, b, gamma, beta) of the twist-ad
 Q_0: graded derivation, Q_0 X = 1/2 sum_{E,U} (S_X)_{EU} E U (+ mass and linear parts of Wbar on beta if switched on),
      d_{+a} commuting with Q_0 (Leibniz on the two output letters).
 Q_n (n = 1, 2): 1/2 sum over ordered (n+1)-tuples of distinct letters, Koszul sign of moving them to the front,
-     B_n = S M ... M S (chain.py, article convention, M = M_EXACT), outputs E at zeta, E' at zeta' placed in front,
+     B_n = S M ... M S (chain.py, article convention chain.CONVENTION, M = M_EXACT), outputs E at zeta, E' at zeta' placed in front,
      kernel (d_a (x) d^a)^n, each input derivative split alpha_k / beta_k, moments over R_n (flat; R_1 = {a0 >= b0}).
 Common factors (32 pi^2)^{-n} are dropped (the identity is homogeneous: Q_n carries (32 pi^2)^{-n}).
 Operators: dict key = tuple of letters (type, (p, q)) -> complex array, one axis per letter (ordered product).
@@ -313,7 +313,7 @@ def check_theory(nm, words, maxd_list, seed, with_mass=False, g=0.8):
 def main(which):
     out = {}
     try:
-        out = json.load(open("closure.json"))
+        out = json.load(open("closure" + CH.SUFFIX + ".json"))
     except Exception:
         pass
     t0 = time.time()
@@ -368,7 +368,8 @@ def main(which):
             r = check_theory_anom(nm, words, (0, 1), seed=5)
             out.setdefault("(control) anomalous matter", {})[nm] = r
             print(nm, r, f"{time.time() - t0:.0f}s", flush=True)
-    json.dump(out, open("closure.json", "w"), indent=1, default=str)
+    out["convention"] = CH.CONVENTION
+    json.dump(out, open("closure" + CH.SUFFIX + ".json", "w"), indent=1, default=str)
 
 
 def check_theory_anom(nm, words, maxd_list, seed, g=0.8):

@@ -3,7 +3,9 @@
 
 Physical letters and index placement: c^A, fhat_A (= kappa_AB fhat^B), phibar_I, psihat^I.  Tensors: C^A_{BC} ('C'),
 (t_A)^I_J ('t'), Wbar^{IJK} ('W').  Physical tree-level vertex tensors S_X (article sign convention; = chain.py
-S read through the dictionary) and the one-loop pairing M (fixed by eq:all-16-general in check_n1.py):
+S read through the dictionary) and the one-loop pairing M (fixed by eq:all-16-general in check_n1.py).
+The sign convention is chain.CONVENTION (environment variable Q2_SIGNS, default C111).  The table below is the preC111
+one; in the C111 convention every entry with an odd number of c letters among X, E, U (resp. U, V) flips sign:
 
   S_{c^A}:       (c^D, c^E)        g C^A_{DE}
   S_{phibar_I}:  (c^D, phibar_L)   i g (t_D)^L_I          (phibar_L, c^D)   i g (t_D)^L_I
@@ -34,7 +36,15 @@ UP = {"c": True, "f": False, "phib": False, "psi": True}        # index position
 
 
 def S_terms(X, x):
-    """list of (coef, factors, (E, e), (U, u)); x = name of the input index; e/u placeholders 'e', 'u'"""
+    """list of (coef, factors, (E, e), (U, u)); x = name of the input index; e/u placeholders 'e', 'u'.
+    The preC111 tensors below; C111 multiplies each entry by (-1)^(number of c among X, E, U)."""
+    T = S_terms_preC111(X, x)
+    if CH.CONVENTION == "C111":
+        T = [(((-1) ** CH.n_c(X, E, U)) * coef, facs, (E, e), (U, u)) for coef, facs, (E, e), (U, u) in T]
+    return T
+
+
+def S_terms_preC111(X, x):
     e, u = "#e", "#u"
     T = []
     if X == "c":
@@ -54,7 +64,8 @@ def S_terms(X, x):
     return T
 
 
-MPH = {("c", "f"): -4, ("f", "c"): 4, ("phib", "psi"): -I * s2, ("psi", "phib"): I * s2}
+MPH_preC111 = {("c", "f"): -4, ("f", "c"): 4, ("phib", "psi"): -I * s2, ("psi", "phib"): I * s2}
+MPH = {k: (((-1) ** CH.n_c(*k)) * v if CH.CONVENTION == "C111" else v) for k, v in MPH_preC111.items()}
 CONJ = {"c": "f", "f": "c", "phib": "psi", "psi": "phib"}
 
 
@@ -221,7 +232,37 @@ def term_tex(c, facs):
 
 # ------------------------------------------------------------------------------- eq:all-16-general as networks
 def all16_networks():
-    """the article's one-loop kernel in the same format: (X, Y) -> list of (coef, factors, E, E');
+    return all16_networks_C111() if CH.CONVENTION == "C111" else all16_networks_preC111()
+
+
+def all16_networks_C111():
+    """eq:all-16-general as printed in the C111 article (source_new/sec3_dr_oneloop.tex), transcribed directly"""
+    K = defaultdict(list)
+    K[("phib", "psi")] += [(I * s2 * g**2, [("t", ("oE", "k", "x0")), ("t", ("oEp", "x1", "k"))], "c", "c")]
+    K[("psi", "phib")] += [(I * s2 * g**2, [("t", ("oE", "x0", "k")), ("t", ("oEp", "k", "x1"))], "c", "c")]
+    K[("c", "f")] += [(-4 * g**2, [("C", ("x0", "f", "oE")), ("C", ("f", "x1", "oEp"))], "c", "c")]
+    K[("f", "c")] += [(-4 * g**2, [("C", ("f", "x0", "oE")), ("C", ("x1", "f", "oEp"))], "c", "c")]
+    K[("phib", "f")] += [(-4 * g**2, [("t", ("oE", "l", "x0")), ("t", ("x1", "oEp", "l"))], "c", "phib"),
+                         (4 * I * g**2, [("t", ("f", "oE", "x0")), ("C", ("f", "x1", "oEp"))], "phib", "c")]
+    K[("f", "phib")] += [(-4 * I * g**2, [("C", ("f", "x0", "oE")), ("t", ("f", "oEp", "x1"))], "c", "phib"),
+                         (4 * g**2, [("t", ("x0", "oE", "l")), ("t", ("oEp", "l", "x1"))], "phib", "c")]
+    K[("psi", "f")] += [(-4 * g**2, [("t", ("oE", "x0", "l")), ("t", ("x1", "l", "oEp"))], "c", "psi"),
+                        (4 * I * g**2, [("t", ("f", "x0", "oE")), ("C", ("f", "x1", "oEp"))], "psi", "c"),
+                        (-4 * s2 * g, [("W", ("x0", "oE", "m")), ("t", ("x1", "oEp", "m"))], "phib", "phib")]
+    K[("f", "psi")] += [(4 * I * g**2, [("C", ("f", "x0", "oE")), ("t", ("f", "x1", "oEp"))], "c", "psi"),
+                        (-4 * g**2, [("t", ("x0", "l", "oE")), ("t", ("oEp", "x1", "l"))], "psi", "c"),
+                        (4 * s2 * g, [("t", ("x0", "oE", "m")), ("W", ("m", "x1", "oEp"))], "phib", "phib")]
+    K[("psi", "psi")] += [(2 * I * g, [("t", ("oE", "x0", "m")), ("W", ("m", "x1", "oEp"))], "c", "phib"),
+                          (2 * I * g, [("W", ("x0", "oE", "m")), ("t", ("oEp", "x1", "m"))], "phib", "c")]
+    K[("f", "f")] += [(4 * g**2, [("C", ("oE", "x0", "f")), ("C", ("f", "x1", "oEp"))], "f", "c"),
+                      (-4 * g**2, [("C", ("f", "x0", "oE")), ("C", ("oEp", "x1", "f"))], "c", "f"),
+                      (-8 * s2 * I * g**2, [("t", ("x0", "m", "oE")), ("t", ("x1", "oEp", "m"))], "psi", "phib"),
+                      (8 * s2 * I * g**2, [("t", ("x0", "oE", "m")), ("t", ("x1", "m", "oEp"))], "phib", "psi")]
+    return K
+
+
+def all16_networks_preC111():
+    """the preC111 article's one-loop kernel in the same format: (X, Y) -> list of (coef, factors, E, E');
     inputs x0 (at x'), x1 (at x''); outputs oE (at x_1), oEp (at x_2); dummies k, l, m, f"""
     K = defaultdict(list)
     K[("phib", "psi")] += [(I * s2 * g**2, [("t", ("oE", "k", "x0")), ("t", ("oEp", "x1", "k"))], "c", "c")]
@@ -261,23 +302,31 @@ def compare_one_loop_symbolic():
     return res
 
 
-HEADER = r"""% Stage 31 / q2general: the two-loop supercharge Q_2 of a general four-dimensional N=1 gauge theory.
-% Generated by stage31/q2general/symbolic.py (do not edit by hand).  Macros of article_rewrite/main.tex:
-% \fhat, \Wb, \ghc, \cR, \fg, \ii, \dd.  Every entry of the table is verified numerically against the engine chain.py
-% on ten theories (su(2), su(3), u(1), su(2)+u(1); fundamental, adjoint, reducible anomaly-free R, random invariant Wbar).
+def header():
+    """LaTeX fragment stating the formula, in the convention CH.CONVENTION"""
+    c111 = CH.CONVENTION == "C111"
+    sg = (lambda s: ("-" if s == "+" else "+")) if c111 else (lambda s: s)   # sign of an entry odd in c
+    lam = r"-\frac{1}{2}" if c111 else r"\frac{1}{2}"
+    two = "-2" if c111 else "2"
+    pm = lambda s: "" if s == "+" else "-"
+    return (r"""% Stage 31 / q2general: the two-loop supercharge Q_2 of a general four-dimensional N=1 gauge theory.
+% Generated by stage31/q2general/symbolic.py (do not edit by hand), sign convention """ + CH.CONVENTION + r""".
+% Macros of article_rewrite/main.tex: \fhat, \Wb, \ghc, \cR, \fg, \ii, \dd.  Every entry of the table is verified
+% numerically against the engine chain.py on ten theories (su(2), su(3), u(1), su(2)+u(1); fundamental, adjoint,
+% reducible anomaly-free R, random invariant Wbar).
 In the twist-adapted scheme ($\Wb(\hbar) = \Wb$) the two-loop supercharge of a general $\mathcal{N}=1$ theory $(\fg, \cR, W, \Wb)$
 is the $3\to2$ fan. On a word $\mathcal{O} = X_1\cdots X_m$ of physical letters $X \in \{\ghc^A, \fhat{}_A, \bar{\phi}_I, \hat{\psi}_+{}^I\}$
-with symmetrized $\nabla_{+\dot{a}}$-strings, and with $\bar{\lambda}_{\dot{a}}{}^A$ read as $\frac{1}{2}\partial_{+\dot{a}}\ghc^A$,
+at points $x_1, \dots, x_m$, with symmetrized $\nabla_{+\dot{a}}$-strings and with $\bar{\lambda}_{\dot{a}}{}^A$ read as $""" + lam + r"""\partial_{+\dot{a}}\ghc^A$,
 \begin{equation}\label{eq:q2-general}
 \begin{aligned}
-Q_2\,\mathcal{O} = \frac{1}{2(32\pi^2)^2}\sum_{\substack{(r_0,r_1,r_2)\\ \text{distinct, ordered}}}\epsilon_{\mathrm{K}}(r)\sum_{E,E'}
+Q_2\,\mathcal{O} = \frac{1}{2(32\pi^2)^2}\sum_{\substack{(r_0,r_1,r_2)\\ \mathrm{distinct\ positions}}}\epsilon_{\mathrm{K}}(r)\sum_{\substack{E,E'\\\mathrm{outputs}}}
 &B_2(X_{r_0},X_{r_1},X_{r_2})_{EE'}\\
 &\times\int_{R_2}\dd^2\alpha\,\dd^2\beta\;
-\big(\nabla_{+\dot{a}}\nabla_{+\dot{b}}E\big)(x+\zeta)\,\big(\nabla_+{}^{\dot{a}}\nabla_+{}^{\dot{b}}E'\big)(x+\zeta')\;\mathcal{O}_{\widehat{r}},
+\big(\nabla_{+\dot{a}}\nabla_{+\dot{b}}E\big)\big(x(\alpha)\big)\,\big(\nabla_+{}^{\dot{a}}\nabla_+{}^{\dot{b}}E'\big)\big(x(\beta)\big)\;\mathcal{O}_{\widehat{r}},
 \end{aligned}
 \end{equation}
 where $\epsilon_{\mathrm{K}}(r)$ is the Koszul sign of moving $X_{r_0}X_{r_1}X_{r_2}$ (in this order) to the front, $\mathcal{O}_{\widehat{r}}$
-is the word with the three letters removed, and
+is the word with the three letters removed, $x(\alpha) = \sum_k\alpha_kx_{r_k}$, $x(\beta) = \sum_k\beta_kx_{r_k}$, and
 \begin{equation}\label{eq:q2-general-chain}
 \begin{gathered}
 B_2(X,Y,Z)_{EE'} = \sum_{U,V,U',V'}(S_X)_{EU}M_{UV}(S_Y)_{VU'}M_{U'V'}(S_Z)_{V'E'},\\
@@ -285,33 +334,32 @@ R_2 = \Big\{(\alpha,\beta)\in\Delta^2\times\Delta^2 : \tfrac{\alpha_0}{\beta_0}\
 \end{gathered}
 \end{equation}
 The tree-level tensors are the second derivatives $(S_X)_{EU} = \partial_E\partial_U(s_0X)$ of $s_0$ on letters,
-$s_0\ghc^A = \frac{g}{2}C^A{}_{BC}\ghc^B\ghc^C$, $s_0\bar{\phi}_I = \ii g\,\ghc^A\bar{\phi}_J(t_A)^J{}_I$,
-$s_0\hat{\psi}_+{}^I = -\ii g\,\ghc^A(t_A)^I{}_J\hat{\psi}_+{}^J - \frac{\ii}{\sqrt{2}}\Wb^{IJK}\bar{\phi}_J\bar{\phi}_K$,
-$s_0\fhat{}_A = g\,C^E{}_{AB}\ghc^B\fhat{}_E + 2\sqrt{2}\,g\,\bar{\phi}_J(t_A)^J{}_I\hat{\psi}_+{}^I$:
+$s_0\ghc^A = """ + pm(sg("+")) + r"""\frac{g}{2}C^A{}_{BC}\ghc^B\ghc^C$, $s_0\bar{\phi}_I = """ + pm(sg("+")) + r"""\ii g\,\ghc^A\bar{\phi}_J(t_A)^J{}_I$,
+$s_0\hat{\psi}_+{}^I = """ + pm(sg("-")) + r"""\ii g\,\ghc^A(t_A)^I{}_J\hat{\psi}_+{}^J - \frac{\ii}{\sqrt{2}}\Wb^{IJK}\bar{\phi}_J\bar{\phi}_K$,
+$s_0\fhat{}_A = """ + pm(sg("+")) + r"""g\,C^E{}_{AB}\ghc^B\fhat{}_E + 2\sqrt{2}\,g\,\bar{\phi}_J(t_A)^J{}_I\hat{\psi}_+{}^I$:
 \[
 \begin{gathered}
-(S_{\ghc^A})_{\ghc^D\ghc^E} = g\,C^A{}_{DE},\qquad
-(S_{\bar{\phi}_I})_{\ghc^D\bar{\phi}_L} = (S_{\bar{\phi}_I})_{\bar{\phi}_L\ghc^D} = \ii g\,(t_D)^L{}_I,\\
-(S_{\hat{\psi}_+^I})_{\ghc^D\hat{\psi}_+^L} = -(S_{\hat{\psi}_+^I})_{\hat{\psi}_+^L\ghc^D} = -\ii g\,(t_D)^I{}_L,\qquad
+(S_{\ghc^A})_{\ghc^D\ghc^E} = """ + pm(sg("+")) + r"""g\,C^A{}_{DE},\qquad
+(S_{\bar{\phi}_I})_{\ghc^D\bar{\phi}_L} = (S_{\bar{\phi}_I})_{\bar{\phi}_L\ghc^D} = """ + pm(sg("+")) + r"""\ii g\,(t_D)^L{}_I,\\
+(S_{\hat{\psi}_+^I})_{\ghc^D\hat{\psi}_+^L} = -(S_{\hat{\psi}_+^I})_{\hat{\psi}_+^L\ghc^D} = """ + pm(sg("-")) + r"""\ii g\,(t_D)^I{}_L,\qquad
 (S_{\hat{\psi}_+^I})_{\bar{\phi}_L\bar{\phi}_M} = -\ii\sqrt{2}\,\Wb^{ILM},\\
-(S_{\fhat{}_A})_{\ghc^D\fhat{}_E} = (S_{\fhat{}_A})_{\fhat{}_E\ghc^D} = g\,C^E{}_{AD},\qquad
+(S_{\fhat{}_A})_{\ghc^D\fhat{}_E} = (S_{\fhat{}_A})_{\fhat{}_E\ghc^D} = """ + pm(sg("+")) + r"""g\,C^E{}_{AD},\qquad
 (S_{\fhat{}_A})_{\bar{\phi}_L\hat{\psi}_+^M} = (S_{\fhat{}_A})_{\hat{\psi}_+^M\bar{\phi}_L} = 2\sqrt{2}\,g\,(t_A)^L{}_M,
 \end{gathered}
 \]
-and the one-loop pairing, fixed by the one-loop kernel~\eqref{eq:all-16-general} (which $B_1 = S_XMS_Y$ reproduces network by network), is
+and the one-loop pairing, fixed by the one-loop kernel~\eqref{eq:all-16-general} (which $B_1 = S_XMS_Y$ reproduces identically, with no Lie algebra chosen), is
 \[
-M_{\ghc^A\fhat{}_B} = -M_{\fhat{}_B\ghc^A} = -4\,\delta^A{}_B,\qquad M_{\bar{\phi}_I\hat{\psi}_+^J} = -M_{\hat{\psi}_+^J\bar{\phi}_I} = -\ii\sqrt{2}\,\delta_I{}^J .
+M_{\ghc^A\fhat{}_B} = -M_{\fhat{}_B\ghc^A} = """ + pm(sg("-")) + r"""4\,\delta^A{}_B,\qquad M_{\bar{\phi}_I\hat{\psi}_+^J} = -M_{\hat{\psi}_+^J\bar{\phi}_I} = -\ii\sqrt{2}\,\delta_I{}^J .
 \]
-The output points are $\zeta = \sum_r\alpha_r\theta_r$ and $\zeta' = \sum_r\beta_r\theta_r$ for inputs $\ee^{\theta_r\cdot\nabla}X_{r}$: a derivative
-$\nabla_{+\dot{a}}$ on the input in chain position $k$ becomes $\alpha_k\nabla_{+\dot{a}}$ on $E$ plus $\beta_k\nabla_{+\dot{a}}$ on $E'$,
+A derivative $\nabla_{+\dot{a}}$ on the input in chain position $k$ becomes $\alpha_k\nabla_{+\dot{a}}$ on $E$ plus $\beta_k\nabla_{+\dot{a}}$ on $E'$,
 the strings on each output are symmetrized, and an output $\partial_{+(\dot{a}_1}\cdots\partial_{+\dot{a}_k)}\ghc$ is
-$2\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_{k-1}}\bar{\lambda}_{\dot{a}_k)}$. The chiral superpotential $W$ and the mass and linear terms of $\Wb$
+$""" + two + r"""\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_{k-1}}\bar{\lambda}_{\dot{a}_k)}$. The chiral superpotential $W$ and the mass and linear terms of $\Wb$
 do not enter; the couplings are $g^3$ and $g^2\Wb$, with at most one $\Wb$.
-"""
+""")
 
 
 def make_tex(tab2, nz2):
-    lines = [HEADER]
+    lines = [header()]
     lines.append(r"\begin{table}[H]")
     lines.append(r"\centering\footnotesize")
     lines.append(r"\renewcommand{\arraystretch}{1.18}")
@@ -333,10 +381,11 @@ def make_tex(tab2, nz2):
             first = False
     lines.append(r"\bottomrule")
     lines.append(r"\end{tabular}")
+    lam = r"-\frac{1}{2}" if CH.CONVENTION == "C111" else r"\frac{1}{2}"
     lines.append(r"\caption{The two-loop fan tensors $B_2(X,Y,Z)_{EE'}$ of~\eqref{eq:q2-general} for a general $\mathcal{N}=1$ theory "
-                 r"$(\fg,\cR,\Wb)$, in physical letters; all $20$ nonzero ordered triples (the other $44$ vanish identically). "
-                 r"Free input indices $A,B,C$ (adjoint) or $I,J,K$ (matter) by slot; the output $E$ sits at $\zeta$ with index $D$ or $L$, "
-                 r"$E'$ at $\zeta'$ with index $E$ or $M$; $F,G$ and $N,P$ are summed. Inputs $\ghc$ are read as $\bar{\lambda} = \frac{1}{2}\partial_+\ghc$.}")
+                 r"$(\fg,\cR,\Wb)$, in physical letters; every triple of letter types absent from the table gives zero. "
+                 r"Input indices $A,B,C$ (adjoint) or $I,J,K$ (matter) follow the chain order; the output $E$ sits at $x(\alpha)$ with index $D$ or $L$, "
+                 r"$E'$ at $x(\beta)$ with index $E$ or $M$; $F,G$ and $N,P$ are summed. Inputs $\ghc$ are read as $\bar{\lambda} = " + lam + r"\partial_+\ghc$.}")
     lines.append(r"\label{tab:q2-general}")
     lines.append(r"\end{table}")
     return "\n".join(lines) + "\n"
@@ -374,9 +423,11 @@ def main():
            "B_1": {" ".join(w): {f"{E} {Ep}": [[str(c), f] for c, f in t] for (E, Ep), t in tab1[w].items()} for w in words1},
            "B_2": {" ".join(w): {f"{E} {Ep}": [[str(c), f] for c, f in t] for (E, Ep), t in tab2[w].items()} for w in words2},
            "nonzero triples": [" ".join(w) for w in nz2],
-           "B_1 = eq:all-16-general network by network (symbolic, canonical renaming)": sym1}
-    json.dump(out, open("q2_table.json", "w"), indent=1)
-    open("q2_general_table.tex", "w").write(make_tex(tab2, nz2))
+           "B_1 = eq:all-16-general network by network (symbolic, canonical renaming)": sym1,
+           "convention": CH.CONVENTION}
+    out["convention"] = CH.CONVENTION
+    json.dump(out, open("q2_table" + CH.SUFFIX + ".json", "w"), indent=1)
+    open("q2_general_table" + CH.SUFFIX + ".tex", "w").write(make_tex(tab2, nz2))
     return tab1, tab2
 
 

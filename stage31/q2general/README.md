@@ -7,6 +7,37 @@ Scheme: the twist-adapted one ($\bar W(\hbar)=\bar W$, Theorem thm:ct-independen
 Proposition prop:connection(2)), in which $Q_2$ is purely the $3\to2$ fan. In every other scheme the $3\to2$ part is the same
 (Proposition prop:letter-grading-invariance); the $2\to2$ and letter-raising parts are scheme choices and are not computed here.
 
+## 0. Sign convention switch (C111, 2026-11-30)
+
+The author's comment C111 sets $s_{\rm BRST}V_\mu{}^A=-(\nabla_\mu c)^A$ and $\delta_{\rm gauge}\phi=+igc^At_A\phi$, i.e. the
+involution $(c,c^\ddagger,c',c'^\ddagger,B',B'^\ddagger)\mapsto-(\dots)$, $(c_{\rm hol},b)\mapsto-(c_{\rm hol},b)$ of the earlier
+article. `chain.py` now carries a switch, environment variable `Q2_SIGNS` in {`C111` (default), `preC111`}:
+
+* **C111 (current article).** Physical $s_0$: $sc=-\frac g2Ccc$, $s\bar\phi=-igc\bar\phi t$, $s\hat\psi=+igct\hat\psi-i\sqrt2\partial\bar W$,
+  $s\hat f_A=-gC^E{}_{AB}c^B\hat f_E+2\sqrt2g\bar\phi t_A\hat\psi$; dictionary $\hat f_A=-4b_A$, $\partial_{+\dot a}c=-2\bar\lambda_{\dot a}$
+  ($\pi_\infty\bar\lambda=-\frac12\partial_+c^{(0)}$). In twisted letters this is the published (2.5) **as printed**; the twisted pairing
+  $M_{cb}=-M_{bc}=-1$, $M_{\gamma\beta}=-M_{\beta\gamma}=-1$ is unchanged, the physical one is $M_{c\hat f}=-M_{\hat fc}=+4$, $M_{\bar\phi\hat\psi}=-i\sqrt2$.
+  Every physical tensor entry ($S_X$, $M$, $B_n$, eq:all-16-general) with an odd number of $c$ letters among inputs and outputs flips sign.
+* **preC111.** The previous convention (published (2.5) with $g\to-g$, $\hat f_A=4b_A$); outputs carry the suffix `_preC111`
+  (`check_n1_preC111.json`, `q2_table_preC111.json`, `q2_general_table_preC111.tex`, `closure_preC111.json`,
+  `q2_operator_examples_preC111.json`; these reproduce the earlier committed files, B_1 and B_2 identical). Sections 1–9 below
+  were written in the preC111 convention (formulas, tables, `planar_check.json`); read them through the involution rule.
+
+Re-verification in the C111 convention (all one process each, peak memory ≤ 1.1 GB):
+* `check_n1.py`: the printed C111 eq:all-16-general (`chain.all16_general_C111`, transcribed from `source_new/sec3_dr_oneloop.tex`)
+  equals the involution of the preC111 kernel exactly (max dev 0); the least-squares fit of the four pairing constants against it
+  gives again $(-1,+1,-1,+1)$ to $10^{-13}$, worst entry deviation $3.6\cdot10^{-15}$ (`check_n1.json`).
+* `symbolic.py`: symbolic networks vs engine $3.6\cdot10^{-15}$ ($n=1$), $1.4\cdot10^{-14}$ ($n=2$); $B_1$ = printed C111 eq:all-16-general
+  network by network on all 16 pairs; same 20 nonzero triples and coupling structures; every $B_2$ entry is the preC111 entry times
+  $(-1)^{\#c}$ (35 terms, 0 violations). Output: `q2_general_table.tex` (now in the article as `ch07b_table.tex`), `q2_table.json`.
+* `closure.py triples triples_big quads mass anomalous controls` (`closure_all.log`, `closure.json`): $\hbar^0\le5.9\cdot10^{-14}$,
+  $\hbar^1\le7.9\cdot10^{-15}$, $\hbar^2\le2.1\cdot10^{-14}$ (relative) on every set, as before; anomalous and negative controls fail at order one.
+  Peak 0.71 GB, 657 s.
+* `q2_operator.py`: Examples 1, 2 unchanged; Example 4 (four-letter spectator) $c\hat f$ term now $+\frac{40}{3}$ (one $c$ output),
+  deviation $\le 9\cdot10^{-14}$; reversal check $\le10^{-15}$.
+* `fff_planar.py`: planar per-face class on $\mathrm{tr}(\cdots\hat f\hat f\hat f\cdots)$ at order 0: $+(N/16\pi^2)^2\frac{g^3}6[(\partial\partial c)(\partial\partial\hat f)-(\partial\partial\hat f)(\partial\partial c)]$
+  in the anti-Hermitian basis of appendix B, equal to eq:bmhv-s2 (fit residual $4\cdot10^{-14}$); $-\frac16$ in preC111.
+
 ## 1. The formula
 
 $$

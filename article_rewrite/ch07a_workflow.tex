@@ -10,11 +10,11 @@ Renormalization produces many objects that depend on choices: regulators, gauge-
   arr/.style={-{Stealth[length=2mm,width=1.4mm]}, line width=0.65pt, draw=MidnightBlue!85!black},
   num/.style={font=\scriptsize\bfseries}]
   \foreach \i/\ang in {0/150,1/90,2/30,3/330,4/270,5/210}{ \coordinate (p\i) at (\ang:2.35); }
-  \node[gnode] (n0) at (p0) {$[\mathcal{O}_n]$\\$\in H^1$};
+  \node[gnode] (n0) at (p0) {$[O_n]$\\$\in H^1$};
   \node[gnode] (n1) at (p1) {$\mathcal{O}^{\mathrm{CT}}_n$\\$(s_m\mathcal{O})_\eps$};
   \node[gnode] (n2) at (p2) {(I)--(V)};
   \node[lnode] (n3) at (p3) {$\Phi^{(n)}_{k}$\\$k\le n{+}1$};
-  \node[lnode] (n4) at (p4) {$\mathcal{Z}^{-1}\hat{s}\mathcal{Z}$};
+  \node[lnode] (n4) at (p4) {$\hat{s}\mapsto\hat{s}'$};
   \node[lnode] (n5) at (p5) {$d_n$\\$\BPS_{n+1}$};
   \node[num] at (150:3.45) {0}; \node[num] at (90:3.45) {1}; \node[num] at (30:3.45) {2};
   \node[num] at (330:3.45) {3}; \node[num] at (270:3.45) {4}; \node[num] at (210:3.45) {5};
@@ -33,8 +33,15 @@ The workflow applies to any perturbative BV theory in Costello's heat-kernel fra
 \begin{definition}[Input of the workflow]\label{def:wf-input}
 The input consists of the following data.
 \begin{enumerate}[label=(D\arabic*),leftmargin=*]
-  \item A graded space of fields and antifields $\sE$ with odd symplectic pairing, free BV differential $Q$ (including the constant-ghost terms of any rigid symmetry), and a local classical interaction $S_{\mathrm{cl}}$ obeying the classical master equation $QS_{\mathrm{cl}} + \frac{1}{2}\{S_{\mathrm{cl}}, S_{\mathrm{cl}}\} = 0$. The classical differential on local operators is $s_0 := Q + \{S_{\mathrm{cl}}, -\}$.
-  \item A gauge-fixing operator $Q^{\mathrm{GF}}$ with $[Q, Q^{\mathrm{GF}}] = H$ a generalized Laplacian, its heat kernel $K_t$, the propagator $P(\eps,L) = \int_\eps^L\dd t\,Q^{\mathrm{GF}}K_t$, and the scale-$t$ Laplacian $\Delta_t$ and bracket $\{-,-\}_t$ built from $K_t$, as in~\eqref{eq:costello-qme-exp}.
+  \item A graded space of fields and antifields $\sE$ with odd symplectic pairing, a free BV differential $Q$, which includes the constant-ghost terms of any rigid symmetry, and a local classical interaction $S_{\mathrm{cl}}$. The interaction obeys the classical master equation, and it defines the classical differential $s_0$ on local operators:
+  \[
+  QS_{\mathrm{cl}} + \tfrac{1}{2}\{S_{\mathrm{cl}}, S_{\mathrm{cl}}\} = 0,\qquad s_0 = Q + \{S_{\mathrm{cl}}, -\}.
+  \]
+  \item A gauge-fixing operator $Q^{\mathrm{GF}}$ whose commutator with $Q$ is a generalized Laplacian $H$, with heat kernel $K_t$ and propagator
+  \[
+  [Q, Q^{\mathrm{GF}}] = H,\qquad P(\eps,L) = \int_\eps^L\dd t\;Q^{\mathrm{GF}}K_t,
+  \]
+  together with the BV Laplacian $\Delta_t$ and the bracket $\{-,-\}_t$ at proper time $t$ built from $K_t$, as in~\eqref{eq:costello-qme-exp}.
   \item A renormalization scheme: a splitting of functions of $\eps$ into singular and finite parts, fixed once.
   \item A finite list of local operators $\mathcal{O}$ of interest, graded by ghost number, mass dimension, Lorentz spin and any further charge.
 \end{enumerate}
@@ -45,14 +52,14 @@ Two families of operations act on this data. For a bare interaction $S^B_\eps$, 
 \mathrm{Fl}_{\eps,L}(A) := \ee^{S_\eps[L]/\hbar}\,\ee^{\hbar\dP{P(\eps,L)}}\big(A\,\ee^{-S^B_\eps/\hbar}\big),\qquad
 \mathrm{Fl}^{\mathrm{c}}_{\eps,L}(A;B) := \tfrac{1}{\hbar}\big(\mathrm{Fl}_{\eps,L}(AB) - \mathrm{Fl}_{\eps,L}(A)\,\mathrm{Fl}_{\eps,L}(B)\big),
 \end{equation}
-where $S_\eps[L] = \mathcal{W}(P(\eps,L), S^B_\eps)$ as in~\eqref{eq:primer-wick-exp}, and $\mathrm{Fl}^{\mathrm{c}}$ keeps the graphs in which a propagator joins the vertices $A$ and $B$. The regularized operator is $\mathcal{O}_\eps[L] = \mathrm{Fl}_{\eps,L}(\mathcal{O}^B_\eps)$ with $\mathcal{O}^B_\eps = \mathcal{O} + \sum_{k\ge1}\hbar^k\mathcal{O}^{\mathrm{CT}}_k(\eps)$, which agrees with~\eqref{eq:costello-source-eps}. At order $\hbar^0$ the flow is the tree dressing $T_L(A) = A(\Phi_L)$ by the classical field map $\Phi_L = \Phi + P(0,L)\,\partial S_{\mathrm{cl}}(\Phi_L)$ of~\eqref{eq:tree-field-map}, which is invertible.
+where $S_\eps[L] = \mathcal{W}(P(\eps,L), S^B_\eps)$ as in~\eqref{eq:primer-wick-exp}, and $\mathrm{Fl}^{\mathrm{c}}$ keeps the graphs in which a propagator joins the vertices $A$ and $B$. The regularized operator is $\mathcal{O}_\eps[L] = \mathrm{Fl}_{\eps,L}(\mathcal{O}^B_\eps)$ with $\mathcal{O}^B_\eps = \mathcal{O} + \sum_{\substack{k\ge1\\\mathrm{loop\ orders}}}\hbar^k\mathcal{O}^{\mathrm{CT}}_k(\eps)$, which agrees with~\eqref{eq:costello-source-eps}. At order $\hbar^0$ the flow is the tree dressing $T_L(A) = A(\Phi_L)$ by the classical field map $\Phi_L = \Phi + P(0,L)\,\partial S_{\mathrm{cl}}(\Phi_L)$ of~\eqref{eq:tree-field-map}, which is invertible.
 
 \subsection{The master identity with one source}\label{subsec:wf-master}
 
-Every contribution to $s_n$ comes from one identity: the intertwining identity~\eqref{eq:primer-qme-intertwine} applied to the interaction with one source, $V_J := S^B_\eps + J\mathcal{O}^B_\eps$ with $J^2 = 0$. We first expand it, because its terms are exactly the graph classes that Step~2 evaluates.
+Every contribution to $s_n$ comes from one identity: the intertwining identity~\eqref{eq:primer-qme-intertwine} applied to the interaction with one source, $V_J = S^B_\eps + J\mathcal{O}^B_\eps$ with $J^2 = 0$. We first expand it, because its terms are exactly the graph classes that Step~2 evaluates.
 
 \begin{proposition}[One-source master identity]\label{prop:wf-master}
-Write $D_\tau(F) := QF + \frac{1}{2}\{F,F\}_\tau - \hbar\Delta_\tau F$ for the master-equation defect at scale $\tau$, $\hat{s}_{L,\eps} := Q + \{S_\eps[L], -\}_L - \hbar\Delta_L$, and $\check{K}_\eps := K_\eps - K_0$, with $\{-,-\}_{\check{K}_\eps} := \{-,-\}_\eps - \{-,-\}_0$. Then
+Write $D_\tau(F) = QF + \frac{1}{2}\{F,F\}_\tau - \hbar\Delta_\tau F$ for the master-equation defect at scale $\tau$, $\hat{s}_{L,\eps} := Q + \{S_\eps[L], -\}_L - \hbar\Delta_L$, and $\check{K}_\eps := K_\eps - K_0$, with $\{-,-\}_{\check{K}_\eps} = \{-,-\}_\eps - \{-,-\}_0$. Then
 \begin{equation}\label{eq:wf-master}
 \hat{s}_{L,\eps}\,\mathcal{O}_\eps[L] = \mathrm{Fl}_{\eps,L}\big(Q\mathcal{O}^B_\eps + \{S^B_\eps, \mathcal{O}^B_\eps\}_\eps - \hbar\Delta_\eps\mathcal{O}^B_\eps\big) - \mathrm{Fl}^{\mathrm{c}}_{\eps,L}\big(D_\eps(S^B_\eps);\,\mathcal{O}^B_\eps\big),
 \end{equation}
@@ -143,7 +150,7 @@ exists, and $s_n\mathcal{O}$ is a local operator independent of $L$. Here $(s_m\
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: the limit of the first term.} By Proposition~\ref{prop:amwi_op}, $\lim_{\eps\to0^+}\hat{s}_{L,\eps}\mathcal{O}_\eps[L] = \hat{s}_L\mathcal{O}_R[L] = (\hat{s}\mathcal{O})_R[L] = \sum_{m\ge0}\hbar^m(s_m\mathcal{O})_R[L]$, with $s_m\mathcal{O}$ local and independent of $L$.
+\emph{Step 1: the limit of the first term.} By Proposition~\ref{prop:amwi_op}, $\lim_{\eps\to0^+}\hat{s}_{L,\eps}\mathcal{O}_\eps[L] = \hat{s}_L\mathcal{O}_R[L] = (\hat{s}\mathcal{O})_R[L] = \sum_{\substack{m\ge0\\\mathrm{loop\ orders}}}\hbar^m(s_m\mathcal{O})_R[L]$, with $s_m\mathcal{O}$ local and independent of $L$.
 
 \emph{Step 2: the subtraction.} For $m < n$, $\lim_{\eps\to0^+}(s_m\mathcal{O})_\eps[L] = (s_m\mathcal{O})_R[L]$ modulo $\hbar^{n-m+1}$, because the counterterms of $s_m\mathcal{O}$ are included through that order. Hence the bracket converges to $\hbar^n(s_n\mathcal{O})_R[L]$ modulo $\hbar^{n+1}$.
 
@@ -197,7 +204,15 @@ vanish for $k > n+1$. Consequently $s_n$ is determined by its values on products
 \end{equation}
 \emph{Step 2: one component.} If $c = 1$, the single component carries the insertion and $k \le n+1$.
 
-\emph{Step 3: several components.} We argue by induction on $n$, the case $n = 0$ being the derivation $s_0$. If $c \ge 2$, exactly one component, say $\Gamma_1$, carries the insertion, since~\eqref{eq:wf-master} is linear in the insertion. The graph weight factorizes over the components, because their sole common vertex is $\mathcal{O}$, where the letters are multiplied. Let $\Gamma_1$ have order $\hbar^m$ with $m < n$. Summed over all its graphs at fixed letters, $\Gamma_1$ is the order-$\hbar^m$ bracket of~\eqref{eq:wf-recursion} on those letters, which converges to $T_L(s_m)$ by Theorem~\ref{thm:wf-recursion}; the remaining components are flow graphs of the spectator letters at order $\hbar^{n-m}$. In the limit the configuration is therefore the corresponding part of $\hbar^m(s_m\mathcal{O})_\eps[L]$, which the recursion subtracts; the error is the product of a remainder that vanishes as a power of $\eps$ with a flow that grows at most as a power of $\log\frac{L}{\eps}$, and so vanishes. The flow graphs of $(s_m\mathcal{O})_\eps[L]$ that join output letters of $s_m$ to further letters of $\mathcal{O}$ touch at most $(m+1) + (n-m) = n+1$ letters, by the induction hypothesis for $s_m$ and~\eqref{eq:wf-loop-count} for the $n-m$ loops of the flow.
+\emph{Step 3: several components.} We argue by induction on $n$, the case $n = 0$ being the derivation $s_0$. If $c \ge 2$, exactly one component, say $\Gamma_1$, carries the insertion, since~\eqref{eq:wf-master} is linear in the insertion. The graph weight factorizes over the components, because their sole common vertex is $\mathcal{O}$, where the letters are multiplied. Let $\Gamma_1$ have order $\hbar^m$ with $m < n$. Summed over all its graphs at fixed letters, $\Gamma_1$ is the order-$\hbar^m$ bracket of~\eqref{eq:wf-recursion} on those letters, and Theorem~\ref{thm:wf-recursion} gives its limit; the remaining components are flow graphs of the spectator letters at order $\hbar^{n-m}$. Schematically,
+\[
+\lim_{\eps\to0^+}\big(\Gamma_1\cdot\Gamma_2\cdots\Gamma_c\big) = T_L(s_m)\cdot\big(\text{flow of the spectators at order }\hbar^{n-m}\big) = \big[\hbar^m(s_m\mathcal{O})_\eps[L]\big]_{\hbar^n} + o(1).
+\]
+The recursion subtracts this part. The error term is a remainder that vanishes as a power of $\eps$, multiplied by a flow that grows at most as a power of $\log\frac{L}{\eps}$, so it vanishes in the limit. The flow graphs of $(s_m\mathcal{O})_\eps[L]$ that join output letters of $s_m$ to further letters of $\mathcal{O}$ touch at most
+\[
+(m+1) + (n-m) = n+1
+\]
+letters, by the induction hypothesis for $s_m$ and by~\eqref{eq:wf-loop-count} for the $n-m$ loops of the flow.
 
 \emph{Step 4: order of the operator.} After the subtraction, every term of $T_L(s_n\mathcal{O})$ acts on at most $n+1$ letters of $\mathcal{O}$ and multiplies the others; $T_L^{-1}$ acts letter by letter. A map of this form on the free graded-commutative algebra of letters and their derivatives is a differential operator of order at most $n+1$, which is the vanishing of the Koszul brackets beyond $n+1$.
 \end{proof}
@@ -210,27 +225,27 @@ We now state each step with its input, its output and the result that makes it w
 
 \subsubsection{Step 0: the action at order \texorpdfstring{$\hbar^n$}{hbar n}}
 
-The action is renormalized first, because every later step uses its graphs. Compute the singular counterterm $S^{\mathrm{CT}}_n(\eps)$ from the singular parts of the $n$-loop graphs of $S_\eps[L]$ (Input~\ref{inp:costello}(1)), and then the defect
+The action is renormalized first, because every later step uses its graphs. Compute the singular counterterm $S^{\mathrm{CT}}_n(\eps)$ from the singular parts of the $n$-loop graphs of $S_\eps[L]$ (Input~\ref{inp:costello}(1)), and then the master-equation defect at order $\hbar^n$, the obstruction $O_n$ of Input~\ref{inp:costello}(3),
 \begin{equation}\label{eq:wf-defect}
-\mathcal{O}_n := \lim_{L\to0^+}\lim_{\eps\to0^+}\Big[D_L\big(S_\eps[L]\big)\Big]_{\hbar^n}
+O_n = \lim_{L\to0^+}\lim_{\eps\to0^+}\Big[D_L\big(S_\eps[L]\big)\Big]_{\hbar^n}
 = \lim_{L\to0^+}\lim_{\eps\to0^+}\Big[\mathrm{Fl}_{\eps,L}\big(D_\eps(S^B_\eps)\big)\Big]_{\hbar^n},
 \end{equation}
-which is the flow of the classes (III), (IV) and (V) of~\eqref{eq:wf-five-insertions} without operator. By Input~\ref{inp:costello}(3), $\mathcal{O}_n$ is local, of ghost number one, and $s_0$-closed. The test is linear algebra in a finite-dimensional space, because power counting bounds the mass dimension of $\mathcal{O}_n$:
+which is the flow of the classes (III), (IV) and (V) of~\eqref{eq:wf-five-insertions} without operator. By Input~\ref{inp:costello}(3), $O_n$ is local, of ghost number one, and $s_0$-closed. The test is linear algebra in a finite-dimensional space, because power counting bounds the mass dimension of $O_n$:
 \begin{equation}\label{eq:wf-absorb}
-\mathcal{O}_n \text{ can be absorbed} \iff [\mathcal{O}_n] = 0 \in H^1(\Oloc, s_0),\qquad\text{and then}\quad S^{\mathrm{fin}}_n := -F_n,\quad s_0F_n = \mathcal{O}_n .
+O_n \text{ can be absorbed} \iff [O_n] = 0 \in H^1(\Oloc, s_0),\qquad\text{and then}\quad S^{\mathrm{fin}}_n = -F_n,\quad s_0F_n = O_n .
 \end{equation}
-A nonzero class is a genuine anomaly of the regularized symmetry, such as a gauge anomaly; for the scale symmetry of Chapter~\ref{sec:symmetry} it is the $\beta$-function term. The renormalization freedom at this order is the space of finite local counterterms compatible with the master equation,
+A nonzero class is a genuine anomaly of the regularized symmetry, such as a gauge anomaly; for the scale symmetry of Chapter~\ref{sec:symmetry} it is the $\beta$-function term. The renormalization freedom at this order is the space of finite local counterterms $\hbar^n\delta S_n$ compatible with the master equation,
 \begin{equation}\label{eq:wf-action-freedom}
-S^{\mathrm{fin}}_n \longmapsto S^{\mathrm{fin}}_n + z_n,\qquad s_0z_n = 0,\qquad
-z_n \in \underbrace{s_0\big(\Oloc^{-1}\big)}_{\text{field redefinitions}} \oplus \underbrace{H^0(\Oloc, s_0)}_{\text{couplings}},
+S^{\mathrm{fin}}_n \longmapsto S^{\mathrm{fin}}_n + \delta S_n,\qquad s_0\,\delta S_n = 0,\qquad
+\delta S_n \in \underbrace{s_0\big(\Oloc^{-1}\big)}_{\text{field redefinitions}} \oplus \underbrace{H^0(\Oloc, s_0)}_{\text{couplings}},
 \end{equation}
 together with homotopies of quantizations, classified by $H^{-1}(\Oloc, s_0)$, which act on operators by filtered isomorphisms (Lemma~\ref{lem:homotopy-operators}).
 
 \subsubsection{Step 1: operators at order \texorpdfstring{$\hbar^n$}{hbar n}}
 
-The recursion~\eqref{eq:wf-recursion} needs two renormalized flows: that of $\mathcal{O}$ itself through order $\hbar^n$, and that of the lower variations. The second is the operator
+The recursion~\eqref{eq:wf-recursion} needs two renormalized flows: that of $\mathcal{O}$ itself through order $\hbar^n$, and that of the lower variations, the operator
 \begin{equation}\label{eq:wf-lower-operator}
-\hat{s}_{<n}\mathcal{O} := \sum_{\substack{m\in\{0,\dots,n-1\}\\\mathrm{lower\ loops}}}\hbar^m s_m\mathcal{O} = (Q + \{S_{\mathrm{cl}},-\} + \hbar s_1 + \dots + \hbar^{n-1}s_{n-1})\,\mathcal{O},
+\sum_{\substack{m\in\{0,\dots,n-1\}\\\mathrm{lower\ loops}}}\hbar^m s_m\mathcal{O} = \big(Q + \{S_{\mathrm{cl}},-\} + \hbar s_1 + \dots + \hbar^{n-1}s_{n-1}\big)\,\mathcal{O},
 \end{equation}
 a finite list of local operators produced by the previous passes. Step~1 renormalizes the finite family $\{\mathcal{O}, s_0\mathcal{O}, \dots, s_{n-1}\mathcal{O}\}$: for each member $A = s_m\mathcal{O}$, compute the singular counterterm $A^{\mathrm{CT}}_{n-m}(\eps)$ from the singular parts of its $(n-m)$-loop flow graphs (Input~\ref{inp:costello}(1) over the base $\C[J]/(J^2)$). At one loop this is the counterterm trio of Lemma~\ref{lem:composite-ct-trio}: $\mathcal{O}^{\mathrm{CT}}_1$, its variation $s_0(\mathcal{O}^{\mathrm{CT}}_1)$, and the counterterm $(s_0\mathcal{O})^{\mathrm{CT}}_1$ of the variation, related by~\eqref{eq:three-ct-div-lock}. At $n$ loops the singular parts are related in the same way: the singular part of~\eqref{eq:wf-recursion} must vanish, which gives
 \begin{equation}\label{eq:wf-ct-lock}
@@ -248,11 +263,15 @@ Sum the graphs of Step~2, subtract the flows of Step~1 as in~\eqref{eq:wf-recurs
 
 \subsubsection{Step 4: freedoms and consistency}
 
-Step~4 records what the choices made in Steps~0--3 can change, and checks the result. Two kinds of finite choices enter at order $\hbar^n$: the action counterterm $z_n$ of~\eqref{eq:wf-action-freedom}, and finite operator counterterms $\mathcal{O}^{\mathrm{CT}}_n \mapsto \mathcal{O}^{\mathrm{CT}}_n + \zeta_n(\mathcal{O})$ with $\zeta_n$ a local map preserving all quantum numbers. Their effect is
+Step~4 records what the choices made in Steps~0--3 can change, and checks the result. Two kinds of finite choices enter at order $\hbar^n$: the action counterterm $\hbar^n\delta S_n$ of~\eqref{eq:wf-action-freedom}, and finite operator counterterms $\hbar^n\mathcal{O}_n$, that is, $\mathcal{O}^{\mathrm{CT}}_n \mapsto \mathcal{O}^{\mathrm{CT}}_n + \mathcal{O}_n$, where $\mathcal{O} \mapsto \mathcal{O}_n$ is a local map preserving all quantum numbers, written $(A)_n$ on a general operator $A$. Together they change the quantum differential by the intertwining relation~\eqref{eq:working-intertwine}, corrected by the antibracket of the action counterterm as in~\eqref{eq:working-action-ambiguity}:
 \begin{equation}\label{eq:wf-conjugation}
-\hat{s}' = \mathcal{Z}^{-1}\hat{s}\,\mathcal{Z} + \hbar^n\{z_n, -\} + O(\hbar^{n+1}),\qquad \mathcal{Z} = 1 + \hbar\zeta_1 + \hbar^2\zeta_2 + \cdots,
+\hat{s}'\mathcal{O} + \sum_{\substack{k\ge1\\\mathrm{loop\ orders}}}\hbar^k\big(\hat{s}'\mathcal{O}\big)_k = \hat{s}\Big(\mathcal{O} + \sum_{\substack{k\ge1\\\mathrm{loop\ orders}}}\hbar^k\mathcal{O}_k\Big) + \hbar^n\{\delta S_n, \mathcal{O}\} + O(\hbar^{n+1}).
 \end{equation}
-so that $s_n' = s_n + [s_0, \zeta_n] + \{z_n, -\} + R_n(s_1,\dots,s_{n-1};\zeta_1,\dots,\zeta_{n-1})$ as in~\eqref{eq:working-ambiguity} and~\eqref{eq:working-action-ambiguity}. A field redefinition $z_n = s_0F$ gives $\{z_n, -\} = [s_0, \{F, -\}]$, again a commutator; a coupling $z_n$ shifts $s_n$ by the first-order change of $s_0$ with that coupling. Because operator counterterms obey the same loop counting as Proposition~\ref{prop:wf-letter-bound}, $\zeta_k$ has order at most $k+1$, and the conjugation preserves the bound: $[s_a, \zeta_b]$ has order at most $(a+1)+(b+1)-1 = a+b+1$.
+Expanding order by order as in~\eqref{eq:working-ambiguity},
+\[
+s_n'\mathcal{O} = s_n\mathcal{O} + s_0\mathcal{O}_n - (s_0\mathcal{O})_n + \{\delta S_n, \mathcal{O}\} + \big(\text{terms built from } s_1, \dots, s_{n-1} \text{ and } \mathcal{O}_1, \dots, \mathcal{O}_{n-1}\big).
+\]
+A field redefinition $\delta S_n = s_0F$ gives $\{\delta S_n, -\} = [s_0, \{F, -\}]$, again a commutator with $s_0$; a non-exact $\delta S_n$ is a coupling shift, and it changes $s_n$ by the first-order change of $s_0$ with that coupling. Operator counterterms obey the same loop counting as Proposition~\ref{prop:wf-letter-bound}, so $\mathcal{O} \mapsto \mathcal{O}_k$ is a differential operator of order at most $k+1$, and the conjugation preserves the bound: the commutator of $s_a$ with $\mathcal{O} \mapsto \mathcal{O}_b$ has order at most $(a+1)+(b+1)-1 = a+b+1$.
 
 The consistency condition is the order-$\hbar^n$ part of $\hat{s}^2 = 0$,
 \begin{equation}\label{eq:wf-consistency}
@@ -264,9 +283,9 @@ which every computed $s_n$ must satisfy, kernel by kernel. It is a strong check,
 
 The invariant output of the pass is the next page. Let $[x_0] \in \BPS_n$ with representative tower $x_0 + \hbar x_1 + \dots + \hbar^{n-1}x_{n-1}$ as in Definition~\ref{def:bps-pages}. Then
 \begin{equation}\label{eq:wf-page}
-y_0 := s_nx_0 + s_{n-1}x_1 + \dots + s_1x_{n-1},\qquad d_n[x_0] := [y_0] \in \BPS_n,\qquad \BPS_{n+1} = \ker d_n/\operatorname{im}d_n,
+y_0 = s_nx_0 + s_{n-1}x_1 + \dots + s_1x_{n-1},\qquad d_n[x_0] = [y_0] \in \BPS_n,\qquad \BPS_{n+1} = \ker d_n/\operatorname{im}d_n,
 \end{equation}
-and for a surviving class one solves $s_0x_n = -y_0 + (\text{terms exact on earlier pages})$ for the next correction $x_n$, a finite linear problem in each graded piece. By Proposition~\ref{prop:wf-letter-bound}, $s_{n+1}$ acts on at most $n+2$ letters, so the next pass needs the kernels of $s_{n+1}$ on clusters of at most $n+2$ letters drawn from the letters of the surviving representatives and of their corrections $x_k$; Step~5 lists them. The pages are unchanged by every freedom of Step~4, since $\mathcal{Z}$ preserves the $\hbar$-filtration and conjugation identifies the spectral sequences (Section~\ref{subsec:working-def}).
+and for a surviving class one solves $s_0x_n = -y_0 + (\text{terms exact on earlier pages})$ for the next correction $x_n$, a finite linear problem in each graded piece. By Proposition~\ref{prop:wf-letter-bound}, $s_{n+1}$ acts on at most $n+2$ letters, so the next pass needs the kernels of $s_{n+1}$ on clusters of at most $n+2$ letters drawn from the letters of the surviving representatives and of their corrections $x_k$; Step~5 lists them. The pages are unchanged by every freedom of Step~4, since the operator counterterms preserve the $\hbar$-filtration and the intertwining relation~\eqref{eq:wf-conjugation} identifies the spectral sequences (Section~\ref{subsec:working-def}).
 
 \subsection{The workflow as an engineering problem}\label{subsec:wf-engineering}
 
@@ -294,21 +313,21 @@ Table~\ref{tab:wf-engineering} summarizes the type of each computation and the g
 
 \subsection{Sign conventions}\label{subsec:wf-signs}
 
-Every step of the workflow uses the Boltzmann weight $\ee^{-S/\hbar}$ of Chapter~\ref{sec:intro}: each vertex carries $-S_{\mathrm{int}}/\hbar$ and each line $\hbar\,\dP{P(\eps,L)}$. Evaluating the same graphs with the weight $\ee^{+S/\hbar}$ amounts to the substitution $\hbar \mapsto -\hbar$, under which
+Every step of the workflow uses the Boltzmann weight $\ee^{-S/\hbar}$ of Chapter~\ref{sec:intro}: each vertex carries $-S_{\mathrm{int}}/\hbar$ and each line $\hbar\,\dP{P(\eps,L)}$. Evaluating the same graphs with the weight $\ee^{+S/\hbar}$ amounts to the substitution $\hbar \mapsto -\hbar$, under which the loop corrections and the finite operator counterterms change by the parity of their loop order,
 \begin{equation}\label{eq:wf-hbar-sign}
-s_n \longmapsto (-1)^n s_n,\qquad \mathcal{Z} = 1 + \hbar\zeta_1 + \hbar^2\zeta_2 + \cdots \longmapsto 1 - \hbar\zeta_1 + \hbar^2\zeta_2 - \cdots .
+s_n \longmapsto (-1)^n s_n,\qquad \mathcal{O}_n \longmapsto (-1)^n\mathcal{O}_n .
 \end{equation}
 The consistency condition~\eqref{eq:wf-consistency}, the pages and all results at even loop order are invariant under~\eqref{eq:wf-hbar-sign}; the sign of $s_1$ and of every odd correction is fixed by the weight, which must therefore be used consistently in every graph evaluation.
 
-\subsection{Relation to the anomalous master Ward identity}\label{subsec:wf-paqft}
+\subsection{Relation to the anomalous master Ward identity}\label{subsec:wf-mwi}
 
 Perturbative algebraic quantum field theory organizes the same problem around the master Ward identity~\cite{DutschBoas,BD}. Its renormalized form fails by a local insertion, the anomaly $\triangle(V)$, which is of order $\hbar$ and local~\cite[Theorem~7, eqs.~(5.12)--(5.13)]{BD}. Fredenhagen and Rejzner write the renormalized quantum master equation as $\frac{1}{2}\{V+S_0, V+S_0\} = \ii\hbar\triangle(V)$ up to terms vanishing on shell and define the renormalized BV Laplacian as the derivative of the anomaly in the direction of an observable~\cite[Prop.~4.1, eqs.~(69)--(72)]{FR2}; Rejzner gives it in closed form~\cite[eqs.~(39), (44)]{Rejzner2015}:
-\begin{equation}\label{eq:wf-paqft-laplacian}
+\begin{equation}\label{eq:wf-mwi-laplacian}
 \hat{s}X = \{X, S_0 + V\} - \ii\hbar\,\triangle_V(X),\qquad \triangle_V(X) = \frac{\dd}{\dd\lambda}\Big|_{\lambda=0}\triangle(V + \lambda X),\qquad \triangle(V) = \int_0^1\triangle_{\lambda V}(V)\,\dd\lambda .
 \end{equation}
-Hollands introduced the quantum BRST differential $\hat{q} = \hat{s} + \hbar\hat{q}_1 + \cdots$ on interacting Yang--Mills fields and proved that it exists and squares to zero~\cite[eqs.~(289)--(290) of arXiv v3]{Hollands}. Taslimi Tehrani gave the explicit one-insertion formula $\hat{q}O = \hat{s}O + A(O\otimes\ee^{L})$~\cite[Def.~20, eq.~(128)]{TaslimiTehrani}, and Fr\"ob extended the construction to open algebras with constant supersymmetry ghosts, together with the hierarchy $s\,\mathsf{q}^{(k)} = -\sum_{\ell=1}^{k}\mathsf{q}^{(\ell)}\mathsf{q}^{(k-\ell)}$~\cite[Def.~1 and eqs.~(222)--(223)]{Froeb}.
+Hollands introduced the quantum BRST differential $\hat{q} = \hat{s} + \hbar\hat{q}_1 + \cdots$ on interacting Yang--Mills fields and proved that it exists and squares to zero~\cite[eqs.~(289)--(290) of arXiv v3]{Hollands}. Taslimi Tehrani gave the explicit one-insertion formula $\hat{q}O = \hat{s}O + A(O\otimes\ee^{L})$~\cite[Def.~20, eq.~(128)]{TaslimiTehrani}, and Fr\"ob extended the construction to open algebras with constant supersymmetry ghosts, together with the hierarchy $s\,\mathsf{q}^{(k)} = -\sum_{\substack{\ell\in\{1,\dots,k\}\\\mathrm{orders}}}\mathsf{q}^{(\ell)}\mathsf{q}^{(k-\ell)}$~\cite[Def.~1 and eqs.~(222)--(223)]{Froeb}.
 
-These statements are the abstract counterparts of the workflow, and Table~\ref{tab:wf-paqft} lists the correspondence; the identifications are structural, since the pAQFT sources work in Lorentzian signature with $\ee^{\ii V/\hbar}$, and we compare the objects, not the factors of $\ii$. Three features of the heat-kernel version make it computable. First, the anomaly is a sum of explicit graphs, the classes (III)--(V) of~\eqref{eq:wf-five-insertions}, and its derivative in the direction of $\mathcal{O}$ is the sum of the classes (I), (II) and (V) together with the joined term $\mathrm{Fl}^{\mathrm{c}}$, which is the term $X\cdot\ee^{-\ii V/\hbar}\{\ee^{\ii V/\hbar}, S_0\}_\star$ of~\cite[eq.~(39)]{Rejzner2015}. Second, the recursion runs over loop order from the start, whereas the pAQFT inductions run over the number of vertices and expand in $\hbar$ afterwards~\cite[Sect.~5.4.2]{BD}. Third, Proposition~\ref{prop:wf-letter-bound} bounds the number of letters that each order touches, which turns the derivative of the anomaly into finitely many kernels.
+These statements are the abstract counterparts of the workflow, and Table~\ref{tab:wf-mwi} lists the correspondence; the identifications are structural, since the cited works use Lorentzian signature with $\ee^{\ii V/\hbar}$, and we compare the objects, not the factors of $\ii$. Three features of the heat-kernel version make it computable. First, the anomaly is a sum of explicit graphs, the classes (III)--(V) of~\eqref{eq:wf-five-insertions}, and its derivative in the direction of $\mathcal{O}$ is the sum of the classes (I), (II) and (V) together with the joined term $\mathrm{Fl}^{\mathrm{c}}$, which is the term $X\cdot\ee^{-\ii V/\hbar}\{\ee^{\ii V/\hbar}, S_0\}_\star$ of~\cite[eq.~(39)]{Rejzner2015}. Second, the recursion runs over loop order from the start, whereas the inductions of~\cite{BD} run over the number of vertices and expand in $\hbar$ afterwards~\cite[Sect.~5.4.2]{BD}. Third, Proposition~\ref{prop:wf-letter-bound} bounds the number of letters that each order touches, which turns the derivative of the anomaly into finitely many kernels.
 
 \begin{table}[H]
 \centering
@@ -316,23 +335,23 @@ These statements are the abstract counterparts of the workflow, and Table~\ref{t
 \renewcommand{\arraystretch}{1.22}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Object} & \textbf{pAQFT} & \textbf{Heat-kernel workflow} \\
+\textbf{Object} & \textbf{Master Ward identity} & \textbf{Heat-kernel workflow} \\
 \midrule
 master Ward identity & renormalized MWI with anomaly~\cite[eq.~(5.12)]{BD} & intertwining identity~\eqref{eq:primer-qme-intertwine} after renormalization \\
 anomaly & $\triangle(V)$, local, order $\hbar$~\cite[eqs.~(69)--(71)]{FR2} & defect $\mathcal{O}_n$ of~\eqref{eq:wf-defect}, classes (III)--(V) \\
-derivative of the anomaly & $\triangle_V(X)$~\cite[eq.~(39)]{Rejzner2015}; $A(O\otimes\ee^L)$~\cite[eq.~(128)]{TaslimiTehrani} & $\sum_{n\ge1}\hbar^ns_n\mathcal{O}$ from~\eqref{eq:wf-master} and~\eqref{eq:wf-recursion} \\
+derivative of the anomaly & $\triangle_V(X)$~\cite[eq.~(39)]{Rejzner2015}; $A(O\otimes\ee^L)$~\cite[eq.~(128)]{TaslimiTehrani} & $\sum_{\substack{n\ge1\\\mathrm{loop\ orders}}}\hbar^ns_n\mathcal{O}$ from~\eqref{eq:wf-master} and~\eqref{eq:wf-recursion} \\
 quantum differential & $\hat{q} = \hat{s} + \hbar\hat{q}_1 + \cdots$~\cite{Hollands}; $\mathsf{q}$~\cite[eq.~(203b)]{Froeb} & $\hat{s} = s_0 + \hbar s_1 + \cdots$ \\
-nilpotency hierarchy & $s\,\mathsf{q}^{(k)} = -\sum_{\ell}\mathsf{q}^{(\ell)}\mathsf{q}^{(k-\ell)}$~\cite[eq.~(223)]{Froeb} & consistency~\eqref{eq:wf-consistency} \\
+nilpotency hierarchy & $s\,\mathsf{q}^{(k)} = -\sum_{\substack{\ell\\\mathrm{orders}}}\mathsf{q}^{(\ell)}\mathsf{q}^{(k-\ell)}$~\cite[eq.~(223)]{Froeb} & consistency~\eqref{eq:wf-consistency} \\
 removal of the anomaly & order-by-order removal~\cite[eq.~(5.68)]{BD} & Step~0,~\eqref{eq:wf-absorb} \\
 finite renormalization & Stückelberg--Petermann conjugation~\cite[eqs.~(81)--(84)]{FR2} & conjugation~\eqref{eq:wf-conjugation} \\
 \bottomrule
 \end{tabularx}
-\caption{The workflow and the pAQFT treatment of the master Ward identity. Equation numbers refer to the cited versions (Hollands: arXiv v3; Fredenhagen--Rejzner: arXiv v3).}
-\label{tab:wf-paqft}
+\caption{The workflow and the treatment of the master Ward identity in perturbative algebraic quantum field theory. Equation numbers refer to the cited versions (Hollands: arXiv v3; Fredenhagen--Rejzner: arXiv v3).}
+\label{tab:wf-mwi}
 \end{table}
 \subsection{The one-loop pass in the standard gauge}\label{subsec:wf-test-one}
 
-We ran the first pass of the workflow for $\mathcal{N}=1$ super Yang--Mills theory, with and without adjoint matter, in the standard gauge $\Qstd$ with the heat-kernel regulator, keeping all arithmetic exact. Each step produced a concrete output, which Table~\ref{tab:wf-one-loop} summarizes; the two-loop pass is the subject of Chapter~\ref{sec:q2}.
+The first pass of the workflow for $\mathcal{N}=1$ super Yang--Mills theory, with and without adjoint matter, in the standard gauge $\Qstd$ with the heat-kernel regulator, gives at each step the concrete output summarized in Table~\ref{tab:wf-one-loop}; every entry is an exact identity. The two-loop pass is the subject of Chapter~\ref{sec:q2}.
 
 \begin{table}[H]
 \centering
@@ -343,9 +362,9 @@ We ran the first pass of the workflow for $\mathcal{N}=1$ super Yang--Mills theo
 \textbf{Step} & \textbf{Outcome at one loop in $\Qstd$} \\
 \midrule
 0 & The defect $\mathcal{O}_1$ is nonzero, finite and $s_0$-exact on the bilinear sector, $\mathcal{O}_1 = s_0F_1$. The restoring counterterm $-F_1$ is a multiple of the gluon kinetic operator (with matter, also of the scalar one); it involves $V$, $\phi$, $\bar{\phi}$ alone and has vanishing bracket with every letter. The singular mass and logarithmic counterterms cancel the singular parts of the cut bubbles exactly. \\
-1 & The operator counterterms of all two-letter operators carry no $1/\eps$; their logarithms obey the three-counterterm relation~\eqref{eq:three-ct-div-lock} exactly, with all three terms computed independently. \\
+1 & The operator counterterms of all two-letter operators carry no $1/\eps$; their logarithms obey the three-counterterm relation~\eqref{eq:three-ct-div-lock} exactly, each of its three terms being a separate graph sum. \\
 2--3 & $s_1$ on all two-letter operators equals the kernel~\eqref{eq:all-16-general} up to the overall convention of Section~\ref{subsec:wf-signs}, and involves at most two letters. \\
-4 & $s_0s_1 + s_1s_0 = 0$ holds on every pair; the Konishi representative shift is the conjugation by $\zeta_1 = \kappa\,\tr(V_+\bar{\lambda})$. \\
+4 & $s_0s_1 + s_1s_0 = 0$ holds on every pair; the Konishi representative shift is the conjugation by a finite operator counterterm $\mathcal{O}_1$, a constant multiple of $\tr(V_{+\dot{a}}\bar{\lambda}^{\dot{a}})$. \\
 5 & On two-letter operators the Konishi operator is lifted to $\tr(\bar{\lambda}\bar{\lambda})$ and $\tr(\bar{\phi}\bar{\phi})$ is protected. \\
 \bottomrule
 \end{tabularx}

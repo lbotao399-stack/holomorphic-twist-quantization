@@ -266,7 +266,7 @@ def casimirs(th):
 
 def main(parts=("reversal", "examples")):
     import os, sys
-    rep = json.load(open("q2_operator_examples.json")) if os.path.exists("q2_operator_examples.json") else {}
+    rep = json.load(open("q2_operator_examples" + CH.SUFFIX + ".json")) if os.path.exists("q2_operator_examples" + CH.SUFFIX + ".json") else {}
     # --- reversal symmetry of the rule (sign structure), with derivatives up to 2 per letter
     for nm in (("su2_2+2+3", "su3_8+3+3b", "su2+u1_2(+1)+2(-1)+1(0)") if "reversal" in parts else ()):
         th = TH.make_theory(nm, seed=3)
@@ -275,7 +275,7 @@ def main(parts=("reversal", "examples")):
         print("reversal", nm, w, flush=True)
     s2 = np.sqrt(2)
     if "examples" not in parts:
-        json.dump(rep, open("q2_operator_examples.json", "w"), indent=1, default=str)
+        json.dump(rep, open("q2_operator_examples" + CH.SUFFIX + ".json", "w"), indent=1, default=str)
         return
     # --- Example 1: pure-gauge word h^{ABC} fhat_A fhat_B fhat_C, derivative order 0, h = d (su(3))
     #     prediction: gauge outputs cancel; Q_2 = -8 sqrt2 g^3 (h t t t)^L_M D^(2)[phibar_L, psihat^M]
@@ -347,7 +347,7 @@ def main(parts=("reversal", "examples")):
     rep["Example 3: (a) Q_2[C_{ABC} fhat_A (nabla_a fhat_B)(nabla^a fhat_C)], (b) Q_2[C_{ABC} fhat_A (nabla_a fhat_B) lambdabar^a_C]"] = ex3
 
     # --- Example 4: four-letter pure-gauge word (kappa^{AB} fhat_A fhat_B)^2, order 0 (one spectator)
-    #     prediction: g^3 [ -(40/3) C2(g) C^E_{XD} D^(2)[c^D, fhat_E] fhat_X
+    #     prediction (preC111; the c-fhat term flips in C111): g^3 [ -(40/3) C2(g) C^E_{XD} D^(2)[c^D, fhat_E] fhat_X
     #                       - 32 sqrt2 ((C2(R) - C2(g)/6) t_X)^L_M D^(2)[phibar_L, psihat^M] fhat_X ]
     ex4 = {}
     for nm in ("su2_fund", "su2_2+2+3", "su3_adj", "su3_8+3+3b", "su2+u1_2(+1)+2(-1)+1(0)"):
@@ -367,6 +367,8 @@ def main(parts=("reversal", "examples")):
         ad = np.einsum("exd->xed", C)                                # ad[X][E, D] = C^E_{XD}
         pred_cf = -(40.0 / 3.0) * np.einsum("ee,xed->dxe", np.diag(np.diag(cas_g)) * 0 + cas_g, ad) if False else \
             -(40.0 / 3.0) * np.einsum("ef,xfd->dxe", cas_g, ad)
+        # C111 convention: the (c, fhat) output has one c letter, so its prediction flips sign
+        pred_cf = (-1.0 if CH.CONVENTION == "C111" else 1.0) * pred_cf
         # symmetrize the prediction over the two fhat letters as canonical_monomials does (different counts: no sym)
         casR = np.einsum("aij,ajk->ik", t, t)
         pred_pp = -32 * np.sqrt(2) * np.einsum("lk,xkm->xlm", casR, t) + 32 * np.sqrt(2) / 6 * np.einsum("xlk,km->xlm", t, np.eye(t.shape[1])) * 0
@@ -382,7 +384,7 @@ def main(parts=("reversal", "examples")):
                        other_monomials_not_of_the_two_types=others)
         print("ex4", nm, ex4[nm], flush=True)
     rep["Example 4: Q_2[(kappa^{AB} fhat_A fhat_B)^2], order 0, one spectator"] = ex4
-    json.dump(rep, open("q2_operator_examples.json", "w"), indent=1, default=str)
+    json.dump(rep, open("q2_operator_examples" + CH.SUFFIX + ".json", "w"), indent=1, default=str)
 
 
 if __name__ == "__main__":

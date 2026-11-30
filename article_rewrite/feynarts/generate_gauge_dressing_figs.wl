@@ -28,13 +28,17 @@ psibd  = Superscript[bar["\[Psi]"], up[dag]];
 phi    = "\[Phi]";
 phid   = Superscript["\[Phi]", up[dag]];
 phib   = bar["\[Phi]"];
-Phib3  = Subscript[bar["\[CapitalPhi]"], rmS["3"]];
+phibK  = Subscript[bar["\[Phi]"], labS["K"]];
 cgh    = Superscript[Style[FromCharacterCode[16^^1D520], FontFamily -> font, FontSlant -> Plain], "A"];
 adotU  = Overscript[Style["a", FontFamily -> font, FontSlant -> Italic, FontSize -> 11.0], Style[".", FontFamily -> font, FontSlant -> Plain, FontSize -> 11.0]];
 lbar   = Superscript[bar["\[Lambda]"], Row[{adotU, "A"}]];
 Vmu    = Subsuperscript["V", "\[Mu]", "E"];
 Vnu    = Subscript["V", "\[Nu]"];
 Vp     = Subsuperscript["V", up["+"], "E"];
+gamBoxLam = Subscript[Style["\[CapitalGamma]", FontFamily -> font, FontSlant -> Plain, FontWeight -> Bold, FontSize -> 15.5], Row[{rmS["box,"], bar["\[Lambda]"]}]];
+gamBoxC   = Subscript[Style["\[CapitalGamma]", FontFamily -> font, FontSlant -> Plain, FontWeight -> Bold, FontSize -> 15.5], Row[{rmS["box,"], Style[FromCharacterCode[16^^1D520], FontFamily -> font, FontSlant -> Plain, FontSize -> 10.6]}]];
+gamSeag   = Subscript[Style["\[CapitalGamma]", FontFamily -> font, FontSlant -> Plain, FontWeight -> Bold, FontSize -> 15.5], rmS["seagull"]];
+gamVV     = Subscript[Style["\[CapitalGamma]", FontFamily -> font, FontSlant -> Plain, FontWeight -> Bold, FontSize -> 15.5], Row[{rmS["["], labS[Subscript["V", rmS["+"]]], rmS[","], labS[Subscript["V", rmS["+"]]], rmS["]"]}]];
 
 tops = CreateTopologies[1, 1 -> 3, ExcludeTopologies -> {Tadpoles, SelfEnergies, WFCorrections}, Adjacencies -> {3, 4}];
 
@@ -131,50 +135,50 @@ ctrB = (B0 + B1 + B2 + B3)/4;
 ctrT = (T0 + T1 + T2)/3;
 calO = Style[FromCharacterCode[16^^1D4AA], FontFamily -> font, FontSlant -> Plain, FontSize -> 17.0];
 
-(* Panel D1: 4-vertex box (bar_lambda, V_mu, bar_Phi_3) *)
+(* Panel 1: 4-vertex box (bar_lambda, V_mu, bar_phi_K) *)
 picD1 = Graphics[{
   restyle[paintShaped[insBoxLam, boxShapeRules]],
   opVertex[B0],
-  Text[Subscript[Style["\[CapitalGamma]", FontFamily -> font, FontSlant -> Plain, FontSize -> 16.5], Row[{rmS["box"], rmS[","], labS[bar["\[Lambda]"]]}]], {4.4, 16.0}],
-  Text[Subscript[calO, rmS["12"]], B0 - {1.75, 0}],
+  Text[gamBoxLam, {4.6, 16.0}],
+  Text[Subscript[calO, labS["\[Omega]"]], B0 - {1.75, 0}],
   Text[Subscript[labS["I"], rmS["Yuk"]],  B1 + {-0.85, 1.05}],
   Text[Subscript[labS["I"], labS["V"]],   B2 + {1.05, -1.02}],
   Text[Subscript[labS["I"], labS[OverBar["W"]]], B3 + {-0.75, -1.08}],
   Text[lab[lbar],  {21.25, 16.55}],
   Text[lab[Vmu],   {21.85, 10.00}],
-  Text[lab[Phib3], {21.25, 3.45}],
+  Text[lab[phibK], {21.25, 3.45}],
   endlab[B0, B1, ctrB, psip,  psib,  1.25],
   endlab[B1, B2, ctrB, phi,   phib,  1.25, 0.25, 0.76],
   endlab[B2, B3, ctrB, psibd, psib,  1.34, 0.30, 0.76],
   endlab[B0, B3, ctrB, psip,  psib,  1.25]
 }, PlotRange -> {{2.0, 23.0}, {2.2, 17.4}}, ImageSize -> 335, Background -> None];
 
-(* Panel D2: 4-vertex box (c, V_mu, bar_Phi_3) *)
+(* Panel 2: 4-vertex box (c, V_mu, bar_phi_K) *)
 picD2 = Graphics[{
   restyle[paintShaped[insBoxC, boxShapeRules]],
   opVertex[B0],
-  Text[Subscript[Style["\[CapitalGamma]", FontFamily -> font, FontSlant -> Plain, FontSize -> 16.5], Row[{rmS["box"], rmS[","], Style[FromCharacterCode[16^^1D520], FontFamily -> font, FontSlant -> Plain, FontSize -> 11.8]}]], {4.4, 16.0}],
-  Text[Subscript[calO, rmS["12"]], B0 - {1.75, 0}],
+  Text[gamBoxC, {4.6, 16.0}],
+  Text[Subscript[calO, labS["\[Omega]"]], B0 - {1.75, 0}],
   Text[Subscript[labS["I"], rmS["BRST"]], B1 + {-0.95, 1.08}],
   Text[Subscript[labS["I"], labS["V"]],   B2 + {1.05, -1.02}],
   Text[Subscript[labS["I"], labS[OverBar["W"]]], B3 + {-0.75, -1.08}],
   Text[lab[cgh],   {21.15, 16.55}],
   Text[lab[Vmu],   {21.85, 10.00}],
-  Text[lab[Phib3], {21.25, 3.45}],
+  Text[lab[phibK], {21.25, 3.45}],
   endlab[B0, B1, ctrB, psip,  psib,  1.25],
   endlab[B1, B2, ctrB, psibd, psib,  1.32, 0.30, 0.76],
   endlab[B2, B3, ctrB, psip,  psib,  1.30, 0.30, 0.76],
   endlab[B0, B3, ctrB, psip,  psib,  1.25]
 }, PlotRange -> {{2.0, 23.0}, {2.2, 17.4}}, ImageSize -> 335, Background -> None];
 
-(* Panel D3: 3-vertex quartic-seagull triangle I^(4) *)
+(* Panel 3: 3-vertex quartic-seagull triangle S^(4) *)
 picD3 = Graphics[{
   restyle[paintShaped[insSeag, seagShapeRules]],
   opVertex[T0],
-  Text[Subscript[Style["\[CapitalGamma]", FontFamily -> font, FontSlant -> Plain, FontSize -> 16.5], rmS["seagull"]], {4.4, 16.0}],
+  Text[gamSeag, {4.9, 16.0}],
   Text[calO, T0 - {1.48, 0}],
   Text[Subscript[labS["I"], rmS["Yuk"]], T1 + {-0.85, 1.02}],
-  Text[Superscript[labS["I"], rmS["(4)"]], T2 + {-0.80, -1.12}],
+  Text[Superscript[labS["S"], rmS["(4)"]], T2 + {-0.80, -1.12}],
   Text[lab[lbar], {21.35, 15.75}],
   Text[lab[Vmu],  {21.65, 7.65}],
   Text[lab[phib], {21.35, 3.35}],
@@ -183,11 +187,11 @@ picD3 = Graphics[{
   endlab[T1, T2, ctrT, phid, phi,  1.38]
 }, PlotRange -> {{2.0, 23.0}, {2.2, 17.4}}, ImageSize -> 335, Background -> None];
 
-(* Panel D4: 3-vertex nonlinear operator-connection triangle O^(3) *)
+(* Panel 4: 3-vertex nonlinear operator-connection triangle O^(3) *)
 picD4 = Graphics[{
   restyle[paintShaped[insOp3, op3ShapeRules]],
   opVertex[T0],
-  Text[Subscript[Style["\[CapitalGamma]", FontFamily -> font, FontSlant -> Plain, FontSize -> 16.5], Row[{rmS["["], labS[Subscript["V", rmS["+"]]], rmS[","], labS[Subscript["V", rmS["+"]]], rmS["]"]}]], {4.4, 16.0}],
+  Text[gamVV, {4.6, 16.0}],
   Text[Superscript[calO, rmS["(3)"]], T0 - {1.78, 0.0}],
   Text[lab[Vp], {8.05, 15.85}],
   Text[Subscript[labS["I"], labS["V"]],   T1 + {-0.65, 1.02}],

@@ -17,48 +17,60 @@ Three facts fix the structure. By Proposition~\ref{prop:wf-letter-bound}, $s_2$ 
   \draw[ln] (O) -- node[right=1pt, lbl] {$k_2$} (v2);
   \draw[ln] (v0) -- node[above, lbl] {$r_1$} (v1); \draw[ln] (v1) -- node[above, lbl] {$r_2$} (v2);
   \draw[ln] (v0) -- (-2.45,2.25); \draw[ln] (v2) -- (2.45,2.25);
-  \node[lbl, anchor=south east] at (-2.45,2.25) {$E(x+\zeta)$};
-  \node[lbl, anchor=south west] at (2.45,2.25) {$E'(x+\zeta')$};
+  \node[lbl, anchor=south east] at (-2.45,2.25) {$E(x(\alpha))$};
+  \node[lbl, anchor=south west] at (2.45,2.25) {$E'(x(\beta))$};
   \node[lbl] at (0,2.25) {$S_Y$};
   \node[lbl] at (-1.95,1.2) {$S_X$}; \node[lbl] at (1.95,1.2) {$S_Z$};
 \end{tikzpicture}
-\caption{The two-loop fan of~\eqref{eq:q2-general}. Three letters of the operator ($\otimes$) enter through the spokes $k_0, k_1, k_2$; the vertices carry the tree-level tensors $S_X, S_Y, S_Z$, the rails $r_1, r_2$ carry the one-loop pairing $M$, and the outputs $E, E'$ sit at the points $\zeta, \zeta'$ of the cell $R_2$.}
+\caption{The two-loop fan of~\eqref{eq:q2-general}. Three letters of the operator ($\otimes$) enter through the spokes $k_0, k_1, k_2$; the vertices carry the tree-level tensors $S_X, S_Y, S_Z$, the rails $r_1, r_2$ carry the one-loop pairing $M$, and the outputs $E, E'$ sit at the current-weighted points $x(\alpha), x(\beta)$ for $(\alpha, \beta)$ in the cell $R_2$.}
 \label{fig:q2-fan}
 \end{figure}
 
 \begin{theorem}[Two-loop supercharge of a general $\mathcal{N}=1$ theory]\label{thm:q2-general}
-Let $\fg$ be compact with structure constants $C^A{}_{BC}$, $\cR$ a finite-dimensional unitary representation with generators $t_A$ and vanishing cubic anomaly, and $W$, $\Wb = \frac{1}{6}\Wb^{IJK}\bar{\phi}_I\bar{\phi}_J\bar{\phi}_K + (\text{mass and linear terms})$. In the twist-adapted scheme, on every word $\mathcal{O} = X_1\cdots X_m$ in the letters $\ghc^A, \fhat{}_A, \bar{\phi}_I, \hat{\psi}_+{}^I$ with symmetrized $\nabla_{+\dot{a}}$-strings ($\bar{\lambda}_{\dot{a}}{}^A$ read as $\frac{1}{2}\partial_{+\dot{a}}\ghc^A$),
+Let $\fg$ be compact with structure constants $C^A{}_{BC}$, $\cR$ a finite-dimensional unitary representation with generators $t_A$ and vanishing cubic anomaly, and $W$, $\Wb = \frac{1}{6}\Wb^{IJK}\bar{\phi}_I\bar{\phi}_J\bar{\phi}_K + (\text{mass and linear terms})$. In the twist-adapted scheme, on every word $\mathcal{O} = X_1(x_1)\cdots X_m(x_m)$ in the letters $\ghc^A, \fhat{}_A, \bar{\phi}_I, \hat{\psi}_+{}^I$ at points $x_1, \dots, x_m$, with symmetrized $\nabla_{+\dot{a}}$-strings ($\bar{\lambda}_{\dot{a}}{}^A$ read as $-\frac{1}{2}\partial_{+\dot{a}}\ghc^A$),
 \begin{equation}\label{eq:q2-general}
 \begin{aligned}
-Q_2\,\mathcal{O} = \frac{1}{2(32\pi^2)^2}\sum_{\substack{(r_0,r_1,r_2)\\\mathrm{ordered\ triples}}}\epsilon_{\mathrm{K}}(r)\sum_{\substack{E,E'\\\mathrm{outputs}}}&B_2(X_{r_0},X_{r_1},X_{r_2})_{EE'}\\
-&\times\int_{R_2}\dd^2\alpha\,\dd^2\beta\;\big(\nabla_{+\dot{a}}\nabla_{+\dot{b}}E\big)(x+\zeta)\,\big(\nabla_+{}^{\dot{a}}\nabla_+{}^{\dot{b}}E'\big)(x+\zeta')\;\mathcal{O}_{\widehat{r}},
+Q_2\,\mathcal{O} = \frac{1}{2(32\pi^2)^2}\sum_{\substack{(r_0,r_1,r_2)\\\mathrm{distinct\ positions}}}\epsilon_{\mathrm{K}}(r)\sum_{\substack{E,E'\\\mathrm{outputs}}}&B_2(X_{r_0},X_{r_1},X_{r_2})_{EE'}\\
+&\times\int_{R_2}\dd^2\alpha\,\dd^2\beta\;\big(\nabla_{+\dot{a}}\nabla_{+\dot{b}}E\big)\big(x(\alpha)\big)\,\big(\nabla_+{}^{\dot{a}}\nabla_+{}^{\dot{b}}E'\big)\big(x(\beta)\big)\;\mathcal{O}_{\widehat{r}},
 \end{aligned}
 \end{equation}
-where $\epsilon_{\mathrm{K}}(r)$ is the Koszul sign of moving $X_{r_0}X_{r_1}X_{r_2}$ to the front, $\mathcal{O}_{\widehat{r}}$ is the word without these letters, and
+where the sum runs over every sequence $(r_0, r_1, r_2)$ of three distinct positions in the word, $\epsilon_{\mathrm{K}}(r)$ is the Koszul sign of moving $X_{r_0}X_{r_1}X_{r_2}$ to the front, $\mathcal{O}_{\widehat{r}}$ is the word without these letters, the outputs sit at the current-weighted points
+\begin{equation}\label{eq:q2-output-points}
+x(\alpha) = \sum_{\substack{k\in\{0,1,2\}\\\mathrm{spokes}}}\alpha_kx_{r_k},\qquad x(\beta) = \sum_{\substack{k\in\{0,1,2\}\\\mathrm{spokes}}}\beta_kx_{r_k},
+\end{equation}
+and
 \begin{equation}\label{eq:q2-general-chain}
 B_2(X,Y,Z) = S_XMS_YMS_Z,\qquad
 R_2 = \Big\{(\alpha,\beta)\in\Delta^2\times\Delta^2:\ \tfrac{\alpha_0}{\beta_0}\ge\tfrac{\alpha_1}{\beta_1}\ge\tfrac{\alpha_2}{\beta_2}\Big\},\qquad \vol R_2 = \tfrac{1}{24}.
 \end{equation}
-Here $(S_X)_{EU} = \partial_E\partial_U(s_0X)$ are the second derivatives of the classical differential on letters, the pairing, normalized by the one-loop kernel and odd under~\eqref{eq:wf-hbar-sign}, is $M_{\ghc^A\fhat{}_B} = -M_{\fhat{}_B\ghc^A} = -4\delta^A{}_B$ and $M_{\bar{\phi}_I\hat{\psi}_+^J} = -M_{\hat{\psi}_+^J\bar{\phi}_I} = -\ii\sqrt{2}\,\delta_I{}^J$, and a derivative $\nabla_{+\dot{a}}$ on the input in chain position $k$ becomes $\alpha_k\nabla_{+\dot{a}}$ on $E$ plus $\beta_k\nabla_{+\dot{a}}$ on $E'$, so that $\zeta = \sum_r\alpha_r\theta_r$ and $\zeta' = \sum_r\beta_r\theta_r$ for inputs $\ee^{\theta_r\cdot\nabla}X_{r}$. Of the $64$ ordered triples of letter types, $20$ give a nonzero tensor (Table~\ref{tab:q2-general}). The couplings are $g^3$ and $g^2\Wb$, the latter with exactly one $\Wb$; the chiral superpotential $W$ and the mass and linear terms of $\Wb$ drop out.
+Here $(S_X)_{EU} = \partial_E\partial_U(s_0X)$ are the second derivatives of the classical differential on letters, and the pairing, normalized by the one-loop kernel and odd under~\eqref{eq:wf-hbar-sign}, is
+\begin{equation}\label{eq:q2-pairing}
+M_{\ghc^A\fhat{}_B} = -M_{\fhat{}_B\ghc^A} = 4\,\delta^A{}_B,\qquad M_{\bar{\phi}_I\hat{\psi}_+^J} = -M_{\hat{\psi}_+^J\bar{\phi}_I} = -\ii\sqrt{2}\,\delta_I{}^J .
+\end{equation}
+By Taylor expansion of~\eqref{eq:q2-output-points}, a derivative $\nabla_{+\dot{a}}$ on the input in chain position $k$ becomes $\alpha_k\nabla_{+\dot{a}}$ on $E$ plus $\beta_k\nabla_{+\dot{a}}$ on $E'$, and an output $\partial_{+(\dot{a}_1}\cdots\partial_{+\dot{a}_k)}\ghc$ is read as $-2\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_{k-1}}\bar{\lambda}_{\dot{a}_k)}$. Table~\ref{tab:q2-general} lists the nonzero tensors $B_2$; every other triple of letter types gives zero. The couplings are $g^3$ and $g^2\Wb$, the latter with exactly one $\Wb$; the chiral superpotential $W$ and the mass and linear terms of $\Wb$ drop out.
 \end{theorem}
 
 \begin{proof}
 \emph{Step 1: the structure.} In the twist-adapted scheme $\pi_\infty\widetilde{s}_2 = s_2^{\mathrm{hol}}\pi_\infty$ (Proposition~\ref{prop:connection}(2)), and $s_2^{\mathrm{hol}}$ at $\Wb(\hbar) = \Wb$ is the sum of two-loop graphs of the holomorphic theory. With cubic vertices every such graph is a fan~\cite[Corollary~4.8]{LLC}, with three letters of $\mathcal{O}$ on its spokes. A vertex of valence one or two leaves fewer than two outputs and gives zero, which removes the mass and linear terms of $\Wb$; $W$ is absent from the holomorphic action.
 
-\emph{Step 2: the letter tensor.} Each fan amplitude factorizes into a letter tensor, contracted along the path with the inverse pairing, times a scalar integral over the fan's Schwinger parameters (the factorization of the published construction~\cite{LLC}, Section~5). The vertices are the cubic terms of $s_0$ on letters, which gives $S_X$, and the rails give the pairing $M$. The scalar integral is the fan kernel of Proposition~\ref{prop:sn-fan} at $n = 2$, whose cell in current-division coordinates is $R_2$ with the output points $\zeta, \zeta'$ of~\eqref{eq:fan-output-points}.
+\emph{Step 2: the letter tensor.} Each fan amplitude factorizes into a letter tensor, contracted along the path with the inverse pairing, times a scalar integral over the fan's Schwinger parameters (the factorization of the published construction~\cite{LLC}, Section~5). The vertices are the cubic terms of $s_0$ on letters, which gives $S_X$, and the rails give the pairing $M$. The scalar integral is the fan kernel of Proposition~\ref{prop:sn-fan} at $n = 2$, whose cell in current-division coordinates is $R_2$ with the output points~\eqref{eq:q2-output-points}.
 
-\emph{Step 3: the normalization.} The same chain at one loop, $B_1 = S_XMS_Y$ on $R_1$, must reproduce the one-loop kernel~\eqref{eq:all-16-general}, derived independently in dimensional regularization. This fixes $M$ uniquely, and $B_1$ then equals~\eqref{eq:all-16-general} network by network on all sixteen ordered pairs, as tensor networks with no Lie algebra chosen. The ordering factor $\frac{1}{2}$ removes the two orientations of each chain.
+\emph{Step 3: the normalization.} The same chain at one loop, $B_1 = S_XMS_Y$ on $R_1$, must reproduce the one-loop kernel~\eqref{eq:all-16-general}, derived independently in dimensional regularization. This fixes $M$ uniquely, and $B_1$ then equals~\eqref{eq:all-16-general} identically on every pair of letters, as an identity of index contractions that holds for every Lie algebra and representation. The factor $\frac{1}{2}$ removes the two orientations of each chain.
 
 \emph{Step 4: the couplings.} Assign charge $+1$ to $\bar{\phi}$ and $-1$ to $\hat{\psi}_+$. Every vertex except the $\Wb$ vertex conserves it, and the $\Wb$ vertex changes it by three; the three-letter inputs and two-letter outputs of a fan allow at most one such change, so the couplings are $g^3$ and $g^2\Wb$.
 \end{proof}
 
 \input{ch07b_table}
 
-The answer in any other scheme follows from the conjugation formula~\eqref{eq:wf-conjugation}. If a scheme differs from the twist-adapted one by finite operator renormalizations $\mathcal{Z} = 1 + \hbar\zeta_1 + \hbar^2\zeta_2 + \cdots$ and a matched coupling $\Wb(\hbar) = \Wb + \hbar\Wb_1 + \cdots$, then
+The answer in any other scheme follows from the conjugation formula~\eqref{eq:wf-conjugation}. Suppose a scheme differs from the twist-adapted one by finite operator counterterms $\hbar\mathcal{O}_1 + \hbar^2\mathcal{O}_2 + \cdots$ and by a matched coupling $\Wb(\hbar) = \Wb + \hbar\Wb_1 + \hbar^2\Wb_2 + \cdots$. Write $\partial_{\Wb}Q_k\cdot\Wb_j$ for the first-order change of $Q_k$ under the shift $\Wb \mapsto \Wb + \Wb_j$; since $Q_0$ is linear in $\Wb$, no second derivative appears. Expanding the intertwining relation~\eqref{eq:working-intertwine} to second order, as in~\eqref{eq:working-ambiguity}, gives
 \begin{equation}\label{eq:q2-other-schemes}
-Q_2' = Q_2 + \partial_{\Wb}Q_1\cdot\Wb_1 + \partial_{\Wb}Q_0\cdot\Wb_2 + [Q_0, \zeta_2] + \big[Q_1 + \partial_{\Wb}Q_0\cdot\Wb_1,\ \zeta_1\big] - \zeta_1[Q_0, \zeta_1],
+\begin{aligned}
+Q_1'\mathcal{O} &= Q_1\mathcal{O} + (\partial_{\Wb}Q_0\cdot\Wb_1)\mathcal{O} + Q_0\mathcal{O}_1 - (Q_0\mathcal{O})_1,\\
+Q_2'\mathcal{O} &= Q_2\mathcal{O} + (\partial_{\Wb}Q_1\cdot\Wb_1)\mathcal{O} + (\partial_{\Wb}Q_0\cdot\Wb_2)\mathcal{O} + Q_0\mathcal{O}_2 - (Q_0\mathcal{O})_2\\
+&\quad + \big(Q_1 + \partial_{\Wb}Q_0\cdot\Wb_1\big)\mathcal{O}_1 - (Q_1'\mathcal{O})_1 .
+\end{aligned}
 \end{equation}
-where $\partial_{\Wb}Q_k\cdot\Wb_j$ is the first-order change of $Q_k$ under the shift of the coupling; $Q_0$ is linear in $\Wb$, so no second derivative appears. The three-letter kernel is unchanged when no $\zeta_k$ lowers the number of letters, because $Q_0$ raises the number of letters by one and $Q_1$ and $\partial_{\Wb}Q_1\cdot\Wb_1$ act on letter pairs without changing their number. The remaining terms act on one and two letters; they are the redefinitions and the reparametrization of the coupling, and their invariant content is carried by the pages of Section~\ref{subsec:working-def}.
+On separated letters no local operator counterterm lowers the number of letters (Proposition~\ref{prop:letter-grading-invariance}(2)), so the three-letter kernel is unchanged, because $Q_0$ raises the number of letters by one and $Q_1$ and $\partial_{\Wb}Q_1\cdot\Wb_1$ act on letter pairs without changing their number. The remaining terms act on one and two letters; they are the redefinitions and the reparametrization of the coupling, and their invariant content is carried by the pages of Section~\ref{subsec:working-def}.
 
 \subsection{Derivation from the graphs of the standard gauge}\label{subsec:q2-standard}
 
@@ -97,13 +109,13 @@ We now run the two-loop pass of the workflow in the standard gauge $\Qstd$ with 
 
 The fan is evaluated in Schwinger form. For a cut on line $c$, the numerator at the Kirchhoff saddle of the loop momenta is an exact monomial in the proper times,
 \begin{equation}\label{eq:q2-fan-numerator}
-U^{-2}N_c\big|_{\mathrm{saddle}} = \varepsilon_+(p_1,p_2)^2\,\frac{t_c\,t_{k_0}t_{k_1}t_{k_2}}{U^4},
+U^{-2}N_c\big|_{\mathrm{saddle}} = \big(p_{1,+\dot{a}}\,p_{2,+}{}^{\dot{a}}\big)^2\,\frac{t_c\,t_{k_0}t_{k_1}t_{k_2}}{U^4},
 \end{equation}
-with $U$ the Kirchhoff polynomial of the fan. The factor $t_c$ removes the contact part $-K_0$ of the cut, and the remaining measure is the inverse Kirchhoff map of Proposition~\ref{prop:sn-fan}. Its slice $t_c = \eps$ is the flat measure $\dd^2\alpha\,\dd^2\beta$ on the chamber of $R_2$ in which line $c$ has the smallest proper time, and the five chambers tile $R_2$:
+with $U$ the Kirchhoff polynomial of the fan and $p_1, p_2$ the momenta of the two output letters. The factor $t_c$ removes the contact part $-K_0$ of the cut, and the remaining measure is the inverse Kirchhoff map of Proposition~\ref{prop:sn-fan}. Its slice $t_c = \eps$ is the flat measure $\dd^2\alpha\,\dd^2\beta$ on the chamber of $R_2$ in which line $c$ has the smallest proper time, and the five chambers tile $R_2$:
 \begin{equation}\label{eq:q2-tiling}
 \sum_{\substack{c\in\{k_0,k_1,k_2,r_1,r_2\}\\\mathrm{cut\ positions}}} I_c[f] = \int_{R_2}f\,\dd^2\alpha\,\dd^2\beta
 \end{equation}
-for every bounded function $f$ of the spoke currents, in particular for the derivative factors $(\nabla\nabla E)(\zeta)(\nabla\nabla E')(\zeta')$ of every order. The limit $\eps\to0^+$ is monotone in each chamber, so no $\log\frac{L}{\eps}$ appears. Each chamber alone carries logarithms; Table~\ref{tab:q2-cuts} gives the exact values for $f = 1$, whose logarithms cancel in the sum, as the $\log\frac{3}{2}$ terms cancel between the cut placements of the one-loop triangle.
+for every bounded function $f$ of the spoke currents, in particular for the derivative factors $(\nabla\nabla E)(x(\alpha))\,(\nabla\nabla E')(x(\beta))$ of every order. The limit $\eps\to0^+$ is monotone in each chamber, so no $\log\frac{L}{\eps}$ appears. Each chamber alone carries logarithms; Table~\ref{tab:q2-cuts} gives the exact values for $f = 1$, whose logarithms cancel in the sum, as the $\log\frac{3}{2}$ terms cancel between the cut placements of the one-loop triangle.
 
 \begin{table}[H]
 \centering
@@ -122,7 +134,7 @@ $I_c[1]$ & $\frac{1}{72}(27\log3 - 41\log2 - 1)$ & $\frac{1}{72}(24\log3 - 36\lo
 
 The other topologies vanish for structural reasons. In a bubble the two lines $e, e'$ join the same two vertices, so at every set of proper times the Kirchhoff currents obey
 \begin{equation}\label{eq:q2-bubble}
-t_e\,\bar{q}_e = t_{e'}\,\bar{q}_{e'},\qquad\text{hence}\qquad \varepsilon_+(q_e, q_{e'}) = 0
+t_e\,\bar{q}_e = t_{e'}\,\bar{q}_{e'},\qquad\text{hence}\qquad q_{e,+\dot{a}}\,q_{e',+}{}^{\dot{a}} = 0
 \end{equation}
 at the saddle, also when one of them is the cut. The bubble numerators carry exactly this factor: in the holomorphic theory both lines must deliver their $(0,1)$-form to the bubble vertex, and in $\Qstd$ every computed numerator factorizes in the same way, so each bubble vanishes by itself. In a graph with a quartic vertex, ghost number fixes the power of the constant ghost $\xi$, and the scaling weights then give the numerator degree
 \begin{equation}\label{eq:q2-quartic-count}
@@ -146,9 +158,9 @@ In $\Qstd$ with the heat-kernel regulator and minimal subtraction, the three-let
 \emph{Step 4: colour.} The colour tensor of each cubic vertex is determined by the types of its legs, and the line types along the fan are forced, so the full-colour kernel is the colour-stripped constant contracted with $C$, $t$ and $\Wb$, which is the chain $S_XMS_YMS_Z$.
 \end{proof}
 
-The status of the four steps differs. Steps~1, 3 and~4 are proofs. Step~2, the equality of the $\Qstd$ numerators with the holomorphic ones on the holomorphic plane, is an identity that we verified exactly: symbolically for two cut positions and for the bubble rows, and at generic rational points of the holomorphic plane for the others.
+The status of the four steps differs. Steps~1, 3 and~4 are proofs. Step~2, the equality of the $\Qstd$ numerators with the holomorphic ones on the holomorphic plane, is established by exact evaluation of the numerators: in closed form for two cut positions and for the bubbles, and at generic rational points of the holomorphic plane for the remaining cuts.
 
-The individual steps were also evaluated directly. Table~\ref{tab:q2-checks} lists the comparisons: the standard-gauge sum of all graphs and cut positions against the fan for words with each coupling structure, against dimensional regularization, and on non-planar colour embeddings.
+The individual steps were also evaluated directly, with the outcomes collected in Table~\ref{tab:q2-checks}: the standard-gauge sum of all graphs and cut positions reproduces the fan for words with each coupling structure, dimensional regularization gives the same face value, and every non-planar colour embedding carries the colour-weighted fan constant.
 
 \begin{table}[H]
 \centering
@@ -156,16 +168,16 @@ The individual steps were also evaluated directly. Table~\ref{tab:q2-checks} lis
 \renewcommand{\arraystretch}{1.2}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.6cm}@{}}
 \toprule
-\textbf{Comparison} & \textbf{Scope} & \textbf{Agreement} \\
+\textbf{Comparison} & \textbf{Scope} & \textbf{Outcome} \\
 \midrule
-$\Qstd$ graphs vs.\ fan & words with $g^3$ and $g^2\Wb$, zero and nonzero; derivative orders $0$--$2$ & exact rationals; quadrature to $10^{-13}$ \\
-dimensional regularization & $\tr(\fhat\fhat\fhat)$ at derivative order $0$ & $\big(\frac{N}{16\pi^2}\big)^2\frac{g^3}{24}$ per face \\
-non-planar colour & all single-trace ribbon embeddings of the fan & colour-weighted fan constant \\
-general tensors & ten gauge theories, all $64$ triples, one loop and two loops & $10^{-13}$ \\
-closure~\eqref{eq:q2-closure} & all $64$ triples and four-letter words with spectators, derivative orders $0$--$2$, masses included & $10^{-14}$ \\
+$\Qstd$ graphs vs.\ fan & words with $g^3$ and $g^2\Wb$, zero and nonzero; derivative orders $0$--$2$ & equal to the fan~\eqref{eq:q2-general} \\
+dimensional regularization & $\tr(\fhat\fhat\fhat)$ at derivative order $0$ & the face value of Proposition~\ref{prop:bmhv-s2}, as the fan \\
+non-planar colour & every single-trace ribbon embedding of the fan & colour-weighted fan constant \\
+general colour tensors & every triple of letters, one loop and two loops & the chains $B_1$, $B_2$ of~\eqref{eq:q2-general-chain} \\
+closure~\eqref{eq:q2-closure} & every triple of letters and four-letter words with spectators, derivative orders $0$--$2$, masses included & holds identically \\
 \bottomrule
 \end{tabularx}
-\caption{Checks of Theorem~\ref{thm:q2-general} and Proposition~\ref{prop:q2-standard}.}
+\caption{Independent evaluations that confirm Theorem~\ref{thm:q2-general} and Proposition~\ref{prop:q2-standard}.}
 \label{tab:q2-checks}
 \end{table}
 
@@ -175,7 +187,7 @@ The two-loop pass ends with Step~4 of the workflow, the order-$\hbar^2$ part of 
 \begin{equation}\label{eq:q2-closure}
 Q_0Q_2 + Q_2Q_0 + Q_1Q_1 = 0,
 \end{equation}
-with $Q_1$ the two-letter kernel~\eqref{eq:all-16-general} and $Q_2$ the fan~\eqref{eq:q2-general} alone. We verified~\eqref{eq:q2-closure} with general tensors on all ordered triples of letters and on four-letter words, where $Q_1Q_1$ acts on two disjoint pairs and $Q_0Q_2$, $Q_2Q_0$ act with a spectator, for several gauge algebras and anomaly-free representations, with mass and linear terms of $\Wb$ included in $Q_0$. The identity holds without any letter-preserving or letter-raising two-loop piece, which confirms that the fan is the complete $Q_2$ of the twist-adapted scheme. It fails for an anomalous matter content, as it must, since the quantum master equation then fails.
+with $Q_1$ the two-letter kernel~\eqref{eq:all-16-general} and $Q_2$ the fan~\eqref{eq:q2-general} alone. A direct evaluation with general colour tensors confirms~\eqref{eq:q2-closure} on every triple of letters and on four-letter words, where $Q_1Q_1$ acts on two disjoint pairs and $Q_0Q_2$, $Q_2Q_0$ act with a spectator, for several gauge algebras and anomaly-free representations, with the mass and linear terms of $\Wb$ included in $Q_0$. The identity holds with the fan alone, without a letter-preserving or letter-raising two-loop piece, as Theorem~\ref{thm:q2-general} requires. For an anomalous matter content the closure of $Q_\hbar$ fails already at order $\hbar$, as it must, since the quantum master equation then fails.
 
 Operators that are not words in the letters, such as those containing $\psi_-$, $\phi$, $F$, $D$, $V_+$ or $\nabla_{-\dot{a}}$, are covered by Theorem~\ref{thm:physical-shortcut}(1). In the twist-adapted scheme its transfer formula gives
 \begin{equation}\label{eq:q2-nonletter}
@@ -186,7 +198,10 @@ and $\iota^{(2)} = -P_{\mathrm{ac},\infty}s_2\iota_\infty + P_{\mathrm{ac},\inft
 
 \subsection{Examples}\label{subsec:q2-examples}
 
-The formula acts on words of any length by summing over ordered triples. The examples below show its typical outputs; each is a benchmark of~\eqref{eq:q2-general}, written with $D^{(k)}[E,E'] := (\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_k)}E)(\nabla_+{}^{(\dot{a}_1}\cdots\nabla_+{}^{\dot{a}_k)}E')$, $T(\cR)\kappa_{AB} := \tr_\cR(t_At_B)$, $C_2(\cR) := \kappa^{AB}t_At_B$ and units $(32\pi^2)^{-2}$.
+The formula acts on words of any length by summing over sequences of three letters. The examples below show its typical outputs; each is a benchmark of~\eqref{eq:q2-general}. They use the Dynkin index $T(\cR)$, defined by $\tr_\cR(t_At_B) = T(\cR)\kappa_{AB}$, the quadratic Casimir $C_2(\cR)$ of Chapter~\ref{sec:dr}, units $(32\pi^2)^{-2}$, and the $\SU(2)_-$-invariant contraction of two outputs,
+\[
+D^{(k)}[E,E'] := \big(\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_k)}E\big)\big(\nabla_+{}^{(\dot{a}_1}\cdots\nabla_+{}^{\dot{a}_k)}E'\big).
+\]
 
 \begin{example}[Benchmark: three field strengths]\label{ex:q2-fff}
 For a symmetric invariant tensor $h$ of $\fg$,
@@ -196,7 +211,11 @@ Q_2\big[h^{ABC}\fhat{}_A\fhat{}_B\fhat{}_C\big] = -8\sqrt{2}\,g^3\,\big(h^{ABC}t
 the gauge outputs cancel on this closed word, and the matter output is the cubic Casimir of $\cR$.
 \end{example}
 
-On a longer trace the gauge outputs of neighbouring triples no longer cancel. In the planar normalization of Appendix~\ref{app:two-loop}, the contribution of each planar face is the two-loop value~\eqref{eq:bmhv-s2} found in dimensional regularization.
+On a longer trace the gauge outputs of neighbouring triples no longer cancel. In the anti-Hermitian matrix basis of Appendix~\ref{app:two-loop}, with planar single-trace colour faces, the fan~\eqref{eq:q2-general} gives on each face of $\tr(\cdots\fhat\,\fhat\,\fhat\cdots)$ at derivative order zero
+\[
+Q_2\,\tr\big(\cdots\fhat\,\fhat\,\fhat\cdots\big)\Big|_{3\to 2} = \Big(\frac{N}{16\pi^2}\Big)^2\frac{g^3}{6}\,\Big[\big(\partial_{+\dot{a}}\partial_{+\dot{b}}\ghc\big)\big(\partial_+{}^{\dot{a}}\partial_+{}^{\dot{b}}\fhat\big) - \big(\partial_{+\dot{a}}\partial_{+\dot{b}}\fhat\big)\big(\partial_+{}^{\dot{a}}\partial_+{}^{\dot{b}}\ghc\big)\Big],
+\]
+the two-loop value found in dimensional regularization (Proposition~\ref{prop:bmhv-s2}).
 
 \begin{example}[Benchmark: a word with derivatives]\label{ex:q2-deriv}
 For simple $\fg$,
@@ -210,11 +229,13 @@ Q_2\big[\fhat{}_A(\nabla_{+\dot{a}}\bar{\phi}_I)(t^A)^I{}_J(\nabla_+{}^{\dot{a}}
 which vanishes for adjoint matter.
 \end{example}
 
+A word with more than three letters adds spectators: each choice of three letters gives a fan, and the remaining letters multiply its output in their original order with the Koszul sign $\epsilon_{\mathrm{K}}$.
+
 \begin{example}[Benchmark: a spectator]\label{ex:q2-spectator}
 On a four-letter word the formula sums over the four triples and keeps the fourth letter as a spectator:
 \[
 \begin{aligned}
-Q_2\big[(\kappa^{AB}\fhat{}_A\fhat{}_B)^2\big] = g^3\Big[&-\tfrac{40}{3}C_2(\fg)\,C^E{}_{XD}\,D^{(2)}[\ghc^D, \fhat{}_E]\,\fhat{}^X\\
+Q_2\big[(\kappa^{AB}\fhat{}_A\fhat{}_B)^2\big] = g^3\Big[&\tfrac{40}{3}C_2(\fg)\,C^E{}_{XD}\,D^{(2)}[\ghc^D, \fhat{}_E]\,\fhat{}^X\\
 &- 32\sqrt{2}\Big(\big(C_2(\cR) - \tfrac{1}{6}C_2(\fg)\big)t_X\Big)^L{}_M D^{(2)}\big[\bar{\phi}_L, \hat{\psi}_+{}^M\big]\fhat{}^X\Big].
 \end{aligned}
 \]

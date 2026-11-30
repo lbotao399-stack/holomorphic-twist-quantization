@@ -554,6 +554,9 @@ def mk_axis(code: str, cat: int, title: str, max_pts: float, deds: list[tuple[st
 # 24 Specific Scored Axes (Categories I, II, III, IV)
 # ============================================================================
 
+PRIMER_FILES: set[str] = {"sec2_primer.tex"}
+
+
 def evaluate_24_axes(records: list[LineRec], missing_bg: list[str], preamble_text: str = "") -> list[AxisScore]:
     out: list[AxisScore] = []
     full_text = "\n".join(r.clean for r in records)
@@ -687,7 +690,7 @@ def evaluate_24_axes(records: list[LineRec], missing_bg: list[str], preamble_tex
         for pat, msg in DEFENSIVE_PATTERNS:
             if pat.search(r.clean):
                 d_b1.append((f"{r.file}:{r.lineno}", 2.0, msg))
-        if r.file == "sec2_primer.tex":
+        if r.file in PRIMER_FILES:
             for pat, msg in PRIMER_FORWARD_LEAKS:
                 if pat.search(r.clean):
                     d_b1.append((f"{r.file}:{r.lineno}", 2.0, msg))
@@ -1122,6 +1125,7 @@ def main() -> int:
     ap.add_argument("--story", type=pathlib.Path, default=None, help="Optional story spec JSON for integrated Strict Reader Audit (auto-detected if omitted)")
     ap.add_argument("--math-files", default=None, help="Comma-separated foundations file stems for Strict Reader Audit (auto-detected if omitted)")
     ap.add_argument("--skip-files", default=None, help="Comma-separated conventions file stems for Strict Reader Audit (auto-detected if omitted)")
+    ap.add_argument("--primer-files", default="", help="Comma-separated file names of the pedagogical primer chapter (in addition to sec2_primer.tex) where the scale/dilatation warm-up vocabulary belongs")
     ap.add_argument("--json", type=pathlib.Path, default=None)
     args = ap.parse_args()
 
@@ -1137,6 +1141,7 @@ def main() -> int:
     gate_c = check_gate_c(args.main_tex, records, bib_lines)
     all_gates = gate_a + gate_b + gate_c
 
+    PRIMER_FILES.update(f.strip() for f in args.primer_files.split(",") if f.strip())
     axes = evaluate_24_axes(records, bg_tags, args.main_tex.read_text(encoding="utf-8", errors="replace"))
 
     # Integrated Strict Reader Audit (migrated into 24-axis scorer per C112):

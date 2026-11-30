@@ -65,8 +65,21 @@ def main():
         report["per theory"][nm] = dict(per_pair=per, dims=[th["C"].shape[0], th["t"].shape[1]],
                                         n_inv_cubics=th["n_inv_cubics"])
     report["worst deviation (all theories, all 16 pairs, all outputs)"] = worst
-    print("worst deviation with exact M:", worst)
-    json.dump(report, open("check_n1.json", "w"), indent=1)
+    report["convention"] = CH.CONVENTION
+    print("convention", CH.CONVENTION, "- worst deviation with exact M:", worst)
+    # the C111 kernel as printed in the article versus the involution rule applied to the preC111 kernel
+    inv = 0.0
+    for nm, th in thy.items():
+        new_k = CH.all16_general_C111(th, g)
+        old_k = CH.involution(CH.all16_general_preC111(th, g))
+        for key in set(new_k) | set(old_k):
+            for o in set(new_k.get(key, {})) | set(old_k.get(key, {})):
+                a = new_k.get(key, {}).get(o, 0)
+                b = old_k.get(key, {}).get(o, 0)
+                inv = max(inv, float(np.abs(np.asarray(a) - np.asarray(b)).max()))
+    report["printed C111 kernel vs involution of the preC111 kernel (max abs dev)"] = inv
+    print("printed C111 eq:all-16-general vs involution(preC111):", inv)
+    json.dump(report, open("check_n1" + CH.SUFFIX + ".json", "w"), indent=1)
 
 
 if __name__ == "__main__":
