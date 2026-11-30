@@ -1,6 +1,6 @@
-\section{Symmetry Loop Corrections, Scale-Invariance Example, and Elementary BMHV Restoration}\label{sec:ward-bv-primer}
+\section{Symmetry Loop Corrections, Scale and Chiral Anomalies, and Elementary BMHV Restoration}\label{sec:ward-bv-primer}
 
-Before introducing either Costello's proper-time BV formalism or the four-dimensional holomorphic twist, we first explain in standard quantum-field-theoretic terms how the quantum loop corrections $s_1, \dots, s_n$ to a symmetry operator are defined and what Ward-identity and nilpotency conditions they must satisfy (§\ref{subsec:ward-schwinger}). Because classical scale invariance and scale-invariance breaking in dimensional regularization are familiar across quantum field theory, we next sort out that concrete example first (§\ref{subsec:scale-anomaly-showcase}), before showing how Breitenlohner--Maison--'t~Hooft--Veltman (BMHV) dimensional regularization restores elementary supersymmetry Slavnov--Taylor identities at one loop (§\ref{subsec:bmhv-sym-example}). Readers already familiar with Ward identities and BV master equations in standard QFT may skim Subsection~\ref{subsec:ward-schwinger}.
+Before introducing either Costello's proper-time BV formalism or the four-dimensional holomorphic twist, we first explain in standard quantum-field-theoretic terms how the quantum loop corrections $s_1, \dots, s_n$ to a symmetry operator are defined and what Ward-identity and nilpotency conditions they must satisfy (§\ref{subsec:ward-schwinger}). Because classical scale invariance and scale-invariance breaking in dimensional regularization are familiar across quantum field theory, we next sort out that concrete example first (§\ref{subsec:scale-anomaly-showcase}), follow it immediately with the chiral $\mathrm{U}(1)_R$ axial anomaly of pure $\mathcal{N}=1$ super Yang--Mills theory in Breitenlohner--Maison--'t~Hooft--Veltman (BMHV) dimensional regularization (§\ref{subsec:chiral-r-anomaly}), and then show how BMHV regularization restores elementary supersymmetry Slavnov--Taylor identities at one loop (§\ref{subsec:bmhv-sym-example}). Readers already familiar with Ward identities and BV master equations in standard QFT may skim Subsection~\ref{subsec:ward-schwinger}.
 
 \subsection{Defining the loop corrections \texorpdfstring{$s_1, \dots, s_n$}{s\_1, ..., s\_n} and their Ward-identity conditions}\label{subsec:ward-schwinger}
 
@@ -322,14 +322,154 @@ Substituting~\eqref{eq:dil-bulk-anomaly} and~\eqref{eq:dil-quantum-dim} directly
 \end{aligned}
 \end{equation}
 
-This standalone warm-up analogy---which plays zero role in the supersymmetry or twist proofs below---makes the structural parallel with supersymmetry immediate: whereas scale invariance suffers a \emph{non-exact} bulk QME anomaly~\eqref{eq:dil-bulk-anomaly} equal to $+\vartheta\hbar\frac{\beta(g)}{2g}\int\dd^4x\,F^2$, $\mathcal{N}=1$ supersymmetry has an \emph{$s$-exact} finite regulator breaking absorbed by a local counterterm $\delta S_{\mathrm{recover\ susy}}$ so that $\hat{s}_{\mathrm{susy}}^2 = 0$ holds in the bulk---or in physical words, supersymmetry has no bulk quantum anomaly in this case---while on elementary letters and composite operators $s_{\mathrm{susy},1}$ plays the exact fermionic counterpart of $\gamma_\Phi^{(1)}$ and $\gamma_{\mathcal{O}}^{(1)}$.
+This standalone warm-up analogy---which plays zero role in the supersymmetry or twist proofs below---also matches the familiar textbook renormalization-group formalism: introducing the dimensional-regularization scale $\mu^\eps$ via the bare coupling $g_B = \mu^\eps Z_g g$ and differentiating renormalized correlation functions with respect to $\mu\frac{\dd}{\dd\mu}$ at fixed bare parameters already yields the same $\beta$-function and anomalous dimensions $\gamma_\Phi, \gamma_{\mathcal{O}}$, with zero substantive difference from the passive dilatation calculation above; our aim here is to use a familiar, nontrivial symmetry as a concrete illustration of how the separated-point BV Ward identity operates on correlation functions.
+
+\subsection{Chiral \texorpdfstring{$\mathrm{U}(1)_R$}{U(1)\_R} anomaly in pure \texorpdfstring{$\mathcal{N}=1$}{N=1} SYM in BMHV dimensional regularization}\label{subsec:chiral-r-anomaly}
+
+Immediately following anomalous dimensions, a second benchmark test of the separated-point BV formalism in dimensional regularization is the \textbf{chiral $\mathrm{U}(1)_R$ axial anomaly} of pure $\mathcal{N}=1$ super Yang--Mills theory. In four-dimensional path integrals~\cite{Fujikawa}, the classical action is invariant under opposite phase rotations of the left- and right-handed Weyl gauginos ($\delta_R\lambda_a{}^A = +\ii\alpha_R\lambda_a{}^A$, $\delta_R\bar{\lambda}^{\dot{a}A} = -\ii\alpha_R\bar{\lambda}^{\dot{a}A}$, i.e.\ $\delta_R\lambda_\alpha{}^A = +\ii\alpha_R(\gamma_5)_\alpha{}^\beta\lambda_\beta{}^A$ with neutral $V_\mu{}^A, \ghc^A, \ghc'_A$), while the fermion measure $\mathcal{D}\lambda$ carries a nonvanishing Jacobian $-\hbar\Delta_{\mathrm{BV}}S$. In dimensional regularization, scaleless $\delta^{(d)}(0)$ measure tadpoles vanish ($\Delta_{\mathrm{BV}}^{(d)}S_{\mathrm{tot}} = 0$); inside the unified BV combination $\frac{1}{2}\{S, S\} - \hbar\Delta_{\mathrm{BV}}S$, the entire Adler--Bell--Jackiw anomaly~\cite{Adler,BellJackiw} must therefore emerge from the evanescent classical antibracket $\{S_d, S_d\} \neq 0$ in BMHV regularization~\cite{BM1977,BIMS2020,BIKMSW2023}.
+
+\subsubsection{BMHV continuation of $\gamma_5$, local $\mathrm{U}(1)_R$ action, and evanescent defect $\Delta_{\mathrm{chiral},0}$}
+Continue the four-component gaugino to $d = 4 - 2\eps$ on $\C^4 \otimes \widehat{\mathcal{S}}$ (combined spinor indices $\mathcal{A} = (\alpha, \hat{\alpha})$) under the orthogonal metric split $g^{MN} = \bar{g}^{\mu\nu} \oplus \hat{g}^{mn}$ ($\mu,\nu \in \{0,1,2,3\}$ with $\bar{g}^\mu{}_\mu = 4$; $m,n$ in the $(d-4)$-dimensional hat subspace with $\hat{g}^m{}_m = d - 4 = -2\eps$, $g^{MN} = \delta^{MN}$) via
+\begin{equation}\label{eq:bmhv-gamma-cd}
+(\gamma^M)_{\mathcal{A}}{}^{\mathcal{B}} := \big(\bar{\gamma}^\mu \otimes \delta_{\hat{\alpha}}{}^{\hat{\beta}},\; \gamma_5 \otimes \Gamma^m\big),\qquad
+C_d^{\mathcal{A}\mathcal{B}} := C^{\alpha\beta}\hat{C}^{\hat{\alpha}\hat{\beta}},\qquad
+(S^{MN})_{\mathcal{A}}{}^{\mathcal{B}} := -\tfrac{\ii}{4}[\gamma^M, \gamma^N]_-{}_{\mathcal{A}}{}^{\mathcal{B}},
+\end{equation}
+where $(\Gamma^m)_{\hat{\alpha}}{}^{\hat{\gamma}}(\Gamma^n)_{\hat{\gamma}}{}^{\hat{\beta}} + (\Gamma^n)_{\hat{\alpha}}{}^{\hat{\gamma}}(\Gamma^m)_{\hat{\gamma}}{}^{\hat{\beta}} = 2\hat{g}^{mn}\delta_{\hat{\alpha}}{}^{\hat{\beta}}$ ($\{\gamma^M, \gamma^N\} = 2g^{MN}\mathbf{1}$), $\hat{C}^{\hat{\alpha}\hat{\beta}} = \hat{C}^{\hat{\beta}\hat{\alpha}}$, $\hat{C}^{\hat{\alpha}\hat{\gamma}}(\Gamma^m)_{\hat{\gamma}}{}^{\hat{\beta}} = -\hat{C}^{\hat{\beta}\hat{\gamma}}(\Gamma^m)_{\hat{\gamma}}{}^{\hat{\alpha}}$, $\tr_{\widehat{\mathcal{S}}}\mathbf{1} = 1$, and $\bar{\lambda}^{\mathcal{A}A} := \lambda_{\mathcal{B}}{}^A C_d^{\mathcal{B}\mathcal{A}}$ (so both $C_d\bar{\gamma}^\mu$ and $C_d\hat{\gamma}^m$ are symmetric pairings). Extending $\gamma_5$ as $\gamma_5 \otimes \mathbf{1}_{\widehat{\mathcal{S}}}$ preserves four-dimensional anticommutation $\{\gamma_5, \bar{\gamma}^\mu\} = 0$ while enforcing hat-space commutation $[\gamma_5, \hat{\gamma}^m] = 0$.
+
+Because the Pontryagin density $\varepsilon^{\mu\nu\rho\sigma}F^A_{\mu\nu}F^A_{\rho\sigma}$ is locally a total divergence---vanishing at zero momentum transfer around $V = 0$ while carrying nonzero topological charge on instantons---we probe the local chiral Ward identity by coupling a compactly supported Grassmann-odd function $\vartheta_R(\bar{x})$ on $\RR^4$ ($\mathrm{gh}(\vartheta_R) = +1$, $\hat{\partial}_m\vartheta_R = 0$) to $\lambda^{\ddagger\mathcal{A}}{}_A$ inside the $d$-dimensional Feynman-gauge BV action $S_d$ ($= S_d(\vartheta)|_{\vartheta=0}$ in~\eqref{eq:dil-bv-action}):
+\begin{equation}\label{eq:chiral-r-action}
+S_d[\vartheta_R] := S_d + \int\dd^dx\,\big(\ii\,\vartheta_R(\bar{x})(\gamma_5)_{\mathcal{A}}{}^{\mathcal{B}}\lambda_{\mathcal{B}}{}^A\big)\,\lambda^{\ddagger\mathcal{A}}{}_A,\qquad
+J_R^\mu(x) := \frac{\ii}{2}\bar{\lambda}^{\mathcal{A}A}(\bar{\gamma}^\mu\gamma_5)_{\mathcal{A}}{}^{\mathcal{B}}\lambda_{\mathcal{B}}{}^A.
+\end{equation}
+Here $J_R^\mu\big|_{d=4} = \bar{\lambda}_{\dot{a}}{}^A(\bar{\sigma}^\mu)^{\dot{a}b}\lambda_b{}^A$ is the gauge-invariant four-dimensional Noether $\mathrm{U}(1)_R$ current. Computing $\frac{1}{2}\{S_d[\vartheta_R], S_d[\vartheta_R]\}\big|_{\vartheta_R^1}$ exhibits the contrast between barred and hat subspaces directly: in the barred directions $M = \mu$, $\{\gamma_5, \bar{\gamma}^\mu\} = 0$ cancels all undifferentiated $\vartheta_R(\bar{x})$ variations in $\frac{1}{2}\bar{\lambda}^{\mathcal{A}A}(\bar{\gamma}^\mu)_{\mathcal{A}}{}^{\mathcal{B}}(\bar{\nabla}_\mu\lambda_{\mathcal{B}})^A$ identically, leaving $+(\bar{\partial}_\mu\vartheta_R)J_R^\mu = -\vartheta_R\,\bar{\partial}_\mu J_R^\mu$ modulo a total divergence (while the BRST antifield bracket vanishes because $\gamma_5$ commutes with colour rotations); in the $(d-4)$ hat directions $M = m$, by contrast, $[\gamma_5, \hat{\gamma}^m] = 0$ causes the two gaugino variations in $\frac{1}{2}\bar{\lambda}^{\mathcal{A}A}(\hat{\gamma}^m)_{\mathcal{A}}{}^{\mathcal{B}}(\hat{\nabla}_m\lambda_{\mathcal{B}})^A$ to add rather than cancel, generating the evanescent hat defect $\Delta_{\mathrm{chiral},0}[\vartheta_R]$:
+\begin{equation}\label{eq:chiral-r-defect}
+\begin{aligned}
+\tfrac{1}{2}\big\{S_d[\vartheta_R],\, S_d[\vartheta_R]\big\}\Big|_{\vartheta_R^1}
+&= -\int\dd^dx\,\vartheta_R(\bar{x})\,\bar{\partial}_\mu J_R^\mu(x) + \Delta_{\mathrm{chiral},0}[\vartheta_R],\\
+\Delta_{\mathrm{chiral},0}[\vartheta_R]
+&:= \ii\int\dd^dx\,\vartheta_R(\bar{x})\,\bar{\lambda}^{\mathcal{A}A}(\hat{\gamma}^m\gamma_5)_{\mathcal{A}}{}^{\mathcal{B}}(\hat{\nabla}_m\lambda_{\mathcal{B}})^A.
+\end{aligned}
+\end{equation}
+
+\subsubsection{One-loop gaugino triangle, current renormalization, and three-way BMHV synthesis}
+Consider the renormalized action $S_{\mathrm{tot}}[\vartheta_R] := S_d[\vartheta_R] + \hbar S_{\mathrm{ct}}^{\overline{\mathrm{MS}}} + \mathcal{O}(\hbar^2)$ inside the separated-point BV identity for an operator product $\mathcal{O}_{\mathrm{tot}} = \Phi_1(x_1)\cdots\Phi_m(x_m)$ supported outside $\Supp(\vartheta_R)$, where both $\{S_{\mathrm{tot}}[\vartheta_R], \mathcal{O}_{\mathrm{tot}}\}$ and $\Delta_{\mathrm{BV}}^{(d)}S_{\mathrm{tot}}[\vartheta_R]$ vanish identically. Because the one-loop counterterm action $S_{\mathrm{ct}}^{\overline{\mathrm{MS}}}$ (Subsection~\ref{subsec:bmhv-sym-example}, eq.~\eqref{eq:bmhv-sct-msbar}) is purely four-dimensional, its gauge, ghost, and cubic Yukawa-like gaugino terms have zero chiral variation, whereas its kinetic gaugino counterterm contributes a tree-level divergence shift that combines with~\eqref{eq:chiral-r-defect} and the finite one-loop external-gaugino cut~\cite{BM1977,BIMS2020} to assemble the UV-finite renormalized axial current:
+\begin{equation}\label{eq:chiral-r-current-ren}
+\hbar\big\{S_d[\vartheta_R],\, S_{\mathrm{ct}}^{\overline{\mathrm{MS}}}\big\}\Big|_{\vartheta_R^1}
+= \hbar\hat{\eps}\int\dd^4x\,\vartheta_R(x)\,\partial_\mu J_R^\mu(x),\qquad
+[J_R^\mu]_{\mathrm{ren}} := \Big(1 - \frac{\hbar g^2 C_2(\fg)}{4\pi^2}\Big)\big(1 - \hbar\hat{\eps}\big)J_R^\mu.
+\end{equation}
+Here $(1 - \hbar\hat{\eps})J_R^\mu$ cancels the one-loop gluon-exchange $1/\eps$ pole of $J_R^\mu$ on external gauginos, while the finite factor $1 - \frac{\hbar g^2 C_2(\fg)}{4\pi^2}$ absorbs the local $\langle\bar{\lambda}\lambda\,\Delta_{\mathrm{chiral},0}[\vartheta_R]\rangle_{\mathrm{1\text{-}loop}}$ current divergence at nonzero momentum transfer (and drops out identically at constant $\vartheta_R$).
+
+On two external four-dimensional gluons $V_\mu{}^A(p_1), V_\nu{}^B(p_2)$ at momentum transfer $q = -(p_1 + p_2)$, $S_{\mathrm{ct}}^{\overline{\mathrm{MS}}}$ contributes zero tree-level $\mathrm{U}(1)_R$ defect and $\hat{V}_m$ inside $\hat{\nabla}_m$ decouples at one loop ($g_{\mu m} = 0$), leaving the one-loop gaugino triangle and its crossed partner $(p_1,\mu,A) \leftrightarrow (p_2,\nu,B)$ built from two bulk $-\frac{g}{2}C_{CDE}\bar{\lambda}^C\bar{\gamma}^\mu V_\mu{}^D\lambda^E$ vertices and one $\Delta_{\mathrm{chiral},0}[\vartheta_R]$ cut vertex inserting $-\hat{\ell}_m\hat{\gamma}^m\gamma_5$ (Figure~\ref{fig:chiral-r-anomaly}(a1)--(a2)). Around loop momentum $\ell = (\bar{\ell}, \hat{\ell})$, contracting the three Majorana propagators isolates $\hat{\ell}^2$ multiplying the four-dimensional axial trace $\tr_{\C^4}(\gamma_5\bar{\gamma}^\mu\bar{\gamma}^\rho\bar{\gamma}^\nu\bar{\gamma}^\sigma)p_{1\rho}p_{2\sigma} = 4\,\varepsilon^{\mu\rho\nu\sigma}p_{1\rho}p_{2\sigma}$ ($\varepsilon^{0123} = +1$) and adjoint colour trace $C_{ACD}C_{BCD} = C_2(\fg)\delta_{AB}$, while summing uncrossed and crossed orientations cancels the Majorana $\frac{1}{2}$ symmetry factor:
+\begin{equation}\label{eq:chiral-r-triangle}
+\begin{aligned}
+\lim_{\eps\to 0}\Big\langle V_\mu{}^A(p_1)\,V_\nu{}^B(p_2)\,\Delta_{\mathrm{chiral},0}[\vartheta_R]\Big\rangle_{\mathrm{1\text{-}loop}}^{\mathrm{amp}}
+&= -2\ii\,g^2\hbar\,C_2(\fg)\delta^{AB}\vartheta_R(q)\big(4\,\varepsilon^{\mu\rho\nu\sigma}p_{1\rho}p_{2\sigma}\big)\\
+&\quad\times \lim_{\eps\to 0}\!\int\!\frac{\dd^d\ell}{(2\pi)^d}\,\frac{\hat{\ell}^2}{(\ell^2 + M^2)^3}\qquad\Big(\!\xrightarrow{\eps\to 0} -\frac{1}{32\pi^2}\Big)\\
+&= +\ii\,\hbar\,\frac{g^2 C_2(\fg)}{4\pi^2}\,\delta^{AB}\vartheta_R(q)\,\varepsilon^{\mu\rho\nu\sigma}p_{1\rho}p_{2\sigma}.
+\end{aligned}
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, lbl/.style={font=\scriptsize}]
+  % Panel (a1): Uncrossed gaugino triangle with BMHV hat cut
+  \begin{scope}[shift={(-5.55, 0)}]
+    \node[lbl, font=\scriptsize\bfseries] at (0.05, 1.48) {(a1) Triangle $\Delta_{\mathrm{chiral},0}$};
+    \coordinate (v0) at (-1.00, 0);
+    \coordinate (v1) at (0.82, 0.90);
+    \coordinate (v2) at (0.82, -0.90);
+    \draw[densely dashed, Violet!85!black, line width=0.8pt] (-1.92, 0) -- (v0);
+    \fill[Violet!85!black] (-1.92, 0) circle (1.2pt);
+    \node[lbl, text=Violet!85!black, anchor=south] at (-1.82, 0.08) {$\vartheta_R(q)$};
+    \draw[fcut] (v0) -- (-0.39, 0.30);
+    \draw[ffer] (-0.39, 0.30) -- node[above left=-1pt, lbl] {$\ell$} (v1);
+    \draw[ffer] (v1) -- node[left=1pt, lbl] {$\ell+p_1$} (v2);
+    \draw[ffer] (v2) -- (v0);
+    \draw[fglu] (v1) -- (1.78, 0.90);
+    \draw[fglu] (v2) -- (1.78, -0.90);
+    \fill[BrickRed!85!black] (v0) circle (1.5pt);
+    \node[fvtx] at (v1) {};
+    \node[fvtx] at (v2) {};
+    \node[lbl, anchor=west] at (1.80, 0.90) {$V_\mu{}^A(p_1)$};
+    \node[lbl, anchor=west] at (1.80, -0.90) {$V_\nu{}^B(p_2)$};
+    \node[lbl, text=BrickRed!85!black, anchor=north east] at (-0.52, -0.16) {$-\hat{\ell}_m\hat{\gamma}^m\gamma_5$};
+  \end{scope}
+
+  \node[font=\small\bfseries] at (-2.15, 0) {$+$};
+
+  % Panel (a2): Crossed gaugino triangle
+  \begin{scope}[shift={(0.30, 0)}]
+    \node[lbl, font=\scriptsize\bfseries] at (0.05, 1.48) {(a2) Crossed partner};
+    \coordinate (u0) at (-1.00, 0);
+    \coordinate (u1) at (0.82, 0.90);
+    \coordinate (u2) at (0.82, -0.90);
+    \draw[densely dashed, Violet!85!black, line width=0.8pt] (-1.92, 0) -- (u0);
+    \fill[Violet!85!black] (-1.92, 0) circle (1.2pt);
+    \node[lbl, text=Violet!85!black, anchor=south] at (-1.82, 0.08) {$\vartheta_R(q)$};
+    \draw[fcut] (u0) -- (-0.39, 0.30);
+    \draw[ffer] (-0.39, 0.30) -- node[above left=-1pt, lbl] {$\ell$} (u1);
+    \draw[ffer] (u1) -- node[left=1pt, lbl] {$\ell+p_2$} (u2);
+    \draw[ffer] (u2) -- (u0);
+    \draw[fglu] (u2) -- (1.72, 0.90);
+    \fill[white] (1.27, 0) circle (3.2pt);
+    \draw[fglu] (u1) -- (1.72, -0.90);
+    \fill[BrickRed!85!black] (u0) circle (1.5pt);
+    \node[fvtx] at (u1) {};
+    \node[fvtx] at (u2) {};
+    \node[lbl, anchor=west] at (1.75, 0.90) {$V_\mu{}^A(p_1)$};
+    \node[lbl, anchor=west] at (1.75, -0.90) {$V_\nu{}^B(p_2)$};
+  \end{scope}
+
+  \draw[-{Stealth[length=2.0mm,width=1.4mm]}, line width=0.75pt, BrickRed!85!black] (3.18, 0) -- node[above=1pt, lbl, text=BrickRed!85!black] {$\eps\to 0$} (4.02, 0);
+
+  % Panel (b): Local F \tilde{F} axial-anomaly vertex
+  \begin{scope}[shift={(5.55, 0)}]
+    \node[lbl, font=\scriptsize\bfseries] at (0.20, 1.48) {(b) Anomaly $\mathcal{A}_{\mathrm{chiral}}^{(1)}$};
+    \coordinate (w) at (0, 0);
+    \draw[densely dashed, Violet!85!black, line width=0.8pt] (-1.00, 0) -- (w);
+    \fill[Violet!85!black] (-1.00, 0) circle (1.2pt);
+    \node[lbl, text=Violet!85!black, anchor=south] at (-0.82, 0.08) {$\vartheta_R(q)$};
+    \draw[fglu] (w) -- (1.12, 0.85);
+    \draw[fglu] (w) -- (1.12, -0.85);
+    \node[circle, draw=BrickRed!85!black, fill=BrickRed!15, inner sep=2.2pt, line width=0.75pt] at (w) {};
+    \node[lbl, anchor=west] at (1.15, 0.85) {$V_\mu{}^A(p_1)$};
+    \node[lbl, anchor=west] at (1.15, -0.85) {$V_\nu{}^B(p_2)$};
+    \node[lbl, text=BrickRed!85!black] at (0.20, -1.32) {$-\frac{\ii\hbar g^2 C_2(\fg)}{32\pi^2}\varepsilon^{\mu\nu\rho\sigma}F^A_{\mu\nu}F^A_{\rho\sigma}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{BMHV dimensional-regularization mechanism for the chiral $\mathrm{U}(1)_R$ anomaly in pure $\mathcal{N}=1$ SYM: (a1)--(a2) the uncrossed and crossed one-loop gaugino triangles carrying the evanescent hat Dirac-delta BV cut $\Delta_{\mathrm{chiral},0}[\vartheta_R]$ ($\boldsymbol{=\!\!//\!\!=}$, inserting $-\hat{\ell}_m\hat{\gamma}^m\gamma_5$ from $[\gamma_5,\hat{\gamma}^m]=0$)~\eqref{eq:chiral-r-defect}, whose $\hat{\ell}^2 \times \frac{1}{\eps}$ limit~\eqref{eq:chiral-r-triangle} contracts to (b) the non-exact local axial anomaly $\mathcal{A}_{\mathrm{chiral}}^{(1)}[\vartheta_R]$~\eqref{eq:chiral-r-anomaly}.}
+\label{fig:chiral-r-anomaly}
+\end{figure}
+
+Since $\int\dd^4x\,\vartheta_R(x)\,\varepsilon^{\mu\nu\rho\sigma}F^A_{\mu\nu}F^A_{\rho\sigma}$ has quadratic Fourier kernel $-8\delta^{AB}\vartheta_R(q)\varepsilon^{\mu\rho\nu\sigma}p_{1\rho}p_{2\sigma}$ (completed non-abelianly by gauge invariance across three- and four-gluon diagrams),~\eqref{eq:chiral-r-triangle} identifies the renormalized one-loop chiral anomaly functional and separated-point anomalous $\mathrm{U}(1)_R$ Ward identity ($y \notin \{x_1,\dots,x_m\}$):
+\begin{equation}\label{eq:chiral-r-anomaly}
+\begin{gathered}
+\mathcal{A}_{\mathrm{chiral}}^{(1)}[\vartheta_R]
+:= -\ii\,\hbar\,\frac{g^2 C_2(\fg)}{32\pi^2}\int\dd^4x\,\vartheta_R(x)\,\varepsilon^{\mu\nu\rho\sigma}F^A_{\mu\nu}F^A_{\rho\sigma} \neq 0\quad\text{in }H^1(\mathscr{O}_{\mathrm{loc}}, s_4),\\[3pt]
+\Big\langle\partial_\mu[J_R^\mu]_{\mathrm{ren}}(y)\,\Phi_1(x_1)\cdots\Phi_m(x_m)\Big\rangle
+= -\ii\,\hbar\,\frac{g^2 C_2(\fg)}{32\pi^2}\,\Big\langle\big[\varepsilon^{\mu\nu\rho\sigma}F^A_{\mu\nu}F^A_{\rho\sigma}\big](y)\,\Phi_1(x_1)\cdots\Phi_m(x_m)\Big\rangle.
+\end{gathered}
+\end{equation}
+Although $\varepsilon^{\mu\nu\rho\sigma}F^A_{\mu\nu}F^A_{\rho\sigma} = \partial_\mu K_{\mathrm{CS}}^\mu$ is locally the divergence of the Chern--Simons current, $K_{\mathrm{CS}}^\mu$ is gauge-variant, leaving zero gauge-invariant local counterterm in $S_4$ capable of absorbing $\mathcal{A}_{\mathrm{chiral}}^{(1)}[\vartheta_R]$~\cite{BBH}; on an instanton of topological charge $k = \frac{g^2}{64\pi^2}\int\dd^4x\,\varepsilon^{\mu\nu\rho\sigma}F^A_{\mu\nu}F^A_{\rho\sigma} \in \ZZ$,~\eqref{eq:chiral-r-anomaly} reproduces the $2 C_2(\fg)k$ gaugino zero-mode phase breaking $\mathrm{U}(1)_R \to \ZZ_{2C_2(\fg)}$ and matches Fujikawa's measure Jacobian $-\hbar\Delta_{\mathrm{BV}}S_4$~\cite{Fujikawa} (as well as the adjoint specialization $T(\fg_{\mathrm{ad}}) = C_2(\fg)$ of Section~\ref{sec:paqft-transfer}) purely from $\{S_d, S_d\}$ in dimensional regularization.
+
+Taken together, Subsections~\ref{subsec:scale-anomaly-showcase}--\ref{subsec:bmhv-sym-example} exhibit all three possible fates of an evanescent classical QME defect $\frac{1}{2}\{S_d, S_d\} \neq 0$ in dimensional regularization for pure $\mathcal{N}=1$ SYM:
+
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item \textbf{Scale symmetry (§\ref{subsec:scale-anomaly-showcase}):} $\mathcal{O}(\eps)$ engineering dimensions generate $\{S_4, -\}$-exact anomalous dimensions $\gamma_\Phi, \gamma_{\mathcal{O}}$ (restorable in the bulk via $\hbar\mathcal{D}_{\mathrm{dil},1}$) alongside the \emph{non-exact parity-even} trace anomaly~\eqref{eq:dil-bulk-anomaly} in $H^1(\mathscr{O}_{\mathrm{loc}}, s_4)$.
+
+  \item \textbf{Chiral $\mathrm{U}(1)_R$ symmetry (§\ref{subsec:chiral-r-anomaly}):} BMHV hat commutation $[\gamma_5, \hat{\gamma}^m] = 0$ generates finite axial-current renormalization alongside the \emph{non-exact parity-odd} anomaly~\eqref{eq:chiral-r-anomaly} in $H^1(\mathscr{O}_{\mathrm{loc}}, s_4)$, shifting the anomaly carrier from $-\hbar\Delta_{\mathrm{BV}}S$ in four-dimensional measure regularization to $\frac{1}{2}\{S_d, S_d\}$ in dimensional regularization.
+
+  \item \textbf{$\mathcal{N}=1$ Poincar\'e supersymmetry (§\ref{subsec:bmhv-sym-example}):} BMHV Fierz breaking generates an \emph{$s_4$-exact} bulk defect absorbed completely by a local counterterm $\delta S_{\mathrm{recover\ susy}}$ so that $\hat{s}_{\mathrm{susy}}^2 = 0$ holds in the bulk---or in physical words, supersymmetry has no bulk quantum anomaly in this case---while on elementary letters and composite operators $s_{\mathrm{susy},1}$ acts as the fermionic counterpart of $\gamma_\Phi^{(1)}$ and $\gamma_{\mathcal{O}}^{(1)}$.
+\end{enumerate}
 
 \subsection{Elementary Slavnov--Taylor restoration: pure \texorpdfstring{$\mathcal{N}=1$}{N=1} SYM in BMHV regularization}\label{subsec:bmhv-sym-example}
 
 We now exhibit how $\{S_d, S_d\} \neq 0$ at $d = 4 - 2\eps$ arises for supersymmetry in pure $\mathcal{N}=1$ super Yang--Mills theory in Feynman gauge under BMHV dimensional regularization, how Slavnov--Taylor identities uniquely fix the finite symmetry-restoring counterterm $\delta S_{\mathrm{recover\ susy}}$, and how the full one-loop counterterm space (including nonzero antifields) organizes into physical coupling and canonical BV field redefinitions.
 
 \subsubsection{BMHV BV action (including $a^\ddagger_M$) and master-equation breaking $\Delta_0$}
-Continue the four-component action $S_d$ (weight $\ee^{-S_d/\hbar}$, $s_d := \{S_d, -\}$) to $d = 4 - 2\eps$ on $\C^4 \otimes \widehat{\mathcal{S}}$ (combined spinor indices $\mathcal{A} = (\alpha, \hat{\alpha})$) via $(\gamma^M)_{\mathcal{A}}{}^{\mathcal{B}} = (\bar{\gamma}^\mu \otimes \delta_{\hat{\alpha}}{}^{\hat{\beta}},\, \gamma_5\otimes\Gamma^m)$ with $(\Gamma^m)_{\hat{\alpha}}{}^{\hat{\gamma}}(\Gamma^n)_{\hat{\gamma}}{}^{\hat{\beta}} + (\Gamma^n)_{\hat{\alpha}}{}^{\hat{\gamma}}(\Gamma^m)_{\hat{\gamma}}{}^{\hat{\beta}} = 2\hat{g}^{mn}\delta_{\hat{\alpha}}{}^{\hat{\beta}}$ ($\{\gamma^M, \gamma^N\} = 2g^{MN}\mathbf{1}$, $g^{MN} = \delta^{MN}$, $(S^{MN})_{\mathcal{A}}{}^{\mathcal{B}} := -\frac{\ii}{4}[\gamma^M, \gamma^N]_-{}_{\mathcal{A}}{}^{\mathcal{B}}$), $C_d^{\mathcal{A}\mathcal{B}} := C^{\alpha\beta}\hat{C}^{\hat{\alpha}\hat{\beta}}$ ($\hat{C}^{\hat{\alpha}\hat{\beta}} = \hat{C}^{\hat{\beta}\hat{\alpha}}$, $\hat{C}^{\hat{\alpha}\hat{\gamma}}(\Gamma^m)_{\hat{\gamma}}{}^{\hat{\beta}} = -\hat{C}^{\hat{\beta}\hat{\gamma}}(\Gamma^m)_{\hat{\gamma}}{}^{\hat{\alpha}}$, $\tr_{\widehat{\mathcal{S}}}\mathbf{1} = 1$, $\bar{\lambda}^{\mathcal{A}A} := \lambda_{\mathcal{B}}{}^A C_d^{\mathcal{B}\mathcal{A}}$), constant odd translation ghost $a^M$ ($\mathrm{gh}(a^M) = +1$) with paired constant antifield $a^\ddagger_M$ ($\mathrm{gh}(a^\ddagger_M) = -2$, $\{a^\ddagger_M, a^N\} = \delta_M{}^N$), and constant commuting supersymmetry ghost $\xi_{\mathcal{A}} = \xi_\alpha\otimes s_{0,\hat{\alpha}}$ ($s_{0,\hat{\alpha}}\hat{C}^{\hat{\alpha}\hat{\beta}}s_{0,\hat{\beta}} = 1$, $\bar{\xi}^{\mathcal{A}} := \xi_{\mathcal{B}}C_d^{\mathcal{B}\mathcal{A}}$). Shifting antifields via $\Psi_{\mathrm{LF}} = -\int\dd^dx\,\ghc'_A(\partial^M V_M{}^A + \frac{1}{2}B'^A)$ and eliminating $B'^A = -\partial^M V_M{}^A + \ghc'^{\ddagger A}$ (writing $\widehat{V}^{M\ddagger}{}_A := V^{M\ddagger}{}_A + \partial^M\ghc'_A$) yields the complete off-shell super-Poincar\'e BMHV action:
+In the $d$-dimensional BMHV spinor continuation $(\gamma^M, C_d, S^{MN})$ on $\C^4 \otimes \widehat{\mathcal{S}}$ introduced in Subsection~\ref{subsec:chiral-r-anomaly}~\eqref{eq:bmhv-gamma-cd} (weight $\ee^{-S_d/\hbar}$, $s_d := \{S_d, -\}$), adjoin the auxiliary field $D^A$, constant odd translation ghost $a^M$ ($\mathrm{gh}(a^M) = +1$) with paired constant antifield $a^\ddagger_M$ ($\mathrm{gh}(a^\ddagger_M) = -2$, $\{a^\ddagger_M, a^N\} = \delta_M{}^N$), and constant commuting supersymmetry ghost $\xi_{\mathcal{A}} = \xi_\alpha\otimes s_{0,\hat{\alpha}}$ ($s_{0,\hat{\alpha}}\hat{C}^{\hat{\alpha}\hat{\beta}}s_{0,\hat{\beta}} = 1$, $\bar{\xi}^{\mathcal{A}} := \xi_{\mathcal{B}}C_d^{\mathcal{B}\mathcal{A}}$). Shifting antifields via $\Psi_{\mathrm{LF}} = -\int\dd^dx\,\ghc'_A(\partial^M V_M{}^A + \frac{1}{2}B'^A)$ and eliminating $B'^A = -\partial^M V_M{}^A + \ghc'^{\ddagger A}$ (writing $\widehat{V}^{M\ddagger}{}_A := V^{M\ddagger}{}_A + \partial^M\ghc'_A$) yields the complete off-shell super-Poincar\'e BMHV action:
 \begin{equation}\label{eq:bmhv-full-action}
 \begin{aligned}
 S_d = \int\dd^dx\,\Big\{
@@ -472,7 +612,9 @@ With $d$-dimensional propagators ($\mathcal{N}_{\mathrm{loop}} := \frac{\Gamma(2
 \end{itemize}
 
 Two structural lessons emerge from Subsections~\ref{subsec:scale-anomaly-showcase}--\ref{subsec:bmhv-sym-example}:
+
 \begin{enumerate}[label=(\roman*),leftmargin=*]
-  \item \textbf{Counterterm cohomology is universal across regulators:} Where chirality, supersymmetry, and gauge invariance meet, dimensional regularization and position-space / heat-kernel cutoffs face the exact same cohomological task of testing whether finite-regulator QME defects lie in $\im(s)$ (as for supersymmetry via $\delta S_{\mathrm{recover\ susy}}$) or represent genuine anomalies in $H^1(\mathscr{O}_{\mathrm{loc}}, s)$ (as for scale invariance via $\beta(g)F^2$).
+  \item \textbf{Counterterm cohomology is universal across regulators:} Where chirality, supersymmetry, and gauge invariance meet, dimensional regularization and position-space / heat-kernel cutoffs face the exact same cohomological task of testing whether finite-regulator QME defects lie in $\im(s)$ (as for supersymmetry via $\delta S_{\mathrm{recover\ susy}}$) or represent genuine anomalies in $H^1(\mathscr{O}_{\mathrm{loc}}, s)$ (as for scale invariance via $\beta(g)F^2$ and chiral $\mathrm{U}(1)_R$ via $\varepsilon^{\mu\nu\rho\sigma}F_{\mu\nu}F_{\rho\sigma}$).
+
   \item \textbf{Renormalized observables are governed by $\hat{s}$:} When the bulk QME holds ($\hat{s}^2 = 0$), renormalized observables are quantum BV-closed operators ($\hat{s}\mathcal{O} = 0$) modulo $\hat{s}$-exact descendants, with higher-loop components $s_1, s_2, \dots$ encoding short-distance operator renormalization and mixing. In Section~\ref{sec:dr-oneloop}, we apply this BMHV dimensional-regularization setup directly to composite BPS operators---recovering the complete one-loop supercharge $Q_1$ first for pure $\mathcal{N}=1$ SYM across all derivative patterns and then for general $\mathcal{N}=1$ gauge theories $(\fg, \cR, W, \overline{W})$ prior to introducing Costello's BV formalism.
 \end{enumerate}
