@@ -112,7 +112,7 @@ SEC1_UNINTRODUCED_SYMBOLS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"scale-\$?L\b|\bfinite\s+scale\s+\$L\$", re.IGNORECASE), "Unintroduced 'scale-L' in Section 1 before Section 2 defines cutoff scale L; write 'finite infrared cutoff scale'."),
     (re.compile(r"\\(?:Wmarg|SsusyBV|SPG|Xi_L|PacZ|Pac|Ehol|Eac|Ihol)\b"), "Unintroduced body macro ('\\Wmarg/\\SsusyBV/\\SPG/\\Xi_L/\\PacZ/\\Ehol/\\Eac/\\Ihol') in Section 1; state in plain words."),
     (re.compile(r"\\(?:ff|ghc|ghb|QBV|QGF)\b|\\kappa\^\{\\cR\}|\\Psi_\\xi\b|S_\{\\mathrm\{int\}\}|\\rho_\\lambda\b"), "Unintroduced body symbol ('\\ff/\\ghc/\\ghb/\\QBV/\\QGF/\\kappa^{\\cR}/\\Psi_\\xi/S_{\\mathrm{int}}/\\rho_\\lambda') in Section 1; every symbol in front matter must be defined at first appearance or stated in plain QFT language (C102)."),
-    (re.compile(r"\bH\^0\(D_0\)|\bD_0\b|\\Phi_r\b|\bd_r\b|\bs_(?:1|2|n)\b"), "Unintroduced ghost/page/loop-differential symbol ('D_0', '\\Phi_r', 'd_r', 's_1/s_2/s_n') in Section 1."),
+    (re.compile(r"\bH\^0\(D_0\)|\bD_0\b|\\Phi_r\b|\bd_r\b"), "Unintroduced ghost/page symbol ('D_0', '\\Phi_r', 'd_r') in Section 1."),
     (re.compile(r"\\Delta_\{\\mathrm\{can\}\}|\bJ_L\b|\\xi\^-"), "Unintroduced quantum-number/ghost symbol ('\\Delta_{\\mathrm{can}}', 'J_L', '\\xi^-') in Section 1; write 'classical scaling dimension plus spin' / 'chiral supercharge Q_-'."),
     (re.compile(r"\bR_(?:1|n)\b|Q_1\^\{\(0\)\}|Q_n\^\{\(1-n\)\}|\(\s*t\s*,\s*t'\s*\)"), "Unintroduced technical index/domain symbol ('R_1/R_n', 'Q_1^{(0)}', 'Q_n^{(1-n)}', '(t, t')') in Section 1."),
     (re.compile(r"\bsterile[- ]partner\b|\b0\.5\s*\+\s*1\b|\bhalf[- ]step\s+plus\s+two[- ]step\b", re.IGNORECASE), "Unintroduced body-specific construction slogan ('sterile-partner' / '0.5 + 1 step' / 'half-step plus two-step') in Section 1; state the physical mechanism directly (C102)."),
@@ -129,6 +129,7 @@ SEC1_MUST_DEFINE_AT_FIRST_USE: list[tuple[str, re.Pattern[str], re.Pattern[str]]
     ("\\nabla_{+\\dot{a}}", re.compile(r"\\nabla_\{\+\\dot\{a\}\}"), re.compile(r"\\nabla_\{\+\\dot\{a\}\}\s*:=")),
     ("\\Psi_{\\mathrm{gf}}", re.compile(r"\\Psi_\{\\mathrm\{gf\}\}"), re.compile(r"gauge-fixing\s+fermion\s+\$\\Psi_\{\\mathrm\{gf\}\}\$|\\Psi_\{\\mathrm\{gf\}\}\s*:=")),
     ("\\delta_{\\mathrm{susy}}", re.compile(r"\\delta_\{\\mathrm\{susy\}\}"), re.compile(r"supersymmetry\s+variation\s+\$\\delta_\{\\mathrm\{susy\}\}|\\delta_\{\\mathrm\{susy\}\}\s*:=")),
+    ("s_1..s_n", re.compile(r"\bs_(?:1|2|n)\b"), re.compile(r"quantum\s+loop\s+corrections\s+\$s_1")),
 ]
 
 # Custom-language anti-patterns (Axes A2, A5, C1)
@@ -183,6 +184,11 @@ DEFENSIVE_PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bs_[12]\(t\)\s*:=|\bP\s*:=\s*s_[04]\\mathcal\{O\}|\\mathcal\{R\}_k\(\\mathcal\{O\}\)|H_3\^\{\\mathrm\{conv\}\}|K_3\^\{\\mathrm\{sub\}\}"), "Colliding or single-use shorthand ('s_1(t), s_2(t)' colliding with loop s_1, s_2; 'P := s_0\\mathcal{O}' colliding with propagator P; '\\mathcal{R}_k(\\mathcal{O})'; 'H_3^{\\mathrm{conv}}/K_3^{\\mathrm{sub}}'); inline directly (C100)."),
     (re.compile(r"exact\s+field\s+redefinition\s+\{S,\s*F\}\s+or\s+(?:non-exact\s+)?coupling\s+(?:shift|redefinition)", re.IGNORECASE), "Lumped coordinate-vs.-physical counterterm freedom; explicitly contrast exact field/antifield redefinitions {S, F_n} (pure coordinate redundancy) against non-exact coupling shifts (genuine physical changes of g, W, \\Wb) (C97)."),
     (re.compile(r"\bunmarked\b", re.IGNORECASE), "Internal negative-contrast graph jargon ('unmarked'); refer directly to ordinary renormalized Feynman diagrams or composite-operator diagrams (C101)."),
+    (re.compile(r"\bordered\s+(?:BPS|pairs?\s+of\s+BPS)|Ordered\s+(?:Pair|External\s+Slots)|\bslot\s+order\b"), "Combinatorial/slot indexing detail leak ('ordered BPS pair' / 'Ordered Pair' / 'slot order'); write 'BPS pairs' / 'External Legs' directly (C104)."),
+    (re.compile(r"\blargest\s+free\s+index\b|\bnormal[- ]form\s+(?:identit|colour|network)|\bnetwork\s+by\s+network\b|cut-triangle\s+counts?|\(\d+\s+antifld\)"), "Algorithmic canonicalization or raw script graph-count leak ('largest free index', 'normal-form network', 'network by network', 'cut-triangle counts', '(8 antifld)'); state physical interaction mechanisms directly (C104)."),
+    (re.compile(r"\\mathrm\{LIM\}"), "Zimmermann/script shorthand leak ('\\mathrm{LIM}'); write standard '\\lim_{\\eps\\to 0}' directly."),
+    (re.compile(r"\bdefined\s+as\s+(?:they\s+are|it\s+is)\b|\bWhy\s+define\b[^?]{0,45}\bthis\s+way\b", re.IGNORECASE), "Premature epistemic presupposition leak ('defined as they are' / 'Why define ... this way?') before defining s_1, ..., s_n; explain how s_1, ..., s_n are defined and what consistency conditions they must satisfy (C106)."),
+    (re.compile(r"\b(?:constant\s+)?algebraic\s+(?:retraction|backward\s+contraction|contact\s+propagator)\b", re.IGNORECASE), "Unexplained mathematical adjective 'algebraic' on retraction/contraction; clarify as 'algebraic (local, non-propagating)' (C105)."),
 ]
 
 # Chronological Forward-Definition Leak specifications:

@@ -193,11 +193,16 @@ PROVENANCE = [
     (r"\b(?:audit|certificate|certified|sanity check|cross-check(?:ed)? against our)\b", "audit vocabulary"),
     (r"\bagent\b|\bprompt\b|\brubric\b|\bscor(?:e|ing) (?:axis|rubric)\b", "meta vocabulary"),
     (r"\bunmarked\b|\buntwisted\b", "internal negative-contrast jargon ('unmarked' / 'untwisted')"),
+    (r"\bordered\s+(?:BPS|letter\s+pairs?|pairs?\s+of)|Ordered\s+(?:Pair|External\s+Slots)|\bslot\s+order\b", "combinatorial/slot indexing detail ('ordered pair' / 'slot order')"),
+    (r"\blargest\s+free\s+index\b|\bnormal[- ]form\s+(?:identit|colour|network)|\bnetwork\s+by\s+network\b|cut-triangle\s+counts?", "algorithmic canonicalization / graph-count detail"),
+    (r"\\mathrm\{LIM\}|\bcompanions?\s+scripts?\b", "internal operator/script shorthand ('LIM' / 'companion scripts')"),
+    (r"\bdefined\s+as\s+(?:they\s+are|it\s+is)\b|\bwhy\s+define\b[^?.]{0,45}\bthis\s+way\b", "premature presupposition before definition ('defined as they are' / 'why define ... this way')"),
+    (r"\b(?:constant\s+)?algebraic\s+(?:retraction|backward\s+contraction|contact\s+propagator)\b", "unexplained 'algebraic' qualifier; write 'algebraic (local, non-propagating)'"),
 ]
 HEDGES = [r"\bwe (?:stress|emphasize|emphasise|remark|caution|warn)\b", r"\bit (?:is|should be) (?:important|worth) (?:to )?(?:note|stress|emphasi[sz]e)",
           r"\bnote that\b", r"\bof course\b", r"\bclearly\b", r"\bobviously\b", r"\btrivially\b", r"\bit should be noted\b",
           r"\bcareful(?:ly)?\b", r"\bsubtle(?:ty)?\b", r"\bindeed\b", r"\bin fact\b", r"\bactually\b", r"\bnaturally\b"]
-COUNT_NOUNS = r"(?:components?|pairs?|classes|diagrams?|graphs?|terms?|monomials?|checks?|cases?|integrals?|coefficients?|entries|tests?|configurations?|patterns?|structures?|identities|equations|operators|channels|words|letters|vertices)"
+COUNT_NOUNS = r"(?:components?|pairs?|classes|diagrams?|graphs?|terms?|monomials?|checks?|cases?|integrals?|coefficients?|entries|tests?|configurations?|patterns?|structures?|identities|equations|operators|channels|words|letters|vertices|coordinates?|species|families|generators?|ghosts?|constraints?|antifields?|networks?)"
 SPELLED = r"(?:seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|hundred|thousand)"
 
 DEFAULT_JARGON = [r"\bpAQFT\b", r"\bKan complex", r"\bsimplicial\b", r"\\infty-groupoid|∞-groupoid|infinity-groupoid",
@@ -264,7 +269,8 @@ def audit(main: pathlib.Path, story: list[dict] | None, math_files: list[str], s
         for pat, lab in PROVENANCE:
             for m in re.finditer(pat, txt, re.I):
                 rep.add("L", 1.5, where, f"{lab}: '{m.group(0)}'", "prov")
-        plain = re.sub(r"\$[^$]*\$", " ", txt)
+        plain = re.sub(r"\$(\d+)\$", r"\1", txt)
+        plain = re.sub(r"\$[^$]*\$", " ", plain)
         plain = re.sub(r"\\(?:ref|eqref|cite)\{[^}]*\}", " ", plain)
         for m in re.finditer(r"(?<![\w\\{(=^_.\-/])(\d{2,})\s+(?:[a-z\-]+\s+)?" + COUNT_NOUNS + r"\b", plain):
             rep.add("L", 1.0, where, f"raw count in prose: '{m.group(0)}' (say what the set is, not how many)", "count")
