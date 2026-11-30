@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Strict reader audit: an article-agnostic second scorer (comments C82-C86).
+"""Strict reader audit: an article-agnostic second scorer (comments C82-C86, C97-C100).
 
 The 24-axis scorer (score_article.py) checks many article-specific rules and can be
-satisfied by text that still leaks detail.  This audit asks four general questions of
+satisfied by text that still leaks detail.  This audit asks five general questions of
 any LaTeX manuscript and reports concrete locations:
 
-  L  Detail leaks (35)        provenance/process talk, raw counts, verification
+  L  Detail leaks (25)        provenance/process talk, raw counts, verification
                               talk, forward symbols, defensive hedges, overlong asides
-  M  Communication mode (30)  figure+equation >>> figure ~ equation > inline math +
+  N  Notation economy (20)    total newly coined symbols, reducible single-letter
+                              aliases, symbol collisions, dead/one-off := shorthands,
+                              and helper shorthands escaping local proof scope
+  M  Communication mode (25)  figure+equation >>> figure ~ equation > inline math +
                               words >> words: word walls, inline-math soup, figures
                               paired with equations, long sections without figures
-  S  Story (20)               required story elements from a JSON spec (--story),
+  S  Story (15)               required story elements from a JSON spec (--story),
                               each told in the reader's language where it belongs
   J  Jargon placement (15)    formal-framework vocabulary kept to the designated
                               chapter(s) (--math-files) and Background Cards
@@ -307,6 +310,72 @@ def audit(main: pathlib.Path, story: list[dict] | None, math_files: list[str], s
             lnd = lines[d]
             rep.add("L", 1.0, f"{ln.file}:{ln.no}", f"\\{n} used before its defining line {lnd.file}:{lnd.no}", "fwd")
 
+    # ---------------- N: notation economy & irreducibility (C98-C100)
+    sym_lhs_re = re.compile(
+        r"(?:^|[$,;{\s(&]|\\qquad|\\quad)(?<![=+\-\times])"
+        r"((?:\\(?:mathcal|mathscr|mathfrak|widetilde|widehat|bar|hat|check)\{[A-Za-z]+\}|\\[A-Za-z]+|[A-Za-z])"
+        r"(?:_\{[^{}]{1,28}\}|_[A-Za-z0-9\\+-]|\^\{[^{}]{1,24}\}|\^[A-Za-z0-9\\'+-]|\([A-Za-z0-9,\\'\s+-]{1,18}\)){0,4})"
+        r"\s*(?::=|\\coloneqq)\s*([^,;\\\n$]{1,95})"
+    )
+    rdef_re = re.compile(r"([^,;\\\n$]{1,80}?)\s*(?:=:|\\eqqcolon)\s*([\\A-Za-z0-9_{}^']{1,35})")
+    std_phys_heads = {
+        "W", "\\Wb", "\\overline{W}", "\\Omega", "\\chi", "\\Delta", "Q", "s", "\\hat{s}", "d", "R",
+        "S", "K", "P", "C", "D", "F", "G", "B", "E", "V", "Z", "O", "J", "Y", "\\Psi", "\\Phi", "\\Xi", "\\Sigma",
+        "\\beta", "\\gamma", "\\kappa", "\\lambda", "\\bar{\\lambda}", "\\psi", "\\hat{\\psi}", "\\phi", "\\bar{\\phi}",
+        "\\ghc", "\\ghb", "\\iota", "\\pi", "\\rho", "\\tau", "\\mu", "\\nu", "a", "b", "p", "x", "y", "z", "h",
+        "\\mathcal{L}", "\\mathcal{A}", "\\mathcal{D}", "\\mathcal{O}", "\\mathcal{W}", "\\mathcal{T}",
+        "\\mathcal{M}", "\\mathcal{G}", "\\mathcal{K}", "\\mathcal{S}", "\\mathcal{V}", "\\mathcal{N}",
+        "\\widehat{\\mathcal{N}}", "\\mathcal{F}", "\\Pi", "\\BPS", "\\ff", "\\Wmarg", "\\widetilde{K}",
+        "\\QBV", "\\QGF", "\\QLF", "\\Qstd", "\\Qmid", "\\Qsplit", "\\Qholb", "\\Qinb", "\\Qoutb", "\\Qacb",
+        "\\Pac", "\\PacZ", "\\Phol", "\\Khol", "\\Dhol", "\\Ehol", "\\Eac", "\\Ihol", "\\Ttwist", "\\Oloc",
+        "\\SfreeBV", "\\SsusyBV", "\\dsusy", "\\fpp", "\\fhat", "\\shol", "\\dbar", "\\delta",
+    }
+    defs_seen: list[tuple[int, Line, str, str, str]] = []
+    for idx, ln in enumerate(lines):
+        if any(ln.file.startswith(s) for s in skip_files) or (set(ln.env) & SKIP_ENVS):
+            continue
+        for m in sym_lhs_re.finditer(ln.text):
+            tok, rhs_raw = m.group(1).strip(), m.group(2).strip()
+            if re.match(r"^[A-Za-z]\^[234]$", tok):  # e.g. p^2 := ...
+                continue
+            defs_seen.append((idx, ln, tok, rhs_raw, "fwd"))
+        for m in rdef_re.finditer(ln.text):
+            defs_seen.append((idx, ln, m.group(2).strip(), m.group(1).strip(), "rev"))
+
+    distinct_defs = {re.split(r"\(", tok)[0] for _, _, tok, _, _ in defs_seen}
+    n_custom_defs = len(distinct_defs) + len(cand)
+    if n_custom_defs > 145:
+        rep.add("N", round(min(4.0, 0.12 * (n_custom_defs - 145)), 2), "global",
+                f"high total custom-notation count ({len(distinct_defs)} distinct ':=' symbols + {len(cand)} custom macros = {n_custom_defs}; target <= 145)", "budget")
+
+    for idx, ln, tok, rhs, mode in defs_seen:
+        where = f"{ln.file}:{ln.no}"
+        hm = re.match(r"^(\\(?:mathcal|mathscr|mathfrak|widetilde|widehat|bar|hat|check)\{[A-Za-z]+\}|\\[A-Za-z]+|[A-Za-z])", tok)
+        if not hm:
+            continue
+        head = hm.group(1)
+        # 1. Collisions with core global symbols
+        if (re.match(r"^P$", tok) and not re.search(r"h\\otimes", rhs)) or re.match(r"^S$", tok) \
+                or re.match(r"^s_[12]\s*\(t\)", tok) or re.match(r"^\\ff\s*\^", tok) \
+                or re.match(r"^\\(?:cR|mathcal\{R\})_", tok):
+            rep.add("N", 2.0, where, f"colliding symbol redefinition '{tok} := {rhs[:38]}' (collides with core global symbol)", "coll")
+            continue
+        # 2. Reducible single-letter / ad-hoc aliases (u, v, q_0, M_1, \zeta_n, \Pi := \iota\pi, \mathcal{Z}, etc.)
+        if mode == "rev" or head not in std_phys_heads \
+                or re.match(r"^(?:[uv]_\{?\\dot|\\varepsilon_\+|\\Pi$|\\zeta\b|\\zeta_(?:n|1|2|L)|q_[01]$|M_[123]$|\\rho_\{\\mathrm\{DR\}\}|H_0\(|H_3\^|K_3\^)", tok):
+            rep.add("N", 1.5, where, f"reducible or ad-hoc alias '{tok} := {rhs[:38]}' (express directly in standard symbols)", "alias")
+            continue
+        # 3. Unused / single-use shorthand & scope check
+        has_word_sub = bool(re.search(r"\\(?:mathrm|text|textrm)\{[A-Za-z]{2,}\}", tok))
+        stem = re.split(r"\(", tok)[0]
+        if len(stem) >= 2 and not has_word_sub and "Background Card" not in ln.text and "summaryblock" not in set(ln.env):
+            pat = re.compile(re.escape(stem) + r"(?![A-Za-z])")
+            use_idxs = [j for j in range(idx + 1, len(lines)) if pat.search(lines[j].text)]
+            if len(use_idxs) == 0 and len(re.sub(r"\s+", "", rhs)) <= 50 and head not in {"Q", "s", "d", "\\beta", "\\gamma", "\\BPS", "a", "b"}:
+                rep.add("N", 1.0, where, f"one-off definition '{tok} :=' never referenced afterward; inline directly", "dead")
+            elif 1 <= len(use_idxs) <= 2 and (use_idxs[-1] - idx) > 70 and head not in {r"\\" + c for c in cand} and head not in {"S", "Q", "s", "d", "R", "C", "K", "x"}:
+                rep.add("N", 1.0, where, f"low-use shorthand '{tok}' ({len(use_idxs)} uses across {use_idxs[-1]-idx} lines) escapes local scope", "scope")
+
     # ---------------- M: communication mode
     run_words, run_start = 0, None
     walls = 0
@@ -383,9 +452,9 @@ def audit(main: pathlib.Path, story: list[dict] | None, math_files: list[str], s
             if found:
                 ok += 1
             else:
-                rep.add("S", 20.0 / len(story), el.get("files", ["anywhere"])[0] or "anywhere",
+                rep.add("S", 15.0 / len(story), el.get("files", ["anywhere"])[0] or "anywhere",
                         f"story element missing: [{el['id']}] {el['claim']}")
-        story_score = 20.0 * ok / len(story)
+        story_score = 15.0 * ok / len(story)
 
     # ---------------- J: jargon placement
     jpat = [re.compile(j, re.I) for j in jargon]
@@ -399,7 +468,7 @@ def audit(main: pathlib.Path, story: list[dict] | None, math_files: list[str], s
             rep.add("J", 1.0 if len(hits) < 4 else 2.0, f"{p.file}:{p.start}",
                     f"formal-framework vocabulary outside the foundations chapter: {', '.join(sorted(set(hits)))}")
 
-    caps = {"L": 35.0, "M": 30.0, "S": 20.0, "J": 15.0}
+    caps = {"L": 25.0, "N": 20.0, "M": 25.0, "S": 15.0, "J": 15.0}
     scores = {}
     for c, cap in caps.items():
         if c == "S" and story_score is not None:
@@ -419,8 +488,9 @@ def audit(main: pathlib.Path, story: list[dict] | None, math_files: list[str], s
     return {"total": round(total, 1), "categories": scores, "n_items": len(rep.items)}, rep
 
 
-SUBCAPS = {("L", "prov"): 35.0, ("L", "count"): 6.0, ("L", "hedge"): 6.0, ("L", "aside"): 4.0, ("L", "fwd"): 12.0,
-           ("M", "wall"): 12.0, ("M", "soup"): 8.0, ("M", "pair"): 6.0, ("M", "cover"): 4.0, ("J", ""): 15.0}
+SUBCAPS = {("L", "prov"): 25.0, ("L", "count"): 6.0, ("L", "hedge"): 5.0, ("L", "aside"): 4.0, ("L", "fwd"): 10.0,
+           ("N", "coll"): 10.0, ("N", "alias"): 10.0, ("N", "dead"): 6.0, ("N", "scope"): 6.0, ("N", "budget"): 4.0,
+           ("M", "wall"): 10.0, ("M", "soup"): 6.5, ("M", "pair"): 5.0, ("M", "cover"): 3.5, ("J", ""): 15.0}
 
 
 def main() -> int:
@@ -438,8 +508,8 @@ def main() -> int:
     jargon = json.loads(a.jargon.read_text()) if a.jargon else DEFAULT_JARGON
     split = lambda s: [x.strip() for x in s.split(",") if x.strip()]
     res, rep = audit(a.main_tex, story, split(a.math_files), split(a.skip_files), jargon, set(split(a.fwd_ignore)))
-    names = {"L": "Detail leaks", "M": "Communication mode", "S": "Story", "J": "Jargon placement"}
-    caps = {"L": 35, "M": 30, "S": 20, "J": 15}
+    names = {"L": "Detail leaks", "N": "Notation economy", "M": "Communication mode", "S": "Story", "J": "Jargon placement"}
+    caps = {"L": 25, "N": 20, "M": 25, "S": 15, "J": 15}
     print("=" * 78)
     print(f"STRICT READER AUDIT: {res['total']:.1f} / 100   ({res['n_items']} findings)")
     print("=" * 78)

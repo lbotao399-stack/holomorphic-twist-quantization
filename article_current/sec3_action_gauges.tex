@@ -121,7 +121,7 @@ S(\varphi,\varphi^\ddagger; \xi_0) = \SfreeBV(\varphi,\varphi^\ddagger) + \Ssusy
 \QBV := \{\SfreeBV, -\},\qquad
 \dsusy := \{\SsusyBV, -\},
 \end{equation}
-where $\SfreeBV := S(0)|_{g=W=\Wb=0}$ and $\SsusyBV := S(\xi_0)|_{g=W=\Wb=0} - \SfreeBV$ obey $\QBV^2 = \QBV\dsusy + \dsusy\QBV = \dsusy^2 = 0$; for cubic $W, \Wb$ of $R$-charges $\pm 2$, $S(\xi_0)$ has twisted degree $\mathrm{tdeg} := \mathrm{gh} - R = 0$ and weight $\mathrm{wt} := \Delta_{\mathrm{can}} + \frac{1}{2}R + \mathrm{tdeg} = 4$.
+where $\SfreeBV = S(0)|_{g=W=\Wb=0}$ and $\SsusyBV = S(\xi_0)|_{g=W=\Wb=0} - \SfreeBV$ obey $\QBV^2 = \QBV\dsusy + \dsusy\QBV = \dsusy^2 = 0$; for cubic $W, \Wb$ of $R$-charges $\pm 2$, $S(\xi_0)$ has twisted degree $\mathrm{tdeg} := \mathrm{gh} - R = 0$ and weight $\mathrm{wt} := \Delta_{\mathrm{can}} + \frac{1}{2}R + \mathrm{tdeg} = 4$.
 \end{definition}
 
 At the classical level---before gauge fixing or loop integration---we first review the standard classical holomorphic twist reducing four-dimensional $\mathcal{N}=1$ gauge theory to holomorphic $BF$--$\beta\gamma$ theory on $\C^2$~\cite{CostelloNotes,SW,ESW,BGKWWY,LLC}. Viewed in superspace~\eqref{eq:Sphys-superspace}, every piece of $S_{\mathrm{phys}}$ modulo the Chern--Simons density except $\int\dd^2\bar{\theta}\,\Wb(\bar{\Phi})$ carries a chiral $\dd^2\theta$ integral; stripping off the $\theta^-$ integration and retaining the half-superspace integral $\int\dd\theta^+$~\eqref{eq:app-superspace-derivs} in Wess--Zumino gauge immediately yields the classical twisting functional $\Psi_{\mathrm{tw}}$.
@@ -668,14 +668,14 @@ Why deform the free retraction $(\iota, \pi, \PacZ)$ further once interactions t
 
 Understanding this perturbation requires distinguishing \emph{linearity on operators} from \emph{nonlinearity in fields}. While $(\iota, \pi, \PacZ)$ act linearly on single coordinate letters, $s_{\mathrm{int}}(\Phi) = \{S_{\mathrm{int}}, \Phi\}$ maps a single letter to quadratic and cubic field polynomials. Lifting $\pi$ and $\iota$ multiplicatively to polynomial composite operators $\sO(\sE)$ via $\pi_{\mathrm{alg}}(\Phi_1\cdots\Phi_m) := \pi(\Phi_1)\cdots\pi(\Phi_m)$ and $\iota_{\mathrm{alg}}(\Psi_1\cdots\Psi_m) := \iota(\Psi_1)\cdots\iota(\Psi_m)$ ($\Pi_{\mathrm{alg}} := \iota_{\mathrm{alg}}\pi_{\mathrm{alg}}$), and lifting $\PacZ$ to degree-$m$ monomials via the symmetrized tensor-trick homotopy~\cite{Weibel}
 \begin{equation}\label{eq:sym-tensor-homotopy}
-H_0(\Phi_1\cdots\Phi_m) := \frac{1}{m!}\sum_{\substack{\tau\in S_m\\\mathrm{perms}}}\sum_{\substack{r=1\\\mathrm{factor}}}^{m}\epsilon(\tau,r)\,\big(\iota\pi\Phi_{\tau(1)}\big)\cdots\big(\iota\pi\Phi_{\tau(r-1)}\big)\,\big(\PacZ\Phi_{\tau(r)}\big)\,\Phi_{\tau(r+1)}\cdots\Phi_{\tau(m)}
+\PacZ^{\mathrm{poly}}(\Phi_1\cdots\Phi_m) := \frac{1}{m!}\sum_{\substack{\tau\in S_m\\\mathrm{perms}}}\sum_{\substack{r=1\\\mathrm{factor}}}^{m}\epsilon(\tau,r)\,\big(\iota\pi\Phi_{\tau(1)}\big)\cdots\big(\iota\pi\Phi_{\tau(r-1)}\big)\,\big(\PacZ\Phi_{\tau(r)}\big)\,\Phi_{\tau(r+1)}\cdots\Phi_{\tau(m)}
 \end{equation}
 ($\epsilon(\tau,r) = \pm 1$ the Koszul sign), $s_{\mathrm{int}}$ acts as a \emph{linear} derivation on the functional space $\sO(\sE)$ raising field arity by $\ge 1$. Formula~\eqref{eq:hpl-general} then defines the classical interacting retraction on $\sO(\sE)$ and $\Oloc(\sE)$:
 \begin{equation}\label{eq:pi-infty-def}
 \begin{aligned}
-\iota_\infty &:= \big(\id + H_0 s_{\mathrm{int}}\big)^{-1}\iota_{\mathrm{alg}},\qquad
-P_{\mathrm{ac},\infty} := H_0\big(\id + s_{\mathrm{int}}H_0\big)^{-1},\\
-\pi_\infty &:= \pi_{\mathrm{alg}}\big(\id + s_{\mathrm{int}}H_0\big)^{-1} : \Oloc(\sE) \to \Oloc(\Ehol),\qquad
+\iota_\infty &:= \big(\id + \PacZ^{\mathrm{poly}} s_{\mathrm{int}}\big)^{-1}\iota_{\mathrm{alg}},\qquad
+P_{\mathrm{ac},\infty} := \PacZ^{\mathrm{poly}}\big(\id + s_{\mathrm{int}}\PacZ^{\mathrm{poly}}\big)^{-1},\\
+\pi_\infty &:= \pi_{\mathrm{alg}}\big(\id + s_{\mathrm{int}}\PacZ^{\mathrm{poly}}\big)^{-1} : \Oloc(\sE) \to \Oloc(\Ehol),\qquad
 \pi_\infty\circ s = \shol\circ\pi_\infty.
 \end{aligned}
 \end{equation}
@@ -726,29 +726,31 @@ Equation~\eqref{eq:sum-letter-lift} reads directly off the four $(0,0)$-form row
 \end{enumerate}
 \end{proof}
 
-\subsubsection{Physical block decomposition of \texorpdfstring{$\Qstd$}{Q\^GF\_std} and the \texorpdfstring{$(s_1, s_2)$}{(s\_1, s\_2)} homotopy schedule}
+\subsubsection{Physical block decomposition of \texorpdfstring{$\Qstd$}{Q\^GF\_std} and two-stage gauge homotopy}
 
-With $(\iota, \pi, \PacZ)$ in hand, write $\Pi := \iota\pi$ (projection onto the embedded holomorphic sector $\im\Pi = \iota(\Ehol)$) and $\Pi_\perp := \id_{\sE} - \iota\pi$ (projection onto $\Eac = \ker\pi$); the target split gauge-fixing operator is $\Qsplit := \iota\dbar^*\pi + (-\nabla^2)\PacZ$. Decomposing $\Qstd$ into its four physical $2\times 2$ blocks along $\sE = \iota(\Ehol) \oplus \Eac$ reveals why $[\Qstd, \Qsplit] \neq 0$ on the vector/ghost sector: $\Qstd$ carries off-diagonal mixing blocks between $\iota(\Ehol)$ and $\Eac$, so a naive straight line $(1-t)\Qstd + t\Qsplit$ violates $(\QGF_t)^2 = 0$. Passing through the block-diagonal intermediate gauge $\Qmid := \Pi\Qstd\Pi + \Pi_\perp\Qstd\Pi_\perp$ at $t = \frac{1}{2}$ splits the homotopy into two commuting stages---first switching off cohomology--acyclic mixing on $t \in [0,\frac{1}{2}]$, then replacing the covariant acyclic gauge block by $(-\nabla^2)\PacZ$ on $t \in [\frac{1}{2},1]$.
+With $(\iota, \pi, \PacZ)$ in hand, $\iota\pi$ projects onto the embedded holomorphic sector $\iota(\Ehol)$ and $\id_{\sE} - \iota\pi$ projects onto $\Eac = \ker\pi$, while the target split gauge-fixing operator is $\Qsplit := \iota\dbar^*\pi + (-\nabla^2)\PacZ$. Decomposing $\Qstd$ into its four physical $2\times 2$ blocks along $\sE = \iota(\Ehol) \oplus \Eac$ reveals why $[\Qstd, \Qsplit] \neq 0$ on the vector/ghost sector: $\Qstd$ carries off-diagonal mixing blocks between $\iota(\Ehol)$ and $\Eac$, so a naive straight line $(1-t)\Qstd + t\Qsplit$ violates $(\QGF_t)^2 = 0$. Passing through the block-diagonal intermediate gauge $\Qmid := \iota\pi\Qstd\iota\pi + (\id_{\sE}-\iota\pi)\Qstd(\id_{\sE}-\iota\pi)$ at $t = \frac{1}{2}$ splits the homotopy into two commuting stages---first switching off cohomology--acyclic mixing on $t \in [0,\frac{1}{2}]$, then replacing the covariant acyclic gauge block by $(-\nabla^2)\PacZ$ on $t \in [\frac{1}{2},1]$.
 
-\begin{lemma}[Physical block decomposition of $\Qstd$, intermediate gauge $\Qmid$, and $(s_1, s_2)$ schedule]\label{lem:gauges}
-Along $\sE = \im\Pi \oplus \im\Pi_\perp$ ($\Pi := \iota\pi$, $\Pi_\perp := \id_{\sE} - \iota\pi$), decompose $\Qstd$ into its twisted holomorphic block $\Qholb$, acyclic-to-holomorphic in-mixing $\Qinb$, holomorphic-to-acyclic out-mixing $\Qoutb$, and covariant acyclic block $\Qacb$:
+\begin{lemma}[Physical block decomposition of $\Qstd$, intermediate gauge $\Qmid$, and two-stage schedule]\label{lem:gauges}
+Along $\sE = \iota(\Ehol) \oplus \Eac$ (with projectors $\iota\pi$ and $\id_{\sE} - \iota\pi$), decompose $\Qstd$ into its twisted holomorphic block $\Qholb$, acyclic-to-holomorphic in-mixing $\Qinb$, holomorphic-to-acyclic out-mixing $\Qoutb$, and covariant acyclic block $\Qacb$:
 \begin{equation}\label{eq:ABCE-def}
+\begin{gathered}
 \Qstd =
 \begin{pmatrix}
 \Qholb & \Qinb \\[2pt]
 \Qoutb & \Qacb
 \end{pmatrix}
-= \Qholb + \Qinb + \Qoutb + \Qacb,\qquad
+= \Qholb + \Qinb + \Qoutb + \Qacb,\\[3pt]
 \begin{aligned}
-\Qholb &:= \Pi\Qstd\Pi = \iota\dbar^*\pi,&\;
-\Qinb &:= \Pi\Qstd\Pi_\perp,\\
-\Qoutb &:= \Pi_\perp\Qstd\Pi,&\;
-\Qacb &:= \Pi_\perp\Qstd\Pi_\perp,
+\Qholb &:= \iota\pi\Qstd\iota\pi = \iota\dbar^*\pi,&\qquad
+\Qinb &:= \iota\pi\Qstd(\id_{\sE}-\iota\pi),\\
+\Qoutb &:= (\id_{\sE}-\iota\pi)\Qstd\iota\pi,&\qquad
+\Qacb &:= (\id_{\sE}-\iota\pi)\Qstd(\id_{\sE}-\iota\pi),
 \end{aligned}
+\end{gathered}
 \end{equation}
 so that $\Qmid := \Qholb + \Qacb$ and $\Qsplit := \Qholb + (-\nabla^2)\PacZ$.
 \begin{enumerate}[label=(\arabic*),leftmargin=*]
-  \item On all $16$ chiral/antichiral matter letters, $\Qacb = \Pi_\perp\Qstd\Pi_\perp = (-\nabla^2)\PacZ$ holds identically, so $\Qmid = \Qsplit$:
+  \item On all $16$ chiral/antichiral matter letters, $\Qacb = (\id_{\sE}-\iota\pi)\Qstd(\id_{\sE}-\iota\pi) = (-\nabla^2)\PacZ$ holds identically, so $\Qmid = \Qsplit$:
   \begin{equation}\label{eq:Qmid-chiral}
   \begin{aligned}
   \Qmid\bar{\phi}_I &= \tfrac{1}{\sqrt{2}}\partial_{+\dot{a}}\bar{\psi}^{\dot{a}}{}_I,&
@@ -773,7 +775,7 @@ so that $\Qmid := \Qholb + \Qacb$ and $\Qsplit := \Qholb + (-\nabla^2)\PacZ$.
   \Qholb\lambda^{\ddagger -}{}_A = \ii\partial_{+\dot{b}}V^{\ddagger -\dot{b}}{}_A;
   \end{aligned}
   \end{equation}
-  the acyclic-to-holomorphic in-mixing $\Qinb = \Pi\Qstd\Pi_\perp$ and holomorphic-to-acyclic out-mixing $\Qoutb = \Pi_\perp\Qstd\Pi$ act nonzero by
+  the acyclic-to-holomorphic in-mixing $\Qinb = \iota\pi\Qstd(\id_{\sE}-\iota\pi)$ and holomorphic-to-acyclic out-mixing $\Qoutb = (\id_{\sE}-\iota\pi)\Qstd\iota\pi$ act nonzero by
   \begin{align}
   \Qinb V_{+\dot{a}}{}^A &= -2\kappa^{AB}\varepsilon_{\dot{a}\dot{b}}V^{\ddagger -\dot{b}}{}_B - \ii\partial_{+\dot{a}}\big(\lambda_+{}^A + \kappa^{AB}D^\ddagger_B\big),\qquad
   \Qinb\ghc'_A = -\ghc^\ddagger_A + \tfrac{1}{2}\partial_{+\dot{b}}\bar{\lambda}^{\ddagger\dot{b}}{}_A,\nonumber\\
@@ -810,15 +812,15 @@ so that $\Qmid := \Qholb + \Qacb$ and $\Qsplit := \Qholb + (-\nabla^2)\PacZ$.
   \Qmid\lambda^{\ddagger +}{}_A = \ii\partial_{+\dot{a}}V^{\ddagger +\dot{a}}{}_A + \tfrac{1}{2}(-\nabla^2)\big(-D^\ddagger_A + \ii\kappa_{AB}B'^{\ddagger B}\big).
   \end{aligned}
   \end{equation}
-  \item $(\Qmid)^2 = [\Qstd, \Qmid] = [\Qmid, \Qsplit] = 0$. Defining the piecewise-linear schedule on $t \in [0,1]$ (Figure~\ref{fig:s1-s2-schedule}),
+  \item $(\Qmid)^2 = [\Qstd, \Qmid] = [\Qmid, \Qsplit] = 0$. With the piecewise-linear ramp functions on $t \in [0,1]$ (Figure~\ref{fig:s1-s2-schedule}),
   \begin{equation}\label{eq:s1-s2-schedule}
-  s_1(t) := \min(2t, 1) = \begin{cases} 2t, & 0 \le t \le \tfrac{1}{2}, \\ 1, & \tfrac{1}{2} \le t \le 1, \end{cases}\qquad
-  s_2(t) := \max(0, 2t - 1) = \begin{cases} 0, & 0 \le t \le \tfrac{1}{2}, \\ 2t - 1, & \tfrac{1}{2} \le t \le 1, \end{cases}
+  \min(2t, 1) = \begin{cases} 2t, & 0 \le t \le \tfrac{1}{2}, \\ 1, & \tfrac{1}{2} \le t \le 1, \end{cases}\qquad
+  \max(2t - 1, 0) = \begin{cases} 0, & 0 \le t \le \tfrac{1}{2}, \\ 2t - 1, & \tfrac{1}{2} \le t \le 1, \end{cases}
   \end{equation}
   the unified gauge-fixing family $\QGF_t = \QGF_{\mathrm{mat}}(t) \oplus \QGF_{\mathrm{vec}}(t)$ with $\QGF_{\mathrm{mat}}(t) := (1-t)\Qstd + t\Qsplit$ on matter and
   \begin{equation}\label{eq:QGF-vec-t}
   \begin{aligned}
-  \QGF_{\mathrm{vec}}(t) &:= \Qholb + \big(1 - s_1(t)\big)\big(\Qinb + \Qoutb\big) + \big(1 - s_2(t)\big)\Qacb + s_2(t)(-\nabla^2)\PacZ\\
+  \QGF_{\mathrm{vec}}(t) &:= \Qholb + \max(1 - 2t, 0)\big(\Qinb + \Qoutb\big) + \min(2 - 2t, 1)\Qacb + \max(2t - 1, 0)(-\nabla^2)\PacZ\\
   &\phantom{:}= \begin{cases} (1 - 2t)\Qstd + 2t\,\Qmid, & t \in [0, \tfrac{1}{2}], \\ (2 - 2t)\Qmid + (2t - 1)\Qsplit, & t \in [\tfrac{1}{2}, 1], \end{cases}
   \end{aligned}
   \end{equation}
@@ -849,7 +851,7 @@ so that $\Qmid := \Qholb + \Qacb$ and $\Qsplit := \Qholb + (-\nabla^2)\PacZ$.
     \node[lbl, text=BrickRed!85!black] at (0.70, 0.78) {$\Qoutb$};
     \node[lbl, text=MidnightBlue!85!black] at (1.60, 0.78) {$\Qacb$};
 
-    \draw[-{Stealth[length=1.6mm,width=1.2mm]}, line width=0.65pt, BrickRed!80!black] (2.18, 1.10) -- node[above=1pt, lbl] {$s_1\!\uparrow 1$} (2.85, 1.10);
+    \draw[-{Stealth[length=1.6mm,width=1.2mm]}, line width=0.65pt, BrickRed!80!black] (2.18, 1.10) -- node[above=1pt, lbl] {$t\!\uparrow\tfrac{1}{2}$} (2.85, 1.10);
 
     % Matrix 2: Qmid
     \node[lbl] at (3.85, 1.98) {$\Qmid$ ($t=\tfrac{1}{2}$)};
@@ -862,7 +864,7 @@ so that $\Qmid := \Qholb + \Qacb$ and $\Qsplit := \Qholb + (-\nabla^2)\PacZ$.
     \node[lbl, text=black!45] at (3.40, 0.78) {$0$};
     \node[lbl, text=MidnightBlue!85!black] at (4.30, 0.78) {$\Qacb$};
 
-    \draw[-{Stealth[length=1.6mm,width=1.2mm]}, line width=0.65pt, RoyalBlue!85!black] (4.88, 1.10) -- node[above=1pt, lbl] {$s_2\!\uparrow 1$} (5.55, 1.10);
+    \draw[-{Stealth[length=1.6mm,width=1.2mm]}, line width=0.65pt, RoyalBlue!85!black] (4.88, 1.10) -- node[above=1pt, lbl] {$t\!\uparrow 1$} (5.55, 1.10);
 
     % Matrix 3: Qsplit
     \node[lbl] at (6.62, 1.98) {$\Qsplit$ ($t=1$)};
@@ -876,10 +878,10 @@ so that $\Qmid := \Qholb + \Qacb$ and $\Qsplit := \Qholb + (-\nabla^2)\PacZ$.
     \node[font=\fontsize{6.2}{7}\selectfont, text=RoyalBlue!85!black] at (7.04, 0.78) {$(-\nabla^2)\PacZ$};
   \end{scope}
 
-  % Panel (b): Plot of s_1(t), s_2(t) and active weights on t in [0, 1]
+  % Panel (b): Plot of piecewise-linear ramp weights on t in [0, 1]
   \begin{scope}[shift={(8.65, 0.15)}]
     \node[tag, anchor=west] at (-0.25, 2.33) {(b)};
-    \node[lbl, anchor=west] at (0.28, 2.33) {Schedule $s_1(t), s_2(t)$~\eqref{eq:s1-s2-schedule}};
+    \node[lbl, anchor=west] at (0.28, 2.33) {Ramp weights on $t \in [0,1]$~\eqref{eq:s1-s2-schedule}};
     % Axes: x from 0 to 6.0 represents t in [0, 1]; y from 0.35 to 1.85 represents [0, 1]
     \draw[-{Stealth[length=1.6mm,width=1.2mm]}, black!80, line width=0.55pt] (0.30, 0.35) -- (6.55, 0.35) node[right=1pt, lbl] {$t$};
     \draw[-{Stealth[length=1.6mm,width=1.2mm]}, black!80, line width=0.55pt] (0.30, 0.35) -- (0.30, 2.08);
@@ -893,31 +895,31 @@ so that $\Qmid := \Qholb + \Qacb$ and $\Qsplit := \Qholb + (-\nabla^2)\PacZ$.
     \node[lbl, left] at (0.28, 0.35) {$0$};
     \node[lbl, left] at (0.28, 1.85) {$1$};
 
-    % Dashed curve 1 - s_1(t) (mixing weight)
+    % Dashed curve max(1 - 2t, 0) (mixing weight)
     \draw[densely dashed, BrickRed!65!black, line width=0.65pt] (0.30, 1.85) -- (3.20, 0.35) -- (6.10, 0.35);
-    \node[font=\fontsize{6.3}{7}\selectfont, text=BrickRed!75!black] at (0.88, 1.24) {$1-s_1$};
+    \node[font=\fontsize{5.8}{6.8}\selectfont, text=BrickRed!75!black, fill=white, inner sep=0.7pt] at (1.00, 1.44) {$\max(1\!-\!2t,0)$};
 
-    % Solid curve s_1(t) = min(2t, 1)
+    % Solid curve min(2t, 1)
     \draw[BrickRed!85!black, line width=1.05pt] (0.30, 0.35) -- (3.20, 1.85) -- (6.10, 1.85);
     \fill[BrickRed!85!black] (0.30, 0.35) circle (1.15pt) (3.20, 1.85) circle (1.15pt) (6.10, 1.85) circle (1.15pt);
-    \node[lbl, text=BrickRed!85!black] at (2.38, 1.66) {$s_1(t)$};
+    \node[font=\fontsize{5.9}{6.8}\selectfont, text=BrickRed!85!black] at (1.88, 1.56) {$\min(2t,1)$};
 
-    % Dashed curve 1 - s_2(t) (Q^GF_ac weight)
+    % Dashed curve min(2 - 2t, 1) (Q^GF_ac weight)
     \draw[densely dashed, MidnightBlue!65!black, line width=0.65pt] (0.30, 1.82) -- (3.20, 1.82) -- (6.10, 0.35);
-    \node[font=\fontsize{6.3}{7}\selectfont, text=MidnightBlue!75!black] at (3.85, 1.66) {$1-s_2$};
+    \node[font=\fontsize{5.8}{6.8}\selectfont, text=MidnightBlue!75!black] at (4.18, 1.66) {$\min(2\!-\!2t,1)$};
 
-    % Solid curve s_2(t) = max(0, 2t - 1)
+    % Solid curve max(2t - 1, 0)
     \draw[RoyalBlue!90!black, line width=1.05pt] (0.30, 0.38) -- (3.20, 0.38) -- (6.10, 1.85);
     \fill[RoyalBlue!90!black] (3.20, 0.38) circle (1.15pt) (6.10, 1.85) circle (1.15pt);
-    \node[lbl, text=RoyalBlue!90!black] at (5.55, 1.26) {$s_2(t)$};
+    \node[font=\fontsize{5.9}{6.8}\selectfont, text=RoyalBlue!90!black, fill=white, inner sep=0.7pt] at (5.42, 0.80) {$\max(2t\!-\!1,0)$};
   \end{scope}
 \end{tikzpicture}
-\caption{Physical $2\times 2$ block decomposition~\eqref{eq:ABCE-def} and piecewise-linear homotopy schedule~\eqref{eq:s1-s2-schedule}--\eqref{eq:QGF-vec-t}: (a) on $t \in [0,\frac{1}{2}]$, $1 - s_1(t)$ switches off the off-diagonal mixing blocks $\Qinb + \Qoutb$ to reach block-diagonal $\Qmid = \Qholb + \Qacb$; on $t \in [\frac{1}{2},1]$, $1 - s_2(t)$ replaces the covariant acyclic block $\Qacb$ by local contact $(-\nabla^2)\PacZ$ to reach $\Qsplit$; (b) ramp profiles of $s_1(t) = \min(2t,1)$ and $s_2(t) = \max(0,2t-1)$ across $t \in [0,1]$.}
+\caption{Physical $2\times 2$ block decomposition~\eqref{eq:ABCE-def} and piecewise-linear homotopy schedule~\eqref{eq:s1-s2-schedule}--\eqref{eq:QGF-vec-t}: (a) on $t \in [0,\frac{1}{2}]$, $\max(1-2t,0)$ switches off the off-diagonal mixing blocks $\Qinb + \Qoutb$ to reach block-diagonal $\Qmid = \Qholb + \Qacb$; on $t \in [\frac{1}{2},1]$, $\min(2-2t,1)$ replaces the covariant acyclic block $\Qacb$ by local contact $(-\nabla^2)\PacZ$ to reach $\Qsplit$; (b) ramp profiles of $\min(2t,1)$ and $\max(2t-1,0)$ across $t \in [0,1]$.}
 \label{fig:s1-s2-schedule}
 \end{figure}
 
 \begin{proof}
-Under $\Qstd = \Qholb + \Qinb + \Qoutb + \Qacb$~\eqref{eq:ABCE-def}, direct evaluation from Table~\ref{tab:components} and~\eqref{eq:QGF-t-explicit} gives~\eqref{eq:A-vec-explicit}--\eqref{eq:Qmid-vector} and shows $\Qstd\big(\iota(\Ehol^{\mathrm{anti}})\big) \subset \iota(\Ehol^{\mathrm{anti}})$ on $\Ehol^{\mathrm{anti}} := \mathrm{span}\{\ghb^{(q)}_A, \beta^{(q)I}\}$ (since $\Qstd\ghc^\ddagger_A = \Qstd\bar{\lambda}^{\ddagger\dot{a}}{}_A = 0$ and $\partial_{+\dot{a}}\partial_+{}^{\dot{a}} = 0$). Hence $\Pi_\perp\Qstd\iota(\Ehol^{\mathrm{anti}}) = 0$ and, by BV transpose, $\im(\pi\Qstd\Pi_\perp) \subset \Ehol^{\mathrm{anti}}$, giving $\Qoutb\Qinb = 0$, $(\Qacb)^2 = -\Qoutb\Qinb = 0$, $(\Qmid)^2 = 0$, and $[\Qstd, \Qmid] = 0$. Similarly, $\Qstd(\im\PacZ) \subset \ker\PacZ$ implies $\PacZ\Qacb\PacZ = 0$; since $[\QBV+\dsusy, [\Qacb, \PacZ]] = 0$ and $\PacZ[\Qacb,\PacZ] = 0$ on $\Eac$,~\eqref{eq:split-sdr} gives $[\Qacb, \PacZ] = 0 \implies [\Qmid, \Qsplit] = 0$, proving $(\QGF_t)^2 = 0$ and $[\QGF_t, \partial_t\QGF_t] = 0$ on both $[0,\frac{1}{2}]$ and $[\frac{1}{2},1]$.
+Under $\Qstd = \Qholb + \Qinb + \Qoutb + \Qacb$~\eqref{eq:ABCE-def}, direct evaluation from Table~\ref{tab:components} and~\eqref{eq:QGF-t-explicit} gives~\eqref{eq:A-vec-explicit}--\eqref{eq:Qmid-vector} and shows $\Qstd\big(\iota(\Ehol^{\mathrm{anti}})\big) \subset \iota(\Ehol^{\mathrm{anti}})$ on $\Ehol^{\mathrm{anti}} := \mathrm{span}\{\ghb^{(q)}_A, \beta^{(q)I}\}$ (since $\Qstd\ghc^\ddagger_A = \Qstd\bar{\lambda}^{\ddagger\dot{a}}{}_A = 0$ and $\partial_{+\dot{a}}\partial_+{}^{\dot{a}} = 0$). Hence $(\id_{\sE}-\iota\pi)\Qstd\iota(\Ehol^{\mathrm{anti}}) = 0$ and, by BV transpose, $\im(\pi\Qstd(\id_{\sE}-\iota\pi)) \subset \Ehol^{\mathrm{anti}}$, giving $\Qoutb\Qinb = 0$, $(\Qacb)^2 = -\Qoutb\Qinb = 0$, $(\Qmid)^2 = 0$, and $[\Qstd, \Qmid] = 0$. Similarly, $\Qstd(\im\PacZ) \subset \ker\PacZ$ implies $\PacZ\Qacb\PacZ = 0$; since $[\QBV+\dsusy, [\Qacb, \PacZ]] = 0$ and $\PacZ[\Qacb,\PacZ] = 0$ on $\Eac$,~\eqref{eq:split-sdr} gives $[\Qacb, \PacZ] = 0 \implies [\Qmid, \Qsplit] = 0$, proving $(\QGF_t)^2 = 0$ and $[\QGF_t, \partial_t\QGF_t] = 0$ on both $[0,\frac{1}{2}]$ and $[\frac{1}{2},1]$.
 \end{proof}
 
 Combining the gauge-independent interaction vertices of Part~II above with $P_t(\eps,L) = \int_\eps^L\QGF_t K_\tau\,\dd\tau$ yields the complete interpolating Feynman rules across $t \in [0,1]$, capturing $\Qstd$ at $t=0$, $\Qmid$ at $t=\frac{1}{2}$, and $\Qsplit$ at $t=1$ in one explicit propagator table.
@@ -942,35 +944,35 @@ Combining the gauge-independent interaction vertices of Part~II above with $P_t(
 \end{tabularx}
 \end{center}
 \pagebreak[3]
-\textbf{(B) Complete unshifted vector, gaugino, ghost, and auxiliary propagators at arbitrary $t \in [0,1]$} (\emph{via~\eqref{eq:s1-s2-schedule}--\eqref{eq:QGF-vec-t}: $s_1(t) = \min(2t, 1)$ runs $\Qstd \to \Qmid$ on $t \in [0,\frac{1}{2}]$, and $s_2(t) = \max(0, 2t-1)$ runs $\Qmid \to \Qsplit$ on $t \in [\frac{1}{2},1]$; all unlisted pairs vanish identically, including $\langle V_+, V_+\rangle_t = \langle V_-, V_-\rangle_t = 0$}):
+\textbf{(B) Complete unshifted vector, gaugino, ghost, and auxiliary propagators at arbitrary $t \in [0,1]$} (\emph{via~\eqref{eq:s1-s2-schedule}--\eqref{eq:QGF-vec-t}: $\Qstd \to \Qmid$ on $t \in [0,\frac{1}{2}]$ and $\Qmid \to \Qsplit$ on $t \in [\frac{1}{2},1]$; all unlisted pairs vanish identically, including $\langle V_+, V_+\rangle_t = \langle V_-, V_-\rangle_t = 0$}):
 \begin{center}
 \renewcommand{\arraystretch}{1.17}
-\setlength{\tabcolsep}{3.4pt}
+\setlength{\tabcolsep}{3.2pt}
 \footnotesize
-\begin{tabularx}{\linewidth}{@{}c l l X@{}}
+\begin{tabularx}{\linewidth}{@{}c l l >{\raggedright\arraybackslash}X@{}}
 \toprule
 \textbf{Line} & \textbf{Paired $(-k, k)$} & \textbf{Exact Propagator $P_t(\eps,L)(k)$} & \textbf{Behaviour ($t\!:\! 0 \to \frac{1}{2} \to 1$)} \\
 \midrule
-\tikz[fpict]{\draw[fglu] (0.85,0)--(0,0);} & $\langle V_\mu{}^A,\,V_\nu{}^B\rangle_t$ & $(1 - s_1)\,\kappa^{AB}\delta_{\mu\nu}\,\mathcal{D}_{\eps,L}(k)$ & Purely in $\Qinb\!+\!\Qoutb$: $1 \to 0 \to 0$ \\
-\tikz[fpict]{\draw[fglu] (0.85,0)--(0,0);} & $\;\Leftrightarrow\langle V_{+\dot{a}}{}^A,\,V_-{}^{B\dot{b}}\rangle_t$ & $-2(1 - s_1)\,\kappa^{AB}\delta_{\dot{a}}{}^{\dot{b}}\,\mathcal{D}_{\eps,L}(k)$ & $\langle V V\rangle = 0$ for all $t \ge \tfrac{1}{2}$ \\
-\tikz[fpict]{\draw[ffer] (0.85,0)--(0,0);} & $\langle\lambda_-{}^A,\,\bar{\lambda}_{\dot{b}}{}^B\rangle_t$ & $-\ii(1 - s_1)\,\kappa^{AB}k_{-\dot{b}}\,\mathcal{D}_{\eps,L}(k)$ & $\Qinb\!+\!\Qoutb$ Dirac: $1 \to 0 \to 0$ \\
-\tikz[fpict]{\draw[ffer] (0.85,0)--(0,0);} & $\langle\lambda_+{}^A,\,\bar{\lambda}_{\dot{b}}{}^B\rangle_t$ & $-\ii(1 - s_2)\,\kappa^{AB}k_{+\dot{b}}\,\mathcal{D}_{\eps,L}(k)$ & $\Qacb$ Dirac: $1 \to 1 \to 0$ \\
-\tikz[fpict]{\draw[fghoa] (0.85,0)--(0,0);} & $\langle\ghc^A,\,\ghc'_B\rangle_t;\; \langle\ghc^A,\,D^\ddagger_B\rangle_t$ & $(1 - s_1)\,\delta^A{}_B\big[1;\; +\ii\big]\mathcal{D}_{\eps,L}(k)$ & Covariant ghost: $1 \to 0 \to 0$ \\
-\tikz[fpict]{\draw[fghoa] (0.85,0)--(0,0);} & $\langle\bar{\lambda}_{\dot{a}}{}^A,\,\ghc'_B\rangle_t;\; \langle\bar{\lambda}_{\dot{a}}{}^A,\,D^\ddagger_B\rangle_t$ & $\tfrac{1}{2}(s_1 - s_2)\,\delta^A{}_B\big[1;\; +\ii\big]k_{+\dot{a}}\,\mathcal{D}_{\eps,L}(k)$ & $\Qmid$ transient: $0 \to \tfrac{1}{2} \to 0$ \\
-\tikz[fpict]{\draw[fhol] (0.85,0)--(0,0);} & $\langle\ghc^A,\,V^{\ddagger -\dot{a}}{}_B\rangle_t;\; \langle\ghc^A,\,V^{\ddagger +\dot{a}}{}_B\rangle_t$ & $-\tfrac{1}{2}\delta^A{}_B\big[(1\!+\!s_1)k_+{}^{\dot{a}};\,(1\!-\!s_1)k_-{}^{\dot{a}}\big]\mathcal{D}_{\eps,L}$ & $\ghc^{(0)}\text{--}\ghb^{(1)}$ $BF$: $-\tfrac{1}{2} \to -1 \to -1$ \\
-\tikz[fpict]{\draw[fhol] (0.85,0)--(0,0);} & $\langle V_-{}^{A\dot{a}},\,\lambda^{\ddagger -}{}_B\rangle_t$ & $-\ii s_1\,\delta^A{}_B\,k_+{}^{\dot{a}}\,\mathcal{D}_{\eps,L}(k)$ & $\ghc^{(1)}\text{--}\ghb^{(0)}$ $BF$: $0 \to -1 \to -1$ \\
-\tikz[fpict]{\draw[fhol] (0.85,0)--(0,0);} & $\langle\bar{\lambda}_{\dot{a}}{}^A,\,V^{\ddagger -\dot{b}}{}_B\rangle_t$ & $+\tfrac{1}{4}(s_1 + s_2)\,\delta^A{}_B\,k_{+\dot{a}}k_+{}^{\dot{b}}\,\mathcal{D}_{\eps,L}(k)$ & $\pi(\bar{\lambda})=\tfrac{1}{2}\partial_+\ghc$: $0 \to \tfrac{1}{4} \to \tfrac{1}{2}$ \\
-\tikz[fpict]{\draw[faux] (0.85,0)--(0,0);} & $\langle V_{+\dot{a}}{}^A, D^B\rangle_t$;\; $\langle V_-{}^{A\dot{a}}, D^B\rangle_t$ & $\ii\kappa^{AB}\big[(1\!+\!s_1\!-\!2s_2)k_{+\dot{a}};\,(1\!-\!s_1)k_-{}^{\dot{a}}\big]\mathcal{D}_{\eps,L}$ & $\langle V_\mu,D\rangle_0 = -\kappa^{AB}k_\mu\mathcal{D}\to 0$ \\
-\tikz[fpict]{\draw[faux] (0.85,0)--(0,0);} & $\langle V_{+\dot{a}}{}^A, B'_B\rangle_t$;\; $\langle V_-{}^{A\dot{a}}, B'_B\rangle_t$ & $+\delta^A{}_B\big[(1\!-\!s_2)k_{+\dot{a}};\,(1\!-\!s_1)k_-{}^{\dot{a}}\big]\mathcal{D}_{\eps,L}$ & Gauge-fixing $B'$ $\to 0$ \\
-\tikz[fpict]{\draw[faux] (0.85,0)--(0,0);} & $\langle V_{+\dot{a}}{}^A,\,\lambda^{\ddagger +}{}_B\rangle_t$ & $-\ii(s_1 - s_2)\,\delta^A{}_B\,k_{+\dot{a}}\,\mathcal{D}_{\eps,L}(k)$ & $\Qmid$ transient: $0 \to -1 \to 0$ \\
-\tikz[fpict]{\draw[fcon] (0.85,0)--(0,0);} & $\langle\bar{\lambda}_{\dot{a}}{}^A,\,V^{\ddagger +\dot{b}}{}_B\rangle_t$ & $\delta^A{}_B\big[\tfrac{s_1}{2}\delta_{\dot{a}}{}^{\dot{b}}\Delta_{\eps,L}\!-\!\tfrac{s_1-s_2}{4}k_{+\dot{a}}k_-{}^{\dot{b}}\mathcal{D}_{\eps,L}\big]$ & Soldering contact $\to +\tfrac{1}{2}\Delta_{\eps,L}$ \\
-\tikz[fpict]{\draw[fcon] (0.85,0)--(0,0);} & $\langle D^A, D^B\rangle_t$;\; $\langle D^A, \lambda^{\ddagger +}{}_B\rangle_t$ & $\big[\!-\!(1\!+\!s_1\!-\!2s_2)\kappa^{AB};\;\tfrac{s_1-3s_2}{2}\delta^A{}_B\big]\Delta_{\eps,L}$ & $\langle DD\rangle\to 0$;\; $\PacZ D\to -\Delta_{\eps,L}$ \\
-\tikz[fpict]{\draw[fcon] (0.85,0)--(0,0);} & $\langle B'_A, \ghc'^{\ddagger B}\rangle_t$;\; $\langle\lambda^{\ddagger +}{}_A, \lambda^{\ddagger +}{}_B\rangle_t$ & $\big[+\delta_A{}^B;\; s_2\kappa_{AB}\big]\Delta_{\eps,L}(k)$ & $\PacZ B', \lambda^{\ddagger +}$ contacts at $t=1$ \\
-\tikz[fpict]{\draw[fcon] (0.85,0)--(0,0);} & $\langle D^A, B'_B\rangle_t = -\langle B'_B, \lambda^{\ddagger +}{}_A\rangle_t$ & $+\tfrac{\ii}{2}(s_1 - s_2)\,\delta^A{}_B\,\Delta_{\eps,L}(k)$ & $\Qmid$ contact transient $\to 0$ \\
+\tikz[fpict]{\draw[fglu] (0.85,0)--(0,0);} & $\langle V_\mu{}^A,\,V_\nu{}^B\rangle_t$ & $\max(1 - 2t, 0)\,\kappa^{AB}\delta_{\mu\nu}\,\mathcal{D}_{\eps,L}(k)$ & Purely in $\Qinb\!+\!\Qoutb$: $1 \to 0 \to 0$ \\
+\tikz[fpict]{\draw[fglu] (0.85,0)--(0,0);} & $\;\Leftrightarrow\langle V_{+\dot{a}}{}^A,\,V_-{}^{B\dot{b}}\rangle_t$ & $-2\max(1 - 2t, 0)\,\kappa^{AB}\delta_{\dot{a}}{}^{\dot{b}}\,\mathcal{D}_{\eps,L}(k)$ & $\langle V V\rangle = 0$ for all $t \ge \tfrac{1}{2}$ \\
+\tikz[fpict]{\draw[ffer] (0.85,0)--(0,0);} & $\langle\lambda_-{}^A,\,\bar{\lambda}_{\dot{b}}{}^B\rangle_t$ & $-\ii\max(1 - 2t, 0)\,\kappa^{AB}k_{-\dot{b}}\,\mathcal{D}_{\eps,L}(k)$ & $\Qinb\!+\!\Qoutb$ Dirac: $1 \to 0 \to 0$ \\
+\tikz[fpict]{\draw[ffer] (0.85,0)--(0,0);} & $\langle\lambda_+{}^A,\,\bar{\lambda}_{\dot{b}}{}^B\rangle_t$ & $-\ii\min(2 - 2t, 1)\,\kappa^{AB}k_{+\dot{b}}\,\mathcal{D}_{\eps,L}(k)$ & $\Qacb$ Dirac: $1 \to 1 \to 0$ \\
+\tikz[fpict]{\draw[fghoa] (0.85,0)--(0,0);} & $\langle\ghc^A,\,\ghc'_B\rangle_t;\; \langle\ghc^A,\,D^\ddagger_B\rangle_t$ & $\max(1 - 2t, 0)\,\delta^A{}_B\big[1;\; +\ii\big]\mathcal{D}_{\eps,L}(k)$ & Covariant ghost: $1 \to 0 \to 0$ \\
+\tikz[fpict]{\draw[fghoa] (0.85,0)--(0,0);} & $\langle\bar{\lambda}_{\dot{a}}{}^A,\,\ghc'_B\rangle_t;\; \langle\bar{\lambda}_{\dot{a}}{}^A,\,D^\ddagger_B\rangle_t$ & $\tfrac{1}{2}(1 - |2t - 1|)\,\delta^A{}_B\big[1;\; +\ii\big]k_{+\dot{a}}\,\mathcal{D}_{\eps,L}(k)$ & $\Qmid$ transient: $0 \to \tfrac{1}{2} \to 0$ \\
+\tikz[fpict]{\draw[fhol] (0.85,0)--(0,0);} & $\langle\ghc^A,\,V^{\ddagger -\dot{a}}{}_B\rangle_t;\; \langle\ghc^A,\,V^{\ddagger +\dot{a}}{}_B\rangle_t$ & $-\tfrac{1}{2}\delta^A{}_B\big[(1\!+\!\min(2t,1))k_+{}^{\dot{a}};\,\max(1\!-\!2t,0)k_-{}^{\dot{a}}\big]\mathcal{D}_{\eps,L}$ & $\ghc^{(0)}\text{--}\ghb^{(1)}$ $BF$: $-\tfrac{1}{2} \to -1 \to -1$ \\
+\tikz[fpict]{\draw[fhol] (0.85,0)--(0,0);} & $\langle V_-{}^{A\dot{a}},\,\lambda^{\ddagger -}{}_B\rangle_t$ & $-\ii\min(2t, 1)\,\delta^A{}_B\,k_+{}^{\dot{a}}\,\mathcal{D}_{\eps,L}(k)$ & $\ghc^{(1)}\text{--}\ghb^{(0)}$ $BF$: $0 \to -1 \to -1$ \\
+\tikz[fpict]{\draw[fhol] (0.85,0)--(0,0);} & $\langle\bar{\lambda}_{\dot{a}}{}^A,\,V^{\ddagger -\dot{b}}{}_B\rangle_t$ & $+\tfrac{1}{2}t\,\delta^A{}_B\,k_{+\dot{a}}k_+{}^{\dot{b}}\,\mathcal{D}_{\eps,L}(k)$ & $\pi(\bar{\lambda})=\tfrac{1}{2}\partial_+\ghc$: $0 \to \tfrac{1}{4} \to \tfrac{1}{2}$ \\
+\tikz[fpict]{\draw[faux] (0.85,0)--(0,0);} & $\langle V_{+\dot{a}}{}^A, D^B\rangle_t$;\; $\langle V_-{}^{A\dot{a}}, D^B\rangle_t$ & $\ii\kappa^{AB}\big[\min(1\!+\!2t,4\!-\!4t)k_{+\dot{a}};\,\max(1\!-\!2t,0)k_-{}^{\dot{a}}\big]\mathcal{D}_{\eps,L}$ & $\langle V_\mu,D\rangle_0 = -\kappa^{AB}k_\mu\mathcal{D}\to 0$ \\
+\tikz[fpict]{\draw[faux] (0.85,0)--(0,0);} & $\langle V_{+\dot{a}}{}^A, B'_B\rangle_t$;\; $\langle V_-{}^{A\dot{a}}, B'_B\rangle_t$ & $+\delta^A{}_B\big[\min(2\!-\!2t,1)k_{+\dot{a}};\,\max(1\!-\!2t,0)k_-{}^{\dot{a}}\big]\mathcal{D}_{\eps,L}$ & Gauge-fixing $B'$ $\to 0$ \\
+\tikz[fpict]{\draw[faux] (0.85,0)--(0,0);} & $\langle V_{+\dot{a}}{}^A,\,\lambda^{\ddagger +}{}_B\rangle_t$ & $-\ii(1 - |2t - 1|)\,\delta^A{}_B\,k_{+\dot{a}}\,\mathcal{D}_{\eps,L}(k)$ & $\Qmid$ transient: $0 \to -1 \to 0$ \\
+\tikz[fpict]{\draw[fcon] (0.85,0)--(0,0);} & $\langle\bar{\lambda}_{\dot{a}}{}^A,\,V^{\ddagger +\dot{b}}{}_B\rangle_t$ & $\delta^A{}_B\big[\tfrac{\min(2t,1)}{2}\delta_{\dot{a}}{}^{\dot{b}}\Delta_{\eps,L}\!-\!\tfrac{1-|2t-1|}{4}k_{+\dot{a}}k_-{}^{\dot{b}}\mathcal{D}_{\eps,L}\big]$ & Soldering contact $\to +\tfrac{1}{2}\Delta_{\eps,L}$ \\
+\tikz[fpict]{\draw[fcon] (0.85,0)--(0,0);} & $\langle D^A, D^B\rangle_t$;\; $\langle D^A, \lambda^{\ddagger +}{}_B\rangle_t$ & $\big[\!-\!\min(1\!+\!2t,4\!-\!4t)\kappa^{AB};\;\tfrac{\min(2t,4-6t)}{2}\delta^A{}_B\big]\Delta_{\eps,L}$ & $\langle DD\rangle\to 0$;\; $\PacZ D\to -\Delta_{\eps,L}$ \\
+\tikz[fpict]{\draw[fcon] (0.85,0)--(0,0);} & $\langle B'_A, \ghc'^{\ddagger B}\rangle_t$;\; $\langle\lambda^{\ddagger +}{}_A, \lambda^{\ddagger +}{}_B\rangle_t$ & $\big[+\delta_A{}^B;\; \max(2t - 1, 0)\kappa_{AB}\big]\Delta_{\eps,L}(k)$ & $\PacZ B', \lambda^{\ddagger +}$ contacts at $t=1$ \\
+\tikz[fpict]{\draw[fcon] (0.85,0)--(0,0);} & $\langle D^A, B'_B\rangle_t = -\langle B'_B, \lambda^{\ddagger +}{}_A\rangle_t$ & $+\tfrac{\ii}{2}(1 - |2t - 1|)\,\delta^A{}_B\,\Delta_{\eps,L}(k)$ & $\Qmid$ contact transient $\to 0$ \\
 \bottomrule
 \end{tabularx}
 \end{center}
-At $t = 1$ ($s_1 = s_2 = 1$, $\Qsplit$), every propagator carrying $V_{+\dot{a}}{}^A$ or $\phi^I$ vanishes ($P^{\mathrm{split}}_{V_+\bullet} = P^{\mathrm{split}}_{\phi\bullet} = 0$), leaving exclusively the Dolbeault propagator $\Phol(\eps,L)$ and the pole-free $\PacZ$ contact lines~\eqref{eq:h0-chiral}--\eqref{eq:h0-vector}.
+At $t = 1$ ($\Qsplit$), every propagator carrying $V_{+\dot{a}}{}^A$ or $\phi^I$ vanishes ($P^{\mathrm{split}}_{V_+\bullet} = P^{\mathrm{split}}_{\phi\bullet} = 0$), leaving exclusively the Dolbeault propagator $\Phol(\eps,L)$ and the pole-free $\PacZ$ contact lines~\eqref{eq:h0-chiral}--\eqref{eq:h0-vector}.
 \end{summaryblock}
 
 \subsection{Integrating out the contractible sector along \texorpdfstring{$t' \in [0,1]$}{t' in [0,1]} to the holomorphic twist}\label{subsec:feynman-rules-blocks}
@@ -990,7 +992,7 @@ Comparing the $t = 1$ split-gauge propagators at the end of Subsection~\ref{subs
 \end{enumerate}
 
 \begin{lemma}[Propagator transfer along {$t' \in [0,1]$} from $\Qsplit$ to $(\Ehol, \dbar^*)$]\label{lem:acyclic-wick-op}\label{rem:two-thirds-origin}
-For $t' \in [0, 1]$, conjugating the symplectic SDR $(\iota, \pi, \PacZ)$ of Theorem~\ref{thm:split} by the unimodular ($\Delta$-free, $(\QBV+\dsusy)$-closed) canonical map $\exp(\{H_{t'}, -\})$ with $H_{t'} := \frac{t'}{3}\int_{\RR^4}\dd^4x\,(-\bar{F}^{\ddagger I} - \frac{\ii}{\sqrt{2}}\psi_+{}^I)(\bar{F}_I - \ii\sqrt{2}\,\psi^{\ddagger +}{}_I)$ leaves all vector/ghost entries and $(\phi^I, \psi_-{}^I, \bar{\phi}_I, \bar{\psi}_{\dot{a}I})$ unchanged while deforming the $(\psi_+, \bar{F}^\ddagger; F, \bar{F}, \psi^{\ddagger +})$ block affinely in $t'$:
+For $t' \in [0, 1]$, conjugating the symplectic SDR $(\iota, \pi, \PacZ)$ of Theorem~\ref{thm:split} by the unimodular ($\Delta$-free, $(\QBV+\dsusy)$-closed) canonical map $\exp\!\big(\frac{t'}{3}\{\int_{\RR^4}\dd^4x\,(-\bar{F}^{\ddagger I} - \frac{\ii}{\sqrt{2}}\psi_+{}^I)(\bar{F}_I - \ii\sqrt{2}\,\psi^{\ddagger +}{}_I), -\}\big)$ leaves all vector/ghost entries and $(\phi^I, \psi_-{}^I, \bar{\phi}_I, \bar{\psi}_{\dot{a}I})$ unchanged while deforming the $(\psi_+, \bar{F}^\ddagger; F, \bar{F}, \psi^{\ddagger +})$ block affinely in $t'$:
 \begin{equation}\label{eq:dP-commutator}
 \begin{aligned}
 \PacZ^{(t')}F^I &= \tfrac{1 - t'}{3}\,\bar{F}^{\ddagger I} - \tfrac{\ii(2 + t')}{3\sqrt{2}}\,\psi_+{}^I,&\quad
@@ -1010,7 +1012,7 @@ so $\Qsplit(t') := \iota^{(t')}\dbar^*\pi^{(t')} + (-\nabla^2)\PacZ^{(t')}$ sati
 \end{lemma}
 
 \begin{proof}
-Since $\beta^{(0)I} = -\bar{F}^{\ddagger I} - \frac{\ii}{\sqrt{2}}\psi_+{}^I$ and $\bar{F}_I - \ii\sqrt{2}\psi^{\ddagger +}{}_I$ are $(\QBV+\dsusy)$-closed and belong to disjoint dual pairs, $\{H_{t'}, -\}$ is nilpotent of order one, $\Delta_L H_{t'} = 0$, and $\exp(\{H_{t'}, -\}) = \id + \{H_{t'}, -\}$ produces~\eqref{eq:dP-commutator} while preserving all symplectic SDR relations~\eqref{eq:split-sdr}. Odd statistical parity of $\PacZ^{(t')}$ and $\Delta_L$ cancels third-order derivatives in $\PacZ^{(t')}\Delta_L + \Delta_L\PacZ^{(t')}$, and combining $P_{\mathrm{split},t'}(\eps,L) + t'\,K_L\PacZ^{(t')} = \iota^{(t')}\Phol(\eps,L)\iota^{(t')} + \Delta_{\eps,L}^{(t')}\PacZ^{(t')}$ yields~\eqref{eq:tp-chiral-contacts}.
+Since $\beta^{(0)I} = -\bar{F}^{\ddagger I} - \frac{\ii}{\sqrt{2}}\psi_+{}^I$ and $\bar{F}_I - \ii\sqrt{2}\psi^{\ddagger +}{}_I$ are $(\QBV+\dsusy)$-closed and belong to disjoint dual pairs, this canonical generator is nilpotent of order one, its $\Delta_L$ vanishes, and its exponential acts linearly in $t'$ to produce~\eqref{eq:dP-commutator} while preserving all symplectic SDR relations~\eqref{eq:split-sdr}. Odd statistical parity of $\PacZ^{(t')}$ and $\Delta_L$ cancels third-order derivatives in $\PacZ^{(t')}\Delta_L + \Delta_L\PacZ^{(t')}$, and combining $P_{\mathrm{split},t'}(\eps,L) + t'\,K_L\PacZ^{(t')} = \iota^{(t')}\Phol(\eps,L)\iota^{(t')} + \Delta_{\eps,L}^{(t')}\PacZ^{(t')}$ yields~\eqref{eq:tp-chiral-contacts}.
 \end{proof}
 
 Figure~\ref{fig:sec3-split-contraction} and the Feynman-rule table below display explicitly every propagator that changes across $t' \in [0, 1]$ alongside the surviving Dolbeault propagators, showing directly how $t' : 0 \to 1$ transforms $\Qsplit$ into the holomorphic Feynman rules of Figure~\ref{fig:sec3-hol-rules}.
