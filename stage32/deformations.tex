@@ -1,0 +1,572 @@
+% Stage 32: deformations of general N=1 theories, the loop corrections s_n on integrated operators,
+% and the image of the deformations under the quantum twist map.
+% Labels carry the prefix dfm: so that the file can be \input after ch07_all_loop.tex.
+
+\section{Deformations of the physical theory and their image in the twist}\label{dfm:sec}
+
+A quantization of the physical theory is fixed up to finite local counterterms that keep the quantum master equation. Chapter~\ref{sec:all-loop} followed this freedom for renormalizable couplings and found that it reaches the twisted theory through the antichiral superpotential alone. This chapter studies the whole freedom, for general effective theories: an arbitrary K\"ahler potential $K(\Phi, \bar{\Phi}\ee^{V})$, a field-dependent gauge kinetic function, superpotentials $W$ and $\Wb$ of any degree, and higher-derivative $D$- and $F$-terms. Costello's framework treats such theories on the same footing as renormalizable ones, since it allows every local counterterm~\cite[Ch.~2]{Costello}.
+
+Three questions organize the chapter, and Figure~\ref{dfm:fig-map} shows the answers side by side.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+  \item When does a classical deformation $\delta S_0$ extend to a deformation of a quantization? Its quantum completion $\delta S = \delta S_0 + \hbar\delta S_1 + \cdots$ obeys $\hat{s}\,\delta S = 0$, a hierarchy of linear equations whose obstructions are the page differentials $d_r$ of the loop corrections $s_n$ acting on integrated operators (Section~\ref{dfm:subsec-def}).
+  \item Which deformations are $Q_-$-exact? With the constant ghost $\xi$ of $Q_-$ kept as a variable, they are the classes killed by a power of $\xi$; $D$-terms and chiral $F$-terms are killed by $\xi$ itself, and antichiral $F$-terms survive (Section~\ref{dfm:subsec-xi}).
+  \item What does the twist do to a deformation? It sends the class of $\int\dd^2\bar{\theta}\,P(\bar{\Phi}, \bar{\mathcal{W}}_{\dot{a}})$ to the class of the antichiral potential $-\int_{\C^2}\Omega\wedge[P(\gamma, w)]_{(0,2)}$ with $w = \frac{1}{2}\partial_+\ghc$, and the quantum corrections of this dictionary are holomorphic field redefinitions together with a one-loop anomaly of their Jacobian (Sections~\ref{dfm:subsec-twist}--\ref{dfm:subsec-quantum}).
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm,
+  bx/.style={rectangle, rounded corners=2pt, draw=black!60, fill=black!3, line width=0.5pt, minimum height=0.78cm, text width=4.0cm, align=center, font=\scriptsize},
+  tbx/.style={bx, draw=BrickRed!75!black, fill=BrickRed!5},
+  hbx/.style={bx, draw=PineGreen!80!black, fill=PineGreen!6},
+  ar/.style={-{Stealth[length=1.9mm,width=1.4mm]}, line width=0.6pt, draw=MidnightBlue!85!black},
+  lb/.style={font=\scriptsize}]
+  \node[font=\scriptsize\bfseries] at (0,2.55) {physical, $\xi$ formal};
+  \node[font=\scriptsize\bfseries] at (5.2,2.55) {$H^0(\Csx, s_\xi)$};
+  \node[font=\scriptsize\bfseries] at (10.4,2.55) {holomorphic, $\xi = 1$};
+  \node[bx] (d) at (0,1.75) {$\int\dd^4\theta\,K$, any gauge-invariant $K$};
+  \node[bx] (c) at (0,0.7) {$\int\dd^2\theta\,F(\Phi, \mathcal{W}_a, \ldots)$};
+  \node[bx] (a) at (0,-0.35) {$\int\dd^2\bar{\theta}\,P(\bar{\Phi}, \bar{\mathcal{W}}_{\dot{a}})$};
+  \node[bx] (r) at (0,-1.4) {$\hat{s}\Psi$: field redefinitions};
+  \node[tbx] (t) at (5.2,1.22) {$\xi$-torsion: $\xi\,\delta S = s_\xi(-\Psi_{K,F})$};
+  \node[bx] (f) at (5.2,-0.35) {non-torsion, generic $P$};
+  \node[bx] (z) at (5.2,-1.4) {zero};
+  \node[hbx] (h0) at (10.4,1.22) {$0$};
+  \node[hbx] (hp) at (10.4,-0.35) {$-\int_{\C^2}\Omega\wedge[P(\gamma, w)]_{(0,2)}$ modulo redefinitions};
+  \node[hbx] (hz) at (10.4,-1.4) {$\hat{s}^{\mathrm{hol}}$-exact};
+  \draw[ar] (d) -- (t); \draw[ar] (c) -- (t); \draw[ar] (a) -- (f); \draw[ar] (r) -- (z);
+  \draw[ar] (t) -- (h0);
+  \node[lb] at (7.8,1.98) {$\xi \mapsto 1$, then $\mathcal{T}_{\mathrm{twist},\hbar}$};
+  \draw[ar] (f) -- (hp); \draw[ar] (z) -- (hz);
+\end{tikzpicture}
+\caption{The deformation dictionary. Left: the four kinds of local deformations of a general $\mathcal{N}=1$ theory. Middle: their classes in the classical BV complex with the constant ghost $\xi$ of $Q_-$ kept as a variable (Lemma~\ref{dfm:lem-localization}, Theorem~\ref{dfm:thm-classical}); crimson marks the classes killed by $\xi$. Right: their images under evaluation at $\xi = 1$ followed by the twist map (Theorem~\ref{dfm:thm-qiso}). The antichiral potential is defined modulo the holomorphic field redefinitions of Proposition~\ref{dfm:prop-redefinitions}.}
+\label{dfm:fig-map}
+\end{figure}
+
+\subsection{Deformations of a quantization and the quantum differential}\label{dfm:subsec-def}
+
+Fix a quantization $S_{\mathrm{int}}$ of a classical action $S_{\mathrm{cl}}$ in the sense of Section~\ref{subsec:costello-composite}, with its quantum differential $\hat{s} = s_0 + \hbar s_1 + \hbar^2s_2 + \cdots$ on $\Oloc(\sE)[[\hbar]]$ (Proposition~\ref{prop:amwi_op}), where $s_0 := s$ is the classical BV differential. The space $\Oloc(\sE)$ consists of integrated local functionals, and $\hat{s}$ acts on them through constant sources; we call its elements integrated operators. A deformation of the quantization is a change of its local interaction that keeps the quantum master equation, and the deformation parameter plays the role of a constant source.
+
+\begin{definition}[Deformations of a quantization]\label{dfm:def-deformation}
+Let $\delta$ be an even parameter of ghost number zero with $\delta^2 = 0$.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item A \emph{first-order deformation} of $S_{\mathrm{int}}$ is an integrated operator $\delta S = \sum_{\substack{k\ge0\\\mathrm{loop\ orders}}}\hbar^k\delta S_k \in \Oloc^0(\sE)[[\hbar]]$ such that the family $S_{\mathrm{int}}[L] + \delta\,(\delta S)_R[L]$ obeys the quantum master equation over $\C[\delta]/(\delta^2)$ at every $L > 0$; here $(\delta S)_R[L]$ is the renormalized insertion of Definition~\ref{def:costello-bogoliubov} with the source $J = \delta$.
+  \item Two first-order deformations are \emph{equivalent} when the two families are joined by a homotopy over $\C[\delta]/(\delta^2)$ that is constant modulo $\delta$.
+  \item An \emph{infinitesimal symmetry} of $S_{\mathrm{int}}$ is an integrated operator $\Psi \in \Oloc^{-1}(\sE)[[\hbar]]$ with $\hat{s}\Psi = 0$; it generates a self-homotopy of $S_{\mathrm{int}}$ by Lemma~\ref{lem:homotopy-operators}.
+\end{enumerate}
+\end{definition}
+
+The family in item~(1) is $S_{\mathrm{int}}[L; S_{\mathrm{int}} + \delta\,\delta S]$ of~\eqref{eq:costello-SLV}: the counterterms of the deformed interaction are those of $S_{\mathrm{int}}$ plus $\delta$ times the counterterms of the insertion $\delta S$. The next proposition turns the quantum master equation of the deformed family into a statement about $\hat{s}$.
+
+\begin{proposition}[Deformation hierarchy]\label{dfm:prop-hierarchy}
+\leavevmode
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item $\delta S$ is a first-order deformation precisely when $\hat{s}\,\delta S = 0$, that is, precisely when
+  \begin{equation}\label{dfm:eq-hierarchy}
+  s_0\,\delta S_0 = 0,\qquad
+  s_0\,\delta S_k = -\sum_{\substack{m\in\{1,\dots,k\}\\\mathrm{loop\ corrections}}}s_m\,\delta S_{k-m}\qquad(k \ge 1).
+  \end{equation}
+  \item Two first-order deformations $\delta S, \delta S'$ are equivalent precisely when $\delta S' - \delta S = \hat{s}\Psi$ for some $\Psi \in \Oloc^{-1}(\sE)[[\hbar]]$. The tangent space of the space of quantizations at $S_{\mathrm{int}}$, modulo equivalence, is therefore
+  \begin{equation}\label{dfm:eq-tangent}
+  \mathrm{Def}(S_{\mathrm{int}}) = H^0\big(\Oloc(\sE)[[\hbar]], \hat{s}\big).
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) \emph{Step 1: the master equation of the family.} The parameter $\delta$ is a constant source of ghost number zero for the even operator $\delta S$. By Lemma~\ref{lem:costello-shat}(1) and $\delta^2 = 0$, the defect of $S_{\mathrm{int}}[L] + \delta\,(\delta S)_R[L]$ is
+\[
+\big(\QBV - \hbar\Delta_L\big)\ee^{-(S_{\mathrm{int}}[L] + \delta(\delta S)_R[L])/\hbar} = -\frac{\delta}{\hbar}\big(\hat{s}_L(\delta S)_R[L]\big)\,\ee^{-S_{\mathrm{int}}[L]/\hbar},
+\]
+since the defect of $S_{\mathrm{int}}[L]$ vanishes. The family is a quantization over $\C[\delta]/(\delta^2)$ precisely when $\hat{s}_L(\delta S)_R[L] = 0$ for every $L$.
+
+\emph{Step 2: passage to local operators.} By Proposition~\ref{prop:amwi_op}, $\hat{s}_L(\delta S)_R[L] = (\hat{s}\,\delta S)_R[L]$, and the map $X \mapsto \{X_R[L]\}_{L>0}$ is injective (Step~1 of its proof). Hence the condition of Step~1 is $\hat{s}\,\delta S = 0$, and its coefficient of $\hbar^k$ is $\sum_{\substack{m\in\{0,\dots,k\}\\\mathrm{loop\ corrections}}}s_m\delta S_{k-m} = 0$, which is~\eqref{dfm:eq-hierarchy}.
+
+(2) \emph{Step 3: exact deformations are trivial.} For $\Psi \in \Oloc^{-1}(\sE)[[\hbar]]$, consider over $\Omega^*(\Delta^1)\otimes\C[\delta]/(\delta^2)$ the family
+\[
+S(t)[L] := S_{\mathrm{int}}[L] + \delta\big((\delta S)_R[L] + t\,(\hat{s}\Psi)_R[L]\big) + \delta\,\dd t\,\Psi_R[L].
+\]
+Its $\delta\,\dd t$-component of the master equation with $\dd_t + \QBV - \hbar\Delta_L$ is $-(\hat{s}\Psi)_R[L] + \hat{s}_L\Psi_R[L] = 0$ by Proposition~\ref{prop:amwi_op}, and its $\delta$-component is $\hat{s}_L(\delta S + t\hat{s}\Psi)_R[L] = 0$ because $\hat{s}^2 = 0$. The family is constant modulo $\delta$, so $\delta S$ and $\delta S + \hat{s}\Psi$ are equivalent.
+
+\emph{Step 4: equivalent deformations differ by an exact term.} A homotopy constant modulo $\delta$ has the form $S_{\mathrm{int}}[L] + \delta A(t)[L] + \delta\,\dd t\,B(t)[L]$. Applying Steps~1--2 over the base $\Omega^*(\Delta^1)\otimes\C[\delta]/(\delta^2)$, with Input~\ref{inp:costello}(1) for the sources $\delta$ and $\delta\,\dd t$, gives local $a(t), b(t)$ with $A(t) = a(t)_R$, $B(t) = b(t)_R$, and the $\delta\,\dd t$-component reads $\partial_ta(t) = \hat{s}\,b(t)$. Integrating over $t \in [0,1]$ gives $a(1) - a(0) = \hat{s}\int_0^1b(t)\,\dd t$.
+\end{proof}
+
+The hierarchy~\eqref{dfm:eq-hierarchy} is the loop expansion of a quantum cocycle. It coincides with Fr\"ob's recursion for extending a classical functional to a cocycle of the quantum BRST differential, $\mathsf{s}F^{(k)} = -\sum_{\ell=1}^{k}\mathsf{q}^{(\ell)}F^{(k-\ell)}$~\cite[eq.~(222)]{Froeb}, with $\mathsf{s} = s_0$, $\mathsf{q}^{(\ell)} = s_\ell$ and $F^{(k)} = \delta S_k$; Fr\"ob's companion relation~\cite[eq.~(223)]{Froeb} is the consistency condition~\eqref{W-eq:wf-consistency}. Figure~\ref{dfm:fig-hierarchy} draws the hierarchy as a staircase.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, el/.style={font=\small}, lbl/.style={font=\scriptsize},
+  ar/.style={-{Stealth[length=1.8mm,width=1.3mm]}, line width=0.6pt, draw=black!80},
+  ar1/.style={ar, draw=MidnightBlue!85!black},
+  ar2/.style={ar, draw=PineGreen!80!black},
+  obs/.style={-{Stealth[length=1.9mm,width=1.4mm]}, line width=0.8pt, draw=BrickRed!85!black, densely dashed}]
+  \foreach \k in {0,1,2,3} {
+    \node[el] (x\k) at (3.3*\k, 2.0) {$\delta S_{\k}$};
+    \node[el] (y\k) at (3.3*\k, 0) {$\hbar^{\k}$};
+    \draw[ar] (x\k) -- node[lbl, left=1pt, pos=0.55] {$s_0$} (y\k);
+  }
+  \foreach \k/\l in {0/1, 1/2, 2/3} {
+    \draw[ar1] (x\k) -- node[lbl, below, sloped, pos=0.62] {$s_1$} (y\l);
+  }
+  \draw[ar2] (x0.south east) to[out=-15, in=165] node[lbl, above, pos=0.5] {$s_2$} (y2.north west);
+  \draw[ar2] (x1.south east) to[out=-15, in=165] node[lbl, above, pos=0.5] {$s_2$} (y3.north west);
+  \node[lbl, anchor=west] at (10.5,2.0) {ghost number $0$};
+  \node[lbl, anchor=west] at (10.5,0) {ghost number $1$};
+  \draw[obs] (10.25,-0.55) -- (9.55,-0.15);
+  \node[lbl, anchor=west, text=BrickRed!85!black] at (10.3,-0.6) {first failure: $d_r[\delta S_0] \in E_r^1$};
+\end{tikzpicture}
+\caption{The hierarchy~\eqref{dfm:eq-hierarchy}. At order $\hbar^k$ (bottom row) the loop corrections $s_m$ of the lower terms $\delta S_{k-m}$ (navy: $s_1$; PineGreen: $s_2$; the arrows of $s_3$ and higher are omitted) must be cancelled by $s_0\delta S_k$. The first order at which this fails defines the obstruction $d_r[\delta S_0]$ of Theorem~\ref{dfm:thm-obstruction}, a class of ghost number one on the page $E_r$.}
+\label{dfm:fig-hierarchy}
+\end{figure}
+
+The solvability of the hierarchy is a question about the spectral sequence of the $\hbar$-filtration of $(\Oloc(\sE)[[\hbar]], \hat{s})$. Its pages $(E_r, d_r)$ are those of Definition~\ref{def:bps-pages} with $\Oloc(\sE)$ in place of $\mathcal{F}$: an $r$-cycle is an $x_0 \in \Oloc(\sE)$ with $\hat{s}(x_0 + \hbar x_1 + \cdots + \hbar^{r-1}x_{r-1}) \in \hbar^r\Oloc(\sE)[[\hbar]]$, and $d_r[x_0] = [s_rx_0 + s_{r-1}x_1 + \cdots + s_1x_{r-1}]$. Write $E_r^k$ for the part of ghost number $k$.
+
+\begin{theorem}[Obstructions to deformations are the page differentials of $\hat{s}$]\label{dfm:thm-obstruction}
+Let $\delta S_0 \in \Oloc^0(\sE)$ with $s_0\delta S_0 = 0$.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item For $N \ge 1$ there are $\delta S_1, \dots, \delta S_N$ solving~\eqref{dfm:eq-hierarchy} through order $\hbar^N$ precisely when $\delta S_0$ is an $(N+1)$-cycle. The obstruction to passing from an $r$-cycle to an $(r+1)$-cycle is $d_r[\delta S_0] \in E_r^1$; when it vanishes, the lower corrections can be re-chosen so that the tower extends.
+  \item Two solutions through order $\hbar^N$ with the same $\delta S_0$ differ, at the first order $k$ where they differ, by an $s_0$-closed $\delta_k \in \Oloc^0(\sE)$. If $\delta_k = s_0\Psi_k$, subtracting $\hat{s}(\hbar^k\Psi_k)$ from one of them produces an equivalent solution that agrees with the other through order $\hbar^k$.
+  \item Write $\mathcal{D}_N := \Oloc(\sE)[[\hbar]]/\hbar^{N+1}$. The deformations to all orders and those modulo $\hbar^{N+1}$ are related by the exact Milnor sequence
+  \begin{equation}\label{dfm:eq-milnor}
+  0 \to {\varprojlim_N}^1 H^{-1}(\mathcal{D}_N, \hat{s}) \to H^0\big(\Oloc(\sE)[[\hbar]], \hat{s}\big) \to \varprojlim_N H^0(\mathcal{D}_N, \hat{s}) \to 0 .
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) The hierarchy through order $\hbar^N$ states $\hat{s}(\delta S_0 + \cdots + \hbar^N\delta S_N) \in \hbar^{N+1}\Oloc(\sE)[[\hbar]]$, which is the definition of an $(N+1)$-cycle. If $\delta S_0$ is an $r$-cycle with tower $x_1, \dots, x_{r-1}$, the order-$\hbar^r$ equation reads $s_0x_r = -(s_rx_0 + \cdots + s_1x_{r-1})$, solvable precisely when the right side is $s_0$-exact. Changing the tower by elements that keep it an $r$-cycle changes the right side by the $r$-boundaries of Definition~\ref{def:bps-pages}, so the tower can be re-chosen to make the equation solvable precisely when $d_r[\delta S_0] = 0$ in $E_r^1$~\cite[\S5.4]{Weibel}.
+
+(2) At the first differing order $k$, subtracting the two equations~\eqref{dfm:eq-hierarchy} leaves $s_0(\delta S_k - \delta S_k') = 0$, since the lower terms agree. Subtracting $\hat{s}(\hbar^k\Psi_k) = \hbar^ks_0\Psi_k + \mathcal{O}(\hbar^{k+1})$ changes $\delta S_k$ by $-s_0\Psi_k$ and leaves the lower orders untouched, and the result is equivalent by Proposition~\ref{dfm:prop-hierarchy}(2).
+
+(3) The complexes $\mathcal{D}_N$ form a tower of surjections with inverse limit $\Oloc(\sE)[[\hbar]]$, and every map $\mathcal{D}_{N+1} \to \mathcal{D}_N$ is surjective, so the Mittag-Leffler condition holds for the complexes; the sequence~\eqref{dfm:eq-milnor} is the resulting Milnor sequence~\cite[\S3.5]{Weibel}.
+\end{proof}
+
+Theorem~\ref{dfm:thm-obstruction} makes precise the sense in which the deformation problem is the problem of the $s_n$: the loop corrections act on integrated operators, and their pages decide which classical deformations become quantum ones. It also refines Step~0 of the workflow of Chapter~\ref{W-sec:workflow}.
+
+\begin{corollary}[The action freedom of Step~0]\label{dfm:cor-step0}
+Let $S_{\mathrm{int}}$ be a quantization to all orders and $z_n \in \Oloc^0(\sE)$ with $s_0z_n = 0$, the finite counterterm of~\eqref{W-eq:wf-action-freedom} at order $\hbar^n$. For $1 \le r \le n-1$, the quantization $S_{\mathrm{int}} + \hbar^nz_n$ modulo $\hbar^{n+1}$ extends to a quantization modulo $\hbar^{n+r+1}$ of the form $S_{\mathrm{int}} + \hbar^n(z_n + \hbar\delta S_1 + \cdots + \hbar^r\delta S_r)$ precisely when $z_n$ is an $(r+1)$-cycle; the obstruction at order $\hbar^{n+r}$ is $d_r[z_n] \in E_r^1$. As a first-order deformation, $\hbar^nz_n$ extends to all orders precisely when $z_n$ survives every page, in the sense of Theorem~\ref{dfm:thm-obstruction}(1) and~(3).
+\end{corollary}
+
+\begin{proof}
+The interaction $S_{\mathrm{int}} + \hbar^nZ$ with $Z = z_n + \hbar\delta S_1 + \cdots$ has effective interaction $S_{\mathrm{int}}[L] + \hbar^nZ_R[L] + \mathcal{O}(\hbar^{2n})$, the last term collecting graphs with two insertions of $\hbar^nZ$. Its master-equation defect is $\hbar^n(\hat{s}Z)_R[L] + \mathcal{O}(\hbar^{2n})$, as in Step~1 of the proof of Proposition~\ref{dfm:prop-hierarchy}. Through order $\hbar^{n+r}$ with $r \le n-1$ the quadratic terms are absent, and the condition is the hierarchy~\eqref{dfm:eq-hierarchy} for $Z$ through order $\hbar^r$; Theorem~\ref{dfm:thm-obstruction}(1) gives the statement.
+\end{proof}
+
+Finite deformations $S_{\mathrm{int}} + \lambda\,\delta S + \lambda^2\delta^{(2)}S + \cdots$ obey a Maurer--Cartan equation whose quadratic term is the quantum antibracket of the insertions, the second Koszul bracket of $\hat{s}$ (Proposition~\ref{W-prop:wf-letter-bound}). Fr\"ob proves that the quantum brackets form an $L_\infty$ algebra when the anomaly of the interaction vanishes~\cite[Theorem~11, eqs.~(210)--(211)]{Froeb}. The first-order problem treated here is its linearization.
+
+\subsection{The constant ghost of \texorpdfstring{$Q_-$}{Q-} and \texorpdfstring{$Q_-$}{Q-}\,-exact deformations}\label{dfm:subsec-xi}
+
+The twist sets the constant ghost of the twisting supercharge to one (Proposition~\ref{prop:rigid-ghost-restriction}). To see which deformations the twist forgets, we keep it as a variable. The classical tools are those of local BRST cohomology~\cite{BBH}: the deformations of a BV action are the closed local functionals of ghost number zero modulo field redefinitions~\cite{BarnichHenneaux}, \cite[\S12.2]{BBH}, the same groups that control the counterterms of algebraic renormalization~\cite{PiguetSorella, MPW}. With constant supersymmetry ghosts, the cohomology of the supersymmetry algebra enters~\cite{BrandtSAC1}; in four dimensions it is computed in~\cite{BrandtSAC3}, and for the single nilpotent ghost $\xi$ kept here it is the polynomial algebra $\C[\xi]$. We work with the standard off-shell chiral and vector multiplets with auxiliary fields, on which the gauge and supersymmetry transformations are fixed independently of the Lagrangian~\cite[\S9(a), \S10(i)]{Brandt}. For every gauge-invariant local action $S_{\mathrm{phys}}$, built from any K\"ahler potential, gauge kinetic function, superpotentials and higher-derivative terms, and invariant under $Q_-$ up to total derivatives, the BV action with the commuting constant ghost $\xi := \xi^-$ of ghost number one is
+\begin{equation}\label{dfm:eq-Sxi}
+S_\xi = S_{\mathrm{phys}} + \int_{\RR^4}\dd^4x\,\big((s_{\mathrm{BRST}} + \xi Q_-)\varphi^\Lambda\big)\varphi^\ddagger_\Lambda,\qquad
+s_\xi := \{S_\xi, -\} = s_{\mathrm{BRST}} + \xi\,Q_-,
+\end{equation}
+where on the right $s_{\mathrm{BRST}}$ and $Q_-$ denote the BV-completed operators on fields and antifields. The action is linear in $\xi$ because $\{Q_-, Q_-\} = 0$, as in~\eqref{eq:L-bv-xi} at $\xi^a = \xi\,\delta^a{}_-$. Expanding $s_\xi^2 = 0$ in powers of $\xi$ gives
+\[
+s_{\mathrm{BRST}}^2 = 0,\qquad s_{\mathrm{BRST}}Q_- + Q_-s_{\mathrm{BRST}} = 0,\qquad Q_-^2 = 0 .
+\]
+Write $\Csx := (\Oloc(\sE)[\xi], s_\xi)$ for the complex with $\xi$ formal, graded by ghost number, and $\Ctw := (\Oloc(\sE), s)$ with $s := s_{\xi}|_{\xi=1}$ for the complex of the twist. On integrated operators of bounded ghost number, for instance polynomial ones, the two complexes are related by localization at $\xi$.
+
+\begin{lemma}[Localization at the constant ghost]\label{dfm:lem-localization}
+Let $\Oloc^{\mathrm{b}}(\sE)$ be the integrated operators of bounded ghost number.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item The map $\phi(X) := \sum_{\substack{k\\\mathrm{ghost\ numbers}}}\xi^{-k}X^{(k)}$, where $X^{(k)}$ is the part of ghost number $k$, is an isomorphism of complexes
+  \[
+  \phi : \big(\Oloc^{\mathrm{b}}(\sE), s\big) \xrightarrow{\ \cong\ } \big(\Csx[\xi^{-1}]^0, \xi^{-1}s_\xi\big).
+  \]
+  \item Consequently $H(\Ctw) \cong H^0(\Csx[\xi^{-1}]) = \varinjlim\big(H^0(\Csx) \xrightarrow{\xi} H^1(\Csx) \xrightarrow{\xi} H^2(\Csx) \to \cdots\big)$, and evaluation at $\xi = 1$ induces a map $H^0(\Csx) \to H(\Ctw)$ whose kernel is the $\xi$-torsion
+  \[
+  \mathrm{Tors}_\xi := \big\{[X] \in H^0(\Csx) : \xi^N[X] = 0\ \text{for some}\ N \ge 1\big\}.
+  \]
+  \item The same holds for the quantum differentials: if $\hat{s}_\xi = \sum_{\substack{k\ge0\\\xi\text{-powers}}}\xi^kD_k$ is the quantum differential of a quantization with $\xi$ kept as a variable (Proposition~\ref{prop:rigid-ghost-restriction}), then $\phi$ intertwines $\hat{s}_\xi|_{\xi=1}$ with $\xi^{-1}\hat{s}_\xi$, and the pages of the $\hbar$-filtration obey $E_r(\Ctw) \cong E_r(\Csx)[\xi^{-1}]^0$ for every $r \ge 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) With $X = \sum_kX^{(k)}$, $s_{\mathrm{BRST}}$ raises the ghost number by one and $Q_-$ preserves it, so
+\[
+\begin{aligned}
+\phi(sX) &= \sum_{\substack{k\\\mathrm{ghost\ numbers}}}\Big(\xi^{-k-1}s_{\mathrm{BRST}}X^{(k)} + \xi^{-k}Q_-X^{(k)}\Big)\\
+&= \xi^{-1}\sum_{\substack{k\\\mathrm{ghost\ numbers}}}\xi^{-k}\big(s_{\mathrm{BRST}} + \xi Q_-\big)X^{(k)} = \xi^{-1}s_\xi\,\phi(X).
+\end{aligned}
+\]
+Every element of ghost number zero of $\Csx[\xi^{-1}]$ is a finite sum $\sum_k\xi^{-k}X^{(k)}$, so $\phi$ is bijective.
+
+(2) The kernel of $\xi^{-1}s_\xi$ on ghost number zero is the kernel of $s_\xi$ there, and its image is $\xi^{-1}s_\xi(\Csx[\xi^{-1}]^0) = s_\xi(\Csx[\xi^{-1}]^{-1})$, because multiplication by the unit $\xi^{-1}$ maps ghost number zero onto ghost number $-1$ and commutes with $s_\xi$. Hence $H(\Ctw) \cong H^0(\Csx[\xi^{-1}])$. Localization is exact, so $H(\Csx[\xi^{-1}]) = H(\Csx)[\xi^{-1}]$, whose part of ghost number zero is the stated colimit; a class of $H^0(\Csx)$ maps to zero there exactly when a power of $\xi$ kills it.
+
+(3) Each $D_k$ has ghost number $1 - k$, so $\hat{s}_\xi$ has ghost number one and the computation of~(1) applies term by term. Localization commutes with taking cohomology on every page, since $E_{r+1} = H(E_r, d_r)$ and localization is exact.
+\end{proof}
+
+Lemma~\ref{dfm:lem-localization} gives the precise meaning of ``$Q_-$-exact'': a deformation is invisible to the twist when its class is $\xi$-torsion. The twisted complex $\Ctw$ is $\ZZ/2$-graded by Grassmann parity; when the theory has a $\mathrm{U}(1)_R$ symmetry, the twisted degree $\mathrm{gh} - R$ of Section~\ref{subsec:main-equiv} refines it to a grading. The half-superspace identities~\eqref{eq:app-half-superspace} now classify the deformations of a general theory.
+
+\begin{theorem}[Classical deformations and their $Q_-$-exactness]\label{dfm:thm-classical}
+Let $\fg$ be compact and the matter representation linear.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item \emph{$D$-terms and chiral $F$-terms are killed by $\xi$.} For every gauge-invariant superfield $K$, built from $\Phi$, $\bar{\Phi}\ee^{V}$, $\mathcal{W}_a$, $\bar{\mathcal{W}}_{\dot{a}}$ and supercovariant derivatives, and every gauge-invariant chiral superfield $F$, the deformation $\delta S = \int\dd^4x\,\big(\int\dd^4\theta\,K + \int\dd^2\theta\,F\big)$ obeys
+  \begin{equation}\label{dfm:eq-torsion}
+  \xi\,\delta S = s_\xi\big(-\Psi_{K,F}\big),\qquad
+  \Psi_{K,F} := \int_{\RR^4}\dd^4x\Big[\int\dd\theta^+\dd^2\bar{\theta}\,K + \int\dd\theta^+F\Big]_{\theta^-=0,\,\mathrm{WZ}} .
+  \end{equation}
+  Hence $[\delta S] \in \mathrm{Tors}_\xi$, and $\delta S|_{\xi=1} = s(-\Psi_{K,F})$ is a field-antifield redefinition of the twisted theory.
+  \item \emph{Antichiral $F$-terms survive.} For a gauge-invariant antichiral superfield $P(\bar{\Phi}, \bar{\mathcal{W}}_{\dot{a}})$, the deformation $\delta S = \int\dd^4x\int\dd^2\bar{\theta}\,P$ is $s_\xi$-closed, and its image in $H(\Ctw)$ corresponds under the classical twist of Proposition~\ref{prop:classical-canonical-twist} to the holomorphic class
+  \begin{equation}\label{dfm:eq-dictionary}
+  \Rtw[\delta S] = \Big[-\int_{\C^2}\Omega\wedge\big[P(\gamma, w)\big]_{(0,2)}\Big],\qquad w_{\dot{a}}{}^A := \tfrac{1}{2}\partial_{+\dot{a}}\ghc^A .
+  \end{equation}
+  \item \emph{Supersymmetric deformations.} Let $\fg$ be semisimple. Every Lorentz-invariant first-order deformation preserving the full $\mathcal{N}=1$ super-Poincar\'e algebra is, up to field redefinitions, of the form~\cite[eq.~(7.6) and comment~m) of \S7]{Brandt}
+  \begin{equation}\label{dfm:eq-brandt}
+  \mathcal{L} = D^2\big[A_1(\phi, \lambda) + \bar{D}^2B_1(T)\big] + \bar{D}^2\big[\bar{A}_2(\bar{\phi}, \bar{\lambda}) + D^2\bar{B}_2(T)\big],
+  \end{equation}
+  with gauge-invariant Lorentz-scalar functions $A_1$, $\bar{A}_2$ of the undifferentiated scalars and gauginos and $B_1$, $\bar{B}_2$ of all tensor fields and their covariant derivatives. Its restriction to $\xi^-$ is $\xi$-torsion except for the term $\bar{D}^2\bar{A}_2$, whose twisted image is $-\int_{\C^2}\Omega\wedge[\bar{A}_2(\gamma, w)]_{(0,2)}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) \emph{Step 1: closedness.} $\Psi_{K,F}$ depends on fields alone, so $s_\xi\Psi_{K,F} = \int(s_\xi\varphi^\Lambda)\,\delta_l\Psi_{K,F}/\delta\varphi^\Lambda = (s_{\mathrm{BRST}} + \xi Q_-)\Psi_{K,F}$ evaluated with the off-shell transformations. The integrand is gauge invariant, because $K$ and $F$ are and the Wess--Zumino-gauge restriction commutes with gauge transformations of gauge-invariant superfields; hence $s_{\mathrm{BRST}}\Psi_{K,F} = 0$.
+
+\emph{Step 2: the half-superspace identities.} In Wess--Zumino gauge, $Q_-$ acts on gauge-invariant superfields as the superspace operator $\partial/\partial\theta^- - \ii\bar{\theta}^{\dot{b}}\partial_{-\dot{b}}$, since the compensating gauge transformation acts trivially on them. The identities~\eqref{eq:app-half-superspace} give $Q_-\Psi_{K,F} = -\int\dd^4x\,(\int\dd^4\theta\,K + \int\dd^2\theta\,F) = -\delta S$. Hence $s_\xi(-\Psi_{K,F}) = \xi\,\delta S$, and $\xi[\delta S] = 0$. At $\xi = 1$ the same identity shows that $\delta S$ is $s$-exact.
+
+(2) \emph{Step 3: closedness of antichiral terms.} $\delta S$ is gauge invariant. On superfields, $Q_-$ differs from the supercovariant derivative $D_-$ of~\eqref{eq:app-superspace-derivs} by a constant multiple of $\bar{\theta}^{\dot{b}}\partial_{-\dot{b}}$, and $D_-P = 0$ for antichiral $P$. Hence $Q_-P$ is a total $x$-derivative, $Q_-\delta S = 0$, and $s_\xi\delta S = 0$.
+
+\emph{Step 4: the dictionary.} The canonical transformations of Proposition~\ref{prop:classical-canonical-twist} and of~\cite[eqs.~(3.2)--(3.6)]{LLC} identify $\Ctw$ with the product of the retained sector and the contractible pairs, and every cocycle is cohomologous to its restriction to vanishing contractible fields~\cite[eq.~(3.8)]{LLC}. The retained fields assemble into the Dolbeault superfields~\eqref{eq:dolbeault-assembly}, and an antichiral superfield at $\theta = 0$, $\bar{\theta}^{\dot{b}} = \frac{1}{4}\dd x^{-\dot{b}}$ restricts to the superfield $\gamma$, while $\bar{\mathcal{W}}_{\dot{a}}$ restricts to $w_{\dot{a}} = \frac{1}{2}\partial_{+\dot{a}}\ghc$~\cite[eqs.~(3.11), (3.19), (3.20)]{LLC}; superspace covariant derivatives inside $P$ reduce to the same form by~\cite[App.~D, eq.~(D.2)]{LLC}. The $\bar{\theta}^2$-component of $P$ is therefore the $(0,2)$-form part of $P(\gamma, w)$, and with the sign convention of~\eqref{eq:sum-Ihol}, in which the action contains $-\int\Omega\wedge[\Wb(\gamma)]_{(0,2)}$, this is~\eqref{dfm:eq-dictionary}.
+
+(3) \emph{Step 5: the supersymmetric case.} For semisimple $\fg$ without linear multiplets, Brandt shows that~\eqref{dfm:eq-brandt} exhausts the Lorentz-invariant and $\mathcal{N}=1$ supersymmetric first-order deformations up to trivial ones~\cite[comment~m) of \S7]{Brandt}, also for general Lagrangians whose local functions are formal power series in the couplings~\cite[\S10]{Brandt}. In the formulation with auxiliary fields, $D^2$ and $\bar{D}^2$ become the superspace integrals $\int\dd^2\theta$ and $\int\dd^2\bar{\theta}$~\cite[comment~f) of \S7]{Brandt}. The terms $D^2A_1$ and $D^2\bar{D}^2B_1$ are a chiral $F$-term and a $D$-term, and $\bar{D}^2D^2\bar{B}_2$ is a $D$-term; by~(1) they are $\xi$-torsion. The remaining term $\bar{D}^2\bar{A}_2$ is an antichiral $F$-term, and~(2) gives its image. The restriction from the super-Poincar\'e ghosts to $\xi^-$ is the quotient map of Proposition~\ref{prop:rigid-ghost-restriction}, a chain map, so it maps classes to classes.
+\end{proof}
+
+Table~\ref{dfm:tab-dictionary} lists the consequences for the couplings of a general effective theory.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+\textbf{Physical deformation} & \textbf{Class in $H^0(\Csx)$} & \textbf{Image in the twist} \\
+\midrule
+K\"ahler potential $\int\dd^4\theta\,\delta K$, any $\delta K$ & $\xi$-torsion, $\xi\delta S = s_\xi(-\Psi_{\delta K,0})$ & $0$ \\
+higher-derivative $D$-terms $\int\dd^4\theta\,B(T)$ & $\xi$-torsion & $0$ \\
+chiral superpotential $\int\dd^2\theta\,\delta W(\Phi)$ & $\xi$-torsion & $0$ \\
+chiral gauge kinetic function $\int\dd^2\theta\,\tau_{AB}(\Phi)\mathcal{W}^A\mathcal{W}^B$ & $\xi$-torsion & $0$ \\
+Fayet--Iliopoulos term $k_A\int\dd^4x\,D^A$, abelian $A$ & $\xi$-torsion: $\xi\int D^A \in s_\xi\big(\C\int\lambda_+{}^A\big)$ & $0$ \\
+antichiral superpotential $\int\dd^2\bar{\theta}\,\delta\Wb(\bar{\Phi})$ & closed & $-\int\Omega\wedge[\delta\Wb(\gamma)]_{(0,2)}$ \\
+antichiral gauge kinetic function $\int\dd^2\bar{\theta}\,\bar{\tau}_{AB}(\bar{\Phi})\bar{\mathcal{W}}^A\bar{\mathcal{W}}^B$ & closed; $\xi$-torsion for constant $\bar{\tau}$ & $-\int\Omega\wedge[\bar{\tau}_{AB}(\gamma)w^A_{\dot{a}}w^{B\dot{a}}]_{(0,2)}$, zero for constant $\bar{\tau}$ \\
+higher-derivative antichiral terms $\int\dd^2\bar{\theta}\,(\bar{A}_2 + D^2\bar{B}_2)$ & $\bar{A}_2$-part closed, rest $\xi$-torsion & $-\int\Omega\wedge[\bar{A}_2(\gamma, w)]_{(0,2)}$ \\
+field and antifield redefinitions & $0$ & $0$ \\
+\bottomrule
+\end{tabularx}
+\caption{The deformation dictionary of Theorem~\ref{dfm:thm-classical} for a general $\mathcal{N}=1$ theory. For a constant $\bar{\tau}$ the antichiral gauge kinetic term equals the chiral one up to the topological density, hence is $\xi$-torsion; its twisted image is the holomorphic total derivative $\kappa_{AB}w^A_{\dot{a}}w^{B\dot{a}} = \frac{1}{4}\kappa_{AB}\partial_{+\dot{a}}(\ghc^A\partial_+{}^{\dot{a}}\ghc^B)$~\cite[eq.~(3.21)]{LLC}.}
+\label{dfm:tab-dictionary}
+\end{table}
+
+The Fayet--Iliopoulos entry follows from~\eqref{eq:L-bv-xi}: on an abelian factor the $\xi$-term of $s_\xi\lambda_+$ is a nonzero multiple of $\xi(D + \ii f_{+-})$, the ghost term vanishes, and $\int f_{+-}$ is a total derivative. Brandt's classification contains further deformations when $\fg$ has abelian factors, the couplings~(7.5) of~\cite{Brandt} of abelian gauge fields to conserved currents; Section~\ref{dfm:subsec-open} lists the calculation of their twisted images.
+
+\subsection{The twist of the deformation complex}\label{dfm:subsec-twist}
+
+The twist map of Chapter~\ref{sec:twist-map} acts on quantizations with the free action $\SfreeBV + \SsusyBV$ and a local interaction. Its three steps are stated for an arbitrary local interaction $\mathcal{V}$ of this free theory: the dressing of Proposition~\ref{prop:dressing}, the gauge transport of Theorem~\ref{thm:path}, and the pushforward of Proposition~\ref{prop:push}. A general effective theory, written in fields normalized so that its quadratic part is canonical, is such an interaction. Two points of the renormalizable treatment change, and the next lemma records them.
+
+\begin{lemma}[The twist map for general theories]\label{dfm:lem-twist-general}
+Let $S_{\mathrm{int}}$ be a quantization at $\xi = 1$ of a general $\mathcal{N}=1$ theory with canonical quadratic part.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item The dressing~\eqref{eq:sum-agreement} holds with a finite local reparametrization $Z_{\mathrm{dress}}$ of the couplings in place of the identity, and the transport and the pushforward apply verbatim; $\Ttwist(S_{\mathrm{int}})$ is a quantization on $\Ehol$.
+  \item The classical contraction $(\iota_\infty, \pi_\infty, P_{\mathrm{ac},\infty})$ of~\eqref{eq:pi-infty-def} exists, with its perturbation series converging in the filtration by field number and couplings, and $\pi_\infty(S_{\mathrm{int,cl}})$ is homotopic, as a classical BV theory on $\Ehol$, to
+  \begin{equation}\label{dfm:eq-Shol-general}
+  S_{\mathrm{hol}}[\Wb] := \int_{\C^2}\Omega\wedge\Big[\ghb_A\dbar\ghc^A + (\dbar\gamma_I)\beta^I + \tfrac{g}{2}C^A{}_{BC}\ghb_A\ghc^B\ghc^C + \ii g\,\ghc^A(t_A)^J{}_I\gamma_J\beta^I - \Wb(\gamma, w)\Big]_{(0,2)},
+  \end{equation}
+  where $\Wb(\gamma, w)$ is the antichiral part of the action, $\int\dd^2\bar{\theta}\,\Wb(\bar{\Phi}, \bar{\mathcal{W}}_{\dot{a}})$ after the decomposition~\eqref{dfm:eq-brandt}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+(1) The identity~\eqref{eq:cutoff-dressing} holds at every $\eps$ for any local $\mathcal{V}$, and its left side converges. Hence the bare family $\Xi_\eps(\mathcal{V}^B(\eps))$ defines a quantization, which by Input~\ref{inp:costello}(1) is the minimal one of a unique local interaction $Z_{\mathrm{dress}}(\mathcal{V})$. For a renormalizable $\mathcal{V}$ the remainder of $\Xi_\eps - \id = O(\eps)$ against the poles is the term computed in the proof of Proposition~\ref{prop:dressing}; for higher poles $\eps^{-k}$ it is a finite local reparametrization. Theorem~\ref{thm:path} and Proposition~\ref{prop:push} use the free propagators and the obstruction theory of Input~\ref{inp:costello}, both independent of the interaction.
+
+(2) $s_{\mathrm{int}}$ raises the number of fields or the order in the couplings, so the geometric series of~\eqref{eq:pi-infty-def} converge in that filtration. The canonical transformations of~\cite[eqs.~(3.2)--(3.6)]{LLC}, generated by $\Psi_{K,F}$ of~\eqref{dfm:eq-torsion} and by the contraction of the contractible pairs, bring the classical action to $S_{\mathrm{hol}}[\Wb] + S_{\mathcal{T}}$ with decoupled contractible pairs~\cite[eq.~(3.6)]{LLC}. The perturbation lemma~\cite{Crainic} transfers the classical theory along either contraction onto the same complex $(\Ehol, \dbar)$, and two such transfers of one classical BV theory are related by a classical canonical transformation, so the two results are homotopic. For the marginal renormalizable sector they agree exactly by Lemma~\ref{lem:sdr-weights}.
+\end{proof}
+
+With this lemma, the theorems of Chapter~\ref{sec:all-loop} that rest on the twist map extend to general theories. The central one concerns the deformation complex.
+
+\begin{theorem}[Deformation complexes of the physical and holomorphic theories]\label{dfm:thm-qiso}
+Let $S_{\mathrm{int}}$ be a quantization at $\xi = 1$ of a general $\mathcal{N}=1$ theory with linear matter, and $\Ttwist(S_{\mathrm{int}})$ its twist.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item The linearized twist $\mathcal{T}_{\mathrm{twist},\hbar} = \pi_\infty + \mathcal{O}(\hbar)$ of Theorem~\ref{thm:obs}, applied to integrated operators, is a filtered quasi-isomorphism
+  \[
+  \mathcal{T}_{\mathrm{twist},\hbar} : \big(\Oloc(\sE)[[\hbar]], \hat{s}^{\mathrm{phys}}\big) \xrightarrow{\ \simeq\ } \big(\Oloc(\Ehol)[[\hbar]], \hat{s}^{\mathrm{hol}}\big).
+  \]
+  It identifies the deformations $H^0$, the symmetries $H^{-1}$ and the obstructions $H^1$ of the two quantizations, and every page $(E_r, d_r)$ of Theorem~\ref{dfm:thm-obstruction}.
+  \item Composed with the localization of Lemma~\ref{dfm:lem-localization}, it gives the deformation dictionary
+  \begin{equation}\label{dfm:eq-dict-quantum}
+  \mathrm{Def}_\xi(S_{\mathrm{int}}) := H^0\big(\Csx[[\hbar]], \hat{s}_\xi\big) \xrightarrow{\ \xi\mapsto1\ } H\big(\Ctw[[\hbar]], \hat{s}\big) \xrightarrow{\ \mathcal{T}_{\mathrm{twist},\hbar}\ } H\big(\Oloc(\Ehol)[[\hbar]], \hat{s}^{\mathrm{hol}}\big),
+  \end{equation}
+  whose kernel is the $\xi$-torsion. Its leading term is the classical dictionary of Theorem~\ref{dfm:thm-classical} and Table~\ref{dfm:tab-dictionary}.
+  \item A classical deformation $\delta S_0$ whose twisted class is represented by an antichiral potential extends at $\xi = 1$ to a deformation of $S_{\mathrm{int}}$ at every order: all its obstructions $d_r[\delta S_0]$ vanish. With $\xi$ formal, its obstructions are $\xi$-torsion classes in $E_r^1(\Csx)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) The proof of Theorem~\ref{thm:obs}(1) applies with Lemma~\ref{dfm:lem-twist-general} in place of the renormalizable inputs: each step of $\Ttwist$ is defined over the base $\mathbb{A}$ of~\eqref{eq:dg-source-pair} with a constant source, the leading term is the classical contraction, and the mapping cone is acyclic by the $\hbar$-adic argument of Step~3 there. The Background Card of Section~\ref{subsec:obs-comp}, item~(a), gives the isomorphisms of pages.
+
+(2) The first map is evaluation at $\xi = 1$, identified by Lemma~\ref{dfm:lem-localization}(3) with the passage to $\Csx[\xi^{-1}]$, and its kernel is the $\xi$-torsion by Lemma~\ref{dfm:lem-localization}(2); the second is an isomorphism by~(1). At order $\hbar^0$ the composite is $\pi_\infty$ on classes. On the antichiral terms $\pi_\infty$ acts through the letter dictionary of Proposition~\ref{prop:bps-letter-dict}, $\pi_\infty\bar{\phi}_I = \gamma^{(0)}_I$, $\pi_\infty\bar{\lambda}_{\dot{a}} = \frac{1}{2}\partial_{+\dot{a}}\ghc^{(0)}$, $\pi_\infty\nabla_{+\dot{a}} = \partial_{+\dot{a}}$, which is the restriction to vanishing contractible fields used for $\Rtw$; for polynomial $P$ this identifies the two maps, and for formal power series it does so degree by degree in the fields.
+
+(3) By Proposition~\ref{dfm:prop-nonren}(3) below, the potential $x := \int\Omega\wedge[P(\gamma, w)]_{(0,2)}$ is an $\hat{s}^{\mathrm{hol}}$-cocycle with no loop corrections. By~(1) there is an $\hat{s}$-cocycle $X = X_0 + \hbar X_1 + \cdots$ with $\mathcal{T}_{\mathrm{twist},\hbar}X - x$ exact; at order $\hbar^0$, $\pi_\infty[X_0] = [x] = \pi_\infty[\delta S_0]$, and $\pi_\infty$ is injective on $H^0$, so $X_0 - \delta S_0 = s_0\Psi_0$. Then $X - \hat{s}\Psi_0$ is a quantum completion of $\delta S_0$ to all orders. With $\xi$ formal, the localized pages agree with the twisted ones by Lemma~\ref{dfm:lem-localization}(3), so every $d_r[\delta S_0]$ vanishes after inverting $\xi$.
+\end{proof}
+
+The twisted side has a simple loop structure, which drives the rest of the chapter. Orient every holomorphic propagator and every heat-kernel line from its $(\ghb, \beta)$ end to its $(\ghc, \gamma)$ end, as in Figure~\ref{fig:hol-out-degree}. A vertex of an antichiral potential $\int\Omega\wedge[P(\gamma, w)]_{(0,2)}$ has legs $\gamma$ and $w = \frac{1}{2}\partial_+\ghc$ alone, so its out-degree is zero, while the gauge and matter vertices have out-degree one. Figure~\ref{dfm:fig-outdegree} shows the two consequences.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries},
+  hv/.style={circle, fill=PineGreen!85!black, inner sep=1.3pt},
+  pv/.style={rectangle, fill=BrickRed!80!black, minimum size=2.2mm, inner sep=0pt},
+  hext/.style={line width=0.7pt, draw=PineGreen!85!black}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-1.6,1.35) {(a)};
+    \node[pv] (p) at (0,0) {};
+    \node[hv] (u) at (-1.1,0.9) {}; \node[hv] (v) at (1.1,0.9) {}; \node[hv] (q) at (0,-1.1) {};
+    \draw[fhol] (u) -- (p); \draw[fhol] (v) -- (p); \draw[fhol] (q) -- (p);
+    \draw[hext] (u) -- (-1.7,1.35); \draw[hext] (u) -- (-1.75,0.55);
+    \draw[hext] (v) -- (1.7,1.35); \draw[hext] (v) -- (1.75,0.55);
+    \draw[hext] (q) -- (-0.55,-1.6); \draw[hext] (q) -- (0.55,-1.6);
+    \node[lbl, anchor=west] at (0.15,-0.25) {$P(\gamma, w)$};
+    \node[lbl] at (0,-2.0) {out-degree $0$: trees alone};
+  \end{scope}
+  \begin{scope}[shift={(6.0,0)}]
+    \node[tag] at (-1.9,1.35) {(b)};
+    \node[hv, fill=MidnightBlue!85!black] (m) at (0,0.85) {};
+    \node[hv] (a1) at (-0.95,-0.6) {}; \node[hv] (a2) at (0.95,-0.6) {};
+    \draw[fhol] (m) -- node[lbl, left=1pt] {$\beta^I$} (a1);
+    \draw[fhol] (a1) -- (a2);
+    \draw[fhol] (a2) -- node[lbl, right=1pt] {$\gamma_J$} (m);
+    \draw[hext] (a1) -- (-1.6,-1.15) node[lbl, left] {$\ghc^A$};
+    \draw[hext] (a2) -- (1.6,-1.15) node[lbl, right] {$\ghc^B$};
+    \draw[hext] (m) -- (-0.55,1.45); \draw[hext] (m) -- (0.55,1.45);
+    \node[lbl] at (0,1.75) {spectators of $f_I(\gamma, w)$};
+    \node[lbl] at (0,-2.0) {$\partial^Jf_I\,(t_At_B)^I{}_J\,w^A_{\dot{a}}w^{B\dot{a}}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Out-degree in the twisted theory. PineGreen arrowed lines are holomorphic propagators or cut heat kernels, oriented from the $(\ghb, \beta)$ end to the $(\ghc, \gamma)$ end; green dots are the gauge and matter vertices of~\eqref{dfm:eq-Shol-general}, of out-degree one. (a) A vertex of an antichiral potential (crimson square) has out-degree zero, so every connected graph containing it is a tree (Proposition~\ref{dfm:prop-nonren}). (b) The generator $M_f$ of a holomorphic field redefinition (navy dot) has out-degree one; its one-loop graphs are triangles through one leg $\gamma_J$ of $f$, with the other legs as spectators (Proposition~\ref{dfm:prop-redefinitions}).}
+\label{dfm:fig-outdegree}
+\end{figure}
+
+\begin{proposition}[Twisted non-renormalization of antichiral potentials]\label{dfm:prop-nonren}
+Let $\fg$ be compact, the matter linear, and $\Wb(\gamma, w)$ any gauge-invariant formal power series in $\gamma$ and $w$. In the gauge $\dbar^*$:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item every connected graph that contains a vertex of $\Wb$ or of a potential $\int\Omega\wedge[P(\gamma, w)]_{(0,2)}$ is a tree;
+  \item the effective interaction of $S_{\mathrm{hol}}[\Wb]$ needs no counterterms, its one-loop part consists of the wheels of gauge and matter vertices and is independent of $\Wb$, and its parts of two and more loops vanish; it is a quantization to all orders when $\kappa^{\cR}_{(ABC)} = 0$, and this condition is necessary when $\Wb$ has no part that depends on $w$ alone;
+  \item $\hat{s}^{\mathrm{hol}}\int\Omega\wedge[P(\gamma, w)]_{(0,2)} = s_{\mathrm{hol}}\int\Omega\wedge[P(\gamma, w)]_{(0,2)} = 0$ for every gauge-invariant $P$: antichiral potential deformations are unobstructed, and $d_r = 0$ on their classes for every $r \ge 1$;
+  \item for an integrated operator $M$ of out-degree one, $\hat{s}^{\mathrm{hol}}M = s_{\mathrm{hol}}M + \hbar\,s_1^{\mathrm{hol}}M$ exactly.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) In a connected graph with $E$ lines and $V$ vertices every line leaves exactly one vertex, so $E = \sum_{\substack{v\\\mathrm{vertices}}}\mathrm{outdeg}(v)$. All out-degrees are at most one and one of them vanishes, hence $E \le V - 1$ and $b_1 = E - V + 1 \le 0$.
+
+(2) A loop graph of $S_{\mathrm{hol}}[\Wb]$ has $E = V$ by~\eqref{eq:out-degree-bound}, so by~(1) it contains no $\Wb$-vertex and has one loop. Its vertices are those of the renormalizable case, and Input~\ref{inp:williams}(1)~\cite{Williams, Wang} gives convergence without counterterms. Trees always converge. The obstruction is therefore the one-loop wheel class of Theorem~\ref{thm:transfer}(2), independent of $\Wb$, and the higher obstructions vanish as two-loop graphs do. When $\Wb$ has no part depending on $w$ alone, every bracket with $\Wb$ carries a factor $\gamma$, so a primitive of the $\gamma$-independent wheel class would be a primitive in the theory with $\Wb = 0$, and~\cite[\S4.2]{Williams} shows that none exists for $\kappa^{\cR} \ne 0$.
+
+(3) The bracket $s_{\mathrm{hol}}\int\Omega\wedge[P]_{(0,2)}$ vanishes: a superfield integral is $\dbar$-closed (Appendix~\ref{app:def}, Step~1(a)), the brackets with the gauge and matter vertices add up to the gauge variation of $P$, which vanishes, and the bracket with $\Wb$ vanishes because neither $P$ nor $\Wb$ contains $\beta$ or $\ghb$. The deformed interaction $S_{\mathrm{hol}}[\Wb + \delta P]$ over $\C[\delta]/(\delta^2)$ is counterterm-free and obeys the quantum master equation by~(2), so its $\delta$-linear part, the renormalized insertion of $\int\Omega\wedge[P]_{(0,2)}$, is annihilated by $\hat{s}^{\mathrm{hol}}_L$. Proposition~\ref{prop:amwi_op} gives $\hat{s}^{\mathrm{hol}}\int\Omega\wedge[P] = 0$, and the tower $x_0 = \int\Omega\wedge[P]$, $x_k = 0$ is a permanent cycle.
+
+(4) With one vertex of out-degree one besides the out-degree-one vertices of the interaction, $E \le V$ and $b_1 \le 1$, so every graph of $\hat{s}^{\mathrm{hol}}M$ has at most one loop.
+\end{proof}
+
+Proposition~\ref{dfm:prop-nonren}(2) and Theorem~\ref{thm:transfer}(1), whose proof uses Lemma~\ref{dfm:lem-twist-general} alone, give the existence of quantizations for every general theory.
+
+\begin{corollary}[Existence for general $\mathcal{N}=1$ theories]\label{dfm:cor-existence}
+A general $\mathcal{N}=1$ theory with compact $\fg$, linear matter and canonical quadratic part, with any K\"ahler potential, gauge kinetic function, superpotentials and higher-derivative terms, admits a quantization at $\xi = 1$ to all orders if $\kappa^{\cR}_{(ABC)} = 0$. When its antichiral potential has no part that depends on the gauge multiplet alone, this condition is also necessary.
+\end{corollary}
+
+The twisted deformation space is a space of antichiral potentials modulo relations. The relations that come from the field redefinitions $\gamma \mapsto \gamma + f(\gamma)$ are the Jacobian ideal of $\Wb$, and an Euler--Lagrange test shows that, for derivative-free potentials, there are no others when $\Wb$ is quasi-homogeneous.
+
+\begin{proposition}[Derivative-free potentials and the Jacobian ring]\label{dfm:prop-jac}
+Let $\Wb(\gamma, w) = \Wb^0(\gamma) + \Wb^w(\gamma, w)$ with $\Wb^w$ vanishing at $w = 0$, let $\mathcal{J} := (\partial^I\Wb^0)_I \subset \C[[\cR^*]]$ be the Jacobian ideal, and let $P(\gamma)$ be a gauge-invariant derivative-free potential independent of $w$.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item If $\int\Omega\wedge[P(\gamma)]_{(0,2)}$ is $s_{\mathrm{hol}}$-exact, then $P \in \mathcal{J} + \mathcal{K}$, where $\mathcal{K} := \{Q : \partial^IQ \in \mathcal{J}\ \text{for all}\ I\}$.
+  \item If $\Wb^0$ is quasi-homogeneous with positive weights, then $\mathcal{K} \subset \mathcal{J} + \C$, and the condition of~(1) reads $P \in \mathcal{J}^G + \C$, with $\mathcal{J}^G$ the gauge-invariant part of $\mathcal{J}$.
+  \item If $\Wb^w = 0$, every $P \in \mathcal{J}^G$ is exact: $P = f_I\partial^I\Wb^0$ with $f$ gauge-equivariant, and $\int\Omega\wedge[P]_{(0,2)} = s_{\mathrm{hol}}M_f$ with $M_f := -\int\Omega\wedge[f_I(\gamma)\beta^I]_{(0,2)}$.
+\end{enumerate}
+Hence, for quasi-homogeneous $\Wb^0$ and $\Wb^w = 0$, the classes of derivative-free $w$-independent potentials form the space $\big(\C[[\cR^*]]/\mathcal{J}\big)^G\big/\C$.
+\end{proposition}
+
+\begin{proof}
+(1) \emph{Step 1: restriction to $\ghc = \ghb = \beta = 0$.} Let $\int\Omega\wedge[P]_{(0,2)} = s_{\mathrm{hol}}Y$ as local functionals. Set $\ghc$, $\ghb$ and $\beta$ to zero in both sides. Every bracket with a gauge or matter vertex of~\eqref{dfm:eq-Shol-general} carries a factor $\ghc$, $\ghb$ or $\beta$ on at least one side and drops out; the bracket with $\Wb^w$ carries $w$, because $\SU(2)_-$ invariance makes $\Wb^w$ at least quadratic in $w$; the bracket with $\int\Omega\wedge[\Wb^0]$ gives $\int\Omega\wedge[\partial^I\Wb^0(\gamma)\,V_I]_{(0,2)}$ with $V_I := \delta Y/\delta\beta^I|_{\ghc=\ghb=\beta=0}$, a local functional of $\gamma$. The free part gives $\int(\dbar\gamma_I)\,\delta Y/\delta\gamma_I|_0$, the Dolbeault vector field applied to the $\beta$-free part of $Y$.
+
+\emph{Step 2: Euler--Lagrange derivative at constant fields.} Total derivatives have vanishing Euler--Lagrange derivatives~\cite[Theorem~4.1]{BBH}. Take the Euler--Lagrange derivative of both sides with respect to the top component $\gamma^{(2)}_I$ and evaluate on constant $\gamma^{(0)}$ with $\gamma^{(1)} = \gamma^{(2)} = 0$. The left side gives $\partial^IP(\gamma^{(0)})$. The Dolbeault term gives $-\dbar^{\mathsf{T}}$ of a function of the jets, which vanishes on constant configurations. In the $\Wb^0$-term, the derivative falls either on the $(0,2)$-component of $\partial^J\Wb^0(\gamma)$, which is $\partial^I\partial^J\Wb^0(\gamma^{(0)})\gamma^{(2)}_I + \cdots$, or on $V_J$; terms in which total derivatives act on $\partial^J\Wb^0$ vanish at constant fields. Hence
+\[
+\partial^IP = \partial^I\partial^J\Wb^0\,a_J + \partial^J\Wb^0\,b_J{}^I = \partial^I\big(a_J\partial^J\Wb^0\big) + \partial^J\Wb^0\big(b_J{}^I - \partial^Ia_J\big)
+\]
+for formal power series $a_J$, $b_J{}^I$ in $\gamma^{(0)}$. Thus $Q := P - a_J\partial^J\Wb^0$ obeys $\partial^IQ \in \mathcal{J}$, so $P \in \mathcal{J} + \mathcal{K}$.
+
+(2) Let $\Wb^0$ have weights $q_I > 0$ with $\sum_Iq_I\gamma_I\partial^I\Wb^0 = \Wb^0$. A weighted-homogeneous $Q$ of weight $d > 0$ obeys $d\,Q = \sum_Iq_I\gamma_I\partial^IQ \in \mathcal{J}$, so $\mathcal{K} \subset \mathcal{J} + \C$. Averaging over the compact group $G$, which preserves $\Wb^0$ and $P$, makes $a_J$ equivariant, so $P \in \mathcal{J}^G + \C$; the constant term contributes the zero functional.
+
+(3) An invariant $P \in \mathcal{J}$ is $f_I\partial^I\Wb^0$ with $f$ equivariant after averaging. Then $s_{\mathrm{hol}}M_f = -\int\Omega\wedge[f_I\partial^I\Wb]_{(0,2)}$ as in Appendix~\ref{app:def}, Step~3, the gauge brackets cancelling by equivariance of $f$; for $\Wb^w = 0$ this is $-\int\Omega\wedge[P]$, so $P$ is exact up to sign.
+\end{proof}
+
+Proposition~\ref{dfm:prop-jac} identifies the twisted deformations of a Wess--Zumino model with the Jacobian ring of $\Wb$ modulo constants, the familiar deformation space of a Landau--Ginzburg superpotential. In the marginal renormalizable sector, the potentials of $R$-charge two modulo the Jacobian ideal are $\Wmarg/(\ff\cdot\Wb)$, which recovers Theorem~\ref{thm:def}(1). Table~\ref{dfm:tab-jac} lists the computed Milnor numbers $\mu = \dim\C[[\gamma]]/\mathcal{J}$ for several superpotentials.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$\Wb^0$ & $\mu$ & $\dim\C[[\gamma]]/(\Wb^0, \mathcal{J})$ & $\dim(\mathcal{J} + \mathcal{K} + \C)/(\mathcal{J} + \C)$ & derivative-free classes \\
+\midrule
+$\gamma^3$ & $2$ & $2$ & $0$ & $1$: $\gamma$ \\
+$\gamma^4$ & $3$ & $3$ & $0$ & $2$: $\gamma, \gamma^2$ \\
+$\gamma^6$ & $5$ & $5$ & $0$ & $4$ \\
+$\gamma_1^3 + \gamma_2^3$ ($D_4$) & $4$ & $4$ & $0$ & $3$ \\
+$\gamma_1^2\gamma_2 + \gamma_2^4$ ($D_5$) & $5$ & $5$ & $0$ & $4$ \\
+$\gamma_1^3 + \gamma_2^4$ ($E_6$) & $6$ & $6$ & $0$ & $5$ \\
+$\gamma_1^5 + \gamma_2^5 + \gamma_1^2\gamma_2^2$ & $11$ & $10$ & $1$ & $9$ or $10$ \\
+\bottomrule
+\end{tabular}
+\caption{Jacobian data of the twisted Wess--Zumino model without gauge group, in the local ring $\C[[\gamma]]$, computed by exact linear algebra modulo $\mathfrak{m}^{14}$ and $\mathfrak{m}^{16}$ with identical results. For quasi-homogeneous $\Wb^0$ the third column vanishes and the derivative-free classes are $\mathcal{J}$-classes modulo constants, $\mu - 1$ of them. The last superpotential is not quasi-homogeneous; there the test of Proposition~\ref{dfm:prop-jac}(1) leaves one direction, that of $\Wb^0$ itself, undecided.}
+\label{dfm:tab-jac}
+\end{table}
+
+The $w$-dependent part of the potential is where the antichiral gauge kinetic function enters. A constant $\bar{\tau}$ gives a holomorphic total derivative, while a field-dependent one survives. The same Euler--Lagrange test settles the abelian case.
+
+\begin{proposition}[Field-dependent antichiral gauge kinetic function]\label{dfm:prop-taubar}
+Let $\fg = \mathfrak{u}(1)$ with neutral chiral multiplets $\bar{\Phi}_a$ and $\Wb = \Wb^0(\gamma)$, and consider the deformation $\int\dd^2\bar{\theta}\,\bar{\tau}(\bar{\Phi})\bar{\mathcal{W}}_{\dot{a}}\bar{\mathcal{W}}^{\dot{a}}$. Its twisted image is
+\begin{equation}\label{dfm:eq-taubar}
+-\int_{\C^2}\Omega\wedge\big[\bar{\tau}(\gamma)\,w_{\dot{a}}w^{\dot{a}}\big]_{(0,2)} = \frac{1}{4}\int_{\C^2}\Omega\wedge\big[\partial^a\bar{\tau}(\gamma)\,(\partial_{+\dot{a}}\gamma_a)\,\ghc\,\partial_+{}^{\dot{a}}\ghc\big]_{(0,2)},
+\end{equation}
+and it is $s_{\mathrm{hol}}$-exact precisely when $\bar{\tau} \in \mathcal{K} + \mathcal{J}$; for quasi-homogeneous $\Wb^0$, precisely when $\bar{\tau} \in \mathcal{J} + \C$. In particular, for $\Wb = 0$ the class vanishes precisely for constant $\bar{\tau}$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: integration by parts.} With $w_{\dot{a}} = \frac{1}{2}\partial_{+\dot{a}}\ghc$ and $\varepsilon^{\dot{a}\dot{b}}\partial_{+\dot{a}}\partial_{+\dot{b}} = 0$, $\bar{\tau}\,\partial_{+\dot{a}}\ghc\,\partial_+{}^{\dot{a}}\ghc = \partial_{+\dot{a}}(\bar{\tau}\,\ghc\,\partial_+{}^{\dot{a}}\ghc) - (\partial_{+\dot{a}}\bar{\tau})\,\ghc\,\partial_+{}^{\dot{a}}\ghc$, which gives~\eqref{dfm:eq-taubar} and shows that a constant $\bar{\tau}$ gives a total derivative.
+
+\emph{Step 2: sufficiency.} The abelian ghost and the neutral fields are free, so $s_{\mathrm{hol}} = \dbar + s_{\Wb}$. For $\bar{\tau} = f_a\partial^a\Wb^0$, the functional $-\int\Omega\wedge[f_a(\gamma)\beta^a\,w_{\dot{a}}w^{\dot{a}}]_{(0,2)}$ is a superfield integral, and its bracket with $\Wb$ is the left side of~\eqref{dfm:eq-taubar} up to sign.
+
+\emph{Step 3: necessity.} Apply the Euler--Lagrange test of Proposition~\ref{dfm:prop-jac} on configurations with $\ghb = \beta = 0$, constant $\gamma^{(0)}$, and $\ghc = \ghc^{(0)}(z)$ holomorphic, for instance $\ghc^{(0)} = \eta_1z^{+\dot{+}} + \eta_2z^{+\dot{-}}$ with odd constants $\eta_{1,2}$. The Dolbeault term vanishes there because all fields are holomorphic. The left side of~\eqref{dfm:eq-taubar} gives $\partial^a\bar{\tau}(\gamma^{(0)})$ times $w_{\dot{a}}w^{\dot{a}}$, a nonzero multiple of $\eta_1\eta_2$, while the right side lies in $\partial^a\partial^b\Wb^0\cdot(\ldots) + \partial^b\Wb^0\cdot(\ldots)$ with coefficients in the Grassmann algebra of $\eta_1, \eta_2$. Comparing the coefficients of $\eta_1\eta_2$ and arguing as in Proposition~\ref{dfm:prop-jac}, $\bar{\tau} \in \mathcal{J} + \mathcal{K}$, and $\mathcal{K} \subset \mathcal{J} + \C$ in the quasi-homogeneous case.
+\end{proof}
+
+Proposition~\ref{dfm:prop-taubar} answers which part of a gauge kinetic function reaches the twist: the chiral $\tau(\Phi)$ never does, the constant parts of $\bar{\tau}$ never do, and the field dependence of $\bar{\tau}(\bar{\Phi})$ does, modulo the chiral-ring relations $\partial^I\Wb = 0$. In the language of chiral rings~\cite{CDSW, BGKWWY}, the twisted theory sees the coupling of the antichiral glueball $\tr\bar{\mathcal{W}}_{\dot{a}}\bar{\mathcal{W}}^{\dot{a}}$ to $\bar{\tau}(\bar{\Phi})$ evaluated in the Jacobian ring.
+
+\subsection{Quantum statements: counterterms, redefinitions and the renormalization group}\label{dfm:subsec-quantum}
+
+The quantum statements of Chapter~\ref{sec:all-loop} rest on two facts: the twist maps the first difference of two quantizations to its classical image, and the holomorphic theory is counterterm-free and one-loop exact. Both hold for general theories by Lemma~\ref{dfm:lem-twist-general} and Proposition~\ref{dfm:prop-nonren}. Call two holomorphic quantizations \emph{homotopic} as in Input~\ref{inp:costello}(3); the \emph{matched holomorphic theory} of $S_{\mathrm{int}}$ is the homotopy class of $\Ttwist(S_{\mathrm{int}})$.
+
+\begin{theorem}[Finite counterterms through the twist, general theories]\label{dfm:thm-ct}
+Let $S_{\mathrm{int}}$ and $S'_{\mathrm{int}}$ be quantizations at $\xi = 1$ of the same general $\mathcal{N}=1$ theory that agree modulo $\hbar^n$, with difference $\hbar^n\delta S + \mathcal{O}(\hbar^{n+1})$.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item $s_0\,\delta S = 0$, and the quantum differentials obey $\hat{s}' - \hat{s} = \hbar^n(\{\delta S, -\} + [s_0, \zeta_n]) + \mathcal{O}(\hbar^{n+1})$ for a local map $\zeta_n$.
+  \item The twisted quantizations $\Ttwist(S'_{\mathrm{int}})$ and $\Ttwist(S_{\mathrm{int}})$ agree modulo $\hbar^n$ and differ at order $\hbar^n$ by the class $\Rtw[\delta S] \in H^0(\Oloc(\Ehol), s_{\mathrm{hol}})$. In particular, $D$-terms, chiral $F$-terms, constant gauge couplings and field redefinitions in $\delta S$ leave the matched holomorphic theory unchanged modulo $\hbar^{n+1}$, while an antichiral term $\int\dd^2\bar{\theta}\,P$ shifts it by $-\int\Omega\wedge[P(\gamma, w)]_{(0,2)}$.
+  \item The pages $(E_r, d_r)$ of integrated operators and $(\BPS_r, d_r)$ of local operators of $S'_{\mathrm{int}}$ and $S_{\mathrm{int}}$ agree for $r < n$, and $d_n'$ is the differential $d_n$ of the shifted holomorphic theory.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) is Lemma~\ref{lem:first-order-variation}, whose proof uses the tree identities of Lemma~\ref{lem:tree-identities} for an arbitrary classical interaction. (2) follows as in Proposition~\ref{prop:delta-s}: the trees of $\pi_\infty$ carry $\delta S$ at order $\hbar^n$, every loop through it raises the order, and Theorem~\ref{dfm:thm-classical} evaluates the class; by Proposition~\ref{dfm:prop-nonren}(3) a potential shift is a counterterm-free holomorphic deformation. (3) follows from~(1), the Background Card of Section~\ref{subsec:obs-comp}, item~(b), and Theorem~\ref{dfm:thm-qiso}(1).
+\end{proof}
+
+The redefinitions that relate holomorphic quantizations are generated by integrated operators of degree $-1$. The flavour rotations $\mathcal{M}(m)$ of Theorem~\ref{thm:def} are the linear ones; a general theory has the nonlinear holomorphic redefinitions $\gamma_I \mapsto \gamma_I + \epsilon f_I(\gamma, w)$ with gauge-equivariant $f$, and these acquire a one-loop anomaly.
+
+\begin{proposition}[Holomorphic field redefinitions and their one-loop anomaly]\label{dfm:prop-redefinitions}
+For a gauge-equivariant $f_I(\gamma, w)$ let $M_f := -\int_{\C^2}\Omega\wedge[f_I(\gamma, w)\beta^I]_{(0,2)}$.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item $s_{\mathrm{hol}}M_f = -\int\Omega\wedge[f_I\partial^I\Wb(\gamma, w)]_{(0,2)}$, and $\hat{s}^{\mathrm{hol}}M_f = s_{\mathrm{hol}}M_f + \hbar\,s_1^{\mathrm{hol}}M_f$ exactly.
+  \item The one-loop term is the sum of the triangles of Figure~\ref{dfm:fig-outdegree}(b). For $f$ independent of $w$,
+  \begin{equation}\label{dfm:eq-gen-konishi}
+  s_1^{\mathrm{hol}}M_f = -\frac{g^2}{16\pi^2}\int_{\C^2}\Omega\wedge\Big[\partial^Jf_I(\gamma)\,(t_At_B)^I{}_J\,w^A_{\dot{a}}w^{B\dot{a}}\Big]_{(0,2)} + s_{\mathrm{hol}}(\ldots),
+  \end{equation}
+  whose trace part reproduces the Konishi coefficient of Proposition~\ref{prop:konishi-norm}.
+  \item For linear $f_I = m^J{}_I\gamma_J$ with $m \in \End_\fg(\cR)$, the right side of~\eqref{dfm:eq-gen-konishi} is a holomorphic total derivative, so $\hat{s}^{\mathrm{hol}}\mathcal{M}(m) = s_{\mathrm{hol}}\mathcal{M}(m)$ and the flavour rotations of Theorem~\ref{thm:def} act without anomaly on the twisted theory.
+\end{enumerate}
+Consequently, the counterterm-free holomorphic quantizations at $\Wb$ and at
+\begin{equation}\label{dfm:eq-anomalous-action}
+\Wb + \epsilon\Big(f_I\partial^I\Wb + \hbar\,\frac{g^2}{16\pi^2}\,\partial^Jf_I\,(t_At_B)^I{}_J\,w^A_{\dot{a}}w^{B\dot{a}}\Big) + \mathcal{O}(\epsilon^2)
+\end{equation}
+are homotopic: the group of holomorphic redefinitions acts on the antichiral potential by Lie derivatives, shifted at one loop by the twisted generalized Konishi anomaly.
+\end{proposition}
+
+\begin{proof}
+(1) The bracket is computed as in Appendix~\ref{app:def}, Step~3; equivariance of $f$ cancels the brackets with the gauge and matter vertices, and the superfield integral is $\dbar$-closed. $M_f$ has out-degree one, so Proposition~\ref{dfm:prop-nonren}(4) applies.
+
+(2) \emph{Proof sketch.} A one-loop graph through $M_f$ enters the vertex through one leg $\gamma_J$ of $f$ and leaves through $\beta^I$; at one loop with two external ghosts the loop is the triangle with two matter vertices of Figure~\ref{dfm:fig-outdegree}(b), and the other legs of $f$ are spectators, exactly as in the derivation of the generalized Konishi anomaly in~\cite[\S3.1, eqs.~(3.13)--(3.14)]{CDSW}; the coincident-point brackets of the holomorphic theory are also computed in~\cite{BK}. The triangle at coincident points is the local bracket of $(\gamma_J, \beta^I)$, whose trace is fixed by~\eqref{eq:konishi-coincident}: with $\bar{\phi}_I\hat{\psi}_+{}^I = \ii\sqrt{2}\,\gamma^{(0)}_I\beta^{(0)I}$ by~\eqref{eq:letters-as-hol},
+\[
+s_1\big[\gamma^{(0)}_I\beta^{(0)I}\big] = \frac{1}{\ii\sqrt{2}}\cdot\frac{\ii\sqrt{2}\,g^2}{64\pi^2}\tr_\cR\big(\partial_{+\dot{a}}\ghc\,\partial_+{}^{\dot{a}}\ghc\big) = \frac{g^2}{16\pi^2}\tr_\cR\big(w_{\dot{a}}w^{\dot{a}}\big).
+\]
+The holomorphic theory is invariant under the odd translations $\partial/\partial\bar{\theta}^{\dot{a}}$ of its Dolbeault superfields, which commute with $\dbar^*$ and the heat kernel, so the integrated bracket is the $(0,2)$-descendant of the local one; integrations by parts reduce all derivative patterns on the spectators to the single structure of~\eqref{dfm:eq-gen-konishi}.
+
+(3) For $f_I = m^J{}_I\gamma_J$, $\partial^Jf_I = m^J{}_I$ is constant and $\tr_\cR(m\,t_At_B)$ is an invariant symmetric form on $\fg$, so the integrand is a holomorphic total derivative by~\cite[eq.~(3.21)]{LLC}. The homotopy statement follows from~(1)--(2): the family $S_{\mathrm{hol}}[\Wb] + \epsilon\hat{s}^{\mathrm{hol}}M_f$ is homotopic to $S_{\mathrm{hol}}[\Wb]$ by Proposition~\ref{dfm:prop-hierarchy}(2), and with the sign of~\eqref{eq:sum-Ihol} it is the counterterm-free theory at~\eqref{dfm:eq-anomalous-action}.
+\end{proof}
+
+The anomalous term in~\eqref{dfm:eq-anomalous-action} is a field-dependent antichiral gauge kinetic function, and by Proposition~\ref{dfm:prop-nonren}(4) it is exact at one loop. This is the twisted form of the statement that a holomorphic gauge kinetic function changes under holomorphic reparametrizations of the matter fields through the one-loop anomaly of their Jacobian. In the marginal sector it is a total derivative, and the group of redefinitions reduces to $\exp(\hbar\ff[[\hbar]])$ of Theorem~\ref{thm:def}(2).
+
+Dilations act on general theories by rescaling the couplings. Choose any $R$-charges $r_I$ for the chiral fields, and let $D_\lambda$ rescale $x \mapsto \lambda x$ and every field by $\lambda^{\mathrm{wt}}$ with $\mathrm{wt} = \Delta_{\mathrm{can}} + \frac{1}{2}R + \mathrm{tdeg}$, so that $D_\lambda$ fixes $\xi^-$ and the free action. On a coupling of a density of weight $w$ it acts by $\lambda^{w-4}$; write $D_\lambda^*\Wb$ for the classically rescaled potential. The construction~\eqref{eq:dilation-flow} defines $\rho_\lambda$ on quantizations of the general theory, now mapping a quantization of $S_{\mathrm{cl}}$ to one of $D_\lambda^*S_{\mathrm{cl}}$.
+
+\begin{theorem}[Twisted non-renormalization for general theories]\label{dfm:thm-rg}
+For every quantization $S_{\mathrm{int}}$ of a general $\mathcal{N}=1$ theory and every $\lambda > 0$, the matched holomorphic theories obey
+\begin{equation}\label{dfm:eq-rg}
+\big[\Ttwist(\rho_\lambda S_{\mathrm{int}})\big] = D_\lambda^*\big[\Ttwist(S_{\mathrm{int}})\big]
+\end{equation}
+in the set of homotopy classes of holomorphic quantizations. Consequently:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item the scale dependence of every counterterm of $S_{\mathrm{int}}$ reaches the twisted theory as the classical scaling of the antichiral potential followed by a homotopy, that is, a field redefinition of the twisted theory; the running of the K\"ahler potential, of the chiral superpotential, of the chiral and constant gauge couplings and of all $D$-terms is part of that homotopy;
+  \item whenever the matched holomorphic theories are counterterm-free quantizations at potentials $\Wb_\lambda(\hbar)(\gamma, w)$ and the homotopy of~(1) is generated by a holomorphic redefinition $M_{f_\lambda}$ of Proposition~\ref{dfm:prop-redefinitions}, the running potential obeys, in infinitesimal form,
+  \begin{equation}\label{dfm:eq-beta}
+  \beta_{\Wb} = \beta^{\mathrm{cl}}_{\Wb} + f^{\mathrm{rg}}_I\,\partial^I\Wb + \hbar\,\frac{g^2}{16\pi^2}\,\partial^Jf^{\mathrm{rg}}_I\,(t_At_B)^I{}_J\,w^A_{\dot{a}}w^{B\dot{a}},
+  \end{equation}
+  with the classical scaling $\beta^{\mathrm{cl}}_{\Wb}$ and the holomorphic vector field $f^{\mathrm{rg}} := \partial_{\log\lambda}f_\lambda|_{\lambda=1} \in \hbar\,\C[[\gamma, w]][[\hbar]]$, the generalized anomalous dimension of the antichiral fields. In the marginal sector the generator is a flavour rotation, by Theorem~\ref{thm:def}(2).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{lem:dilations}(1)--(2) hold for the general theory: (1) because the free action, the gauge fermions and the heat-kernel propagators are those of the renormalizable case, with $D_\lambda^*$ now acting on the couplings; (2) because the weights of $(\iota, \pi, \PacZ)$ in Lemma~\ref{lem:sdr-weights} are properties of the free contraction. For~(3) of that lemma, the counterterm-free holomorphic theory at $\Wb$ has bare action $S_{\mathrm{hol}}[\Wb]$, which $D_\lambda^*$ maps to $S_{\mathrm{hol}}[D_\lambda^*\Wb]$, and no counterterm introduces a scale (Proposition~\ref{dfm:prop-nonren}(2)), so $\rho_\lambda$ maps it to the counterterm-free theory at $D_\lambda^*\Wb$. The chain $\Ttwist(\rho_\lambda S_{\mathrm{int}}) \simeq \rho_\lambda\Ttwist(S_{\mathrm{int}})$ of the proof of Theorem~\ref{thm:rg-wbar} then gives~\eqref{dfm:eq-rg}. Item~(1) follows from Lemma~\ref{lem:homotopy-operators}, since a homotopy is generated by integrated operators of degree $-1$, and from Theorem~\ref{dfm:thm-classical}(1) for the $\xi$-torsion couplings. Item~(2) follows from Proposition~\ref{dfm:prop-redefinitions} applied to the generator of the homotopy, to first order in $\log\lambda$.
+\end{proof}
+
+Theorem~\ref{dfm:thm-rg} is the twisted form of the non-renormalization theorems of~\cite{GRS,SeibergNR} for effective theories: the antichiral potential, including the field dependence of the antichiral gauge kinetic function, runs by its classical scaling and by field renormalization, and the field renormalization of a holomorphic theory is a holomorphic redefinition whose Jacobian contributes at one loop alone. In the marginal sector, where $\beta^{\mathrm{cl}} = 0$ and $f^{\mathrm{rg}}$ is linear, it reduces to $\beta_{\Wb} = \gamma_{\bar{\Phi}}\cdot\Wb$ of Theorem~\ref{thm:rg-wbar}(3).
+
+Changes of the $\xi$-torsion couplings are homotopies, at all loops and for any non-renormalizable choice; the next proposition states this for finite changes.
+
+\begin{proposition}[The $Q_-$-exact couplings move by homotopy]\label{dfm:prop-path}
+Let $X = \int\dd^4x\,(\int\dd^4\theta\,K + \int\dd^2\theta\,F)$ with $K, F$ as in Theorem~\ref{dfm:thm-classical}(1) and without quadratic part, and $S_t := S + tX$ at $\xi = 1$, $t \in [0,1]$. Then $S_t = \exp\big(t\{\Psi_{K,F}, -\}\big)S_0$ exactly, every quantization of $S_0$ extends to a family of quantizations of $S_t$ over $[0,1]$, the quantum differentials at $t = 0$ and $t = 1$ are related by a filtered chain isomorphism whose leading term is the classical canonical transformation $\exp(\{\Psi_{K,F}, -\})$, and the matched holomorphic theory is constant along the family.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: the classical path.} The transformations in~\eqref{dfm:eq-Sxi} are independent of $t$, so $\{S_t, \Psi_{K,F}\} = s\Psi_{K,F} = -X$ for every $t$, and $\{\Psi_{K,F}, X\} = 0$ because both depend on fields alone. Hence $\partial_tS_t = X = -\{S_t, \Psi_{K,F}\} = \{\Psi_{K,F}, S_t\}$, by the graded antisymmetry of the antibracket for the odd functional $\Psi_{K,F}$, and the exponential series stops after its linear term.
+
+\emph{Step 2: lifting.} The family $S_t$ is a classical theory over $\Omega^*(\Delta^1)$ with homotopy generator $\Psi_{K,F}$, and its quadratic part is constant. The obstruction theory of Input~\ref{inp:costello}(3) over $\Omega^*(\Delta^1)$ has the same cohomology as at a point, since $\Omega^*(\Delta^1)$ is contractible, so the restriction to $t = 0$ is a weak equivalence of spaces of quantizations~\cite[Ch.~5]{Costello}, as in Theorem~\ref{thm:path}; every quantization of $S_0$ extends.
+
+\emph{Step 3: operators and the twist.} Lemma~\ref{lem:homotopy-operators} gives the filtered chain isomorphism; at order $\hbar^0$ it is the classical canonical transformation of Step~1. The twist map is defined on families over $\Omega^*(\Delta^1)$ (Theorem~\ref{thm:transfer}(1), Step~1), and the classical twisted family is constant up to the canonical transformation by Lemma~\ref{dfm:lem-twist-general}(2), so the matched holomorphic theory is constant up to homotopy.
+\end{proof}
+
+\subsection{Benchmarks}\label{dfm:subsec-bench}
+
+The following examples apply the general statements to concrete theories. Each states a formula and the result it checks.
+
+\begin{example}[Benchmark: the Konishi rescaling]\label{dfm:ex-konishi}
+Let $\Psi_{\bar{\Phi}} := \int\dd^4x\,(\bar{\phi}_I\bar{\phi}^{\ddagger I} + \bar{\psi}_{\dot{a}I}\bar{\psi}^{\ddagger\dot{a}I} + \bar{F}_I\bar{F}^{\ddagger I})$ generate the rescaling $\bar{\Phi} \mapsto \ee^{\epsilon}\bar{\Phi}$ of the antichiral multiplets, whose anomaly is the Konishi anomaly~\cite{Konishi}. Classically, with canonical K\"ahler potential $J = \bar{\Phi}_I(\ee^{-2gV})^I{}_J\Phi^J$,
+\[
+s_0\Psi_{\bar{\Phi}} = \int\dd^4x\Big(\int\dd^4\theta\,J + \int\dd^2\bar{\theta}\,\bar{\Phi}_I\partial^I\Wb(\bar{\Phi})\Big)
+\]
+up to an overall sign fixed by the conventions of $\{-,-\}$, so the rescaling of $(K, \Wb)$ is a trivial deformation. At one loop the rescaling has a Jacobian. Integrating the antichiral superfield relation~\eqref{eq:konishi-norm-superfield} over $\int\dd^2\bar{\theta}$ and spacetime, its $D$-term partner being the integral of $J$, gives in $H^0(\Csx[[\hbar]], \hat{s}_\xi)$
+\[
+\Big[\int\dd^4\theta\,J + \int\dd^2\bar{\theta}\,\bar{\Phi}_I\partial^I\Wb\Big] = -\frac{\hbar g^2T(\cR)}{4\pi^2}\Big[\int\dd^2\bar{\theta}\,\bar{\mathcal{K}}\Big] + \mathcal{O}(\hbar^2),\qquad \bar{\mathcal{K}} = -\tfrac{1}{4}\kappa_{AB}\bar{\mathcal{W}}_{\dot{a}}{}^A\bar{\mathcal{W}}^{\dot{a}B}:
+\]
+the classical rescaling $(K, \Wb) \mapsto (\ee^{\epsilon}K, \Wb(\ee^{\epsilon}\bar{\Phi}))$, trivial at tree level, is equivalent at one loop to the shift $\bar{\mathcal{K}} \mapsto (1 - \epsilon\hbar g^2T(\cR)/4\pi^2)\bar{\mathcal{K}}$ of the antichiral gauge kinetic term. The lowest component of the same relation is Proposition~\ref{prop:konishi-norm}, which fixes the coefficient; the passage from the lowest to the top component is a proof sketch, valid in any prescription in which the integrated operators are the top components of the renormalized superfields. All three classes are $\xi$-torsion by Theorem~\ref{dfm:thm-classical} and Table~\ref{dfm:tab-dictionary}. On the twisted side this is a theorem: the rescaling of the antichiral letters is generated by the flavour rotation $\mathcal{M}(\mathbf{1})$, whose variation $s_{\mathrm{hol}}\mathcal{M}(\mathbf{1}) = -\int\Omega\wedge[\gamma_I\partial^I\Wb]_{(0,2)}$ is the twisted image of $s_0\Psi_{\bar{\Phi}}$ by Table~\ref{dfm:tab-dictionary}, and by Proposition~\ref{dfm:prop-redefinitions}(3) $\hat{s}^{\mathrm{hol}}\mathcal{M}(\mathbf{1}) = s_{\mathrm{hol}}\mathcal{M}(\mathbf{1})$: the Konishi anomaly of the local bracket $\langle\gamma, \beta\rangle_1 = \frac{g^2}{16\pi^2}\tr_\cR(w_{\dot{a}}w^{\dot{a}})$ integrates to a holomorphic total derivative, in agreement with the vanishing twisted image of the gauge coupling.
+\end{example}
+
+\begin{example}[Benchmark: a non-renormalizable K\"ahler deformation]\label{dfm:ex-kahler}
+Take one chiral multiplet without gauge group and $K = \bar{\Phi}\Phi + \frac{c}{4}(\bar{\Phi}\Phi)^2$, a quartic $D$-term of mass dimension six. By Theorem~\ref{dfm:thm-classical}(1), $\xi\int\dd^4\theta\,\frac{c}{4}(\bar{\Phi}\Phi)^2 = s_\xi(-\Psi_{c(\bar{\Phi}\Phi)^2/4,\,0})$, and by Proposition~\ref{dfm:prop-path} the quantizations at $c$ and at $c = 0$ correspond one to one, with quantum differentials related by a filtered chain isomorphism and the same matched holomorphic theory. Every page $(\BPS_r, d_r)$, the twisted supercharges $Q_n$ of~\cite{LLC} and the chiral ring are independent of $c$ at every loop order, although the $D$-term itself runs: its running is a homotopy by Theorem~\ref{dfm:thm-rg}(1).
+\end{example}
+
+\begin{example}[Benchmark: a superpotential of higher degree]\label{dfm:ex-higher}
+Take one chiral multiplet without gauge group and $\Wb = \frac{\lambda}{k}\bar{\Phi}^k$, $k \ge 3$. The twisted theory is the $\beta\gamma$ system with potential $\frac{\lambda}{k}\gamma^k$, quasi-homogeneous with weight $\frac{1}{k}$. By Proposition~\ref{dfm:prop-jac}, the derivative-free deformations $\int\dd^2\bar{\theta}\,\bar{\Phi}^j$ have the twisted classes $\gamma^j$ modulo $(\gamma^{k-1})$ and constants: the $k-2$ classes $\gamma, \dots, \gamma^{k-2}$ (Table~\ref{dfm:tab-jac}), while $\bar{\Phi}^{k-1}$ and $\bar{\Phi}^k$ are redefinitions, since $\gamma^{k-1} = \frac{1}{\lambda}\partial\Wb$ and $\gamma^k = \frac{1}{\lambda}\gamma\,\partial\Wb$ lie in $\mathcal{J}$. By Proposition~\ref{dfm:prop-nonren}(3) these deformations receive no loop corrections. Their effect on the loop corrections of local operators is the derivative of~\cite[eq.~(2.4)]{LLC}: with $Q_n\mathcal{O} = \frac{1}{(n+1)!}\{\mathcal{I}, \dots, \mathcal{I}, \mathcal{O}\}$,
+\[
+\frac{\dd}{\dd\epsilon}\Big|_{\epsilon=0}Q_n\mathcal{O}\big[\mathcal{I} + \epsilon\gamma^j\big] = \frac{1}{n!}\big\{\gamma^j, \mathcal{I}, \dots, \mathcal{I}, \mathcal{O}\big\},
+\]
+a sum of graphs in which the out-degree-zero vertex $\gamma^j$ is the body of a spider with $j$ legs~\cite[\S7]{LLC}. With an $R$-symmetry $r = \frac{2}{k}$ the relevant deformations $\gamma^j$, $j < k$, have nonzero twisted degree, which is why the general analysis uses the $\ZZ/2$-grading.
+\end{example}
+
+\begin{example}[Benchmark: a field-dependent antichiral gauge kinetic function]\label{dfm:ex-taubar}
+For $\fg = \mathfrak{u}(1)$, one neutral chiral multiplet $\bar{\Phi}_0$ and $\Wb = 0$, the coupling $\int\dd^2\bar{\theta}\,\bar{\Phi}_0\bar{\mathcal{W}}_{\dot{a}}\bar{\mathcal{W}}^{\dot{a}}$ has the nonzero twisted class $\frac{1}{4}\int\Omega\wedge[(\partial_{+\dot{a}}\gamma_0)\,\ghc\,\partial_+{}^{\dot{a}}\ghc]_{(0,2)}$ by Proposition~\ref{dfm:prop-taubar}, while the constant coupling $\int\dd^2\bar{\theta}\,\bar{\mathcal{W}}_{\dot{a}}\bar{\mathcal{W}}^{\dot{a}}$ has zero class. Adding $\Wb = \frac{\lambda}{3}\bar{\Phi}_0^3$ makes $\bar{\tau} = \bar{\Phi}_0^2$ trivial, $\gamma_0^2 = \frac{1}{\lambda}\partial\Wb$, and leaves $\bar{\tau} = \bar{\Phi}_0$ nontrivial.
+\end{example}
+
+\subsection{Further calculations}\label{dfm:subsec-open}
+
+The statements above leave the following calculations, each of which would settle a precise question.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item \emph{Potentials span the twisted deformations.} For semisimple $\fg$ and linear matter, show that $H^0(\Oloc(\Ehol), s_{\mathrm{hol}})^{\SU(2)_-}$ is spanned by out-degree-zero functionals, potentials in $\gamma$, $w$ and their holomorphic derivatives. Appendix~\ref{app:def} proves it in the marginal sector. With it, every quantization of a general theory is matched to a counterterm-free holomorphic theory at a potential $\Wb(\hbar)(\gamma, w)$, unique modulo the anomalous redefinitions of Proposition~\ref{dfm:prop-redefinitions}.
+  \item \emph{Non-quasi-homogeneous superpotentials.} Decide whether $\int\Omega\wedge[\Wb^0]_{(0,2)}$ is exact when $\Wb^0 \notin \mathcal{J}$, the direction that the test leaves undecided in the last row of Table~\ref{dfm:tab-jac}; a refined Euler--Lagrange test on nonconstant holomorphic configurations is the natural tool.
+  \item \emph{Charged matter in the gauge kinetic test.} Extend Proposition~\ref{dfm:prop-taubar} to nonabelian $\fg$ with charged matter, where the linearized gauge action enters the Euler--Lagrange test.
+  \item \emph{The open-index anomaly.} Compute the triangle of Figure~\ref{dfm:fig-outdegree}(b) directly with open indices and $w$-dependent $f$, which would turn the proof sketch of Proposition~\ref{dfm:prop-redefinitions}(2) into a proof and test~\eqref{dfm:eq-gen-konishi} against~\cite[eq.~(3.14)]{CDSW}.
+  \item \emph{Abelian factors.} Determine the twisted images of the abelian Noether and Chern--Simons-type couplings~(7.5) of~\cite{Brandt}.
+\end{enumerate}
