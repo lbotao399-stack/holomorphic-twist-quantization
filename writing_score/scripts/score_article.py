@@ -111,15 +111,30 @@ OBSTACLE_SOLUTION_LEAKS: list[tuple[re.Pattern[str], str]] = [
 SEC1_UNINTRODUCED_SYMBOLS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"scale-\$?L\b|\bfinite\s+scale\s+\$L\$", re.IGNORECASE), "Unintroduced 'scale-L' in Section 1 before Section 2 defines cutoff scale L; write 'finite infrared cutoff scale'."),
     (re.compile(r"\\(?:Wmarg|SsusyBV|SPG|Xi_L|PacZ|Pac|Ehol|Eac|Ihol)\b"), "Unintroduced body macro ('\\Wmarg/\\SsusyBV/\\SPG/\\Xi_L/\\PacZ/\\Ehol/\\Eac/\\Ihol') in Section 1; state in plain words."),
-    (re.compile(r"\bH\^0\(D_0\)|\bD_0\b|\\Phi_r\b|\bd_r\b|\bs_n\b"), "Unintroduced ghost/page symbol ('D_0', '\\Phi_r', 'd_r', 's_n') in Section 1."),
+    (re.compile(r"\\(?:ff|ghc|ghb|QBV|QGF)\b|\\kappa\^\{\\cR\}|\\Psi_\\xi\b|S_\{\\mathrm\{int\}\}|\\rho_\\lambda\b"), "Unintroduced body symbol ('\\ff/\\ghc/\\ghb/\\QBV/\\QGF/\\kappa^{\\cR}/\\Psi_\\xi/S_{\\mathrm{int}}/\\rho_\\lambda') in Section 1; every symbol in front matter must be defined at first appearance or stated in plain QFT language (C102)."),
+    (re.compile(r"\bH\^0\(D_0\)|\bD_0\b|\\Phi_r\b|\bd_r\b|\bs_(?:1|2|n)\b"), "Unintroduced ghost/page/loop-differential symbol ('D_0', '\\Phi_r', 'd_r', 's_1/s_2/s_n') in Section 1."),
     (re.compile(r"\\Delta_\{\\mathrm\{can\}\}|\bJ_L\b|\\xi\^-"), "Unintroduced quantum-number/ghost symbol ('\\Delta_{\\mathrm{can}}', 'J_L', '\\xi^-') in Section 1; write 'classical scaling dimension plus spin' / 'chiral supercharge Q_-'."),
-    (re.compile(r"\bR_n\b|Q_1\^\{\(0\)\}|Q_n\^\{\(1-n\)\}|\(\s*t\s*,\s*t'\s*\)"), "Unintroduced technical index/domain symbol ('R_n', 'Q_1^{(0)}', 'Q_n^{(1-n)}', '(t, t')') in Section 1."),
+    (re.compile(r"\bR_(?:1|n)\b|Q_1\^\{\(0\)\}|Q_n\^\{\(1-n\)\}|\(\s*t\s*,\s*t'\s*\)"), "Unintroduced technical index/domain symbol ('R_1/R_n', 'Q_1^{(0)}', 'Q_n^{(1-n)}', '(t, t')') in Section 1."),
+    (re.compile(r"\bsterile[- ]partner\b|\b0\.5\s*\+\s*1\b|\bhalf[- ]step\s+plus\s+two[- ]step\b", re.IGNORECASE), "Unintroduced body-specific construction slogan ('sterile-partner' / '0.5 + 1 step' / 'half-step plus two-step') in Section 1; state the physical mechanism directly (C102)."),
     (re.compile(r"\\log\s*\\(?:tfrac|frac)\{[34]\}\{[23]\}"), "Calculation micro-detail ('log(3/2)' or 'log(4/3)') in Section 1."),
+]
+
+# Non-elementary symbols permitted in Abstract / Section 1 ONLY if explicitly defined at or before their very first occurrence (C102a)
+SEC1_MUST_DEFINE_AT_FIRST_USE: list[tuple[str, re.Pattern[str], re.Pattern[str]]] = [
+    ("Q_-", re.compile(r"\bQ_-"), re.compile(r"supercharge\s+\$Q_-\$|Q_-\^2\s*=\s*0")),
+    ("Q_\\hbar", re.compile(r"\bQ_\\hbar\b"), re.compile(r"Q_\\hbar\s*=\s*Q_0|supercharge\s+\$Q_\\hbar\$")),
+    ("\\Wb(\\hbar)", re.compile(r"\\Wb\(\\hbar\)"), re.compile(r"\\Wb\(\\hbar\)\s*:=")),
+    ("\\Pi_{\\mathrm{comp},\\hbar}", re.compile(r"\\Pi_\{\\mathrm\{comp\},\\hbar\}"), re.compile(r"(?:operator\s+lift|intertwining\s+map)\s+\$\\Pi_\{\\mathrm\{comp\},\\hbar\}\$\s+mapping|\\Pi_\{\\mathrm\{comp\},\\hbar\}\s*:=")),
+    ("\\hat{s}^{\\mathrm{hol}}", re.compile(r"\\hat\{s\}\^\{\\mathrm\{hol\}\}"), re.compile(r"(?:holomorphic\s+quantum\s+(?:BV\s+)?differential\s+\$\\hat\{s\}\^\{\\mathrm\{hol\}\}|\\hat\{s\}\^\{\\mathrm\{hol\}\}[^=]{0,25}:=)")),
+    ("\\nabla_{+\\dot{a}}", re.compile(r"\\nabla_\{\+\\dot\{a\}\}"), re.compile(r"\\nabla_\{\+\\dot\{a\}\}\s*:=")),
+    ("\\Psi_{\\mathrm{gf}}", re.compile(r"\\Psi_\{\\mathrm\{gf\}\}"), re.compile(r"gauge-fixing\s+fermion\s+\$\\Psi_\{\\mathrm\{gf\}\}\$|\\Psi_\{\\mathrm\{gf\}\}\s*:=")),
+    ("\\delta_{\\mathrm{susy}}", re.compile(r"\\delta_\{\\mathrm\{susy\}\}"), re.compile(r"supersymmetry\s+variation\s+\$\\delta_\{\\mathrm\{susy\}\}|\\delta_\{\\mathrm\{susy\}\}\s*:=")),
 ]
 
 # Custom-language anti-patterns (Axes A2, A5, C1)
 CUSTOM_LANG_POLLUTION: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\buntwisted\b|\\mathrm\{untw\}", re.IGNORECASE), "Twist-insider vocabulary pollution ('untwisted'); call it 'physical perturbative quantization' or 'physical 4D gauge theory'."),
+    (re.compile(r"\bunmarked\b", re.IGNORECASE), "Internal negative-contrast graph jargon ('unmarked'); refer directly to ordinary renormalized Feynman diagrams or composite-operator diagrams (C101)."),
     (re.compile(r"\blinear(?:ly)?\s+(?:scale-\$?L\s+)?(?:field\s+)?dressing\b", re.IGNORECASE), "Confusing 'linear field dressing' phrase (misleads readers because composite operators are nonlinear); say 'shifting elementary fields by antifields to absorb quadratic Q_- terms'."),
     (re.compile(r"\bphysical\s+existence\s+requires\b", re.IGNORECASE), "Telegraphic shorthand 'physical existence requires'; write 'the existence of a physical perturbative quantization requires'."),
     (re.compile(r"\bEuclidean\s+(?:BV|QME|Batalin)\b"), "Redundant signature-jargon pollution ('Euclidean BV' / 'Euclidean QME'); once Euclidean signature is fixed, write 'BV' / 'QME' without inventing 'Euclidean BV'."),
@@ -167,6 +182,7 @@ DEFENSIVE_PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\\zeta_(?:n|1|L)\b|\\zeta\s*\(\\mathcal\{O\}\)|\\mathcal\{Z\}\\mathcal\{O\}|\+\s*\\hbar(?:\^n)?\s*z(?:_1)?\b"), "Ad-hoc counterterm letter leak ('z, z_1, \\zeta_n, \\zeta_L, \\mathcal{Z}\\mathcal{O}'); write natural variations \\hbar^n\\delta S_n and \\mathcal{O}_n directly (C98)."),
     (re.compile(r"\bs_[12]\(t\)\s*:=|\bP\s*:=\s*s_[04]\\mathcal\{O\}|\\mathcal\{R\}_k\(\\mathcal\{O\}\)|H_3\^\{\\mathrm\{conv\}\}|K_3\^\{\\mathrm\{sub\}\}"), "Colliding or single-use shorthand ('s_1(t), s_2(t)' colliding with loop s_1, s_2; 'P := s_0\\mathcal{O}' colliding with propagator P; '\\mathcal{R}_k(\\mathcal{O})'; 'H_3^{\\mathrm{conv}}/K_3^{\\mathrm{sub}}'); inline directly (C100)."),
     (re.compile(r"exact\s+field\s+redefinition\s+\{S,\s*F\}\s+or\s+(?:non-exact\s+)?coupling\s+(?:shift|redefinition)", re.IGNORECASE), "Lumped coordinate-vs.-physical counterterm freedom; explicitly contrast exact field/antifield redefinitions {S, F_n} (pure coordinate redundancy) against non-exact coupling shifts (genuine physical changes of g, W, \\Wb) (C97)."),
+    (re.compile(r"\bunmarked\b", re.IGNORECASE), "Internal negative-contrast graph jargon ('unmarked'); refer directly to ordinary renormalized Feynman diagrams or composite-operator diagrams (C101)."),
 ]
 
 # Chronological Forward-Definition Leak specifications:
@@ -588,11 +604,34 @@ def evaluate_24_axes(records: list[LineRec], missing_bg: list[str], preamble_tex
         d_a5.append(("Section 1", 5.0, "Missing Overview of Principal Results summaryblock in Section 1."))
     for r in ov_recs:
         for pat, msg in SEC1_UNINTRODUCED_SYMBOLS:
-            if pat.search(r.clean) and ":=" not in r.clean:
-                d_a5.append((f"{r.file}:{r.lineno}", 2.0, msg))
+            for m in pat.finditer(r.clean):
+                if not re.match(r"^\s*:=", r.clean[m.end():]):
+                    d_a5.append((f"{r.file}:{r.lineno}", 2.0, msg))
+                    break
         for pat, msg in CUSTOM_LANG_POLLUTION:
             if pat.search(r.clean):
                 d_a5.append((f"{r.file}:{r.lineno}", 2.5, msg))
+
+    # Unconditional First-Appearance Definition Check across Abstract + Section 1 (C102a)
+    front_recs = abs_recs + [r for r in records if r.in_intro]
+    for sym_lbl, use_re, def_re in SEC1_MUST_DEFINE_AT_FIRST_USE:
+        first_u = next((r for r in front_recs if use_re.search(r.clean)), None)
+        if first_u is None:
+            continue
+        first_d = next((r for r in front_recs if def_re.search(r.clean)), None)
+        if first_d is None or first_d.global_idx > first_u.global_idx:
+            target_d = d_a2 if first_u.in_abstract else d_a5
+            target_d.append(
+                (
+                    f"{first_u.file}:{first_u.lineno}",
+                    2.0,
+                    f"Front-matter symbol '{sym_lbl}' used at first appearance without an explicit definition at or before that point (C102).",
+                )
+            )
+    for r in abs_recs:
+        for pat, msg in SEC1_UNINTRODUCED_SYMBOLS:
+            if pat.search(r.clean):
+                d_a2.append((f"{r.file}:{r.lineno}", 2.0, f"In Abstract: {msg}"))
     out.append(mk_axis("A5", 1, "Summary of Principal Results Self-Containment", 5.0, d_a5))
 
     # A6: Section-by-Section Roadmap Clarity
@@ -632,6 +671,15 @@ def evaluate_24_axes(records: list[LineRec], missing_bg: list[str], preamble_tex
             for pat, msg in PRIMER_FORWARD_LEAKS:
                 if pat.search(r.clean):
                     d_b1.append((f"{r.file}:{r.lineno}", 2.0, msg))
+        else:
+            if re.search(r"\bdilat(?:ion|ation|on)s?\b|\\rho_\\lambda\b|\\(?:eqref|ref)\{(?:eq:dil-|lem:dilat)[^}]*\}", r.clean, re.IGNORECASE):
+                d_b1.append(
+                    (
+                        f"{r.file}:{r.lineno}",
+                        2.5,
+                        "Pedagogical analogy scope bleed ('dilatation / scale dilation / eq:dil- / \\rho_\\lambda' outside §2.2 primer): classical scale/dilatation breaking in §2.2 is a standalone DR warm-up analogy unrelated to supersymmetry; formulate RG flow directly via physical subtraction scale \\mu -> \\lambda\\mu (C102).",
+                    )
+                )
 
     # Chronological Forward-Definition Leak Detector across the entire manuscript:
     # Identify section-opening roadmap blocks (before first \subsection of each section) that carry explicit (§\ref{...}) pointers

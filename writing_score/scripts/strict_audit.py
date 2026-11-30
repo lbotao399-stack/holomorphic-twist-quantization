@@ -192,6 +192,7 @@ PROVENANCE = [
     (r"\b(?:previous|earlier|old|first) (?:version|draft|attempt)\b|\bas corrected\b|\bwe (?:first )?tried\b|\bbug\b|\btypo\b", "process history"),
     (r"\b(?:audit|certificate|certified|sanity check|cross-check(?:ed)? against our)\b", "audit vocabulary"),
     (r"\bagent\b|\bprompt\b|\brubric\b|\bscor(?:e|ing) (?:axis|rubric)\b", "meta vocabulary"),
+    (r"\bunmarked\b|\buntwisted\b", "internal negative-contrast jargon ('unmarked' / 'untwisted')"),
 ]
 HEDGES = [r"\bwe (?:stress|emphasize|emphasise|remark|caution|warn)\b", r"\bit (?:is|should be) (?:important|worth) (?:to )?(?:note|stress|emphasi[sz]e)",
           r"\bnote that\b", r"\bof course\b", r"\bclearly\b", r"\bobviously\b", r"\btrivially\b", r"\bit should be noted\b",
@@ -205,13 +206,17 @@ DEFAULT_JARGON = [r"\bpAQFT\b", r"\bKan complex", r"\bsimplicial\b", r"\\infty-g
                   r"L_\\infty|L_\{\\infty\}|\bL-infinity\b", r"\boperad", r"\bfactorization algebra", r"\bquasi-isomorphi",
                   r"\bmorphism of", r"\bfunctor", r"\bcolimit|\blimit of the system", r"\bsheaf|\bsheaves", r"\bcochain complex"]
 
-STD_MACRO_BODY = re.compile(r"^\s*\\(?:mathbb|mathrm|mathcal|mathfrak|mathsf|operatorname|text|textrm|mathbf)\{[^{}]{1,3}\}\s*$")
+STD_MACRO_BODY = re.compile(
+    r"^\s*\\(?:mathbb\{[RCZQNPHF]\}|mathrm\{(?:i|e|d|T|SU|SO|Sp|Spin|U|O|GL|SL|PSU|PGL|Ad|ad|id|tr|Tr|BPS|Obs)\}|operatorname\*?\{[^{}]+\}|varepsilon|bar\{\\partial\})\s*$"
+)
 
 
 def preamble_macros(pre: str) -> dict[str, str]:
     macros: dict[str, str] = {}
-    for m in re.finditer(r"\\(?:re)?(?:newcommand|providecommand|DeclareMathOperator)\*?\{?\\([A-Za-z]+)\}?(?:\[\d\])?\{(.*)", pre):
-        name, body = m.group(1), m.group(2)
+    for m in re.finditer(r"\\(?:re)?(?:newcommand|providecommand|DeclareMathOperator)\*?\{?\\([A-Za-z]+)\}?(\[\d\])?\{(.*)", pre):
+        if m.group(2):
+            continue
+        name, body = m.group(1), m.group(3)
         depth, j = 1, 0
         while j < len(body) and depth:
             depth += {"{": 1, "}": -1}.get(body[j], 0)
@@ -291,24 +296,62 @@ def audit(main: pathlib.Path, story: list[dict] | None, math_files: list[str], s
             and not re.match(r"^(?:text|math|bf|it|rm|sf|tt|em|ref|cite|label|eq|fig|sec|tab|app)", n)
             and n not in {"section", "subsection", "subsubsection", "paragraph", "subparagraph", "chapter", "part",
                           "maketitle", "thanks", "footnote", "caption", "item", "emph", "url", "href"}}
+    first_body_file = next((ln.file for ln in lines if "abstract" not in ln.env and ln.text.strip()), "")
     first_use: dict[str, int] = {}
     first_def: dict[str, int] = {}
     for i, ln in enumerate(lines):
-        if any(ln.file.startswith(s) for s in skip_files) or "abstract" in ln.env:
+        if any(ln.file.startswith(s) for s in skip_files):
             continue
         for n in cand:
-            if re.search(r"\\" + n + r"(?![A-Za-z])", ln.text):
+            tok_pat = r"\\" + n + r"(?![A-Za-z])"
+            if re.search(tok_pat, ln.text):
                 first_use.setdefault(n, i)
-                if n not in first_def and (DEF_CUE.search(ln.text) or set(ln.env) & {"definition"}):
-                    first_def[n] = i
+                if n not in first_def:
+                    local_def = (
+                        bool(re.search(tok_pat + r"[^$=;]{0,35}(?::=|\\coloneqq|\\equiv)", ln.text))
+                        or bool(re.search(r"(?::=|\\coloneqq|=:)[^$=;]{0,35}" + tok_pat, ln.text))
+                        or bool(
+                            re.search(
+                                r"\b(?:groups?|algebras?|spaces?|bundles?|sheaves|sheaf|complex(?:es)?|representations?|modules?|fields?|"
+                                r"potentials?|superpotentials?|actions?|functionals?|lagrangians?|fermions?|ghosts?|antighosts?|operators?|"
+                                r"differentials?|supercharges?|variations?|projections?|inclusions?|retractions?|propagators?|homotopies|homotopy|"
+                                r"maps?|morphisms?|couplings?|charges?|gradings?|matrices|matrix|brackets?|anomalies|anomaly|sections?|lifts?|"
+                                r"families|family|sets?|manifolds?|cones?|simplices|simplex|chambers?|denote[sd]?|define[sd]?|"
+                                r"write|call(?:ed)?|let|set|introduce[sd]?|where)\b[^.;]{0,75}" + tok_pat,
+                                ln.text,
+                                re.I,
+                            )
+                        )
+                        or bool(set(ln.env) & {"definition"})
+                    )
+                    if local_def:
+                        first_def[n] = i
     for n, i in sorted(first_use.items(), key=lambda kv: kv[1]):
         d = first_def.get(n)
+        ln = lines[i]
+        in_front = ("abstract" in ln.env) or (ln.file == first_body_file)
         if d is None:
+            if in_front:
+                rep.add("L", 1.5, f"{ln.file}:{ln.no}", f"\\{n} used in front matter without an explicit defining clause (C102)", "fwd")
             continue
-        if d - i > 15:
-            ln = lines[i]
+        if (in_front and d > i) or (d - i > 15):
             lnd = lines[d]
             rep.add("L", 1.0, f"{ln.file}:{ln.no}", f"\\{n} used before its defining line {lnd.file}:{lnd.no}", "fwd")
+
+    # Forward \eqref check in body prose (> 25 lines ahead of \label, excluding figure panels/captions and skipped conventions files)
+    lbl_pos: dict[str, int] = {}
+    for i, ln in enumerate(lines):
+        for m in re.finditer(r"\\label\{([^}]+)\}", ln.text):
+            lbl_pos.setdefault(m.group(1), i)
+    for i, ln in enumerate(lines):
+        if any(ln.file.startswith(s) for s in skip_files) or (set(ln.env) & FIGURE) or "\\captionof{figure}" in ln.text:
+            continue
+        for m in re.finditer(r"\\eqref\{([^}]+)\}", ln.text):
+            k = m.group(1)
+            lp = lbl_pos.get(k)
+            if lp is not None and not any(lines[lp].file.startswith(s) for s in skip_files):
+                if lp - i > 25 and not re.search(r"§\\ref\{|(?:Section|Subsection|Appendix|Theorem|Proposition|Lemma)~\\ref\{", ln.text):
+                    rep.add("L", 1.0, f"{ln.file}:{ln.no}", f"forward \\eqref{{{k}}} appears {lp - i} lines before its \\label at {lines[lp].file}:{lines[lp].no}", "fwd")
 
     # ---------------- N: notation economy & irreducibility (C98-C100)
     sym_lhs_re = re.compile(
