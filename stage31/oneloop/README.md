@@ -1,5 +1,8 @@
 # Stage 31 / one loop: the loop-by-loop workflow at one loop, N=1 SYM, standard gauge G_0
 
+> **Superseded (2026-11-30).** The sign question is settled in `stage31/konishisign/README.md`: the printed Q_1 sign is correct in the article's conventions. The engines' exp(+S/ħ) weight is compensated by their −tr source normalization; do not apply the flip list below.
+
+
 Setting (binding brief `stage31/notes/brief.md`): Costello's heat-kernel regularization, manuscript component action
 (`stage23/manuscript_cubic.py`), standard gauge `G_0` of Stage 24 (gauge fermion `tr c'(d.V + iD)`, propagator
 `P = int_eps^L G_0 K_t dt`, `[M, G_0] = q^2`), fixed twist `xi = (0,1)`. Theories: pure SYM (pure-gauge vertices only)

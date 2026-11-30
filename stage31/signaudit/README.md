@@ -1,5 +1,8 @@
 # Stage 31 / signaudit: the overall sign of `s_1` (hence of `Q_1` and of every `s_n` up to `(-1)^n`)
 
+> **Superseded (2026-11-30).** The sign question is settled in `stage31/konishisign/README.md`: the printed Q_1 sign is correct in the article's conventions. The engines' exp(+S/ħ) weight is compensated by their −tr source normalization; do not apply the flip list below.
+
+
 Question: in the article's stated conventions (Boltzmann weight `exp(-S/hbar)`, `S = -i S_Lor`,
 `shat_L = Q + {S[L],-}_L - hbar Delta_L`, the intertwining identity of Ch. 4 and the one-loop formula
 `eq:s1-master-workflow` of Ch. 6), with which sign does a cut graph enter `s_1`, and do the printed formulas and the
