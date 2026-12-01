@@ -49,6 +49,7 @@ lamSB = Subsuperscript[lab["\[Lambda]"], lab["\[Sigma]", 10.2], lab["B", 10.0]];
 lbar  = bar[lab["\[Lambda]"]];
 lbarC = Superscript[bar[lab["\[Lambda]"]], lab["C", 10.0]];
 lbarE = Superscript[bar[lab["\[Lambda]"]], lab["E", 10.0]];
+fhat  = Subscript[Overscript[lab["f"], up["^", 8.8]], up["++", 9.6]];
 fpp   = Subscript[lab["f"], up["++", 9.6]];
 Qxi   = Subscript[lab["Q"], lab["\[Xi]", 10.2]];
 Qlin  = Subscript[lab["Q"], rmS["lin"]];
@@ -335,9 +336,9 @@ scC2 = Graphics[{
   opVertex[O0c, 0.60, opcol], {Black, Disk[I1c, 0.31], Disk[I2c, 0.31]},
   Text[up[Style["(c2)", Bold, FontSize -> 13.5]], {2.0, 15.2}],
   Text[Subscript[calO, lab["\[Lambda]", 10.2]], O0c - {1.85, 0}],
-  Text[Style[Subscript[lab["E", 11.6], calOs], FontColor -> cutc], {9.1, 13.3}],
+  Text[Style[Row[{up["2", 10.8], lab["\[CurlyEpsilon]\[CurlyTheta]", 11.0], Subscript[calO, lab["\[Lambda]", 9.0]]}], FontColor -> cutc], {8.8, 13.5}],
   Text[lbar, {21.0, 15.0}], Text[lab["\[Lambda]"], {21.0, 5.0}],
-  Text[Row[{up["+8  (", 11.4], Subscript[lab["E", 11.4], calOs], up[" cut)", 11.4]}], {11.8, 3.7}]
+  Text[Row[{up["+8  (2", 11.2], lab["\[CurlyEpsilon]\[CurlyTheta]", 11.2], Subscript[calO, lab["\[Lambda]", 9.2]], up[" cut)", 11.2]}], {11.8, 3.7}]
 }, PlotRange -> {{0.6, 22.4}, {2.6, 16.6}}, ImageSize -> seSize];
 
 scC3 = Graphics[{
@@ -564,17 +565,19 @@ Export[FileNameJoin[{here, "preview_sym_susy_ward_12.png"}], gridSUSY12, ImageRe
    ========================================================================== *)
 compRange = {{1.5, 22.8}, {2.6, 16.8}};
 compSz = 345;
-EcutLbl = Style[Subscript[lab["E", 12.2], calOs], FontColor -> cutc];
+hbarU  = lab[FromCharacterCode[16^^210F], 11.8];
+SdObrc = Row[{up["{", 11.2], Subscript[lab["S", 11.4], lab["d", 9.0]], up[",", 11.0], calO, Subscript[up["}", 11.2], lab["d", 9.0]]}];
+EcutLbl = Style[SdObrc, FontColor -> cutc];
 
 cP1 = Graphics[{
   cutEdge[O0c, I1c], wavySeg[O0c, I2c, 4, 0.36], fermSeg[I1c, I2c, False],
   fermSeg[I1c, {19.8, 15.0}, False], wavySeg[I2c, {19.8, 5.0}, 4, 0.36],
   opVertex[O0c, 0.62, opcol], {Black, Disk[I1c, 0.33], Disk[I2c, 0.33]},
   Text[up[Style["(a)", Bold, FontSize -> 14.5]], {3.2, 15.4}],
-  Text[Row[{fpp, fpp}], O0c - {2.3, 0}],
-  Text[EcutLbl, {9.2, 13.4}],
-  Text[lbarC, {21.2, 15.1}], Text[fpp, {21.2, 4.9}],
-  Text[Row[{up["[", 12.0], Subscript[lab["E", 12.0], calOs], up["] cut on ", 12.0], fpp, fpp}], {12.2, 3.3}]
+  Text[Row[{fhat, fhat}], O0c - {2.3, 0}],
+  Text[EcutLbl, {8.8, 13.6}],
+  Text[lbarC, {21.2, 15.1}], Text[fhat, {21.2, 4.9}],
+  Text[Row[{SdObrc, up[" cut on ", 11.6], fhat, fhat}], {12.2, 3.3}]
 }, PlotRange -> compRange, ImageSize -> compSz];
 
 cP2 = Graphics[{
@@ -582,10 +585,10 @@ cP2 = Graphics[{
   fermSeg[I1c, {19.8, 15.0}, False], fermSeg[I2c, {19.8, 5.0}, False],
   opVertex[O0c, 0.62, opcol], {Black, Disk[I1c, 0.33], Disk[I2c, 0.33]},
   Text[up[Style["(b)", Bold, FontSize -> 14.5]], {3.2, 15.4}],
-  Text[Row[{fpp, lbar}], O0c - {2.2, 0}],
-  Text[EcutLbl, {9.2, 13.4}],
+  Text[Row[{fhat, lbar}], O0c - {2.2, 0}],
+  Text[EcutLbl, {8.8, 13.6}],
   Text[lbarC, {21.2, 15.1}], Text[lbarE, {21.2, 4.9}],
-  Text[Row[{up["[", 12.0], Subscript[lab["E", 12.0], calOs], up["] cut on ", 12.0], fpp, lbar}], {12.2, 3.3}]
+  Text[Row[{SdObrc, up[" cut on ", 11.6], fhat, lbar}], {12.2, 3.3}]
 }, PlotRange -> compRange, ImageSize -> compSz];
 
 cP3 = Graphics[{
@@ -594,10 +597,10 @@ cP3 = Graphics[{
   fermSeg[{14.6, 14.0}, {19.8, 15.0}, False], fermSeg[I2c, {19.8, 5.0}, False],
   opVertex[O0c, 0.62, opcol], {Black, Disk[{10.6, 14.0}, 0.31], Disk[{14.6, 14.0}, 0.33], Disk[I2c, 0.33]},
   Text[up[Style["(c)", Bold, FontSize -> 14.5]], {3.2, 15.4}],
-  Text[Row[{fpp, lbar}], O0c - {2.2, 0}],
+  Text[Row[{fhat, lbar}], O0c - {2.2, 0}],
   Text[Style[Subscript[up["\[CapitalDelta]", 12.2], rmS["0"]], FontColor -> cutc], {12.6, 15.7}],
   Text[lbarC, {21.2, 15.1}], Text[lbarE, {21.2, 4.9}],
-  Text[Row[{up["\[Minus][", 12.0], Subscript[up["\[CapitalDelta]", 12.0], rmS["0"]], up["\[CircleTimes]", 12.0], calO, up["] QME cut", 12.0]}], {12.2, 3.3}]
+  Text[Row[{up["\[Minus]", 11.8], Subscript[up["\[CapitalDelta]", 11.8], rmS["0"]], up[" ", 11.4], calO, up["/", 11.6], hbarU, up[" QME cut", 11.6]}], {12.2, 3.3}]
 }, PlotRange -> compRange, ImageSize -> compSz];
 
 cP4 = Graphics[{
@@ -605,8 +608,8 @@ cP4 = Graphics[{
   fermSeg[I1c, {19.8, 15.0}, False], ghostSeg[I2c, {19.8, 5.0}, True],
   opVertex[O0c, 0.62, opcol], {Black, Disk[I1c, 0.33], Disk[I2c, 0.33]},
   Text[up[Style["(d)", Bold, FontSize -> 14.5]], {3.2, 15.4}],
-  Text[Row[{fpp, dpc}], O0c - {2.3, 0}],
-  Text[EcutLbl, {9.2, 13.4}],
+  Text[Row[{fhat, dpc}], O0c - {2.3, 0}],
+  Text[EcutLbl, {8.8, 13.6}],
   Text[lbarC, {21.2, 15.1}], Text[cB, {21.2, 4.9}],
   Text[Row[{calO, up["(", 12.0], lab["\[Xi]", 12.0], up[") cut half", 12.0]}], {12.2, 3.3}]
 }, PlotRange -> compRange, ImageSize -> compSz];
@@ -617,8 +620,8 @@ cP5 = Graphics[{
   ghostSeg[B1c, {19.8, 15.4}, True], ghostSeg[B2c, {20.2, 10.2}, True],
   opVertex[B0c, 0.62, opcol], {Black, Disk[B1c, 0.33], Disk[B2c, 0.33]}, insDisk[B3c, 0.46, cutc],
   Text[up[Style["(e)", Bold, FontSize -> 14.5]], {3.2, 15.4}],
-  Text[Row[{fpp, dpc}], B0c - {2.2, 0}],
-  Text[EcutLbl, {8.1, 13.8}],
+  Text[Row[{fhat, dpc}], B0c - {2.2, 0}],
+  Text[EcutLbl, {7.7, 14.0}],
   Text[Style[Slc, FontColor -> cutc], B3c + {-1.5, -0.5}],
   Text[cA, {21.2, 15.5}], Text[cB, {21.4, 10.2}],
   Text[Row[{calO, up["(", 12.0], Superscript[lab["\[Xi]", 12.0], rmS["2"]], up[") ", 12.0], Slc, up[" half", 12.0]}], {12.2, 3.3}]
@@ -629,7 +632,7 @@ cP6 = Graphics[{
   fermSeg[{14.0, 10.0}, {19.2, 10.0}, False],
   opVertex[{6.8, 10.0}, 0.62, opcol], {Black, Disk[{14.0, 10.0}, 0.33]},
   Text[up[Style["(f)", Bold, FontSize -> 14.5]], {3.2, 15.4}],
-  Text[Row[{fpp, lbar}], {4.4, 10.0}], Text[lbarC, {20.8, 10.0}],
+  Text[Row[{fhat, lbar}], {4.4, 10.0}], Text[lbarC, {20.8, 10.0}],
   Text[up["EOM pole mixing", 12.0], {12.2, 3.3}]
 }, PlotRange -> compRange, ImageSize -> compSz];
 

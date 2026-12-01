@@ -201,6 +201,9 @@ PROVENANCE = [
     (r"\bWeinberg(?:--|–|-)\s*Srednicki\b|\bWeinberg\s+connection\s+matrix\b", "coined author-named notation label ('Weinberg-Srednicki' / 'Weinberg connection matrix'); cite Appendix conventions directly (C107)"),
     (r"(?-i:\\Sigma)\s*(?:\^|_)\s*\{?(?-i:\\mu\\nu|MN|\\rho\\tau|\\rho\\sigma)\b", "forbidden '\\Sigma^{\\mu\\nu}' spin generator; always use S^{\\mu\\nu} := -(i/4)[\\gamma^\\mu, \\gamma^\\nu]_- (C108)"),
     (r"\bwithout\s+(?:invoking|resorting\s+to)\s+(?:a\s+)?1PI\b|opaque\s+point[- ]like\s+blob|(?:``|\"|')tree\s+minus\s+tree(?:''|\"|')", "negative prompt-constraint echo ('without invoking a 1PI...' / 'opaque point-like blob' / 'tree minus tree'); state affirmatively what is used (C113)"),
+    (r"(?-i:\b1PI\b|1\\mathrm\{PI\}|\\mathrm\{1PI\}|\\Gamma\^\{\([12n]\)\}|\\cdot\s*\\Gamma\b)|(?<!\\substack)\{(?-i:\s*\\Gamma\s*,\s*(?:\\Gamma|\[))|\bone[- ]particle[- ]irreducible\b", "1PI / effective-action '\\Gamma' leak ('1PI', '\\cdot\\Gamma', '\\Gamma^{(1)}', '{\\Gamma, ...}'); use separated-point BV correlators and bridgeless ('\\mathrm{irr}') graphs (C129)"),
+    (r"\b(?:quantum\s+)?action[- ]principle\b", "misapplied 'action principle' label for BV Ward identities; use sourced BV master equation / Ward identity language directly (C129)"),
+    (r"\bat\s+zero\s+external\s+antifields\b", "premature 'at zero external antifields' truncation; keep external antifields nonzero until final physical Q_n readout (C129)"),
 ]
 HEDGES = [r"\bwe (?:stress|emphasize|emphasise|remark|caution|warn)\b", r"\bit (?:is|should be) (?:important|worth) (?:to )?(?:note|stress|emphasi[sz]e)",
           r"\bnote that\b", r"\bof course\b", r"\bclearly\b", r"\bobviously\b", r"\btrivially\b", r"\bit should be noted\b",
@@ -428,14 +431,25 @@ def audit(main: pathlib.Path, story: list[dict] | None, math_files: list[str], s
             elif 1 <= len(use_idxs) <= 2 and (use_idxs[-1] - idx) > 70 and head not in {r"\\" + c for c in cand} and head not in {"S", "Q", "s", "d", "R", "C", "K", "x"}:
                 rep.add("N", 1.0, where, f"low-use shorthand '{tok}' ({len(use_idxs)} uses across {use_idxs[-1]-idx} lines) escapes local scope", "scope")
 
-    # 4. Minimal / closest-to-physics notation in Background Cards & preliminaries (C128)
+    # 4. Minimal / closest-to-physics notation in Background Cards & preliminaries (C128) + loop-subscript & operator purity (C129)
+    slavnov_hits: list[str] = []
     for ln in lines:
+        if r"\bibitem" not in ln.text and re.search(r"\bSlavnov", ln.text, re.I):
+            slavnov_hits.append(f"{ln.file}:{ln.no}")
         if any(ln.file.startswith(s) for s in skip_files) or (set(ln.env) & SKIP_ENVS):
             continue
         if re.search(r"\$\((?:C\s*,\s*D|V\s*,\s*\\delta_0|W\s*,\s*d_0)\)\$|\b(?:cochain\s+)?complex\s+\$\((?:C|V|W)\s*,", ln.text):
             rep.add("N", 1.5, f"{ln.file}:{ln.no}",
                     "abstract placeholder notation collides with physical fields (C/D/V/W); use minimal physics-aligned symbols such as (\\mathfrak{F}, s) or (\\mathcal{E}, \\delta_0)",
                     "phys_not")
+        if re.search(r"\bs_4\b|\bS_4\b|\bs_d\b|\\mathcal\{O\}_d\b|\\mathcal\{O\}_\{[^}]*,d\}|\\fhat\{\}_\{?d|\bE_\{\\(?:mathcal\{O\}|fhat|bar|hat|ghc)", ln.text):
+            rep.add("N", 1.5, f"{ln.file}:{ln.no}",
+                    "loop-vs.-dimension subscript collision or redundant DR operator wrapper ('s_4/S_4/s_d', '\\mathcal{O}_d', 'E_{\\mathcal{O}}'); use loop-graded (S, s_0), {S_d, -}_d, and bare \\mathcal{O} directly (C129)",
+                    "dr_not")
+    if len(slavnov_hits) > 1:
+        rep.add("L", 2.0, ", ".join(slavnov_hits[:4]),
+                f"'Slavnov--Taylor' repeated {len(slavnov_hits)} times (> 1 max); state equivalence with {{S_tot, S_tot}} once and use BV master-equation language thereafter (C129)",
+                "slavnov")
 
     # ---------------- M: communication mode
     run_words, run_start = 0, None

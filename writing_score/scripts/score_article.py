@@ -191,6 +191,12 @@ DEFENSIVE_PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\\mathrm\{LIM\}"), "Zimmermann/script shorthand leak ('\\mathrm{LIM}'); write standard '\\lim_{\\eps\\to 0}' directly."),
     (re.compile(r"\bdefined\s+as\s+(?:they\s+are|it\s+is)\b|\bWhy\s+define\b[^?]{0,45}\bthis\s+way\b", re.IGNORECASE), "Premature epistemic presupposition leak ('defined as they are' / 'Why define ... this way?') before defining s_1, ..., s_n; explain how s_1, ..., s_n are defined and what consistency conditions they must satisfy (C106)."),
     (re.compile(r"\b(?:constant\s+)?algebraic\s+(?:retraction|backward\s+contraction|contact\s+propagator)\b", re.IGNORECASE), "Unexplained mathematical adjective 'algebraic' on retraction/contraction; clarify as 'algebraic (local, non-propagating)' (C105)."),
+    (re.compile(r"(?-i:\b1PI\b|1\\mathrm\{PI\}|\\mathrm\{1PI\}|\\Gamma\^\{\([12n]\)\}|\\cdot\s*\\Gamma\b)|(?<!\\substack)\{(?-i:\s*\\Gamma\s*,\s*(?:\\Gamma|\[))|\bone[- ]particle[- ]irreducible\b"), "Leaked 1PI / effective-action '\\Gamma' language ('1PI', '\\cdot\\Gamma', '\\Gamma^{(1)}', '{\\Gamma, ...}'); formulate all Ward identities and loop extractions directly in BV correlation-function / bridgeless ('\\mathrm{irr}') graph language (C129)."),
+    (re.compile(r"\bs_4\b|\bS_4\b|\bs_d\b"), "Dimension-vs.-loop subscript collision ('s_4', 'S_4', 's_d'); reserve integer subscripts n = 0, 1, 2, ... on s_n and S_n strictly for loop order (use s_0 := {S, -} and {S_d, -}_d) (C129)."),
+    (re.compile(r"\\mathcal\{O\}_d\b|\\mathcal\{O\}_\{[^}]*,d\}|\\fhat\{\}_\{?d|\(s_[04]\\mathcal\{O\}\)_d"), "Meaningless dimension subscript 'd' on composite operator ('\\mathcal{O}_d', '\\fhat{}_{d,A}'); once spinor projections are fixed, write '\\mathcal{O}' and '\\fhat{}_A' directly (C129)."),
+    (re.compile(r"\bE_\{\\(?:mathcal\{O\}|fhat|bar|hat|ghc)"), "Ad-hoc subtracted operator-defect symbol ('E_{\\mathcal{O}}'); define \\hat{s}\\mathcal{O} uniformly across all loop orders via {S_tot, [\\mathcal{O}]}_d - (1/\\hbar)(1/2){S_tot, S_tot}_d [\\mathcal{O}] and write {S_d, \\mathcal{O}}_d explicitly (C129)."),
+    (re.compile(r"\b(?:quantum\s+)?action[- ]principle\b", re.IGNORECASE), "Misapplied 'action principle' terminology (which refers specifically to equations of motion) for BV Ward identities; use sourced BV master equation / Ward identity language directly (C129)."),
+    (re.compile(r"\bat\s+zero\s+external\s+antifields\b", re.IGNORECASE), "Premature 'at zero external antifields' truncation in BV Ward theorem; keep all external fields and antifields nonzero throughout and set \\Phi^\\ddagger = \\ghc = 0 solely at the final physical Q_n readout (C129)."),
 ]
 
 # Chronological Forward-Definition Leak specifications:
@@ -922,6 +928,9 @@ def evaluate_24_axes(records: list[LineRec], missing_bg: list[str], preamble_tex
             euc_locs.append(f"{r.file}:{r.lineno}")
     if len(euc_locs) > 3:
         d_c1.append((", ".join(euc_locs[:4]), 1.5, f"Over-repeated 'Euclidean' ({len(euc_locs)} times > 3 max); state default Euclidean signature once upfront (and in Appendix conventions) and omit redundant 'Euclidean' elsewhere."))
+    slavnov_locs = [f"{r.file}:{r.lineno}" for r in records if not r.clean.lstrip().startswith("\\bibitem") and re.search(r"\bSlavnov", r.clean, re.IGNORECASE)]
+    if len(slavnov_locs) > 1:
+        d_c1.append((", ".join(slavnov_locs[:4]), 2.0, f"Over-repeated 'Slavnov--Taylor' ({len(slavnov_locs)} times > 1 max); mention Slavnov--Taylor at most once when noting equivalence with the renormalized BV master equation, and use BV master-equation / Ward-identity language everywhere else (C129)."))
     out.append(mk_axis("C1", 3, "Custom Language & Anti-Pollution Hygiene", 3.0, d_c1))
 
     # C2: Problem-First Ward-Identity Motivation
