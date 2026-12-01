@@ -446,6 +446,10 @@ def audit(main: pathlib.Path, story: list[dict] | None, math_files: list[str], s
             rep.add("N", 1.5, f"{ln.file}:{ln.no}",
                     "loop-vs.-dimension subscript collision or redundant DR operator wrapper ('s_4/S_4/s_d', '\\mathcal{O}_d', 'E_{\\mathcal{O}}'); use loop-graded (S, s_0), {S_d, -}_d, and bare \\mathcal{O} directly (C129)",
                     "dr_not")
+        if ("dr_oneloop" in ln.file or "ch03" in ln.file) and re.search(r"\\mathcal\{[XY]\}", ln.text):
+            rep.add("N", 1.5, f"{ln.file}:{ln.no}",
+                    "generic script placeholder '\\mathcal{X} / \\mathcal{Y}' in DR chapter; evaluate concretely on physical letters (\\ghc^A, \\fhat{}_B, \\bar{\\phi}_I, \\hat{\\psi}_+{}^I) (C130)",
+                    "dr_xy")
     if len(slavnov_hits) > 1:
         rep.add("L", 2.0, ", ".join(slavnov_hits[:4]),
                 f"'Slavnov--Taylor' repeated {len(slavnov_hits)} times (> 1 max); state equivalence with {{S_tot, S_tot}} once and use BV master-equation language thereafter (C129)",

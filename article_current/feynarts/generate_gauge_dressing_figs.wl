@@ -14,6 +14,7 @@ font   = "STIXGeneral";
 ghostc = RGBColor[0.12, 0.12, 0.15];
 cutc   = RGBColor[0.74, 0.13, 0.16];
 opcol  = RGBColor[0.10, 0.14, 0.24];
+xicol  = RGBColor[0.48, 0.14, 0.56];
 
 lab[x_]  := Style[x, FontFamily -> font, FontSlant -> Italic, FontSize -> 14.0];
 labS[x_] := Style[x, FontFamily -> font, FontSlant -> Italic, FontSize -> 11.8];
@@ -108,6 +109,16 @@ opVertex[pos_] := Module[{r = 0.64, d},
   }
 ];
 
+xiStub[vpos_, dir_, len_:2.15, r0_:0.38] := Module[{u = Normalize[dir], p0, p1},
+  p0 = vpos + r0 u;
+  p1 = vpos + (r0 + len) u;
+  {
+    {xicol, AbsoluteDashing[{3.8, 2.5}], AbsoluteThickness[1.35], Line[{p1, p0}]},
+    {xicol, Disk[p1, 0.22]},
+    Text[Style[lab["\[Xi]"], FontSize -> 13.0, FontColor -> xicol], p1 + 0.85 u]
+  }
+];
+
 paintShaped[ins_, rules_] := Module[{fgp, r},
   fgp = Paint[ins, ColumnsXRows -> 1, SheetHeader -> None, Numbering -> None, AutoEdit -> False, DisplayFunction -> Identity];
   fgp = fgp /. rules;
@@ -138,7 +149,7 @@ calO = Style[FromCharacterCode[16^^1D4AA], FontFamily -> font, FontSlant -> Plai
 (* Panel 1: 4-vertex box (bar_lambda, V_mu, bar_phi_K) *)
 picD1 = Graphics[{
   restyle[paintShaped[insBoxLam, boxShapeRules]],
-  opVertex[B0],
+  opVertex[B0], xiStub[B2, {0.55, 0.83}, 2.15, 0.36],
   Text[gamBoxLam, {4.6, 16.0}],
   Text[Subscript[calO, labS["\[Omega]"]], B0 - {1.75, 0}],
   Text[Subscript[labS["I"], rmS["Yuk"]],  B1 + {-0.85, 1.05}],
@@ -174,10 +185,10 @@ picD2 = Graphics[{
 (* Panel 3: 3-vertex quartic-seagull triangle S^(4) *)
 picD3 = Graphics[{
   restyle[paintShaped[insSeag, seagShapeRules]],
-  opVertex[T0],
+  opVertex[T0], xiStub[T1, {0.0, 1.0}, 1.85, 0.36],
   Text[gamSeag, {4.9, 16.0}],
   Text[calO, T0 - {1.48, 0}],
-  Text[Subscript[labS["I"], rmS["Yuk"]], T1 + {-0.85, 1.02}],
+  Text[Subscript[labS["I"], rmS["SUSY"]], T1 + {-1.10, 0.95}],
   Text[Superscript[labS["S"], rmS["(4)"]], T2 + {-0.80, -1.12}],
   Text[lab[lbar], {21.35, 15.75}],
   Text[lab[Vmu],  {21.65, 7.65}],
@@ -190,11 +201,11 @@ picD3 = Graphics[{
 (* Panel 4: 3-vertex nonlinear operator-connection triangle O^(3) *)
 picD4 = Graphics[{
   restyle[paintShaped[insOp3, op3ShapeRules]],
-  opVertex[T0],
+  opVertex[T0], xiStub[T1, {0.0, 1.0}, 1.85, 0.36],
   Text[gamFpp, {4.5, 16.0}],
   Text[Superscript[calO, rmS["(3)"]], T0 - {1.78, 0.0}],
   Text[lab[Vp], {8.05, 15.85}],
-  Text[Subscript[labS["I"], labS["V"]],   T1 + {-0.65, 1.02}],
+  Text[Subscript[labS["I"], labS["V"]],   T1 + {-0.90, 0.95}],
   Text[Subscript[labS["I"], rmS["Yuk"]], T2 + {-0.80, -1.08}],
   Text[lab[phib], {21.35, 15.75}],
   Text[lab[lbar], {21.35, 4.25}],

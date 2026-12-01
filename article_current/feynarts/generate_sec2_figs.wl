@@ -560,85 +560,184 @@ Export[FileNameJoin[{artDir, "fig_sym_susy_ward_12.pdf"}], gridSUSY12];
 Export[FileNameJoin[{here, "preview_sym_susy_ward_12.png"}], gridSUSY12, ImageResolution -> 160, Background -> White];
 
 (* ==========================================================================
-   6. fig_bmhv_composite.pdf: 6 concrete BMHV composite-operator diagrams
-      with explicit Dirac-delta BV antibracket cuts (cutEdge)
+   6. fig_bmhv_composite.pdf: 8-panel pure-(c, fhat) BMHV diagram atlas
+      across g^2, g^3, g^4 with explicit Dirac-delta BV cuts & xi external legs
    ========================================================================== *)
-compRange = {{1.5, 22.8}, {2.6, 16.8}};
-compSz = 345;
-hbarU  = lab[FromCharacterCode[16^^210F], 11.8];
-SdObrc = Row[{up["{", 11.2], Subscript[lab["S", 11.4], lab["d", 9.0]], up[",", 11.0], calO, Subscript[up["}", 11.2], lab["d", 9.0]]}];
+compRange = {{0.8, 23.2}, {2.3, 17.4}};
+compSz = 280;
+hbarU  = lab[FromCharacterCode[16^^210F], 11.4];
+nablaU = up[FromCharacterCode[16^^2207], 11.4];
+SdObrc = Row[{up["{", 10.8], Subscript[lab["S", 11.0], lab["d", 8.8]], up[",", 10.6], calO, Subscript[up["}", 10.8], lab["d", 8.8]]}];
 EcutLbl = Style[SdObrc, FontColor -> cutc];
+VpD    = Subsuperscript[lab["V", 12.4], up["+", 9.2], lab["D", 9.4]];
+VpE    = Subsuperscript[lab["V", 12.4], up["+", 9.2], lab["E", 9.4]];
+cD     = Superscript[cgh, lab["D", 9.6]];
 
-cP1 = Graphics[{
-  cutEdge[O0c, I1c], wavySeg[O0c, I2c, 4, 0.36], fermSeg[I1c, I2c, False],
-  fermSeg[I1c, {19.8, 15.0}, False], wavySeg[I2c, {19.8, 5.0}, 4, 0.36],
-  opVertex[O0c, 0.62, opcol], {Black, Disk[I1c, 0.33], Disk[I2c, 0.33]},
-  Text[up[Style["(a)", Bold, FontSize -> 14.5]], {3.2, 15.4}],
-  Text[Row[{fhat, fhat}], O0c - {2.3, 0}],
-  Text[EcutLbl, {8.8, 13.6}],
-  Text[lbarC, {21.2, 15.1}], Text[fhat, {21.2, 4.9}],
-  Text[Row[{SdObrc, up[" cut on ", 11.6], fhat, fhat}], {12.2, 3.3}]
+(* (a1) Two-gaugino triangle gg-gg on fhat_A fhat_B -> lbar^C V_+^D (1/3 of class) *)
+cA1 = Graphics[{
+  cutEdge[O0c, I1c], wavySeg[O0c, I2c, 4, 0.34], fermSeg[I1c, I2c, False],
+  wavySeg[I1c, {19.6, 15.0}, 4, 0.34], fermSeg[I2c, {19.6, 5.0}, False],
+  opVertex[O0c, 0.60, opcol], xiStub[O0c, {-0.55, 0.84}, 2.35, 0.60],
+  {Black, Disk[I1c, 0.32], Disk[I2c, 0.32]},
+  Text[up[Style["(a1)", Bold, FontSize -> 13.4]], {2.6, 15.8}],
+  Text[Row[{fhat, fhat}], O0c - {2.5, -0.1}],
+  Text[EcutLbl, {9.2, 13.8}],
+  Text[VpD, {21.2, 15.1}], Text[lbarC, {21.2, 4.9}],
+  Text[up["gg-gg  (1/3)", 11.0], {12.2, 3.2}]
 }, PlotRange -> compRange, ImageSize -> compSz];
 
-cP2 = Graphics[{
-  cutEdge[O0c, I1c], fermSeg[O0c, I2c, False], wavySeg[I1c, I2c, 4, 0.36],
-  fermSeg[I1c, {19.8, 15.0}, False], fermSeg[I2c, {19.8, 5.0}, False],
-  opVertex[O0c, 0.62, opcol], {Black, Disk[I1c, 0.33], Disk[I2c, 0.33]},
-  Text[up[Style["(b)", Bold, FontSize -> 14.5]], {3.2, 15.4}],
-  Text[Row[{fhat, lbar}], O0c - {2.2, 0}],
-  Text[EcutLbl, {8.8, 13.6}],
+(* (a2) Three-gluon triangle gg-3g + 3g-gg on fhat_A fhat_B -> lbar^C V_+^D (2/3 of class + EOM) *)
+cA2 = Graphics[{
+  cutEdge[O0c, I1c], wavySeg[O0c, I2c, 4, 0.34], wavySeg[I1c, I2c, 4, 0.34],
+  fermSeg[I1c, {19.6, 15.0}, False], wavySeg[I2c, {19.6, 5.0}, 4, 0.34],
+  opVertex[O0c, 0.60, opcol], xiStub[O0c, {-0.55, 0.84}, 2.35, 0.60],
+  {Black, Disk[I1c, 0.32], Disk[I2c, 0.32]},
+  Text[up[Style["(a2)", Bold, FontSize -> 13.4]], {2.6, 15.8}],
+  Text[Row[{fhat, fhat}], O0c - {2.5, -0.1}],
+  Text[EcutLbl, {9.2, 13.8}],
+  Text[lbarC, {21.2, 15.1}], Text[VpD, {21.2, 4.9}],
+  Text[up["gg-3g  (2/3 + EOM)", 11.0], {12.2, 3.2}]
+}, PlotRange -> compRange, ImageSize -> compSz];
+
+(* (a3) O(xi^1) ghost-gaugino triangle gg-gh on c^A fhat_B -> lbar^C c^D (1/2 of class) *)
+cA3 = Graphics[{
+  cutEdge[O0c, I1c], ghostSeg[O0c, I2c, True], wavySeg[I1c, I2c, 4, 0.34],
+  fermSeg[I1c, {19.6, 15.0}, False], ghostSeg[I2c, {19.6, 5.0}, True],
+  opVertex[O0c, 0.60, opcol], xiStub[O0c, {-0.55, 0.84}, 2.35, 0.60],
+  {Black, Disk[I1c, 0.32], Disk[I2c, 0.32]},
+  Text[up[Style["(a3)", Bold, FontSize -> 13.4]], {2.6, 15.8}],
+  Text[Row[{cA, fhat}], O0c - {2.3, -0.1}],
+  Text[EcutLbl, {9.2, 13.8}],
+  Text[lbarC, {21.2, 15.1}], Text[cD, {21.2, 4.9}],
+  Text[Row[{calO, up["(", 11.0], lab["\[Xi]", 11.0], up[")  gg-gh  (1/2)", 11.0]}], {12.2, 3.2}]
+}, PlotRange -> compRange, ImageSize -> compSz];
+
+(* (a4) O(xi^2) S_{lambda c'} box mix-gg-gg on c^A fhat_B -> lbar^C lbar^E (+1/2 of class; TWO xi legs!) *)
+B0c = {6.0, 10.2}; B1c = {11.3, 14.5}; B2c = {15.4, 10.2}; B3c = {11.3, 5.9};
+cA4 = Graphics[{
+  cutEdge[B0c, B1c], wavySeg[B1c, B2c, 5, 0.33], fermSeg[B2c, B3c, False], ghostSeg[B0c, B3c, True],
+  fermSeg[B1c, {19.6, 15.3}, False], fermSeg[B2c, {20.0, 10.2}, False],
+  opVertex[B0c, 0.60, opcol], xiStub[B0c, {-0.58, 0.82}, 2.25, 0.60],
+  {Black, Disk[B1c, 0.32], Disk[B2c, 0.32]},
+  insDisk[B3c, 0.44, cutc], xiStub[B3c, {0.86, -0.51}, 1.85, 0.44],
+  Text[up[Style["(a4)", Bold, FontSize -> 13.4]], {2.6, 15.8}],
+  Text[Row[{cA, fhat}], B0c - {2.2, -0.1}],
+  Text[EcutLbl, {7.9, 14.0}],
+  Text[Style[Slc, FontColor -> cutc], B3c + {-1.95, -0.55}],
+  Text[lbarC, {21.2, 15.4}], Text[lbarE, {21.4, 10.2}],
+  Text[Row[{calO, up["(", 11.0], Superscript[lab["\[Xi]", 11.0], rmS["2"]], up[")  ", 11.0], Slc, up["  (1/2)", 11.0]}], {12.2, 3.2}]
+}, PlotRange -> compRange, ImageSize -> compSz];
+
+(* (b1) Single-letter hat-gluon bubble Ef_nl + [gg] on fhat_B -> nabla_+ lbar (+ g^3 dressing) *)
+cB1 = Graphics[{
+  wavyArc[{10.6, 10.2}, 3.6, 2.9, 0, Pi, 6, 0.32],
+  cutEdge[{7.0, 10.2}, {10.6, 7.3}], fermSeg[{10.6, 7.3}, {14.2, 10.2}, False],
+  fermSeg[{14.2, 10.2}, {19.4, 10.2}, False],
+  opVertex[{7.0, 10.2}, 0.60, opcol], xiStub[{7.0, 10.2}, {-0.55, 0.84}, 2.35, 0.60],
+  {Black, Disk[{14.2, 10.2}, 0.32]},
+  Text[up[Style["(b1)", Bold, FontSize -> 13.4]], {2.6, 15.8}],
+  Text[fhat, {4.7, 10.1}],
+  Text[Overscript[lab["V", 11.4], up["^", 8.2]], {10.6, 14.3}],
+  Text[lbarC, {21.0, 10.2}],
+  Text[up["hat bubble (1-site EOM)", 10.8], {12.2, 3.2}]
+}, PlotRange -> compRange, ImageSize -> compSz];
+
+(* (b2) Order-g^3 box on c^A fhat_B -> V_+^E lbar^C c^D (dresses nabla_+ lbar) *)
+cB2 = Graphics[{
+  cutEdge[B0c, B1c], fermSeg[B1c, B2c, False], wavySeg[B2c, B3c, 4, 0.32], ghostSeg[B0c, B3c, True],
+  wavySeg[B1c, {19.6, 15.3}, 4, 0.32], fermSeg[B2c, {20.0, 10.2}, False], ghostSeg[B3c, {19.6, 5.1}, True],
+  opVertex[B0c, 0.60, opcol], xiStub[B0c, {-0.58, 0.82}, 2.25, 0.60],
+  {Black, Disk[B1c, 0.32], Disk[B2c, 0.32], Disk[B3c, 0.32]},
+  Text[up[Style["(b2)", Bold, FontSize -> 13.4]], {2.6, 15.8}],
+  Text[Row[{cA, fhat}], B0c - {2.2, -0.1}],
+  Text[VpE, {21.2, 15.4}], Text[lbarC, {21.4, 10.2}], Text[cD, {21.1, 5.0}],
+  Text[Row[{Superscript[lab["g", 11.0], rmS["3"]], up[" box on ", 10.8], cA, fhat}], {12.2, 3.2}]
+}, PlotRange -> compRange, ImageSize -> compSz];
+
+(* (b3) Order-g^3 box & nonlinear triangles on kappa^{AB} fhat_A fhat_B -> V_+ V_+ lbar *)
+cB3 = Graphics[{
+  cutEdge[B0c, B1c], wavySeg[B1c, B2c, 4, 0.32], wavySeg[B2c, B3c, 4, 0.32], wavySeg[B0c, B3c, 4, 0.32],
+  fermSeg[B1c, {19.6, 15.3}, False], wavySeg[B2c, {20.0, 10.2}, 4, 0.32], wavySeg[B3c, {19.6, 5.1}, 4, 0.32],
+  opVertex[B0c, 0.60, opcol], xiStub[B0c, {-0.58, 0.82}, 2.25, 0.60],
+  {Black, Disk[B1c, 0.32], Disk[B2c, 0.32], Disk[B3c, 0.32]},
+  Text[up[Style["(b3)", Bold, FontSize -> 13.4]], {2.6, 15.8}],
+  Text[Row[{fhat, fhat}], B0c - {2.4, -0.1}],
+  Text[lbarE, {21.2, 15.4}], Text[VpD, {21.4, 10.2}], Text[VpE, {21.2, 5.0}],
+  Text[Row[{Superscript[lab["g", 11.0], rmS["3"]], up[" covariantization", 10.8]}], {12.2, 3.2}]
+}, PlotRange -> compRange, ImageSize -> compSz];
+
+(* (b4) Order-g^4 pentagon / nonlinear box on kappa^{AB} fhat_A fhat_B -> V_+^3 lbar (-3/8 closure) *)
+P0c = {5.8, 10.2}; P1c = {10.2, 14.8}; P2c = {15.2, 13.2}; P3c = {15.2, 7.2}; P4c = {10.2, 5.6};
+cB4 = Graphics[{
+  cutEdge[P0c, P1c], wavySeg[P1c, P2c, 3, 0.30], wavySeg[P2c, P3c, 4, 0.30],
+  wavySeg[P3c, P4c, 3, 0.30], wavySeg[P0c, P4c, 3, 0.30],
+  fermSeg[P1c, {19.4, 15.8}, False], wavySeg[P2c, {19.8, 13.2}, 3, 0.30],
+  wavySeg[P3c, {19.8, 7.2}, 3, 0.30], wavySeg[P4c, {19.4, 4.6}, 3, 0.30],
+  opVertex[P0c, 0.60, opcol], xiStub[P0c, {-0.58, 0.82}, 2.25, 0.60],
+  {Black, Disk[P1c, 0.30], Disk[P2c, 0.30], Disk[P3c, 0.30], Disk[P4c, 0.30]},
+  Text[up[Style["(b4)", Bold, FontSize -> 13.4]], {2.6, 15.8}],
+  Text[Row[{fhat, fhat}], P0c - {2.4, -0.1}],
+  Text[lbarE, {21.0, 15.8}], Text[VpD, {21.3, 13.2}], Text[VpE, {21.3, 7.2}], Text[Subscript[lab["V", 12.0], up["+", 9.0]], {21.0, 4.6}],
+  Text[Row[{Superscript[lab["g", 11.0], rmS["4"]], up[" closure (\[Minus]3/8)", 10.8]}], {12.2, 3.2}]
+}, PlotRange -> compRange, ImageSize -> compSz];
+
+gridComp8 = GraphicsGrid[{{cA1, cA2, cA3, cA4}, {cB1, cB2, cB3, cB4}}, Spacings -> {0, 0}, ImageSize -> 1120];
+Export[FileNameJoin[{artDir, "fig_bmhv_composite.pdf"}], gridComp8];
+Export[FileNameJoin[{here, "preview_bmhv_composite.png"}], gridComp8, ImageResolution -> 170, Background -> White];
+
+(* ==========================================================================
+   6b. fig_bmhv_gaugino_equiv.pdf: 4-panel non-abelian gaugino-ghost equivalence
+       s_1(fhat_A lbar_bdot^B) == -1/2 s_1(fhat_A (nabla_{+bdot} c)^B) mod im s_0
+   ========================================================================== *)
+eqP1 = Graphics[{
+  cutEdge[O0c, I1c], fermSeg[O0c, I2c, False], wavySeg[I1c, I2c, 4, 0.34],
+  fermSeg[I1c, {19.6, 15.0}, False], fermSeg[I2c, {19.6, 5.0}, False],
+  opVertex[O0c, 0.60, opcol], xiStub[O0c, {-0.55, 0.84}, 2.35, 0.60],
+  {Black, Disk[I1c, 0.32], Disk[I2c, 0.32]},
+  Text[up[Style["(a)", Bold, FontSize -> 13.6]], {2.6, 15.8}],
+  Text[Row[{fhat, lbar}], O0c - {2.3, -0.1}],
+  Text[EcutLbl, {9.2, 13.8}],
   Text[lbarC, {21.2, 15.1}], Text[lbarE, {21.2, 4.9}],
-  Text[Row[{SdObrc, up[" cut on ", 11.6], fhat, lbar}], {12.2, 3.3}]
+  Text[Row[{SdObrc, up["  gg-gg", 11.0]}], {12.2, 3.2}]
 }, PlotRange -> compRange, ImageSize -> compSz];
 
-cP3 = Graphics[{
+eqP2 = Graphics[{
   fermSeg[O0c, {10.6, 14.0}, False], cutEdge[{10.6, 14.0}, {14.6, 14.0}],
-  wavySeg[O0c, I2c, 4, 0.36], fermSeg[I2c, {14.6, 14.0}, False],
-  fermSeg[{14.6, 14.0}, {19.8, 15.0}, False], fermSeg[I2c, {19.8, 5.0}, False],
-  opVertex[O0c, 0.62, opcol], {Black, Disk[{10.6, 14.0}, 0.31], Disk[{14.6, 14.0}, 0.33], Disk[I2c, 0.33]},
-  Text[up[Style["(c)", Bold, FontSize -> 14.5]], {3.2, 15.4}],
-  Text[Row[{fhat, lbar}], O0c - {2.2, 0}],
-  Text[Style[Subscript[up["\[CapitalDelta]", 12.2], rmS["0"]], FontColor -> cutc], {12.6, 15.7}],
+  wavySeg[O0c, I2c, 4, 0.34], fermSeg[I2c, {14.6, 14.0}, False],
+  fermSeg[{14.6, 14.0}, {19.6, 15.0}, False], fermSeg[I2c, {19.6, 5.0}, False],
+  opVertex[O0c, 0.60, opcol],
+  {Black, Disk[{10.6, 14.0}, 0.30], Disk[{14.6, 14.0}, 0.32], Disk[I2c, 0.32]},
+  xiStub[{10.6, 14.0}, {-0.35, 0.94}, 2.10, 0.30],
+  Text[up[Style["(b)", Bold, FontSize -> 13.6]], {2.6, 15.8}],
+  Text[Row[{fhat, lbar}], O0c - {2.3, -0.1}],
+  Text[Style[Subscript[up["\[CapitalDelta]", 11.8], rmS["0"]], FontColor -> cutc], {13.2, 15.6}],
   Text[lbarC, {21.2, 15.1}], Text[lbarE, {21.2, 4.9}],
-  Text[Row[{up["\[Minus]", 11.8], Subscript[up["\[CapitalDelta]", 11.8], rmS["0"]], up[" ", 11.4], calO, up["/", 11.6], hbarU, up[" QME cut", 11.6]}], {12.2, 3.3}]
+  Text[Row[{up["\[Minus]", 11.2], Subscript[up["\[CapitalDelta]", 11.2], rmS["0"]], up[" ", 11.0], calO, up["/", 11.2], hbarU, up["  QME cut", 11.0]}], {12.2, 3.2}]
 }, PlotRange -> compRange, ImageSize -> compSz];
 
-cP4 = Graphics[{
-  cutEdge[O0c, I1c], ghostSeg[O0c, I2c, True], fermSeg[I2c, I1c, False],
-  fermSeg[I1c, {19.8, 15.0}, False], ghostSeg[I2c, {19.8, 5.0}, True],
-  opVertex[O0c, 0.62, opcol], {Black, Disk[I1c, 0.33], Disk[I2c, 0.33]},
-  Text[up[Style["(d)", Bold, FontSize -> 14.5]], {3.2, 15.4}],
-  Text[Row[{fhat, dpc}], O0c - {2.3, 0}],
-  Text[EcutLbl, {8.8, 13.6}],
-  Text[lbarC, {21.2, 15.1}], Text[cB, {21.2, 4.9}],
-  Text[Row[{calO, up["(", 12.0], lab["\[Xi]", 12.0], up[") cut half", 12.0]}], {12.2, 3.3}]
+eqP3 = Graphics[{
+  wavyArc[{10.4, 10.2}, 3.6, 3.0, 0, Pi, 6, 0.32], fermArc[{10.4, 10.2}, 3.6, 3.0, Pi, 2 Pi],
+  fermSeg[{14.0, 10.2}, {19.2, 10.2}, False],
+  opVertex[{6.8, 10.2}, 0.60, opcol], {Black, Disk[{14.0, 10.2}, 0.32]},
+  Text[up[Style["(c)", Bold, FontSize -> 13.6]], {2.6, 15.8}],
+  Text[Row[{fhat, lbar}], {4.4, 10.2}], Text[lbarC, {20.8, 10.2}],
+  Text[Row[{calO, up["(", 10.8], Superscript[lab["\[Xi]", 10.8], rmS["0"]], up[")  1/\[CurlyEpsilon] EOM bubble", 10.8]}], {12.2, 3.2}]
 }, PlotRange -> compRange, ImageSize -> compSz];
 
-B0c = {6.0, 10.2}; B1c = {11.3, 14.6}; B2c = {15.5, 10.2}; B3c = {11.3, 5.8};
-cP5 = Graphics[{
-  cutEdge[B0c, B1c], wavySeg[B1c, B2c, 5, 0.35], fermSeg[B2c, B3c, False], ghostSeg[B3c, B0c, True],
-  ghostSeg[B1c, {19.8, 15.4}, True], ghostSeg[B2c, {20.2, 10.2}, True],
-  opVertex[B0c, 0.62, opcol], {Black, Disk[B1c, 0.33], Disk[B2c, 0.33]}, insDisk[B3c, 0.46, cutc],
-  Text[up[Style["(e)", Bold, FontSize -> 14.5]], {3.2, 15.4}],
-  Text[Row[{fhat, dpc}], B0c - {2.2, 0}],
-  Text[EcutLbl, {7.7, 14.0}],
-  Text[Style[Slc, FontColor -> cutc], B3c + {-1.5, -0.5}],
-  Text[cA, {21.2, 15.5}], Text[cB, {21.4, 10.2}],
-  Text[Row[{calO, up["(", 12.0], Superscript[lab["\[Xi]", 12.0], rmS["2"]], up[") ", 12.0], Slc, up[" half", 12.0]}], {12.2, 3.3}]
+eqP4 = Graphics[{
+  cutEdge[B0c, B1c], wavySeg[B1c, B2c, 4, 0.32], fermSeg[B2c, B3c, False], fermSeg[B0c, B3c, False],
+  fermSeg[B1c, {19.6, 15.3}, False], wavySeg[B2c, {20.0, 10.2}, 4, 0.32], fermSeg[B3c, {19.6, 5.1}, False],
+  opVertex[B0c, 0.60, opcol], xiStub[B0c, {-0.58, 0.82}, 2.25, 0.60],
+  {Black, Disk[B1c, 0.32], Disk[B2c, 0.32], Disk[B3c, 0.32]},
+  Text[up[Style["(d)", Bold, FontSize -> 13.6]], {2.6, 15.8}],
+  Text[Row[{fhat, lbar}], B0c - {2.3, -0.1}],
+  Text[lbarC, {21.2, 15.4}], Text[VpE, {21.4, 10.2}], Text[lbarE, {21.2, 5.0}],
+  Text[Row[{Superscript[lab["g", 11.0], rmS["3"]], up[" ", 10.8], Subscript[nablaU, up["+", 8.8]], cgh, up[" dressing", 10.8]}], {12.2, 3.2}]
 }, PlotRange -> compRange, ImageSize -> compSz];
 
-cP6 = Graphics[{
-  wavyArc[{10.4, 10.0}, 3.6, 3.1, 0, Pi, 6, 0.32], fermArc[{10.4, 10.0}, 3.6, 3.1, Pi, 2 Pi],
-  fermSeg[{14.0, 10.0}, {19.2, 10.0}, False],
-  opVertex[{6.8, 10.0}, 0.62, opcol], {Black, Disk[{14.0, 10.0}, 0.33]},
-  Text[up[Style["(f)", Bold, FontSize -> 14.5]], {3.2, 15.4}],
-  Text[Row[{fhat, lbar}], {4.4, 10.0}], Text[lbarC, {20.8, 10.0}],
-  Text[up["EOM pole mixing", 12.0], {12.2, 3.3}]
-}, PlotRange -> compRange, ImageSize -> compSz];
-
-gridComp6 = GraphicsGrid[{{cP1, cP2, cP3}, {cP4, cP5, cP6}}, Spacings -> {0, 0}, ImageSize -> 1080];
-Export[FileNameJoin[{artDir, "fig_bmhv_composite.pdf"}], gridComp6];
-Export[FileNameJoin[{here, "preview_bmhv_composite.png"}], gridComp6, ImageResolution -> 170, Background -> White];
+rowGauginoEquiv = GraphicsGrid[{{eqP1, eqP2, eqP3, eqP4}}, Spacings -> {0, 0}, ImageSize -> 1120];
+Export[FileNameJoin[{artDir, "fig_bmhv_gaugino_equiv.pdf"}], rowGauginoEquiv];
+Export[FileNameJoin[{here, "preview_bmhv_gaugino_equiv.png"}], rowGauginoEquiv, ImageResolution -> 170, Background -> White];
 
 (* ==========================================================================
    7. fig_wick_cut.pdf: 6-panel Wick expansion & (Q_BV - hbar Delta_L) intertwining (a)-(f)
@@ -929,9 +1028,10 @@ rgB3 = Graphics[{
   wavySeg[{12.2, 10.0}, {15.6, 10.0}, 3, 0.36],
   wavySeg[{15.6, 10.0}, {19.0, 10.0}, 3, 0.36],
   {Black, Disk[{3.6, 10.0}, 0.28], Disk[{6.4, 10.0}, 0.28], Disk[{12.2, 10.0}, 0.31]},
+  xiStub[{3.6, 10.0}, {-0.38, 0.92}, 2.25, 0.28],
   opVertex[{15.6, 10.0}, 0.52, ctcol],
   tag["(b3)"],
-  Text[Style[Subscript[up["\[CapitalDelta]", 11.8], rmS["0"]], FontColor -> cutc], {5.0, 12.1}],
+  Text[Style[Subscript[up["\[CapitalDelta]", 11.8], rmS["0"]], FontColor -> cutc], {5.3, 12.1}],
   Text[Style[Row[{lab["\[Delta]S", 11.8], Subscript["", rmS["susy"]]}], FontColor -> ctcol], {15.6, 12.2}],
   bot[up["gauge + SUSY (cohomological)", 11.4]]
 }, PlotRange -> regRange, ImageSize -> regSz];

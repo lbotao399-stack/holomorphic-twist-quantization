@@ -819,7 +819,20 @@ def evaluate_24_axes(records: list[LineRec], missing_bg: list[str], preamble_tex
     has_multimethod_check = bool(re.search(r"parametric\s+annihilator|Pfaffian", full_text, re.I) and re.search(r"ForestCubeExpansion|ExactBulkSeries|Markov|Dirichlet\s+contact|3-terminal", full_text, re.I))
     if "bmhv" in missing_bg:
         if not has_bmhv_check:
-            d_b4.append(("Section 2", 2.5, "Missing independent dimensional-regularization (BMHV) reproduction check."))
+            d_b4.append(("Section 3", 2.5, "Missing independent dimensional-regularization (BMHV) reproduction check."))
+        else:
+            if r"S_{1,\mathrm{sing}}^{\mathrm{CT}}" not in full_text or r"(s_0\mathcal{O})_{1,\mathrm{sing}}^{\mathrm{CT}}" not in full_text:
+                d_b4.append(("Section 3", 1.0, "Missing explicit singular-counterterm cancellation proof ({S_{1,sing}^CT, O}_d + {S_d, O_{1,sing}^CT}_d - (s_0 O)_{1,sing}^CT = 0) in DR (C130)."))
+            if r"\nabla_{+\dot{b}}\ghc" not in full_text or r"subsec:bmhv-gaugino-equiv" not in full_text:
+                d_b4.append(("Section 3", 1.0, "Missing dedicated non-abelian cohomology equivalence subsection (\\bar{\\lambda}_{\\dot{b}}{}^B \\equiv -\\frac{1}{2}(\\nabla_{+\\dot{b}}\\ghc)^B) in DR (C130)."))
+            if r"\mathcal{U}_{\mathrm{pt}}(x," not in full_text or r"\mathcal{B}_{\mathrm{glue}}^{(1)}" not in full_text:
+                d_b4.append(("Section 3", 1.0, "Missing full-g covariantization (g^2+g^3+g^4 glueball + parallel-transport Wilson lines \\mathcal{U}_{\\mathrm{pt}}(x,y)) in DR (C130)."))
+            if r"subsec:bmhv-nonbps" not in full_text or r"s_1(s_0\mathcal{W})" not in full_text:
+                d_b4.append(("Section 3", 1.0, "Missing DR subsection proving single-letter vanishing and automatic s_0-exactness on antiholomorphic \\nabla_{-\\dot{a}} and non-BPS letters (C130)."))
+            for r in records:
+                if "dr_oneloop" in r.file and re.search(r"\\mathcal\{[XY]\}\s*\(\s*x'", r.clean):
+                    d_b4.append((f"{r.file}:{r.lineno}", 1.0, "Generic script placeholder '\\mathcal{X}(x') / \\mathcal{Y}(x'')' in DR chapter; write concrete physical letters (\\ghc^A, \\fhat{}_B, \\bar{\\phi}_I, \\hat{\\psi}_+{}^I) directly (C130)."))
+                    break
     elif not (has_bmhv_check or has_multimethod_check):
         d_b4.append(("Body", 2.5, "Missing independent multi-regulator or multi-method Feynman-integral cross-check."))
     out.append(mk_axis("B4", 2, "Independent Multi-Regulator Cross-Check", 4.0, d_b4))
