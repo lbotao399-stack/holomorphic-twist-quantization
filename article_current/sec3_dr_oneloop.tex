@@ -10,17 +10,19 @@ Subsection~\ref{subsec:working-def} states the source-coupled definition of $s_n
 
 Section~\ref{sec:ward-bv-primer} introduced loop corrections to symmetry operators through separated-point Ward identities. Before evaluating graphs in BMHV, we state the general source-coupled definition used in every regularization, classify what finite counterterms change the physics versus merely changing field or operator coordinates, and identify the invariant cohomology pages compared in later sections.
 
-\subsubsection{Source coupling, two kinds of counterterms, and the renormalized master equation}
-To define the quantum variation of a local operator $\mathcal{O}$, couple it to a position-dependent source $J(x)$ of opposite ghost number ($|J| \equiv |\mathcal{O}|\bmod 2$) and renormalize the sourced theory. Two distinct families of local counterterms enter: action counterterms $S_n^{\mathrm{CT}}$, which render elementary-field correlators finite, and composite-operator counterterms $\mathcal{O}_n^{\mathrm{CT}}$, which cancel the additional short-distance divergences arising when fields approach the composite vertex $x$. To first order in $J$, the bare sourced action under $\ee^{-S_J/\hbar}$ reads
+\subsubsection{Source-basis coupling, two kinds of counterterms, and the renormalized master equation}
+To define the quantum renormalization and variation of all composite operators simultaneously, choose a formal basis $\{\mathcal{O}_I(x)\}$ of local operators, couple them to an infinite family of position-dependent sources (currents) $\{J^I(x)\}$ of opposite ghost number ($\mathrm{gh}(J^I) = -\mathrm{gh}(\mathcal{O}_I)$, $|J^I| \equiv |\mathcal{O}_I|\bmod 2$), and renormalize the sourced theory to first order in $J$. Two distinct families of local counterterms enter: action counterterms $S_n^{\mathrm{CT}}$, which render elementary-field correlators finite, and composite-operator counterterms $\mathcal{O}_{I,n}^{\mathrm{CT}}$ (expanding in finitely many basis operators at each engineering dimension), which cancel the additional short-distance divergences arising when fields approach $x$. Under $\ee^{-S_J/\hbar}$, the bare sourced action reads
 \begin{equation}\label{eq:working-source}
-S_J := S + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n S_n^{\mathrm{CT}} + \int_{\RR^4}\dd^4x\,J(x)\,[\mathcal{O}](x),\qquad
-[\mathcal{O}](x) := \mathcal{O}(x) + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n\mathcal{O}_n^{\mathrm{CT}}(x),
+\begin{gathered}
+S_J := S + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n S_n^{\mathrm{CT}} + \sum_{\substack{I\\\mathrm{local\ basis}}}\int_{\RR^4}\dd^4x\,J^I(x)\,[\mathcal{O}_I](x) + \mathcal{O}(J^2),\\[3pt]
+[\mathcal{O}_I](x) := \mathcal{O}_I(x) + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n\mathcal{O}_{I,n}^{\mathrm{CT}}(x).
+\end{gathered}
 \end{equation}
-as illustrated at one loop in Figure~\ref{fig:working-source}.
+Because $\{\mathcal{O}_I\}$ spans the local operator space, specifying the action counterterms $\{S_n^{\mathrm{CT}}\}$ and basis counterterms $\{\mathcal{O}_{I,n}^{\mathrm{CT}}\}$ formally defines the $\C[[\hbar]]$-linear renormalization map $\mathcal{O} \mapsto [\mathcal{O}]$ across all local operators at once (illustrated at one loop in Figure~\ref{fig:working-source}).
 
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[scale=0.92,
+\begin{tikzpicture}[scale=0.90,
   op/.style={circle, draw=black!85, line width=0.65pt, inner sep=2.1pt, path picture={\draw[line width=0.55pt] (path picture bounding box.south west) -- (path picture bounding box.north east) (path picture bounding box.north west) -- (path picture bounding box.south east);}},
   ct/.style={circle, draw=RoyalBlue!85!black, fill=RoyalBlue!10, line width=0.65pt, inner sep=1.9pt, path picture={\draw[RoyalBlue!85!black, line width=0.55pt] (path picture bounding box.south west) -- (path picture bounding box.north east) (path picture bounding box.north west) -- (path picture bounding box.south east);}},
   vx/.style={circle, fill=black, inner sep=1.15pt},
@@ -29,40 +31,53 @@ as illustrated at one loop in Figure~\ref{fig:working-source}.
   tag/.style={font=\scriptsize\bfseries}
 ]
   \begin{scope}[shift={(0,0)}]
-    \node[tag] at (-0.55, 0.95) {(a)};
-    \node[op, label=below:{\scriptsize$\mathcal{O}$}] (O) at (0,0) {};
-    \node[vx] (u) at (1.15, 0.58) {};
-    \node[vx] (d) at (1.15, -0.58) {};
+    \node[tag] at (-0.52, 0.98) {(a)};
+    \node[op, label=below:{\scriptsize$\mathcal{O}_I$}] (O) at (0,0) {};
+    \node[vx] (u) at (1.10, 0.56) {};
+    \node[vx] (d) at (1.10, -0.56) {};
     \draw[pr] (O) -- (u) -- (d) -- (O);
-    \draw[pr] (u) -- (1.95, 0.85) node[right, lab] {$\Phi_1$};
-    \draw[pr] (d) -- (1.95, -0.85) node[right, lab] {$\Phi_2$};
+    \draw[pr] (u) -- (1.85, 0.84) node[right, lab] {$\Phi_1$};
+    \draw[pr] (d) -- (1.85, -0.84) node[right, lab] {$\Phi_2$};
   \end{scope}
-  \begin{scope}[shift={(3.95,0)}]
-    \node[tag] at (-0.55, 0.95) {(b)};
-    \node[op, label=below:{\scriptsize$\hbar\mathcal{O}_1^{\mathrm{CT}}$}] (Oc) at (0,0) {};
-    \draw[pr] (Oc) -- (1.55, 0.72) node[right, lab] {$\Phi_1$};
-    \draw[pr] (Oc) -- (1.55, -0.72) node[right, lab] {$\Phi_2$};
+  \begin{scope}[shift={(3.55,0)}]
+    \node[tag] at (-0.52, 0.98) {(b)};
+    \node[op, label=below:{\scriptsize$\hbar\mathcal{O}_{I,1}^{\mathrm{CT}}$}] (Oc) at (0,0) {};
+    \draw[pr] (Oc) -- (1.50, 0.72) node[right, lab] {$\Phi_1$};
+    \draw[pr] (Oc) -- (1.50, -0.72) node[right, lab] {$\Phi_2$};
   \end{scope}
-  \begin{scope}[shift={(7.55,0)}]
-    \node[tag] at (-0.55, 0.95) {(c)};
-    \node[op, label=below:{\scriptsize$\mathcal{O}$}] (O3) at (0,0) {};
-    \node[ct, label=above:{\scriptsize$-S_1^{\mathrm{CT}}$}] (Sc) at (0.88, 0.44) {};
-    \draw[pr] (O3) -- (Sc) -- (1.75, 0.85) node[right, lab] {$\Phi_1$};
-    \draw[pr] (O3) -- (1.75, -0.85) node[right, lab] {$\Phi_2$};
+  \begin{scope}[shift={(6.85,0)}]
+    \node[tag] at (-0.52, 0.98) {(c)};
+    \node[op, label=below:{\scriptsize$\mathcal{O}_I$}] (O3) at (0,0) {};
+    \node[ct, label=above:{\scriptsize$-S_1^{\mathrm{CT}}$}] (Sc) at (0.86, 0.42) {};
+    \draw[pr] (O3) -- (Sc) -- (1.72, 0.84) node[right, lab] {$\Phi_1$};
+    \draw[pr] (O3) -- (1.72, -0.84) node[right, lab] {$\Phi_2$};
+  \end{scope}
+  \begin{scope}[shift={(10.35,0)}]
+    \node[tag] at (-0.52, 0.98) {(d)};
+    \node[op, label=below:{\scriptsize$\mathcal{O}_I$}] (O4) at (0,0) {};
+    \node[vx] (b1) at (0.58, 0.28) {};
+    \node[vx] (b2) at (1.26, 0.62) {};
+    \draw[pr] (O4) -- (b1);
+    \draw[pr] (b1) to[bend left=55] (b2);
+    \draw[pr] (b1) to[bend right=55] (b2);
+    \draw[pr] (b2) -- (1.85, 0.91) node[right, lab] {$\Phi_1$};
+    \draw[pr] (O4) -- (1.85, -0.84) node[right, lab] {$\Phi_2$};
   \end{scope}
 \end{tikzpicture}
-\caption{One-loop contributions to $\langle[\mathcal{O}](x)\,\Phi_1\Phi_2\rangle$ from the sourced action~\eqref{eq:working-source} ($\otimes$: composite vertex at $x$; blue $\otimes$: action counterterm): (a) bare loop graph of $\mathcal{O}$; (b) local composite counterterm $\hbar\mathcal{O}_1^{\mathrm{CT}}$; and (c) action counterterm $-S_1^{\mathrm{CT}}$ on a leg propagator, whose finite parts encode the freedom~\eqref{eq:working-freedom}.}
+\caption{One-loop contributions to $\langle[\mathcal{O}_I](x)\,\Phi_1\Phi_2\rangle$ from the sourced action~\eqref{eq:working-source} ($\otimes$: composite vertex at $x$; blue $\otimes$: action counterterm): (a)--(b) bare composite-vertex loop graph and subtracting composite counterterm $\hbar\mathcal{O}_{I,1}^{\mathrm{CT}}$; and (c)--(d) action counterterm $-S_1^{\mathrm{CT}}$ on an external leg propagator paired against the bare one-loop self-energy bubble on that leg from $\mathcal{O}_I$ to $\Phi_1$ (whose UV poles cancel between~(c) and~(d), while finite parts encode~\eqref{eq:working-freedom}).}
 \label{fig:working-source}
 \end{figure}
 
-Imposing the renormalized master equation on $S_J$ at order $J^0$ enforces the bulk Slavnov--Taylor identity and determines $S_n^{\mathrm{CT}}$ up to finite closed counterterms. At order $J^1$, for elementary fields $\Phi_i(x_i)$ outside $\Supp(J)$, the master-equation insertion localizes on $\Supp(J)$ to define $\hat{s}\mathcal{O}$:
+Imposing the renormalized master equation on $S_J$ at order $J^0$ enforces the bulk Slavnov--Taylor identity and determines $S_n^{\mathrm{CT}}$ up to finite closed counterterms. At order $J^1$, for elementary fields $\Phi_i(x_i)$ outside $\Supp(J)$, the master-equation insertion localizes on $\Supp(J)$ and expands in the renormalized operator basis $\{[\mathcal{O}_K]\}$ of~\eqref{eq:working-source} to define $\hat{s}$ on every local operator:
 \begin{equation}\label{eq:working-source-qme}
-\lim_{\eps\to 0}\Big\langle\Phi_1(x_1)\cdots\Phi_m(x_m)\Big(\tfrac{1}{2}\{S_J, S_J\}_\eps - \hbar\Delta_\eps S_J\Big)\Big\rangle_J
-= \int_{\RR^4}\dd^4x\,\Big\langle\Phi_1(x_1)\cdots\Phi_m(x_m)\,J(x)\,[\hat{s}\mathcal{O}](x)\Big\rangle + \mathcal{O}(J^2).
+\begin{aligned}
+&\lim_{\eps\to 0}\Big\langle\Phi_1(x_1)\cdots\Phi_m(x_m)\Big(\tfrac{1}{2}\{S_J, S_J\}_\eps - \hbar\Delta_\eps S_J\Big)\Big\rangle_J\\
+&\qquad = \sum_{\substack{I\\\mathrm{local\ basis}}}\int_{\RR^4}\dd^4x\,\Big\langle\Phi_1(x_1)\cdots\Phi_m(x_m)\,J^I(x)\,[\hat{s}\mathcal{O}_I](x)\Big\rangle + \mathcal{O}(J^2).
+\end{aligned}
 \end{equation}
 
 \begin{definition}[Quantum BV differential $\hat{s}$ and quantum supercharge $Q_\hbar$]\label{def:working-shat}
-Fix a regularization and all counterterms in~\eqref{eq:working-source} preserving the bulk master equation at order $J^0$. The \emph{quantum BV differential} $\hat{s} = s_0 + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n s_n$ ($s_0 := s$, $\hat{s}^2 = 0$) is the local operator map defined by~\eqref{eq:working-source-qme}. Writing $\hat{s}|_{\xi^k}$ for the part of order $k$ in the supersymmetry ghost $\xi$, the \emph{quantum supercharge} $Q_\hbar = Q_0 + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n Q_n$ is the action induced by $\hat{s}|_{\xi^1}$ on the ghost-number-zero cohomology of the quantum BRST differential $\hat{s}|_{\xi^0}$ (gauge-invariant local operators modulo equations of motion).
+Fix a regularization and all counterterms in~\eqref{eq:working-source} preserving the bulk master equation at order $J^0$. The \emph{quantum BV differential} $\hat{s} = s_0 + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n s_n$ (with $s_0 := s$ and $\hat{s}^2 = 0$) is the linear local operator map defined across the local operator basis by~\eqref{eq:working-source-qme}. Writing $\hat{s}|_{\xi^k}$ for the homogeneous piece of degree $k$ in the supersymmetry ghost, the \emph{quantum supercharge} $Q_\hbar = Q_0 + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n Q_n$ is the action induced by $\hat{s}|_{\xi^1}$ on the ghost-number-zero cohomology of the quantum BRST differential $\hat{s}|_{\xi^0}$ (gauge-invariant local operators modulo equations of motion).
 \end{definition}
 
 \subsubsection{Physical coupling shifts vs.\ coordinate redefinitions and the ambiguity of \texorpdfstring{$s_n$}{s\_n}}
@@ -73,23 +88,35 @@ Ultraviolet finiteness and the Slavnov--Taylor identity leave finite local shift
 &\text{operator:} && [\mathcal{O}] \;\longmapsto\; \Big[\mathcal{O} + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n\,\mathcal{O}_n\Big],
 \end{aligned}
 \end{equation}
-where $\mathcal{O} \mapsto \mathcal{O}_n$ is a finite local operator shift with the quantum numbers of $\mathcal{O}$ (writing $(A)_n$ when applied to a general operator $A$). Crucially, the closed action shift $\delta S_n$ splits into two physically distinct pieces, already illustrated by the six-parameter BMHV family~\eqref{eq:bmhv-full-finite-ct}:
+where $\mathcal{O} \mapsto \mathcal{O}_n$ is a finite $\C$-linear local operator map preserving the quantum numbers of $\mathcal{O}$ (writing $(A)_n$ when evaluated on an operator $A$). Crucially, the closed action shift $\delta S_n$ splits into two physically distinct pieces, already illustrated by the BMHV family~\eqref{eq:bmhv-full-finite-ct}:
 \begin{itemize}[leftmargin=*]
-  \item \textbf{Exact field and antifield redefinitions ($\delta S_n = \{S, F_n\} = s_0 F_n$):} Pure coordinate reparametrizations of the fields and antifields (such as $(z_V, z_\lambda, z_D, z_{\ghc}, z_{D^\ddagger\lambda^\ddagger})$ in~\eqref{eq:bmhv-full-finite-ct}), which leave physical observables and cohomology classes unchanged.
+  \item \textbf{Exact field and antifield redefinitions ($\delta S_n = \{S, F_n\} = s_0 F_n$):} Pure coordinate reparametrizations of the fields and antifields (such as $(z_V, z_\lambda, z_D, z_{\ghc}, z_{D^\ddagger\lambda^\ddagger}, z_{\mathrm{gf}})$ in~\eqref{eq:bmhv-full-finite-ct}), which leave physical observables and cohomology classes unchanged.
   \item \textbf{Non-exact coupling shifts ($[\delta S_n] \neq 0 \in H^0(\mathscr{O}_{\mathrm{loc}}, s_0)$):} Genuine \emph{physical changes of the couplings}---such as shifting the gauge coupling $g \mapsto (1 + \hbar z_g)g$ via $z_g\,g\,\partial_g S_4$ in~\eqref{eq:bmhv-full-finite-ct} or shifting the superpotentials $W, \overline{W}$---which move the theory to a physically different coupling point unless absorbed into coupling normalization conditions.
 \end{itemize}
-At fixed physical action ($\delta S_n = 0$), matching $\hat{s}_{\mathrm{eff}}[\mathcal{O}]' = [\hat{s}'\mathcal{O}]'$ under $[\mathcal{O}]' = [\mathcal{O} + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n\mathcal{O}_n]$ determines how finite operator counterterms shift $s_n$:
+
+\begin{remark}[Coupling antifields $g^\ddagger$ as configuration-space vector fields and RG cancellation of the scale defect]\label{rem:coupling-antifield-rg}
+If one promotes a physical coupling such as $g$ to a coordinate on the extended configuration-and-coupling space paired with a constant Grassmann-odd antifield $g^\ddagger$ ($\mathrm{gh}(g^\ddagger) = -1$, $\{g^\ddagger, g\}_{\mathrm{ext}} = 1$), antifields act geometrically as vector fields on configuration space ($g^\ddagger \leftrightarrow \frac{\partial}{\partial g}$ via $\{g^\ddagger, F(g)\}_{\mathrm{ext}} = \frac{\partial F}{\partial g}$). For scale invariance (Subsection~\ref{subsec:scale-anomaly-showcase}), adding $+\vartheta\,\beta(g)\,g^\ddagger$ ($\beta(g) = \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n\beta_n(g)$) directly to the extended BV action yields
+\[
+\big\{S,\, \vartheta\,\beta(g)\,g^\ddagger\big\}_{\mathrm{ext}} = +\vartheta\,\beta(g)\,\frac{\partial S}{\partial g},\qquad
+\big\{S_{\mathrm{ext}}(\vartheta),\, g\big\}_{\mathrm{ext}} = +\vartheta\,\beta(g),
+\]
+canceling the bulk scale-invariance QME defect $-\vartheta\,\beta(g)\,\frac{\partial S}{\partial g}$ identically and expressing the Callan--Symanzik renormalization-group flow along $\beta(g)\frac{\partial}{\partial g}$ as the extended master equation $\{S_{\mathrm{ext}}(\vartheta), S_{\mathrm{ext}}(\vartheta)\}_{\mathrm{ext}} = 0$.
+\end{remark}
+
+At fixed bulk action ($\delta S_n = 0$), passing to a second finite composite-counterterm prescription defines new renormalized operators $[\mathcal{O}]' = \big[\mathcal{O} + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n\mathcal{O}_n\big]$ through the linear renormalization map $[\,\cdot\,]$ of~\eqref{eq:working-source}. Inserting $[\mathcal{O}]'$ into the defining Ward identity~\eqref{eq:working-source-qme} evaluates its quantum variation inside correlation functions in two equivalent ways: in the primed prescription it equals $[\hat{s}'\mathcal{O}]' = \big[\hat{s}'\mathcal{O} + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n(\hat{s}'\mathcal{O})_n\big]$, whereas by linearity of $[\,\cdot\,]$ in the original prescription the same insertion equals $\big[\hat{s}\big(\mathcal{O} + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n\mathcal{O}_n\big)\big]$. Equating the two operator series shows that finite operator redefinitions conjugate $\hat{s}$:
 \begin{equation}\label{eq:working-ambiguity}
-\begin{aligned}
-s_1'\mathcal{O} &= s_1\mathcal{O} + s_0\mathcal{O}_1 - (s_0\mathcal{O})_1,\\
-s_2'\mathcal{O} &= s_2\mathcal{O} + s_0\mathcal{O}_2 - (s_0\mathcal{O})_2 + s_1\mathcal{O}_1 - (s_1'\mathcal{O})_1,
-\end{aligned}
+\begin{gathered}
+\hat{s}'\mathcal{O} + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n\big(\hat{s}'\mathcal{O}\big)_n
+= \hat{s}\!\Big(\mathcal{O} + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n\mathcal{O}_n\Big),\\[3pt]
+s_1'\mathcal{O} = s_1\mathcal{O} + s_0\mathcal{O}_1 - (s_0\mathcal{O})_1,\qquad
+s_2'\mathcal{O} = s_2\mathcal{O} + s_0\mathcal{O}_2 - (s_0\mathcal{O})_2 + s_1\mathcal{O}_1 - (s_1'\mathcal{O})_1.
+\end{gathered}
 \end{equation}
-while if two prescriptions first differ at loop order $\hbar^n$ ($\delta S_{<n} = 0$, $\mathcal{O}_{<n} = 0$), then (Lemma~\ref{lem:first-order-variation})
+More generally, when two prescriptions first differ at loop order $\hbar^n$ ($\delta S_{<n} = 0$, $\mathcal{O}_{<n} = 0$), Lemma~\ref{lem:first-order-variation} (Section~\ref{sec:supercharge}) gives
 \begin{equation}\label{eq:working-action-ambiguity}
 \big(\hat{s}' - \hat{s}\big)\mathcal{O} = \hbar^n\Big(\{\delta S_n,\, \mathcal{O}\} + s_0\mathcal{O}_n - (s_0\mathcal{O})_n\Big) + \mathcal{O}(\hbar^{n+1}),
 \end{equation}
-where $\{\delta S_n, \mathcal{O}\} = s_0\{F_n, \mathcal{O}\} - \{F_n, s_0\mathcal{O}\}$ is a pure $s_0$-coboundary on closed operators whenever $\delta S_n = \{S, F_n\}$ is a field redefinition, whereas a non-exact coupling shift genuinely deforms $s_n$ along the shifted coupling. Even at fixed couplings, raw higher-loop coefficients $s_n$ move under finite operator normalizations: on $s_0\mathcal{O} = s_0 Y = 0$ with $\hat{s}\mathcal{O} = \hbar Y$, setting $\mathcal{O}_1 = c\,\mathcal{O}$ and $(Y)_1 = 0$ keeps $s_1'\mathcal{O} = Y$ fixed while generating $s_2'\mathcal{O} = s_1\mathcal{O}_1 - (s_1\mathcal{O})_1 = c\,Y \neq 0$.
+where $\{\delta S_n, \mathcal{O}\} = s_0\{F_n, \mathcal{O}\} - \{F_n, s_0\mathcal{O}\}$ is a pure $s_0$-coboundary on $s_0$-closed operators whenever $\delta S_n = \{S, F_n\}$ is a field redefinition, whereas a non-exact coupling shift genuinely deforms $s_n$ along the shifted coupling.
 
 \subsubsection{The invariant content: BPS spectral-sequence pages}
 Because $s_0\mathcal{O}_n - (s_0\mathcal{O})_n$ maps $s_0$-closed operators to $s_0$-exact ones, the coordinate redefinition freedom~\eqref{eq:working-ambiguity} disappears on the spectral-sequence pages of the $\hbar$-filtration on the local operator algebra $\mathcal{F}$.
