@@ -122,14 +122,14 @@ where $\{\delta S_n, \mathcal{O}\} = s_0\{F_n, \mathcal{O}\} - \{F_n, s_0\mathca
 Because $s_0\mathcal{O}_n - (s_0\mathcal{O})_n$ maps $s_0$-closed operators to $s_0$-exact ones, the coordinate redefinition freedom~\eqref{eq:working-ambiguity} disappears on the spectral-sequence pages of the $\hbar$-filtration on the local operator algebra $\mathcal{F}$.
 
 \begin{summaryblock}{Background Card: Spectral Sequence of a Complete Filtered Complex}
-Let $(C, D)$ be a cochain complex with a complete decreasing filtration $C = F^0 C \supset F^1 C \supset F^2 C \supset \cdots$ preserved by $D$ ($D F^p C \subset F^p C$). Its spectral sequence~\cite[\S5.4]{Weibel} consists of pages $(E_r, d_r)_{r\ge 0}$ where $d_r$ raises filtration degree by $+r$:
+Let $(\mathfrak{F}, s)$ be a cochain complex with a complete decreasing filtration $\mathfrak{F} = F^0\mathfrak{F} \supset F^1\mathfrak{F} \supset F^2\mathfrak{F} \supset \cdots$ preserved by $s$ ($s\,F^p\mathfrak{F} \subset F^p\mathfrak{F}$). Its spectral sequence~\cite[\S5.4]{Weibel} consists of pages $(E_r, d_r)_{r\ge 0}$ where $d_r$ raises filtration degree by $+r$:
 \begin{equation}\label{eq:ss-pages}
-E_0 := \bigoplus_{\substack{p\ge 0\\\mathrm{filtration}}} F^p C / F^{p+1} C,\qquad E_{r+1} \cong H^\bullet(E_r, d_r)\quad(r \ge 0).
+E_0 := \bigoplus_{\substack{p\ge 0\\\mathrm{filtration}}} F^p\mathfrak{F} / F^{p+1}\mathfrak{F},\qquad E_{r+1} \cong H^\bullet(E_r, d_r)\quad(r \ge 0).
 \end{equation}
-Any filtration-preserving cochain map $T : C \to C'$ whose graded leading map $E_0(T)$ is a quasi-isomorphism induces isomorphisms $(E_r(C), d_r) \xrightarrow{\cong} (E_r(C'), d'_r)$ on every page $r \ge 1$.
+Any filtration-preserving cochain map $T : \mathfrak{F} \to \mathfrak{F}'$ whose graded leading map $E_0(T)$ is a quasi-isomorphism induces isomorphisms $(E_r(\mathfrak{F}), d_r) \xrightarrow{\cong} (E_r(\mathfrak{F}'), d'_r)$ on every page $r \ge 1$.
 \end{summaryblock}
 
-Specializing $(C, D) = (\mathcal{F}[[\hbar]], \hat{s})$ with $F^p C = \hbar^p\mathcal{F}[[\hbar]]$ defines the invariant BPS pages.
+Specializing $(\mathfrak{F}, s) = (\mathcal{F}[[\hbar]], \hat{s})$ with $F^p\mathfrak{F} = \hbar^p\mathcal{F}[[\hbar]]$ defines the invariant BPS pages.
 
 \begin{definition}[BPS pages $(\BPS_r, d_r)$]\label{def:bps-pages}
 Set $\BPS_1 := H^\bullet(\mathcal{F}, s_0)$. For $r \ge 1$, call $\mathcal{O} \in \mathcal{F}$ an \emph{$r$-cycle} if $\hat{s}(\mathcal{O} + \hbar\mathcal{O}_1 + \cdots + \hbar^{r-1}\mathcal{O}_{r-1}) \in \hbar^r\mathcal{F}[[\hbar]]$ for some $\mathcal{O}_1,\dots,\mathcal{O}_{r-1} \in \mathcal{F}$, and call $\mathcal{B} \in \mathcal{F}$ an \emph{$r$-boundary} if $\hat{s}\mathcal{W} \in \hbar^k\mathcal{B} + \hbar^{k+1}\mathcal{F}[[\hbar]]$ for some $\mathcal{W} \in \mathcal{F}[[\hbar]]$ and $0 \le k \le r-1$. The \emph{$r$-th BPS page} and its differential are
@@ -144,7 +144,18 @@ Under any finite operator counterterm shift $[\mathcal{O}] \mapsto [\mathcal{O} 
 
 \subsection{Composite-operator action principle and pure \texorpdfstring{$\mathcal{N}=1$}{N=1} SYM in BMHV}\label{subsec:bmhv-pure-sym}
 
-We start from the four-dimensional pure $\mathcal{N}=1$ SYM BMHV action $S_d$~\eqref{eq:bmhv-full-action} after $\delta S_{\mathrm{recover\ susy}}$~\eqref{eq:bmhv-s-recover} restores all elementary Slavnov--Taylor identities. Working on any compact Lie algebra $\fg$ with invariant bilinear form $\kappa_{AB}$ and structure constants $C_{ABC} := \kappa_{AE}C^E{}_{BC}$ ($C_{ACE}\kappa^{CF}\kappa^{EG}C_{BFG} = C_2(\fg)\kappa_{AB}$), the off-shell $s_4$-covariant $\frac{1}{16}$-BPS letters of pure SYM are the ghost $\ghc^A$ and the antifield-completed self-dual curvature
+In four dimensions on any compact Lie algebra $\fg$ (with invariant bilinear form $\kappa_{AB}$ and structure constants $C_{ABC} := \kappa_{AE}C^E{}_{BC}$, $C_{ACE}\kappa^{CF}\kappa^{EG}C_{BFG} = C_2(\fg)\kappa_{AB}$), our goal in pure $\mathcal{N}=1$ super Yang--Mills theory is to evaluate the quantum supercharge $Q_\hbar$ on classical $\frac{1}{16}$-BPS (semi-chiral) local operators---gauge-invariant composite words annihilated by $Q_-$ modulo $Q_-$-exact descendants and classical equations of motion. Acting with $Q_-$ on the four-dimensional vector multiplet $(V_{a\dot{a}}{}^A, \lambda_a{}^A, \bar{\lambda}_{\dot{a}}{}^A, D^A)$ (derived systematically via the classical BV twist in Section~\ref{sec:action-gauges}, Proposition~\ref{prop:classical-canonical-twist}) gives
+\[
+Q_-\lambda_+{}^A = -D^A + \ii f_{+-}{}^A,\qquad
+Q_-\bar{\lambda}_{\dot{a}}{}^A = 0,\qquad
+Q_- f_{++}{}^A = -2\big(\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}}\big)^A,
+\]
+which cleanly separates trivial combinations from the surviving semi-chiral letters:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Contractible pairs and antiholomorphic derivatives:} Antiholomorphic covariant derivatives $\nabla_{-\dot{a}} = \frac{\ii}{2}\{Q_-, \bar{Q}_{\dot{a}}\}$ are $Q_-$-exact on shell, restricting derivatives of BPS operators to holomorphic covariant derivatives $\nabla_{+\dot{a}}$ along $z^{\dot{a}} = x^{+\dot{a}}$; meanwhile $(\lambda_+{}^A, D^A - \ii f_{+-}{}^A)$ forms a contractible doublet removing $\lambda_+{}^A$, $D^A$, and the anti-self-dual curvature components (while $\lambda_-{}^A$ pairs with the gaugino equation of motion).
+  \item \textbf{Surviving physical $\frac{1}{16}$-BPS (semi-chiral) letters:} At ghost number zero, every classical semi-chiral operator of pure $\mathcal{N}=1$ SYM is a gauge-invariant word built from $\nabla_{+\dot{a}}$ acting on the antichiral gaugino $\bar{\lambda}_{\dot{a}}{}^A$ and the self-dual field strength $f_{++}{}^A = -(\sigma^{\mu\nu})_+{}^- f_{\mu\nu}{}^A$ (closed on the classical $\lambda_-$ equation of motion $\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}} = 0$).
+\end{itemize}
+Passing to off-shell $s_4$-cohomology ($s_4 = s_{\mathrm{BRST}} + Q_-$) packages this semi-chiral ring into two off-shell $s_4$-covariant letters, namely the ghost $\ghc^A$ and the antifield-completed self-dual curvature:
 \begin{equation}\label{eq:bmhv-letters}
 \begin{gathered}
 \fhat{}^A := \fpp{}^A + 2\ii\kappa^{AB}\lambda^{\ddagger -}{}_B\qquad\big(\fhat{}_A := \kappa_{AB}\fhat{}^B\big),\\
@@ -152,7 +163,9 @@ s_4\fhat{}^A = -g C^A{}_{BC}\ghc^B\fhat{}^C,\qquad
 s_4 V_{+\dot{a}}{}^A = -(\nabla_{+\dot{a}}\ghc)^A - 2\bar{\lambda}_{\dot{a}}{}^A.
 \end{gathered}
 \end{equation}
-Here $+2\ii\kappa^{AB}\lambda^{\ddagger -}{}_B$ cancels the bare gaugino equation-of-motion variation $Q_-\fpp{}^A = -2(\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}})^A$ off shell, while $s_4 V_{+\dot{a}}{}^A = -(\nabla_{+\dot{a}}\ghc)^A - 2\bar{\lambda}_{\dot{a}}{}^A$ eliminates the antichiral gaugino $\bar{\lambda}_{\dot{a}}{}^A$ as an independent $s_0$-cohomology generator in favour of $-\frac{1}{2}\partial_{+\dot{a}}\ghc^A$ (Proposition~\ref{prop:spinor-soldering}(2)).
+Here $+2\ii\kappa^{AB}\lambda^{\ddagger -}{}_B$ cancels the bare gaugino equation-of-motion variation $Q_-\fpp{}^A = -2(\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}})^A$ off shell, while $s_4 V_{+\dot{a}}{}^A = -(\nabla_{+\dot{a}}\ghc)^A - 2\bar{\lambda}_{\dot{a}}{}^A$ eliminates the antichiral gaugino $\bar{\lambda}_{\dot{a}}{}^A$ as an independent $s_0$-cohomology generator in favour of $-\frac{1}{2}\partial_{+\dot{a}}\ghc^A$ (Appendix~\ref{app:conventions}, Proposition~\ref{prop:spinor-soldering}(2)).
+
+Before studying one-loop diagrams of these BPS letters in the BMHV action $S_d$~\eqref{eq:bmhv-full-action} (after $\delta S_{\mathrm{recover\ susy}}$~\eqref{eq:bmhv-s-recover} restores all elementary Slavnov--Taylor identities), we must first fix how chiral spinor components such as $\bar{\lambda}_{\dot{a}}{}^A$, $\lambda_+{}^A$, and $f_{++}{}^A$ are defined in dimensional regularization. Defining two-component spinor projections at $d = 4 - 2\eps$ requires care because the $\mathrm{Spin}(4) \cong \SU(2)_+ \times \SU(2)_-$ splitting is strictly four-dimensional whereas loop spinors live on $\C^4 \otimes \widehat{\mathcal{S}}$; projecting external spinors along a fixed unit vector $s_{0,\hat{\alpha}} \in \widehat{\mathcal{S}}$ makes the $d$-dimensional continuation unambiguous and isolates the evanescent $(d-4)$ hat remainder of $s_d\fhat{}_{d,A}$:
 
 \begin{lemma}[Taking ``$++$'' spinor components in BMHV]\label{lem:bmhv-pp}
 Fix a commuting unit vector $s_{0,\hat{\alpha}} \in \widehat{\mathcal{S}}$ with $s_{0,\hat{\alpha}}\hat{C}^{\hat{\alpha}\hat{\beta}}s_{0,\hat{\beta}} = 1$, and project spinor components via constant spinors $\zeta_{\mathcal{A}} = \zeta_{4,\alpha}\,s_{0,\hat{\alpha}}$ and $\zeta'_{\mathcal{A}} = \zeta'_{4,\alpha}\,s_{0,\hat{\alpha}}$ ($\bar{\zeta}^{\mathcal{A}} := \zeta_{\mathcal{B}}C_d^{\mathcal{B}\mathcal{A}}$). Because $\hat{C}^{\hat{\alpha}\hat{\gamma}}(\Gamma^m)_{\hat{\gamma}}{}^{\hat{\beta}}$ and $\hat{C}^{\hat{\alpha}\hat{\gamma}}(\Gamma^{[m}\Gamma^{n]})_{\hat{\gamma}}{}^{\hat{\beta}}$ are antisymmetric, $\bar{\zeta}^{\mathcal{A}}(\hat{\gamma}^m)_{\mathcal{A}}{}^{\mathcal{B}}\zeta'_{\mathcal{B}} = 0$ and $\bar{\zeta}^{\mathcal{A}}(\hat{\gamma}^{[m}\hat{\gamma}^{n]})_{\mathcal{A}}{}^{\mathcal{B}}\zeta'_{\mathcal{B}} = 0$. Consequently:

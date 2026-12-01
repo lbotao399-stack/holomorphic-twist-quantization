@@ -428,6 +428,15 @@ def audit(main: pathlib.Path, story: list[dict] | None, math_files: list[str], s
             elif 1 <= len(use_idxs) <= 2 and (use_idxs[-1] - idx) > 70 and head not in {r"\\" + c for c in cand} and head not in {"S", "Q", "s", "d", "R", "C", "K", "x"}:
                 rep.add("N", 1.0, where, f"low-use shorthand '{tok}' ({len(use_idxs)} uses across {use_idxs[-1]-idx} lines) escapes local scope", "scope")
 
+    # 4. Minimal / closest-to-physics notation in Background Cards & preliminaries (C128)
+    for ln in lines:
+        if any(ln.file.startswith(s) for s in skip_files) or (set(ln.env) & SKIP_ENVS):
+            continue
+        if re.search(r"\$\((?:C\s*,\s*D|V\s*,\s*\\delta_0|W\s*,\s*d_0)\)\$|\b(?:cochain\s+)?complex\s+\$\((?:C|V|W)\s*,", ln.text):
+            rep.add("N", 1.5, f"{ln.file}:{ln.no}",
+                    "abstract placeholder notation collides with physical fields (C/D/V/W); use minimal physics-aligned symbols such as (\\mathfrak{F}, s) or (\\mathcal{E}, \\delta_0)",
+                    "phys_not")
+
     # ---------------- M: communication mode
     run_words, run_start = 0, None
     walls = 0
@@ -456,6 +465,19 @@ def audit(main: pathlib.Path, story: list[dict] | None, math_files: list[str], s
         sents = max(1, len(re.findall(r"[.!?](?:\s|$)", re.sub(r"\$[^$]*\$", "x", p.text))))
         if nm >= 14 and nm / sents >= 2.5:
             rep.add("M", 0.75, f"{p.file}:{p.start}", f"inline-math soup ({nm} inline formulas, {nm / sents:.1f} per sentence); promote the key relation to a display", "soup")
+    for idx_ln, ln in enumerate(lines):
+        if any(ln.file.startswith(s) for s in skip_files) or (set(ln.env) & SKIP_ENVS):
+            continue
+        m_fm = re.match(r"\s*\\begin\{(lemma|proposition|theorem|corollary)\}", ln.text)
+        if m_fm:
+            j = idx_ln - 1
+            while j >= 0 and lines[j].file == ln.file and not lines[j].text.strip():
+                j -= 1
+            prev_txt = lines[j].text.strip() if (j >= 0 and lines[j].file == ln.file) else ""
+            if re.search(r"\\end\{(?:proof|lemma|proposition|theorem|corollary|definition|remark|summaryblock|itemize|enumerate)\}$", prev_txt):
+                rep.add("M", 1.5, f"{ln.file}:{ln.no}",
+                        f"unbridged \\begin{{{m_fm.group(1)}}} right after '{prev_txt[-28:]}'; add a motivating prose bridge explaining why this claim is needed",
+                        "bridge")
     figs = [p for p in body if p.kind == "figure" and "\\caption" in p.text]
     disp_idx = [p.idx0 for p in body if p.kind == "display"]
     paired = 0
