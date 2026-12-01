@@ -1,6 +1,9 @@
 # Article Writing & Dual-Scorer Audit System (`writing_score/`)
 
-This directory archives the quantitative manuscript writing, zero-leak & notation-economy exposition, and unified dual-ceiling automated audit system (`C1–C120`) accompanying [`article_current/main.pdf`](../article_current/main.pdf), its 13 standalone per-chapter review PDFs [`article_current/chapters/`](../article_current/chapters/), and [`article_rewrite/article_rewrite.pdf`](../article_rewrite/article_rewrite.pdf).
+> [!NOTE]
+> **Scope disclaimer:** This audit and its `1000 / 1000` + `100 / 100` scores are purely an experimental writing aid I am exploring to help make the manuscript easier to read (checking exposition flow, notation economy, figure placement, and prompt/jargon hygiene). They have **nothing to do with fact-checking, mathematical proof verification, or scientific correctness** (which are handled separately by the symbolic/analytic scripts in `stage1/`–`stage32/` and tracked in [`SCORE.md`](../SCORE.md)).
+
+This directory archives the quantitative manuscript writing, zero-leak & notation-economy exposition, and unified dual-ceiling automated readability audit (`C1–C126`) accompanying [`article_current/main.pdf`](../article_current/main.pdf), its 13 standalone per-chapter review PDFs [`article_current/chapters/`](../article_current/chapters/), and [`article_rewrite/article_rewrite.pdf`](../article_rewrite/article_rewrite.pdf).
 
 ## Components
 
