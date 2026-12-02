@@ -50,3 +50,5 @@ These follow from \(s^{HK}T=T s^{DR}\), not from comparing raw diagrams. If reno
 [Two-vector raw sewing in Costello and ordinary BMHV matching](nonlinear-scalar-two-vector-raw-sewing.md): all four bulk contact families and the two incoming variations account for the cut-prescription difference. Independently evaluating the direct BMHV bulk evanescent insertions and restoring the full Ward differential remain separate.
 
 [Independent nonlinear bulk BMHV Fierz computation](nonlinear-scalar-two-vector-bulk-fierz.md): all three signed Majorana cycles, followed by the independent barred-source conversion, yield raw BMHV −7/2. This confirms the ordinary cross-regulator sewing identity before finite restoration.
+
+[Mixed gauge–rigid ST projector for nonlinear curvature](mixed-gauge-rigid-curvature-projector.md): an independent local noncommuting color test separates the two already-calculated rigid coefficients from the missing ordinary (V^\ddagger Vc) comparison.
