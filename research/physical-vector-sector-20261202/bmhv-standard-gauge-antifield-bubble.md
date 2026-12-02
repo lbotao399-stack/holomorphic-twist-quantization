@@ -1,5 +1,7 @@
 # A matched BMHV–Costello bulk antifield graph in the standard gauge
 
+> **Correction:** The overall sign of the ordinary B0 graph below is superseded by the [ordered Gaussian recalculation and transverse Ward check](rigid-transverse-ward-b0-correction.md). Other graph entries are unchanged. This correction does not decide the sign of the separate marked cut B.
+
 Scope: the selected pure-SYM \(\xi^1 g^2\) bulk \(\Lambda^\ddagger V\) row, bracketed with \(O=\tfrac12\Lambda^TC_d\Lambda\). Not a quantum chain equivalence of the two gauges or a complete \(s_1\). Here \(\xi\) is the commuting chiral ghost chosen so that \(\bar\xi\gamma_5=\bar\xi\), \(B=\bar\gamma_\mu\), \(P=\not p\), and \(c_{bd}=\operatorname{tr}_{\rm ad}(T^bT^d)\). The underlying Majorana transformation is the one in [the BMHV action at C135](https://github.com/lbotao399-stack/holomorphic-twist-quantization/blob/9cb1760052a356270c5bff8222100d2d30db4e4e/article_current/sec2_primer.tex#L492-L502). Use its positive Euclidean Clifford and \(e^{-S/\hbar}\) conventions.
 
 ## 1. Continue the gauge fermion before restricting the Clifford algebra

@@ -1,5 +1,7 @@
 # Scalar-source row: ordinary bulk bubbles and one matched output-source graph
 
+> **Correction:** The overall sign of the ordinary B0 graph below is superseded by the [ordered Gaussian recalculation and transverse Ward check](rigid-transverse-ward-b0-correction.md). Other graph entries are unchanged. This correction does not decide the sign of the separate marked cut B.
+
 Pure four-dimensional N=1 SYM, one loop, coefficient linear in the chosen chiral rigid supersymmetry ghost \(\xi\), order \(g^2\), with unrestricted off-shell \(V_\mu^b(p)\Lambda^d(q)\). Same source \(O=\frac12\sum_a\Lambda^{aT}C\Lambda^a\), canonical unsplit standard heat gauge \(\sigma=1\), and positive Euclidean Clifford conventions as in [the cut calculation](xi-one-scalar-heat-cut-row.md). Write \(B=\gamma_\mu\), \(P=\not p\), \(c_{bd}=\operatorname{tr}_{\rm ad}(T^bT^d)\) with \(T^b_{ad}=-f_{abd}\), and \(\mathcal D(k)=\int_\varepsilon^L dt\,e^{-tk^2}\). A dot between entries below denotes a spinor contraction with exterior \(\bar\xi\) and \(\Lambda^d\); it does not denote either a twist projection or use of an equation of motion. All action graphs use the Wick expansion of \(e^{-S/\hbar}\).
 
 ## 1. Ordinary bulk: two graphs, before action normalization
