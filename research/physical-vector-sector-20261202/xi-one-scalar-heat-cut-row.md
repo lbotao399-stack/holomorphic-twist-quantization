@@ -24,3 +24,5 @@ Set \(J_b=1/6\), \(J_a=\frac12\log(4/3)+1/12\), \(P=\not p\), \(Q=\not q\), \(B=
 Both graphs have exact finite-\(L\) parameter integrals and no small-\(L\) power or logarithmic term in this row. The alternate \(\check K=K_\epsilon-K_0\) direct source identity uses different graph representatives; a local value of that kernel is not another graph to add to the finite-\(L\) sum.
 
 This is \(-\Delta_{\widetilde K_L}O\) in the Stage 29 class-(a) language, **not** the full heat-kernel \(s_1 O\). At finite \(L\) the exact decomposition also contains the pulled-back one-loop bulk action bracket \(\{S_1^{(0)},O\}\) and the source conjugation \([s,\zeta_L]O\). The present [ordinary scalar input map](scalar-source-input-matching.md) fixes one piece of that latter source comparison, not the separate map on \(s_0O\). Only after these remaining local terms and field/gauge coordinates are matched can this row be compared to the BMHV result. There is no asserted failure of equality of the renormalized Ward operators.
+
+[Independent sign replay and the full finite conversion to the direct UV cut at arbitrary source momentum](scalar-cut-prescription-conversion.md).
