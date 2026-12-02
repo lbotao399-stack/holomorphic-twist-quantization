@@ -59,3 +59,5 @@ Direct integer-dimensional Clifford sums check the angular averages and Bose exc
  \text{HK}-\text{full DR}=3 H_4-\tfrac{13}{2}H_3+\tfrac32 K .
 \]
 Here \(\mathcal L_2=\log(L\mu^2)-\log4\) and \(K=\gamma_E+1+\log2\). The rational evanescent finite parts cancel in the combined ordinary regulator difference, not in the separate graphs. This is the ordinary outgoing source map, not the nonlinear \(s_1O\): the barred-BMHV basis change, incoming operator transport, bulk action terms and marked cuts are independent. Do not infer the quantum cohomology differential from this contribution alone.
+
+[The separate barred-BMHV conversion](nonlinear-scalar-two-vector-barred-bmhv.md) now finishes the ordinary outgoing basis change.
