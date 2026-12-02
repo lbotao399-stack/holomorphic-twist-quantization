@@ -136,6 +136,30 @@ def inline_math_count(s: str) -> int:
     return len(re.findall(r"\$[^$]+\$|\\\(.*?\\\)", s))
 
 
+def strip_footnotes(s: str) -> str:
+    out: list[str] = []
+    i, n = 0, len(s)
+    while i < n:
+        m = re.search(r"\\footnote\s*\{", s[i:])
+        if not m:
+            out.append(s[i:])
+            break
+        out.append(s[i : i + m.start()])
+        j = i + m.end()
+        depth = 1
+        while j < n and depth > 0:
+            if s[j] == "\\" and j + 1 < n:
+                j += 2
+                continue
+            if s[j] == "{":
+                depth += 1
+            elif s[j] == "}":
+                depth -= 1
+            j += 1
+        i = j
+    return "".join(out)
+
+
 @dataclass
 class Para:
     file: str
@@ -204,6 +228,7 @@ PROVENANCE = [
     (r"(?-i:\b1PI\b|1\\mathrm\{PI\}|\\mathrm\{1PI\}|\\Gamma\^\{\([12n]\)\}|\\cdot\s*\\Gamma\b)|(?<!\\substack)\{(?-i:\s*\\Gamma\s*,\s*(?:\\Gamma|\[))|\bone[- ]particle[- ]irreducible\b", "1PI / effective-action '\\Gamma' leak ('1PI', '\\cdot\\Gamma', '\\Gamma^{(1)}', '{\\Gamma, ...}'); use separated-point BV correlators and bridgeless ('\\mathrm{irr}') graphs (C129)"),
     (r"\b(?:quantum\s+)?action[- ]principle\b", "misapplied 'action principle' label for BV Ward identities; use sourced BV master equation / Ward identity language directly (C129)"),
     (r"\bat\s+zero\s+external\s+antifields\b", "premature 'at zero external antifields' truncation; keep external antifields nonzero until final physical Q_n readout (C129)"),
+    (r"\\(?:emph|textbf|textit)\{(?:Reader's\s+note|Comment\b[^}]*):", "inline 'Comment:' / 'Reader's note:' label in body text; use LaTeX page footnotes \\footnote{...} (^1 at page bottom) (C132)"),
 ]
 HEDGES = [r"\bwe (?:stress|emphasize|emphasise|remark|caution|warn)\b", r"\bit (?:is|should be) (?:important|worth) (?:to )?(?:note|stress|emphasi[sz]e)",
           r"\bnote that\b", r"\bof course\b", r"\bclearly\b", r"\bobviously\b", r"\btrivially\b", r"\bit should be noted\b",
@@ -285,10 +310,6 @@ def audit(main: pathlib.Path, story: list[dict] | None, math_files: list[str], s
         nh = sum(len(re.findall(h, plain, re.I)) for h in HEDGES)
         if nh >= 2:
             rep.add("L", 0.5 * (nh - 1), where, f"{nh} hedges/defensive cues in one paragraph", "hedge")
-        for m in re.finditer(r"\\footnote\{((?:[^{}]|\{[^{}]*\})*)\}", txt):
-            w = len(plain_words(m.group(1)))
-            if w > 22:
-                rep.add("L", 0.75, where, f"footnote aside of {w} words; put the content in the text or drop it", "aside")
         for m in re.finditer(r"\(([^()]{0,800})\)", plain):
             w = len(plain_words(m.group(1)))
             if w > 22:
@@ -467,7 +488,7 @@ def audit(main: pathlib.Path, story: list[dict] | None, math_files: list[str], s
             run_words, run_start = 0, None
             continue
         if p.kind == "prose" and not re.match(r"\s*\\(sub)*section", p.text):
-            w = len(plain_words(p.text))
+            w = len(plain_words(strip_footnotes(p.text)))
             if run_start is None:
                 run_start = p
             run_words += w
@@ -479,8 +500,9 @@ def audit(main: pathlib.Path, story: list[dict] | None, math_files: list[str], s
         elif p.kind in ("display", "figure", "table") or re.search(r"\\begin\{(?:definition|theorem|proposition|lemma|corollary|example)\}", p.text):
             run_words, run_start = 0, None
     for p in prose:
-        nm = inline_math_count(p.text)
-        sents = max(1, len(re.findall(r"[.!?](?:\s|$)", re.sub(r"\$[^$]*\$", "x", p.text))))
+        main_txt = strip_footnotes(p.text)
+        nm = inline_math_count(main_txt)
+        sents = max(1, len(re.findall(r"[.!?](?:\s|$)", re.sub(r"\$[^$]*\$", "x", main_txt))))
         if nm >= 14 and nm / sents >= 2.5:
             rep.add("M", 0.75, f"{p.file}:{p.start}", f"inline-math soup ({nm} inline formulas, {nm / sents:.1f} per sentence); promote the key relation to a display", "soup")
     for idx_ln, ln in enumerate(lines):

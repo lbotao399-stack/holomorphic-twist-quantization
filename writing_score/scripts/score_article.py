@@ -833,6 +833,12 @@ def evaluate_24_axes(records: list[LineRec], missing_bg: list[str], preamble_tex
                 if "dr_oneloop" in r.file and re.search(r"\\mathcal\{[XY]\}\s*\(\s*x'", r.clean):
                     d_b4.append((f"{r.file}:{r.lineno}", 1.0, "Generic script placeholder '\\mathcal{X}(x') / \\mathcal{Y}(x'')' in DR chapter; write concrete physical letters (\\ghc^A, \\fhat{}_B, \\bar{\\phi}_I, \\hat{\\psi}_+{}^I) directly (C130)."))
                     break
+            for r in records:
+                if re.search(r"\bsterile[- ]partners?\b|BMHV_\{\\mathrm\{ster\}\}|fig:bmhv-sterile", r.clean, re.I):
+                    d_b4.append((f"{r.file}:{r.lineno}", 1.0, "Obsolete sterile-partner BMHV continuation; use unified single-Majorana spinors with chiral \\gamma_5 gauge coupling across all representations (C131)."))
+                    break
+            if r"fig_bmhv_matter_pure" not in full_text or r"fig_bmhv_matter_mixed" not in full_text or r"fig_bmhv_matter_fullg" not in full_text or r"prop:bmhv-matter-fullg" not in full_text:
+                d_b4.append(("Section 3.4", 1.0, "Missing staged diagram-by-diagram matter BMHV atlases (fig_bmhv_matter_pure, fig_bmhv_matter_mixed, fig_bmhv_matter_fullg) and full-g matter covariantization proposition (C131)."))
     elif not (has_bmhv_check or has_multimethod_check):
         d_b4.append(("Body", 2.5, "Missing independent multi-regulator or multi-method Feynman-integral cross-check."))
     out.append(mk_axis("B4", 2, "Independent Multi-Regulator Cross-Check", 4.0, d_b4))
@@ -849,9 +855,33 @@ def evaluate_24_axes(records: list[LineRec], missing_bg: list[str], preamble_tex
 
     # B6: Tight Deductive Logic & Single-Topic Paragraph Flow
     d_b6: list[tuple[str, float, str]] = []
-    pwords, pstart, in_env = 0, "", 0
+    pwords, pstart, in_env, fn_depth = 0, "", 0, 0
     e_open = re.compile(r"\\begin\{(?:equation|align|gather|tikzpicture|table|tabular|tabularx|figure|proof|center)\*?\}")
     e_close = re.compile(r"\\end\{(?:equation|align|gather|tikzpicture|table|tabular|tabularx|figure|proof|center)\*?\}")
+
+    def _strip_fn_line(line_s: str, depth: int) -> tuple[str, int]:
+        out_chars: list[str] = []
+        idx_c, n_c = 0, len(line_s)
+        while idx_c < n_c:
+            if depth > 0:
+                if line_s[idx_c] == "\\" and idx_c + 1 < n_c:
+                    idx_c += 2
+                    continue
+                if line_s[idx_c] == "{":
+                    depth += 1
+                elif line_s[idx_c] == "}":
+                    depth -= 1
+                idx_c += 1
+            else:
+                m_fn = re.match(r"\\footnote\s*\{", line_s[idx_c:])
+                if m_fn:
+                    depth = 1
+                    idx_c += m_fn.end()
+                else:
+                    out_chars.append(line_s[idx_c])
+                    idx_c += 1
+        return "".join(out_chars), depth
+
     for r in records:
         if e_open.search(r.clean):
             in_env += 1
@@ -859,15 +889,22 @@ def evaluate_24_axes(records: list[LineRec], missing_bg: list[str], preamble_tex
             in_env = max(0, in_env - 1)
         if in_env > 0:
             continue
-        st = r.clean.strip()
-        if not st or st.startswith(("\\section", "\\subsection", "\\subsubsection", "\\paragraph", "\\item")):
+        raw_st = r.clean.strip()
+        if not raw_st or raw_st.startswith(("\\section", "\\subsection", "\\subsubsection", "\\paragraph", "\\item")):
+            if not raw_st:
+                fn_depth = 0
             if pwords > 265:
                 d_b6.append((pstart, 1.5, f"Overlong prose paragraph ({pwords} words > 265); split by topic."))
             pwords, pstart = 0, ""
+            if raw_st:
+                st_clean, fn_depth = _strip_fn_line(raw_st, fn_depth)
+                pstart = f"{r.file}:{r.lineno}"
+                pwords = len(st_clean.split())
         else:
+            st_clean, fn_depth = _strip_fn_line(raw_st, fn_depth)
             if pwords == 0:
                 pstart = f"{r.file}:{r.lineno}"
-            pwords += len(st.split())
+            pwords += len(st_clean.split())
 
     # Check for cold back-to-back formal blocks without motivating transition prose (body sections only)
     formal_close = re.compile(r"\\end\{(?:proof|theorem|proposition|lemma|corollary|definition|inputthm|remark|example)\}")
