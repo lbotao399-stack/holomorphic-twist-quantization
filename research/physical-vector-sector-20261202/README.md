@@ -42,3 +42,5 @@ These follow from \(s^{HK}T=T s^{DR}\), not from comparing raw diagrams. If reno
 [Barred BMHV two-vector outgoing conversion](nonlinear-scalar-two-vector-barred-bmhv.md): all eight ordinary marked families, with the auxiliary source unchanged. The full-minus-barred finite conversion is \(-3/2\) in the stripped output units. This closes the outgoing basis column only, not the nonlinear Ward identity.
 
 [Adjacent two-vector curvature-antifield cuts](nonlinear-scalar-two-vector-adjacent-curvature-cut.md): two Costello class-(a) diagrams at order g³, with exact off-shell finite-scale integrals and their two local regulator representatives. Other cut locations and the auxiliary sector remain separate.
+
+[Non-adjacent curvature-antifield cut and complete two-vector cycle census](nonlinear-scalar-two-vector-nonadjacent-cut.md): the curvature cut sum includes a bulk-to-bulk cut on the same source cycle. The canonical unsplit standard-gauge incidence replay identifies seven primitive families, with four auxiliary rows left to integrate.
