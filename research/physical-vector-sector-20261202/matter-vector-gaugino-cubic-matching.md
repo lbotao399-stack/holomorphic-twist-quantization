@@ -65,3 +65,5 @@ For a real generator frame \((t^b)^T=-t^b\), the latter two evanescent pieces ca
 The real and sterile numbers furnish independent checks on matter restoration. On a simple factor the common kinetic comparison is \(-K I_R\), \(K=H_2\), while there is no ordinary matter primitive in the exterior pure gauge or gaugino BRST antifield vertices of this row. Thus for the same fixed-coordinate gauge–kinetic projection, the ordinary matter residual divided by \(I_R\) is \(K-H_3-\tfrac12\) in the sterile prescription, and \(K-H_3\) in the real full-dimensional Majorana prescription. The graph calculation does not impose equality by covariance. Finite local restoration and the remaining pure and matter-exterior Ward terms must be matched separately.
 
 The [replay](replay-matter-vector-gaugino.js) checks the chirality flow, barred/hatted angular sums, vector-current signs and trace identities.
+
+[The independent sterile BRST defect calculation](sterile-matter-gauge-breaking-gaugino.md) verifies the local finite half and fixes the projected DR restoring sign.
