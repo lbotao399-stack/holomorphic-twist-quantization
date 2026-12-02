@@ -101,8 +101,11 @@ def main() -> int:
 
     failures = 0
     summary_rows: list[tuple[str, int, int, int, int]] = []
+    only_slugs = set(sys.argv[1:])
 
     for slug, src_stem, is_app, sec_counter in CHAPTERS:
+        if only_slugs and slug not in only_slugs:
+            continue
         src_path = root / f"{src_stem}.tex"
         extra = front_body if slug == "ch01_intro" else ""
         local_labels, local_cites = collect_labels_and_cites(src_path, extra)

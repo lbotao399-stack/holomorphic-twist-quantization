@@ -776,6 +776,10 @@ def evaluate_24_axes(records: list[LineRec], missing_bg: list[str], preamble_tex
                 in_sec_open = False
             else:
                 sec_open_buf.append(r)
+    tree_def_idx = next((r.global_idx for r in records if r"\dP{P}^{\mathrm{tree}}(F, G)" in r.clean or r"\partial_P^{\mathrm{tree}}(F, G)" in r.clean), None)
+    polchinski_idx = next((r.global_idx for r in records if r"\label{eq:primer-polchinski-rg}" in r.clean), None)
+    if polchinski_idx is not None and (tree_def_idx is None or tree_def_idx > polchinski_idx):
+        d_b1.append(("Costello Primer", 1.5, "Bilinear tree-sewing bracket \\partial_{\\dot{P}_L}^{\\mathrm{tree}}(F, G) used in Polchinski RG equation without prior explicit functional-derivative definition (C134)."))
     out.append(mk_axis("B1", 2, "Zero-Leak Discipline (Forward, Prompt & Detail)", 6.0, d_b1))
 
     # B2: Explicit General-Momentum Operators, Schedules & In-Situ Propagators
@@ -958,8 +962,12 @@ def evaluate_24_axes(records: list[LineRec], missing_bg: list[str], preamble_tex
         d_b7.append(("Section Order", 1.5, "Abstract pAQFT / Kan-complex formalism placed BEFORE concrete Feynman-diagram section; put physics first and non-prerequisite math formalism behind."))
     costello_primer_idx = next((r.global_idx for r in records if r"\label{subsec:costello-primer}" in r.clean or r"\label{sec:costello-primer}" in r.clean), None)
     dr_comp_idx = next((r.global_idx for r in records if r"\label{subsec:bmhv-composite}" in r.clean or r"\label{sec:dr-oneloop}" in r.clean), None)
-    if costello_primer_idx is not None and dr_comp_idx is not None and dr_comp_idx > costello_primer_idx:
+    if costello_primer_idx is not None and dr_comp_idx is not None and costello_primer_idx < dr_comp_idx:
         d_b7.append(("Section Order", 1.5, "One-loop dimensional-regularization composite-operator recovery placed AFTER Costello's BV formalism; put all one-loop DR wholly in front of Costello's BV formalism."))
+    sn_workflow_idx = next((r.global_idx for r in records if r"\label{eq:sn-master-workflow}" in r.clean), None)
+    action_gauges_idx = next((r.global_idx for r in records if r"\label{sec:action-gauges}" in r.clean), None)
+    if costello_primer_idx is not None and sn_workflow_idx is not None and action_gauges_idx is not None and sn_workflow_idx > action_gauges_idx:
+        d_b7.append(("Section Order", 1.0, "Step-by-step proper-time BV computational definition of s_n O placed AFTER the twist action chapter instead of closing the Costello BV primer (C134)."))
     for r in records:
         if not r.file.startswith("appendix") and r"\label{prop:bmhv-s2}" in r.clean:
             d_b7.append((f"{r.file}:{r.lineno}", 1.0, "Higher-loop (>=2-loop) dimensional-regularization calculation placed in main body instead of an Appendix."))

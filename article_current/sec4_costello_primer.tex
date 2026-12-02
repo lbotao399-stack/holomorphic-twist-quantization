@@ -1,6 +1,6 @@
 \section{Costello's Proper-Time BV Formalism and Finite-Scale Renormalization}\label{sec:costello-primer}\label{subsec:costello-primer}
 
-Sections~\ref{sec:ward-bv-primer}--\ref{sec:dr-oneloop} determined the complete one-loop composite-operator supercharge directly in Feynman-gauge BMHV dimensional regularization, while also exposing why direct covariant dimensional regularization rapidly grows intricate once chiral $\gamma_5$ gauge couplings, evanescent BRST and Fierz defects, and multi-loop subdivergences enter (Appendix~\ref{app:dr-higherloop}). To bypass regulator-induced Fierz and $\gamma_5$ breakings at all loop orders, we now introduce Costello's proper-time (heat-kernel) Batalin--Vilkovisky formalism~\cite{Costello,CG2}---in which four-dimensional holomorphic twists~\cite{CostelloNotes,Williams,SW,ESW,BGKWY,BGKWWY,GKW,BK,LLC} admit direct homological gauge-fixing reductions. Costello's framework unifies \textbf{ultraviolet regularization}, \textbf{Wilsonian renormalization-group (RG) flow}, and \textbf{gauge fixing} by realizing the \emph{propagator itself as a chain-homotopy contraction} of the free BV differential.\footnote{This section is written for readers new to Costello's BV formalism and builds directly from standard QFT propagators and Ward identities; readers already familiar with Costello's framework may skip directly to Section~\ref{sec:action-gauges}.}
+Sections~\ref{sec:ward-bv-primer}--\ref{sec:dr-oneloop} determined the complete one-loop composite-operator supercharge directly in Feynman-gauge BMHV dimensional regularization, while also exposing why direct covariant dimensional regularization rapidly grows intricate once chiral $\gamma_5$ gauge couplings, evanescent BRST and Fierz defects, and multi-loop subdivergences enter (Appendix~\ref{app:dr-higherloop}). To bypass regulator-induced Fierz and $\gamma_5$ breakings at all loop orders, we now introduce Costello's proper-time (heat-kernel) Batalin--Vilkovisky formalism~\cite{Costello,CG2}---in which four-dimensional holomorphic twists~\cite{CostelloNotes,Williams,SW,ESW,BGKWY,BGKWWY,GKW,BK,LLC} admit direct homological gauge-fixing reductions. Costello's framework unifies \textbf{ultraviolet regularization}, \textbf{Wilsonian renormalization-group (RG) flow}, and \textbf{gauge fixing} by realizing the \emph{propagator itself as a chain-homotopy contraction} of the free BV differential.\footnote{This section is written for readers new to Costello's BV formalism and builds directly from standard QFT propagators and Ward identities; readers already familiar with Costello's framework may skip Subsections~\ref{subsec:costello-qgf}--\ref{subsec:costello-rg-qme} to the step-by-step definition of $s_n\mathcal{O}$ in Subsection~\ref{subsec:costello-sn-def} (or skip directly to Section~\ref{sec:action-gauges}).}
 
 \subsection{Schwinger proper-time regularization, Lagrangian slices, and gauge-fixing operators}\label{subsec:costello-qgf}
 
@@ -83,11 +83,16 @@ where $\hat{s}\mathcal{O} = \{S, \mathcal{O}\} - \hbar\Delta_{\mathrm{BV}}\mathc
 \label{fig:bv-contraction}
 \end{figure}
 
-On massless flat $\RR^4$, $t \to 0^+$ produces ultraviolet coincidence singularities in $\Delta_{\mathrm{BV}}$ while $H = -\nabla^2$ has continuous spectrum $[0,\infty)$ down to $p^2 = 0$, producing $1/p^2$ infrared singularities in $P(0,\infty)$ at $t \to \infty$; moreover, to renormalize $S$ and compute the off-shell operator $\hat{s}\mathcal{O}(\Phi)$ on general local operators prior to imposing $\hat{s}\mathcal{O} = 0$, we keep arbitrary external fields and antifields $\Phi \in \sE$ unprojected and pair $\ee^{-t H} : \sE \to \sE$ with $\Omega_{\mathrm{BV}} = \omega_{\mathrm{BV}}^{-1}$ to define the smooth heat kernel $K_t(x,y) := (\ee^{-t H_x}\Omega_{\mathrm{BV}})(x,y)$ and the regulated Schwinger propagator
+On massless flat $\RR^4$, $t \to 0^+$ produces ultraviolet coincidence singularities in $\Delta_{\mathrm{BV}}$ while $H = -\nabla^2$ has continuous spectrum $[0,\infty)$ down to $p^2 = 0$, producing $1/p^2$ infrared singularities in $P(0,\infty)$ at $t \to \infty$; moreover, to renormalize $S$ and compute the off-shell operator $\hat{s}\mathcal{O}(\Phi)$ on general local operators prior to imposing $\hat{s}\mathcal{O} = 0$, we keep arbitrary external fields and antifields $\Phi \in \sE$ unprojected and pair $\ee^{-t H} : \sE \to \sE$ with $\Omega_{\mathrm{BV}} = \omega_{\mathrm{BV}}^{-1}$ to define the smooth heat kernel $K_t(x,y) := (\ee^{-t H_x}\Omega_{\mathrm{BV}})(x,y)$ and the regulated Schwinger propagator $P(\eps, L)(x, y)$. For any graded-symmetric propagator kernel $P^{\mathsf{AB}}(x, y)$ on the collective field-and-antifield coordinates $\Phi^{\mathsf{A}}(x) = (\varphi^\Lambda(x), \varphi^\ddagger_\Lambda(x))$ (including $P(\eps,L)$ and its scale derivative $\dot{P}_L := \frac{\partial P(\eps,L)}{\partial L}$), let $\dP{P}$ denote the unary second-order functional differential operator closing a single $P$-loop inside one functional, and let $\dP{P}^{\mathrm{tree}}(F, G)$ denote the associated bilinear single-propagator tree-sewing bracket measuring the failure of $\dP{P}$ to be a first-order derivation:
 \begin{equation}\label{eq:primer-P-def}
-P(\eps, L)(x, y) := \int_\eps^L \dd t\,\big(\QGF_x \ee^{-t H_x}\Omega_{\mathrm{BV}}\big)(x, y),
+\begin{aligned}
+P(\eps, L)(x, y) &:= \int_\eps^L \dd t\,\big(\QGF_x \ee^{-t H_x}\Omega_{\mathrm{BV}}\big)(x, y),\\
+\dP{P}F &:= \frac{1}{2}\int_{\RR^4\times\RR^4}\!\dd^4x\,\dd^4y\;(-1)^{|\Phi^{\mathsf{A}}|}P^{\mathsf{AB}}(x,y)\,\frac{\delta_l}{\delta\Phi^{\mathsf{B}}(y)}\frac{\delta_l F}{\delta\Phi^{\mathsf{A}}(x)},\\
+\dP{P}^{\mathrm{tree}}(F, G) &:= \dP{P}(FG) - \big(\dP{P}F\big)\,G - F\,\big(\dP{P}G\big)\\
+&= \int_{\RR^4\times\RR^4}\!\dd^4x\,\dd^4y\;\frac{\delta_r F}{\delta\Phi^{\mathsf{A}}(x)}\,P^{\mathsf{AB}}(x,y)\,\frac{\delta_l G}{\delta\Phi^{\mathsf{B}}(y)}.
+\end{aligned}
 \end{equation}
-acting on field/antifield pairs via $\dP{P(\eps,L)}(z_1 z_2) = +\{z_1, P(\eps,L)z_2\}$.
+On linear coordinate pairs $\dP{P}(z_1 z_2) = \dP{P}^{\mathrm{tree}}(z_1, z_2) = +\{z_1, P z_2\}$, while on any Boltzmann exponential $\ee^{-F/\hbar}$ the chain rule gives $\hbar\,\dP{P}\ee^{-F/\hbar} = \big(\frac{1}{2\hbar}\dP{P}^{\mathrm{tree}}(F, F) - \dP{P}F\big)\ee^{-F/\hbar}$, separating single-bridge tree sewing from single-loop self-contraction.
 
 \begin{example}[Reading off $\mathcal{N}=1$ SYM propagators from $P(\eps,L) = \int_\eps^L \QGF\ee^{-t H}\Omega_{\mathrm{BV}}\,\dd t$]\label{ex:primer-props}
 With $\mathcal{D}_{\eps,L}(k) = \frac{\ee^{-\eps k^2}-\ee^{-L k^2}}{k^2}$, substituting~\eqref{eq:primer-qlf-sym} into~\eqref{eq:primer-P-def} produces every propagator directly from matrix blocks of $\QLF$:
@@ -154,4 +159,205 @@ Keeping $t \le L < \infty$ in~\eqref{eq:schwinger-scalar-prop} thus serves four 
   \QBV S_{\mathrm{int}}[L] + \tfrac{1}{2}\big\{S_{\mathrm{int}}[L],\, S_{\mathrm{int}}[L]\big\}_L - \hbar\Delta_L S_{\mathrm{int}}[L] = 0.
   \]
   \item \textbf{Selective $L \to \infty$ Gaussian integration of contact modes:} Non-propagating auxiliary or $Q_-$-exact field pairs whose $1/k^2$ poles cancel against $(-\nabla^2)$---just like $\langle D^A(-k)\,D^B(k)\rangle_{\eps,L} = -\kappa^{AB}(\ee^{-\eps k^2}-\ee^{-L k^2})$ in~\eqref{eq:primer-sym-props}---carry smooth Gaussian kernels and integrate all the way to $L = \infty$ without infrared singularities while massless physical fields remain regulated at finite $L < \infty$.
+\end{enumerate}
+
+\subsection{Step-by-step computational definition of \texorpdfstring{$s_n\mathcal{O}$}{s\_n O} in proper-time BV}\label{subsec:costello-sn-def}
+
+Combining the source-coupled definition of $\hat{s}\mathcal{O} = \sum_{\substack{n\ge 0\\\mathrm{loop\ orders}}}\hbar^n s_n\mathcal{O}$ and $Q_\hbar\mathcal{O} = \sum_{\substack{n\ge 0\\\mathrm{loop\ orders}}}\hbar^n Q_n\mathcal{O}$ (Definition~\ref{def:working-shat}) with the BV--RG intertwining identity~\eqref{eq:primer-qme-intertwine} yields an explicit five-step computational definition of $s_n\mathcal{O}$ at arbitrary loop order $n \ge 1$ in Costello's proper-time BV formalism---expressed via the subtracted ultraviolet cut kernel $\check{K}_\eps(k) := K_\eps(k) - K_0(k) = \ee^{-\eps k^2} - 1$ (where $K_0 := \lim_{t\to 0^+}K_t = \delta^{(4)}$ satisfies $K_0(k) = 1$) and illustrated across one and two loops in Figure~\ref{fig:q1-workflow}. Throughout this subsection, $S = \SfreeBV + S_{\mathrm{int}}$ has quadratic BV differential $\QBV = \{\SfreeBV, -\}$ and classical BV differential $s_0 := \QBV + \{S_{\mathrm{int}}, -\}_0$ (when quadratic supersymmetry antifield terms are included in the quadratic action in Section~\ref{sec:action-gauges}, $\QBV$ below stands for the full quadratic differential).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}]
+  % ==================== TOP ROW: (a), (b), (c) ====================
+  % Panel (a): QBV cut on O_eps[L] and -K_L cancellation
+  \begin{scope}[shift={(0.00, 3.35)}]
+    \node[tag] at (0.00, 2.50) {(a)};
+    \node[fins, label=left:{\scriptsize$\mathcal{O}$}] (Oa) at (0.62, 1.35) {};
+    \fxi{Oa}{122}{0.40cm}
+    \node[fvtx] (Ia1) at (1.98, 2.04) {};
+    \node[fvtx] (Ia2) at (1.98, 0.66) {};
+    \draw[fcut] (Oa) -- node[above left=-1pt, lbl, text=BrickRed!85!black] {$K_\eps\!-\!K_L$} (Ia1);
+    \draw[ffer] (Ia1) -- node[right=1pt, lbl] {$P(\eps,L)$} (Ia2);
+    \draw[fbos] (Ia2) -- (Oa);
+    \draw[fgho] (Ia1) -- (2.78, 2.18);
+    \draw[ffer] (Ia2) -- (2.78, 0.52);
+    \node[lbl, text=RoyalBlue!85!black] at (1.62, -0.26) {$-K_L$ cancels $\{S,\mathcal{O}\}_L\!-\!\hbar\Delta_L$};
+  \end{scope}
+
+  % Panel (b): Subtracted UV cut kernel K_eps - K_0 = \check{K}_eps
+  \begin{scope}[shift={(4.45, 3.35)}]
+    \node[tag] at (0.00, 2.50) {(b)};
+    \draw[BrickRed!85!black, line width=1.1pt] (0.28, 1.66) -- (1.22, 1.66);
+    \node[lbl, text=BrickRed!85!black] at (0.75, 1.94) {$+K_\eps(k)$};
+    \node[lbl] at (1.48, 1.66) {$-$};
+    \fill[black] (1.92, 1.66) circle (1.5pt);
+    \draw[black!70, line width=0.65pt] (1.72, 1.84) -- (1.92, 1.66) -- (1.72, 1.48);
+    \draw[black!70, line width=0.65pt] (2.12, 1.84) -- (1.92, 1.66) -- (2.12, 1.48);
+    \node[lbl] at (1.92, 2.06) {$K_0\!=\!1$};
+    \node[lbl] at (2.40, 1.66) {$=$};
+    \draw[fcut] (2.66, 1.66) -- (3.56, 1.66);
+    \node[lbl, text=BrickRed!85!black] at (3.11, 1.98) {$\check{K}_\eps(k)$};
+    \node[font=\fontsize{6.6}{7.6}\selectfont] at (1.92, 0.86) {$\check{K}_\eps(k) = \ee^{-\eps k^2} - 1$};
+    \node[font=\fontsize{6.6}{7.6}\selectfont, text=PineGreen!85!black] at (1.92, 0.34) {loop cycle: $k^2 \gtrsim 1/\eps$};
+    \node[lbl, text=BrickRed!85!black] at (1.92, -0.26) {tree bridge: $\check{K}_\eps(p) \to 0$};
+  \end{scope}
+
+  % Panel (c): Canonical momentum-routed one-loop diagram & sum over cuts
+  \begin{scope}[shift={(9.65, 3.35)}]
+    \node[tag] at (0.00, 2.50) {(c)};
+    \node[fins, label=left:{\scriptsize$\mathcal{O}$}] (Oc) at (0.82, 1.35) {};
+    \fxi{Oc}{122}{0.40cm}
+    \node[fvtx, label={[xshift=1pt,yshift=1pt]above:{\scriptsize$I_1$}}] (Ic1) at (2.38, 2.08) {};
+    \node[fvtx, label={[xshift=1pt,yshift=-1pt]below:{\scriptsize$I_2$}}] (Ic2) at (2.38, 0.62) {};
+    \draw[fcut] (Oc) -- (Ic1);
+    \draw[-{Stealth[length=1.2mm,width=0.9mm]}, black!65, line width=0.45pt] (1.08, 1.68) -- node[above left=-2pt, lbl] {$k_1\!=\!q$} (1.84, 2.04);
+    \draw[ffer] (Ic1) -- (Ic2);
+    \draw[-{Stealth[length=1.2mm,width=0.9mm]}, black!65, line width=0.45pt] (2.56, 1.74) -- node[right=1pt, lbl] {$k_2\!=\!q\!-\!p_1$} (2.56, 0.96);
+    \draw[fbos] (Ic2) -- (Oc);
+    \draw[-{Stealth[length=1.2mm,width=0.9mm]}, black!65, line width=0.45pt] (1.84, 0.66) -- (1.08, 1.02);
+    \node[lbl] at (1.12, 0.38) {$k_3\!=\!q\!-\!p_1\!-\!p_2$};
+    \draw[fgho] (Ic1) -- (3.55, 2.24);
+    \draw[-{Stealth[length=1.2mm,width=0.9mm]}, black!70, line width=0.5pt] (3.50, 2.40) -- node[above=-1pt, lbl] {$p_1$} (2.82, 2.30);
+    \draw[ffer] (Ic2) -- (3.55, 0.46);
+    \draw[-{Stealth[length=1.2mm,width=0.9mm]}, black!70, line width=0.5pt] (3.50, 0.30) -- node[below=-1pt, lbl] {$p_2$} (2.82, 0.40);
+    \node[lbl] at (2.25, -0.26) {$1$-loop cut sum $+$ $1$-loop CTs};
+  \end{scope}
+
+  % ==================== BOTTOM ROW: (d) Two-loop s_2 O anatomy, (e) Ghost soldering ====================
+  \draw[black!15, line width=0.4pt] (0.00, 2.72) -- (15.65, 2.72);
+
+  % Panel (d): Two-loop s_2 O recursion: 2-loop single cut + subloop CT - [(s_1 O)_eps[L]]
+  \begin{scope}[shift={(0.00, 0.00)}]
+    \node[tag] at (0.00, 2.32) {(d)};
+    \node[fins, label=left:{\scriptsize$\mathcal{O}$}] (Od1) at (0.62, 1.18) {};
+    \fxi{Od1}{122}{0.38cm}
+    \node[fvtx] (Vd1) at (1.72, 1.92) {};
+    \node[fvtx] (Vd2) at (1.72, 0.44) {};
+    \node[fvtx] (Vd3) at (2.78, 1.18) {};
+    \draw[fcut] (Od1) -- node[above left=-2pt, lbl, text=BrickRed!85!black] {$\check{K}_\eps$} (Vd1);
+    \draw[ffer] (Od1) -- (Vd2);
+    \draw[fglu] (Vd1) -- (Vd2);
+    \draw[ffer] (Vd1) -- (Vd3);
+    \draw[fbos] (Vd2) -- (Vd3);
+    \draw[fgho] (Vd3) -- (3.32, 1.62);
+    \draw[ffer] (Vd3) -- (3.32, 0.74);
+    \node[lbl] at (1.92, -0.20) {single $\check{K}_\eps$ on $2$-loop};
+
+    \node[tag] at (3.68, 1.18) {$+$};
+
+    \begin{scope}[shift={(3.98, 0.00)}]
+      \node[fins, label=left:{\scriptsize$\mathcal{O}_1^{\mathrm{CT}}$}] (Od2) at (0.78, 1.18) {};
+      \fxi{Od2}{118}{0.38cm}
+      \node[fvtx] (Wd1) at (1.88, 1.82) {};
+      \node[fvtx] (Wd2) at (1.88, 0.54) {};
+      \draw[fcut] (Od2) -- node[above left=-2pt, lbl, text=BrickRed!85!black] {$\check{K}_\eps$} (Wd1);
+      \draw[ffer] (Wd1) -- (Wd2);
+      \draw[fbos] (Wd2) -- (Od2);
+      \draw[fgho] (Wd1) -- (2.48, 1.96);
+      \draw[ffer] (Wd2) -- (2.48, 0.40);
+      \node[lbl] at (1.58, -0.20) {$\mathcal{O}_1^{\mathrm{CT}}, S_{\mathrm{int},1}^{\mathrm{CT}}$ subloops};
+    \end{scope}
+
+    \node[tag, text=RoyalBlue!85!black] at (6.82, 1.18) {$-$};
+
+    \begin{scope}[shift={(7.12, 0.00)}]
+      \node[rectangle, draw=RoyalBlue!85!black, fill=RoyalBlue!10, inner sep=1.9pt, line width=0.65pt] (Sd1) at (0.72, 1.18) {\fontsize{6}{7}\selectfont$s_1\mathcal{O}$};
+      \fxi{Sd1}{122}{0.38cm}
+      \node[fvtx] (Zd1) at (1.92, 1.82) {};
+      \node[fvtx] (Zd2) at (1.92, 0.54) {};
+      \draw[ffer] (Sd1) -- node[above left=-2pt, lbl, text=RoyalBlue!85!black] {$P(\eps,L)$} (Zd1);
+      \draw[fglu] (Zd1) -- (Zd2);
+      \draw[fbos] (Zd2) -- (Sd1);
+      \draw[fgho] (Zd1) -- (2.52, 1.96);
+      \draw[ffer] (Zd2) -- (2.52, 0.40);
+      \node[lbl, text=RoyalBlue!85!black] at (2.88, 1.18) {$+\,(s_1\mathcal{O})_1^{\mathrm{CT}}$};
+      \node[lbl, text=RoyalBlue!85!black] at (1.88, -0.20) {subtracts $L$-tail of $s_1\mathcal{O}$};
+    \end{scope}
+  \end{scope}
+
+  % Panel (e): BRST representative soldering s_n O -> Q_n O
+  \begin{scope}[shift={(11.15, 0.00)}]
+    \node[tag] at (0.00, 2.32) {(e)};
+    \node[fvtx] (vd1) at (0.26, 1.18) {};
+    \draw[fgho] (vd1) -- (0.78, 1.66) node[right=1pt, lbl] {$\partial_+\ghc^A$};
+    \draw[ffer] (vd1) -- (0.78, 0.70) node[right=1pt, lbl] {$\bar{\lambda}^{\dot{a}B}$};
+    \draw[-{Stealth[length=1.5mm,width=1.1mm]}, PineGreen!85!black, line width=0.7pt] (1.68, 1.18) -- node[above=2pt, font=\fontsize{6.2}{7.2}\selectfont, text=PineGreen!85!black] {$+\sum\hbar^k\hat{s}\mathcal{O}_k$} (2.88, 1.18);
+    \node[fvtx, fill=PineGreen!85!black] (vd2) at (3.30, 1.18) {};
+    \fxi{vd2}{115}{0.36cm}
+    \draw[ffer] (vd2) -- (3.86, 1.60) node[right=1pt, lbl] {$\bar{\lambda}_{\dot{a}}$};
+    \draw[ffer] (vd2) -- (3.86, 0.76) node[right=1pt, lbl] {$\bar{\lambda}^{\dot{a}}$};
+    \node[lbl, text=PineGreen!85!black] at (2.22, -0.20) {$Q_n\mathcal{O} = (\hat{s}\widetilde{\mathcal{O}})_{\hbar^n}|_{\ghc=\varphi^\ddagger=0}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Step-by-step proper-time BV calculation of $s_n\mathcal{O}$ and $Q_n\mathcal{O}$~\eqref{eq:source-scale-L-def}--\eqref{eq:qn-from-sn-workflow}: (a) acting with $\QBV$ on $\mathcal{O}_\eps[L]$ cuts internal propagators $P(\eps,L) \mapsto K_\eps - K_L$, whose infrared $-K_L$ part cancels against $\{S_{\mathrm{int},\eps}[L], \mathcal{O}_\eps[L]\}_L - \hbar\Delta_L\mathcal{O}_\eps[L]$; (b) rewriting $\QBV$ via the classical master equation ($K_0(k) = 1$) forms the crimson slashed UV cut $\check{K}_\eps(k) = \ee^{-\eps k^2} - 1$~\eqref{eq:check-Keps-def}, which vanishes on tree bridges ($\check{K}_\eps(p) = \mathcal{O}(\eps p^2) \to 0$) while localizing bridgeless loop cycles to $k^2 \gtrsim 1/\eps$; (c) canonical one-loop momentum routing $(k_1, k_2, k_3) := (q,\, q-p_1,\, q-p_1-p_2)$ with incoming external momenta $(p_1, p_2)$~\eqref{eq:s1-master-workflow}; (d) two-loop $s_2\mathcal{O}$ anatomy~\eqref{eq:sn-master-workflow}--\eqref{eq:s2-explicit}, combining single-$\check{K}_\eps$ two-loop graphs, one-loop subdivergence counterterms ($\mathcal{O}_1^{\mathrm{CT}}, S_{\mathrm{int},1}^{\mathrm{CT}}$), and subtraction of $-[(s_1\mathcal{O})_\eps[L]]_{\hbar^2}$ (canceling nonlocal $L$-dependent $P(0,L)$ dressings of $s_1\mathcal{O}$); and (e) local representative shifts $\widetilde{\mathcal{O}} = \mathcal{O} + \sum_{\substack{k\ge 1\\\mathrm{shifts}}}\hbar^k\mathcal{O}_k$ eliminating ghost legs to extract $Q_n\mathcal{O}$~\eqref{eq:qn-from-sn-workflow}.}
+\label{fig:q1-workflow}
+\end{figure}
+
+\begin{enumerate}[label=\textbf{Step~\arabic*.},leftmargin=*]
+  \item \textbf{Source-coupled BV--RG intertwining at UV cutoff $\eps$ and physical scale $L$:} For any local composite operator $A$ in the space of local functionals $\Oloc(\sE)$ ($\Delta_\tau A = 0$ on local jet polynomials) renormalized by local UV counterterms $A_\eps^B := A + \sum_{\substack{k\ge 1\\\mathrm{loop\ orders}}}\hbar^k A_k^{\mathrm{CT}}(\eps)$ alongside $S_{\mathrm{int},\eps}^B := S_{\mathrm{int}} + S_{\mathrm{int},\eps}^{\mathrm{CT}}$ ($S_{\mathrm{int},\eps}^{\mathrm{CT}} := \sum_{\substack{k\ge 1\\\mathrm{loop\ orders}}}\hbar^k S_{\mathrm{int},k}^{\mathrm{CT}}(\eps)$), coupling $S_{\mathrm{int},\eps}^B + J\,A_\eps^B$ ($J^2 = 0$, $|J| = |A|\bmod 2$) defines its Wilsonian representative at physical scale $L > 0$:
+  \begin{equation}\label{eq:source-scale-L-def}
+  \begin{gathered}
+  A_\eps[L] := \ee^{+S_{\mathrm{int},\eps}[L]/\hbar}\,\ee^{\hbar\dP{P(\eps,L)}}\!\Big(A_\eps^B\,\ee^{-S_{\mathrm{int},\eps}^B/\hbar}\Big),
+  \qquad
+  \ee^{-S_{\mathrm{int},\eps}[L]/\hbar} := \ee^{\hbar\dP{P(\eps,L)}}\ee^{-S_{\mathrm{int},\eps}^B/\hbar},\\
+  S_{\mathrm{int}}[L] := \lim_{\eps\to 0^+}S_{\mathrm{int},\eps}[L],\qquad
+  A_R[L] := \lim_{\eps\to 0^+}A_\eps[L].
+  \end{gathered}
+  \end{equation}
+  Multiplying by $\ee^{+S_{\mathrm{int},\eps}[L]/\hbar}$ divides out disconnected vacuum bubbles and sums all Wick graphs connected to $A_\eps^B$: a connected graph with operator prefactor $\hbar^r$, $b_1$ internal $P(\eps,L)$-loops, and $V_k$ counterterm vertices $S_{\mathrm{int},k}^{\mathrm{CT}}$ ($k \ge 1$) carries loop weight $\hbar^{r + b_1 + \sum_{\substack{k\ge 1\\\mathrm{CT\ orders}}} k V_k}$, while its bridgeless part $A_\eps[L]\big|_{\mathrm{irr}}$ amputates external classical $P(\eps,L)$ tree appendages so that $A_R[L]\big|_{\hbar^0,\mathrm{irr}} = A$ ($\lim_{L\to 0^+}A_R[L] = A + \mathcal{O}(\hbar)$). Expanding~\eqref{eq:primer-qme-intertwine} on $S_{\mathrm{int},\eps}^B + J\,\mathcal{O}_\eps^B$ to order $J^1$---ordering the odd bare bulk QME defect $\mathcal{E}_{\mathrm{bulk},\eps} := \QBV S_{\mathrm{int},\eps}^B + \frac{1}{2}\{S_{\mathrm{int},\eps}^B, S_{\mathrm{int},\eps}^B\}_\eps - \hbar\Delta_\eps S_{\mathrm{int},\eps}^B$ to the left of $\mathcal{O}_\eps^B$ so signs hold for both Grassmann parities of $\mathcal{O}$---yields
+  \begin{equation}\label{eq:check-Keps-derivation}
+  \begin{aligned}
+  \hat{s}_{L,\eps}\mathcal{O}_\eps[L]
+  &:= \QBV\mathcal{O}_\eps[L] + \big\{S_{\mathrm{int},\eps}[L],\, \mathcal{O}_\eps[L]\big\}_L - \hbar\Delta_L\mathcal{O}_\eps[L]\\
+  &= \ee^{+S_{\mathrm{int},\eps}[L]/\hbar}\,\ee^{\hbar\dP{P(\eps,L)}}\!\left[\mathcal{M}_\eps^B\,\ee^{-S_{\mathrm{int},\eps}^B/\hbar}\right],\\
+  \mathcal{M}_\eps^B &:= \QBV\mathcal{O}_\eps^B + \big\{S_{\mathrm{int},\eps}^B,\, \mathcal{O}_\eps^B\big\}_\eps - \hbar\Delta_\eps\mathcal{O}_\eps^B - \frac{1}{\hbar}\,\mathcal{E}_{\mathrm{bulk},\eps}\,\mathcal{O}_\eps^B.
+  \end{aligned}
+  \end{equation}
+
+  \item \textbf{Subtracted UV cut $\check{K}_\eps$ and loop-vs.-bridge localization:} On the left-hand side of~\eqref{eq:check-Keps-derivation}, every scale-$L$ cut $-K_L$ from $[\QBV, P(\eps,L)] = K_\eps - K_L$ cancels identically against $+\{S_{\mathrm{int},\eps}[L], \mathcal{O}_\eps[L]\}_L - \hbar\Delta_L\mathcal{O}_\eps[L]$ (Figure~\ref{fig:q1-workflow}(a)). On the right-hand side, rewriting $\QBV$ via $s_0 := \QBV + \{S_{\mathrm{int}}, -\}_0$ and the classical master equation $\QBV S_{\mathrm{int}} + \frac{1}{2}\{S_{\mathrm{int}}, S_{\mathrm{int}}\}_0 = 0$ (zero-separation kernel $K_0(k) = 1$) combines $+K_\eps$ and $-K_0$ to all orders in $\hbar$ into the subtracted UV cut kernel (Figure~\ref{fig:q1-workflow}(b)):
+  \begin{equation}\label{eq:check-Keps-def}
+  \check{K}_\eps(k)\,\delta^\Lambda{}_\Sigma := \big(K_\eps(k) - K_0(k)\big)\,\delta^\Lambda{}_\Sigma = \big(\ee^{-\eps k^2} - 1\big)\,\delta^\Lambda{}_\Sigma,
+  \qquad
+  \{A, B\}_{\check{K}_\eps} := \{A, B\}_\eps - \{A, B\}_0,
+  \end{equation}
+  decomposing $\mathcal{M}_\eps^B$ and $\mathcal{E}_{\mathrm{bulk},\eps}$ identically into
+  \begin{equation}\label{eq:Meps-allorders-split}
+  \begin{aligned}
+  \mathcal{M}_\eps^B &= s_0\mathcal{O} + \big\{S_{\mathrm{int},\eps}^B,\, \mathcal{O}_\eps^B\big\}_{\check{K}_\eps} - \hbar\Delta_\eps\mathcal{O}_\eps^{\mathrm{CT}} + s_0\mathcal{O}_\eps^{\mathrm{CT}} + \big\{S_{\mathrm{int},\eps}^{\mathrm{CT}},\, \mathcal{O}_\eps^B\big\}_0 - \frac{1}{\hbar}\,\mathcal{E}_{\mathrm{bulk},\eps}\,\mathcal{O}_\eps^B,\\
+  \mathcal{E}_{\mathrm{bulk},\eps} &= \tfrac{1}{2}\big\{S_{\mathrm{int},\eps}^B,\, S_{\mathrm{int},\eps}^B\big\}_{\check{K}_\eps} - \hbar\Delta_\eps S_{\mathrm{int},\eps}^{\mathrm{CT}} + s_0 S_{\mathrm{int},\eps}^{\mathrm{CT}} + \tfrac{1}{2}\big\{S_{\mathrm{int},\eps}^{\mathrm{CT}},\, S_{\mathrm{int},\eps}^{\mathrm{CT}}\big\}_0.
+  \end{aligned}
+  \end{equation}
+  Although $\{A, B\}_\eps - \{A, B\}_0$ sews two vertices across one edge, Wick contraction $\ee^{\hbar\dP{P(\eps,L)}}$ embeds that edge into full Feynman graphs: whenever $\check{K}_\eps(p)$ sits on a reducible \emph{bridge} carrying fixed external momentum $p$ (such as at tree level $\hbar^0$), $\check{K}_\eps(p) = \ee^{-\eps p^2} - 1 = -\eps p^2 + \mathcal{O}(\eps^2) \to 0$ vanishes as $\eps \to 0^+$ once subdivergences on attached subgraphs are canceled; conversely, when $\check{K}_\eps(k)$ sits on an internal edge of a bridgeless \emph{loop cycle}, $+K_\eps(k)$ and $-K_0(k) = -1$ act on the \emph{same internal loop line}, so $\ee^{-\eps k^2} - 1 = \mathcal{O}(\eps k^2)$ kills the infrared integrand $k^2 \ll 1/\eps$ pointwise while remaining $\mathcal{O}(1)$ in the hard UV shell $k^2 \gtrsim 1/\eps$ ($\tau \in [0,\eps]$), localizing that loop cycle to short distances.
+
+  \item \textbf{Derivation of the one-loop formula, UV finiteness, and singular counterterms:} The quantum BV operator $\hat{s}\mathcal{O} = \sum_{\substack{n\ge 0\\\mathrm{loop\ orders}}}\hbar^n s_n\mathcal{O}$ ($s_n\mathcal{O} \in \Oloc(\sE)$) is defined by intertwining with renormalization at scale $L$, $(\hat{s}\mathcal{O})_R[L] := \hat{s}_L\big(\mathcal{O}_R[L]\big) = \lim_{\eps\to 0^+}\hat{s}_{L,\eps}\mathcal{O}_\eps[L]$. Because $\mathcal{O}_R[L]$ and $S_{\mathrm{int}}[L]$ are already UV-finite at fixed $L > 0$ and the scale-$L$ kernel $K_L(k) = \ee^{-L k^2}$ is exponentially UV-smooth, $\lim_{\eps\to 0^+}\hat{s}_{L,\eps}\mathcal{O}_\eps[L]$ is \emph{automatically UV-finite at every order in $\hbar$}. Subtracting $(s_0\mathcal{O})_\eps[L]$ via~\eqref{eq:source-scale-L-def} for $A = s_0\mathcal{O}$ ($(s_0\mathcal{O})_\eps^B = s_0\mathcal{O} + \hbar(s_0\mathcal{O})_1^{\mathrm{CT}}(\eps) + \mathcal{O}(\hbar^2)$) cancels $s_0\mathcal{O}$ inside~\eqref{eq:Meps-allorders-split}; extracting the $\hbar^1$ bridgeless coefficient of $\hat{s}_{L,\eps}\mathcal{O}_\eps[L] - (s_0\mathcal{O})_\eps[L]$ in~\eqref{eq:check-Keps-derivation} (where $[(s_1\mathcal{O})_R[L]]_{\hbar^1,\mathrm{irr}} = s_1\mathcal{O}$ and $\Delta_\eps\mathcal{O} = \Delta_\eps S_{\mathrm{int}} = 0$) derives the one-loop master formula directly from~\eqref{eq:source-scale-L-def}--\eqref{eq:Meps-allorders-split} (Figure~\ref{fig:q1-workflow}(c)):
+  \begin{equation}\label{eq:s1-master-workflow}
+  s_1\mathcal{O}
+  = \lim_{\eps\to 0^+}\!\Bigg[\sum_{\substack{\Gamma\in\mathcal{G}_{1\text{-loop}}^{\mathrm{irr}}(\mathcal{O})\\\mathrm{1-loop\ rings}}}\sum_{\substack{c\in\mathrm{loop}(\Gamma)\\\mathrm{cut\ slots}}}\mathcal{I}_{\Gamma,c}\big(\check{K}_\eps;\, P(\eps,L)\big)
+  + s_0\big(\mathcal{O}_1^{\mathrm{CT}}(\eps)\big) + \big\{S_{\mathrm{int},1}^{\mathrm{CT}}(\eps),\, \mathcal{O}\big\}_0 - \big(s_0\mathcal{O}\big)_1^{\mathrm{CT}}(\eps)\Bigg],
+  \end{equation}
+  cutting one loop edge adjacent to $\mathcal{O}$ via $+\{S_{\mathrm{int}}, \mathcal{O}\}_{\check{K}_\eps}$ or between two $S_{\mathrm{int}}$ vertices via $-\frac{1}{2}\{S_{\mathrm{int}}, S_{\mathrm{int}}\}_{\check{K}_\eps}$ while remaining loop edges carry $P(\eps,L)$, and canceling every $1/\eps$ and $\log\eps$ UV pole against the singular counterterm combination $s_0\mathcal{O}_{1,\mathrm{div}}^{\mathrm{CT}}(\eps) + \{S_{\mathrm{int},1,\mathrm{div}}^{\mathrm{CT}}(\eps), \mathcal{O}\}_0 - (s_0\mathcal{O})_{1,\mathrm{div}}^{\mathrm{CT}}(\eps)$.
+
+  \item \textbf{Recursive higher-loop definition and $n$-loop master formula ($n \ge 2$):} Inductively, once the local operators $s_0\mathcal{O}, s_1\mathcal{O}, \dots, s_{n-1}\mathcal{O} \in \Oloc(\sE)$ (each evaluated on the renormalized classical operator $\mathcal{O}$) have been determined, each composite operator $s_m\mathcal{O}$ ($0 \le m \le n-1$) is dressed to scale $L$ via~\eqref{eq:source-scale-L-def} with its own local UV counterterm series $(s_m\mathcal{O})_\eps^B := s_m\mathcal{O} + \sum_{\substack{k\in\{1,\dots,n-m\}\\\mathrm{CT\ orders}}}\hbar^k(s_m\mathcal{O})_k^{\mathrm{CT}}(\eps) + \mathcal{O}(\hbar^{n-m+1})$. Subtracting $\sum_{\substack{m\in\{0,\dots,n-1\}\\\mathrm{lower\ loops}}}\hbar^m(s_m\mathcal{O})_\eps[L]$ from~\eqref{eq:check-Keps-derivation} under the common Wick operator $\ee^{\hbar\dP{P(\eps,L)}}$ and taking the $\hbar^n$ bridgeless coefficient yields the all-loop counterpart of~\eqref{eq:s1-master-workflow}:
+  \begin{equation}\label{eq:sn-master-workflow}
+  s_n\mathcal{O} = \lim_{\eps\to 0^+}\!\Bigg[\ee^{+S_{\mathrm{int},\eps}[L]/\hbar}\,\ee^{\hbar\dP{P(\eps,L)}}\!\left\{\left(\mathcal{M}_\eps^B - \sum_{\substack{m\in\{0,\dots,n-1\}\\\mathrm{lower\ loops}}}\hbar^m\big(s_m\mathcal{O}\big)_\eps^B\right)\ee^{-S_{\mathrm{int},\eps}^B/\hbar}\right\}\Bigg]_{\hbar^n,\mathrm{irr}}.
+  \end{equation}
+  Concretely, at two loops ($n = 2$, shown for $s_0\mathcal{O} = 0$ in Figure~\ref{fig:q1-workflow}(d)), expanding~\eqref{eq:sn-master-workflow} displays how singular counterterms and $s_1\mathcal{O}$ enter:
+  \begin{equation}\label{eq:s2-explicit}
+  \begin{aligned}
+  s_2\mathcal{O} = \lim_{\eps\to 0^+}\!\Bigg[
+    &\sum_{\substack{\Gamma\in\mathcal{G}_{2\text{-loop}}^{\mathrm{irr}},\,c\\\mathrm{single\ cut}}}\!\mathcal{I}_{\Gamma,c}\big(\check{K}_\eps;\,P(\eps,L)\big)
+    + \sum_{\substack{\Gamma\in\mathcal{G}_{1\text{-loop}}^{\mathrm{irr}}\\\mathrm{subloop\ CTs}}}\!\mathcal{I}_\Gamma^{\mathrm{CT}_1}\big(\check{K}_\eps, \mathcal{O}_1^{\mathrm{CT}}(\eps), S_{\mathrm{int},1}^{\mathrm{CT}}(\eps);\,P(\eps,L)\big)\\
+    &- \Big(\sum_{\substack{\Gamma'\in\mathcal{G}_{1\text{-loop}}^{\mathrm{irr}}(s_1\mathcal{O})\\\mathrm{1-loop\ on\ }s_1\mathcal{O}}}\!\mathcal{I}_{\Gamma'}\big(s_1\mathcal{O};\,P(\eps,L)\big) + \big(s_1\mathcal{O}\big)_1^{\mathrm{CT}}(\eps)\Big)\\
+    &+ s_0\mathcal{O}_2^{\mathrm{CT}}(\eps) + \big\{S_{\mathrm{int},2}^{\mathrm{CT}}(\eps),\,\mathcal{O}\big\}_0 + \big\{S_{\mathrm{int},1}^{\mathrm{CT}}(\eps),\,\mathcal{O}_1^{\mathrm{CT}}(\eps)\big\}_0 - \Delta_\eps\mathcal{O}_1^{\mathrm{CT}}(\eps)
+  \Bigg].
+  \end{aligned}
+  \end{equation}
+  In~\eqref{eq:s2-explicit}: (i) two-loop graphs carry \emph{a single} $\check{K}_\eps$ cut alongside $P(\eps,L)$ edges; (ii) singular counterterms $\mathcal{O}_1^{\mathrm{CT}}(\eps), S_{\mathrm{int},1}^{\mathrm{CT}}(\eps)$ are acted upon by $s_0, \check{K}_\eps, -\Delta_\eps$ inside $\mathcal{M}_\eps^B$, canceling UV subdivergences when an uncut $P(\eps,L)$ subloop becomes hard; (iii) $s_1$ acts on $\mathcal{O}$ inside the subtracted term $-\big[(s_1\mathcal{O})_\eps[L]\big]_{\hbar^2,\mathrm{irr}}$, whose $1$-loop $P(\eps,L)$ graphs on $s_1\mathcal{O}$ plus $(s_1\mathcal{O})_1^{\mathrm{CT}}(\eps)$ cancel the nonlocal $L$-dependent tail arising when the $\check{K}_\eps$-cut subloop shrinks to $s_1\mathcal{O}$ while the outer loop remains at scale $L$; and (iv) two-loop local counterterms cancel the remaining overall UV pole, rendering $s_2\mathcal{O}$ (and inductively every $s_n\mathcal{O}$) UV-finite, $L$-independent, and local.
+
+  \item \textbf{Ghost elimination $s_n\mathcal{O} \mapsto Q_n\mathcal{O}$:} Choosing finite local representative shifts $\widetilde{\mathcal{O}} = \mathcal{O} + \sum_{\substack{k\ge 1\\\mathrm{shifts}}}\hbar^k\mathcal{O}_k$ transforms $\hat{s}\widetilde{\mathcal{O}} = \hat{s}\mathcal{O} + \sum_{\substack{k\ge 1\\\mathrm{shifts}}}\hbar^k\hat{s}\mathcal{O}_k$---so higher-loop operators $s_{n-k}$ act on the \emph{finite} scheme shifts $\mathcal{O}_k$---and eliminates Faddeev--Popov ghost legs ($\partial_{+\dot{a}}\ghc^A \mapsto -2\bar{\lambda}_{\dot{a}}{}^A$ via Proposition~\ref{prop:bmhv-gaugino-equiv}~\eqref{eq:bmhv-nonab-equiv}--\eqref{eq:bmhv-J-equiv}) to extract the physical Noether supercharge (Figure~\ref{fig:q1-workflow}(e); proved to all loop orders in Section~\ref{sec:supercharge}):
+  \begin{equation}\label{eq:qn-from-sn-workflow}
+  \big(\hat{s}\widetilde{\mathcal{O}}\big)_{\hbar^n} = s_n\mathcal{O} + \sum_{\substack{k\in\{1,\dots,n\}\\\mathrm{scheme\ shifts}}} s_{n-k}\mathcal{O}_k,
+  \qquad
+  Q_n\mathcal{O} = \big(\hat{s}\widetilde{\mathcal{O}}\big)_{\hbar^n}\Big|_{\ghc = \varphi^\ddagger = 0}\quad(\text{mod EOM}).
+  \end{equation}
 \end{enumerate}

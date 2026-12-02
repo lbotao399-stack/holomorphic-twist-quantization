@@ -404,7 +404,7 @@ def audit(main: pathlib.Path, story: list[dict] | None, math_files: list[str], s
         "\\widehat{\\mathcal{N}}", "\\mathcal{F}", "\\Pi", "\\BPS", "\\ff", "\\Wmarg", "\\widetilde{K}",
         "\\QBV", "\\QGF", "\\QLF", "\\Qstd", "\\Qmid", "\\Qsplit", "\\Qholb", "\\Qinb", "\\Qoutb", "\\Qacb",
         "\\Pac", "\\PacZ", "\\Phol", "\\Khol", "\\Dhol", "\\Ehol", "\\Eac", "\\Ihol", "\\Ttwist", "\\Oloc",
-        "\\SfreeBV", "\\SsusyBV", "\\dsusy", "\\fpp", "\\fhat", "\\shol", "\\dbar", "\\delta",
+        "\\SfreeBV", "\\SsusyBV", "\\dsusy", "\\fpp", "\\fhat", "\\shol", "\\dbar", "\\delta", "\\dP",
     }
     defs_seen: list[tuple[int, Line, str, str, str]] = []
     for idx, ln in enumerate(lines):
