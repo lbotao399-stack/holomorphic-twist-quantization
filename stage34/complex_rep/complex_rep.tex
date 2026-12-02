@@ -1,0 +1,196 @@
+%======================================================================
+\section{Complex matter representations in the heat-kernel computation}\label{cr:sec}
+
+The kernel~\eqref{eq:all-16-general} is stated for every compact $\fg$ and every unitary representation $\cR$. The direct heat-kernel computations of Chapter~\ref{sec:one-loop} used two theories, super Yang--Mills theory and one adjoint chiral multiplet, and both carry a real representation. A complex representation changes two things in the graphs: the matter line carries an orientation, so $(t_A)^I{}_J$ and $(t_A)^J{}_I$ are different colour factors, and the superpotential $\Wb^{IJK}$ couples fields from different irreducible summands. This section computes $s_1$ graph by graph in Costello's heat-kernel regularization~\cite{Costello} for gauge theories with the vector-like matter content
+\begin{equation}\label{cr:eq-R}
+\fg = \mathfrak{u}(N),\qquad \cR = \mathbf{N}\oplus\bar{\mathbf{N}}\oplus\mathbf{1},\qquad
+W = y\,S\,\tilde{Q}\cdot Q + \tfrac{y}{3}S^3,\qquad \Wb = \bar{y}\,\bar{S}\,\bar{\tilde{Q}}\cdot\bar{Q} + \tfrac{\bar{y}}{3}\bar{S}^3,
+\end{equation}
+for $N = 2$ on all letter pairs and colour components, and for $\mathfrak{su}(3)$ with $\mathbf{3}\oplus\bar{\mathbf{3}}\oplus\mathbf{1}$ on the matter pairs. Both $\mathbf{N}$ and $\bar{\mathbf{N}}$ are complex irreducible representations, the cubic anomaly $\tr_\cR(t_A\{t_B, t_C\})$ cancels between them, and $\tr_\cR t_A = 0$, so no tadpole and no Fayet--Iliopoulos term is generated.
+
+\subsection{The theory as a block of the adjoint engine}\label{cr:sec-embed}
+
+The engine of Chapter~\ref{sec:one-loop} realizes colour by $\mathfrak{gl}(N_T)$ double lines with one adjoint chiral multiplet and $W = \frac{y}{3}\tr\phi^3$. Split $N_T = N + 1$ and keep the vector multiplet on the block $(i, j)$, $i, j < N$, and the chiral multiplet on the complementary entries:
+\[
+\phi = \begin{pmatrix} 0 & Q\\ \tilde{Q} & S\end{pmatrix},\qquad
+V = \begin{pmatrix} V_{\mathfrak{u}(N)} & 0\\ 0 & 0\end{pmatrix},\qquad
+\tfrac{1}{3}\tr\phi^3 = S\,\tilde{Q}\cdot Q + \tfrac{1}{3}S^3 .
+\]
+Figure~\ref{cr:fig-blocks} shows the blocks and the three kinds of internal lines of a triangle on a matter pair.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}]
+  \begin{scope}
+    \node[tag] at (-0.3, 2.9) {(a)};
+    \fill[RoyalBlue!18] (0,1) rectangle (2,2.6);
+    \fill[PineGreen!18] (2,1) rectangle (2.6,2.6);
+    \fill[PineGreen!18] (0,0.4) rectangle (2,1);
+    \fill[BrickRed!18] (2,0.4) rectangle (2.6,1);
+    \draw[line width=0.6pt] (0,0.4) rectangle (2.6,2.6);
+    \draw[black!60] (2,0.4) -- (2,2.6) (0,1) -- (2.6,1);
+    \node[lbl] at (1,1.8) {$V, \lambda, D, \ghc$};
+    \node[lbl] at (2.3,1.8) {$Q$};
+    \node[lbl] at (1,0.7) {$\tilde{Q}$};
+    \node[lbl] at (2.3,0.7) {$S$};
+    \node[lbl, anchor=north] at (1.3,0.3) {$\mathfrak{gl}(N+1)$ double line, $\phi$ on the green and red blocks};
+  \end{scope}
+  \begin{scope}[shift={(5.6,0.2)}]
+    \node[tag] at (-0.5, 2.7) {(b)};
+    \node[draw, circle, inner sep=1.6pt, fill=black] (O) at (0,1.2) {};
+    \node[lbl, anchor=east] at (-0.15,1.2) {$\bar{\phi}_J\hat{\psi}_+{}^I$};
+    \node[draw, circle, inner sep=1.4pt, fill=PineGreen!80!black] (I1) at (1.8,2.3) {};
+    \node[draw, circle, inner sep=1.4pt, fill=PineGreen!80!black] (I2) at (1.8,0.1) {};
+    \draw[line width=0.7pt, PineGreen!70!black] (O) -- (I1);
+    \draw[line width=0.7pt, PineGreen!70!black] (O) -- (I2);
+    \draw[line width=0.7pt, RoyalBlue, decorate, decoration={snake, amplitude=1.2pt, segment length=5pt}] (I1) -- (I2);
+    \node[lbl, anchor=west] at (1.95,1.2) {$V$, $D$, $V$--$D$, $\ghc$, $\lambda$; or matter};
+    \draw[dotted, line width=0.7pt] (I1) -- (3.0,2.6);
+    \draw[dotted, line width=0.7pt] (I2) -- (3.0,-0.2);
+    \node[lbl, anchor=west] at (3.0,2.6) {$x_1$};
+    \node[lbl, anchor=west] at (3.0,-0.2) {$x_2$};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) The restricted theory inside the adjoint engine: the vector multiplet lives on the $\mathfrak{gl}(N)$ block (blue), the chiral multiplet on $Q$, $\tilde{Q}$ (green) and $S$ (red). (b) A triangle on a matter pair: the letter lines (green) carry matter, the line $I_1I_2$ carries every field of either multiplet allowed by the colour flow, including the $V$--$D$ mixing of $\Qstd$; the outputs (dotted) sit at the segment points $x_1$, $x_2$ of~\eqref{eq:segment-points}.}
+\label{cr:fig-blocks}
+\end{figure}
+
+Every generator of $\mathfrak{u}(N)$ preserves this block decomposition, $[V, \phi]$ acts on $Q$ by $V Q$ and on $\tilde{Q}$ by $-\tilde{Q}V$, and $S$ is inert. The restricted action is therefore the general $\mathcal{N}=1$ action of $(\mathfrak{u}(N), \cR, W, \Wb)$ of~\eqref{cr:eq-R}, with the same field normalizations, gauge-fixing fermion and twist as the article. The classical master equation of the restricted action is checked directly: $\QBV S_3 = 0$ for every sector and every colour triple, and $\QBV S_4 + \frac{1}{2}\{S_3, S_3\} = 0$ on gauge, gauge--matter and Yukawa channels with all three intermediate channels; the opposite sign of the bracket fails on every nonempty case.
+
+\subsection{The dictionary to the article's letters}\label{cr:sec-dict}
+
+The tensors of~\eqref{eq:all-16-general} are read off in the engine basis $T_A = E_{ij}$ ($i, j < N$) of $\fg$ and $e_I = E_{ij}$ (the other entries) of $\cR$:
+\begin{equation}\label{cr:eq-dict}
+\kappa_{AB} = -\tr(T_AT_B),\qquad [T_B, T_C] = -C^A{}_{BC}T_A,\qquad [T_A, e_J] = \ii(t_A)^I{}_Je_I,
+\end{equation}
+with the letters $\ghc^A = -\ghc^A_{\mathrm{eng}}$, $\bar{\phi}_I = \kappa_{IJ}\bar{\phi}^J_{\mathrm{eng}}$, $\hat{\psi}_+{}^I = \Psi^I_{\mathrm{eng}}$, $\fhat{}^A = -2\ii\,\mathfrak{f}^A_{\mathrm{eng}}$, $\bar{\lambda}_{\dot{a}}{}^A = \bar{\lambda}^A_{\dot{a},\mathrm{eng}}$ and
+\begin{equation}\label{cr:eq-Wbar}
+\Wb^{IJK} = -\bar{y}\big(\tr(E^IE^JE^K) + \tr(E^IE^KE^J)\big),\qquad E^I := \kappa^{IJ}e_J .
+\end{equation}
+The two normalizations $\fhat = -2\ii\,\mathfrak{f}_{\mathrm{eng}}$ and the sign of~\eqref{cr:eq-Wbar} are solved from the tree-level variations of the letters, and then the engine's $s_0$ on every letter and every colour component equals~\eqref{eq:bv-completed-q-action} term by term. For $N = 2$ the tensors give $C_2(\mathbf{2}) = C_2(\bar{\mathbf{2}}) = 2$, $C_2(\mathbf{1}) = 0$ and $\tr_\cR(t_At_B) = 2\kappa_{AB}$ in this normalization of $\kappa$.
+
+\subsection{Conventions C111 and C135}\label{cr:sec-conv}
+
+The engines use $s\ghc = -\frac{g}{2}C\ghc\ghc$ and $\delta\phi = +\ii g\ghc^At_A\phi$ (C111). The author's live text uses $\nabla_\mu = \partial_\mu - \ii gV_\mu$, $\delta V = -\nabla\ghc$, $\delta\phi = -\ii g\ghc^At_A\phi$, $s\ghc = +\frac{g}{2}C\ghc\ghc$ (C135). With the same letters and the same $C$, $t$, $\kappa$, $\Wb$, every C135 formula is the C111 formula with $g \mapsto -g$: terms even in $g$, including $\bar{\lambda} = -\frac{1}{2}\partial_+\ghc$ and every $y\bar{y}$ term, are unchanged, and terms odd in $g$, including every $g\Wb$ entry of~\eqref{eq:all-16-general}, change sign. We compared with the C111 form of~\eqref{eq:all-16-general} in \texttt{article\_rewrite}; under $g \mapsto -g$ it becomes, entry by entry, the C135 form of the live text (\texttt{sec3\_dr\_oneloop.tex}), whose $g\Wb$ entries read $+4\sqrt{2}g$, $-4\sqrt{2}g$, $-2\ii g$, $-2\ii g$.
+
+\subsection{The graphs}\label{cr:sec-graphs}
+
+For a letter pair $\mathcal{X}^{c_X}(x')\,\mathcal{Y}^{c_Y}(x'')$ with open colour components, the one-loop graphs whose loop passes through both letters are the triangle $\mathcal{O}$--$I_1$--$I_2$ with $\check{K}_\eps$ on each of its three lines, the bubble through a quartic vertex, and the bubble through one cubic vertex with one output letter ($2 \to 1$). Every field of the restricted action runs on every line, so the graphs contain gluon exchange, the $D$-term contact $g\,D^A\bar{\phi}_Jt_A{}^J{}_I\phi^I$, the gaugino Yukawas, the $W$ and $\Wb$ Yukawas, the ghost vertices of $\mathcal{L}_{\mathrm{BV}}(\xi)$, and the $V$--$D$ mixing of $\Qstd$, $P_{\mathrm{std}}(V_\mu, D) \neq 0$. The internal colour of the line $I_1I_2$ and every output colour are summed. We use the single attachment, in which the output of $\mathcal{X}$'s side sits at $p_1$, the momentum of $x_1$ in~\eqref{eq:segment-points}; the other attachment is the same computation for $(\mathcal{Y}, \mathcal{X})$. The class is the projection $\pi \otimes \pi$ of the two output legs on holomorphic momenta, compared with~\eqref{eq:all-16-general} through~\eqref{cr:eq-dict}--\eqref{cr:eq-Wbar}, input derivatives being generated by the segment points~\eqref{eq:segment-points}.
+
+\subsection{Result: every pair and every colour component}\label{cr:sec-result}
+
+\begin{table}[H]
+\centering\footnotesize
+\input{pairs_table}
+\caption{Heat-kernel $s_1$ on single attachments $\mathcal{X}^{c_X}(x')\,\mathcal{Y}^{c_Y}(x'')$ against~\eqref{eq:all-16-general}. \emph{comp.}: colour components $(c_X, c_Y)$ computed (for $\mathfrak{u}(2)$ every allowed one; for $(\fhat, \fhat)$ one per orbit of the relabelling $0 \leftrightarrow 1$); $\neq 0$: components with a nonzero predicted class; $\Qstd$, $\Qsplit$: the class equals the prediction on every output colour pair; then the absence of $\log\frac{3}{2}$ from the class and of $1/\eps$ from all graphs, and the absence of the chiral coupling $y$ from the class.}
+\label{cr:tab-pairs}
+\end{table}
+
+\begin{proposition}[Direct heat-kernel $s_1$ for complex representations]\label{cr:prop-result}
+For $(\mathfrak{u}(2), \mathbf{2}\oplus\bar{\mathbf{2}}\oplus\mathbf{1}, W, \Wb)$ of~\eqref{cr:eq-R}, in $\Qstd$ and in $\Qsplit$, on every ordered pair of letters in $\{\ghc, \bar{\phi}, \hat{\psi}_+, \fhat\}$ and every colour component computed (Table~\ref{cr:tab-pairs}):
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item the class of the one-loop graphs equals the kernel~\eqref{eq:all-16-general} with the tensors~\eqref{cr:eq-dict}--\eqref{cr:eq-Wbar}, entry by entry and output colour by output colour, including the $g\Wb$ entries of $(\hat{\psi}_+, \fhat)$, $(\fhat, \hat{\psi}_+)$, $(\hat{\psi}_+, \hat{\psi}_+)$ and the matter loops of $(\fhat, \fhat)$, and it vanishes on the six pairs where~\eqref{eq:all-16-general} vanishes;
+  \item the class is the same in both gauges, contains no $\log\frac{3}{2}$, and no graph has a $1/\eps$ pole; the quartic bubbles and the cut $2 \to 1$ bubbles vanish;
+  \item the class is independent of the chiral coupling $y$, as Theorem~\ref{thm:bridge-bare}(2) requires.
+\end{enumerate}
+\end{proposition}
+
+\noindent The comparison is exact over $\QQ(\ii,\sqrt{2})[g, y, \bar{y}]$ and the momenta. The prediction contains no fitted constant: the two normalizations of~\eqref{cr:eq-dict}--\eqref{cr:eq-Wbar} are fixed at tree level.
+
+\subsection{Where the chiral superpotential enters at chain level}\label{cr:sec-wdep}
+
+The chiral coupling $y$ does enter the graphs. On the pairs $(\bar{\phi}_J, \hat{\psi}_+{}^I)$ the triangle with one $W$ and one $\Wb$ vertex contributes in $\Qstd$, and on $(\bar{\phi}_J, \fhat{}_B)$ the triangle with one $W$ and one gauge vertex contributes at order $gy$. In both cases the $y$-dependent part $\Delta_y$ of the raw output is a $\log\frac{3}{2}$ term, it is absent in $\Qsplit$, and it is exact on the two output legs. On $(\bar{\phi}_J, \hat{\psi}_+{}^I)$ it has the single tensor structure
+\begin{equation}\label{cr:eq-wdep}
+\Delta_y = -\sqrt{2}\,\ii\,\log\tfrac{3}{2}\;\Wb^{IKL}W_{JML}\,F^M(x_1)\,\bar{\phi}_K(x_2),\qquad
+W_{IJK} = -y\big(\tr(e_Ie_Je_K) + \tr(e_Ie_Ke_J)\big),
+\end{equation}
+fitted with one constant on every colour component, and $\Delta_y = \QBV U_y$ with $U_y = h^{(2)}\Delta_y = \frac{2}{3}\log\frac{3}{2}\,\Wb^{IKL}W_{JML}\big(\psi_+{}^M - \frac{\ii}{\sqrt{2}}\bar{F}^{\ddagger M}\big)\bar{\phi}_K$ in engine normalization, a combination with $\pi = 0$. The order-$gy$ term on $(\bar{\phi}, \fhat)$ is $\sqrt{2}\,gy\log\frac{3}{2}$ times $F$ times the letter $\hat{\psi}_+$, again $\QBV$-exact. Thus every $W$-dependent term of $s_1$ is $\QBV$-exact, the transport between the gauges removes it, and $W$ drops out of every class.
+
+\subsection{The gauge algebra $\mathfrak{su}(3)$}\label{cr:sec-su3}
+
+For $\mathfrak{su}(3)$ with $\mathbf{3}\oplus\bar{\mathbf{3}}\oplus\mathbf{1}$ the engine runs on $\mathfrak{gl}(4)$ with $N = 3$, and the internal gauge line of the triangle is projected onto $\mathfrak{su}(3)$: a line on a diagonal colour $(i,i)$ also joins $(j,j)$ with weight $-\frac{1}{3}$, the trace part of the $\mathfrak{u}(3)$ propagator. Gauge outputs are projected onto traceless components on both sides. The tree-level dictionary of Section~\ref{cr:sec-dict} holds on $\mathfrak{u}(3)$ with the same normalizations. On the pairs $(\bar{\phi}, \hat{\psi}_+)$ and $(\hat{\psi}_+, \hat{\psi}_+)$, all $49$ colour components each, the class equals~\eqref{eq:all-16-general} in $\Qstd$ and $\Qsplit$, including the $30$ components with a nonzero $g\Wb$ entry, with the same chain-level structure~\eqref{cr:eq-wdep} of the $y$-dependence. The projection of the internal line acts trivially on these pairs: for $N = 2$ the raw outputs with and without it coincide on all $260$ output blocks, so $\mathfrak{u}(N)$ and $\mathfrak{su}(N)$ differ here through the traceless projection of the ghost outputs.
+
+\subsection{Gaugino letters and derivative patterns}\label{cr:sec-gaugino}
+
+The gaugino letter $\bar{\lambda}_{\dot{a}}{}^A$ enters through $\bar{\lambda}_{\dot{a}} = -\frac{1}{2}\partial_{+\dot{a}}\ghc$ in the class, and an input derivative on a letter at $x'$ or $x''$ acts on the outputs through the segment points~\eqref{eq:segment-points}: $\partial'_{+\dot{a}} \mapsto (1 - r_1)\partial^{(1)}_{+\dot{a}} + (1 - r_1 - r_2)\partial^{(2)}_{+\dot{a}}$ and $\partial''_{+\dot{a}} \mapsto r_1\partial^{(1)}_{+\dot{a}} + (r_1 + r_2)\partial^{(2)}_{+\dot{a}}$ under $\int_{R_1}$. With the gaugino letter computed directly in the engine, $(\bar{\lambda}_{\dot{+}}, \fhat)$ agrees with this prediction on all $16$ colour components in both gauges, and $(\bar{\lambda}, \bar{\phi})$, $(\bar{\lambda}, \hat{\psi}_+)$, $(\bar{\lambda}, \ghc)$, $(\bar{\lambda}, \bar{\lambda})$, which vanish in~\eqref{eq:all-16-general}, vanish on every computed component; so do the patterns $(\partial_{+\dot{+}}\bar{\phi}, \hat{\psi}_+)$, $(\bar{\phi}, \partial_{+\dot{-}}\hat{\psi}_+)$ and the $g\Wb$ pattern $(\partial_{+\dot{+}}\hat{\psi}_+, \hat{\psi}_+)$ on every computed component (Table~\ref{cr:tab-pairs}). The weights $\frac{1}{3}, \frac{1}{6}$ of a single derivative, which are the first moments of $R_1$, are thereby tested for complex $\cR$ and for the $\Wb$ entries.
+
+
+
+%======================================================================
+\section{Operator counterterms with a superpotential}\label{cr:sec-ct}
+
+Lemma~\ref{lem:composite-ct-trio} relates three counterterms: $\mathcal{O}_1^{\mathrm{CT}}$ of the operator, the bulk counterterm $S_1^{\mathrm{CT}}$, and $(s_0\mathcal{O})_1^{\mathrm{CT}}$. In Costello's minimal scheme they are
+\begin{equation}\label{cr:eq-ct-def}
+\mathcal{O}_1^{\mathrm{CT}}(\eps) = A_{\mathcal{O}}\log(\eps\mu^2) - \frac{B_{\mathcal{O}}}{\eps},\qquad
+S_1^{\mathrm{CT}}(\eps) = -A_S\log(\eps\mu^2) + \frac{B_S}{\eps},\qquad
+(s_0\mathcal{O})_1^{\mathrm{CT}}(\eps) = A_P\log(\eps\mu^2) - \frac{B_P}{\eps},
+\end{equation}
+with $A_{\mathcal{O}}$, $A_S$, $A_P$ the coefficients of $\log(L/\eps)$ in the uncut graphs, and~\eqref{eq:three-ct-div-lock} reads, at $\log\eps$ and at $1/\eps$,
+\begin{equation}\label{cr:eq-lock}
+\QBV A_{\mathcal{O}} - \{A_S, \mathcal{O}\}_0 = A_P,\qquad -\QBV B_{\mathcal{O}} + \{B_S, \mathcal{O}\}_0 + B_P = \operatorname{div}_{\eps\to 0^+}(\text{cut graphs}).
+\end{equation}
+On the bilinear sector the logarithm of the bulk is $\QBV$-exact, $A_S = \QBV G_S$ with $G_S$ a sum of single-field rescalings (Section~\ref{cr:sec-bulk}), so it is a field and antifield redefinition. Measured in the rescaled fields, the logarithm of the operator is
+\begin{equation}\label{cr:eq-split}
+\hat{A}_{\mathcal{O}} := A_{\mathcal{O}} + \{G_S, \mathcal{O}\}_0,\qquad \QBV\hat{A}_{\mathcal{O}} + s^{(1)}(A_1) = A_P,
+\end{equation}
+where $\{G_S, -\}_0$ is the derivation that rescales each letter by its field logarithm (in the engine's bracket convention), and $A_1$ is the one-letter part of the logarithm (Section~\ref{cr:sec-lock}).
+
+\subsection{The bulk logarithm is a field redefinition}\label{cr:sec-bulk}
+
+On the matter bilinear of~\eqref{cr:eq-R} the graphs give, for each irreducible summand $\cR_I$ with Casimir $C_2(\cR_I)$,
+\begin{equation}\label{cr:eq-bulk}
+\begin{gathered}
+A_S = \QBV\sum_{\substack{I\\\mathrm{summands}}}\Big[\tfrac{1}{4}(\Wb W)^I{}_I\big(N_{\Phi^I} + N_{\bar{\Phi}_I}\big) + 2C_2(\cR_I)\,g^2N_{\bar{\psi}_I}\Big],\\
+B_S = 2C_2(\cR)\,g^2\,\bar{\phi}\phi,\qquad
+(\Wb W)^I{}_J := \Wb^{IKL}W_{JKL},
+\end{gathered}
+\end{equation}
+where $N_f := f^\ddagger f$ rescales one field and inversely its antifield, $N_\Phi := N_\phi + N_\psi + N_F$, and $W_{IJK} = -y(\tr(e_Ie_Je_K) + \tr(e_Ie_Ke_J))$ is fixed by the engine's $F$-terms against $\mathcal{L}_{\mathrm{pot}}$. The solution is exact and unique up to the $\QBV$-closed rotation $N_{\bar{\Phi}} - N_\Phi$, a symmetry of the free action; its Yukawa part is fixed by the hermitian split, equal rescalings of $\Phi$ and $\bar{\Phi}$. The finite counterterm that restores the quantum master equation is $F_1 = -\frac{3}{2}C_2(\cR)\,g^2\,\partial_\mu\bar{\phi}\,\partial^\mu\phi$, and $\{F_1, \mathcal{X}\} = 0$ on the letters $\bar{\phi}$ and $\hat{\psi}_+$. For the adjoint, $C_2 = 4$ in this normalization, these are the values $8g^2$ and $-6g^2$ of the earlier adjoint computation.
+
+\subsection{The three counterterms of two-letter operators}\label{cr:sec-lock}
+
+On every open-colour monomial of the families below, $B_{\mathcal{O}} = B_P = 0$, no $1/\eps^2$ occurs, and at $\log\eps$
+\begin{equation}\label{cr:eq-lock-full}
+\QBV A_{\mathcal{O}} + s^{(1)}(A_1) - \{A_S, \mathcal{O}\}_0 = A_P
+\end{equation}
+holds exactly, where $A_1$ is the one-letter ($2 \to 1$) part of the logarithm and $s^{(1)}$ its classical variation at order $g$; the term $s^{(1)}(A_1)$ belongs to $s_0(\mathcal{O}_1^{\mathrm{CT}})$ in~\eqref{eq:three-ct-div-lock} and is nonzero when $A_1$ carries colour, as for the $\mathfrak{u}(1)$ gaugino output of $\bar{\phi}_{Q_i}\hat{\psi}_+{}^{Q_i}$.
+
+\subsection{The anomalous dimensions}\label{cr:sec-gamma}
+
+Let $J_I := \bar{\phi}_I\hat{\psi}_+{}^I$ (no sum) and $\gamma_I := \frac{1}{2}(\Wb W)^I{}_I$. Writing $\gamma$ for minus twice the coefficient of $\log L$ on the physical component ($\bar{\phi}\psi_+$, $\bar{\phi}\bar{\phi}$, $\psi_+\psi_+$), in units of $\frac{1}{16\pi^2}$, the vertex graphs and the derivation $\{G_S, -\}$ of~\eqref{cr:eq-bulk} give on the model~\eqref{cr:eq-R} with $N = 2$:
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabular}{@{}l l l l l@{}}
+\toprule
+operator & vertex part & field part & $\gamma$ & structure \\
+\midrule
+$K_Q = J_{Q_i}$ & $2|y|^2(K_{\tilde{Q}} + 2K_S)$ & $2|y|^2K_Q$ & $2|y|^2(K_Q + K_{\tilde{Q}} + 2K_S)$ & \eqref{cr:eq-gamma-K} \\
+$K_S = J_S$ & $2|y|^2(K_Q + K_{\tilde{Q}} + 4K_S)$ & $8|y|^2K_S$ & $2|y|^2(K_Q + K_{\tilde{Q}} + 8K_S)$ & \eqref{cr:eq-gamma-K} \\
+$K = \sum_I J_I$ & & & $6|y|^2(K_Q + K_{\tilde{Q}} + 4K_S)$ & $6\sum_I\gamma_IJ_I$ \\
+$K_Q - K_{\tilde{Q}}$ & & & $0$ & conserved $\mathrm{U}(1)_B$ \\
+$\bar{\phi}_{Q_i}\bar{\phi}_{\tilde{Q}_i}$, $\bar{\phi}_S^2$ & $0$ & $2|y|^2$, $8|y|^2$ & $\gamma_Q + \gamma_{\tilde{Q}}$, $2\gamma_S$ & no vertex \\
+$\hat{\psi}_+{}^{Q_i}\hat{\psi}_+{}^{\tilde{Q}_i}$ & $0$ & $2|y|^2$ & $\gamma_Q + \gamma_{\tilde{Q}}$ & no vertex \\
+\bottomrule
+\end{tabular}
+\caption{One-loop operator logarithms with $W, \Wb \neq 0$ in $\Qstd$ ($|y|^2 = -y\bar{y}$ on the physical slice, $\gamma_Q = \gamma_{\tilde{Q}} = |y|^2$, $\gamma_S = 4|y|^2$). Every entry is even in $g$, hence the same in C111 and C135. The $g^2$ parts vanish.}
+\label{cr:tab-gamma}
+\end{table}
+
+\noindent Every row has the structure
+\begin{equation}\label{cr:eq-gamma-K}
+\begin{gathered}
+\gamma(J_I) = (\Wb W)^I{}_I\,J_I + 2\sum_{\substack{K\\\mathrm{summands}}}\Big(\sum_{\substack{L\\\mathrm{summands}}}|W_{IKL}|^2\Big)J_K,\\
+\gamma\big(\textstyle\sum_IJ_I\big) = 3\sum_{\substack{I\\\mathrm{summands}}}(\Wb W)^I{}_I\,J_I = 6\sum_{\substack{I\\\mathrm{summands}}}\gamma_I\,J_I,
+\end{gathered}
+\end{equation}
+and the chiral-ring composites have $\gamma = \gamma_I + \gamma_J$ with no vertex logarithm. For $\mathcal{N}=4$ super Yang--Mills theory written with $\mathcal{N}=1$ superfields all three chiral fields are equivalent, so~\eqref{cr:eq-gamma-K} gives $\gamma_{\mathcal{K}} = 6\gamma_\Phi^{\mathrm{Yuk}}$. Finiteness, $\gamma_\Phi = 0$, together with the gauge part $-2g^2C_2(\cR)$ of the matter anomalous dimension~\cite[(2.12)]{AGJ}, fixes $\gamma_\Phi^{\mathrm{Yuk}} = 2g^2N$, hence $\gamma_{\mathcal{K}} = 12g^2N/16\pi^2 = 3g^2N/4\pi^2$, the value of~\cite[(106)--(107)]{EJSS}. The Konishi current of~\cite{Konishi} thus has a one-loop anomalous dimension purely from the superpotential. The absence of a $g^2$ term in the Konishi rows agrees with~\cite[(2.9), (2.15)]{AGJ}, where the renormalization factor of the Konishi current without superpotential is $z = \beta/\beta_1 = 1 + \mathcal{O}(g^2)$ with $\mu\,\partial_\mu g^2 = \mathcal{O}(g^4)$, so that its anomalous dimension starts at order $g^4$.
+
+\begin{remark}[Operators charged under the free rotation]\label{cr:rem-charged}
+The field part of an operator of charge $q$ under $N_{\bar{\Phi}} - N_\Phi$ shifts by $q$ times the free parameter of~\eqref{cr:eq-bulk}. The Konishi family has $q = 0$. For $\bar{\phi}\bar{\phi}$ and $\hat{\psi}_+\hat{\psi}_+$ the Yukawa part is fixed by the hermitian split; at order $g^2$ the gauge fermion of $\Qstd$, $\ghc'(\partial\cdot V + \ii D)$, is complex, and the gauge logarithm of the matter multiplet sits on $\bar{\psi}$ alone. The split with equal rescalings of $\psi$ and $\bar{\psi}$ gives the familiar $\gamma_I \ni -2g^2C_2(\cR_I)$, the split with equal rescalings of $\phi$ and $\bar{\phi}$ gives $0$; the physical value of a charged operator involves the operator and its conjugate, and the antichiral letters alone leave it open.
+\end{remark}
+
+\subsection{Each logarithm is a redefinition, an exact term or a derivation}\label{cr:sec-nature}
+
+The bulk logarithm is the field and antifield redefinition~\eqref{cr:eq-bulk}. Its action on an operator is the derivation $\{G_S, -\}$, which rescales each letter. The one-letter logarithm of $\bar{\phi}_J\bar{\phi}_K$ is $W_{JKM}F^M$ up to normalization, and it equals $\QBV Y_1$ for a single letter $Y_1$, so it is the $s_0$-exact term $s_0(Y_1)$ up to a two-leg remainder that keeps~\eqref{cr:eq-lock-full} with $A_1 = 0$. The gauge-variant logarithms of non-invariant monomials cancel in every gauge-invariant family. By~\eqref{cr:eq-lock-full} the three counterterms cancel in $s_1$ at $\log(\eps\mu^2)$, so neither the logarithms nor a change of $\mu$ alters $s_1$ on two legs, and $d_1$ is unaffected; the vertex logarithms of the Konishi family act on operators outside $\ker s_0$ when $\Wb \neq 0$, since $s_0\big(\sum_IJ_I\big) = -\ii\sqrt{2}\,\bar{\phi}_I\partial^I\Wb$.
+

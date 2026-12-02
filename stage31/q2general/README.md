@@ -38,6 +38,17 @@ Re-verification in the C111 convention (all one process each, peak memory ≤ 1.
 * `fff_planar.py`: planar per-face class on $\mathrm{tr}(\cdots\hat f\hat f\hat f\cdots)$ at order 0: $+(N/16\pi^2)^2\frac{g^3}6[(\partial\partial c)(\partial\partial\hat f)-(\partial\partial\hat f)(\partial\partial c)]$
   in the anti-Hermitian basis of appendix B, equal to eq:bmhv-s2 (fit residual $4\cdot10^{-14}$); $-\frac16$ in preC111.
 
+## 0b. Convention C135 (2026-12-02)
+
+The author's comment C135 sets the standard $\nabla_\mu=\partial_\mu-igV_\mu$, $s_{\rm BRST}V=-\nabla c$, $\delta\phi=-igct\phi$,
+$sc=+\frac g2Ccc$: this is C111 with $g\to-g$ in every formula. `Q2_SIGNS=C135` (outputs with suffix `_C135`) builds the
+C111 tensors with $g\to-g$; the dictionary ($\hat f_A=-4b_A$, $\partial_+c=-2\bar\lambda$) and the pairing $M$ are those of C111.
+`symbolic.py` in C135: networks vs engine $3.6\cdot10^{-15}$ ($n=1$), $1.4\cdot10^{-14}$ ($n=2$); $B_1$ = C135 eq:all-16-general
+(C111 with $g\to-g$) network by network on all 16 pairs; 20 nonzero triples; the 25 $g^3$ entries of $B_2$ flip sign relative to
+C111 and the 10 $g^2\bar W$ entries are unchanged (`q2_general_table_C135.tex`, now `article_rewrite/ch07b_table.tex`).
+`fff_planar.py` in C135: Hermitian-basis $(c\hat f)$ coefficient $+i/6$ (C111: $-i/6$); in the anti-Hermitian basis
+$T_A=-it_A$ of the C135 appendix A this is again $+\frac16$, since matrix-form identities are invariant under the change.
+
 ## 1. The formula
 
 $$

@@ -1,0 +1,12 @@
+# Sync log with the author's live article (~/.gemini/antigravity/scratch/holomorphic-twist-article)
+
+The live folder is the reference; GitHub article_current/ can lag behind it. Before every refinement round, and
+again before committing, snapshot the live folder and port every hunk since the last ported snapshot.
+
+| snapshot dir | taken | covers | ported into rewrite |
+|---|---|---|---|
+| source_new/ | 2026-11-30 | author C97–C122 | 44136a8 |
+| source_c134/ | 2026-12-02 | GitHub article_current 902a43b (C123–C134) | ported |
+| source_live/ | 2026-12-02, newest live .tex mtime: Dec 1 23:55 (sec3_action_gauges) | live folder incl. C135 (partly applied by the author) | ported |
+| source_live2/ | 2026-12-02 00:36 (sec3_action_gauges 00:35, main.tex 00:18) | C136 (σ,t,t′,t″ affine path, \hchg red for parameter-dependent factors) | ch05 ported up to live 01:23:10 |
+| source_live3/ | 2026-12-02 03:30 (sec4_diagrams 03:06; = GitHub 3b685d2) | C137 (Ch6–10 rewritten by the author, CT-trio lemma and −K_0 footnote to Ch4, colour-open Konishi) | ported; live re-checked 2026-12-02 04:45, unchanged |

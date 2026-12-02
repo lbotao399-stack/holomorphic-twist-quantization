@@ -24,15 +24,20 @@ earlier ("preC111") article.  In twisted letters the C111 article differential i
 physical letters fhat, phibar, psihat are unchanged and c flips, so every physical tensor entry (S_X, M, B_n, the one-loop
 kernel) with an odd total number of c letters among its inputs and outputs flips sign.  Select with the environment
 variable Q2_SIGNS in {C111 (default), preC111}; output files of the preC111 convention carry the suffix _preC111.
+
+Convention "C135" (comment C135 of the author, 2026-12-02: nabla_mu = d_mu - i g V_mu, s_BRST V = -(nabla c),
+delta_gauge phi = -i g c t phi, s c = +(g/2) C c c) is C111 with g -> -g in every formula: the dictionary (fhat_A = -4 b_A,
+d_{+a} c = -2 lambdabar_a) and the pairing M are those of C111, every tensor entry odd in g flips, entries even in g
+(g^2, g^2 Wbar, Wbar) are unchanged.  Q2_SIGNS=C135 writes output files with the suffix _C135.
 """
 import itertools
 import os
 import numpy as np
 
 CONVENTION = os.environ.get("Q2_SIGNS", "C111")
-if CONVENTION not in ("C111", "preC111"):
-    raise ValueError("Q2_SIGNS must be C111 or preC111")
-SUFFIX = "" if CONVENTION == "C111" else "_preC111"
+if CONVENTION not in ("C111", "preC111", "C135"):
+    raise ValueError("Q2_SIGNS must be C111, preC111 or C135")
+SUFFIX = {"C111": "", "preC111": "_preC111", "C135": "_C135"}[CONVENTION]
 
 TW = ["c", "b", "g", "be"]                       # twisted letters: c, b, gamma, beta
 PH = ["c", "f", "phib", "psi"]                    # physical letters: c, fhat_A, phibar_I, psihat^I
@@ -40,7 +45,7 @@ PH2TW = dict(zip(PH, TW))
 TW2PH = dict(zip(TW, PH))
 PAR = {"c": 1, "b": 0, "g": 0, "be": 1}
 PAR_PH = {p: PAR[PH2TW[p]] for p in PH}
-SCALE = {"c": 1.0, "b": (-4.0 if CONVENTION == "C111" else 4.0), "g": 1.0,
+SCALE = {"c": 1.0, "b": (4.0 if CONVENTION == "preC111" else -4.0), "g": 1.0,
          "be": 1j * np.sqrt(2)}                         # X_phys = SCALE[X_tw] * X_tw
 CONJ = {"c": "b", "b": "c", "g": "be", "be": "g"}
 
@@ -62,8 +67,8 @@ def build_S(th, g=1.0, wbar_scale=1.0, convention="article"):
     convention 'published': (2.5) as printed; 'C111' / 'preC111' select a convention explicitly."""
     if convention == "article":
         convention = CONVENTION
-    if convention == "preC111":
-        g = -g
+    if convention in ("preC111", "C135"):
+        g = -g          # preC111: (2.5) with g -> -g and fhat = 4 b;  C135: C111 with g -> -g, fhat = -4 b
     elif convention not in ("C111", "published"):
         raise ValueError(convention)
     C, t, W = th["C"], th["t"], th["W"] * wbar_scale
@@ -126,6 +131,8 @@ def chain_physical(word_ph, S, M):
 # --------------------------------------------------------------------------- eq:all-16-general (article ch03)
 def all16_general(th, g=1.0):
     """eq:all-16-general in the convention CONVENTION (dispatcher)."""
+    if CONVENTION == "C135":
+        return all16_general_C111(th, -g)
     return all16_general_C111(th, g) if CONVENTION == "C111" else all16_general_preC111(th, g)
 
 

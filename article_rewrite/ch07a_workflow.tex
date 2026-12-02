@@ -1,3 +1,10 @@
+% External supersymmetry-ghost legs (purple dashed), as in the author's preamble.
+\tikzset{fxileg/.style={line width=0.72pt, densely dashed, draw=Violet!85!black}}
+\providecommand{\fxi}[3]{%
+  \draw[fxileg] (#1) -- ++(#2:#3) coordinate (_xip);
+  \fill[Violet!85!black] (_xip) circle (1.05pt);
+  \node[font=\fontsize{6.2}{7}\selectfont, text=Violet!85!black] at ($(#1)+(#2:{#3+0.19cm})$) {$\xi$};
+}
 \section{The loop-by-loop workflow for the quantum differential}\label{sec:workflow}
 
 Renormalization produces many objects that depend on choices: regulators, gauge-fixing operators, singular and finite counterterms of the action, counterterms of composite operators, and lower-loop variations that reappear inside higher-loop graphs. The quantity of physical interest is clean: the quantum differential $\hat{s} = s_0 + \hbar s_1 + \hbar^2 s_2 + \cdots$ on local operators, up to the redefinitions that renormalization leaves free, and above all its invariant content, the pages $(\BPS_r, d_r)$. This chapter turns the passage from the first to the second into an algorithm. Each loop order is one pass through six steps, and each step is either the evaluation of finitely many Feynman graphs or a finite-dimensional problem in linear algebra. Figure~\ref{fig:workflow-loop} shows one pass.
@@ -52,7 +59,7 @@ Two families of operations act on this data. For a bare interaction $S^B_\eps$, 
 \mathrm{Fl}_{\eps,L}(A) := \ee^{S_\eps[L]/\hbar}\,\ee^{\hbar\dP{P(\eps,L)}}\big(A\,\ee^{-S^B_\eps/\hbar}\big),\qquad
 \mathrm{Fl}^{\mathrm{c}}_{\eps,L}(A;B) := \tfrac{1}{\hbar}\big(\mathrm{Fl}_{\eps,L}(AB) - \mathrm{Fl}_{\eps,L}(A)\,\mathrm{Fl}_{\eps,L}(B)\big),
 \end{equation}
-where $S_\eps[L] = \mathcal{W}(P(\eps,L), S^B_\eps)$ as in~\eqref{eq:primer-wick-exp}, and $\mathrm{Fl}^{\mathrm{c}}$ keeps the graphs in which a propagator joins the vertices $A$ and $B$. The regularized operator is $\mathcal{O}_\eps[L] = \mathrm{Fl}_{\eps,L}(\mathcal{O}^B_\eps)$ with $\mathcal{O}^B_\eps = \mathcal{O} + \sum_{\substack{k\ge1\\\mathrm{loop\ orders}}}\hbar^k\mathcal{O}^{\mathrm{CT}}_k(\eps)$, which agrees with~\eqref{eq:costello-source-eps}. At order $\hbar^0$ the flow is the tree dressing $T_L(A) = A(\Phi_L)$ by the classical field map $\Phi_L = \Phi + P(0,L)\,\partial S_{\mathrm{cl}}(\Phi_L)$ of~\eqref{eq:tree-field-map}, which is invertible.
+where $S_\eps[L] = \mathcal{W}(P(\eps,L), S^B_\eps)$ as in~\eqref{eq:primer-wick-exp}, and $\mathrm{Fl}^{\mathrm{c}}$ keeps the graphs in which a propagator joins the vertices $A$ and $B$. The regularized operator is $\mathcal{O}_\eps[L] = \mathrm{Fl}_{\eps,L}(\mathcal{O}^B_\eps)$ with $\mathcal{O}^B_\eps = \mathcal{O} + \sum_{\substack{k\ge1\\\mathrm{loop\ orders}}}\hbar^k\mathcal{O}^{\mathrm{CT}}_k(\eps)$, which agrees with~\eqref{eq:costello-source-eps}. At order $\hbar^0$ the flow is the tree dressing $T_L(A) = A(\Phi_L)$ by the classical field map $\Phi_L = \Phi + P(0,L)\,\partial S_{\mathrm{cl}}(\Phi_L)$ of~\eqref{eq:tree-field-map} (Lemma~\ref{lem:tree-identities} in Chapter~\ref{sec:foundations}), which is invertible.
 
 \subsection{The master identity with one source}\label{subsec:wf-master}
 
@@ -98,28 +105,28 @@ Figure~\ref{fig:wf-insertions} draws the five insertion classes as graphs. Class
   ctv/.style={rectangle, fill=black, minimum size=1.6mm, inner sep=0pt}]
   \begin{scope}[shift={(0,0)}]
     \node[tag] at (-0.5,1.45) {(I)};
-    \node[fins] (O) at (0,0) {}; \node[fvtx] (a) at (1.2,0.75) {}; \node[fvtx] (b) at (1.2,-0.75) {};
+    \node[fins] (O) at (0,0) {}; \fxi{O}{180}{0.40cm} \node[fvtx] (a) at (1.2,0.75) {}; \node[fvtx] (b) at (1.2,-0.75) {};
     \draw[fcut] (O) -- (a); \draw[ln] (O) -- (b); \draw[ln] (a) -- (b);
     \draw[ln] (a) -- (1.8,1.05); \draw[ln] (b) -- (1.8,-1.05);
     \node[lbl] at (0.9,-1.35) {$\{S,\mathcal{O}\}_{\check{K}_\eps}$};
   \end{scope}
   \begin{scope}[shift={(3.1,0)}]
     \node[tag] at (-0.5,1.45) {(II)};
-    \node[fins] (O) at (0,0) {};
+    \node[fins] (O) at (0,0) {}; \fxi{O}{180}{0.40cm}
     \draw[fcut] (O) .. controls (0.9,0.95) and (0.9,-0.95) .. (O);
     \draw[ln] (O) -- (-0.1,1.0); \draw[ln] (O) -- (-0.1,-1.0);
     \node[lbl] at (0.4,-1.35) {$-\hbar\Delta_\eps\mathcal{O}$};
   \end{scope}
   \begin{scope}[shift={(5.4,0)}]
     \node[tag] at (-0.5,1.45) {(III)};
-    \node[fins] (O) at (0,0) {}; \node[fvtx] (a) at (1.2,0.75) {}; \node[fvtx] (b) at (1.2,-0.75) {};
+    \node[fins] (O) at (0,0) {}; \fxi{O}{180}{0.40cm} \node[fvtx] (a) at (1.2,0.75) {}; \node[fvtx] (b) at (1.2,-0.75) {};
     \draw[ln] (O) -- (a); \draw[ln] (O) -- (b); \draw[fcut] (a) -- (b);
     \draw[ln] (a) -- (1.8,1.05); \draw[ln] (b) -- (1.8,-1.05);
     \node[lbl] at (0.9,-1.35) {$-\tfrac12\{S,S\}_{\check{K}_\eps}$};
   \end{scope}
   \begin{scope}[shift={(8.5,0)}]
     \node[tag] at (-0.5,1.45) {(IV)};
-    \node[fins] (O) at (0,0) {}; \node[fvtx] (a) at (1.0,0) {};
+    \node[fins] (O) at (0,0) {}; \fxi{O}{180}{0.40cm} \node[fvtx] (a) at (1.0,0) {};
     \draw[ln] (O) -- (a);
     \draw[fcut] (a) .. controls (1.9,0.85) and (1.9,-0.85) .. (a);
     \draw[ln] (O) -- (-0.1,1.0);
@@ -127,13 +134,13 @@ Figure~\ref{fig:wf-insertions} draws the five insertion classes as graphs. Class
   \end{scope}
   \begin{scope}[shift={(11.2,0)}]
     \node[tag] at (-0.5,1.45) {(V)};
-    \node[fins] (O) at (0,0) {}; \node[ctv] (c) at (1.1,0.55) {}; \node[fvtx] (b) at (1.1,-0.65) {};
+    \node[fins] (O) at (0,0) {}; \fxi{O}{180}{0.40cm} \node[ctv] (c) at (1.1,0.55) {}; \node[fvtx] (b) at (1.1,-0.65) {};
     \draw[ln] (O) -- (c); \draw[ln] (O) -- (b); \draw[ln] (c) -- (b);
     \draw[ln] (c) -- (1.7,0.9); \draw[ln] (b) -- (1.7,-1.0);
     \node[lbl] at (0.8,-1.35) {$S^{\mathrm{CT}},\ \mathcal{O}^{\mathrm{CT}}$};
   \end{scope}
 \end{tikzpicture}
-\caption{The insertion classes of~\eqref{eq:wf-five-insertions}, drawn at one loop ($\otimes$: operator; dots: interaction vertices; black square: counterterm vertex; crimson double-rail slashed line: the cut $\check{K}_\eps = K_\eps - K_0$; black lines: propagators $P(\eps,L)$). At $n$ loops each class is dressed by further loops, and every line of a loop through $\mathcal{O}$ can carry the cut.}
+\caption{The insertion classes of~\eqref{eq:wf-five-insertions}, drawn at one loop ($\otimes$: operator; dots: interaction vertices; black square: counterterm vertex; crimson double-rail slashed line: the cut $\check{K}_\eps = K_\eps - K_0$; black lines: propagators $P(\eps,L)$; purple dashed line ending in a dot: the constant supersymmetry ghost $\xi$, drawn at the operator for the $\xi$-linear part of $s_n\mathcal{O}$). At $n$ loops each class is dressed by further loops, and every line of a loop through $\mathcal{O}$ can carry the cut.}
 \label{fig:wf-insertions}
 \end{figure}
 
@@ -166,8 +173,8 @@ The subtraction has a direct graphical meaning, which also bounds the number of 
   cblob/.style={blob, draw=BrickRed!80!black, fill=BrickRed!6}]
   \begin{scope}[shift={(0,0)}]
     \node[tag] at (-0.6,1.35) {(a)};
-    \node[fins] (O) at (0,0) {};
-    \node[cblob] (C) at (2.0,0) {\scriptsize $\Gamma_1$};
+    \node[fins] (O) at (0,0) {}; \fxi{O}{180}{0.40cm}
+    \node[cblob] (C) at (2.0,0) {\scriptsize $G_1$};
     \draw[ln] (O) to[bend left=35] (C); \draw[ln] (O) to[bend left=10] (C); \draw[ln] (O) to[bend right=15] (C);
     \node[lbl] at (1.0,0.68) {$k$};
     \draw[ln] (C) -- (3.1,0.45); \draw[ln] (C) -- (3.1,-0.45);
@@ -176,16 +183,16 @@ The subtraction has a direct graphical meaning, which also bounds the number of 
   \end{scope}
   \begin{scope}[shift={(5.6,0)}]
     \node[tag] at (-0.6,1.35) {(b)};
-    \node[fins] (O) at (0,0) {};
-    \node[cblob] (C) at (1.9,0.7) {\scriptsize $\Gamma_1$};
-    \node[blob] (F) at (1.9,-0.75) {\scriptsize $\Gamma_2$};
+    \node[fins] (O) at (0,0) {}; \fxi{O}{180}{0.40cm}
+    \node[cblob] (C) at (1.9,0.7) {\scriptsize $G_1$};
+    \node[blob] (F) at (1.9,-0.75) {\scriptsize $G_2$};
     \draw[ln] (O) to[bend left=15] (C); \draw[ln] (O) to[bend right=5] (C);
     \draw[ln] (O) to[bend left=5] (F); \draw[ln] (O) to[bend right=20] (F);
     \draw[ln] (C) -- (3.0,1.0); \draw[ln] (F) -- (3.0,-1.05);
     \node[lbl] at (4.3,0) {$\hbar^m(s_m\mathcal{O})_\eps[L]$};
   \end{scope}
 \end{tikzpicture}
-\caption{Graphs of~\eqref{eq:wf-master} after the vertex $\mathcal{O}$ is removed. (a) One component $\Gamma_1$ (crimson) carries the insertion and absorbs $k$ letters of $\mathcal{O}$; such graphs give $s_n$, and $k \le n+1$ by~\eqref{eq:wf-loop-count}. (b) A second component $\Gamma_2$ without insertion renormalizes spectator letters; these graphs are the flow of a lower $s_m\mathcal{O}$ and are removed by the subtraction in~\eqref{eq:wf-recursion}.}
+\caption{Graphs of~\eqref{eq:wf-master} after the vertex $\mathcal{O}$ is removed (purple dashed line ending in a dot: the supersymmetry ghost $\xi$ of the $\xi$-linear part). (a) One component $G_1$ (crimson) carries the insertion and absorbs $k$ letters of $\mathcal{O}$; such graphs give $s_n$, and $k \le n+1$ by~\eqref{eq:wf-loop-count}. (b) A second component $G_2$ without insertion renormalizes spectator letters; these graphs are the flow of a lower $s_m\mathcal{O}$ and are removed by the subtraction in~\eqref{eq:wf-recursion}.}
 \label{fig:wf-letter-bound}
 \end{figure}
 
@@ -198,15 +205,15 @@ vanish for $k > n+1$. Consequently $s_n$ is determined by its values on products
 \end{proposition}
 
 \begin{proof}
-\emph{Step 1: loop counting.} Let a graph contain the vertex $\mathcal{O}$ with $k$ of its letters attached, and let removing $\mathcal{O}$ leave $c$ components $\Gamma_1,\dots,\Gamma_c$, joined to $\mathcal{O}$ by $k_1 + \dots + k_c = k$ lines. Each component joined by $k_j$ lines closes at least $k_j - 1$ loops through $\mathcal{O}$, and a counterterm vertex of order $\hbar^j$ counts as $j$ loops. At order $\hbar^n$ therefore
+\emph{Step 1: loop counting.} Let a graph contain the vertex $\mathcal{O}$ with $k$ of its letters attached, and let removing $\mathcal{O}$ leave $c$ components $G_1,\dots,G_c$, joined to $\mathcal{O}$ by $k_1 + \dots + k_c = k$ lines. Each component joined by $k_j$ lines closes at least $k_j - 1$ loops through $\mathcal{O}$, and a counterterm vertex of order $\hbar^j$ counts as $j$ loops. At order $\hbar^n$ therefore
 \begin{equation}\label{eq:wf-loop-count}
 \sum_{\substack{j\in\{1,\dots,c\}\\\mathrm{components}}}(k_j - 1) \le n,\qquad\text{so}\qquad k \le n + c.
 \end{equation}
 \emph{Step 2: one component.} If $c = 1$, the single component carries the insertion and $k \le n+1$.
 
-\emph{Step 3: several components.} We argue by induction on $n$, the case $n = 0$ being the derivation $s_0$. If $c \ge 2$, exactly one component, say $\Gamma_1$, carries the insertion, since~\eqref{eq:wf-master} is linear in the insertion. The graph weight factorizes over the components, because their sole common vertex is $\mathcal{O}$, where the letters are multiplied. Let $\Gamma_1$ have order $\hbar^m$ with $m < n$. Summed over all its graphs at fixed letters, $\Gamma_1$ is the order-$\hbar^m$ bracket of~\eqref{eq:wf-recursion} on those letters, and Theorem~\ref{thm:wf-recursion} gives its limit; the remaining components are flow graphs of the spectator letters at order $\hbar^{n-m}$. Schematically,
+\emph{Step 3: several components.} We argue by induction on $n$, the case $n = 0$ being the derivation $s_0$. If $c \ge 2$, exactly one component, say $G_1$, carries the insertion, since~\eqref{eq:wf-master} is linear in the insertion. The graph weight factorizes over the components, because their sole common vertex is $\mathcal{O}$, where the letters are multiplied. Let $G_1$ have order $\hbar^m$ with $m < n$. Summed over all its graphs at fixed letters, $G_1$ is the order-$\hbar^m$ bracket of~\eqref{eq:wf-recursion} on those letters, and Theorem~\ref{thm:wf-recursion} gives its limit; the remaining components are flow graphs of the spectator letters at order $\hbar^{n-m}$. Schematically,
 \[
-\lim_{\eps\to0^+}\big(\Gamma_1\cdot\Gamma_2\cdots\Gamma_c\big) = T_L(s_m)\cdot\big(\text{flow of the spectators at order }\hbar^{n-m}\big) = \big[\hbar^m(s_m\mathcal{O})_\eps[L]\big]_{\hbar^n} + o(1).
+\lim_{\eps\to0^+}\big(G_1\,G_2\cdots G_c\big) = T_L(s_m)\cdot\big(\text{flow of the spectators at order }\hbar^{n-m}\big) = \big[\hbar^m(s_m\mathcal{O})_\eps[L]\big]_{\hbar^n} + o(1).
 \]
 The recursion subtracts this part. The error term is a remainder that vanishes as a power of $\eps$, multiplied by a flow that grows at most as a power of $\log\frac{L}{\eps}$, so it vanishes in the limit. The flow graphs of $(s_m\mathcal{O})_\eps[L]$ that join output letters of $s_m$ to further letters of $\mathcal{O}$ touch at most
 \[
@@ -299,7 +306,7 @@ Table~\ref{tab:wf-engineering} summarizes the type of each computation and the g
 \toprule
 \textbf{Step} & \textbf{Input} & \textbf{Output} & \textbf{Kind and guarantee} \\
 \midrule
-0 & action modulo $\hbar^n$ & $S^{\mathrm{CT}}_n$, $\mathcal{O}_n$, $S^{\mathrm{fin}}_n$, freedoms~\eqref{eq:wf-action-freedom} & graphs; then linear algebra in $H^{\le1}(\Oloc,s_0)$ at bounded dimension \\
+0 & action modulo $\hbar^n$ & $S^{\mathrm{CT}}_n$, $O_n$, $S^{\mathrm{fin}}_n$, freedoms~\eqref{eq:wf-action-freedom} & graphs; then linear algebra in $H^{\le1}(\Oloc,s_0)$ at bounded dimension \\
 1 & $\mathcal{O}$, $s_m\mathcal{O}$ ($m<n$) & counterterms through $\hbar^{n-m}$; check~\eqref{eq:wf-ct-lock} & graphs; Input~\ref{inp:costello}(1) \\
 2 & Steps 0--1 & classes (I)--(V) at order $\hbar^n$ & graphs on $[1,L/\eps]^{\#\mathrm{lines}}$ \\
 3 & Step 2 & kernels $\Phi^{(n)}_{k\le n+1}$ & subtraction~\eqref{eq:wf-recursion}; Theorem~\ref{thm:wf-recursion} \\
@@ -338,7 +345,7 @@ These statements are the abstract counterparts of the workflow, and Table~\ref{t
 \textbf{Object} & \textbf{Master Ward identity} & \textbf{Heat-kernel workflow} \\
 \midrule
 master Ward identity & renormalized MWI with anomaly~\cite[eq.~(5.12)]{BD} & intertwining identity~\eqref{eq:primer-qme-intertwine} after renormalization \\
-anomaly & $\triangle(V)$, local, order $\hbar$~\cite[eqs.~(69)--(71)]{FR2} & defect $\mathcal{O}_n$ of~\eqref{eq:wf-defect}, classes (III)--(V) \\
+anomaly & $\triangle(V)$, local, order $\hbar$~\cite[eqs.~(69)--(71)]{FR2} & defect $O_n$ of~\eqref{eq:wf-defect}, classes (III)--(V) \\
 derivative of the anomaly & $\triangle_V(X)$~\cite[eq.~(39)]{Rejzner2015}; $A(O\otimes\ee^L)$~\cite[eq.~(128)]{TaslimiTehrani} & $\sum_{\substack{n\ge1\\\mathrm{loop\ orders}}}\hbar^ns_n\mathcal{O}$ from~\eqref{eq:wf-master} and~\eqref{eq:wf-recursion} \\
 quantum differential & $\hat{q} = \hat{s} + \hbar\hat{q}_1 + \cdots$~\cite{Hollands}; $\mathsf{q}$~\cite[eq.~(203b)]{Froeb} & $\hat{s} = s_0 + \hbar s_1 + \cdots$ \\
 nilpotency hierarchy & $s\,\mathsf{q}^{(k)} = -\sum_{\substack{\ell\\\mathrm{orders}}}\mathsf{q}^{(\ell)}\mathsf{q}^{(k-\ell)}$~\cite[eq.~(223)]{Froeb} & consistency~\eqref{eq:wf-consistency} \\
@@ -361,7 +368,7 @@ The first pass of the workflow for $\mathcal{N}=1$ super Yang--Mills theory, wit
 \toprule
 \textbf{Step} & \textbf{Outcome at one loop in $\Qstd$} \\
 \midrule
-0 & The defect $\mathcal{O}_1$ is nonzero, finite and $s_0$-exact on the bilinear sector, $\mathcal{O}_1 = s_0F_1$. The restoring counterterm $-F_1$ is a multiple of the gluon kinetic operator (with matter, also of the scalar one); it involves $V$, $\phi$, $\bar{\phi}$ alone and has vanishing bracket with every letter. The singular mass and logarithmic counterterms cancel the singular parts of the cut bubbles exactly. \\
+0 & The defect $O_1$ is nonzero, finite and $s_0$-exact on the bilinear sector, $O_1 = s_0F_1$. The restoring counterterm $-F_1$ is a multiple of the gluon kinetic operator (with matter, also of the scalar one); it involves $V$, $\phi$, $\bar{\phi}$ alone and has vanishing bracket with every letter. The singular mass and logarithmic counterterms cancel the singular parts of the cut bubbles exactly. \\
 1 & The operator counterterms of all two-letter operators carry no $1/\eps$; their logarithms obey the three-counterterm relation~\eqref{eq:three-ct-div-lock} exactly, each of its three terms being a separate graph sum. \\
 2--3 & $s_1$ on all two-letter operators equals the kernel~\eqref{eq:all-16-general} up to the overall convention of Section~\ref{subsec:wf-signs}, and involves at most two letters. \\
 4 & $s_0s_1 + s_1s_0 = 0$ holds on every pair; the Konishi representative shift is the conjugation by a finite operator counterterm $\mathcal{O}_1$, a constant multiple of $\tr(V_{+\dot{a}}\bar{\lambda}^{\dot{a}})$. \\
@@ -372,4 +379,4 @@ The first pass of the workflow for $\mathcal{N}=1$ super Yang--Mills theory, wit
 \label{tab:wf-one-loop}
 \end{table}
 
-The Konishi operator at $W = \Wb = 0$ shows how the steps interlock. Its one-loop logarithm in $\Qstd$ vanishes: the gluon exchange and the exchange through the $V$--$D$ mixing of the standard gauge cancel already in the integrand, consistently with the absence of a one-loop anomalous dimension for the Konishi current without superpotential. With $W, \Wb \neq 0$ the logarithm is the Yukawa term, and the three-counterterm relation is nontrivial: the operator counterterm, the bulk counterterm and the counterterm of $s_0\mathcal{O}_{\mathrm{Kon}}$, which mixes into the equation of motion of $F$, combine exactly as~\eqref{eq:three-ct-div-lock} requires.
+The colour-open Konishi operator at general $(W, \Wb)$ shows how the steps interlock. Without superpotential its one-loop logarithm in $\Qstd$ vanishes: the gluon exchange and the exchange through the $V$--$D$ mixing of the standard gauge cancel already in the integrand, consistently with the absence of a one-loop anomalous dimension for the Konishi current without superpotential. With $W, \Wb \neq 0$ the logarithm is the Yukawa term, and the three-counterterm relation is nontrivial: the operator counterterm, the bulk counterterm and the counterterm of $s_0\mathcal{O}_{\mathrm{Kon}}$, which mixes into the equation of motion of $F$, combine exactly as~\eqref{eq:three-ct-div-lock} requires.

@@ -1,0 +1,285 @@
+% Stage 34, gap 3: abelian factors.  Conventions C135 (nabla = d - i g V, delta V = -nabla c, delta phi = -i g c t phi,
+% s c = +(g/2) C c c); spin generators S_L, S_R; hbar^n delta S_n and O_n (C98).  Drop-in draft for Chapters 6-7 and
+% Appendix C of article_rewrite; labels prefixed ab:.
+\section{Reductive gauge algebras: Fayet--Iliopoulos terms, kinetic mixing, and the one-loop supercharge}\label{ab:sec}
+
+The physical theorems of Chapters~\ref{sec:one-loop}--\ref{sec:all-loop} are stated for a compact semisimple gauge algebra. Gauge theories of particle physics carry abelian factors, and an abelian factor brings three couplings that a semisimple algebra forbids: a Fayet--Iliopoulos parameter $\zeta_a$ multiplying $\int\dd^4x\,D^a$, a symmetric kinetic matrix $K_{ab}$ that mixes the abelian field strengths, and abelian $\theta$-angles. This section extends the existence theorem, the twist comparison, the deformation cohomology and the one-loop supercharge to
+\begin{equation}\label{ab:eq-reductive}
+\fg = \fg_{\mathrm{ss}} \oplus \mathfrak{a},\qquad \mathfrak{a} = \mathfrak{u}(1)^{k} = \mathrm{span}\{e_a\}_{a=1}^{k},\qquad
+\kappa = \kappa_{\mathrm{ss}} \oplus K,\qquad K_{ab} = K_{ba},\ K > 0 ,
+\end{equation}
+with matter in a finite-dimensional unitary representation $\cR$ on which the abelian generators act by charge matrices $t_a := t(e_a) \in \End_{\fg}(\cR)$, diagonal in a weight basis, $(t_a)^I{}_J = q_{a,I}\,\delta^I{}_J$. Figure~\ref{ab:fig-map} lists every place where the article uses semisimplicity and the statement that replaces it.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  use/.style={draw=black!60, rounded corners=2pt, fill=gray!5, align=left, font=\scriptsize, inner sep=3pt, text width=4.6cm},
+  res/.style={draw=PineGreen!70!black, rounded corners=2pt, fill=PineGreen!6, align=left, font=\scriptsize, inner sep=3pt, text width=6.3cm},
+  arr/.style={-{Stealth[length=1.6mm]}, line width=0.5pt, black!60}]
+  \node[use] (u1) at (0,0) {$\Delta_\eps S_{\mathrm{int}}$ tadpoles $\tr_\cR(t_A)K_\eps(0)\ghc^A$, $C^B{}_{BA}K_\eps(0)\ghc^A$ (Ch.~\ref{sec:one-loop}, cut formula)};
+  \node[res] (r1) at (6.0,0) {vanish for every compact $\fg$: $C^B{}_{BA} = 0$, and $\cR$, $\bar\cR$ and bosons, fermions cancel pairwise (Lemma~\ref{ab:lem-tadpole})};
+  \node[use] (u2) at (0,-1.25) {split-gauge tadpoles and bubbles (Theorem~\ref{thm:bridge-bare})};
+  \node[res] (r2) at (6.0,-1.25) {vanish for compact $\fg$; the Fayet--Iliopoulos vertex decouples (Proposition~\ref{ab:prop-inert})};
+  \node[use] (u3) at (0,-2.5) {$(\fg^*)^\fg = 0$, $[\fg,\fg] = \fg$, Whitehead lemmas (Lemma~\ref{lem:enum}, Theorem~\ref{thm:def})};
+  \node[res] (r3) at (6.0,-2.5) {new classes: $H^{-2} \cong \mathfrak{a}_0$, charge deformations in $H^0$, free-abelian brackets (Theorem~\ref{ab:thm-def})};
+  \node[use] (u4) at (0,-3.75) {anomaly classes, Adler--Bardeen, stability of couplings (Theorems~\ref{thm:physical-existence-full}, \ref{thm:transfer})};
+  \node[res] (r4) at (6.0,-3.75) {condition $\kappa^\cR_{(ABC)} = 0$ on all of $\fg$; extra abelian candidates excluded; couplings $(g_{\mathrm{ss}}, K, \zeta, q, W, \Wb)$ (Theorems~\ref{ab:thm-anom}, \ref{ab:thm-exist})};
+  \node[use] (u5) at (0,-5.0) {one-point loops of the $\Wb$ counterterm analysis (Proposition~\ref{prop:one-loop-wbar}); Konishi bridge bubbles};
+  \node[res] (r5) at (6.0,-5.0) {zero: the one-point line is a $D$ line at zero momentum; the bridge bubble violates the twisted degree (Lemma~\ref{ab:lem-tadpole})};
+  \foreach \i in {1,...,5} \draw[arr] (u\i.east) -- (r\i.west);
+\end{tikzpicture}
+\caption{Every use of semisimplicity in the physical theorems (left) and its reductive replacement (right).}
+\label{ab:fig-map}
+\end{figure}
+
+\subsection{The reductive action and its new couplings}\label{ab:subsec-setting}
+
+\begin{definition}[Reductive $\mathcal{N}=1$ BV action]\label{ab:def-action}
+For the data~\eqref{ab:eq-reductive}, a Fayet--Iliopoulos parameter $\zeta \in \mathfrak{a}^*$ and $W, \Wb$ as in Definition~\ref{def:n1-bv-action}, set
+\begin{equation}\label{ab:eq-action}
+S_{K,\zeta}(\xi) := S(\xi)\big|_{\kappa = \kappa_{\mathrm{ss}}\oplus K} + \zeta_a\int_{\RR^4}\dd^4x\,D^a .
+\end{equation}
+\end{definition}
+
+For an abelian index $a$ the structure constants obey $C^a{}_{BC} = 0 = C^A{}_{aC}$, so on the abelian vector multiplet~\eqref{eq:L-bv-xi} reduces to
+\begin{equation}\label{ab:eq-abelian-s}
+s V_\mu{}^a = -\partial_\mu\ghc^a - \xi^b(\sigma_\mu)_{b\dot{c}}\bar{\lambda}^{\dot{c}a},\qquad
+s\lambda_+{}^a = -D^a + \ii f_{+-}{}^a,\qquad
+s D^a = -\ii\xi^b(\sigma^\mu)_{b\dot{c}}\partial_\mu\bar{\lambda}^{\dot{c}a},\qquad
+s\ghc^a = 0,
+\end{equation}
+with $f_{+-}{}^a = \frac{1}{2}(\partial_{+\dot{a}}V_-{}^{\dot{a}a} + \partial_{-\dot{a}}V_+{}^{\dot{a}a})$ at $\xi_0$. Hence $s\int D^a = 0$, the master equation $\{S_{K,\zeta}, S_{K,\zeta}\} = 0$ holds, and the matrix $K$ enters the kinetic terms and the completed letter
+\begin{equation}\label{ab:eq-letter}
+\fhat{}_a := K_{ab}\fpp{}^b + 2\ii\lambda^{\ddagger -}{}_a = -4\ghb^{(0)}_a ,
+\end{equation}
+the lower-index form of~\eqref{eq:letters-as-hol} on the abelian block. The abelian $\theta$-terms $\theta_{ab}\int\varepsilon^{\mu\nu\rho\sigma}f_{\mu\nu}{}^af_{\rho\sigma}{}^b = 4\theta_{ab}\int\partial_\mu(\varepsilon^{\mu\nu\rho\sigma}V_\nu{}^a\partial_\rho V_\sigma{}^b)$ are total derivatives and vanish in $\Oloc$.
+
+\subsection{Tadpoles and trace identities}\label{ab:subsec-tadpole}
+
+\begin{lemma}[Tadpoles for compact $\fg$]\label{ab:lem-tadpole}
+Let $\fg$ be compact, possibly with abelian factors.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item $\Delta_\eps S_{\mathrm{int}} = 0$: the ghost terms cancel by $C^B{}_{BA} = 0$, and the matter terms cancel pairwise between $(\phi, \bar\phi)$, $(F, \bar F)$, $(\psi, \bar\psi)$, and between bosons and fermions.
+  \item In $\Qsplit$ every one-loop tadpole vanishes: the matter line of $D\bar\phi t\phi$ is $\langle\phi\bar\phi\rangle_{t=1} = 0$, a heat line $K_L$ at one vertex gives the cancellation of~(1), and no cubic monomial carries two legs of $\PacZ$ (Proposition~\ref{prop:quartic-vertex-check}(2)).
+  \item The bubble of a two-letter operator closed at one cubic vertex, whose colour factor is $\tr_\cR(t_a)$, vanishes by the twisted degree: its single output letter would carry $\mathrm{tdeg} = \mathrm{tdeg}(\bar\phi_I) + \mathrm{tdeg}(\hat\psi_+{}^I) + 1 = 2$, while $\ghc^a$ and $\fhat{}_a$ have $\mathrm{tdeg} = 1$ and $0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $\Delta_\eps$ contracts a field with its own antifield at one vertex. With the matter terms $-\ii g\ghc^A(t_A)^I{}_J\varphi^J\varphi^\ddagger_I$ for $\varphi \in \{\phi, \psi_a, F\}$ and $+\ii g\ghc^A\bar\varphi_J(t_A)^J{}_I\bar\varphi^{\ddagger I}$ for the barred fields, the contraction gives $\mp\ii g\tr_\cR(t_A)K_\eps(0)\ghc^A$ with opposite signs for a field and its conjugate, and with the sign $(-1)^{|\varphi|}$ for statistics; the sum over the six species is zero for every representation. The gauge terms give $C^B{}_{BA}K_\eps(0)\ghc^A$, and $C^B{}_{BA} = \tr\ad(e_A) = 0$ for every compact (unimodular) $\fg$. (2) The three statements are read off Tables~\ref{tab:t-matter-propagators}--\ref{tab:t-vector-propagators} at $t = 1$ and from~(1). (3) In the twisted grading of Section~\ref{subsec:main-equiv}, $\mathrm{tdeg}(\gamma^{(0)}_I) + \mathrm{tdeg}(\beta^{(0)I}) = r_I + (1 - r_I) = 1$, and $s_1$ raises $\mathrm{tdeg}$ by one; a $\tr_\cR(t_a)$ loop ends on a single adjoint-valued letter, and $\partial_{+\dot{a}}$ keeps $\mathrm{tdeg}$.
+\end{proof}
+
+\subsection{The Fayet--Iliopoulos vertex is inert}\label{ab:subsec-fi}
+
+The parameter $\zeta_a$ has weight two, like a squared mass, and enters the interaction as a vertex with a single leg, the auxiliary field $D^a$ at zero momentum (Figure~\ref{ab:fig-fi}(a)). Costello's regularization keeps the zero mode out of every line.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.4,0.95) {(a)};
+    \node[fins] (fi) at (0,0) {};
+    \node[fvtx] (v) at (2.0,0) {};
+    \draw[faux] (fi) -- node[lbl, above] {$D^a$, $k = 0$} (v);
+    \draw[fbos] (2.8,0.55) -- (v);
+    \draw[fbos] (v) -- (2.8,-0.55);
+    \node[lbl, left] at (-0.2,0) {$\zeta_a$};
+    \node[lbl] at (1.0,-0.75) {$P(\eps,L)(0)\big|_{D\bullet} = 0$};
+    \node[lbl, right] at (2.8,0.55) {$\phi$};
+    \node[lbl, right] at (2.8,-0.55) {$\bar\phi$};
+  \end{scope}
+  \begin{scope}[shift={(5.4,0)}]
+    \node[tag] at (-0.4,0.95) {(b)};
+    \node[fvtx] (w) at (0.6,0) {};
+    \draw[fbos] (1.35,0) circle (0.75);
+    \draw[faux] (-0.6,0) -- node[lbl, above] {$D^a$} (w);
+    \node[lbl] at (1.35,-1.05) {$S_{\mathrm{int},1}[L] \ni g\,\tr_\cR(t_a)\,\tfrac{1}{16\pi^2}\big(\tfrac{1}{\eps}-\tfrac{1}{L}\big)\!\int\! D^a$};
+  \end{scope}
+  \begin{scope}[shift={(9.4,0)}]
+    \node[tag] at (-0.4,0.95) {(c)};
+    \node[fins] (fi2) at (0,0) {};
+    \node[fvtx] (v2) at (1.6,0) {};
+    \draw[fcon] (fi2) -- node[lbl, above] {$\Delta^{(t')}_{\eps,L}(0) = t'$} (v2);
+    \node[lbl, right] at (1.7,0) {$\lambda^{\ddagger +}{}_a$};
+    \node[lbl] at (0.8,-0.5) {no vertex carries $\lambda^{\ddagger+}{}_a$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The Fayet--Iliopoulos vertex $\otimes$ (stripped factor $-\zeta_a/\hbar$). (a) Its $D^a$ leg carries zero momentum, and every propagator with a $D$ end vanishes there in the covariant family and along the $t$-path. (b) The one-loop $D^a$ tadpole of the scalar loop, the source of the Fayet--Iliopoulos counterterm. (c) Along the $t'$-path the contact line $\langle D, \lambda^{\ddagger +}\rangle$ is nonzero at zero momentum, but the abelian antifield $\lambda^{\ddagger +}{}_a$ appears in no interaction vertex.}
+\label{ab:fig-fi}
+\end{figure}
+
+\begin{proposition}[Inertness of the Fayet--Iliopoulos term]\label{ab:prop-inert}
+Let $S_{\mathrm{int}}[L]$ be a quantization of $S_{K,0}$ in any gauge of the covariant family of Table~\ref{tab:sigma-propagators}, in $\Qmid$ or in $\Qsplit$, at finite $\eps$ and $L$.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item Every propagator with a $D$ end vanishes at zero momentum: $\langle V_\mu D\rangle = -\sigma k_\mu\mathcal{D}_{\eps,L}(k)$, $\langle DD\rangle = -\Delta_{\eps,L}(k)$, $\langle D, B'\rangle_t$ and $\langle D, \lambda^{\ddagger+}\rangle_t$ are multiples of $k_\mu\mathcal{D}_{\eps,L}$ or $\Delta_{\eps,L}$, and $\Delta_{\eps,L}(0) = 0$.
+  \item Consequently $S_{\mathrm{int}}[L] + \zeta_a\int D^a$ is a quantization of $S_{K,\zeta}$ with the same counterterms, at every order in $\hbar$ and exactly in $\zeta$.
+  \item The quantum differential $\hat{s}$ and every loop correction $s_n$ on operators built from $(\ghc, \bar\phi, \hat\psi_+, \fhat)$ and $\partial_{+\dot{a}}$ are independent of $\zeta$; so are $Q_n$ and the pages $(\BPS_r, d_r)$.
+  \item In $\Qstd$, with $\dP{P}(\bar\phi_J\phi^I) = \langle\phi^I\bar\phi_J\rangle = \delta^I{}_J\mathcal{D}_{\eps,L}$, the one-loop scalar loop of Figure~\ref{ab:fig-fi}(b) gives $S_{\mathrm{int},1}[L] \ni g\,\tr_\cR(t_a)\frac{1}{16\pi^2}\big(\frac{1}{\eps} - \frac{1}{L}\big)\int D^a$, so the singular counterterm contains the Fayet--Iliopoulos term $-\hbar\,\frac{g\,\tr_\cR(t_a)}{16\pi^2\eps}\int D^a$, and the effective parameter is $\zeta_a[L] = \zeta_a - \hbar\,\frac{g\,\tr_\cR(t_a)}{16\pi^2L}$. In $\Qsplit$ the loop vanishes.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $P(\eps,L)(k) = \QGF(k)\mathcal{D}_{\eps,L}(k)$ and $\mathcal{D}_{\eps,L}(0) = L - \eps$, so the claim is that $\QGF(0)$ has no entry in the row or column of $D$ or $D^\ddagger$. At $k = 0$ the standard-gauge operator has the entries $V^\ddagger_\mu \mapsto V_\mu$ and $\ghc^\ddagger \leftrightarrow \ghc'$ in the vector block and $\phi^\ddagger \leftrightarrow \bar\phi$ in the chiral block, and the split-gauge operator vanishes; the contact homotopy pairs $D$ with $\lambda_+$ and $D^\ddagger$ with $\lambda^{\ddagger+}$, and with no other coordinate.
+
+(2) A graph containing the vertex has a line at its $D^a$ leg; since the vertex is $\int\dd^4x\,D^a(x)$, that line is evaluated at zero momentum and vanishes by~(1). Hence $W(P(\eps,L), S^B_{\mathrm{int}} + \zeta_a\int D^a) = W(P(\eps,L), S^B_{\mathrm{int}}) + \zeta_a\int D^a$. The extra terms of the quantum master equation are $(\QBV+\dsusy)\int D^a = -\ii\int\partial_{-\dot{c}}\bar\lambda^{\dot{c}a} = 0$, $\Delta_L\int D^a = 0$, and $\{\int D^a, S_{\mathrm{int}}[L]\}_L = \int\dd^4x\,\delta S_{\mathrm{int}}[L]/\delta D^\ddagger_a$. The abelian antifield $D^\ddagger_a$ occurs in $S(\xi)$ through the two-point term $-\ii\xi^b(\sigma^\mu)_{b\dot c}(\partial_\mu\bar\lambda^{\dot ca})D^\ddagger_a$ of $\SsusyBV$ alone, since $C^a{}_{BC} = 0$; at zero momentum of $D^\ddagger_a$ the factor $\partial_\mu$ acts on a zero-momentum line, so every graph contributing to $\int\dd^4x\,\delta S_{\mathrm{int}}[L]/\delta D^\ddagger_a$ vanishes, and so does the bracket.
+
+(3) The completed letters contain no $D^\ddagger$, and a $D^\ddagger_a$ leg of a graph of $\mathcal{O}[L]$ sits on the two-point term of $\SsusyBV$, which vanishes at zero momentum as in~(2); so $\{\zeta_a\int D^a, \mathcal{O}[L]\}_L = 0$ and $\hat{s}$ is unchanged. Along the $t'$-path (Figure~\ref{ab:fig-fi}(c)) the vertex reaches $\lambda^{\ddagger+}{}_a$, which occurs in no interaction vertex for abelian $a$.
+
+(4) $-S_{\mathrm{int}}/\hbar \ni -\frac{g}{\hbar}\int D^a\bar\phi_J(t_a)^J{}_I\phi^I$, and $\ee^{-S_{\mathrm{int}}[L]/\hbar} = \ee^{\hbar\dP{P(\eps,L)}}\ee^{-S^B_{\mathrm{int}}/\hbar}$ contains at order $\hbar^0$ the contraction $-g\int D^a(t_a)^J{}_I\dP{P}(\bar\phi_J\phi^I) = -g\,\tr_\cR(t_a)\int\frac{\dd^4k}{(2\pi)^4}\mathcal{D}_{\eps,L}(k)\int D^a$, with $\int\frac{\dd^4k}{(2\pi)^4}\mathcal{D}_{\eps,L}(k) = \frac{1}{16\pi^2}\int_\eps^L\frac{\dd\tau}{\tau^2}$. In $\Qsplit$, $\langle\phi\bar\phi\rangle = 0$.
+\end{proof}
+
+Item~(4) is the quadratically divergent renormalization of the Fayet--Iliopoulos term by the trace of the charges~\cite{FNPRS}. It vanishes when $\tr_\cR(t_a) = 0$, which is also the condition for the absence of the mixed abelian--gravitational anomaly; in flat space neither condition is needed for the quantization, and a nonzero trace costs one counterterm $\int D^a$ that leaves the quantum master equation and every $s_n$ unchanged by~(2)--(3).
+
+In dimensional regularization the auxiliary line is the momentum-independent contact $\langle D^aD^b\rangle = -(K^{-1})^{ab}$, so the Fayet--Iliopoulos vertex inserts the scalar masses~\eqref{ab:eq-potential} on matter lines. An insertion lowers the superficial degree of a two-site triangle by two, and the two-site triangles of $s_1$ diverge at most logarithmically, so the inserted graphs carry no pole for the Dirac-delta cut of Chapter~\ref{sec:dr} to saturate: the kernel of Theorem~\ref{thm:bmhv-general} is $\zeta$-independent as well, and in every scheme the pages are $\zeta$-independent by Proposition~\ref{ab:prop-twist}(1).
+
+\subsection{The twist of the Fayet--Iliopoulos term and of kinetic mixing}\label{ab:subsec-twist}
+
+\begin{proposition}[Fayet--Iliopoulos terms and kinetic mixing are exact in the twisted theory]\label{ab:prop-twist}
+At $\xi = \xi_0$:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item $\zeta_a\int D^a = s\big(-\zeta_a\int\lambda_+{}^a\big) + \ii\zeta_a\int f_{+-}{}^a$, and the last term is a total derivative. Since $S$ is linear in $\lambda^{\ddagger+}{}_a$ with coefficient $s\lambda_+{}^a$,
+  \begin{equation}\label{ab:eq-fi-shift}
+  S_{K,\zeta}(\varphi, \varphi^\ddagger) = S_{K,0}\big(\varphi, \varphi^\ddagger\big)\Big|_{\lambda^{\ddagger+}{}_a \mapsto \lambda^{\ddagger+}{}_a - \zeta_a} \pmod{\text{total derivatives}},
+  \end{equation}
+  a constant antifield shift, the canonical transformation generated by $-\zeta_a\int\lambda_+{}^a$. In the twist, $\zeta_a\int D^a$ lies in the contractible sector: it equals $\zeta_a\int D'^a$ for the partner $D'^a = D^a - \ii f_{+-}{}^a$ of $\lambda_+{}^a$ in Table~\ref{tab:contractible-pairs}, so $\pi_\infty(\zeta_a\int D^a) = 0$ and $\Ttwist(S_{K,\zeta}) = \Ttwist(S_{K,0})$ up to homotopy.
+  \item For a symmetric $\chi_{ab}$, the functional $\Psi_\chi := \int\big[\frac{\ii}{2}\chi_{ab}\fpp{}^a\lambda_-{}^b - \frac{1}{2}\chi_{ab}(D^a + \ii f_{+-}{}^a)\lambda_+{}^b\big]$ obeys
+  \begin{equation}\label{ab:eq-mixing-exact}
+  s\Psi_\chi = -\chi_{ab}\int\Big[\tfrac{1}{4}f_{\mu\nu}{}^af^{\mu\nu b} - \ii\bar\lambda_{\dot{a}}{}^a(\bar\sigma^\mu)^{\dot{a}b}\partial_\mu\lambda_b{}^b - \tfrac{1}{2}D^aD^b\Big] + \tfrac{1}{8}\chi_{ab}\int\varepsilon^{\mu\nu\rho\sigma}f_{\mu\nu}{}^af_{\rho\sigma}{}^b ,
+  \end{equation}
+  so $K \mapsto K + \chi$ is exact in $\Oloc$; the holomorphic theory depends on the charges $t_a$ alone and not on $K$.
+  \item In $\Qstd$, for $M \in \GL(k,\RR)$ with $M^{\mathsf{t}}M = K$, the linear symplectomorphism $\Phi_M$ acting by $M$ on $(V^a, \lambda^a, \bar\lambda^a, D^a, \ghc^a)$, by $M^{-\mathsf{t}}$ on $(\ghc'_a, B'_a)$ and contragrediently on the antifields maps $S_{K,\zeta}$ with charges $t_a$ to $S_{1,\zeta M^{-1}}$ with charges $t'_a = t_b(M^{-1})^b{}_a$, preserves the gauge fermion $\ghc'_a(\partial^\mu V_\mu{}^a + \ii D^a)$, commutes with $K_t$, and intertwines the two quantizations at finite $\eps$ and $L$. In the letters $(\ghc^a, \fhat{}_a, \bar\phi_I, \hat\psi_+{}^I)$ every $s_n$ is the same function of $t_a$ for every $K$.
+\end{enumerate}
+In the untwisted complex with the constant ghosts $(\xi, \bar\xi)$ of Section~\ref{subsec:physical-existence-full}, $s_{\mathrm{ext}}\int\lambda_a{}^b$ produces $\xi_a\int D^b$ and not $\int D^b$, so $\zeta_a$ and $K_{ab}$ are genuine couplings there.
+\end{proposition}
+
+\begin{proof}
+(1) From~\eqref{ab:eq-abelian-s}, $s\int\lambda_+{}^a = -\int D^a + \ii\int f_{+-}{}^a$, and $f_{+-}{}^a$ is a total derivative on the abelian block. Substituting $\lambda^{\ddagger+}{}_a - \zeta_a$ into the term $\int(s\lambda_+{}^a)\lambda^{\ddagger+}{}_a$ adds $-\zeta_a\int s\lambda_+{}^a$. The antifield shift by $\Psi_{\mathrm{tw}}$ of Proposition~\ref{prop:classical-canonical-twist} commutes with a constant shift, and $S_{\mathrm{new}}$ is linear in $\lambda^{\ddagger+}{}_{a,\mathrm{new}}$ with coefficient $-D'^a$; so the shift adds $\zeta_a\int D'^a$ to the contractible part $S_{\mathcal{T}}$ and leaves $S_{\mathrm{tw,red}}$ unchanged. In a tree of $\pi_\infty$ the contact line from the leg $D'^a$ ends on $\lambda^{\ddagger+}{}_a$, which occurs in no vertex of $S_{\mathrm{new}}$ outside $S_{\mathcal{T}}$; and $\pi(D') = 0$.
+(2) The functional $\Psi_\chi$ is the $\kappa$-part of $\Psi_{\mathrm{tw}}$ in~\eqref{eq:Psi-tw} with $\kappa \mapsto \chi$; on the abelian block it is gauge invariant and contains no antifield, and the computation in the proof of Proposition~\ref{prop:classical-canonical-twist}(1), linear in $\kappa$, gives~\eqref{ab:eq-mixing-exact}. The holomorphic action~\eqref{eq:sum-Ihol} contains no $\kappa$.
+(3) $\Phi_M$ preserves the BV pairing because fields and antifields transform contragrediently. The kinetic terms become $K' = M^{-\mathsf{t}}KM^{-1} = 1$, the coupling $\ghc^at_a$ becomes $\ghc'^bt_a(M^{-1})^a{}_b$, and $\ghc'_a\partial^\mu V_\mu{}^a$ is invariant. Conjugating $\Qstd$ by $\Phi_M$ gives a gauge-fixing operator for $K$ with $[Q_K, \Phi_M^{-1}\Qstd\Phi_M] = -\partial^2$, and $K_t$, the kernel of $\ee^{t\partial^2}$ on $\sE$, is invariant under every constant symplectic map. The letters transform as $\ghc'^a = M^a{}_b\ghc^b$ and $\fhat{}'_a = \fhat{}_b(M^{-1})^b{}_a$, which is the covariance of a function of $(\ghc^a, \fhat{}_a, t_a)$ with all abelian indices contracted.
+\end{proof}
+
+\subsection{Admissible deformation cohomology for reductive \texorpdfstring{$\fg$}{g}}\label{ab:subsec-def}
+
+Write $t: \mathfrak{a} \to \ff = \End_\fg(\cR)^R$ for the charge map and $\mathfrak{a}_0 := \ker t$ for the abelian factors under which all matter is neutral.
+
+\begin{theorem}[Deformation cohomology of the holomorphic theory, reductive $\fg$]\label{ab:thm-def}
+Assume $r_I \in (0,2)$. The admissible cohomology of $(\Oloc^{\mathrm{adm}}(\Ehol), \shol)$ is
+\begin{equation}\label{ab:eq-def}
+\begin{aligned}
+H^{-2} &\cong \mathfrak{a}_0, & &v \mapsto \int_{\C^2}\Omega\wedge\big[v^a\ghb_a\big]_{(0,2)},\\
+H^{-1} &\cong \Hom(\mathfrak{a}, \mathfrak{a}_0) \oplus \Stab_\ff(\Wb)\big/t(\mathfrak{a}), & &(\mu, m) \mapsto \mathcal{G}(\mu) + \mathcal{M}(m),\\
+H^{0} &\cong \Wmarg\big/(\ff\cdot\Wb) \;\oplus\; \Hom(\mathfrak{a}, \ff)^{\Wb}\big/\,t\circ\End(\mathfrak{a}) \;\oplus\; \Hom(\Lambda^2\mathfrak{a}, \mathfrak{a}_0),
+\end{aligned}
+\end{equation}
+where $\Hom(\mathfrak{a}, \ff)^{\Wb} := \{\tau : \tau(e_a)\cdot\Wb = 0\ \forall a\}$; the middle summand of $H^0$ is the class of $\int\Omega\wedge[\tau_{a,I}{}^J\ghc^a\gamma_J\beta^I]_{(0,2)}$, a deformation of the abelian charges, and the last is the class of $\int\Omega\wedge[\lambda^c{}_{ab}\ghb_c\ghc^a\ghc^b]_{(0,2)}$, a non-abelian bracket among free abelian factors.
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{lem:enum} holds verbatim except at $k = -2$, where $\int\Omega\wedge[v^a\ghb_a]$ with $v \in \fg^\fg = \mathfrak{a}$ survives; the other linear candidates of degrees $-1$ and $0$ are total derivatives. Since $\shol\ghb_a = \pm\dbar\ghb_a \pm \ii g(t_a)^J{}_I\gamma_J\beta^I$ on the abelian block, by~\eqref{eq:sum-Ihol} and $C^A{}_{aC} = 0$,
+\[
+\shol\int_{\C^2}\Omega\wedge\big[v^a\ghb_a\big]_{(0,2)} = \pm\ii g\,\mathcal{M}\big(t(v)\big),
+\]
+which gives $H^{-2} = \ker t$ and makes $\mathcal{M}(t(v))$ exact in degree $-1$. In Step~2 of Appendix~\ref{app:def}, $\End_\fg(\fg) = \End_\fg(\fg_{\mathrm{ss}}) \oplus \End(\mathfrak{a})$; the pure-gauge part of $s_{\mathrm{gauge}}\mathcal{G}(\mu)$ is $\mu$ applied to $[\fg,\fg] = \fg_{\mathrm{ss}}$, so closedness in degree $-1$ forces $\mu|_{\fg_{\mathrm{ss}}} = 0$ and $t\circ\mu = 0$ on $\mathfrak{a}$, while $\mathcal{M}(m)$ requires $m\cdot\Wb = 0$. In degree $0$, Hochschild--Serre with Whitehead's lemmas on $\fg_{\mathrm{ss}}$ gives $H^1(\fg, \End(\cR)^R) = \Hom(\mathfrak{a}, \ff)$; the $(\ghc, \gamma, \gamma, \gamma)$ component of $\shol$ requires $\tau(e_a)\cdot\Wb = 0$; and $\shol\mathcal{G}(\mu)$ for $\mu \in \End(\mathfrak{a})$ is the charge shift $\tau = t\circ\mu$. For the cubic gauge vertex, $H^2(\fg,\fg) = \Hom(\Lambda^2\mathfrak{a}, \mathfrak{a})$ (the mixed maps $\fg_{\mathrm{ss}}\otimes\mathfrak{a} \to \fg_{\mathrm{ss}}$ are not closed), and the $(\ghc, \ghc, \gamma, \beta)$ component of the closedness condition is $t\circ\lambda = 0$ because $\tau(e_a) \in \ff$ commutes with $t$. The exact terms are $\shol(\mathcal{G}(\mu) + \mathcal{M}(m))$, as in Step~3.
+\end{proof}
+
+For a single $\mathrm{U}(1)$ with chiral fields $(S, \phi_+, \phi_-)$ of charges $(0, 1, -1)$ and $\Wb = \bar y\,\bar S\bar\phi_+\bar\phi_-$, $\ff$ is the diagonal algebra $\mathfrak{u}(1)^3$ and the charge summand of $H^0$ is spanned by $\tau = (-2, 1, 1)$. Its linearized anomaly $3\sum_{\substack{I\\\mathrm{chiral\ fields}}}q_I^2\tau_I = 6$ is nonzero (Theorem~\ref{ab:thm-anom}), so this classical deformation is obstructed at order $\hbar$; adding $\bar S^3$ to $\Wb$ removes it classically.
+
+\begin{corollary}[Matched couplings, reductive $\fg$]\label{ab:cor-match}
+Theorem~\ref{thm:comparison}(2) holds for reductive $\fg$ with the matched data $\big(\Wb(\hbar), \tau(\hbar), \lambda(\hbar)\big)$ in $\big(\Wb + \hbar\Wmarg^F[[\hbar]]\big) \times \hbar\Hom(\mathfrak{a},\ff)^{\Wb,F}[[\hbar]] \times \hbar\Hom(\Lambda^2\mathfrak{a},\mathfrak{a}_0)[[\hbar]]$, unique up to flavour rotations, $\exp(\hbar\End(\mathfrak{a})[[\hbar]])$ and BV homotopy; each $\tau_n$ lies in the kernel of the linearized anomaly. Adding the physical counterterms $-\hbar^n\delta S_n$ that carry the classes $-\tau_n$ and $-\lambda_n$ sets $\tau(\hbar) = 0$ and $\lambda(\hbar) = 0$, as $-\hbar^n\int\dd^2\bar\theta\,\Wb_n$ sets $\Wb(\hbar) = \Wb$.
+\end{corollary}
+
+\subsection{Anomalies}\label{ab:subsec-anom}
+
+\begin{theorem}[Anomaly criterion, reductive $\fg$]\label{ab:thm-anom}
+For reductive $\fg$ and $r_I \in (0,2)$, the twisted tower $\sT^{(\infty)}_{\Qstd}(\sE, \SsusyBV + S_{\mathrm{int}})$ is nonempty precisely when
+\begin{equation}\label{ab:eq-anom}
+\kappa^\cR_{(ABC)} = \tfrac{1}{2}\tr_\cR\big(t_A\{t_B, t_C\}\big) = 0\qquad\text{for all } A, B, C \in \fg ,
+\end{equation}
+that is, $\tr_\cR(t_{(A}t_Bt_{C)}) = 0$ on $\fg_{\mathrm{ss}}$, $\sum_{\substack{I\\\mathrm{weights}}}q_{a,I}q_{b,I}q_{c,I} = 0$ for all abelian $a, b, c$ (including the mixed $\mathrm{U}(1)_a\mathrm{U}(1)_b^2$ traces), and $\tr_\cR(t_a t_Bt_C) = 0$ for abelian $a$ and $B, C \in \fg_{\mathrm{ss}}$; the traces $\tr_\cR(t_at_bt_C)$ vanish identically. In BV form the one-loop obstruction is the class of
+\begin{equation}\label{ab:eq-obstruction}
+O_1 \simeq r^{(1)}\,\kappa^\cR_{(ABC)}\int_{\RR^4}\dd^4x\,\Big[-\varepsilon^{\mu\nu\rho\sigma}\ghc^A\partial_\mu\big(V_\nu{}^B\partial_\rho V_\sigma{}^C + \tfrac{g}{4}C^C{}_{EF}V_\nu{}^BV_\rho{}^EV_\sigma{}^F\big) + \cdots\Big],
+\end{equation}
+the representative~\eqref{eq:Omega-anom-explicit} with $d = \kappa^\cR$ (cubic term in the convention C135) and a universal nonzero number $r^{(1)}$, the chiral-fermion triangle; on the abelian components the cubic term drops. Its twisted image is the wheel class $\int_{\C^2}\Omega\wedge[\kappa^\cR_{(ABC)}\ghc^A\partial_{+\dot{a}}\ghc^B\partial_+{}^{\dot{a}}\ghc^C]_{(0,2)}$, which is nonzero for every nonzero symmetric $\kappa^\cR$, abelian components included.
+\end{theorem}
+
+\begin{proof}
+The out-degree bound~\eqref{eq:out-degree-bound} uses the shape of $\Ihol$ alone, so obstructions sit at order $\hbar$, and by Input~\ref{inp:williams} the one-loop obstruction is the sum of the three-vertex wheels. The gauge wheel carries $\tr\ad(x)^3 = 0$ for every compact $\fg$ (on $\mathfrak{a}$, $\ad = 0$), and the matter wheel carries $\kappa^\cR_{(ABC)}$. The wheel class is nonzero: a primitive would be a degree-$0$ functional of $\ghc$ alone, and the candidates, $\int\Omega\wedge[\kappa''_{AB}\varepsilon^{\dot a\dot b}\partial_{+\dot a}\ghc^A\partial_{+\dot b}\ghc^B]$, vanish by parts (Lemma~\ref{lem:enum}); the coefficient tensor of $\ghc\,\partial\ghc\,\partial\ghc$ is totally symmetric after integration by parts. Theorem~\ref{thm:transfer}(1) transfers the criterion to the physical tower; its steps use the tadpole identities of Lemma~\ref{ab:lem-tadpole} in place of semisimplicity. The traces $\tr_\cR(t_at_bt_C)$ vanish because $t_C$ is traceless on each $\fg_{\mathrm{ss}}$-irreducible summand and $t_at_b$ is a scalar there.
+\end{proof}
+
+The anomaly also appears in the one-loop supercharge. The kernel~\eqref{eq:all-16-general} on $\bar\phi_I(x')\,m^I{}_J\,\hat\psi_+{}^J(x'')$ with $m \in \ff$ gives the generalized Konishi variation
+\begin{equation}\label{ab:eq-gen-konishi}
+Q_1\big(\bar\phi_I\,m^I{}_J\,\psi_+{}^J\big) = \frac{\ii\sqrt{2}\,g^2}{16\pi^2}\,\tr_\cR\big(m\,t_At_B\big)\,\bar\lambda_{\dot{a}}{}^A\bar\lambda^{\dot{a}B},
+\end{equation}
+which for $m = 1$ is the Konishi anomaly and for $m = t_c$ is the supersymmetric descendant of the $\mathrm{U}(1)_c$ gauge anomaly: the gauge current multiplet $\bar\phi\,t_c\,\psi_+$ is $Q$-closed at one loop precisely when $\kappa^\cR_{(cAB)} = 0$.
+
+\subsection{Existence with full super-Poincar\'e symmetry}\label{ab:subsec-exist}
+
+\begin{theorem}[Existence for reductive $\fg$]\label{ab:thm-exist}
+Let $\fg$ be reductive as in~\eqref{ab:eq-reductive}, $\zeta \in \mathfrak{a}^*$, and $W, \Wb$ cubic and marginal ($r_I \in (0,2)$). If~\eqref{ab:eq-anom} holds, there exists an all-order quantization of $S_{K,\zeta,\mathrm{ext}}$ solving~\eqref{eq:sum-full-qme} with local counterterms of dimension at most four. The freedom at every order consists of shifts of $(g_{\mathrm{ss}}, K, \zeta, W, \Wb)$, of the charges by elements of $\Hom(\mathfrak{a}, \ff)^{W,\Wb}$ in the kernel of the linearized anomaly, modulo $t\circ\End(\mathfrak{a})$, of the cubic couplings~\cite[(7.2)]{Brandt} among free abelian factors when $\mathfrak{a}_0 \neq 0$, and of field and antifield redefinitions. The Fayet--Iliopoulos counterterm is needed exactly when $\tr_\cR(t_a) \neq 0$.
+\end{theorem}
+
+\begin{proof}
+Steps~1, 2 and~5 of the proof of Theorem~\ref{thm:physical-existence-full} use no property of $\fg$. In Step~3, Brandt's classification for reductive $\fg$~\cite[\S7, eqs.~(7.8)--(7.15), comments g)--m)]{Brandt} adds to the chiral candidates~(7.8), now labelled by $d \in \Sym^3(\fg^*)^\fg$, four families that require abelian factors: (i) (7.9)--(7.11), built from abelian fields under which all matter is neutral; (ii) (7.13), whose member with constant coefficient is (7.23), $k_{[ab]}\int(-\ii\ghc^aD^b + \dots)$, and whose members with the flavour Noether currents $j_m$, $m \in \ff$, are $k_{[ab]}\int\ghc^aV_\mu{}^bj_m^\mu + \dots$; (iii) (7.30), $\int(k_a\xi\lambda^a + k'_a\bar\lambda^a\bar\xi)$; (iv) (7.15), abelian ghosts times supersymmetric invariants, $\ghc^a[\mathcal{D}^2A_a(\phi,\lambda) + \mathcal{D}^2\bar{\mathcal{D}}^2B_a] + \mathrm{c.c.}$, whose members with $A_a = \tr_r(\lambda\lambda)$ or $k_{(abc)}\lambda^b\lambda^c$ are the supersymmetric abelian chiral anomalies (comment l)). Step~4 excludes them. (i) The fields of $\mathfrak{a}_0$ occur in no vertex, so no graph and no singular counterterm contains them. (7.23) and (iii) have dimension $2$ and $1$; with dimensionless couplings and the inert $\zeta$ (Proposition~\ref{ab:prop-inert}), the limit $O_{n+1}$ of~\eqref{eq:sum-full-qme} is a dimension-four functional. The Noether members of~(ii) restrict at $\xi^-$ to $\int\Omega\wedge[m_{ab}\ghc^a\ghc^b\gamma\beta]$, a class of content $(\ghc,\ghc,\gamma,\beta)$ in $H^1$, treated with~(iv). (iv) At dimension four $B_a = \bar\phi\,m_a\phi$ with $m_a \in \End_\fg(\cR)$. The rescaling of the chiral multiplet by $m_a$ is generated by $N_{m_a} := \int(\phi^\ddagger m_a\phi + \psi^{\ddagger a}m_a\psi_a + F^\ddagger m_aF) + (\text{barred})$, and $s_{\mathrm{ext}}N_{m_a}$ is a nonzero multiple of the $D$-term of $\bar\Phi m_a\Phi$ plus the $F$-terms of $m_a\cdot W$ and $m_a\cdot\Wb$ (the variation of the action under the rescaling); multiplying by $\ghc^a$, the $D$-term members equal the $F$-term members modulo $s_{\mathrm{ext}}(\ghc^aN_{m_a})$ and terms carrying $s_{\mathrm{ext}}\ghc^a$, which complete the cocycle at higher order in the constant ghosts. The family is therefore spanned by $\ghc^a$ times chiral $F$-terms $P_a(\Phi)$ and antichiral $F$-terms $\bar P_a(\bar\Phi)$, plus the abelian chiral anomalies. Restricting to $\xi^-$ (Proposition~\ref{prop:rigid-ghost-restriction}) maps the obstruction to the holomorphic one; there the chiral $F$-terms are exact and $\ghc^a\bar P_a$ becomes $\int\Omega\wedge[\ghc^a\bar P_a(\gamma)]$, exact precisely when $\bar P_a = \tau_a\cdot\Wb$. By Theorem~\ref{ab:thm-anom} the holomorphic obstruction is the wheel alone: a one-loop wheel has every vertex of out-degree one on the cycle, a matter line leaves a $\ghc\gamma\beta$ vertex through $\beta$ and can end on no $\ghb\ghc\ghc$ vertex, so a wheel is purely gauge or purely matter and its external legs are all $\ghc$. Hence the classes of contents $(\ghc,\gamma,\gamma,\gamma)$ and $(\ghc,\ghc,\gamma,\beta)$ never occur, the Noether members of~(ii) vanish, and $\bar P_a \in \tau_a\cdot\Wb$ is removed by a charge-deformation counterterm. The conjugate twist by $\bar Q_{\dot +}$, obtained by exchanging chiral and antichiral labels and $W \leftrightarrow \Wb$, removes $P_a$ in the same way. The abelian components of~(7.8) and the abelian chiral anomalies vanish at one loop by~\eqref{ab:eq-anom} and at higher loops by the Adler--Bardeen theorem~\cite{AdlerBardeen}, in the supersymmetric form of~\cite[\S5]{MPW}. In Step~5 the closed functionals of ghost number zero are, by~\cite[\S7]{Brandt}, the superspace integrals (7.6), which contain $K_{ab}\int\dd^2\theta\,\mathcal{W}^a\mathcal{W}^b$ and the abelian $\theta$-terms, the Fayet--Iliopoulos terms (7.18), the Noether couplings of abelian fields to the conserved flavour currents of $\ff$ (comment e)), which are the charge deformations, and (7.2) for $\mathfrak{a}_0$.
+\end{proof}
+
+\subsection{Perturbation theory around \texorpdfstring{$\phi = 0$}{phi = 0} with a Fayet--Iliopoulos term}\label{ab:subsec-vacuum}
+
+Eliminating $D$ from $-\frac{1}{2}K_{ab}D^aD^b + D^a(\zeta_a + g\bar\phi t_a\phi)$ gives the potential and the scalar masses at the origin,
+\begin{equation}\label{ab:eq-potential}
+V_D = \tfrac{1}{2}\big(\zeta_a + g\bar\phi t_a\phi\big)(K^{-1})^{ab}\big(\zeta_b + g\bar\phi t_b\phi\big),\qquad
+m_I^2 = g\,(K^{-1})^{ab}\zeta_a\,q_{b,I} .
+\end{equation}
+For $\zeta \neq 0$ and charged matter, $\phi = 0$ is a saddle with $V_D = \frac{1}{2}\zeta K^{-1}\zeta > 0$ and tachyonic directions; the supersymmetric vacua are the $D$- and $F$-flat points, a Higgs branch when the charges allow $g\bar\phi t_a\phi = -\zeta_a$, and supersymmetry breaking otherwise (the Fayet model, $W = m\phi_+\phi_-$). The statements of Chapters~\ref{sec:one-loop}--\ref{sec:all-loop} hold as formal perturbation theory around $\phi = 0$, with $\zeta_a$ a coupling of weight two in the interaction, exactly as a superpotential mass term; by Proposition~\ref{ab:prop-inert} the expansion in $\zeta$ terminates at first order at every finite $L$. The zero mode of $D^a$ is integrated in the limit $L \to \infty$, where $\zeta$ produces the masses~\eqref{ab:eq-potential} and selects the vacuum; the quantum differential $\hat{s}$, the corrections $s_n$, $Q_n$ and the pages are local and $\zeta$-independent. In the twisted theory the vacua form the critical locus of $\Wb$ modulo $G_\C$, and by the Kempf--Ness theorem~\cite{KempfNess,King} $\zeta$ enters as the stability condition of this quotient, a global datum invisible in the formal neighbourhood of $\gamma = 0$; this is the twisted counterpart of Proposition~\ref{ab:prop-twist}(1).
+
+\subsection{The one-loop supercharge}\label{ab:subsec-q1}
+
+\begin{theorem}[One-loop supercharge for reductive $\fg$]\label{ab:thm-q1}
+For reductive $\fg$, kinetic matrix $K$ and Fayet--Iliopoulos parameter $\zeta$, the class of $s_1$ on every pair of letters $(\ghc^A, \bar\phi_I, \hat\psi_+{}^I, \fhat{}_A)$ is the kernel~\eqref{eq:all-16-general} with the structure constants and generators of $\fg$; it contains neither $\zeta$ nor $K$. On abelian indices $C^a{}_{BC} = C^A{}_{aC} = 0$ and $(t_a)^I{}_J = q_{a,I}\delta^I{}_J$, so every term with an internal gauge line and an abelian external index vanishes, and the terms with an internal matter line become charge-weighted (Table~\ref{ab:tab-kernel}).
+\end{theorem}
+
+\begin{proof}
+The derivation of Proposition~\ref{prop:allentries} evaluates the holomorphic triangle with the vertices $\frac{g}{2}C^A{}_{BC}\ghb_A\ghc^B\ghc^C$, $\ii g\ghc^A(t_A)^J{}_I\gamma_J\beta^I$ and $\Wb(\gamma)$; it uses no property of $\fg$, and the transfer from $\Qstd$ uses Lemma~\ref{ab:lem-tadpole}. The kernel contains no $\kappa$ in the letters $(\ghc^A, \fhat{}_A)$, so Proposition~\ref{ab:prop-twist}(3) removes $K$, and Proposition~\ref{ab:prop-inert}(3) removes $\zeta$.
+\end{proof}
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Pair} $\mathcal{X}(x')\,\mathcal{Y}(x'')$ & \textbf{Surviving terms with an abelian index} (integrand of $\frac{1}{32\pi^2}\int_{R_1}$, C135) & \textbf{Vanishing terms} \\
+\midrule
+$\bar\phi_I\,\hat\psi_+{}^J$, $\hat\psi_+{}^I\,\bar\phi_J$ & $\ii\sqrt2 g^2\,q_{c,I}q_{e,I}\,\delta^J{}_I\,\partial_{+\dot a}\ghc^c\,\partial_+{}^{\dot a}\ghc^e$ & none \\
+$\ghc^a\,\fhat{}_B$, $\fhat{}_A\,\ghc^b$ & none & $C^a{}_{FC}C^F{}_{BE}$, $C^F{}_{AC}C^b{}_{FE}$ \\
+$\bar\phi_I\,\fhat{}_b$ & $-4g^2\,(t_E)^K{}_Iq_{b,K}\,\partial\ghc^E|_{x_1}\partial\bar\phi_K|_{x_2}$ & $(t_F)^K{}_IC^F{}_{bE}$ \\
+$\fhat{}_a\,\bar\phi_J$ & $+4g^2\,q_{a,K}(t_E)^K{}_J\,\partial\bar\phi_K|_{x_1}\partial\ghc^E|_{x_2}$ & $C^F{}_{aE}(t_F)^K{}_J$ \\
+$\hat\psi_+{}^I\,\fhat{}_b$ & $-4g^2(t_E)^I{}_Kq_{b,K}\,\partial\ghc^E\partial\hat\psi_+{}^K$;\ $+4\sqrt2 g\,q_{b,L}\Wb^{IKL}\,\partial\bar\phi_K\partial\bar\phi_L$ & $(t_F)^I{}_KC^F{}_{bE}$ \\
+$\fhat{}_a\,\hat\psi_+{}^J$ & $-4g^2 q_{a,K}(t_E)^J{}_K\,\partial\hat\psi_+{}^K\partial\ghc^E$;\ $-4\sqrt2 g\,q_{a,K}\Wb^{KJL}\,\partial\bar\phi_K\partial\bar\phi_L$ & $C^F{}_{aE}(t_F)^J{}_K$ \\
+$\hat\psi_+{}^I\,\hat\psi_+{}^J$ & $-2\ii g\,q_{e,I}\Wb^{IJK}\,\partial\ghc^e\partial\bar\phi_K$;\ $-2\ii g\,\Wb^{IKJ}q_{e,J}\,\partial\bar\phi_K\partial\ghc^e$ & none \\
+$\fhat{}_a\,\fhat{}_b$ & $\mp 8\sqrt2\ii g^2\,q_{a,K}q_{b,K}$ on $\partial\hat\psi_+{}^K\partial\bar\phi_K$, $\partial\bar\phi_K\partial\hat\psi_+{}^K$ & $C^E{}_{aF}C^F{}_{bG}$, $C^F{}_{aE}C^G{}_{bF}$ \\
+\bottomrule
+\end{tabular}
+\caption{The kernel~\eqref{eq:all-16-general} on letters with an abelian index, in the conventions C135 of the printed kernel. The pairs $(\ghc,\ghc)$, $(\ghc,\bar\phi)$, $(\bar\phi,\ghc)$, $(\ghc,\hat\psi_+)$, $(\hat\psi_+,\ghc)$, $(\bar\phi,\bar\phi)$ vanish as before.}
+\label{ab:tab-kernel}
+\end{table}
+
+In particular, for a $\mathrm{U}(1)$ factor with coupling absorbed in the charges,
+\begin{equation}\label{ab:eq-u1-konishi}
+Q_1\big(\bar\phi_I\psi_+{}^I\big) = \frac{\ii\sqrt2\,g^2}{16\pi^2}\Big(\sum_{\substack{I\\\mathrm{weights}}}q_{a,I}q_{b,I}\Big)\bar\lambda_{\dot a}{}^a\bar\lambda^{\dot ab} + (\text{terms of }\fg_{\mathrm{ss}}),
+\end{equation}
+the abelian--non-abelian cross terms vanishing because $\tr_\cR(t_at_B) = 0$, and the glueball bilinear of an abelian factor maps to a matter bilinear alone,
+\begin{equation}\label{ab:eq-u1-glueball}
+Q_1\big(\fpp{}^a\fpp{}^b\big)\big|_{\text{two letters}} = -\frac{\ii\sqrt2\,g^2}{4\pi^2}\,(K^{-1})^{ac}(K^{-1})^{bd}\sum_{\substack{I\\\mathrm{weights}}}q_{c,I}q_{d,I}\,\big(\nabla_{+\dot a}\psi_+{}^I\big)\big(\nabla_+{}^{\dot a}\bar\phi_I\big),
+\end{equation}
+the specialization of~\eqref{eq:glueball-q1}: the adjoint term $C_2(\fg)$ is absent on $\mathfrak{a}$.
+
+\input{abelian_computation}
+
+\subsection{What changes in the article}\label{ab:subsec-changes}
+
+\begin{itemize}[leftmargin=*]
+  \item Theorem~\ref{thm:physical-existence-full}, Theorems~\ref{thm:transfer}(2) and~\ref{thm:def}, Theorem~\ref{thm:bridge-bare}: \emph{compact semisimple} becomes \emph{compact reductive}; the anomaly condition~\eqref{eq:sum-anomaly} is read on all of $\fg$; the couplings gain $(K, \zeta)$ and the charge deformations; $H^{-2}$, $H^{-1}$ and $H^0$ gain the summands of Theorem~\ref{ab:thm-def}.
+  \item The cut formula of Chapter~\ref{sec:one-loop} and the Konishi selection rule: the tadpoles vanish by Lemma~\ref{ab:lem-tadpole}, with $\tr_\cR(t_A) = 0$ replaced by the pairwise cancellations and the twisted degree.
+  \item Lemma~\ref{lem:sdr-weights}: $\pi_\infty$ annihilates the Fayet--Iliopoulos term together with the superpotential mass terms.
+  \item Proposition~\ref{prop:one-loop-wbar}, Figure~\ref{fig:one-loop-wbar}(c): the one-point loop is a $D$ line at zero momentum and vanishes in Costello's regularization; the Casimir identity $\sum_{i<j}\Omega_{ij}\Wb = -\frac{1}{2}\sum_i C^{(i)}\Wb$ holds with $\kappa^{AB}$ the inverse of $\kappa_{\mathrm{ss}}\oplus K$.
+  \item Kernel~\eqref{eq:all-16-general}, Table~\ref{tab:all-16-pairs}: valid for reductive $\fg$ as printed, with Table~\ref{ab:tab-kernel} as its abelian specialization.
+\end{itemize}

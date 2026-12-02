@@ -1,3 +1,10 @@
+% External supersymmetry-ghost legs (purple dashed), as in the author's preamble.
+\tikzset{fxileg/.style={line width=0.72pt, densely dashed, draw=Violet!85!black}}
+\providecommand{\fxi}[3]{%
+  \draw[fxileg] (#1) -- ++(#2:#3) coordinate (_xip);
+  \fill[Violet!85!black] (_xip) circle (1.05pt);
+  \node[font=\fontsize{6.2}{7}\selectfont, text=Violet!85!black] at ($(#1)+(#2:{#3+0.19cm})$) {$\xi$};
+}
 \section{The quantum BPS ring of the physical theory}\label{sec:ring}
 
 Two classically BPS operators $A$ and $B$ of the physical theory can be multiplied in two ways. One can keep them apart, place $A$ at a point $x$ of a small three-sphere around $B(0)$, and average over the sphere; this is the point-split product. Or one can multiply them at one point and renormalize the composite operator; this is the coincident-point product $AB$. Classically the two agree. At the quantum level the coincident product fails to commute with the quantum differential $\hat{s} = s + \sum_{\substack{n\ge1\\\mathrm{loop\ orders}}}\hbar^ns_n$ of Proposition~\ref{prop:amwi_op}: the $n$-loop correction $s_n$ acts on up to $n+1$ letters at once (Proposition~\ref{prop:wf-letter-bound}), and whenever these letters sit in both factors it produces a collision term. The point-split product has no such defect, because $\hat{s}$ acts on operators at separated points one at a time (Corollary~\ref{cor:br-separated}).
@@ -720,7 +727,7 @@ A\star B = AB + \hbar\{A,B\}^{(1),\gamma} + \mathcal{O}(\hbar^2),\qquad s\{A,B\}
     \node[tag] at (-0.25, 1.25) {(d)};
     \node[circle, draw=black!85, fill=white, minimum size=4.6mm, inner sep=0pt, line width=0.6pt] (AB) at (0.9,0) {};
     \node[lbl] at (0.9,0) {$AB$};
-    \node[fvtx] (v) at (0.9,1.05) {};
+    \node[fvtx] (v) at (0.9,1.05) {}; \fxi{v}{150}{0.38cm}
     \draw[fcut] (AB.north west) to[bend left=30] (v);
     \draw[ffer] (v) to[bend left=30] (AB.north east);
     \draw[fglu] (v) -- (1.45,1.45);
@@ -728,7 +735,7 @@ A\star B = AB + \hbar\{A,B\}^{(1),\gamma} + \mathcal{O}(\hbar^2),\qquad s\{A,B\}
     \node[lbl] at (0.9,-0.6) {$\Phi^{(1)}_2(A,B)$};
   \end{scope}
 \end{tikzpicture}
-\caption{One-loop graphs of the products, eqs.~\eqref{eq:ring-one-loop-pair} and~\eqref{eq:ring-collision-one}. Crossed circles: the inserted operators; PineGreen dash-dotted line: the auxiliary line $\gamma$ with kernel $\omega_{\mathrm{BM}}$; black arrowed lines: matter propagators; coiled: gauge field; crimson double line: the cut $K_\eps$; black dot: a vertex of $S_{\mathrm{int}}$. (a) Tree level. (b), (c) Representatives of the one-loop marked graphs of $\{A,B\}^{(1),\gamma}$; the cut runs over every physical line. (d) The collision term: a one-loop graph of $s_1$ on the composite $AB$ attached to a letter $X$ of $A$ and a letter $Y$ of $B$. By Theorem~\ref{thm:ring-marked}(4), $s$ of (b)+(c) cancels (d).}
+\caption{One-loop graphs of the products, eqs.~\eqref{eq:ring-one-loop-pair} and~\eqref{eq:ring-collision-one}. Crossed circles: the inserted operators; PineGreen dash-dotted line: the auxiliary line $\gamma$ with kernel $\omega_{\mathrm{BM}}$; black arrowed lines: matter propagators; coiled: gauge field; crimson double line: the cut $K_\eps$; black dot: a vertex of $S_{\mathrm{int}}$; purple dashed line ending in a dot: the supersymmetry ghost $\xi$ on the graph of $s_1$. (a) Tree level. (b), (c) Representatives of the one-loop marked graphs of $\{A,B\}^{(1),\gamma}$; the cut runs over every physical line. (d) The collision term: a one-loop graph of $s_1$ on the composite $AB$ attached to a letter $X$ of $A$ and a letter $Y$ of $B$. By Theorem~\ref{thm:ring-marked}(4), $s$ of (b)+(c) cancels (d).}
 \label{fig:ring-marked}
 \end{figure}
 
@@ -776,8 +783,8 @@ Evaluating all one-loop graphs of $s_1$ on these operators with open colour indi
 \end{equation}
 symmetric in $(E,F)$, produced by the single cross pair of $\bar{\phi}$ in $A$ and $\hat{\psi}_+$ in $K$, with neither a pole in $\eps$ nor a logarithm $\log\frac{3}{2}$ in its class. On the complete space of three-letter single-trace operators of these quantum numbers it is $s$-exact, which gives~(iii), with the primitive
 \begin{equation}\label{eq:ring-check-primitive}
-\{A,K\}^{(1),\gamma} = -\frac{\ii\sqrt{2}\,g}{16\pi^2}\,C^Y{}_{EX}\,\bar{\lambda}_{\dot{a}}{}^E(\nabla_+{}^{\dot{a}}\bar{\phi})^X\bar{\phi}_Y,\qquad
-\pi_\infty\{A,K\}^{(1),\gamma} = \frac{\ii\sqrt{2}\,g}{32\pi^2}\,C^Y{}_{EX}\,(\partial_{+\dot{a}}\ghc^E)(\partial_+{}^{\dot{a}}\gamma^X)\gamma_Y,
+\{A,K\}^{(1),\gamma} = +\frac{\ii\sqrt{2}\,g}{16\pi^2}\,C^Y{}_{EX}\,\bar{\lambda}_{\dot{a}}{}^E(\nabla_+{}^{\dot{a}}\bar{\phi})^X\bar{\phi}_Y,\qquad
+\pi_\infty\{A,K\}^{(1),\gamma} = -\frac{\ii\sqrt{2}\,g}{32\pi^2}\,C^Y{}_{EX}\,(\partial_{+\dot{a}}\ghc^E)(\partial_+{}^{\dot{a}}\gamma^X)\gamma_Y,
 \end{equation}
 modulo $s$-closed three-letter operators. Its twisted image is the marked triangle of~\cite[eq.~(6.31)]{LLC} in the conventions of Appendix~\ref{app:conventions}, coefficient and sign included. The transport term of~\eqref{eq:ring-check} carries no class for this pair, since the one-loop twist map has no graph that joins a letter of $A$ and a letter of $K$ into one output letter: in the split gauge the collision term is the $s$-variation of the lifted marked triangle as an identity of field polynomials, and in the standard gauge it differs from the split-gauge one by an $s$-exact term, the image of the one-loop transport between the gauges, which carries rational and $\log\frac{3}{2}$ parts.
 \end{example}

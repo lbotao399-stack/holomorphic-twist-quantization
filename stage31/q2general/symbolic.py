@@ -39,8 +39,10 @@ def S_terms(X, x):
     """list of (coef, factors, (E, e), (U, u)); x = name of the input index; e/u placeholders 'e', 'u'.
     The preC111 tensors below; C111 multiplies each entry by (-1)^(number of c among X, E, U)."""
     T = S_terms_preC111(X, x)
-    if CH.CONVENTION == "C111":
+    if CH.CONVENTION in ("C111", "C135"):
         T = [(((-1) ** CH.n_c(X, E, U)) * coef, facs, (E, e), (U, u)) for coef, facs, (E, e), (U, u) in T]
+    if CH.CONVENTION == "C135":                     # C135 = C111 with g -> -g
+        T = [(sp.expand(coef.subs(g, -g)), facs, Eu, Uu) for coef, facs, Eu, Uu in T]
     return T
 
 
@@ -65,7 +67,7 @@ def S_terms_preC111(X, x):
 
 
 MPH_preC111 = {("c", "f"): -4, ("f", "c"): 4, ("phib", "psi"): -I * s2, ("psi", "phib"): I * s2}
-MPH = {k: (((-1) ** CH.n_c(*k)) * v if CH.CONVENTION == "C111" else v) for k, v in MPH_preC111.items()}
+MPH = {k: (((-1) ** CH.n_c(*k)) * v if CH.CONVENTION in ("C111", "C135") else v) for k, v in MPH_preC111.items()}
 CONJ = {"c": "f", "f": "c", "phib": "psi", "psi": "phib"}
 
 
@@ -232,6 +234,9 @@ def term_tex(c, facs):
 
 # ------------------------------------------------------------------------------- eq:all-16-general as networks
 def all16_networks():
+    if CH.CONVENTION == "C135":                     # C135 = C111 with g -> -g
+        K = all16_networks_C111()
+        return defaultdict(list, {k: [(sp.expand(c.subs(g, -g)), f, E, Ep) for c, f, E, Ep in v] for k, v in K.items()})
     return all16_networks_C111() if CH.CONVENTION == "C111" else all16_networks_preC111()
 
 
@@ -304,8 +309,9 @@ def compare_one_loop_symbolic():
 
 def header():
     """LaTeX fragment stating the formula, in the convention CH.CONVENTION"""
-    c111 = CH.CONVENTION == "C111"
+    c111 = CH.CONVENTION in ("C111", "C135")
     sg = (lambda s: ("-" if s == "+" else "+")) if c111 else (lambda s: s)   # sign of an entry odd in c
+    flip = (lambda s: ("-" if s == "+" else "+")) if CH.CONVENTION == "C135" else (lambda s: s)  # entries odd in g
     lam = r"-\frac{1}{2}" if c111 else r"\frac{1}{2}"
     two = "-2" if c111 else "2"
     pm = lambda s: "" if s == "+" else "-"
@@ -334,17 +340,17 @@ R_2 = \Big\{(\alpha,\beta)\in\Delta^2\times\Delta^2 : \tfrac{\alpha_0}{\beta_0}\
 \end{gathered}
 \end{equation}
 The tree-level tensors are the second derivatives $(S_X)_{EU} = \partial_E\partial_U(s_0X)$ of $s_0$ on letters,
-$s_0\ghc^A = """ + pm(sg("+")) + r"""\frac{g}{2}C^A{}_{BC}\ghc^B\ghc^C$, $s_0\bar{\phi}_I = """ + pm(sg("+")) + r"""\ii g\,\ghc^A\bar{\phi}_J(t_A)^J{}_I$,
-$s_0\hat{\psi}_+{}^I = """ + pm(sg("-")) + r"""\ii g\,\ghc^A(t_A)^I{}_J\hat{\psi}_+{}^J - \frac{\ii}{\sqrt{2}}\Wb^{IJK}\bar{\phi}_J\bar{\phi}_K$,
-$s_0\fhat{}_A = """ + pm(sg("+")) + r"""g\,C^E{}_{AB}\ghc^B\fhat{}_E + 2\sqrt{2}\,g\,\bar{\phi}_J(t_A)^J{}_I\hat{\psi}_+{}^I$:
+$s_0\ghc^A = """ + pm(flip(sg("+"))) + r"""\frac{g}{2}C^A{}_{BC}\ghc^B\ghc^C$, $s_0\bar{\phi}_I = """ + pm(flip(sg("+"))) + r"""\ii g\,\ghc^A\bar{\phi}_J(t_A)^J{}_I$,
+$s_0\hat{\psi}_+{}^I = """ + pm(flip(sg("-"))) + r"""\ii g\,\ghc^A(t_A)^I{}_J\hat{\psi}_+{}^J - \frac{\ii}{\sqrt{2}}\Wb^{IJK}\bar{\phi}_J\bar{\phi}_K$,
+$s_0\fhat{}_A = """ + pm(flip(sg("+"))) + r"""g\,C^E{}_{AB}\ghc^B\fhat{}_E """ + flip("+") + r""" 2\sqrt{2}\,g\,\bar{\phi}_J(t_A)^J{}_I\hat{\psi}_+{}^I$:
 \[
 \begin{gathered}
-(S_{\ghc^A})_{\ghc^D\ghc^E} = """ + pm(sg("+")) + r"""g\,C^A{}_{DE},\qquad
-(S_{\bar{\phi}_I})_{\ghc^D\bar{\phi}_L} = (S_{\bar{\phi}_I})_{\bar{\phi}_L\ghc^D} = """ + pm(sg("+")) + r"""\ii g\,(t_D)^L{}_I,\\
-(S_{\hat{\psi}_+^I})_{\ghc^D\hat{\psi}_+^L} = -(S_{\hat{\psi}_+^I})_{\hat{\psi}_+^L\ghc^D} = """ + pm(sg("-")) + r"""\ii g\,(t_D)^I{}_L,\qquad
+(S_{\ghc^A})_{\ghc^D\ghc^E} = """ + pm(flip(sg("+"))) + r"""g\,C^A{}_{DE},\qquad
+(S_{\bar{\phi}_I})_{\ghc^D\bar{\phi}_L} = (S_{\bar{\phi}_I})_{\bar{\phi}_L\ghc^D} = """ + pm(flip(sg("+"))) + r"""\ii g\,(t_D)^L{}_I,\\
+(S_{\hat{\psi}_+^I})_{\ghc^D\hat{\psi}_+^L} = -(S_{\hat{\psi}_+^I})_{\hat{\psi}_+^L\ghc^D} = """ + pm(flip(sg("-"))) + r"""\ii g\,(t_D)^I{}_L,\qquad
 (S_{\hat{\psi}_+^I})_{\bar{\phi}_L\bar{\phi}_M} = -\ii\sqrt{2}\,\Wb^{ILM},\\
-(S_{\fhat{}_A})_{\ghc^D\fhat{}_E} = (S_{\fhat{}_A})_{\fhat{}_E\ghc^D} = """ + pm(sg("+")) + r"""g\,C^E{}_{AD},\qquad
-(S_{\fhat{}_A})_{\bar{\phi}_L\hat{\psi}_+^M} = (S_{\fhat{}_A})_{\hat{\psi}_+^M\bar{\phi}_L} = 2\sqrt{2}\,g\,(t_A)^L{}_M,
+(S_{\fhat{}_A})_{\ghc^D\fhat{}_E} = (S_{\fhat{}_A})_{\fhat{}_E\ghc^D} = """ + pm(flip(sg("+"))) + r"""g\,C^E{}_{AD},\qquad
+(S_{\fhat{}_A})_{\bar{\phi}_L\hat{\psi}_+^M} = (S_{\fhat{}_A})_{\hat{\psi}_+^M\bar{\phi}_L} = """ + pm(flip("+")) + r"""2\sqrt{2}\,g\,(t_A)^L{}_M,
 \end{gathered}
 \]
 and the one-loop pairing, fixed by the one-loop kernel~\eqref{eq:all-16-general} (which $B_1 = S_XMS_Y$ reproduces identically, with no Lie algebra chosen), is
@@ -381,7 +387,7 @@ def make_tex(tab2, nz2):
             first = False
     lines.append(r"\bottomrule")
     lines.append(r"\end{tabular}")
-    lam = r"-\frac{1}{2}" if CH.CONVENTION == "C111" else r"\frac{1}{2}"
+    lam = r"\frac{1}{2}" if CH.CONVENTION == "preC111" else r"-\frac{1}{2}"
     lines.append(r"\caption{The two-loop fan tensors $B_2(X,Y,Z)_{EE'}$ of~\eqref{eq:q2-general} for a general $\mathcal{N}=1$ theory "
                  r"$(\fg,\cR,\Wb)$, in physical letters; every triple of letter types absent from the table gives zero. "
                  r"Input indices $A,B,C$ (adjoint) or $I,J,K$ (matter) follow the chain order; the output $E$ sits at $x(\alpha)$ with index $D$ or $L$, "

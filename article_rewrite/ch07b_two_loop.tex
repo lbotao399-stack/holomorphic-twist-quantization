@@ -1,3 +1,10 @@
+% External supersymmetry-ghost legs (purple dashed), as in the author's preamble.
+\tikzset{fxileg/.style={line width=0.72pt, densely dashed, draw=Violet!85!black}}
+\providecommand{\fxi}[3]{%
+  \draw[fxileg] (#1) -- ++(#2:#3) coordinate (_xip);
+  \fill[Violet!85!black] (_xip) circle (1.05pt);
+  \node[font=\fontsize{6.2}{7}\selectfont, text=Violet!85!black] at ($(#1)+(#2:{#3+0.19cm})$) {$\xi$};
+}
 \section{The two-loop supercharge of a general \texorpdfstring{$\mathcal{N}=1$}{N=1} gauge theory}\label{sec:q2}
 
 This chapter derives the two-loop correction $Q_2$ to the supercharge on every gauge-invariant composite operator of a general four-dimensional $\mathcal{N}=1$ gauge theory $(\fg, \cR, W, \Wb)$, from the graphs of the physical theory. The workflow of Chapter~\ref{sec:workflow} organizes the computation; its two-loop pass has a short answer, which we state first and then derive.
@@ -82,14 +89,14 @@ We now run the two-loop pass of the workflow in the standard gauge $\Qstd$ with 
   q4/.style={circle, fill=black, minimum size=2.2mm, inner sep=0pt}]
   \begin{scope}[shift={(0,0)}]
     \node[tag] at (-1.4,1.95) {(a)};
-    \node[fins] (O) at (0,0) {}; \node[fvtx] (a) at (-0.95,1.3) {}; \node[fvtx] (b) at (0,1.45) {}; \node[fvtx] (c) at (0.95,1.3) {};
+    \node[fins] (O) at (0,0) {}; \fxi{O}{200}{0.40cm} \node[fvtx] (a) at (-0.95,1.3) {}; \node[fvtx] (b) at (0,1.45) {}; \node[fvtx] (c) at (0.95,1.3) {};
     \draw[ln] (O)--(a); \draw[ln] (O)--(b); \draw[ln] (O)--(c); \draw[ln] (a)--(b); \draw[ln] (b)--(c);
     \draw[ln] (a)--(-1.45,1.75); \draw[ln] (c)--(1.45,1.75);
     \node[lbl] at (0,-0.5) {fan};
   \end{scope}
   \begin{scope}[shift={(4.0,0)}]
     \node[tag] at (-1.4,1.95) {(b)};
-    \node[fins] (O) at (0,0) {}; \node[fvtx] (a) at (-0.6,1.2) {}; \node[fvtx] (c) at (0.85,1.3) {};
+    \node[fins] (O) at (0,0) {}; \fxi{O}{200}{0.40cm} \node[fvtx] (a) at (-0.6,1.2) {}; \node[fvtx] (c) at (0.85,1.3) {};
     \draw[ln] (O) to[bend left=22] (a); \draw[ln] (O) to[bend right=22] (a);
     \draw[ln] (O)--(c); \draw[ln] (a)--(c);
     \draw[ln] (a)--(-1.1,1.75); \draw[ln] (c)--(1.35,1.75);
@@ -97,13 +104,13 @@ We now run the two-loop pass of the workflow in the standard gauge $\Qstd$ with 
   \end{scope}
   \begin{scope}[shift={(8.0,0)}]
     \node[tag] at (-1.4,1.95) {(c)};
-    \node[fins] (O) at (0,0) {}; \node[q4] (a) at (0,1.25) {};
+    \node[fins] (O) at (0,0) {}; \fxi{O}{200}{0.40cm} \node[q4] (a) at (0,1.25) {};
     \draw[ln] (O) to[bend left=30] (a); \draw[ln] (O) to[bend right=30] (a); \draw[ln] (O) -- (a);
     \draw[ln] (a)--(-0.6,1.8); \draw[ln] (a)--(0.6,1.8);
     \node[lbl] at (0,-0.5) {quartic vertex};
   \end{scope}
 \end{tikzpicture}
-\caption{The two-loop topologies of $\Qstd$ that absorb three letters of the operator ($\otimes$; dots: cubic vertices; large dot: quartic vertex; one line of each graph carries the cut). (a) The fan gives the kernel~\eqref{eq:q2-general} through the tiling~\eqref{eq:q2-tiling}. (b) In a bubble the two parallel lines carry parallel currents~\eqref{eq:q2-bubble}, and the graph vanishes. (c) Quartic-vertex graphs have too few powers of momentum~\eqref{eq:q2-quartic-count} and vanish on the holomorphic plane.}
+\caption{The two-loop topologies of $\Qstd$ that absorb three letters of the operator ($\otimes$; dots: cubic vertices; large dot: quartic vertex; purple dashed line ending in a dot: the supersymmetry ghost $\xi$ of the $\xi$-linear part of $s_2\mathcal{O}$; one line of each graph carries the cut). (a) The fan gives the kernel~\eqref{eq:q2-general} through the tiling~\eqref{eq:q2-tiling}. (b) In a bubble the two parallel lines carry parallel currents~\eqref{eq:q2-bubble}, and the graph vanishes. (c) Quartic-vertex graphs have too few powers of momentum~\eqref{eq:q2-quartic-count} and vanish on the holomorphic plane.}
 \label{fig:q2-topologies}
 \end{figure}
 
@@ -206,7 +213,7 @@ D^{(k)}[E,E'] := \big(\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_k)}E\big)\big(\
 \begin{example}[Benchmark: three field strengths]\label{ex:q2-fff}
 For a symmetric invariant tensor $h$ of $\fg$,
 \[
-Q_2\big[h^{ABC}\fhat{}_A\fhat{}_B\fhat{}_C\big] = -8\sqrt{2}\,g^3\,\big(h^{ABC}t_At_Bt_C\big)^L{}_M\,D^{(2)}\big[\bar{\phi}_L, \hat{\psi}_+{}^M\big];
+Q_2\big[h^{ABC}\fhat{}_A\fhat{}_B\fhat{}_C\big] = +8\sqrt{2}\,g^3\,\big(h^{ABC}t_At_Bt_C\big)^L{}_M\,D^{(2)}\big[\bar{\phi}_L, \hat{\psi}_+{}^M\big];
 \]
 the gauge outputs cancel on this closed word, and the matter output is the cubic Casimir of $\cR$.
 \end{example}
@@ -222,7 +229,7 @@ For simple $\fg$,
 \[
 \begin{aligned}
 Q_2\big[\fhat{}_A(\nabla_{+\dot{a}}\bar{\phi}_I)(t^A)^I{}_J(\nabla_+{}^{\dot{a}}\hat{\psi}_+{}^J)\big]
-&= \frac{4\sqrt{2}\,g^3}{27}\Big[\sum_{\substack{s\\\mathrm{irreducible\ summands}}}T(\cR_s)C_2(\cR_s) - T(\cR)C_2(\fg)\Big]\\
+&= -\frac{4\sqrt{2}\,g^3}{27}\Big[\sum_{\substack{s\\\mathrm{irreducible\ summands}}}T(\cR_s)C_2(\cR_s) - T(\cR)C_2(\fg)\Big]\\
 &\qquad\times\kappa_{DE}\big(\nabla_{+(\dot{a}}\nabla_{+\dot{b}}\bar{\lambda}_{\dot{c})}{}^D\big)\big(\nabla_+{}^{(\dot{a}}\nabla_+{}^{\dot{b}}\bar{\lambda}^{\dot{c})E}\big),
 \end{aligned}
 \]
@@ -235,7 +242,7 @@ A word with more than three letters adds spectators: each choice of three letter
 On a four-letter word the formula sums over the four triples and keeps the fourth letter as a spectator:
 \[
 \begin{aligned}
-Q_2\big[(\kappa^{AB}\fhat{}_A\fhat{}_B)^2\big] = g^3\Big[&\tfrac{40}{3}C_2(\fg)\,C^E{}_{XD}\,D^{(2)}[\ghc^D, \fhat{}_E]\,\fhat{}^X\\
+Q_2\big[(\kappa^{AB}\fhat{}_A\fhat{}_B)^2\big] = -g^3\Big[&\tfrac{40}{3}C_2(\fg)\,C^E{}_{XD}\,D^{(2)}[\ghc^D, \fhat{}_E]\,\fhat{}^X\\
 &- 32\sqrt{2}\Big(\big(C_2(\cR) - \tfrac{1}{6}C_2(\fg)\big)t_X\Big)^L{}_M D^{(2)}\big[\bar{\phi}_L, \hat{\psi}_+{}^M\big]\fhat{}^X\Big].
 \end{aligned}
 \]

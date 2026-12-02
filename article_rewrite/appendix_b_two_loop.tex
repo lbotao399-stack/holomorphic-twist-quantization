@@ -1,3 +1,10 @@
+% External supersymmetry-ghost legs (purple dashed), as in the author's preamble.
+\tikzset{fxileg/.style={line width=0.72pt, densely dashed, draw=Violet!85!black}}
+\providecommand{\fxi}[3]{%
+  \draw[fxileg] (#1) -- ++(#2:#3) coordinate (_xip);
+  \fill[Violet!85!black] (_xip) circle (1.05pt);
+  \node[font=\fontsize{6.2}{7}\selectfont, text=Violet!85!black] at ($(#1)+(#2:{#3+0.19cm})$) {$\xi$};
+}
 \section{Two loops and covariantization}\label{app:two-loop}\label{app:dr-higherloop}
 
 Every result of this article on physical operators is written with symmetrized covariant derivatives: the one-loop kernel~\eqref{eq:all-16-general} after $\partial_{+\dot{a}} \mapsto \nabla_{+\dot{a}}$, the glueball variation~\eqref{eq:glueball-q1}, and the reconstruction rule of the fan formula~\eqref{eq:sum-fan}, which lifts $\partial_{+\dot{a}_1}\cdots\partial_{+\dot{a}_k}\ghc$ to $-2\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_{k-1}}\bar{\lambda}_{\dot{a}_k)}$. The holomorphic theory, by contrast, has commuting derivatives $\partial_{+\dot{a}}$ and no gauge field in its letters. This appendix explains why the symmetrized covariant form is forced, and why the leading-order computation with $\partial_{+\dot{a}}$ then fixes the physical answer to all orders in $g$ (Subsection~\ref{app:sym-story}). Subsection~\ref{app:mechanisms} identifies the four body results that realize the argument. Subsection~\ref{app:dr-twoloop} carries the argument to two loops in a regulator that never passes through the twist: the BMHV evaluation of $s_2$ on $\tr(\fhat\,\fhat\,\fhat)$, including the quadratic part of the curvature in each letter $\fhat$.
@@ -11,11 +18,11 @@ A physical operator is gauge invariant, so every derivative of a charged letter 
 \nabla_{+\dot{a}}X = \partial_{+\dot{a}}X + g\big[V_{+\dot{a}}, X\big],\qquad
 \ee^{\theta\cdot\nabla}X = \sum_{\substack{k \ge 0\\\mathrm{derivative\ order}}}\frac{1}{k!}\,\theta^{\dot{a}_1}\cdots\theta^{\dot{a}_k}\,\nabla_{+\dot{a}_1}\cdots\nabla_{+\dot{a}_k}X.
 \end{equation}
-With two such parameters, the word $\tr(\ee^{\theta_1\cdot\nabla}\mathcal{X}\,\ee^{\theta_2\cdot\nabla}\mathcal{Y})$ generates every two-letter word, the covariant counterpart of the bilocal products $\mathcal{X}(x')\,\mathcal{Y}(x'')$ of Section~\ref{subsec:bmhv-allorders}, and its holomorphic counterpart is $\tr(\ee^{\theta_1\cdot\partial}\mathcal{X}\,\ee^{\theta_2\cdot\partial}\mathcal{Y})$ with commuting $\partial_{+\dot{a}}$. Each covariant derivative attaches one gauge leg $V_{+\dot{a}}$ to the letter. Expanding the exponential in the gauge field by Duhamel's formula, with $\partial$ acting on everything to its right,
+With two such parameters, the word $\tr(\ee^{\theta_1\cdot\nabla}X\,\ee^{\theta_2\cdot\nabla}Y)$ in two adjoint letters $X, Y$ generates every two-letter word, the covariant counterpart of the bilocal products such as $\ghc^A(x')\,\fhat{}_B(x'')$ of Section~\ref{subsec:bmhv-allorders}, and its holomorphic counterpart is $\tr(\ee^{\theta_1\cdot\partial}X\,\ee^{\theta_2\cdot\partial}Y)$ with commuting $\partial_{+\dot{a}}$. Each covariant derivative attaches one gauge leg $V_{+\dot{a}}$ to the letter. Expanding the exponential in the gauge field by Duhamel's formula, with $\partial$ acting on everything to its right,
 \begin{equation}\label{eq:app-duhamel}
 \ee^{\theta\cdot\nabla}X = \ee^{\theta\cdot\partial}X + g\int_0^1\dd s\;\ee^{(1-s)\theta\cdot\partial}\Big[\theta\cdot V_+,\;\ee^{s\theta\cdot\partial}X\Big] + \mathcal{O}(g^2).
 \end{equation}
-On a letter of momentum $p$ the inner exponential gives $\ee^{\ii s\theta\cdot p}$, and after the gauge leg of momentum $k$ the outer one gives $\ee^{\ii(1-s)\theta\cdot(p+k)}$; with $s \mapsto 1-s$ the product is $\ee^{\ii\theta\cdot(p+sk)}$, where $\theta\cdot p := \theta^{\dot{a}}p_{+\dot{a}}$. With $[V, X]^A = -C^A{}_{BC}V^B X^C$ this yields the two stripped vertices of Figure~\ref{fig:app-sym-split}(a).
+On a letter of momentum $p$ the inner exponential gives $\ee^{\ii s\theta\cdot p}$, and after the gauge leg of momentum $k$ the outer one gives $\ee^{\ii(1-s)\theta\cdot(p+k)}$; with $s \mapsto 1-s$ the product is $\ee^{\ii\theta\cdot(p+sk)}$, where $\theta\cdot p := \theta^{\dot{a}}p_{+\dot{a}}$. With $[V, X]^A = +C^A{}_{BC}V^B X^C$ this yields the two stripped vertices of Figure~\ref{fig:app-sym-split}(a).
 
 \begin{figure}[H]
 \centering
@@ -33,7 +40,7 @@ On a letter of momentum $p$ the inner exponential gives $\ee^{\ii s\theta\cdot p
   \node[fins] (a2) at (6.55,0) {};
   \draw[xl] (a2) -- (8.0,0.48) node[right, lab] {$X^C(p)$};
   \draw[fglu] (a2) -- (8.0,-0.48) node[right, lab] {$V_{+\dot{a}}{}^B(k)$};
-  \node[lab] at (12.25,0) {$=\;-g\,C^A{}_{BC}\,\theta^{\dot{a}}\!\displaystyle\int_0^1\!\dd s\;\ee^{\ii\theta\cdot(p+sk)}$};
+  \node[lab] at (12.25,0) {$=\;+g\,C^A{}_{BC}\,\theta^{\dot{a}}\!\displaystyle\int_0^1\!\dd s\;\ee^{\ii\theta\cdot(p+sk)}$};
   % ---------------- (b) split of an ordered string
   \begin{scope}[shift={(0,-2.0)}]
     \node[tag] at (-1.25,0.75) {(b)};
@@ -87,7 +94,7 @@ Let $X$ be an adjoint field (for matter in $\cR$ replace $[f_{++}, X]$ by $f_{++
   \item The holomorphic covariant derivatives satisfy
   \begin{equation}\label{eq:app-commutator}
   \big[\nabla_{+\dot{a}}, \nabla_{+\dot{b}}\big]X = -g\,\varepsilon_{\dot{a}\dot{b}}\,\big[f_{++}, X\big],\qquad\text{equivalently}\qquad
-  \big(\big[\nabla_{+\dot{a}}, \nabla_{+\dot{b}}\big]X\big)^A = g\,\varepsilon_{\dot{a}\dot{b}}\,C^A{}_{BC}f_{++}{}^B X^C.
+  \big(\big[\nabla_{+\dot{a}}, \nabla_{+\dot{b}}\big]X\big)^A = -g\,\varepsilon_{\dot{a}\dot{b}}\,C^A{}_{BC}f_{++}{}^B X^C.
   \end{equation}
   \item The exponential $\ee^{\theta\cdot\nabla}X$ generates the totally symmetrized strings, and their part without gauge field is the commuting string:
   \begin{equation}\label{eq:app-sym-generate}
@@ -108,9 +115,9 @@ Let $X$ be an adjoint field (for matter in $\cR$ replace $[f_{++}, X]$ by $f_{++
 \begin{proof}
 (1) In matrix notation $[\nabla_\mu, \nabla_\nu]X = g[\partial_\mu V_\nu - \partial_\nu V_\mu, X] + g^2[[V_\mu, V_\nu], X] = g[f_{\mu\nu}, X]$ by the Jacobi identity. Contracting with $(\sigma^\mu)_{+\dot{a}}(\sigma^\nu)_{+\dot{b}}$ gives $[\nabla_{+\dot{a}}, \nabla_{+\dot{b}}]X = g[A_{\dot{a}\dot{b}}, X]$ with $A_{\dot{a}\dot{b}} := (\sigma^\mu)_{+\dot{a}}(\sigma^\nu)_{+\dot{b}}f_{\mu\nu}$. Relabelling $\mu \leftrightarrow \nu$ and using $f_{\nu\mu} = -f_{\mu\nu}$ shows $A_{\dot{b}\dot{a}} = -A_{\dot{a}\dot{b}}$, so $A_{\dot{a}\dot{b}} = -\frac{1}{2}\varepsilon_{\dot{a}\dot{b}}\,\varepsilon^{\dot{c}\dot{d}}A_{\dot{c}\dot{d}}$ for the skew forms of Appendix~\ref{app:conventions}. Lowering the undotted index of $\bar{\sigma}^\nu$ gives $\varepsilon^{\dot{c}\dot{d}}(\sigma^\nu)_{+\dot{d}} = -(\bar{\sigma}^\nu)^{\dot{c}-}$, hence
 \begin{equation*}
-\varepsilon^{\dot{c}\dot{d}}A_{\dot{c}\dot{d}} = -\big(\sigma^\mu\bar{\sigma}^\nu\big)_+{}^-f_{\mu\nu} = -2\,(\sigma^{\mu\nu})_+{}^-f_{\mu\nu} = 2f_{++}
+\varepsilon^{\dot{c}\dot{d}}A_{\dot{c}\dot{d}} = -\big(\sigma^\mu\bar{\sigma}^\nu\big)_+{}^-f_{\mu\nu} = 2\ii\,(S_L^{\mu\nu})_+{}^-f_{\mu\nu} = 2f_{++}
 \end{equation*}
-by~\eqref{eq:clifford-plus} and~\eqref{eq:app-selfdual}. Therefore $A_{\dot{a}\dot{b}} = -\varepsilon_{\dot{a}\dot{b}}f_{++}$, which is~\eqref{eq:app-commutator}; the component form uses $[f_{++}, X]^A = -C^A{}_{BC}f_{++}{}^B X^C$. As a check of the gauge-field content, at $(\dot{a},\dot{b}) = (\dot{+},\dot{-})$ the commutator is $g(\partial_{+\dot{+}}V_{+\dot{-}} - \partial_{+\dot{-}}V_{+\dot{+}}) + g^2[V_{+\dot{+}}, V_{+\dot{-}}]$ in the adjoint action, and $V_+{}^{\dot{+}} = V_{+\dot{-}}$, $V_+{}^{\dot{-}} = -V_{+\dot{+}}$ identify it with $g f_{++}$, including the quadratic part $\frac{g}{2}[V_{+\dot{c}}, V_+{}^{\dot{c}}]$.
+by~\eqref{eq:clifford-plus} and~\eqref{eq:app-selfdual}. Therefore $A_{\dot{a}\dot{b}} = -\varepsilon_{\dot{a}\dot{b}}f_{++}$, which is~\eqref{eq:app-commutator}; the component form uses $[f_{++}, X]^A = +C^A{}_{BC}f_{++}{}^B X^C$. As a check of the gauge-field content, at $(\dot{a},\dot{b}) = (\dot{+},\dot{-})$ the commutator is $g(\partial_{+\dot{+}}V_{+\dot{-}} - \partial_{+\dot{-}}V_{+\dot{+}}) + g^2[V_{+\dot{+}}, V_{+\dot{-}}]$ in the adjoint action, and $V_+{}^{\dot{+}} = V_{+\dot{-}}$, $V_+{}^{\dot{-}} = -V_{+\dot{+}}$ identify it with $g f_{++}$, including the quadratic part $\frac{g}{2}[V_{+\dot{c}}, V_+{}^{\dot{c}}]$.
 
 (2) The parameters $\theta^{\dot{a}}$ commute, so $\theta^{\dot{a}_1}\cdots\theta^{\dot{a}_k}$ is totally symmetric and selects the symmetrized part of the string in~\eqref{eq:app-cov-string}. Setting $V = 0$ replaces every $\nabla_{+\dot{a}}$ by $\partial_{+\dot{a}}$, and the symmetrized commuting string is the string itself.
 
@@ -130,7 +137,7 @@ Lemma~\ref{lem:app-sym-split} singles out the symmetrized string as the covarian
 The holomorphic image of a covariant string is a commuting string, for every ordering. Proposition~\ref{prop:connection}(1) gives, with the multiplicativity of $\pi_\infty$ (Proposition~\ref{prop:bps-letter-dict}),
 \begin{equation}\label{eq:app-pi-string}
 \pi_\infty\big(\nabla_{+\dot{a}_1}\cdots\nabla_{+\dot{a}_k}X\big) = \partial_{+\dot{a}_1}\cdots\partial_{+\dot{a}_k}\,\pi_\infty X,\qquad
-\pi_\infty\tr\big(\ee^{\theta_1\cdot\nabla}\mathcal{X}\,\ee^{\theta_2\cdot\nabla}\mathcal{Y}\big) = \tr\big(\ee^{\theta_1\cdot\partial}\pi_\infty\mathcal{X}\,\ee^{\theta_2\cdot\partial}\pi_\infty\mathcal{Y}\big).
+\pi_\infty\tr\big(\ee^{\theta_1\cdot\nabla}X\,\ee^{\theta_2\cdot\nabla}Y\big) = \tr\big(\ee^{\theta_1\cdot\partial}\pi_\infty X\,\ee^{\theta_2\cdot\partial}\pi_\infty Y\big).
 \end{equation}
 The two statements are consistent with the commutator. Applying $\pi_\infty$ to~\eqref{eq:app-commutator} gives
 \begin{equation*}
@@ -176,11 +183,11 @@ Propositions~\ref{prop:allentries}(2), \ref{prop:bps-letter-dict}, \ref{prop:bmh
 
 \subsubsection{Dimensional regularization on two-letter words}
 
-Proposition~\ref{prop:bmhv-covariant} is Subsection~\ref{app:sym-allorders} carried out in BMHV dimensional regularization for pure $\mathcal{N}=1$ super Yang--Mills theory. In the adjoint representation the BRST symmetry holds identically in $d$ dimensions, so $s_1$ maps the ring of covariant words to itself; the bilocal products $\mathcal{X}(x')\,\mathcal{Y}(x'')$ of Theorem~\ref{thm:bmhv-alld} expand into the commuting strings whose covariant forms are the symmetrized strings~\eqref{eq:app-sym-generate}, and the Duhamel vertex of Figure~\ref{fig:app-sym-split}(a) attaches the gauge leg. The result reads
+Proposition~\ref{prop:bmhv-covariant} is Subsection~\ref{app:sym-allorders} carried out in BMHV dimensional regularization for pure $\mathcal{N}=1$ super Yang--Mills theory. In the adjoint representation the BRST symmetry holds identically in $d$ dimensions, so $s_1$ maps the ring of covariant words to itself; the bilocal products $X(x')\,Y(x'')$ of Theorem~\ref{thm:bmhv-alld}, with $X, Y \in \{\ghc, \fhat\}$ and the four pairs listed there one by one, expand into the commuting strings whose covariant forms are the symmetrized strings~\eqref{eq:app-sym-generate}, and the Duhamel vertex of Figure~\ref{fig:app-sym-split}(a) attaches the gauge leg. The result reads
 \begin{equation}\label{eq:app-dr-allg}
 \begin{aligned}
-&\Big[s_1\tr\big(\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_m)}\mathcal{X}\;\nabla_{+(\dot{b}_1}\cdots\nabla_{+\dot{b}_n)}\mathcal{Y}\big)\Big]_{\text{two letters}}\\
-&\qquad = \partial'_{+\dot{a}_1}\cdots\partial'_{+\dot{a}_m}\,\partial''_{+\dot{b}_1}\cdots\partial''_{+\dot{b}_n}\,s_1\big[\mathcal{X}(x')\,\mathcal{Y}(x'')\big]\Big|_{x'=x''=x}
+&\Big[s_1\tr\big(\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_m)}X\;\nabla_{+(\dot{b}_1}\cdots\nabla_{+\dot{b}_n)}Y\big)\Big]_{\text{two letters}}\\
+&\qquad = \partial'_{+\dot{a}_1}\cdots\partial'_{+\dot{a}_m}\,\partial''_{+\dot{b}_1}\cdots\partial''_{+\dot{b}_n}\,s_1\big[X(x')\,Y(x'')\big]\Big|_{x'=x''=x}
 \end{aligned}
 \end{equation}
 to all orders in $g$, read through the lift~\eqref{eq:app-lift-rule} on the output letters. Here $\partial'_{+\dot{a}}$ and $\partial''_{+\dot{a}}$ are the holomorphic derivatives acting on the first and the second site of the bilocal kernel~\eqref{eq:bmhv-alld}.
@@ -213,21 +220,25 @@ controls its loops. A propagator with tensor structure $\delta_{\mu\nu}$ between
 
 The argument of Subsection~\ref{app:sym-story} predicts the two-loop supercharge of physical covariant words from the holomorphic fan. This subsection evaluates it directly in Feynman-gauge BMHV dimensional regularization, from the graphs of the original action. The operator is the three-letter glueball $\mathcal{O} := \tr(\fhat\,\fhat\,\fhat)$ with the letters~\eqref{eq:bmhv-letters}, each containing the quadratic part $\frac{g}{2}[V_{+\dot{a}}, V_+{}^{\dot{a}}]$ of $f_{++}$, at derivative order $0$ and coupling order $g^3$. The letter-lowering part $3 \to 2$ of $s_2\mathcal{O}$ is, at separated points, independent of the gauge, the regulator and the operator renormalization by Proposition~\ref{prop:letter-grading-invariance}(3), so it can be compared with the two-loop fan of Proposition~\ref{prop:sn-fan} directly.
 
-\subsubsection{The two-loop action-principle formula}
+\subsubsection{The two-loop correlator formula}
 
-Expanding the regularized quantum action principle of Theorem~\ref{thm:bmhv-s1} to order $\hbar^2$ expresses the letter-lowering part as a finite local remainder,
+Specializing the all-loop BMHV correlator recursion~\eqref{eq:bmhv-sn-allloop} of Theorem~\ref{thm:bmhv-s1}(1) to $n = 2$ on $\mathcal{O}$ uses one simplification: $s_0\mathcal{O} = 0$, so that by~\eqref{eq:bmhv-Ef}, including its gauge part $g[\widehat{V}, \lambda_+]$,
+\[
+\big\{S_d, \mathcal{O}\big\}_d = -6\ii\,\tr\big(\fhat\,\fhat\,\Gamma^m\hat{\nabla}_m\lambda_+\big)
+\]
+is supported on the hat directions and has no classical remainder. With the external legs $\Phi_1 = \bar{\lambda}_{\dot{a}}{}^C(p_1)$ and $\Phi_2 = V_{+\dot{b}}{}^D(p_2)$ kept at points separated from $x$, the recursion expresses $\hbar^2\langle\Phi_1\Phi_2\,(s_2\mathcal{O})(x)\rangle_{\mathrm{tree}}$, and hence the letter-lowering part, as a finite local remainder,
 \begin{equation}\label{eq:bmhv-s2-formula}
-s_2\mathcal{O}\big|_{3\to2} = \lim_{\eps\to 0}\sum_{\substack{G\\\mathrm{two\text{-}loop\ 1PI\ graphs}}}\Big(G - \sum_{\substack{\gamma\subset G\\\mathrm{one\text{-}loop\ subgraphs}}} T(\gamma)*G/\gamma\Big)\Big|_{3\to2},
+\hbar^2\,s_2\mathcal{O}\big|_{3\to2} = \lim_{\eps\to 0}\sum_{\substack{G\\\mathrm{two\text{-}loop\ bridgeless\ graphs}}}\Big(\mathcal{A}_G - \sum_{\substack{\gamma\subset G\\\mathrm{one\text{-}loop\ subgraphs}}} T(\gamma)*G/\gamma\Big)\Big|_{3\to2},
 \end{equation}
-where $G$ runs over the graphs of $[E_{\mathcal{O}}]\cdot\Gamma^{(2)}$ and of $-[\Delta_0^{\mathrm{cub}}\otimes\mathcal{O}]\cdot\Gamma^{(2)}$. Here $E_{\mathcal{O}} = E_{\fhat}\,\fhat\,\fhat + \fhat\,E_{\fhat}\,\fhat + \fhat\,\fhat\,E_{\fhat}$ includes the gauge part $g[\widehat{V}, \lambda_+]$ of $E_{\fhat}$~\eqref{eq:bmhv-Ef}, $\Delta_0^{\mathrm{cub}}$ is the cubic QME defect of Theorem~\ref{thm:bmhv-s1}, and $\lim_{\eps\to 0}$ takes the finite part as $d \to 4$ after the hat Clifford chains are reduced to $\SO(d-4)$-metric contractions. Finite counterterms and changes of representative leave the separated-point $3 \to 2$ kernel unchanged (Proposition~\ref{prop:letter-grading-invariance}(3)). For every one-loop divergent subgraph $\gamma \subset G$, the counterterm $T(\gamma)$ in~\eqref{eq:bmhv-s2-formula} is defined by two rules, with $d = 4 - 2\eps$:
+where $G$ runs over the two-loop bridgeless correlator graphs of $\{S_d, \mathcal{O}(x)\}_d - \frac{1}{\hbar}\Delta_0\,\mathcal{O}(x)$, $\mathcal{A}_G$ is the value of $G$ including its loop factor $\hbar^2$, $\Delta_0 = \frac{1}{2}\{S_d, S_d\}_d$ is the master-equation defect~\eqref{eq:bmhv-cme-defect}, and $\lim_{\eps\to 0}$ takes the finite part as $d \to 4$ after the hat Clifford chains are reduced to $\SO(d-4)$-metric contractions. Finite counterterms and changes of representative leave the separated-point $3 \to 2$ kernel unchanged (Proposition~\ref{prop:letter-grading-invariance}(3)). For every one-loop divergent subgraph $\gamma \subset G$, the counterterm $T(\gamma)$ in~\eqref{eq:bmhv-s2-formula} is defined by two rules, with $d = 4 - 2\eps$:
 \begin{enumerate}[label=(\roman*),leftmargin=*]
   \item $T(\gamma)$ subtracts the $1/\eps$ pole of $\gamma$, with the hat Clifford cycles internal to $\gamma$ evaluated at $d - 4 = -2\eps$:
   \[
   T_{\mathrm{sing}}(\gamma) = \operatorname{pole}_{\eps\to 0}\Big[\gamma\big|_{\tr_{\widehat{\mathcal{S}}}(\mathbf{1})\,=\,1,\;\hat{g}^m{}_m\,=\,-2\eps}\Big];
   \]
-  \item when $\gamma$ contains $E_{\mathcal{O}}$ or $\Delta_0^{\mathrm{cub}}$, $T(\gamma)$ also subtracts the finite local part generated by $(d-4)$ times the pole. On operator subgraphs this removes the one-loop matrix elements $[s_1\mathcal{O}]\cdot\Gamma^{(1)}$; on $\Delta_0^{\mathrm{cub}}$-subgraphs it implements the symmetry-restoring counterterm $\delta S_{\mathrm{recover\ susy}}$~\eqref{eq:bmhv-s-recover}.
+  \item when $\gamma$ contains $\{S_d, \mathcal{O}\}_d$ or $\Delta_0$, $T(\gamma)$ also subtracts the finite local part generated by $(d-4)$ times the pole. On operator subgraphs this implements the subtraction $-\hbar[s_1\mathcal{O}]$ of~\eqref{eq:bmhv-sn-allloop}; on $\Delta_0$-subgraphs it implements the finite symmetry-restoring counterterm $\delta S_{\mathrm{fin}}^{(1)}$~\eqref{eq:bmhv-full-finite-ct}.
 \end{enumerate}
-The external legs are projected onto $\bar{\lambda}_{\dot{a}}{}^C(p_1)$ and $V_{+\dot{b}}{}^D(p_2)$, read through the soldering $\bar{\lambda}_{\dot{a}} = -\frac{1}{2}\partial_{+\dot{a}}\ghc$ modulo $\im s_4$ and the linear part of $\fhat$. This selects the letter-lowering sector with output letters $\ghc$ and $\fhat$, which contains no ghost letter at the input and hence no $\mathcal{O}(\xi^2)$ Feynman-mixing vertex. The graphs fall into theta and figure-eight topologies and their counterterm graphs, shown in Figure~\ref{fig:bmhv-twoloop}.
+The external legs are projected onto $\bar{\lambda}_{\dot{a}}{}^C(p_1)$ and $V_{+\dot{b}}{}^D(p_2)$, read through the linear part $\bar{\lambda}_{\dot{a}} = -\frac{1}{2}\partial_{+\dot{a}}\ghc$ modulo $\im s_0$ of the gaugino--ghost equivalence and the linear part of $\fhat$. This selects the letter-lowering sector with output letters $\ghc$ and $\fhat$, which contains no ghost letter at the input and hence no $\mathcal{O}(\xi^2)$ Feynman-mixing vertex. The graphs fall into theta and figure-eight topologies and their counterterm graphs, shown in Figure~\ref{fig:bmhv-twoloop}.
 
 \begin{figure}[H]
 \centering
@@ -240,6 +251,7 @@ The external legs are projected onto $\bar{\lambda}_{\dot{a}}{}^C(p_1)$ and $V_{
   \begin{scope}[shift={(0,0)}]
     \node[fins] (O) at (0,0) {};
     \node[lab, left] at (-0.1,0) {$\mathcal{O}$};
+    \fxi{O}{235}{0.46cm}
     \node[fvtx] (h) at (0.5,0.85) {};
     \node[fvtx] (u) at (1.85,1.1) {};
     \node[fvtx] (Y) at (3.2,0) {};
@@ -268,6 +280,7 @@ The external legs are projected onto $\bar{\lambda}_{\dot{a}}{}^C(p_1)$ and $V_{
   \begin{scope}[shift={(5.4,0)}]
     \node[fins] (O2) at (0,0) {};
     \node[lab, left] at (-0.1,0) {$\mathcal{O}$};
+    \fxi{O2}{120}{0.46cm}
     \node[fvtx] (h2) at (0.5,0.85) {};
     \node[fvtx] (u2) at (1.7,1.0) {};
     \node[fvtx] (Q) at (2.25,0) {};
@@ -290,6 +303,7 @@ The external legs are projected onto $\bar{\lambda}_{\dot{a}}{}^C(p_1)$ and $V_{
   \begin{scope}[shift={(10.4,0)}]
     \node[ctv] (C) at (0,0) {};
     \node[lab, left] at (-0.12,0) {$-T(\gamma)$};
+    \fxi{C}{235}{0.46cm}
     \node[fvtx] (r1) at (1.6,0.85) {};
     \node[fvtx] (r2) at (1.6,-0.85) {};
     \draw[ffer] (C) -- (r1);
@@ -306,27 +320,27 @@ The external legs are projected onto $\bar{\lambda}_{\dot{a}}{}^C(p_1)$ and $V_{
     \node[tag] at (1.1,-2.15) {(c)};
   \end{scope}
 \end{tikzpicture}
-\caption{Representative two-loop BMHV graphs of~\eqref{eq:bmhv-s2-formula} for $\mathcal{O} = \tr(\fhat\,\fhat\,\fhat)$ at order $g^3$, with external legs $\bar{\lambda}(p_1)$ and $V_+(p_2)$. $\otimes$ is the operator; the crimson double-rail cut is the antibracket in $E_{\mathcal{O}} = \{S_d, \mathcal{O}_d\} - (s_4\mathcal{O})_d$, the Dirac delta $\delta^{(d)}(x-y)$ ending on the hat vertex of $E_{\fhat}$ in~\eqref{eq:bmhv-Ef}; solid arrowed lines are gauginos, coiled lines gluons, the red square is the local counterterm vertex $-T(\gamma)$ of a one-loop subgraph $\gamma$, and small arrows give the direction of the labelled momenta. (a)~Theta graph: the two arcs through the external-leg vertices carry the auxiliary mass $m$, and the middle arc $k-\ell$ is massless and free of external momentum. (b)~Figure-eight topology with the quartic gluon vertex; all lines carry the mass $m$. (c)~Counterterm graph $-T(\gamma)*G/\gamma$ of~\eqref{eq:bmhv-s2-formula}.}
+\caption{Representative two-loop BMHV graphs of~\eqref{eq:bmhv-s2-formula} for $\mathcal{O} = \tr(\fhat\,\fhat\,\fhat)$ at order $g^3$, with external legs $\bar{\lambda}(p_1)$ and $V_+(p_2)$. $\otimes$ is the operator; the crimson double-rail cut is the $d$-dimensional antibracket $\{S_d, \mathcal{O}\}_d$, the Dirac delta $\delta^{(d)}(x-y)$ ending on the hat vertex of $\{S_d, \fhat{}_A\}_d$ in~\eqref{eq:bmhv-Ef}; the purple dashed line ending in a dot is the external supersymmetry ghost $\xi$; solid arrowed lines are gauginos, coiled lines gluons, the red square is the local counterterm vertex $-T(\gamma)$ of a one-loop subgraph $\gamma$, and small arrows give the direction of the labelled momenta. (a)~Theta graph: the two arcs through the external-leg vertices carry the auxiliary mass $m$, and the middle arc $k-\ell$ is massless and free of external momentum. (b)~Figure-eight topology with the quartic gluon vertex; all lines carry the mass $m$. (c)~Counterterm graph $-T(\gamma)*G/\gamma$ of~\eqref{eq:bmhv-s2-formula}.}
 \label{fig:bmhv-twoloop}
 \end{figure}
 
 \subsubsection{The two-loop class}
 
-The graph classes being fixed, the proposition records the letter-lowering class. It is stated for a matrix gauge algebra: the Lie algebra of $N\times N$ matrices, or its traceless part $\mathfrak{su}_N$, in the orthonormal anti-Hermitian basis $T_A = \ii t_A$ with $\kappa_{AB} = \delta_{AB}$, $\tr(T_A T_B) = -\delta_{AB}$ and $C_{ACE}C_{BCE} = 2N\delta_{AB}$ on $\mathfrak{su}_N$. Letters are then matrix valued, gauge-invariant words are traces of products of letters, and classes are quoted per planar single-trace colour face, with $p_1, p_2$ the incoming momenta of the two output letters.
+The graph classes being fixed, the proposition records the letter-lowering class. It is stated for a matrix gauge algebra: the Lie algebra of $N\times N$ matrices, or its traceless part $\mathfrak{su}_N$, in the orthonormal anti-Hermitian basis $T_A = -\ii t_A$ of Appendix~\ref{app:conventions} with $\kappa_{AB} = \delta_{AB}$, $\tr(T_A T_B) = -\delta_{AB}$ and $C_{ACE}C_{BCE} = 2N\delta_{AB}$ on $\mathfrak{su}_N$. Letters are then matrix valued, gauge-invariant words are traces of products of letters, and classes are quoted per planar single-trace colour face, with $p_1, p_2$ the incoming momenta of the two output letters.
 
 \begin{proposition}[Two-loop BMHV supercharge $s_2$ on $\tr(\fhat\,\fhat\,\fhat)$]\label{prop:bmhv-s2}
-At derivative order $0$ and coupling order $g^3$, the letter-lowering $3 \to 2$ part of $s_2\tr(\fhat\,\fhat\,\fhat)$, evaluated by~\eqref{eq:bmhv-s2-formula} from all connected one-particle-irreducible two-loop BMHV graphs and their one-loop counterterm graphs, equals per planar colour face
+At derivative order $0$ and coupling order $g^3$, the letter-lowering $3 \to 2$ part of $s_2\tr(\fhat\,\fhat\,\fhat)$, evaluated by~\eqref{eq:bmhv-s2-formula} from all connected bridgeless two-loop BMHV correlator graphs and their one-loop counterterm graphs, equals per planar colour face
 \begin{equation}\label{eq:bmhv-s2}
 s_2\tr\big(\cdots\fhat\,\fhat\,\fhat\cdots\big)\Big|_{3\to 2}
 = +\Big(\frac{N}{16\pi^2}\Big)^2\frac{g^3}{6}\,\Big[\big(\partial_{+\dot{a}}\partial_{+\dot{b}}\ghc\big)\big(\partial_+{}^{\dot{a}}\partial_+{}^{\dot{b}}\fhat\big) - \big(\partial_{+\dot{a}}\partial_{+\dot{b}}\fhat\big)\big(\partial_+{}^{\dot{a}}\partial_+{}^{\dot{b}}\ghc\big)\Big],
 \end{equation}
-equivalently $+\big(\frac{N}{16\pi^2}\big)^2\frac{g^3}{6}\big(p_{1,+\dot{a}}p_{2,+}{}^{\dot{a}}\big)^2\big(\ghc(p_1)\,\fhat(p_2) - \fhat(p_1)\,\ghc(p_2)\big)$ in momentum space. This is the two-loop fan of Proposition~\ref{prop:sn-fan}, whose cell has $\vol(R_2) = \frac{1}{24}$. The entire class arises from the genuine two-loop graphs of $[E_{\mathcal{O}}]\cdot\Gamma^{(2)}$. The double insertion $-[\Delta_0^{\mathrm{cub}}\otimes\mathcal{O}]\cdot\Gamma^{(2)}$ and the counterterm graphs $-T(\gamma)*G/\gamma$ contribute zero to the class while cancelling all $\log m^2$, $\zeta(2)$ and $1/\eps^2$ terms of the genuine graphs.
+equivalently $+\big(\frac{N}{16\pi^2}\big)^2\frac{g^3}{6}\big(p_{1,+\dot{a}}p_{2,+}{}^{\dot{a}}\big)^2\big(\ghc(p_1)\,\fhat(p_2) - \fhat(p_1)\,\ghc(p_2)\big)$ in momentum space. This is the two-loop fan of Proposition~\ref{prop:sn-fan}, whose cell has $\vol(R_2) = \frac{1}{24}$. The entire class arises from the genuine two-loop bridgeless correlator graphs of $\{S_d, \mathcal{O}\}_d$. The graphs of $-\frac{1}{\hbar}\Delta_0\,\mathcal{O}$ and the counterterm graphs $-T(\gamma)*G/\gamma$ contribute zero to the class while cancelling all $\log m^2$, $\zeta(2)$ and $1/\eps^2$ terms of the genuine graphs.
 \end{proposition}
 
 \begin{proof}
 The proof evaluates~\eqref{eq:bmhv-s2-formula} graph by graph in five steps.
 \begin{enumerate}[label=\textbf{Step~\arabic*.},leftmargin=*]
-  \item \emph{Infrared rearrangement.} In each theta graph the two arcs carrying $k$ and $\ell$ receive an auxiliary mass $m > 0$ and are Taylor-expanded to degree $4$ in the external momenta $p_1, p_2$, while the single line $k - \ell$ stays massless and free of external momentum, which keeps the graph infrared finite; every line of a figure-eight topology is massive. Every term of $E_{\mathcal{O}}$ carries an explicit evanescent factor $d - 4$, so the change of infrared regulator modifies the finite $d \to 4$ limit at order $\eps$, which vanishes as $\eps \to 0^+$.
+  \item \emph{Infrared rearrangement.} In each theta graph the two arcs carrying $k$ and $\ell$ receive an auxiliary mass $m > 0$ and are Taylor-expanded to degree $4$ in the external momenta $p_1, p_2$, while the single line $k - \ell$ stays massless and free of external momentum, which keeps the graph infrared finite; every line of a figure-eight topology is massive. Every term of $\{S_d, \mathcal{O}\}_d$ on $\mathcal{O} = \tr(\fhat\,\fhat\,\fhat)$ carries an explicit evanescent factor $d - 4$, so the change of infrared regulator modifies the finite $d \to 4$ limit at order $\eps$, which vanishes as $\eps \to 0^+$.
 
   \item \emph{Tensor reduction.} The numerators are reduced separately in the barred four-dimensional and in the hat subspaces by Wick pairing of Schwinger parameters. A monomial in the Schwinger parameters raises the propagator indices and shifts the dimension, so every graph becomes a combination of closed-form two-loop master integrals with masses $(m, 0, m)$ and of one-loop integrals, exact in $\eps$.
 
@@ -337,8 +351,8 @@ The proof evaluates~\eqref{eq:bmhv-s2-formula} graph by graph in five steps.
   \item \emph{Evaluation.} Summing all graphs and counterterm graphs gives the structure recorded in Table~\ref{tab:bmhv-twoloop}: the $1/\eps^2$ poles and the $\log m^2$ inside the $1/\eps$ pole cancel, the $\eps^0$ coefficients of $\log m^2$, $\log^2 m^2$ and $\zeta(2)$ cancel, the longitudinal variation of the gauge leg vanishes, and the bidegrees other than $(2,2)$ vanish:
   \[
   \begin{aligned}
-  &\lim_{\eps\to 0}\Big\{[E_{\mathcal{O}}]\cdot\Gamma^{(2)} - [\Delta_0^{\mathrm{cub}}\otimes\mathcal{O}]\cdot\Gamma^{(2)} - \sum_{\substack{\gamma\subset G\\\mathrm{one\text{-}loop\ subgraphs}}} T(\gamma)*G/\gamma\Big\}\\
-  &\qquad = +\Big(\frac{N}{16\pi^2}\Big)^2\frac{g^3}{6}\big(p_{1,+\dot{a}}p_{2,+}{}^{\dot{a}}\big)^2\big(\ghc(p_1)\,\fhat(p_2) - \fhat(p_1)\,\ghc(p_2)\big).
+  &\lim_{\eps\to 0}\sum_{\substack{G\\\mathrm{two\text{-}loop\ graphs}}}\Bigg[\mathcal{A}_G\Big(\big\{S_d, \mathcal{O}\big\}_d - \frac{1}{\hbar}\,\Delta_0\,\mathcal{O}\Big) - \sum_{\substack{\gamma\subset G\\\mathrm{one\text{-}loop\ subgraphs}}} T(\gamma)*G/\gamma\Bigg]\\
+  &\qquad = +\hbar^2\Big(\frac{N}{16\pi^2}\Big)^2\frac{g^3}{6}\big(p_{1,+\dot{a}}p_{2,+}{}^{\dot{a}}\big)^2\big(\ghc(p_1)\,\fhat(p_2) - \fhat(p_1)\,\ghc(p_2)\big).
   \end{aligned}
   \]
   Four holomorphic derivatives act by $(\ii p)^4$, so this is the momentum form of~\eqref{eq:bmhv-s2}.
@@ -360,12 +374,12 @@ longitudinal variation of the $V_+$ leg; output outside the $\fhat$ form & $0$ \
 bidegrees in $(p_{1,+\dot{a}}, p_{2,+\dot{a}})$ other than $(2,2)$ & $0$ \\
 coefficient of $(p_{1,+\dot{a}}p_{2,+}{}^{\dot{a}})^2\,\ghc(p_1)\,\fhat(p_2)$ & $+\frac{g^3}{6}$ \\
 coefficient of $(p_{1,+\dot{a}}p_{2,+}{}^{\dot{a}})^2\,\fhat(p_1)\,\ghc(p_2)$ & $-\frac{g^3}{6}$ \\
-contribution of $-[\Delta_0^{\mathrm{cub}}\otimes\mathcal{O}]\cdot\Gamma^{(2)}$ & $0$ \\
+contribution of $-\frac{1}{\hbar}\Delta_0\,\mathcal{O}$ & $0$ \\
 contribution of the counterterm graphs $-T(\gamma)*G/\gamma$ to the class & $0$ \\
 \bottomrule
 \end{tabular}
-\caption{Structure of the two-loop BMHV sum~\eqref{eq:bmhv-s2-formula} on $\tr(\fhat\,\fhat\,\fhat)$ (Proposition~\ref{prop:bmhv-s2}), in the units $(\frac{N}{16\pi^2})^2$ per planar colour face of~\eqref{eq:bmhv-s2}. The counterterm graphs cancel the $\log m^2$ and $\zeta(2)$ terms of the genuine graphs and add nothing to the class, which comes from the genuine graphs of $[E_{\mathcal{O}}]\cdot\Gamma^{(2)}$ and equals the two-loop fan with $\vol(R_2) = \frac{1}{24}$.}
+\caption{Structure of the two-loop BMHV sum~\eqref{eq:bmhv-s2-formula} on $\tr(\fhat\,\fhat\,\fhat)$ (Proposition~\ref{prop:bmhv-s2}), in the units $(\frac{N}{16\pi^2})^2$ per planar colour face of~\eqref{eq:bmhv-s2}. The counterterm graphs cancel the $\log m^2$ and $\zeta(2)$ terms of the genuine graphs and add nothing to the class, which comes from the genuine bridgeless correlator graphs of $\{S_d, \mathcal{O}\}_d$ and equals the two-loop fan with $\vol(R_2) = \frac{1}{24}$.}
 \label{tab:bmhv-twoloop}
 \end{table}
 
-Proposition~\ref{prop:bmhv-s2} establishes, in a regulator that uses neither the heat kernel nor the twist, that the two-loop class on a word of three covariant letters is the holomorphic fan read through the lift~\eqref{eq:app-lift-rule}. The quadratic part of $f_{++}$ in each letter and the gauge part of $E_{\fhat}$ enter the graphs, and the class coincides with the fan, as Subsection~\ref{app:sym-story} predicts. The words $\tr(\ghc\,\fhat\,\fhat)$, $\tr(\fhat\,\ghc\,\fhat)$ and $\tr(\fhat\,\fhat\,\ghc)$ with output $\ghc\ghc$ extend the same computation to ghost letters; there the $\mathcal{O}(\xi^2)$ Feynman-mixing vertex $S_{\lambda\ghc'}$ of Theorem~\ref{thm:bmhv-vs-hk}(2) enters the two-loop graphs. Direct evaluation at this order already requires the graph-by-graph subtraction of one-loop subdivergences, which is why the body computes $Q_n$ for $n \ge 2$ through the holomorphic fan.
+Proposition~\ref{prop:bmhv-s2} establishes, in a regulator that uses neither the heat kernel nor the twist, that the two-loop class on a word of three covariant letters is the holomorphic fan read through the lift~\eqref{eq:app-lift-rule}. The quadratic part of $f_{++}$ in each letter and the gauge part $g[\widehat{V}, \lambda_+]$ of $\{S_d, \fhat{}_A\}_d$ enter the graphs, and the class coincides with the fan, as Subsection~\ref{app:sym-story} predicts. The words $\tr(\ghc\,\fhat\,\fhat)$, $\tr(\fhat\,\ghc\,\fhat)$ and $\tr(\fhat\,\fhat\,\ghc)$ with output $\ghc\ghc$ extend the same computation to ghost letters; there the $\mathcal{O}(\xi^2)$ Feynman-mixing vertex $S_{\lambda\ghc'}$ of Theorem~\ref{thm:bmhv-vs-hk}(2) enters the two-loop graphs. Direct evaluation at this order already requires the graph-by-graph subtraction of one-loop subdivergences, which is why the body computes $Q_n$ for $n \ge 2$ through the holomorphic fan.

@@ -1,3 +1,10 @@
+% External supersymmetry-ghost legs (purple dashed), as in the author's preamble.
+\tikzset{fxileg/.style={line width=0.72pt, densely dashed, draw=Violet!85!black}}
+\providecommand{\fxi}[3]{%
+  \draw[fxileg] (#1) -- ++(#2:#3) coordinate (_xip);
+  \fill[Violet!85!black] (_xip) circle (1.05pt);
+  \node[font=\fontsize{6.2}{7}\selectfont, text=Violet!85!black] at ($(#1)+(#2:{#3+0.19cm})$) {$\xi$};
+}
 \section{Higher brackets of the physical theory and their quadratic identities}\label{sec:brackets}
 
 A composite operator in an interacting theory obeys its Ward identity up to local terms produced where loops close near it, and Chapter~\ref{sec:workflow} turned these local terms into the loop corrections $s_n$ of the quantum differential. Products of operators raise a second question. Two operators $A$ and $B$ at separated points obey their Ward identities separately, but when they meet, $s_n(AB)$ differs from $s_n(A)B \pm As_n(B)$ by graphs whose loops run through both factors; the Konishi anomaly of a product is the simplest instance. The natural bookkeeping couples every operator to its own source. The renormalized master equation of the action with several sources then fails by a single local functional of all sources, and its Taylor coefficients are the \emph{higher brackets} of the physical theory. This chapter constructs them from the graphs of the physical theory, writes $s_n$ through them, derives their quadratic identities from the nilpotence of the BV operator, and locates the places where renormalization enters.
@@ -14,7 +21,7 @@ s_1\mathcal{O} \supset \tfrac{1}{2}\{S_{\mathrm{cl}}, S_{\mathrm{cl}}, \mathcal{
   \begin{scope}[shift={(0,0)}]
     \node[tag] at (-0.7,1.45) {(a)};
     \node[fins] (X1) at (-0.3,0.9) {}; \node[fins] (X2) at (-0.3,-0.9) {}; \node[fins] (X3) at (1.9,0) {};
-    \node[fvtx] (v) at (0.8,0) {};
+    \node[fvtx] (v) at (0.8,0) {}; \fxi{v}{270}{0.40cm}
     \draw[fcut] (X1) -- (v); \draw[ln] (X2) -- (v); \draw[ln] (v) -- (X3); \draw[ln] (X1) to[bend left=25] (X3);
     \draw[ln] (X2) -- (-0.9,-1.25); \draw[ln] (X3) -- (2.5,0.35);
     \node[lbl] at (-0.65,0.9) {$X_1$}; \node[lbl] at (-0.65,-0.9) {$X_2$}; \node[lbl] at (2.15,-0.3) {$X_3$};
@@ -22,7 +29,7 @@ s_1\mathcal{O} \supset \tfrac{1}{2}\{S_{\mathrm{cl}}, S_{\mathrm{cl}}, \mathcal{
   \end{scope}
   \begin{scope}[shift={(5.3,0)}]
     \node[tag] at (-1.0,1.45) {(b)};
-    \node[blob] (in) at (0,0) {\scriptsize $\{X_I\}$};
+    \node[blob] (in) at (0,0) {\scriptsize $\{X_I\}$}; \fxi{in.south west}{225}{0.32cm}
     \node[fins] (Y1) at (1.8,0.85) {}; \node[fins] (Y2) at (1.8,-0.85) {};
     \draw[ln] (in) -- (Y1); \draw[ln] (in) -- (Y2); \draw[ln] (Y1) -- (Y2);
     \draw[ln] (Y1) -- (2.4,1.15); \draw[ln] (in) -- (-0.95,0.5);
@@ -32,13 +39,14 @@ s_1\mathcal{O} \supset \tfrac{1}{2}\{S_{\mathrm{cl}}, S_{\mathrm{cl}}, \mathcal{
   \begin{scope}[shift={(10.0,0)}]
     \node[tag] at (-0.9,1.45) {(c)};
     \node[fins] (O) at (-0.3,0) {}; \node[fvtx] (a) at (1.0,0.8) {}; \node[fvtx] (b) at (1.0,-0.8) {};
+    \fxi{O}{180}{0.40cm}
     \draw[fcut] (O) -- (a); \draw[ln] (O) -- (b); \draw[ln] (a) -- (b);
     \draw[ln] (a) -- (1.6,1.1); \draw[ln] (b) -- (1.6,-1.1); \draw[ln] (O) -- (-0.85,0.45);
-    \node[lbl] at (-0.65,-0.3) {$\mathcal{O}$};
+    \node[lbl] at (-0.3,-0.42) {$\mathcal{O}$};
     \node[lbl] at (0.6,-1.45) {$\tfrac{1}{2}\{S_{\mathrm{cl}},S_{\mathrm{cl}},\mathcal{O}\}^{(1)}$};
   \end{scope}
 \end{tikzpicture}
-\caption{The objects of this chapter ($\otimes$: operator entries; dots: interaction vertices; crimson double rail: the cut $K_\eps$; black lines: propagators $P(\eps,L)$). (a) A graph of a bracket~\eqref{eq:br-def}: entries $X_1, X_2, X_3$, one interaction vertex, one loop, one cut line. (b) A boundary stratum of the quadratic identity~\eqref{eq:br-linf}: an inner bracket of the entries $X_I$ has collapsed to a local vertex inside an outer bracket. (c) The one-loop triangle of $s_1$, the bracket~\eqref{eq:br-preview} with two interaction entries.}
+\caption{The objects of this chapter ($\otimes$: operator entries; dots: interaction vertices; crimson double rail: the cut $K_\eps$; black lines: propagators $P(\eps,L)$; purple dashed line ending in a dot: the supersymmetry ghost $\xi$ of the $\xi$-linear part). (a) A graph of a bracket~\eqref{eq:br-def}: entries $X_1, X_2, X_3$, one interaction vertex, one loop, one cut line. (b) A boundary stratum of the quadratic identity~\eqref{eq:br-linf}: an inner bracket of the entries $X_I$ has collapsed to a local vertex inside an outer bracket. (c) The one-loop triangle of $s_1$, the bracket~\eqref{eq:br-preview} with two interaction entries.}
 \label{fig:br-overview}
 \end{figure}
 
@@ -109,14 +117,16 @@ Figure~\ref{fig:br-classes} draws the two new classes next to class (I). At sepa
   \begin{scope}[shift={(0,0)}]
     \node[tag] at (-0.5,1.45) {(I)};
     \node[fins] (O) at (0,0) {}; \node[fvtx] (a) at (1.2,0.75) {}; \node[fvtx] (b) at (1.2,-0.75) {};
+    \fxi{O}{180}{0.40cm}
     \draw[fcut] (O) -- (a); \draw[ln] (O) -- (b); \draw[ln] (a) -- (b);
     \draw[ln] (a) -- (1.8,1.05); \draw[ln] (b) -- (1.8,-1.05);
-    \node[lbl] at (-0.35,-0.35) {$\mathcal{O}_i$};
+    \node[lbl] at (-0.05,-0.42) {$\mathcal{O}_i$};
     \node[lbl] at (0.9,-1.4) {$\{S,\mathcal{O}_i\}_{\check{K}_\eps}$};
   \end{scope}
   \begin{scope}[shift={(4.0,0)}]
     \node[tag] at (-0.5,1.45) {(VI)};
     \node[fins] (O1) at (0,0.75) {}; \node[fins] (O2) at (0,-0.75) {}; \node[fvtx] (a) at (1.3,0) {};
+    \fxi{O1}{70}{0.38cm}
     \draw[fcut] (O1) -- (O2); \draw[ln] (O1) -- (a); \draw[ln] (O2) -- (a);
     \draw[ln] (a) -- (1.9,0.3); \draw[ln] (O1) -- (-0.5,1.1); \draw[ln] (O2) -- (-0.5,-1.1);
     \node[lbl] at (-0.4,0.45) {$\mathcal{O}_i$}; \node[lbl] at (-0.4,-0.45) {$\mathcal{O}_j$};
@@ -125,13 +135,14 @@ Figure~\ref{fig:br-classes} draws the two new classes next to class (I). At sepa
   \begin{scope}[shift={(8.0,0)}]
     \node[tag] at (-0.5,1.45) {(VII)};
     \node[ctv] (C) at (0,0) {}; \node[fvtx] (a) at (1.2,0.7) {}; \node[fvtx] (b) at (1.2,-0.7) {};
+    \fxi{C}{180}{0.40cm}
     \draw[ln] (C) -- (a); \draw[fcut] (C) -- (b); \draw[ln] (a) -- (b);
     \draw[ln] (a) -- (1.8,1.0); \draw[ln] (b) -- (1.8,-1.0); \draw[ln] (C) -- (-0.55,0.4);
     \node[lbl] at (-0.2,-0.4) {$\mathcal{O}^{\mathrm{CT}}_{ij}$};
     \node[lbl] at (0.8,-1.4) {contact counterterm};
   \end{scope}
 \end{tikzpicture}
-\caption{Insertion classes of~\eqref{eq:br-classes} at one loop ($\otimes$: operators $\mathcal{O}_i$; dots: interaction vertices; black square: the contact counterterm $\mathcal{O}^{\mathrm{CT}}_{\{i,j\}}$; crimson double rail: the cut). (I) The cut at one operator, as in Figure~\ref{fig:wf-insertions}. (VI) The cut between two operators. (VII) A contact-counterterm vertex, present where the supports of the sources meet.}
+\caption{Insertion classes of~\eqref{eq:br-classes} at one loop ($\otimes$: operators $\mathcal{O}_i$; dots: interaction vertices; black square: the contact counterterm $\mathcal{O}^{\mathrm{CT}}_{\{i,j\}}$; crimson double rail: the cut; purple dashed line ending in a dot: the supersymmetry ghost $\xi$ of the $\xi$-linear part). (I) The cut at one operator, as in Figure~\ref{fig:wf-insertions}. (VI) The cut between two operators. (VII) A contact-counterterm vertex, present where the supports of the sources meet.}
 \label{fig:br-classes}
 \end{figure}
 

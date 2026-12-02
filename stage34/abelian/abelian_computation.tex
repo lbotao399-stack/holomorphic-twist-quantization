@@ -1,0 +1,53 @@
+\subsection{The heat-kernel computation in the standard gauge}\label{ab:subsec-computation}
+
+The standard-gauge graphs of Section~\ref{subsec:sixteen} were evaluated for the adjoint of $\mathfrak{gl}(N)$. Reductive theories with abelian factors arise from the same action as consistent truncations, and their graphs are a subset of the $\mathfrak{gl}(N)$ graphs.
+
+\begin{definition}[Reductive truncations]\label{ab:def-trunc}
+For a subalgebra $\fh \subset \mathfrak{gl}(N)$ spanned by matrix units, the $\fh$-truncation of the action of Definition~\ref{def:n1-bv-action} with $\fg = \mathfrak{gl}(N)$ and $\cR = \mathfrak{gl}(N)$ sets to zero every field and antifield of the vector multiplet with colour outside $\fh$. It is the BV action of the gauge algebra $\fh$ with matter $\mathfrak{gl}(N)|_\fh$. We use
+\begin{itemize}[leftmargin=*]
+  \item $\fh = \mathrm{span}\{E_{00}, E_{11}\} \subset \mathfrak{gl}(2)$: a $\mathrm{U}(1)$ acting by $\ad(E_{00})$, with chiral fields $\phi_{01}$, $\phi_{10}$ of charges $\pm1$ and two neutral singlets $\phi_{00}$, $\phi_{11}$, the decoupled factor $\mathfrak{u}(1)_{\mathrm{tr}} = \mathrm{span}\{E_{00} + E_{11}\} = \mathfrak{a}_0$, and $\Wb = \frac{\bar y}{3}\tr\bar\phi^3 \ni \bar y(\bar\phi_{00} + \bar\phi_{11})\bar\phi_{01}\bar\phi_{10}$;
+  \item $\fh = \mathfrak{gl}(2)\oplus\mathfrak{gl}(1) \subset \mathfrak{gl}(3)$: $\mathfrak{su}(2)\oplus\mathfrak{u}(1)\oplus\mathfrak{u}(1)_{\mathrm{tr}}$ with an adjoint, two singlets, and a vector-like pair of doublets of charges $\pm1$, anomaly free;
+  \item $\fh = $ the Cartan subalgebra of $\mathfrak{gl}(3)$: $\mathfrak{u}(1)^2\oplus\mathfrak{u}(1)_{\mathrm{tr}}$ with charge vectors $e_i - e_j$; in the basis $h_1 = E_{00} - E_{11}$, $h_2 = E_{11} - E_{22}$ its kinetic matrix is a multiple of $\begin{psmallmatrix}2&-1\\-1&2\end{psmallmatrix}$, a kinetic mixing that Proposition~\ref{ab:prop-twist}(3) reduces to a change of basis.
+\end{itemize}
+\end{definition}
+
+Each one-loop two-site graph is labelled by the colour $K$ and the multiplet of the line $k_2$ that joins its two cubic vertices (Figure~\ref{ab:fig-trunc}); the $\fh$-truncation keeps the chiral line for every $K$ and the vector line for $K \in \fh$. The computation therefore resolves every graph by $(K, \text{multiplet})$ once, and each model is a sum over its allowed lines.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, lbl/.style={font=\scriptsize}]
+  \node[fins] (O) at (0,0) {};
+  \node[fvtx] (I1) at (1.6,0.9) {};
+  \node[fvtx] (I2) at (1.6,-0.9) {};
+  \draw[fbos] (O) -- node[lbl, above left=-1pt] {$\mathcal{X}(k_1)$} (I1);
+  \draw[fbos] (I2) -- node[lbl, below left=-1pt] {$\mathcal{Y}(-k_3)$} (O);
+  \draw[fglu] (I1) -- node[lbl, right] {$k_2$: colour $K$} (I2);
+  \draw[fcut] (0.55,-0.15) -- (1.15,-0.15);
+  \draw[faux] (I1) -- (2.6,1.3) node[lbl, right] {$E_1(p_1)$, colour $Z$};
+  \draw[faux] (I2) -- (2.6,-1.3) node[lbl, right] {$E_2(p_2)$, colour $W$};
+  \begin{scope}[shift={(6.2,0)}]
+    \foreach \i in {0,1,2} \foreach \j in {0,1,2} {
+      \pgfmathtruncatemacro{\inb}{(\i<2 && \j<2) || (\i==2 && \j==2) ? 1 : 0}
+      \ifnum\inb=1 \fill[PineGreen!20] (\j*0.55, -\i*0.55) rectangle ++(0.5,-0.5); \else \fill[gray!8] (\j*0.55, -\i*0.55) rectangle ++(0.5,-0.5); \fi
+      \node[lbl] at (\j*0.55+0.25, -\i*0.55-0.25) {$E_{\i\j}$};
+    }
+    \node[lbl, align=left, anchor=west] at (1.85,-0.55) {green: vector line allowed\\ for $\mathfrak{su}(2)\oplus\mathfrak{u}(1)\oplus\mathfrak{u}(1)_{\mathrm{tr}}$;\\ chiral line: every $E_{ij}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: the two-site triangle of $s_1$ on $\mathcal{X}(k_1)\mathcal{Y}(-k_3)$ with the subtracted cut (crimson) on one of its three lines; the line $k_2$ between the cubic vertices carries colour $K$ and is a vector-multiplet or a chiral-multiplet line. Right: the colours of the vector line kept by the $\mathfrak{gl}(2)\oplus\mathfrak{gl}(1)$ truncation of $\mathfrak{gl}(3)$.}
+\label{ab:fig-trunc}
+\end{figure}
+
+\begin{proposition}[Heat-kernel $s_1$ for reductive truncations, computed]\label{ab:prop-computed}
+In $\Qstd$ (and in $\Qsplit$ for the $\mathfrak{gl}(2)$ models), at derivative order zero, with all four sectors ($g$, $y$, $\bar y$ formal), for all sixteen ordered pairs of letters $(\ghc, \fhat, \bar\phi, \hat\psi_+)$ and the colour configurations listed in the computation files:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item in every model, the class of $s_1$ contains no $\log\frac{3}{2}$ and, for the $\mathfrak{gl}(2)$ models, is the same in $\Qstd$ and $\Qsplit$; the raw output has no $\frac{1}{\eps}$; and the quartic and $2\to1$ bubbles vanish (Table~\ref{ab:tab-checks});
+  \item every contribution of a fixed internal line equals one constant times the product of the two vertex colour tensors, the same constant for $\mathfrak{gl}(2)$ and $\mathfrak{gl}(3)$ and for every configuration;
+  \item for every pair and output channel the class equals $\lambda$ times the printed term of~\eqref{eq:all-16-general} evaluated with the structure constants and generators of the model's gauge algebra, with one $\lambda$ per row of Table~\ref{ab:tab-lambda} for all configurations and all five models;
+  \item the constants $\lambda$ factorize as $U\,a_{\mathcal{X}}a_{\mathcal{Y}}/(a_{E_1}a_{E_2})$ times one factor per generator, structure constant and $\Wb$ tensor: a single dictionary between the engine's letters and colour conventions and those of~\eqref{eq:all-16-general} maps every pair.
+\end{enumerate}
+\end{proposition}
+
+\input{abelian_tables}
+
+Item~(3) is the abelian specialization of Theorem~\ref{ab:thm-q1}: on the $\mathfrak{u}(1)$ truncation the vector-line terms with an abelian external index vanish, the matter-line terms carry the charges, and no term outside~\eqref{eq:all-16-general} appears. The Fayet--Iliopoulos vertex enters no graph (Proposition~\ref{ab:prop-inert}), which the gauge-fixing operators of the computation confirm: $\QGF(0)$ has no entry in the rows and columns of $D$ and $D^\ddagger$ in $\Qstd$, and $\QGF(0) = 0$ in $\Qsplit$. The colour factors $\tr_\cR(t_a)$ of the bulk $D$ tadpole vanish on these truncations, whose matter is the adjoint of $\mathfrak{gl}(N)$; Proposition~\ref{ab:prop-inert}(4) gives the tadpole for a general charge assignment.
