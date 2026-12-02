@@ -58,3 +58,5 @@ For the local comparison at the same fixed classical coordinates, use \(\delta Z
 With the other three entries held fixed, adding \(+2\log(3/2)\) to the relative vector vertex difference cancels this local projection. It is a projected finite restoring condition, not a standalone non-gauge-invariant prescription for the full action. Separate \(VVV,V^4\), auxiliary, nonminimal, and mixed rigid-ghost conditions still have to be imposed in common coordinates.
 
 The [exact replay](replay-vector-gaugino-vertex.js) checks both Clifford coefficients, the signed adjoint color identities, and the exact \(d/2\) sum.
+
+[The chiral-matter increment](matter-vector-gaugino-cubic-matching.md) is computed separately, with the sterile and fixed-frame Majorana continuations distinguished.

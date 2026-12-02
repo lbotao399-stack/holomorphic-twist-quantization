@@ -62,3 +62,5 @@ These follow from \(s^{HK}T=T s^{DR}\), not from comparing raw diagrams. If reno
 [Nonlinear vector BRST vertex in the common standard gauge](vector-brst-cubic-common-gauge.md): each terminal vector contribution cancels against its auxiliary partner at the local degree-zero jet. This fixes the remaining ordinary input to the mixed gauge–rigid curvature projection.
 
 [Complete pure physical vector–gaugino vertex and gaugino BRST partner](vector-gaugino-cubic-matching.md): the two ordinary physical triangles sum to (d/2) in normalized angular units, while the local nonlinear gaugino-BRST partner vanishes in standard gauge. Their finite matching fixes the projected gauge–kinetic residual.
+
+[Massless matter in the vector–gaugino cubic](matter-vector-gaugino-cubic-matching.md): signed scalar and matter-fermion currents cancel the symmetric flavor traces. The degree-zero finite terms distinguish the manuscript's sterile regulator from real full-dimensional or fixed-frame single-Majorana continuations.
