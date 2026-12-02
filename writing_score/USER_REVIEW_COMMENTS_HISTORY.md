@@ -2,8 +2,8 @@
 
 > [!IMPORTANT]
 > **For all AI agents (`Codex`, `Claude`, `Antigravity`) working on `article_current/` or `article_rewrite/`:**
-> This document archives **all 70 chronological author review rounds (299 verbatim inline PDF annotations + chat directives)** collected during iterative review of the manuscript and its 13 standalone chapter PDFs.
-> Read both the **Executive Checklist for Agents** below and the **Verbatim Chronological Archive** (especially the most recent rounds at the bottom, e.g., Rounds 55--70 / `C105--C136`), alongside [`references/comment-evolution-log.md`](references/comment-evolution-log.md) (`C1--C136`) and [`references/zettelkasten-notation-ledger.md`](references/zettelkasten-notation-ledger.md), so every manuscript version learns from—and never regresses on—any mathematical, physical, notational, or pedagogical correction.
+> This document archives **all 71 chronological author review rounds (304 verbatim inline PDF annotations + chat directives)** collected during iterative review of the manuscript and its 13 standalone chapter PDFs.
+> Read both the **Executive Checklist for Agents** below and the **Verbatim Chronological Archive** (especially the most recent rounds at the bottom, e.g., Rounds 55--71 / `C105--C137`), alongside [`references/comment-evolution-log.md`](references/comment-evolution-log.md) (`C1--C137`) and [`references/zettelkasten-notation-ledger.md`](references/zettelkasten-notation-ledger.md), so every manuscript version learns from—and never regresses on—any mathematical, physical, notational, or pedagogical correction.
 
 ## Part I. Executive Checklist of High-Priority Corrections for Sibling Agents
 
@@ -5409,5 +5409,79 @@ move the exact computational definition of s_n in costello's BV formalsim(step b
 In fact, I don;t understand what you mean by 1/k^2 poles to eliminate
 DONOT FORGET TO SYNC ON THE GITHUB OF OUR PAPER. 
 AND you can keep all my comments (history) on your paper also in the gihtub. for other agents to learn and furtherly correct)
+```
+
+### Round 71 — `2026-12-02T08:44:54Z` (chapters/ch06_diagrams.pdf)
+
+**Target file:** `chapters/ch06_diagrams.pdf`
+
+- **Comment 71.1** (PDF snippet lines 0–1):
+  > **Author comment:**
+  > We use the Konishi triangles as explicit example to illustrate the contraction of the Feynman diagrams
+
+  <details><summary>Quoted manuscript passage</summary>
+
+  ```text
+  computing the standard- and
+  split-gauge Konishi triangles and their continuous (𝑡, 𝑡′)-contraction onto the holomorphic twist
+  ```
+  </details>
+
+- **Comment 71.2** (PDF snippet lines 0–1):
+  > **Author comment:**
+  > 严重泄露，读者根本不知道此处^K在说什么东西。更没有tau_123m，彻彻底底的泄露。这段读者根本不知道在干什么。应当在分数那里彻底禁绝。例如你应该先说：我们研究O_K为例子。至于你这里的cut K论述，应当摆在相应的位置，或许是4.3等。且和twist的对比应该作为注释（为什么twist里不用-1这种，而且你给的理由实际上也不对）
+
+  <details><summary>Quoted manuscript passage</summary>
+
+  ```text
+  Specializing Subsection 4.3 to the 𝒩 = 1 decomposition 𝑆 = 𝑆free + 𝑆(2)
+  susy + 𝑆int of Section 5 replaces
+  the quadratic BV differential in (4.15) –(4.17) by 𝑄BV + 𝛿susy ...
+  ¯𝜕𝑆hol,int = 0, {𝑆hol,int , 𝑆hol,int}0 = 0, ¯𝜕𝑋(0) = 0
+  =⇒ 4D loop cut ˇ𝐾𝜀(𝑘) = e−𝜀𝑘2 − 1 vs. ℰhol loop cut +𝐾hol_𝜀 (𝑘) = e−𝜀𝑘2 d2 ¯𝑧. (6.1)
+  ```
+  </details>
+
+- **Comment 71.3** (PDF snippet lines 0–1):
+  > **Author comment:**
+  > this proof should have graph to illustrate
+
+  <details><summary>Quoted manuscript passage</summary>
+
+  ```text
+  (𝑠0𝒪)CT_1,div(𝜀) − 𝑠0(𝒪CT_1,div(𝜀)) − {𝑆CT_int,1,div(𝜀), 𝒪}_0 = div_{𝜀→0+} ∑_{Γ,𝑐} ℐ_{Γ,𝑐}(ˇ𝐾𝜀; 𝑃(𝜀, 𝐿)). (6.2)
+  ```
+  </details>
+
+- **Comment 71.4** (PDF snippet lines 0–1):
+  > **Author comment:**
+  > 这个定理本身就是一个严重泄露：前半部分很general，后半部分极其特殊，且不应该只考虑\bar W=0的情况。整个chapter 6极其糟糕。大致是因为我前面不断修正过的原因。完全重写chapter678910.
+
+  <details><summary>Quoted manuscript passage</summary>
+
+  ```text
+  Lemma 6.1 (Composite counterterm 𝒪CT_1 , its variation 𝑠0(𝒪CT_1 ), and (𝑠0𝒪)CT_1 ). Let 𝒪 be a local composite
+  operator with classical variation 𝑠0𝒪 = (𝑄BV + 𝛿susy)𝒪 + {𝑆int , 𝒪}_0 ...
+  ```
+  </details>
+
+- **Comment 71.5** (PDF snippet lines 3–4):
+  > **Author comment:**
+  > 这里怎么两段cut？别人只有一段。
+
+  <details><summary>Quoted manuscript passage</summary>
+
+  ```text
+  (Γhol_{QME,𝛽(1)}) = 1/6 Θ_split
+  ```
+  </details>
+
+**Direct chat instruction:**
+
+```text
+chapter 6应该有的内容：
+严谨仔细算color index开的Konishi anomaly。并明显看出这个图的homotopy contract into holomorphic twist theory。
+严谨仔细分析、具体计算所有的pair和导数。at oneloop
+而不是现在这样，极其粗糙。你在github上这个chapter（以及chapter3那里的诚实计算）都应该标注出来，向claude求助。这些计算你全部省略了，都是核心重点。
 ```
 

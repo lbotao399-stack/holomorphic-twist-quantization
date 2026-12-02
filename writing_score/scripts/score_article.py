@@ -838,6 +838,18 @@ def evaluate_24_axes(records: list[LineRec], missing_bg: list[str], preamble_tex
             d_b3.append(("Diagram Section", 1.5, "Missing first-principles higher-loop s_n O recursion and subtraction of lower-loop (s_m O)_eps[L] + (s_m O)^CT."))
         if r"\dbar\Ihol = 0" not in full_text and r"+\Khol_\eps" not in full_text:
             d_b3.append(("Diagram Section", 1.0, "Missing physical contrast explaining why the holomorphic twist has zero -K_0 (-1) subtraction (+K^hol_eps vs. \\check{K}_eps)."))
+        if r"\dbar X^{(0)} = 0" in full_text or r"\bar{\partial} X^{(0)} = 0" in full_text:
+            d_b3.append(("Diagram Section", 1.5, "False '\\dbar X^{(0)} = 0' claim in twist -K_0 explanation (C137): Q_BV^{hol} O^{(0)} = 0 holds as a BV variation, whereas exterior \\dbar X^{(0)} != 0."))
+        if r"fig:ct-trio-locking" not in full_text:
+            d_b3.append(("Section 4.3", 1.0, "Missing dedicated Feynman-diagram proof figure ('fig:ct-trio-locking') for the general 1-loop counterterm locking lemma (C137)."))
+        if r"\mathcal{O}_{\mathrm{Kon},I}{}^J" not in full_text or r"\Gamma^{\mathrm{std}}_{\mathcal{O},W\Wb}" not in full_text:
+            d_b3.append(("Section 6.1", 1.5, "Konishi benchmark restricted to colour-traced or W=\\Wb=0 specialization; compute colour-open O_{Kon,I}^J at general (W, \\Wb) explicitly (C137)."))
+        konishi_def_idx = next((r.global_idx for r in records if r.file == "sec4_diagrams" and r"\mathcal{O}_{\mathrm{Kon}" in r.clean), None)
+        if konishi_def_idx is not None:
+            for r in records:
+                if r.file == "sec4_diagrams" and r.global_idx < konishi_def_idx and (r"\check{K}_\eps" in r.clean or r"\tau_1" in r.clean):
+                    d_b3.append((f"{r.file}:{r.lineno}", 2.0, "Severe forward leak in diagram-chapter opening: '\\check{K}_eps' or '\\tau_{1,2,3}' discussed before introducing the Konishi benchmark operator (C137)."))
+                    break
     out.append(mk_axis("B3", 2, "All-Loop Diagram Content, Cut Physics & Amplitudes", 5.0, d_b3))
 
     # B4: Independent Multi-Regulator / Multi-Method Grounding
