@@ -54,3 +54,5 @@ These follow from \(s^{HK}T=T s^{DR}\), not from comparing raw diagrams. If reno
 [Mixed gauge–rigid ST projector for nonlinear curvature](mixed-gauge-rigid-curvature-projector.md): an independent local noncommuting color test separates the two already-calculated rigid coefficients from the missing ordinary (V^\ddagger Vc) comparison.
 
 [Source-free BMHV Fierz bubble, triangle, and box](source-free-bmhv-fierz-vector-rows.md): derives the transverse and both nonlinear vector tensors directly. The coefficient in the positive-insertion convention has the opposite sign to the printed frontal formula; the sign audit is explicit and the manuscript is unchanged.
+
+[Source-free BMHV Ward sign resolution](source-free-bmhv-ward-sign-audit.md): the ordered (V\Lambda) pair is odd. The manuscript’s negative unamputated loop coefficient remains correct; a direct transverse propagator test fixes the opposite sign of the pure gauge-kinetic restoring term in the stated convention.
