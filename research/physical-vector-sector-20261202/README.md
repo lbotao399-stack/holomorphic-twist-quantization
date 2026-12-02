@@ -40,3 +40,5 @@ These follow from \(s^{HK}T=T s^{DR}\), not from comparing raw diagrams. If reno
 [Same-source Costello finite-scale cut row](xi-one-scalar-heat-cut-row.md): both canonical cut graphs are evaluated, including the ghost–auxiliary edge from the pinned unsplit gauge. [Scalar input-source and gaugino kinetic matching](scalar-source-input-matching.md) fixes their ordinary two-gaugino finite normalization, not the finite map on the classical Ward output. The full off-shell cross-regulator Ward comparison is still open.
 
 [Barred BMHV two-vector outgoing conversion](nonlinear-scalar-two-vector-barred-bmhv.md): all eight ordinary marked families, with the auxiliary source unchanged. The full-minus-barred finite conversion is \(-3/2\) in the stripped output units. This closes the outgoing basis column only, not the nonlinear Ward identity.
+
+[Adjacent two-vector curvature-antifield cuts](nonlinear-scalar-two-vector-adjacent-curvature-cut.md): two Costello class-(a) diagrams at order g³, with exact off-shell finite-scale integrals and their two local regulator representatives. Other cut locations and the auxiliary sector remain separate.
