@@ -64,3 +64,5 @@ These follow from \(s^{HK}T=T s^{DR}\), not from comparing raw diagrams. If reno
 [Complete pure physical vector–gaugino vertex and gaugino BRST partner](vector-gaugino-cubic-matching.md): the two ordinary physical triangles sum to (d/2) in normalized angular units, while the local nonlinear gaugino-BRST partner vanishes in standard gauge. Their finite matching fixes the projected gauge–kinetic residual.
 
 [Massless matter in the vector–gaugino cubic](matter-vector-gaugino-cubic-matching.md): signed scalar and matter-fermion currents cancel the symmetric flavor traces. The degree-zero finite terms distinguish the manuscript's sterile regulator from real full-dimensional or fixed-frame single-Majorana continuations.
+
+[Opposite-chirality transverse translation projector](rigid-opposite-chirality-translation-projector.md): no primitive bare BMHV defect graph contributes to this two-rigid-ghost vector-antifield row. The projected finite algebra is a separate normalization check.
