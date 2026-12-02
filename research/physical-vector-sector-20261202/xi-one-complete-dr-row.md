@@ -31,3 +31,5 @@ In this convention the checked local coefficient is
 The last part is proportional to the free gaugino equation of motion; it was not discarded in computing the off-shell row. The remaining tensor is transverse in \(p\) and proportional to the linear-curvature part of the classical variation of this source. That is not evidence of a nontrivial class: the starting scalar source is not \(s_0\)-closed in this full physical complex, and neither its matter analogues nor a finite heat-kernel source comparison are established here.
 
 The orientations, relative bulk sign, and aggregate were independently audited. Run `node replay-bulk-and-sum.js` for the exact momentum-basis and table checks. A matching off-shell heat-kernel row for this same source is not supplied by the distinct auxiliary-source diagnostic.
+
+The subsequent [raw off-shell heat/BMHV comparison](scalar-source-raw-bmhv-heat-matching.md) reproduces the entire difference of residual polynomials from the independent finite ordinary matching terms. Separately normalized restoring actions remain to be compared.
