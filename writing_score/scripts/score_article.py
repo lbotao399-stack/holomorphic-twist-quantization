@@ -413,6 +413,12 @@ def check_gate_a(records: list[LineRec], signature: str, vault_dir: pathlib.Path
             violations.append(GateViolation("Gate A", loc, "Forbidden two-index '\\sigma^{\\mu\\nu}' / '\\bar{\\sigma}^{\\mu\\nu}'; retain solely S^{\\mu\\nu} and its chiral/antichiral blocks (S_L^{\\mu\\nu})_a{}^b, (S_R^{\\mu\\nu})^{\\dot{a}}{}_{\\dot{b}} (C135)."))
         if re.search(r"\\delta_\{\\mathrm\{gauge\}\}\\phi\^I\s*=\s*\+\s*\\(?:ii|mathrm\{i\})\s*g|\\partial_\\mu\s*\\phi\^I\s*\+\s*\\(?:ii|mathrm\{i\})\s*g\s*V_\\mu|s_\{\\mathrm\{BRST\}\}V_\\mu(?:\{\}\^A|\^A)\s*=\s*\+?\(\\nabla_\\mu\\ghc\)", c):
             violations.append(GateViolation("Gate A", loc, "Mismatched gauge/covariant-derivative sign; pair \\nabla_\\mu = \\partial_\\mu - \\ii g V_\\mu uniformly with s_{\\mathrm{BRST}}V_\\mu{}^A = -(\\nabla_\\mu\\ghc)^A = -\\partial_\\mu\\ghc^A - g C^A{}_{BC}V_\\mu{}^B\\ghc^C and \\delta_{\\mathrm{gauge}}\\phi^I = -\\ii g\\ghc^A(t_A)^I{}_J\\phi^J (C135)."))
+        if re.search(r"\\(?:min|max)\s*\(\s*(?:2\s*t|1\s*-\s*2\s*t|2\s*-\s*2\s*t)|1\s*-\s*\|\s*2\s*t\s*-\s*1\s*\|", c):
+            violations.append(GateViolation("Gate A", loc, "Forbidden piecewise ramp function (min(2t,1) / max(2t-1,0) / max(1-2t,0) / 1-|2t-1|) in gauge homotopy; use sequential linear parameters (t, t', t'') in [0,1]^3 with zero piecewise functions (C136)."))
+        if re.search(r"\(\s*1\s*-\s*\\sigma\s*\)\s*\(?\\nabla_\{-\s*\\dot\{[a-z]\}\}\s*\\bar\{\\lambda\}", c):
+            violations.append(GateViolation("Gate A", loc, "Incorrect general-g cross-term '(1-\\sigma)\\nabla_{-\\dot{c}}\\bar{\\lambda}^{\\dot{c}}\\ghc'' in S_{gf,\\sigma}; V^{\\mu\\ddagger}=\\partial^\\mu\\ghc' gives ordinary \\partial_{-\\dot{c}}\\bar{\\lambda}^{\\dot{c}} while D^\\ddagger=-i\\sigma\\ghc' gives -\\sigma(\\nabla_{-\\dot{c}}\\bar{\\lambda}^{\\dot{c}} + i g [c,D]), leaving (1-\\sigma)(\\partial_{-\\dot{c}}\\bar{\\lambda}^{\\dot{c}A})\\ghc'_A - \\sigma g C^A{}_{BC}(V_{-\\dot{c}}{}^B\\bar{\\lambda}^{\\dot{c}C} + i\\ghc^B D^C)\\ghc'_A (C136)."))
+        if re.search(r"\\mathrm\{U\}\(2\)_\{\\mathrm\{tw\}\}\text\{-equivariant\}", c):
+            violations.append(GateViolation("Gate A", loc, "Overclaimed U(2)_tw-equivariance on SDR (W, Wbar or anomalies may break U(1)_R); state translation- and SU(2)_- -equivariance (C136)."))
 
     if vault_dir is not None and vault_dir.exists():
         twist_note = vault_dir / "notes" / "22-4d-holomorphic-twist.md"
@@ -428,6 +434,8 @@ def check_gate_a(records: list[LineRec], signature: str, vault_dir: pathlib.Path
                 violations.append(GateViolation("Gate A (Z Sync)", twist_note.name, "Standard gauge pairing 's_BRST V_mu^A = -(nabla_mu c)^A, delta_gauge phi^I = -i g c^A (t_A)^I_J phi^J' not synced into 22-4d-holomorphic-twist.md (C135)."))
             if r"\sigma^{\mu\nu}" in vtxt or r"\bar{\sigma}^{\mu\nu}" in vtxt:
                 violations.append(GateViolation("Gate A (Z Sync)", twist_note.name, "Stale '\\sigma^{\\mu\\nu}' in 22-4d-holomorphic-twist.md; use S_L^{\\mu\\nu}, S_R^{\\mu\\nu} (C135)."))
+            if r"\max(1 - 2t, 0)" in vtxt or r"\min(2t, 1)" in vtxt:
+                violations.append(GateViolation("Gate A (Z Sync)", twist_note.name, "Stale piecewise ramp '\\max(1-2t,0)' in 22-4d-holomorphic-twist.md; use linear (t, t', t'') homotopies (C136)."))
         spin_note = vault_dir / "notes" / "20-spinors-twists.md"
         if spin_note.exists():
             stxt = spin_note.read_text(encoding="utf-8")
@@ -790,7 +798,15 @@ def evaluate_24_axes(records: list[LineRec], missing_bg: list[str], preamble_tex
 
     # B2: Explicit General-Momentum Operators, Schedules & In-Situ Propagators
     d_b2: list[tuple[str, float, str]] = []
-    has_4d_homotopy_props = (r"\langle V" in full_text and (r"\min(2t,1)" in full_text or r"\min(2t, 1)" in full_text))
+    has_4d_homotopy_props = (
+        r"\langle V" in full_text
+        and (
+            r"\QGF_{t,0}" in full_text
+            or r"\QGF_{1,t'}" in full_text
+            or r"\min(2t,1)" in full_text
+            or r"\min(2t, 1)" in full_text
+        )
+    )
     has_ht_network_props = (r"[K_t" in full_text and r"D^*" in full_text and r"\Omega_\Gamma" in full_text)
     if not (has_4d_homotopy_props or has_ht_network_props):
         if r"\langle V" not in full_text and r"[K_t" not in full_text:
