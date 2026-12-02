@@ -79,6 +79,6 @@ For the ordinary regulator comparison use the [barred BMHV outgoing map](nonline
  -\left(3H_4-\tfrac{13}2 H_3+\tfrac32H_2-\tfrac32\right)
  =\tfrac72+3\log(3/4).
 \]
-**Cross-check not yet performed:** in identical tree coordinates and the same raw convention, the independently calculated direct marked BMHV insertion plus the graph with the bulk evanescent insertion on the marked cycle should then give \(-7/2\). The ordinary calculation does not compute that insertion and does not fix any finite nonlinear action or source-pair restoration. No full \(s_1\) or \(Q_1\) is inferred.
+**Cross-check target, subsequently verified by the [direct BMHV calculation](nonlinear-scalar-two-vector-bulk-fierz.md):** in identical tree coordinates and the same raw convention, the independently calculated direct marked BMHV insertion plus the graph with the bulk evanescent insertion on the marked cycle should then give \(-7/2\). The ordinary calculation does not compute that insertion and does not fix any finite nonlinear action or source-pair restoration. No full \(s_1\) or \(Q_1\) is inferred.
 
 Run [the exact bulk and incoming replay](replay-nonlinear-scalar-raw-sewing.js) for the color, Clifford, and sewing coefficients.
