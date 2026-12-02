@@ -41,7 +41,7 @@ Consequently the full ordered finite matching tensor, heat minus dimensional, is
 \[
  {-(\log4+\gamma_E+11/6)R+2(A+C)-\frac{10}{3}B\over (4\pi)^2}.
 \]
-In particular, on four equal physical polarizations one has \(R=0\) but \(I^{\rm hat}_{\rm DR}=-2/[3(4\pi)^2]\), so dropping the hat terms before integration fails even in a channel with zero barred log residue. This is a raw graph component, not a claim about a gauge-invariant amplitude or uniquely required counterterm. Its local polynomial must be kept when the full vector, ghost, scalar, auxiliary, antifield and cut sectors are assembled. The exact Clifford replay checked all 256 physical index choices. Next check: sew this bulk counterterm channel to the unprojected vector source Ward sector, with source-renormalization terms retained separately.
+In particular, on four equal physical polarizations one has \(R=0\) but \(I^{\rm hat}_{\rm DR}=-2/[3(4\pi)^2]\), so dropping the hat terms before integration fails even in a channel with zero barred log residue. This is a raw graph component, not a claim about a gauge-invariant amplitude or uniquely required counterterm. Its local polynomial must be kept when the full vector, ghost, scalar, auxiliary, antifield and cut sectors are assembled. The exact Clifford replay checked all 256 physical index choices. An independent audit checked the current Euclidean-action signs, trace normalization and BMHV limit, as well as the separate heat-kernel comparison. Next check: sew this bulk counterterm channel to the unprojected vector source Ward sector, with source-renormalization terms retained separately.
 
 ## A marked physical vector-sector composite insertion
 
