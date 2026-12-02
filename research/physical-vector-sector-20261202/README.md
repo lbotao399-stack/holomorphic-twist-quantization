@@ -60,3 +60,5 @@ These follow from \(s^{HK}T=T s^{DR}\), not from comparing raw diagrams. If reno
 [Source-free BMHV three-gaugino triangle](source-free-bmhv-three-gaugino-fierz.md): the ordered Majorana kernel has antisymmetric adjoint color; the fully labeled local physical spin projection vanishes. This exhausts the field-only primitive one-rigid-ghost Fierz channels in pure SYM, not the full Ward algebra.
 
 [Nonlinear vector BRST vertex in the common standard gauge](vector-brst-cubic-common-gauge.md): each terminal vector contribution cancels against its auxiliary partner at the local degree-zero jet. This fixes the remaining ordinary input to the mixed gauge–rigid curvature projection.
+
+[Complete pure physical vector–gaugino vertex and gaugino BRST partner](vector-gaugino-cubic-matching.md): the two ordinary physical triangles sum to (d/2) in normalized angular units, while the local nonlinear gaugino-BRST partner vanishes in standard gauge. Their finite matching fixes the projected gauge–kinetic residual.

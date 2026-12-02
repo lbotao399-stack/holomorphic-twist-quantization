@@ -39,3 +39,5 @@ After both the coupling and gauge transformation have been independently matched
 There is a companion derivative-of-gauge-parameter test on the physical three-point vertex: if \(Z\) is the relative gaugino kinetic coefficient, \(w\) the \(V\Lambda\Lambda\) action coefficient and \(e\) the adjoint gauge action on \(\Lambda\), the \(\partial_\mu\omega\) terms cancel when \(aw=eZ\). Thus the corresponding local test is \(\delta w-\delta Z=\delta e-\delta a\) after restoration. The dimensions in the pure physical action allow no higher-derivative correction in this projection. This identifies a second independent check, not the complete nonlinear ST solution.
 
 [The remaining ordinary vector BRST vertex is computed here](vector-brst-cubic-common-gauge.md): at canonical standard gauge the terminal vector and auxiliary graphs pair to zero in the local zeroth jet, so the projected raw residual is now fixed.
+
+[The independent pure gauge–kinetic projection](vector-gaugino-cubic-matching.md) now has both ordinary cubic vertices: the physical gaugino–vector term and the gaugino gauge-antifield term.
