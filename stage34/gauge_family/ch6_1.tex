@@ -1,0 +1,102 @@
+% Audit item Ch6-1: the colour-open Konishi operator across the covariant family (input by body.tex; standalone
+% fragment for sec4_diagrams.tex, subsection subsec:konishi-cert, after eq:konishi-O-ct)
+%======================================================================
+\subsection{The colour-open Konishi operator across the covariant family}\label{subsec:gf-konishi-open}
+
+The colour-open Konishi bilinear $\mathcal{O}_{\mathrm{Kon},I}{}^J = \bar{\phi}_I\hat{\psi}_+{}^J$ of Section~\ref{subsec:konishi-cert} has a classical variation with a ghost,
+\begin{equation}\label{eq:gf-open-s0}
+s_0\mathcal{O}_{\mathrm{Kon},I}{}^J = \ii g\,\ghc^C\Big(\bar{\phi}_K(t_C)^K{}_I\hat{\psi}_+{}^J - \bar{\phi}_I(t_C)^J{}_K\hat{\psi}_+{}^K\Big) - \ii\sqrt{2}\,\bar{\phi}_I\,\partial^J\Wb(\bar{\phi}),
+\end{equation}
+so all three counterterms of Lemma~\ref{lem:composite-ct-trio} can depend on $\sigma$. The lines of Figure~\ref{fig:gf-sigma-lines} settle which graphs do. Both letters of $\mathcal{O}_{\mathrm{Kon},I}{}^J$ are matter letters, and the lines that carry $\sigma$ are vector lines, so a graph of $\mathcal{O}_{\mathrm{Kon},I}{}^J$ depends on $\sigma$ exactly when the line $k_2$ between its two vertices is the mixed line $\langle V_\mu D\rangle$ or the ghost line $\langle\ghc D^\ddagger\rangle$. Figure~\ref{fig:gf-open-konishi} draws the two cases.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}]
+  % (a) the uncut V-D exchange triangle
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.25, 1.55) {(a)};
+    \node[fins, label=left:{\scriptsize$\mathcal{O}_{\mathrm{Kon},I}{}^J$}] (O) at (0.20, 0) {};
+    \node[fvtx] (I1) at (1.75, 0.85) {};
+    \node[fvtx] (I2) at (1.75, -0.85) {};
+    \draw[fbos] (I1) -- node[lbl, above left=-1pt] {$k_1$} (O);
+    \draw[ffer] (O) -- node[lbl, below left=-1pt] {$k_3$} (I2);
+    \draw[fglu] (I2) -- (1.75, 0.0);
+    \fill (1.75, 0.0) circle (1.3pt);
+    \draw[faux] (1.75, 0.0) -- (I1);
+    \draw[fbos] (2.55, 1.15) -- (I1);
+    \draw[ffer] (I2) -- (2.55, -1.15);
+    \node[lbl, anchor=west] at (1.82, 0.42) {$D^A$};
+    \node[lbl, anchor=west] at (1.82, -0.42) {$V_\mu{}^B$};
+    \node[lbl, anchor=west] at (2.58, 1.15) {$\bar{\phi}_N$};
+    \node[lbl, anchor=west] at (2.58, -1.15) {$\hat{\psi}_+{}^L$};
+    \node[lbl] at (1.20, -1.55) {$\hchg{(\sigma - 1)}\,\kappa^{AB}(t_A)^N{}_I(t_B)^J{}_L$};
+  \end{scope}
+  % (b) a cut on the scalar line: the ghost line ends on D^dd
+  \begin{scope}[shift={(5.6,0)}]
+    \node[tag] at (-0.25, 1.55) {(b)};
+    \node[fins] (O) at (0.20, 0) {};
+    \node[fvtx] (I1) at (1.75, 0.85) {};
+    \node[fvtx] (I2) at (1.75, -0.85) {};
+    \draw[fcut] (O) -- node[lbl, above left=-1pt] {$\check{K}_\eps$} (I1);
+    \draw[ffer] (O) -- (I2);
+    \draw[fghoa] (I1) -- (1.75, 0.0);
+    \fill (1.75, 0.0) circle (1.3pt);
+    \draw[fcon] (1.75, 0.0) -- (I2);
+    \node[lbl, anchor=west] at (1.82, 0.42) {$\ghc$};
+    \node[lbl, anchor=west] at (1.82, -0.42) {$D^\ddagger$};
+    \node[lbl, anchor=south] at (1.75, 0.95) {$\bar{\phi}^\ddagger\ghc\,\bar{\phi}$};
+    \node[lbl] at (1.20, -1.55) {$D^\ddagger$ meets no matter line: $0$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The graphs of $\mathcal{O}_{\mathrm{Kon},I}{}^J$ with a line of Figure~\ref{fig:gf-sigma-lines} on $k_2$. (a) The exchange triangle: the mixed line $\langle V_\mu D\rangle$ joins the scalar line (end $D$, the auxiliary field couples to scalars) to the fermion line (end $V_\mu$), and its colour factor is the exchange tensor $\kappa^{AB}(t_A)^N{}_I(t_B)^J{}_L$; it has no cut, and it gives the logarithm~\eqref{eq:gf-open-ct}. (b) A cut on a letter line: the kernel $\check{K}_\eps$ joins $\bar{\phi}_I$ to $\bar{\phi}^{\ddagger I}$, so the vertex $I_1$ is the BRST vertex $\bar{\phi}^\ddagger\ghc\,\bar{\phi}$, its ghost line carries $\sigma$ through $\langle\ghc D^\ddagger\rangle$, and the antifield $D^\ddagger$ has no vertex with a matter field; the graph vanishes before integration, and so does every cut on $k_3$ and every cut on $k_2$ (whose uncut lines $k_1, k_3$ are matter lines).}
+\label{fig:gf-open-konishi}
+\end{figure}
+
+\begin{proposition}[The colour-open Konishi operator across $\QGF_{\mathrm{cov}}(\sigma)$]\label{prop:gf-open-konishi}
+Let $(\fg, \cR, W, \Wb)$ be arbitrary and $\sigma \in [0,1]$. At one loop:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item the $\sigma$-dependent graphs of $\mathcal{O}_{\mathrm{Kon},I}{}^J$ are the exchange triangles of Figure~\ref{fig:gf-open-konishi}(a). No $\check{K}_\eps$-cut graph, no graph with a two-point vertex of $\SsusyBV$, no bubble and no graph with one output field depends on $\sigma$;
+  \item the operator counterterm is, with no $1/\eps$ part,
+  \begin{equation}\label{eq:gf-open-ct}
+  \mathcal{O}_{\mathrm{Kon},I,1}^{\mathrm{CT},\sigma}{}^J - \mathcal{O}_{\mathrm{Kon},I,1}^{\mathrm{CT},1}{}^J = +\hchg{(1 - \sigma)}\,\frac{g^2\kappa^{AB}(t_A)^N{}_I(t_B)^J{}_L}{16\pi^2}\log(\eps\mu^2)\,\bar{\phi}_N\hat{\psi}_+{}^L ;
+  \end{equation}
+  \item on the output with two fields the $\sigma$-parts of the three counterterms vanish one by one,
+  \[
+  \begin{gathered}
+  (\QBV + \dsusy)\big(\mathcal{O}_{\mathrm{Kon},I,1}^{\mathrm{CT},\sigma}{}^J - \mathcal{O}_{\mathrm{Kon},I,1}^{\mathrm{CT},1}{}^J\big) = 0,\qquad
+  \big\{S_{\mathrm{int},1}^{\mathrm{CT},\sigma} - S_{\mathrm{int},1}^{\mathrm{CT},1},\, \mathcal{O}_{\mathrm{Kon},I}{}^J\big\}_0 = 0,\\
+  (s_0\mathcal{O}_{\mathrm{Kon},I}{}^J)_1^{\mathrm{CT},\sigma} - (s_0\mathcal{O}_{\mathrm{Kon},I}{}^J)_1^{\mathrm{CT},1} = 0,
+  \end{gathered}
+  \]
+  and the right side of~\eqref{eq:three-ct-div-lock} has no $\sigma$-dependent part;
+  \item on the output $\ghc\,\bar{\phi}\,\hat{\psi}_+$ the first counterterm of~\eqref{eq:three-ct-div-lock} depends on $\sigma$:
+  \begin{equation}\label{eq:gf-open-s0ct}
+  \begin{aligned}
+  s_0\big(\mathcal{O}_{\mathrm{Kon},I,1}^{\mathrm{CT},\sigma}{}^J - \mathcal{O}_{\mathrm{Kon},I,1}^{\mathrm{CT},1}{}^J\big)\Big|_{\ghc\bar{\phi}\hat{\psi}} &= \hchg{(1 - \sigma)}\,\frac{g^2\kappa^{AB}(t_A)^N{}_I(t_B)^J{}_L}{16\pi^2}\log(\eps\mu^2)\\
+  &\quad\times\ii g\,\ghc^C\Big(\bar{\phi}_K(t_C)^K{}_N\hat{\psi}_+{}^L - \bar{\phi}_N(t_C)^L{}_K\hat{\psi}_+{}^K\Big),
+  \end{aligned}
+  \end{equation}
+  and, since $\kappa^{AB}t_A \otimes t_B$ commutes with $t_C \otimes 1 + 1 \otimes t_C$, it equals the exchange triangles of the ghost term of~\eqref{eq:gf-open-s0} with $\ghc^C$ as spectator;
+  \item the finite remainder is independent of $\sigma$: $s_1^\sigma\mathcal{O}_{\mathrm{Kon},I}{}^J = s_1^1\mathcal{O}_{\mathrm{Kon},I}{}^J$ on the output with two fields, so $\Theta_{\mathrm{cov},\sigma,I}{}^J = \Theta_{\mathrm{std},I}{}^J$ for every $\sigma \in [0,1]$ and the transport of Theorem~\ref{thm:gf-transport} vanishes on $\mathcal{O}_{\mathrm{Kon},I}{}^J$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item By Proposition~\ref{prop:gf-lines} the lines that carry $\sigma$ are those of Figure~\ref{fig:gf-sigma-lines}, and each joins two vector fields or a ghost to a vector antifield. The lines $k_1, k_3$ leave matter letters and are therefore matter lines; a bubble through the operator has these two lines and no other. In a triangle the line $k_2$ carries $\sigma$. A cut on $k_2$ leaves two matter lines; a cut on $k_1$ is Figure~\ref{fig:gf-open-konishi}(b), and a cut on $k_3$ is the same with the fermion in place of the scalar.
+  \item In graph (a) each vertex carries one generator on its matter line, so the colour factor is the exchange tensor times a kinematic factor free of colour indices. On the trace this factor is the Konishi value of Remark~\ref{rem:gf-konishi-sign}. The output letter is the full $\hat{\psi}_+$, whose two components enter with the same coefficient.
+  \item The letters are closed for $\QBV + \dsusy$, so~\eqref{eq:gf-open-ct} is closed on the output with two fields. The bulk counterterm of Table~\ref{tab:gf-bulk} contains no conjugate of a component of $\bar{\phi}$ or $\hat{\psi}_+$. A graph of~\eqref{eq:gf-open-s0} with two output fields closes two of its letters through one vertex; it would need a line of Figure~\ref{fig:gf-sigma-lines} that ends on a matter letter, or a vertex with $D^\ddagger$ and a matter field, and neither exists.
+  \item The classical variations of the two letters are
+  \begin{equation}\label{eq:gf-open-letters}
+  s_0\bar{\phi}_N = \ii g\,\ghc^C\bar{\phi}_K(t_C)^K{}_N,\qquad s_0\hat{\psi}_+{}^L = -\ii g\,\ghc^C(t_C)^L{}_K\hat{\psi}_+{}^K - \ii\sqrt{2}\,\partial^L\Wb ;
+  \end{equation}
+  applied to~\eqref{eq:gf-open-ct} they give~\eqref{eq:gf-open-s0ct}.
+  \item By (1) no cut graph depends on $\sigma$, and the finite bulk term of Proposition~\ref{prop:gf-bulk} contains no conjugate of a letter.
+\end{enumerate}
+\end{proof}
+
+All five items are checked on the gauge theory $\mathfrak{gl}(2)$ with $\cR = \mathbf{2} \oplus \bar{\mathbf{2}} \oplus \mathbf{1}$, whose doublet components carry open indices $I, J \in \{1, 2\}$. There $\kappa^{AB}(t_A)^N{}_I(t_B)^J{}_L = \delta^J{}_I\,\delta^N{}_L$, so~\eqref{eq:gf-open-ct} gives the coefficient $1 - \sigma$ to $\mathcal{O}_{\mathrm{Kon},1}{}^1 \to \bar{\phi}_2\hat{\psi}_+{}^2$ and the coefficient $0$ to $\mathcal{O}_{\mathrm{Kon},1}{}^2 \to \bar{\phi}_1\hat{\psi}_+{}^2$; the graphs give the same two numbers, with the cut graphs, the $1/\eps$ parts, the outputs with a ghost or a gaugino and the counterterm of $s_0\mathcal{O}_{\mathrm{Kon},I}{}^J$ all independent of $\sigma$ (Table~\ref{tab:gf-open-konishi}).
+
+\input{tab_open_konishi}
+
+The ghost-dependent pieces of $(s_0\mathcal{O}_{\mathrm{Kon},I}{}^J)_1^{\mathrm{CT}}$ in which the ghost line enters the loop, and the matching $\sigma$-dependent cubic terms of $S_{\mathrm{int},1}^{\mathrm{CT}}$ (the counterterms of the BRST vertices $\bar{\phi}^\ddagger\ghc\,\bar{\phi}$ and $\hat{\psi}^\ddagger\ghc\,\hat{\psi}$), are graphs with three output fields; Lemma~\ref{lem:composite-ct-trio} pairs them, and they are not evaluated here.\footnote{The same holds for the $\Wb$ term of~\eqref{eq:gf-open-s0}: its exchange graphs and the $\sigma$-dependent cubic $\bar{F}\Wb\bar{\phi}\bar{\phi}$ counterterm have three output fields.}

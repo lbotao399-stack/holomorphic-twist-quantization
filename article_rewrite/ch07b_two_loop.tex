@@ -188,6 +188,118 @@ closure~\eqref{eq:q2-closure} & every triple of letters and four-letter words wi
 \label{tab:q2-checks}
 \end{table}
 
+\subsection{The gauge path at two loops}\label{subsec:q2-gauge-path}
+
+Proposition~\ref{prop:q2-standard} computes the three-letter kernel in the standard gauge, and Theorem~\ref{thm:path} transports the quantization to the split gauge, where the holomorphic theory takes over. The transport $u_t$ of composite operators, Theorem~\ref{thm:path}(3), is constructed there abstractly. This section makes it explicit through two loops: it writes $u_t$ as a sum of graphs, shows that the three-letter class of $s_2$ is the same at every point of the path, and evaluates the two-loop transport on the three-letter words on which $Q_2$ acts. Along a segment $(1-t)\QGF_0 + t\QGF_1$ with $\dd G = \QGF_1 - \QGF_0$, the cut formula~\eqref{eq:check-Keps-derivation} with the family kernels~\eqref{eq:path-family-kernels} picks up the coefficient of $\dd t$ in two ways (Figure~\ref{fig:q2-path-marked}): one uncut line carries the marked propagator $P'_t$, or the cut line carries $-R_t(\eps)$ in place of $\check{K}_\eps$, because $R_t(0) = 0$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries},
+  fmark/.style={line width=1.5pt, draw=RoyalBlue!80!black}, ln/.style={line width=0.65pt, black!85}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-2.35,0.2) {(a)};
+    \node[fins] (O) at (0,0) {}; \fxi{O}{200}{0.40cm}
+    \node[fvtx] (a0) at (-1.3,1.35) {}; \node[fvtx] (a2) at (0,1.6) {}; \node[fvtx] (a1) at (1.3,1.35) {};
+    \draw[fcut] (O) -- (a0);
+    \draw[ln] (O) -- (a2); \draw[ln] (O) -- (a1);
+    \draw[fmark] (a0) -- node[above, lbl] {$P'_t$} (a2);
+    \draw[ln] (a2) -- (a1);
+    \draw[ln] (a0) -- (-1.75,1.8); \draw[ln] (a1) -- (1.75,1.8);
+    \node[lbl, anchor=south east] at (-1.75,1.8) {$\fhat$}; \node[lbl, anchor=south west] at (1.75,1.8) {$\fhat$};
+    \node[lbl] at (0,-0.55) {cut spoke, marked rail};
+  \end{scope}
+  \begin{scope}[shift={(5.6,0)}]
+    \node[tag] at (-2.35,0.2) {(b)};
+    \node[fins] (O) at (0,0) {}; \fxi{O}{200}{0.40cm}
+    \node[fvtx] (a0) at (-1.3,1.35) {}; \node[fvtx] (a2) at (0,1.6) {}; \node[fvtx] (a1) at (1.3,1.35) {};
+    \draw[ln] (O) -- (a0);
+    \draw[ln] (O) -- (a2); \draw[ln] (O) -- (a1);
+    \draw[fmark, dashed] (a0) -- node[above, lbl] {$R_t(\eps)$} (a2);
+    \draw[ln] (a2) -- (a1);
+    \draw[ln] (a0) -- (-1.75,1.8); \draw[ln] (a1) -- (1.75,1.8);
+    \node[lbl, anchor=south east] at (-1.75,1.8) {$\fhat$}; \node[lbl, anchor=south west] at (1.75,1.8) {$\fhat$};
+    \node[lbl] at (0,-0.55) {boundary kernel on a rail};
+  \end{scope}
+\end{tikzpicture}
+\caption{The two marked elements of~\eqref{eq:q2-u-graphs} on the two-loop fan of a three-letter word ($\otimes$: the operator; violet dashed line ending in a dot: the supersymmetry ghost $\xi$; crimson double-rail slashed line: the cut $\check{K}_\eps$; thick blue line: the marked propagator $P'_t$; dashed blue line: the boundary kernel $R_t(\eps)$ in place of the cut; black lines: $P_t$). Panels (a) and (b) are the two channel types that survive along $\QGF_{t,0}$, Proposition~\ref{prop:q2-path-transport}(2b).}
+\label{fig:q2-path-marked}
+\end{figure}
+
+The next proposition records the result. Its first item is the graph formula; its second item evaluates the graphs on the three-letter words of Theorem~\ref{thm:q2-general}, along both segments $\QGF_{t,0} = \hchg{(1-t)}\Qstd + \hchg{t}\Qmid$ and $\QGF_{1,t'} = \hchg{(1-t')}\Qmid + \hchg{t'}\Qsplit$.
+
+\begin{proposition}[Explicit gauge transport through two loops]\label{prop:q2-path-transport}
+Let $\{S_{\mathrm{int},t}\}$ be the family of quantizations over a segment of Lemma~\ref{lem:gauges} constructed in the proof of Theorem~\ref{thm:path}, with local $\dd t$-action $J^{\mathrm{loc}}_t$ (Remark~\ref{rem:path-jloc}).
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item For every local operator $\mathcal{O}$,
+  \begin{equation}\label{eq:q2-u-graphs}
+  \begin{aligned}
+  u_t\mathcal{O} &= \lim_{\eps\to 0^+}\Big[\sum_{\substack{\Gamma\\\mathrm{graphs\ through\ }\mathcal{O}}}\;\sum_{\substack{c\\\mathrm{cut\ lines}}}\Big(\sum_{\substack{m\neq c\\\mathrm{lines}}}\mathcal{I}_{\Gamma,c}\big(\check{K}_\eps;\,P'_t\ \mathrm{on}\ m;\,P_t\big) - \mathcal{I}_{\Gamma}\big(R_t(\eps)\ \mathrm{on}\ c;\,P_t\big)\Big)\\
+  &\qquad\qquad + \mathcal{C}'_t(\mathcal{O})\Big]_{\mathrm{irr}} + \big\{J^{\mathrm{loc}}_t, \mathcal{O}\big\}_0,
+  \end{aligned}
+  \end{equation}
+  where $\mathcal{C}'_t$ collects the $\dd t$-parts of the three counterterm terms of~\eqref{eq:s1-master-workflow} and, from two loops on, the subtraction of the one-loop dressings of the local vertices $u_{1,t}\mathcal{O}$ and $s_{1,t}\mathcal{O}$, the latter with one $P'_t$ line. With $\partial_t\hat{s}_t = [\hat{s}_t, u_t]$ of Theorem~\ref{thm:path}(3),
+  \begin{equation}\label{eq:q2-path-flow}
+  \partial_t s_{1,t} = [s_0, u_{1,t}],\qquad
+  \partial_t s_{2,t} = [s_{1,t}, u_{1,t}] + [s_0, u_{2,t}].
+  \end{equation}
+  \item On a three-letter word in the letters $\ghc, \fhat, \bar{\phi}, \hat{\psi}_+$ without a $\Wb$ vertex, with outputs projected by $\pi\otimes\pi$ onto the holomorphic zero-form letters and external momenta on the holomorphic plane:
+  \begin{enumerate}[label=(\alph*)]
+    \item along $\QGF_{1,t'}$ every graph of~\eqref{eq:q2-u-graphs} vanishes identically, so $(\pi\otimes\pi)\,u_{2,t'} = 0$ on three letters;
+    \item along $\QGF_{t,0}$ every bubble graph vanishes identically, the quartic graphs have no projected part at order $\eps^0$ by the count~\eqref{eq:q2-quartic-count}, and on the fan exactly eight numerators survive, those of Figure~\ref{fig:q2-path-marked}: $P'_t$ on a rail with the cut on a spoke (six channels) and $R_t(\eps)$ on a rail (two channels). On $\tr(\fhat\fhat\fhat)$ they emit $(\fhat,\fhat)$, and each is exactly linear in the antiholomorphic components of the loop momenta;
+    \item consequently each surviving graph is finite and equals its single $(q_+, q_-)$ Gaussian pairing, before the dressing subtractions of~(1),
+    \begin{equation}\label{eq:q2-single-pairing}
+    \mathcal{I}_{\Gamma,c,m} = \frac{1}{(16\pi^2)^2}\int_{[1,\infty)^4}\dd^4u\;w_m\Big[U^{-2}\sum_{\substack{I,J\in\{1,2\}\\\mathrm{loops}}}\tfrac{1}{2}(A^{-1})_{IJ}\,\varepsilon^{\dot{a}\dot{b}}\,\partial_{I,+\dot{a}}C_{J,\dot{b}}(\bar{q})\Big]^{u_c=1}_{u_c=0},
+    \end{equation}
+    with $A$ the Kirchhoff matrix of the two loop momenta and $U = \det A$, $\bar{q}$ the holomorphic Kirchhoff saddle, $\partial_{I,+\dot{a}}$ the derivative in the holomorphic component of the loop momentum $q_I$, $C_{J,\dot{b}}$ the coefficient of $q_{J,-}{}^{\dot{b}}$ in the numerator, and $w_m = u_m$ for $P'_t$, $w_m = 1$ without the $u_c = 0$ term for $R_t(\eps)$; each is a multiple of $p_{1,+\dot{a}}\,p_{2,+}{}^{\dot{a}}\,\fhat(p_1)\fhat(p_2)$ for each colour structure;
+    \item $(\pi\otimes\pi)[s_0, u_2]$ has no three-letter part, so~\eqref{eq:q2-single-pairing} drops out of~\eqref{eq:path-hbar2} on three letters, and $\{J^{\mathrm{loc}}_t, -\}$, a derivation, has no part from three letters to two;
+    \item the projected numerator of every two-loop graph of $s_{2,t}$ (the fan and both bubbles, every cut line) on $\tr(\fhat\fhat\fhat)$, $\tr(\ghc\fhat\fhat)$ and $\tr(\bar{\phi}\fhat\hat{\psi}_+)$ is independent of $\hchg{t}$ and of $\hchg{t'}$ on the holomorphic plane; hence the three-letter class of $s_2$, the fan of Theorem~\ref{thm:q2-general}, is the same at every point of both segments.
+  \end{enumerate}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{(1).} By Theorem~\ref{thm:path}(3), $u_t$ is the $\dd t$-coefficient of the cut formula~\eqref{eq:check-Keps-derivation} with the family kernels~\eqref{eq:path-family-kernels} and the bare family action $S^B_{\mathrm{int},t} + \dd t\,J^B_t$. A graph picks up $\dd t$ from one uncut line or from the cut line,
+\[
+\widetilde{P}(\eps,L) = P_t(\eps,L) + \dd t\,P'_t(\eps,L),\qquad
+\widetilde{K}_\eps - K_0 = \check{K}_\eps - \dd t\,R_t(\eps),
+\]
+the second because $R_t(0) = 0$; this gives the two graph sums and the sign of the second. The counterterm terms give $\mathcal{C}'_t$, and from two loops on the irreducible part subtracts the one-loop dressings of the lower-order local vertices, as in the recursion~\eqref{eq:wf-recursion}. The bracket $\{S^B_{\mathrm{int},t} + \dd t\,J^B_t, \mathcal{O}^B\}_\eps$ contributes $\{J^{\mathrm{loc}}_t, \mathcal{O}\}_0$ in the limit. Expanding $\partial_t\hat{s}_t = [\hat{s}_t, u_t]$ in $\hbar$, with $s_0$ independent of $t$ and $u_t$ starting at order $\hbar$, gives~\eqref{eq:q2-path-flow}.
+
+\emph{(2a).} Along $\QGF_{1,t'}$ every kernel is block diagonal for $\sE = \iota(\Ehol)\oplus\Eac$, and the cut pairs each summand with itself:
+\[
+\Qholb:\ \iota(\Ehol) \to \iota(\Ehol),\qquad
+\Qacb,\ (-\nabla^2)\PacZ,\ \dd G = (-\nabla^2)\PacZ - \Qacb,\ P'_{t'},\ R_{t'}:\ \Eac \to \Eac .
+\] Every line of a graph therefore lies in one summand. The lines in $\Eac$ form a subgraph that avoids the operator, because a letter vanishes on $\Eac$, and avoids the projected outputs. Every cubic vertex of the action other than the $\Wb$ vertex vanishes with exactly one leg in $\Eac$ and two in $\iota(\Ehol)$, so each vertex of the subgraph has degree at least two in it. In the fan, the bubbles and the quartic graphs the interaction vertices span a forest, since every cycle passes through the operator, and a nonempty forest has a vertex of degree one. The subgraph is therefore empty: every line lies in $\iota(\Ehol)$, no marked kernel survives, and the numerators of the graphs of $s_{2,t'}$ carry $\Qholb$ alone. The same argument applies to every graph whose cycles all pass through the operator, in particular to the fan at every loop order. A direct evaluation of the fan and the two bubbles on $\tr(\fhat\fhat\fhat)$, with every cut line, every marked line and the boundary kernel, returns zero.
+
+\emph{(2b).} This is a direct evaluation of the fan and the two bubbles, all cut lines and all marked lines, with every field on every line, at a generic point of the holomorphic plane. The antiholomorphic components of the two free loop momenta are $\delta$ times fixed vectors with $\delta$ symbolic, and the projected numerators that are nonzero have the stated support and are monomials of degree one in $\delta$. A quartic graph has two powers of momentum fewer than the fan; with the external degree $2$ of~(2c) it would need either no pairing, which is of order $\eps$, or external degree $0$.
+
+\emph{(2c).} Rescale every proper time by $\eps$. The marked weight contributes one power of $\eps$, $U^{-2}$ and the measure are scale invariant, and each $(q_+,q_-)$ pairing contributes $\eps^{-1}$, so a term with $k$ pairings scales as
+\[
+\eps\cdot\eps^{-k} = \eps^{1-k}.
+\] The holomorphic saddle has $\bar{q}_- = 0$, and $(\sigma^\mu)_{+\dot{a}}(\sigma_\mu)_{+\dot{b}} = 0$ pairs $q_+$ with $q_-$ alone. A numerator linear in $q_-$ therefore has exactly one pairing, which gives~\eqref{eq:q2-single-pairing}; on the holomorphic plane the Kirchhoff exponent vanishes, so no further power of $\eps$ appears. The integrand has total degree $-5$ in $u$, so the integral converges at large overall scale; the regions in which a subset of the $u$ grows are those removed by the dressing subtractions of~(1). The transport has twisted weight $0$, so its projected three-letter part carries two holomorphic derivatives, $p_{1,+\dot{a}}\,p_{2,+}{}^{\dot{a}}$.
+
+\emph{(2d).} On the holomorphic plane, $\pi\QBV = \dbar\pi$ has no zero-form component, and $(\QBV + \dsusy)$ maps each letter to terms with a factor $p_-$. The bilinear part of $s_0$ raises the number of letters. A derivation acts on one letter at a time.
+
+\emph{(2e).} The path parameter enters the numerators as a ring variable. Each of the $90$ projected numerators on the plane (three graphs, five cut lines, three words, two segments), $66$ of them nonzero, is free of it. By Step~2 of the proof of Proposition~\ref{prop:q2-standard}, the plane numerator at the Kirchhoff saddle is the whole three-letter class of each graph.
+\end{proof}
+
+Item~(2e) extends Proposition~\ref{prop:q2-standard} from the standard gauge to every point of the path, so the fan of Theorem~\ref{thm:q2-general} is reached in the split gauge without a transport term. At one loop, the same family kernels give $u_{1,t}$ explicitly, and its triangles satisfy the logarithmic part of~\eqref{eq:q2-path-flow},
+\[
+\partial_ts_{1,t}\big|_{\log\frac{3}{2}} = [s_0, u_{1,t}]\big|_{\log\frac{3}{2}},
+\]
+on every pair of letters in either order other than $(\fhat,\fhat)$, along both segments. Along $\QGF_{t,0}$ the pairs that carry $\log\frac{3}{2}$ are $(\ghc,\fhat)$, $(\fhat,\ghc)$, $(\bar{\phi},\hat{\psi}_+)$, $(\hat{\psi}_+,\bar{\phi})$, $(\hat{\psi}_+,\hat{\psi}_+)$, $(\bar{\phi},\fhat)$, $(\fhat,\bar{\phi})$, $(\hat{\psi}_+,\fhat)$ and $(\fhat,\hat{\psi}_+)$; along $\QGF_{1,t'}$ the one-loop amplitudes are constant and neither side carries a logarithm. The rational terms also involve the two-letter bubbles of $u_{1,t}$ and the single-letter term $\{J^{\mathrm{loc}}_{1,t}, -\}$ of Remark~\ref{rem:path-jloc}. The quantities that the proposition leaves for a further computation are collected below.
+
+\begin{remark}[Further computations along the gauge path]\label{rem:q2-path-open}
+The following computations complete the explicit transport.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item \emph{The single-pairing integrals.} The values of~\eqref{eq:q2-single-pairing} for the surviving fan channels on $\tr(\fhat\fhat\fhat)$ along $\QGF_{t,0}$.\footnote{They are transport data: by Proposition~\ref{prop:q2-path-transport}(2d) they enter neither~\eqref{eq:path-hbar2} on three letters nor the class of $s_2$, and they first enter at order $\hbar^3$, through $[s_1, u_2]$.} Each needs the $q_-$-coefficient of the numerator as a polynomial in the plane loop coordinates, followed by a four-dimensional proper-time integration, together with the power counting of the subregions in which the dressing subtractions act.
+  \item \emph{Other three-letter words.} The marked graphs on $\tr(\ghc\fhat\fhat)$, $\tr(\bar{\phi}\fhat\hat{\psi}_+)$ and on words with a $\Wb$ vertex.
+  \item \emph{Two-letter words.} The transport $u_2$ on two letters and the unprojected outputs of $u_2$ on three letters. By~\eqref{eq:path-hbar2} they carry the $s_0$-exact part of the standard-gauge $s_2$; they need the two-loop graphs with four cubic vertices on two letters together with their one-loop subgraphs.
+  \item \emph{The local action.} The value of $J^{\mathrm{loc}}_{1,t}$ (Remark~\ref{rem:path-jloc}), which closes the rational part of the one-loop flow.
+  \item \emph{The product term.} The term $\int_0^1u_{1,t}\,U_1(t)\,\dd t$ of~\eqref{eq:path-Tpath} on two letters, which needs $u_{1,t}$ on the non-BPS inputs $V_+$ and $\PacZ F$.
+\end{enumerate}
+\end{remark}
+
 \subsection{Consistency and operators outside the letters}\label{subsec:q2-consistency}
 
 The two-loop pass ends with Step~4 of the workflow, the order-$\hbar^2$ part of $\hat{s}^2 = 0$. In the twist-adapted scheme it reads

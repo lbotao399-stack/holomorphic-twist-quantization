@@ -1,0 +1,172 @@
+% Stage 36, audit item Ch3-2: drop-in for sec3_dr_oneloop.tex, after Table tab:bmhv-classes (end of
+% subsec:bmhv-fullg-pure).  Uses the article macros \fhat, \fpp, \ghc, \fg, \ii, \dd, \fxi and the TikZ styles
+% fglu, ffer, fgho, fvtx, fins of main.tex.  Every number is in units g^n C_2(g)/(16 pi^2) unless stated.
+
+\subsubsection{Order-\texorpdfstring{$g^3$}{g\^{}3} graphs on \texorpdfstring{$\fhat{}_A\fhat{}_B$}{fhat fhat}, the ghost completion of \texorpdfstring{$\mathcal{B}_{\mathrm{glue}}^{(1)}$}{B\_glue}, and per-graph weights}\label{subsec:bmhv-g3-explicit}
+
+Theorem~\ref{thm:bmhv-vs-hk}(3) assembles $s_1(\kappa^{AB}\fhat{}_A\fhat{}_B)$ from the order-$g^2$ triangles, the order-$g^3$ boxes and curvature triangles, and the order-$g^4$ pentagons. We now evaluate every order-$g^3$ graph of~\eqref{eq:bmhv-s1} on the open-index pair $\fhat{}_A\fhat{}_B$ at general four-dimensional off-shell momenta, keeping all four components of every external gaugino, vector and momentum, and we determine the ghost and antifield completion of $\mathcal{B}_{\mathrm{glue}}^{(1)}$ by evaluating the graphs with external $\ghc$ and $\lambda^{\ddagger -}$ legs. Five graph families occur (Figure~\ref{fig:bmhv-g3-families}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.74, lab/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}]
+  % (a) box
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.55,1.15) {(a)};
+    \node[fins] (O) at (0,0) {}; \fxi{O}{150}{0.42}
+    \node[fvtx] (v1) at (1.1,0.85) {}; \node[fvtx] (v2) at (2.0,0) {}; \node[fvtx] (v3) at (1.1,-0.85) {};
+    \draw[ffer] (O) -- (v1); \draw[ffer] (v1) -- (v2); \draw[fglu] (v2) -- (v3); \draw[fglu] (v3) -- (O);
+    \draw[fglu] (v1) -- (1.4,1.45) node[right, lab] {$V$};
+    \draw[ffer] (v2) -- (2.7,0) node[right, lab] {$\bar{\lambda}$};
+    \draw[fglu] (v3) -- (1.4,-1.45) node[right, lab] {$V$};
+    \node[lab] at (1.0,-1.85) {box};
+  \end{scope}
+  % (b) quartic-vertex triangle
+  \begin{scope}[shift={(4.0,0)}]
+    \node[tag] at (-0.55,1.15) {(b)};
+    \node[fins] (O) at (0,0) {}; \fxi{O}{150}{0.42}
+    \node[fvtx] (v1) at (1.2,0.75) {}; \node[fvtx] (v2) at (1.2,-0.75) {};
+    \draw[ffer] (O) -- (v1); \draw[fglu] (v1) -- (v2); \draw[fglu] (v2) -- (O);
+    \draw[ffer] (v1) -- (1.8,1.3) node[right, lab] {$\bar{\lambda}$};
+    \draw[fglu] (v2) -- (1.95,-0.4) node[right, lab] {$V$};
+    \draw[fglu] (v2) -- (1.6,-1.4) node[right, lab] {$V$};
+    \node[lab] at (1.0,-1.85) {quartic triangle};
+  \end{scope}
+  % (c) curvature triangle
+  \begin{scope}[shift={(8.0,0)}]
+    \node[tag] at (-0.55,1.15) {(c)};
+    \node[fins] (O) at (0,0) {}; \fxi{O}{150}{0.42}
+    \node[fvtx] (v1) at (1.2,0.75) {}; \node[fvtx] (v2) at (1.2,-0.75) {};
+    \draw[ffer] (O) -- (v1); \draw[fglu] (v1) -- (v2); \draw[fglu] (v2) -- (O);
+    \draw[fglu] (O) -- (-0.2,-1.2) node[below, lab] {$V$};
+    \draw[ffer] (v1) -- (1.8,1.3) node[right, lab] {$\bar{\lambda}$};
+    \draw[fglu] (v2) -- (1.9,-1.2) node[right, lab] {$V$};
+    \node[lab] at (1.0,-1.85) {curvature triangle};
+  \end{scope}
+  % (d) hat-gluon triangle
+  \begin{scope}[shift={(12.0,0)}]
+    \node[tag] at (-0.55,1.15) {(d)};
+    \node[fins] (O) at (0,0) {}; \fxi{O}{150}{0.42}
+    \node[fvtx] (v1) at (1.2,0.75) {}; \node[fvtx] (v2) at (1.2,-0.75) {};
+    \draw[ffer] (O) -- (v1); \draw[fglu, BrickRed!80!black] (v1) -- node[right, lab] {$\hat{V}$} (v2); \draw[fglu, BrickRed!80!black] (v2) -- (O);
+    \draw[fglu] (O) -- (-0.2,-1.2) node[below, lab] {$V$};
+    \draw[ffer] (v1) -- (1.8,1.3) node[right, lab] {$\bar{\lambda}$};
+    \draw[fglu] (v2) -- (1.9,-1.2) node[right, lab] {$V$};
+    \node[lab] at (1.0,-1.85) {hat-gluon triangle};
+  \end{scope}
+  % (e) bubble
+  \begin{scope}[shift={(16.0,0)}]
+    \node[tag] at (-0.55,1.15) {(e)};
+    \node[fins] (O) at (0,0) {}; \fxi{O}{150}{0.42}
+    \node[fvtx] (v1) at (1.3,0) {};
+    \draw[ffer] (O) to[bend left=45] (v1); \draw[fglu, BrickRed!80!black] (v1) to[bend left=45] (O);
+    \draw[fglu] (O) -- (-0.2,-1.2) node[below, lab] {$V$};
+    \draw[fglu] (O) -- (0.5,-1.3) node[below, lab] {$V$};
+    \draw[ffer] (v1) -- (2.0,0.5) node[right, lab] {$\bar{\lambda}$};
+    \node[lab] at (1.0,-1.85) {bubble};
+  \end{scope}
+\end{tikzpicture}
+\caption{The five order-$g^3$ graph families of~\eqref{eq:bmhv-s1} on $\fhat{}_A\fhat{}_B$ in the channel $(\bar{\lambda}, V, V)$ ($\otimes$: the operator cut $\{S_d, \fhat{}_A\fhat{}_B\}_d - s_0(\fhat{}_A\fhat{}_B)$; purple dashed leg: supersymmetry ghost $\xi$; red coils: hat gluons $\hat{V}_m$): (a) boxes with three cubic vertices (drawn: two gaugino and one three-gluon vertex; all orders and orientations are included); (b) triangles with one quartic gluon vertex; (c) curvature triangles, where one external gluon leaves the nonlinear part of $\fpp$ (drawn: gaugino and three-gluon vertex); (d) hat-gluon triangles, where the internal hat gluon leaves the nonlinear part $-2\ii g C^M{}_{NB}\Gamma^m\hat{V}_m{}^N\lambda_{+,M}$ of~\eqref{eq:bmhv-Ef}; (e) bubbles combining both nonlinear parts. Values in Table~\ref{tab:bmhv-g3-weights}.}
+\label{fig:bmhv-g3-families}
+\end{figure}
+
+Write $E^B := (\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}})^B$ for the $\lambda_-$ equation of motion, so that $s_0\lambda^{\ddagger -}{}_B = -\ii E_B$ at $\ghc = \Phi^\ddagger = 0$, and define the four gauge-covariant structures
+\begin{equation}\label{eq:bmhv-glue-T}
+\mathcal{T}_1 := \kappa_{AB}(\nabla_{+\dot{a}}\fpp)^A\bar{\lambda}^{\dot{a}B},\quad
+\mathcal{T}_2 := \kappa_{AB}\fpp{}^A E^B,\quad
+\mathcal{T}_3 := V_{+\dot{a}}{}^B(\nabla_+{}^{\dot{a}}E)_B,\quad
+\mathcal{T}_4 := g\,C^E{}_{CD}V_{+\dot{a}}{}^C V_+{}^{\dot{a}D}E_E,
+\end{equation}
+so that the first line of~\eqref{eq:bmhv-glueball-fullg} is $\frac{g^2C_2(\fg)}{16\pi^2}4\mathcal{T}_1$ and $s_0$ of the three terms of $\mathcal{B}_{\mathrm{glue}}^{(1)}$ gives $\frac{g^2C_2(\fg)}{16\pi^2}\big(\frac{4}{3}\mathcal{T}_2 - \frac{2}{3}\mathcal{T}_3 + \frac{1}{6}\mathcal{T}_4\big)$ at $\ghc = \Phi^\ddagger = 0$.
+
+\begin{lemma}[A total-derivative relation among the glueball structures]\label{lem:bmhv-glue-fierz}
+To all orders in $g$,
+\begin{equation}\label{eq:bmhv-glue-fierz}
+\mathcal{T}_1 + 2\mathcal{T}_2 - \mathcal{T}_3 + \tfrac{1}{2}\mathcal{T}_4
+= \partial_{+\dot{a}}\Big(\kappa_{AB}\big(\partial_{+\dot{b}}V_+{}^{\dot{b}A}\big)\bar{\lambda}^{\dot{a}B} + V_+{}^{\dot{a}B}\big(\partial_{+\dot{b}}\bar{\lambda}^{\dot{b}}\big)_B\Big),
+\end{equation}
+so its parts with three or more fields vanish identically, while $\mathcal{T}_1, \mathcal{T}_2, \mathcal{T}_3$ stay independent at two and at three fields.
+\end{lemma}
+
+\begin{proof}
+Invariance of $\kappa$ gives $\mathcal{T}_1 + \mathcal{T}_2 = \partial_{+\dot{a}}(\kappa_{AB}\fpp{}^A\bar{\lambda}^{\dot{a}B})$, and $\fpp^{(2)} = \frac{g}{2}C^A{}_{CD}V_{+\dot{a}}{}^CV_+{}^{\dot{a}D}$ together with $V_{+\dot{a}}{}^B(gC^C{}_{BD}V_+{}^{\dot{a}D}E_C) = \mathcal{T}_4$ gives $\mathcal{T}_2 - \mathcal{T}_3 + \frac{1}{2}\mathcal{T}_4 = \partial_{+\dot{a}}(V_+{}^{\dot{a}B}E_B)$. The three-field part of $\kappa_{AB}\fpp{}^A\bar{\lambda}^{\dot{a}B} + V_+{}^{\dot{a}B}E_B$ is $gC_{ECD}\big(\frac{1}{2}V_{+\dot{b}}{}^CV_+{}^{\dot{b}D}\bar{\lambda}^{\dot{a}E} + V_+{}^{\dot{a}E}V_{+\dot{b}}{}^C\bar{\lambda}^{\dot{b}D}\big)$, which vanishes by the two-component identity $X^{\dot{a}}Y^{\dot{b}} - X^{\dot{b}}Y^{\dot{a}} = \varepsilon^{\dot{a}\dot{b}}X_{\dot{c}}Y^{\dot{c}}$ applied to the antisymmetric pair of gluons. Independence of $\mathcal{T}_{1,2,3}$ follows from their matrix elements.
+\end{proof}
+
+By Lemma~\ref{lem:bmhv-glue-fierz}, the order-$g^3$ data on $(\bar{\lambda}, V, V)$ fix the explicit $VV\lambda^\ddagger$ coefficient of $\mathcal{B}_{\mathrm{glue}}^{(1)}$ once the order-$g^2$ data fix the coefficients of $\mathcal{T}_1, \mathcal{T}_2, \mathcal{T}_3$.
+
+\begin{proposition}[Glueball identity with its ghost and antifield completion]\label{prop:bmhv-glue-explicit}
+For every compact $\fg$, in every $\mathcal{O}(\xi^1)$ channel with external fields, ghosts and $\lambda^{\ddagger -}$, the one-loop BMHV supercharge on the glueball is\footnote{The $\mathcal{O}(\xi^2)$ channels, which carry the antifield lines of $\Delta_0$ in~\eqref{eq:bmhv-cme-defect} or the antighost through the gauge-fixing mixing, are outside the graphs evaluated here.}
+\begin{equation}\label{eq:bmhv-glueball-corrected}
+\begin{gathered}
+s_1\big(\kappa^{AB}\fhat{}_A\fhat{}_B\big) = \frac{g^2C_2(\fg)}{4\pi^2}\,\kappa_{AB}\big(\nabla_{+\dot{a}}\fhat\big)^A\bar{\lambda}^{\dot{a}B} + s_0\Big(\mathcal{B}_{\mathrm{glue}}^{(1)}\Big),\\
+\mathcal{B}_{\mathrm{glue}}^{(1)} = \frac{\ii g^2C_2(\fg)}{16\pi^2}\Big[\tfrac{4}{3}\fpp{}^B\lambda^{\ddagger -}{}_B - \tfrac{2}{3}V_{+\dot{a}}{}^B\big(\nabla_+{}^{\dot{a}}\lambda^{\ddagger -}\big)_B + \tfrac{g}{2}\,C^E{}_{CD}V_{+\dot{a}}{}^CV_+{}^{\dot{a}D}\lambda^{\ddagger -}{}_E\Big],
+\end{gathered}
+\end{equation}
+with no explicit ghost term: every ghost dependence of $s_0\mathcal{B}_{\mathrm{glue}}^{(1)}$ comes from $s_0V_{+\dot{a}}{}^B = -(\nabla_{+\dot{a}}\ghc)^B - 2\bar{\lambda}_{\dot{a}}{}^B$ and from the coadjoint rotation of $\lambda^{\ddagger -}$. In particular:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item at $\ghc = \Phi^\ddagger = 0$, the graphs give $4\mathcal{T}_1 + \frac{4}{3}\mathcal{T}_2 - \frac{2}{3}\mathcal{T}_3$ at order $g^2$ and $\big(4\mathcal{T}_1 + \frac{4}{3}\mathcal{T}_2 - \frac{2}{3}\mathcal{T}_3 + \frac{1}{2}\mathcal{T}_4\big)\big|_{VV\bar{\lambda}} = \big(3\mathcal{T}_1 - \frac{2}{3}\mathcal{T}_2 + \frac{1}{3}\mathcal{T}_3\big)\big|_{VV\bar{\lambda}}$ at order $g^3$; the value $\frac{1}{6}$ in place of $\frac{1}{2}$ would give $\frac{11}{3}\mathcal{T}_1 + \frac{2}{3}\mathcal{T}_2 - \frac{1}{3}\mathcal{T}_3$ instead;
+  \item at order $g^4$ on $(\bar{\lambda}, V, V, V)$ the four structures span one direction and the pentagon/box sum equals $-\frac{1}{2}$ (first term) $+\frac{1}{8}$ ($s_0\mathcal{B}_{\mathrm{glue}}^{(1)}$) in the normalization of the proof of Theorem~\ref{thm:bmhv-vs-hk}, the split $-\frac{7}{48} + \frac{19}{48} - \frac{30}{48}$ of the three insertion classes being reproduced; with $\frac{g}{6}$ the second number would be $\frac{1}{24}$;
+  \item with one external ghost and one external $\lambda^{\ddagger -}$, the graphs containing the BRST antifield vertex $gC^A{}_{BC}\ghc^B\lambda^C\lambda^\ddagger_A$ and the ghost--gluon vertex give at order $g^2$ and $g^3$ exactly the ghost part of $s_0\mathcal{B}_{\mathrm{glue}}^{(1)}$,
+  \[
+  \frac{\ii g^2C_2(\fg)}{16\pi^2}\Big[\tfrac{2}{3}\big(\partial_{+\dot{a}}\ghc\big)^B\big(\partial_+{}^{\dot{a}}\lambda^{\ddagger -}\big)_B + \big(\tfrac{2}{3} - 2\cdot\tfrac{1}{2}\big)\,g\,C^E{}_{CD}\big(\partial_{+\dot{a}}\ghc^C\big)V_+{}^{\dot{a}D}\lambda^{\ddagger -}{}_E\Big],
+  \]
+  while the order-$g^4$ channel $(\ghc, V, V, \lambda^{\ddagger -})$ and the channel $(\ghc, V^\ddagger, \lambda)$ vanish graph sum by graph sum, and no other ghost channel exists at $\mathcal{O}(\xi^1)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+At $\ghc = \Phi^\ddagger = 0$ and order $g^2$, the fit of the $14$ graphs on $\mathcal{T}_1, \mathcal{T}_2, \mathcal{T}_3$ is unique and exact; at order $g^3$ the $110$ graphs equal $3\mathcal{T}_1 - \frac{2}{3}\mathcal{T}_2 + \frac{1}{3}\mathcal{T}_3$ exactly, and~\eqref{eq:bmhv-glue-fierz} converts this into item~(1); at order $g^4$ the $588$ graphs fix the same coefficient $\frac{1}{2}$. No graph of any family carries $V_{-\dot{a}}$, $\lambda_a$ or $p_{-\dot{a}}$. In~(3), $s_0$ acts on $V_{+\dot{a}}$ through $-(\partial_{+\dot{a}}\ghc)$ (the homogeneous rotations cancel in the invariant pairings), and on $C^E{}_{CD}V^CV^D$ through $-2C^E{}_{CD}(\partial\ghc)^CV^D$. The first line of~\eqref{eq:bmhv-glueball-corrected} carries $\fhat$: $s_0(\nabla_{+\dot{a}}\fhat)^A = gC^A{}_{BC}\ghc^B(\nabla_{+\dot{a}}\fhat)^C - 2gC^A{}_{BC}\bar{\lambda}_{\dot{a}}{}^B\fhat{}^C$ and the last term drops out against $\bar{\lambda}^{\dot{a}}$ by the symmetry of $\kappa_{AB}\bar{\lambda}_{\dot{a}}{}^A\bar{\lambda}^{\dot{a}B}$, so this line is $s_0$-closed off shell, as the left-hand side is.
+\end{proof}
+
+The individual graphs are listed in Table~\ref{tab:bmhv-g3-weights}. Each family is gauge covariant by itself, whereas single graphs within a family are not; the curvature triangles and the quartic triangles each reach the covariant span, the boxes split by vertex content as shown.\footnote{At order $g^3$ we expand on the independent triple $(\mathcal{T}_1, \mathcal{T}_2, \mathcal{T}_3)$; by~\eqref{eq:bmhv-glue-fierz} any other triple gives the same totals with redistributed per-graph entries.}
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.0pt}\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X r r r@{}}
+\toprule
+\textbf{Order} & \textbf{Panel} & \textbf{Graph (vertex content; insertion part)} & $\mathcal{T}_1$ & $\mathcal{T}_2$ & $\mathcal{T}_3$ \\
+\midrule
+$g^2$ & (a1) & two-gaugino triangle $\Gamma_{\mathrm{tri},gg}$ (two gaugino vertices) & $\tfrac{4}{3}$ & $\tfrac{8}{3}$ & $0$ \\
+ & (a2) & three-gluon triangle $\Gamma_{\mathrm{tri},3g}$ (gaugino + three-gluon vertex) & $\tfrac{8}{3}$ & $\tfrac{8}{3}$ & $-\tfrac{2}{3}$ \\
+ & (b1) & hat-gluon bubble $\Gamma_{\mathrm{bub},\hat{V}}$ & $0$ & $-4$ & $0$ \\
+ & & \textbf{sum} & $\mathbf{4}$ & $\mathbf{\tfrac{4}{3}}$ & $\mathbf{-\tfrac{2}{3}}$ \\
+\midrule
+$g^3$ & (b3) & boxes, three gaugino vertices & $0$ & $-\tfrac{4}{3}$ & $\tfrac{4}{3}$ \\
+ & & boxes, two gaugino + one three-gluon vertex & $\tfrac{2}{3}$ & $2$ & $-1$ \\
+ & & boxes, one gaugino + two three-gluon vertices & $\tfrac{2}{3}$ & $\tfrac{7}{3}$ & $-1$ \\
+ & & triangles with the quartic gluon vertex & $3$ & $4$ & $-1$ \\
+ & & curvature triangles, two gaugino vertices & $2$ & $6$ & $-2$ \\
+ & & curvature triangles, gaugino + three-gluon vertex & $-\tfrac{7}{3}$ & $-\tfrac{20}{3}$ & $3$ \\
+ & (b1) & hat-gluon triangles, two gaugino vertices & $-2$ & $-6$ & $2$ \\
+ & & hat-gluon triangles, gaugino + three-gluon vertex & $-3$ & $-9$ & $3$ \\
+ & & bubbles (both nonlinear parts) & $4$ & $8$ & $-4$ \\
+ & & \textbf{sum} $= \big(4\mathcal{T}_1 + \frac{4}{3}\mathcal{T}_2 - \frac{2}{3}\mathcal{T}_3 + \frac{1}{2}\mathcal{T}_4\big)\big|_{VV\bar{\lambda}}$ & $\mathbf{3}$ & $\mathbf{-\tfrac{2}{3}}$ & $\mathbf{\tfrac{1}{3}}$ \\
+\bottomrule
+\end{tabularx}
+\caption{Per-graph values of $16\pi^2 s_1(\kappa^{AB}\fhat{}_A\fhat{}_B)/(g^nC_2(\fg))$ at $\ghc = \Phi^\ddagger = 0$, general off-shell momenta, on the independent structures~\eqref{eq:bmhv-glue-T}. The order-$g^2$ split corrects the attribution in the proof of Theorem~\ref{thm:bmhv-vs-hk}: the class shares $\frac{1}{3}$ and $\frac{2}{3}$ hold, but the equation-of-motion coefficient $\frac{4}{3}$ is the sum of all three rows.}
+\label{tab:bmhv-g3-weights}
+\end{table}
+
+\begin{proposition}[Open-index pair at orders $g^2$ and $g^3$]\label{prop:bmhv-ff-open}
+Write $[p\,|\,m\,|\,q] := C_{Apu}\,C_m{}^{uv}\,C_{Bqv}$ for the colour chain from $A$ through the letters $p, m, q$ to $B$, and $c_4(x,y) := C_{Axu}C^u{}_{By}$, $c_5(x,y) := C_{Ayu}C^u{}_{Bx}$. Then, at $\ghc = \Phi^\ddagger = 0$:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item at order $g^2$, with $x$ on the first and $y$ on the second letter,
+  \[
+  \begin{aligned}
+  16\pi^2 s_1\big(\fhat{}_A\fhat{}_B\big) &= g^2\big(c_4 + c_5\big)\Big[2(\partial_{+\dot{a}}\fpp)^x\bar{\lambda}^{\dot{a}y} + \tfrac{8}{3}\fpp{}^xE^y - \tfrac{1}{3}V_{+\dot{a}}{}^x(\partial_+{}^{\dot{a}}E)^y\Big]\\
+  &\quad - 2g^2C_2(\fg)\big(E_A\fpp{}_B + \fpp{}_AE_B\big),
+  \end{aligned}
+  \]
+  so that the class part of~\eqref{eq:bmhv-ff} reads $-\frac{g^2}{8\pi^2}\big[C^E{}_{AF}C^F{}_{BG}(\partial_{+\dot{a}}\fhat{}_E)\bar{\lambda}^{\dot{a}G} +\, C^F{}_{AE}C^G{}_{BF}\bar{\lambda}^{\dot{a}E}(\partial_{+\dot{a}}\fhat{}_G)\big]$;
+  \item at order $g^3$, the one-site graphs (bubbles and hat-gluon triangles) equal $s_1(\fhat{}_A)\fhat{}_B + \fhat{}_As_1(\fhat{}_B)$ with~\eqref{eq:bmhv-s1-fhat} at order $g^3$, including its residual $\frac{g^3C_2(\fg)}{32\pi^2}C_{BDE}V_{+\dot{a}}{}^E\bar{\lambda}^{\dot{a}D}$, and the two-site graphs equal the covariant completion of the two-site part of~(1) ($\partial \mapsto \nabla$, $\fpp$ with its nonlinear part, $E$ covariant) plus
+  \[
+  -\frac{g^3}{32\pi^2}\Big([V^x|V^y|E]-[E|V^y|V^x]\Big)V_{+\dot{a}}{}^xV_+{}^{\dot{a}y}E^z\;-\;\frac{g^3}{16\pi^2}\Big([\fpp|V|\bar{\lambda}]-[\bar{\lambda}|V|\fpp]\Big)V_{+\dot{a}}{}^x\bar{\lambda}^{\dot{a}y}\fpp{}^z,
+  \]
+  the first term being $s_0$ of a chain-coloured $VV\lambda^{\ddagger -}$ operator and the second the two-site counterpart of the residual of~\eqref{eq:bmhv-s1-fhat}.
+\end{enumerate}
+In the ghost representative $\bar{\lambda} \equiv -\frac{1}{2}\nabla_+\ghc$ of Proposition~\ref{prop:bmhv-gaugino-equiv}, the order-$g^3$ terms of~(2) are the $VV\ghc$ and $VVV\ghc$ terms of $(\nabla_+\fhat)(\nabla_+\ghc)$.
+\end{proposition}
+
+\begin{remark}[Ghost--field-strength boxes]\label{rem:bmhv-cf-boxes}
+On $\ghc^A\fhat{}_B$ at order $g^3$ (Figure~\ref{fig:bmhv-composite}(b2)), the gaugino-line box equals $+1\times[\ghc|\bar{\lambda}|V]$, the three-gluon-line box $-1\times[\ghc|V|\bar{\lambda}]$, and the two-ghost-vertex box $+\frac{1}{6}\times[V|\ghc|\bar{\lambda}]$ with barred and $-\frac{1}{6}\times[V|\ghc|\bar{\lambda}]$ with hat gluons, all multiplying $V_{+\dot{a}}\bar{\lambda}^{\dot{a}}\ghc$ in units in which the covariant completion of $(\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}})^D\ghc^E$ in~\eqref{eq:bmhv-cf-raw} is $[\ghc|\bar{\lambda}|V] - [\ghc|V|\bar{\lambda}]$ (the Jacobi identity); the term $\bar{\lambda}^{\dot{a}D}(\partial_{+\dot{a}}\ghc^E)$ of~\eqref{eq:bmhv-cf-raw} receives no order-$g^3$ completion. The weights $\pm\frac{1}{2}$ and $\mp\frac{1}{96}$ of the proof of Theorem~\ref{thm:bmhv-vs-hk} correspond to $\pm 1$ and $\pm\frac{1}{6}$ in these units.\footnote{$\frac{1}{96} = \frac{1}{6}\cdot\frac{1}{16}$: the two-ghost-vertex value matches once quoted in units of $g^3/(16\pi^2)$ instead of $g^3/\pi^2$; its sign depends on the orientation chosen for its colour chain.}
+\end{remark}

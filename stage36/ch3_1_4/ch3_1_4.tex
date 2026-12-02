@@ -1,0 +1,88 @@
+% Stage 36, audit items Ch3-1 and Ch3-4: drop-in fragment for Subsection subsec:bmhv-general of sec3_dr_oneloop.tex.
+% Macros of article_current/main.tex (\ghc, \fhat, \cR, \fg, \Wb, \fxi, ...).  New labels end in -36.
+\subsubsection{Single-Majorana replay: the BRST defect, per-diagram densities on \texorpdfstring{$R_1$}{R\_1}, and the order-\texorpdfstring{$g^3$}{g\^3} matter boxes}\label{subsec:bmhv-majorana-replay-36}
+
+Definition~\ref{def:bmhv-general} fixes the regularized action and the continuation of the supersymmetry variations completely, so every graph of Theorem~\ref{thm:bmhv-general} can be evaluated directly in the single-Majorana form, without any auxiliary field. We record the three facts this evaluation adds to Lemma~\ref{lem:bmhv-general}, Equations~\eqref{eq:bmhv-pure-matter-diag}--\eqref{eq:bmhv-mixed-matter-diag} and Proposition~\ref{prop:bmhv-matter-fullg}: the complete BRST defect of the hat kinetic density, the position of the Feynman-simplex densities on $R_1$, and the order-$g^3$ assembly on $\kappa^{AB}\bar{\phi}_A\fhat{}_B$.
+
+\begin{lemma}[Complete BRST defect of the hat kinetic density]\label{lem:bmhv-dbrst-36}
+In Definition~\ref{def:bmhv-general}, the free matter action is invariant under the $d$-dimensional $\mathcal{O}(\xi)$ variations~\eqref{eq:bmhv-majorana-susy}, so $\Delta_{\mathrm{SUSY}}$ has no quadratic part. The BRST defect is
+\begin{equation}\label{eq:bmhv-dbrst-36}
+\Delta_{\mathrm{BRST}} = \Delta_{\mathrm{BRST}}^{\mathrm{sym}} + \Delta_{\mathrm{BRST}}^{\mathrm{anti}},\qquad
+\Delta_{\mathrm{BRST}}^{\mathrm{anti}} = -\,s_{\mathrm{BRST}}\Big({-\tfrac{\ii g}{4}}\int\dd^dx\,\big(\delta_{IL}(t_A)^L{}_J - \delta_{JL}(t_A)^L{}_I\big)\bar{\Psi}^I\hat{\gamma}^m\hat{V}_m{}^A\Psi^J\Big)\Big|_{\hat{V}_m\to\hat{\partial}_m\ghc},
+\end{equation}
+where $\Delta_{\mathrm{BRST}}^{\mathrm{sym}}$ is the right-hand side of~\eqref{eq:bmhv-delta-brst}. The antisymmetric part $\Delta_{\mathrm{BRST}}^{\mathrm{anti}}$ is non-zero for every $\cR$, real representations included, and it is removed exactly by the optional hat-gluon coupling of Lemma~\ref{lem:bmhv-general}(b).
+\end{lemma}
+
+\begin{proof}
+With $\delta\Psi^J = -\ii g\,\omega^A M_A\Psi^J$ and $M_A = P_L t_A - P_R\,\delta t_A^{\mathsf{T}}\delta = \frac{1}{2}(\delta t_A - \delta t_A^{\mathsf{T}}) + \frac{1}{2}(\delta t_A + \delta t_A^{\mathsf{T}})\gamma_5$, the variation of $\frac{1}{2}\delta_{IJ}\bar{\Psi}^I\hat{\gamma}^m\hat{\partial}_m\Psi^J$ equals $\bar{\Psi}^I\hat{\gamma}^m\hat{\partial}_m(\delta\Psi)^I$ after one integration by parts. The term with $\hat{\partial}_m\omega$ keeps the antisymmetric generator, because $C_d\hat{\gamma}^m$ is symmetric. In the term with $\omega$ undifferentiated, the antisymmetric generator gives $\frac{1}{2}\hat{\partial}_m(\bar{\Psi}\hat{\gamma}^m A\Psi)$, which removes one half of the first term after a second integration by parts, and the symmetric generator gives~\eqref{eq:bmhv-delta-brst}. The remaining half is~\eqref{eq:bmhv-dbrst-36}. The exact vertex function of $s_d S_d$ at three external legs $(\ghc, \Psi, \Psi)$ equals this decomposition for $\mathfrak{su}_3$ with $\mathbf{3}$, with $\mathbf{3}\oplus\bar{\mathbf{3}}$ and with the adjoint, at random momenta.
+\end{proof}
+
+Both parts of $\Delta_{\mathrm{BRST}}$ enter the graphs on $\hat{\psi}_+{}^I\fhat{}_B$: in the ghost triangle of Figure~\ref{fig:bmhv-matter-mixed}(b3) and in the box of Figure~\ref{fig:bmhv-psif-box-36}, each part supplies one half of the covariant density, while the transposed contraction $(t_F)^K{}_I\,\delta$ of $\Delta_{\mathrm{BRST}}^{\mathrm{sym}}$ is cancelled pointwise by $\Delta_{\mathrm{BRST}}^{\mathrm{anti}}$.\footnote{With the hat-gluon coupling of Lemma~\ref{lem:bmhv-general}(b) included, $\Delta_{\mathrm{BRST}}^{\mathrm{anti}} = 0$ and the same densities are carried by graphs with one hat-gluon vertex; the transposed contraction then cancels after integration by parts on $R_1$, and the class of every one of the sixteen pairs is unchanged.}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (O) at (0,1.2); \coordinate (D) at (-1.3,0); \coordinate (M) at (0,-1.2); \coordinate (G) at (1.3,0);
+  \draw[line width=0.7pt] (O) -- (D) node[midway, left, font=\scriptsize] {$\Psi$};
+  \draw[line width=0.7pt, dashed] (D) -- (M) node[midway, left, font=\scriptsize] {$\ghc\,\bar{\ghc}$};
+  \draw[line width=0.7pt] (M) -- (G) node[midway, right, font=\scriptsize] {$\lambda$};
+  \draw[line width=0.7pt, decorate, decoration={snake, amplitude=1pt, segment length=4pt}] (G) -- (O) node[midway, right, font=\scriptsize] {$V$};
+  \node[fins] at (O) {}; \node[above=2pt, font=\scriptsize] at (O) {$\hat{\psi}_+{}^I\fhat{}_B$};
+  \node[fvtx] at (D) {}; \node[left=4pt, font=\scriptsize] at (D) {$\Delta_{\mathrm{BRST}}$};
+  \node[fvtx] at (M) {}; \fxi{M}{-90}{0.45}
+  \node[fvtx] at (G) {};
+  \draw[line width=0.7pt] (D) -- ++(-0.9,-0.6) node[left, font=\scriptsize] {$\hat{\psi}_+{}^K$};
+  \draw[line width=0.7pt] (G) -- ++(0.9,-0.6) node[right, font=\scriptsize] {$\bar{\lambda}^E$};
+\end{tikzpicture}
+\caption{The $\mathcal{O}(\xi^2)$ box of Figure~\ref{fig:bmhv-matter-mixed}(b4) on $\hat{\psi}_+{}^I\fhat{}_B$: an insertion of $\Delta_{\mathrm{BRST}}$, the gauge-fixing mixing vertex with its supersymmetry ghost leg, and the gaugino--gluon vertex; its density on $R_1$ is~\eqref{eq:bmhv-box-36}.}
+\label{fig:bmhv-psif-box-36}
+\end{figure}
+
+On $R_1$ with $x_1 = x' + r_1(x''-x')$ and $x_2 = x' + (r_1+r_2)(x''-x')$, as in Theorem~\ref{thm:bmhv-general}, the Dirichlet pushforward of Lemma~\ref{lem:bmhv-general-cells} gives every graph of Figures~\ref{fig:bmhv-matter-pure}--\ref{fig:bmhv-matter-mixed} a polynomial density. With $\delta := \theta_1 - \theta_2$ the difference of the two derivative generators, $p_K$ the momentum of the output $\hat{\psi}_+{}^K$ at $x_1$ and $p_E$ that of the ghost output at $x_2$, the box of Figure~\ref{fig:bmhv-psif-box-36} has the density, in units of the kernel~\eqref{eq:all-16-general} on $\ii(t_F)^I{}_K C^F{}_{BE}$,
+\begin{equation}\label{eq:bmhv-box-36}
+W_{\mathrm{box}}(r_1, r_2) = 2r_1r_2 - \tfrac{\ii}{2}\,r_1r_2\big[r_1\,\delta\cdot p_K - (1 - r_1 - r_2)\,\delta\cdot p_E\big].
+\end{equation}
+
+\begin{proposition}[Per-diagram densities on $R_1$ and the box]\label{prop:bmhv-perdiagram-36}
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item Every density of~\eqref{eq:bmhv-pure-matter-diag} and~\eqref{eq:bmhv-mixed-matter-diag}, and of Table~\ref{tab:bmhv-general-mechanisms}, holds with the colour assignment printed there after the reflection $(r_1, r_2) \mapsto (1 - r_1 - r_2, r_2)$, which exchanges the roles of $x'$ and $x''$; on the Konishi pair the densities are constant and hold as printed. For instance, on $\bar{\phi}_I\fhat{}_B$ the graphs of Figure~\ref{fig:bmhv-matter-mixed}(a2) and~(a3) carry $1 - r_1 - r_2$ and $r_1 + r_2$ on $(t_E)^L{}_I(t_B)^K{}_L$.
+  \item The density~\eqref{eq:bmhv-box-36}, written after the same reflection, has the momentum-free part $2r_2(1 - r_1 - r_2)$ of~\eqref{eq:bmhv-mixed-matter-diag}. Integrated against $\ee^{\Phi}$ on $R_1$ it equals the density $\frac{1}{2}r_1$ (reflected: $\frac{1}{2}(1 - r_1 - r_2)$) for every derivative pattern. The momentum-free part alone differs from $\frac{1}{2}r_1$ by $\frac{1}{2}(4r_2 - 1)\,r_1$ times the kernel: this difference has vanishing integral and non-vanishing first moments on $R_1$, so it changes the derivative patterns with $m_1 + m_2 = 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Item~(1): every graph is a Feynman-simplex integral whose corners are the four phases of Lemma~\ref{lem:bmhv-general-cells}. At the corner $(0, p_1 + p_2)$ the whole output momentum leaves through the letter at $x''$, which is $r_1 = 1$, $r_2 = 0$; at $(p_1 + p_2, 0)$ it leaves through $x'$, which is $r_1 = r_2 = 0$. Pushing each graph forward with this identification gives the densities stated, which are the printed ones composed with the reflection. Item~(2): the factors $\delta\cdot p$ are derivatives of the exponent along $R_1$, and integration by parts in $(r_1, r_2)$, first on the cell, then on its edges, then at its corners, reduces~\eqref{eq:bmhv-box-36} and $\frac{1}{2}r_1$ to the same canonical form, with all edge and corner terms cancelling.
+\end{proof}
+
+At order $g^3$, the graphs of Figure~\ref{fig:bmhv-matter-fullg} on the adjoint trace give the weights of~\eqref{eq:bmhv-matter-g3-sum} one by one: the Yukawa boxes $\frac{1}{6}, \frac{1}{12}, \frac{1}{12}$, the seagull triangles $\frac{3}{8}$, the boxes $-\frac{1}{8}, -\frac{1}{8}$, the hat-gluon triangles $\frac{1}{4}$ and $\frac{3}{8}$, and from $\Delta_{\mathrm{SUSY}}$ the boxes $\frac{1}{12}, -\frac{1}{12}, -\frac{1}{12}$ and the triangle $\frac{1}{4}$, with total $\frac{5}{4}$ in units of the order-$g^3$ part of $(\nabla_+{}^{\dot{a}}\bar{\phi})^C\bar{\lambda}_{\dot{a}}{}^C$. The total equals the covariant completion of the off-shell order-$g^2$ output, whose two terms enter with the relative weight fixed below.
+
+\begin{proposition}[Order-$g^2$ output on $\kappa^{AB}\bar{\phi}_A\fhat{}_B$ and its order-$g^3$ completion]\label{prop:bmhv-fullg-sign-36}
+At coincident points, Equation~\eqref{eq:all-16-general} gives
+\begin{equation}\label{eq:bmhv-phif-g2-36}
+s_1\big(\kappa^{AB}\bar{\phi}_A\fhat{}_B\big) = -\frac{g^2C_2(\fg)}{4\pi^2}\,\kappa_{CD}\big(\partial_+{}^{\dot{a}}\bar{\phi}\big)^C\bar{\lambda}_{\dot{a}}{}^D\qquad(\text{mod }\im s_0).
+\end{equation}
+The off-shell BMHV output representative is $-\frac{g^2C_2(\fg)}{4\pi^2}\kappa_{CD}\big[(\partial_+{}^{\dot{a}}\bar{\phi})^C\bar{\lambda}_{\dot{a}}{}^D - \frac{1}{4}\bar{\phi}^C(\partial_+{}^{\dot{a}}\bar{\lambda}_{\dot{a}})^D\big]$. Its second term is a gaugino equation-of-motion term, and its order-$g^3$ completion has the weight $+\frac{1}{4}$ relative to the first, since $C^C{}_{EF}V_+{}^{\dot{a}E}\bar{\phi}^F\bar{\lambda}_{\dot{a}}{}^C = -\bar{\phi}^C C^C{}_{EF}V_+{}^{\dot{a}E}\bar{\lambda}_{\dot{a}}{}^F$; this is the assembly $\frac{5}{4} = 1 + \frac{1}{4}$ of~\eqref{eq:bmhv-matter-g3-sum}.
+\end{proposition}
+
+\begin{proof}
+At $x' = x''$, the two entries of~\eqref{eq:all-16-general} for $(\bar{\phi}_I, \fhat{}_B)$ contracted with $\kappa^{IB}$ give $+4g^2C_2(\fg)$ and $-4g^2C_2(\fg)$ times $(\partial_{+\dot{a}}\bar{\phi}_E)(\partial_+{}^{\dot{a}}\ghc^E)$ and $(\partial_{+\dot{a}}\ghc^E)(\partial_+{}^{\dot{a}}\bar{\phi}_E)$, which add, since $X_{\dot{a}}Y^{\dot{a}} = -X^{\dot{a}}Y_{\dot{a}}$; the area $\frac{1}{2}$ of $R_1$ and $\partial_{+\dot{a}}\ghc \mapsto -2\bar{\lambda}_{\dot{a}}$ give~\eqref{eq:bmhv-phif-g2-36}. The off-shell coefficients and the order-$g^3$ weights are the graph values listed above.
+\end{proof}
+
+For a representation whose reference pairing $\delta_{IJ}$ is not invariant, four order-$g^3$ graphs on the gauge-invariant $\eta^{IB}\bar{\phi}_I\fhat{}_B$ carry non-covariant contractions from the chirality-preserving part of the Majorana propagator. These are the two graphs of panel~(a1) with the chiral fermion--gluon vertex between the two Yukawa vertices, and the two $\Delta_{\mathrm{SUSY},3}$ boxes of panel~(b2) with that vertex. No other one-loop graph cancels them: the ghost-output channel vanishes at order $g^3$, and so does every graph with the gauge-fixing mixing vertex. They are cancelled by the bracket with the finite symmetry-restoring counterterm, which is fixed by the defect of the gaugino sector.
+
+\begin{proposition}[Order-$g^3$ restoring counterterm and the completion on $\eta^{IB}\bar{\phi}_I\fhat{}_B$]\label{prop:bmhv-g3-restoring-36}
+Let $p_0, p_1$ be the gaugino momenta and $p_c = -(p_0 + p_1)$ the ghost momentum.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item The one-loop insertion $\langle\Delta_{\mathrm{BRST}}\rangle_{\ghc\lambda\bar{\lambda}}$ with external $(\ghc, \lambda, \bar{\lambda})$ at order $g^3$ is $D_0\,p_0 + D_1\,p_1$ with $D_0 = D_1$, a pure $\lambda\bar{\lambda}\,\partial\ghc$ structure.
+  \item The restoring counterterm $\delta S_{\mathrm{fin}}^{(1)}$ therefore contains a non-invariant term $N_{ABE}\lambda_-{}^A\bar{\lambda}^B V_+{}^E$ with $s_{\mathrm{BRST}}(N\lambda\bar{\lambda}V) = -\langle\Delta_{\mathrm{BRST}}\rangle_{\ghc\lambda\bar{\lambda}}$. The term vanishes for a real representation in a real basis.
+  \item Through the antifield of $\lambda_-$ in $\fhat{}_B$, the bracket $\{\delta S_{\mathrm{fin}}^{(1)}, \eta^{IB}\bar{\phi}_I\fhat{}_B\}$ adds $\eta^{CB}N_{BDE}\bar{\phi}_C\bar{\lambda}^D V_+{}^E$ to $s_1$. Together with the graphs, the order-$g^3$ output is then the covariant completion of the order-$g^2$ output, with the weights $\frac{5}{4} = 1 + \frac{1}{4}$ of~\eqref{eq:bmhv-matter-g3-sum}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The defect comes from the insertion of~\eqref{eq:bmhv-dbrst-36} into the triangle with the two Yukawa vertices. Its two gaugino momenta enter with equal coefficients, so it equals $s_{\mathrm{BRST}}$ of a $\lambda\bar{\lambda}V$ term. Comparing two reference pairings $P$ and $\delta$, the regularized BRST identity $D(P) - D(\delta) = s_{\mathrm{BRST}}\big(\mathcal{V}_{\lambda\bar{\lambda}V}(P) - \mathcal{V}_{\lambda\bar{\lambda}V}(\delta)\big)$ holds exactly. The pairing-dependent part of the one-loop vertex $\mathcal{V}_{\lambda\bar{\lambda}V}$ comes from the two chirality-preserving matter propagators and is therefore local. Item~(3) is the graph sum plus the bracket, evaluated for the adjoint of $\mathfrak{su}_3$ in a random unitary basis.\footnote{In this basis the four graphs alone give $0.76$ of the completion. With the bracket the agreement is exact to $10^{-14}$. For $\mathbf{3}$ and $\mathbf{3}\oplus\bar{\mathbf{3}}\oplus\mathbf{1}$ no invariant $\eta^{IB}$ exists.}
+\end{proof}
+
+The bracket of item~(3) is minus the pairing-dependent part of the one-loop gaugino equation of motion $\partial\mathcal{V}/\partial\lambda_-$. This holds for every matter block, by the regularized Ward identity on scheme differences. The graphs carrying the hat equation of motion $E_{\fhat}$ supply the plus sign. They do so for the matter that the loop through $\bar{\phi}$ reaches, which for a single multiplet is all of it.
+
+For a representation containing the adjoint together with complex blocks in a block basis, the complex blocks are reached instead through the antifield $2\ii\lambda^{\ddagger-}$ of $\fhat{}_B$. Their one-loop equation of motion enters as a one-site term $\bar{\phi}_C\eta^{CB}\,2\ii\,\partial\mathcal{V}/\partial\lambda_-{}^B$. With this term included, the order-$g^3$ output is again the covariant completion, up to the gauge-invariant gaugino equation-of-motion operator $\bar{\phi}^C(\nabla_+{}^{\dot{a}}\bar{\lambda}_{\dot{a}})^C$.\footnote{Evaluated for $\mathfrak{su}_3$ with matter $\mathbf{8}\oplus\mathbf{3}\oplus\bar{\mathbf{3}}$, the residual is $5\times 10^{-15}$. For the anomalous $\mathbf{8}\oplus\mathbf{3}$ a residual of $0.41$ remains. When the reference pairing joins the adjoint block to the complex blocks, the split between the two sources is not fixed by the two-letter graphs, and a non-covariant residual of order $0.5$ is left. This case is open.}

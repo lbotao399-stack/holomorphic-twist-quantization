@@ -4,6 +4,9 @@
 % per-graph evaluation (subsec:all-pairs) and the Konishi-family mixing. The counterterm-locking lemma and the -K_0
 % footnote now live in Chapter 4 (subsec:costello-sn-def); the scale-L counterterm decomposition lives in Chapter 8.
 % External supersymmetry-ghost legs (purple dashed), as in the author's preamble.
+% Round 5 integration: Konishi corrections (WWbar sign, primitive H = J h, spinor contraction, census, class-only split
+% identity), the covariant family (subsec:gf-family), lem:cut-scaling, prop:path-primitives, prop:std-derivative-towers,
+% prop:g3-fieldstrength, lem:contact-matching, compact reductive gauge algebras and rem:fi-inert.
 \tikzset{fxileg/.style={line width=0.72pt, densely dashed, draw=Violet!85!black}}
 \providecommand{\fxi}[3]{%
   \draw[fxileg] (#1) -- ++(#2:#3) coordinate (_xip);
@@ -24,7 +27,7 @@ which is fixed by the intertwining relation~\eqref{eq:amwi-intertwine} of Propos
 
 Throughout the chapter $S_{\mathrm{int}}$ is the cubic and quartic interaction of~\eqref{eq:I2-decomp}, and the free differential is $\QBV + \dsusy$. In every gauge $\QGF_t$ of Lemma~\ref{lem:gauges} one has $[\QBV+\dsusy, \QGF_t] = (-\nabla^2)\,\mathbf{1}_{\sE}$, so the heat-kernel propagator $P_t(\eps,L) = \int_\eps^L\QGF_t K_\tau\,\dd\tau$ obeys $[\QBV+\dsusy, \dP{P_t(\eps,L)}] = -(\Delta_\eps - \Delta_L)$, and the BV--RG intertwining identity~\eqref{eq:primer-qme-intertwine} holds with $\QBV$ replaced by $\QBV + \dsusy$. The classical BV differential is $s_0 := s = \{S, -\} = \QBV + \dsusy + \{S_{\mathrm{int}}, -\}$.
 
-Section~\ref{subsec:konishi-cert} computes the colour-open Konishi operator $\mathcal{O}_{\mathrm{Kon},I}{}^J$ diagram by diagram in the three gauges, with its counterterms, and finds $Q_1(\bar{\phi}_I\psi_+{}^I) = \frac{\ii\sqrt{2}\,g^2}{16\pi^2}\tr_\cR(\bar{\lambda}_{\dot{a}}\bar{\lambda}^{\dot{a}})$. Section~\ref{subsec:sixteen} recovers the complete kernel~\eqref{eq:all-16-general} on every pair of letters with arbitrary holomorphic derivatives, Section~\ref{subsec:all-pairs} evaluates every pair graph by graph in both gauges, with derivatives, gaugino letters, the counterterm graphs and the external gauge field, Section~\ref{subsec:three-leg-dressing} shows how the three-leg gauge-field diagrams dress $\partial_{+\dot{a}}$ into $\nabla_{+\dot{a}}$, and Section~\ref{subsec:cubic-cert} proves that the remaining split-gauge diagrams drop out and that $W = (\Wb)^\dagger$ decouples. Subsection~\ref{subsec:ct-one-loop} of Chapter~\ref{sec:foundations} shows that the counterterms of the action enter $s_1$ as a contact derivation.
+Section~\ref{subsec:konishi-cert} computes the colour-open Konishi operator $\mathcal{O}_{\mathrm{Kon},I}{}^J$ diagram by diagram in the three gauges, with its counterterms, and finds $Q_1(\bar{\phi}_I\psi_+{}^I) = \frac{\ii\sqrt{2}\,g^2}{16\pi^2}\tr_\cR(\bar{\lambda}_{\dot{a}}\bar{\lambda}^{\dot{a}})$. Section~\ref{subsec:sixteen} recovers the complete kernel~\eqref{eq:all-16-general} on every pair of letters with arbitrary holomorphic derivatives, Section~\ref{subsec:all-pairs} evaluates every pair graph by graph in both gauges, with derivatives, gaugino letters, the counterterm graphs and the external gauge field, Section~\ref{subsec:gf-family} follows every pair across the covariant gauge family from the Lorenz--Feynman gauge, Section~\ref{subsec:three-leg-dressing} shows how the three-leg gauge-field diagrams dress $\partial_{+\dot{a}}$ into $\nabla_{+\dot{a}}$, and Section~\ref{subsec:cubic-cert} proves that the remaining split-gauge diagrams drop out and that $W = (\Wb)^\dagger$ decouples. Subsection~\ref{subsec:ct-one-loop} of Chapter~\ref{sec:foundations} shows that the counterterms of the action enter $s_1$ as a contact derivation.
 
 %======================================================================
 \subsection{Colour-open Konishi triangles and their \texorpdfstring{$(t, t', t'')$}{(t, t', t'')} contraction onto the holomorphic twist}\label{subsec:konishi-cert}\label{subsec:q1-workflow}\label{subsec:konishi}
@@ -34,12 +37,12 @@ Let $\fg$ be any compact Lie algebra, $\cR$ any finite-dimensional unitary repre
 \mathcal{O}_{\mathrm{Kon},I}{}^J(x) := \bar{\phi}_I(x)\,\hat{\psi}_+{}^J(x) = \bar{\phi}_I(x)\Big(\psi_+{}^J(x) - \ii\sqrt{2}\,\bar{F}^{\ddagger J}(x)\Big)\qquad\big(I, J \in \{1,\dots,\dim\cR\}\big),
 \]
 whose trace $\mathcal{O}_{\mathrm{Kon}} := \mathcal{O}_{\mathrm{Kon},I}{}^I = \bar{\phi}_I\hat{\psi}_+{}^I$ is the gauge-invariant lowest component of the Konishi superfield. By~\eqref{eq:bv-completed-q-action}, $s_0\bar{\phi}_I = \ii g\ghc^A\bar{\phi}_K(t_A)^K{}_I$ and $s_0\hat{\psi}_+{}^J = -\ii g\ghc^A(t_A)^J{}_K\hat{\psi}_+{}^K - \ii\sqrt{2}\,\partial^J\Wb(\bar{\phi})$, so the classical variation of the colour-open operator is nonzero in both the gauge and the superpotential sectors:
-\[
+\begin{equation}\label{eq:konishi-open-s0}
 s_0\big(\mathcal{O}_{\mathrm{Kon},I}{}^J\big) = \ii g\,\ghc^A\Big(\bar{\phi}_K(t_A)^K{}_I\hat{\psi}_+{}^J - \bar{\phi}_I(t_A)^J{}_K\hat{\psi}_+{}^K\Big) - \ii\sqrt{2}\,\bar{\phi}_I\,\partial^J\Wb(\bar{\phi}).
-\]
+\end{equation}
 Keeping $(I, J)$ open and $(W, \Wb)$ nonzero exposes three mechanisms that the trace at $\Wb = 0$ hides: (i)~every oriented matter path from $\bar{\phi}_I$ to $\hat{\psi}_+{}^J$ carries one ordered product of generators $(t_C)^K{}_I(t_E)^J{}_K = (t_Et_C)^J{}_I$ rather than the symmetric trace $\tr_\cR(t_Ct_E)$; (ii)~in the standard gauge the proper-time constant $\log\frac{3}{2}$ survives in the raw sum of the colour-open diagrams, multiplied by $[t_E, t_C]^J{}_I$ in the gauge channel and by $W_{ILM}\Wb^{JMN}$ in a superpotential triangle, and it cancels in cohomology through an explicit $(\QBV + \dsusy)$-primitive; and (iii)~all three counterterm terms of Lemma~\ref{lem:composite-ct-trio} become nonzero and lock as in~\eqref{eq:three-ct-div-lock}.
 
-Two simplifications hold for every word in the letters $\ghc^A, \bar{\phi}_I, \hat{\psi}_+{}^I, \fhat{}^A, \bar{\lambda}_{\dot{a}}{}^A$. The operator Laplacian $\Delta_\eps\mathcal{O}$ of~\eqref{eq:check-Keps-derivation} contracts a field with its own antifield inside one monomial, and no monomial of such a word contains both. The bulk Laplacian $\Delta_\eps S_{\mathrm{int}}$ contracts a field with its own antifield at one cubic vertex and produces $\tr_\cR(t_A)\,K_\eps(0)\,\ghc^A$ and $C^B{}_{BA}\,K_\eps(0)\,\ghc^A$, which vanish for semisimple $\fg$. The physical supercharge is read off from $s_1$ as in Step~5 of Subsection~\ref{subsec:costello-sn-def}: the finite operator counterterm $\mathcal{O}_1$ is a free choice, and changing it by $\delta\mathcal{O}_1$ adds $s_0\,\delta\mathcal{O}_1$ to $s_1\mathcal{O}$; the soldering relation~\eqref{eq:Vplus-soldering}, $(s_{\mathrm{BRST}} + Q_-)V_{+\dot{a}}{}^A = -(\nabla_{+\dot{a}}\ghc)^A - 2\bar{\lambda}_{\dot{a}}{}^A$, lets a choice of $\delta\mathcal{O}_1$ trade every $\partial_{+\dot{a}}\ghc^A$ for $-2\bar{\lambda}_{\dot{a}}{}^A$. On gauge-invariant operators the case $n = 1$ of~\eqref{eq:qn-from-sn-workflow} reads
+Two simplifications hold for every word in the letters $\ghc^A, \bar{\phi}_I, \hat{\psi}_+{}^I, \fhat{}^A, \bar{\lambda}_{\dot{a}}{}^A$. The operator Laplacian $\Delta_\eps\mathcal{O}$ of~\eqref{eq:check-Keps-derivation} contracts a field with its own antifield inside one monomial, and no monomial of such a word contains both. The bulk Laplacian $\Delta_\eps S_{\mathrm{int}}$ contracts a field with its own antifield at one cubic vertex and produces multiples of $\tr_\cR(t_A)\,K_\eps(0)\,\ghc^A$ and $C^B{}_{BA}\,K_\eps(0)\,\ghc^A$, which vanish for every compact reductive $\fg$, Abelian factors included: $C^B{}_{BA} = \tr\ad(e_A) = 0$, and the matter contributions cancel pairwise between $\phi$ and $\bar{\phi}$, $F$ and $\bar{F}$, $\psi$ and $\bar{\psi}$, which enter with opposite signs, and between bosons and fermions, for every representation $\cR$. The physical supercharge is read off from $s_1$ as in Step~5 of Subsection~\ref{subsec:costello-sn-def}: the finite operator counterterm $\mathcal{O}_1$ is a free choice, and changing it by $\delta\mathcal{O}_1$ adds $s_0\,\delta\mathcal{O}_1$ to $s_1\mathcal{O}$; the soldering relation~\eqref{eq:Vplus-soldering}, $(s_{\mathrm{BRST}} + Q_-)V_{+\dot{a}}{}^A = -(\nabla_{+\dot{a}}\ghc)^A - 2\bar{\lambda}_{\dot{a}}{}^A$, lets a choice of $\delta\mathcal{O}_1$ trade every $\partial_{+\dot{a}}\ghc^A$ for $-2\bar{\lambda}_{\dot{a}}{}^A$. On gauge-invariant operators the case $n = 1$ of~\eqref{eq:qn-from-sn-workflow} reads
 \begin{equation}\label{eq:q1-from-s1-workflow}
 \widetilde{s}_1\mathcal{O} := s_1\mathcal{O} + s_0\,\delta\mathcal{O}_1,
 \qquad
@@ -49,14 +52,24 @@ where the external antifields stay nonzero throughout the computation of $s_1\ma
 
 \subsubsection{The counterterms of the Konishi operator}
 
-Before evaluating the cut triangles we compute the three counterterm terms of~\eqref{eq:s1-master-workflow} for $\mathcal{O}_{\mathrm{Kon},I}{}^J$, across the covariant gauge family $\QGF_{\mathrm{cov}}(\sigma)$, $\sigma \in [0,1]$, from $\QLF$ at $\sigma = 0$ to $\Qstd$ at $\sigma = 1$, and along $t \in [0,1]$; we write $W_{ILM} := \partial_I\partial_L\partial_M W$ and $\Wb^{JMN} := \partial^J\partial^M\partial^N\Wb$. The uncut one-loop triangles on $\mathcal{O}_{\mathrm{Kon},I}{}^J$ are the gluon exchange $P_\sigma(V_\mu, V_\nu)$ together with the mixed exchange $P_\sigma(V_\mu, D)$ at $t = 0$, and the Yukawa triangle that joins $-W_{ILM}\phi^I\psi_-{}^M\psi_+{}^L$ to $-\frac{1}{2}\Wb^{NPQ}\bar{\phi}_N\bar{\psi}_{\dot{a}P}\bar{\psi}^{\dot{a}}{}_Q$ through $\langle\phi\bar{\phi}\rangle_t = \hchg{(1-t)}\mathcal{D}_{\eps,L}$, $\langle\psi_-\bar{\psi}_{\dot{a}}\rangle_t = -\ii\hchg{(1-t)}q_{-\dot{a}}\mathcal{D}_{\eps,L}$ and $\langle\bar{\psi}^{\dot{a}}\hat{\psi}_+\rangle_t = +\ii q_+{}^{\dot{a}}\mathcal{D}_{\eps,L}$, with $q_{-\dot{a}}q_+{}^{\dot{a}} = +q^2$ and
+Before evaluating the cut triangles we compute the three counterterm terms of~\eqref{eq:s1-master-workflow} for $\mathcal{O}_{\mathrm{Kon},I}{}^J$, across the covariant gauge family $\QGF_{\mathrm{cov}}(\sigma)$, $\sigma \in [0,1]$, from $\QLF$ at $\sigma = 0$ to $\Qstd$ at $\sigma = 1$, and along $t \in [0,1]$; we write $W_{ILM} := \partial_I\partial_L\partial_M W$ and $\Wb^{JMN} := \partial^J\partial^M\partial^N\Wb$. The uncut one-loop triangles on $\mathcal{O}_{\mathrm{Kon},I}{}^J$ are the gluon exchange $P_\sigma(V_\mu, V_\nu)$ together with the mixed exchange $P_\sigma(V_\mu, D)$ at $t = 0$, and the Yukawa triangle that joins the vertices $W_{ILM}\phi^I\psi_-{}^M\psi_+{}^L$ and $\frac{1}{2}\Wb^{JMN}\bar{\phi}_N\bar{\psi}_{\dot{a}M}\bar{\psi}^{\dot{a}}{}_J$ of~\eqref{eq:L-pot} through the lines
 \[
-\int_{\RR^4}\frac{\dd^4q}{(2\pi)^4}\,q^2\,\mathcal{D}_{\eps,L}(q)^3 = -\frac{1}{16\pi^2}\log(\eps\mu^2) + \mathcal{O}(1).
+\langle\phi\bar{\phi}\rangle_t = \hchg{(1-t)}\mathcal{D}_{\eps,L},\qquad
+\langle\psi_-(-q)\bar{\psi}_{\dot{a}}(q)\rangle_t = -\ii\hchg{(1-t)}q_{-\dot{a}}\mathcal{D}_{\eps,L}(q),\qquad
+\langle\bar{\psi}^{\dot{a}}(-q)\hat{\psi}_+(q)\rangle_t = -\ii q_+{}^{\dot{a}}\mathcal{D}_{\eps,L}(q).
 \]
-They give the minimal one-loop counterterms
+On a plane wave $\partial_{a\dot{a}}$ acts as $q_{a\dot{a}} = \ii(\sigma^\mu)_{a\dot{a}}q_\mu$, so in the conventions of Appendix~\ref{app:conventions}
+\begin{equation}\label{eq:q-plus-minus-contraction}
+\begin{gathered}
+q_{+\dot{a}}\,q_-{}^{\dot{a}} = +q^2 = -\,q_{-\dot{a}}\,q_+{}^{\dot{a}},\qquad
+(\sigma^\mu)_{a\dot{a}}(\sigma_\mu)_{b\dot{b}} = -2\,\varepsilon_{ab}\,\varepsilon_{\dot{a}\dot{b}},\\
+\int_{\RR^4}\frac{\dd^4q}{(2\pi)^4}\,q^2\,\mathcal{D}_{\eps,L}(q)^3 = -\frac{1}{16\pi^2}\log(\eps\mu^2) + \mathcal{O}(1),
+\end{gathered}
+\end{equation}
+the first identity being $-\nabla^2 = \partial_{+\dot{a}}\partial_-{}^{\dot{a}}$ on plane waves.\footnote{The contraction $q_{+\dot{a}}q_-{}^{\dot{a}}$ follows the orientation of the two lines: reversing the momentum on one of them flips the sign of its numerator and of the contraction together, so the product of the two lines is fixed.} The uncut graphs grow as $\log\frac{L}{\eps} = \log(L\mu^2) - \log(\eps\mu^2)$, and the counterterms remove the dependence on $\eps$. They are
 \begin{equation}\label{eq:konishi-O-ct}
 \begin{aligned}
-\mathcal{O}_{\mathrm{Kon},I,1,\mathrm{div}}^{\mathrm{CT},\sigma,t}{}^J(\eps) &= -\hchg{(1 - \sigma)}\frac{g^2\kappa^{AB}(t_A)^N{}_I(t_B)^J{}_L}{16\pi^2}\log(\eps\mu^2)\,\bar{\phi}_N\psi_+{}^L\\
+\mathcal{O}_{\mathrm{Kon},I,1,\mathrm{div}}^{\mathrm{CT},\sigma,t}{}^J(\eps) &= +\hchg{(1 - \sigma)}\frac{g^2\kappa^{AB}(t_A)^N{}_I(t_B)^J{}_L}{16\pi^2}\log(\eps\mu^2)\,\bar{\phi}_N\hat{\psi}_+{}^L\\
 &\quad - \frac{\hchg{(1 - t)^2}}{16\pi^2}\log(\eps\mu^2)\,W_{ILM}\Wb^{JMN}\,\bar{\phi}_N\psi_+{}^L,\\
 S_{\mathrm{int},1,\mathrm{div}}^{\mathrm{CT}}(\eps)\Big|_{F\bar{F}} &= -\frac{\hchg{(1 - t)^2}}{32\pi^2}\log(\eps\mu^2)\,W_{LMN}\Wb^{KMN}\!\int_{\RR^4}\dd^4x\,F^L\bar{F}_K,\\
 \big(s_0\mathcal{O}_{\mathrm{Kon},I}{}^J\big)_{1,\mathrm{div}}^{\mathrm{CT}}(\eps)\Big|_{W\Wb} &= -\frac{\ii\sqrt{2}\,\hchg{(1 - t)^2}}{16\pi^2}\log(\eps\mu^2)\Big(W_{ILM}\Wb^{JMN}\,\bar{\phi}_NF^L + \tfrac{1}{2}W_{LMN}\Wb^{JMN}\,\bar{\phi}_IF^L\Big).
@@ -69,7 +82,7 @@ At $\sigma = 1$, in $\Qstd$ and along $(t, t', t'') \in [0,1]^3$, the gauge dive
 &\qquad - \big(s_0\mathcal{O}_{\mathrm{Kon},I}{}^J\big)_{1,\mathrm{div}}^{\mathrm{CT}}\Big|_{W\Wb} = 0,
 \end{aligned}
 \]
-so the cut Konishi triangles computed below are finite one by one. The next lemma collects what the counterterms imply for the trace and for the family of diagonal currents.
+so the cut Konishi triangles computed below are finite one by one.\footnote{Here $\mathcal{O}^{\mathrm{CT}}$ is minus the $\eps$-singular part of the graphs of $\mathcal{O}_\eps[L]$, with weight $\ee^{-S/\hbar}$, vertices from $-S_{\mathrm{int}}/\hbar$ and the bare operator $\mathcal{O}^B_\eps = \mathcal{O} + \mathcal{O}^{\mathrm{CT}}(\eps)$ of~\eqref{eq:costello-source-eps}: graphs growing as $A\log\frac{L}{\eps}$ give $\mathcal{O}^{\mathrm{CT}} = +A\log(\eps\mu^2)$. The coefficients of~\eqref{eq:konishi-O-ct} and the cancellation above were also computed graph by graph from the component action, with the same values.} The next lemma collects what the counterterms imply for the trace and for the family of diagonal currents.
 
 \begin{lemma}[Counterterms of the Konishi operator]\label{lem:konishi-ct}
 In the covariant gauges $\QGF_{\mathrm{cov}}(\sigma)$ and in $\Qsplit$:
@@ -77,11 +90,11 @@ In the covariant gauges $\QGF_{\mathrm{cov}}(\sigma)$ and in $\Qsplit$:
   \item At $W = \Wb = 0$ the trace obeys $s_0\mathcal{O}_{\mathrm{Kon}} = 0$, so $(s_0\mathcal{O}_{\mathrm{Kon}})_1^{\mathrm{CT}}(\eps) \equiv 0$, and
   \[
   \begin{gathered}
-  \mathcal{O}_{\mathrm{Kon},1,\mathrm{div}}^{\mathrm{CT},\sigma}(\eps)\Big|_{W=\Wb=0} = -\hchg{(1 - \sigma)}\frac{g^2 C_2(\cR)}{16\pi^2}\log(\eps\mu^2)\,\mathcal{O}_{\mathrm{Kon}},\\
+  \mathcal{O}_{\mathrm{Kon},1,\mathrm{div}}^{\mathrm{CT},\sigma}(\eps)\Big|_{W=\Wb=0} = +\hchg{(1 - \sigma)}\frac{g^2 C_2(\cR)}{16\pi^2}\log(\eps\mu^2)\,\mathcal{O}_{\mathrm{Kon}},\\
   \mathcal{O}_{\mathrm{Kon},1,\mathrm{div}}^{\mathrm{CT},\mathrm{std}}\Big|_{W=\Wb=0} = \mathcal{O}_{\mathrm{Kon},1,\mathrm{div}}^{\mathrm{CT},\mathrm{split}}\Big|_{W=\Wb=0} = 0,
   \end{gathered}
   \]
-  with zero logarithmic mixing into the bilinear $\tr_\cR(V_{+\dot{a}}\bar{\lambda}^{\dot{a}})$ of equal canonical dimension $\frac{5}{2}$. For $\sigma < 1$, including Lorenz--Feynman gauge, this counterterm is a multiple of the $s_0$-closed operator $\mathcal{O}_{\mathrm{Kon}}$ and the bulk counterterm at $W = \Wb = 0$ has vanishing bracket with the letters, so it drops out of~\eqref{eq:s1-master-workflow}. For open $(I, J)$, $s_0\mathcal{O}_{\mathrm{Kon},I}{}^J \neq 0$, so for $\sigma < 1$ the variation of the operator counterterm no longer drops out by itself; it is locked to the counterterm of $s_0\mathcal{O}_{\mathrm{Kon},I}{}^J$ by~\eqref{eq:three-ct-div-lock}.
+  with zero logarithmic mixing into the bilinear $\tr_\cR(V_{+\dot{a}}\bar{\lambda}^{\dot{a}})$ of equal canonical dimension $\frac{5}{2}$; for open indices the first line of~\eqref{eq:konishi-O-ct} is the colour-open form, whose exchange tensor $\kappa^{AB}(t_A)^N{}_I(t_B)^J{}_L$ becomes $C_2(\cR)\,\delta^N{}_L$ on the trace. For $\sigma < 1$, including Lorenz--Feynman gauge, this counterterm is a multiple of the $s_0$-closed operator $\mathcal{O}_{\mathrm{Kon}}$ and the bulk counterterm at $W = \Wb = 0$ has vanishing bracket with the letters, so it drops out of~\eqref{eq:s1-master-workflow}. For open $(I, J)$, $s_0\mathcal{O}_{\mathrm{Kon},I}{}^J \neq 0$, so for $\sigma < 1$ the variation of the operator counterterm no longer drops out by itself; it is locked to the counterterm of $s_0\mathcal{O}_{\mathrm{Kon},I}{}^J$ by~\eqref{eq:three-ct-div-lock}. The parameter $\sigma$ enters the one-loop graphs of $\mathcal{O}_{\mathrm{Kon},I}{}^J$ through the uncut exchange triangles alone: no cut graph and no pole $1/\eps$ depends on $\sigma$, and the cut bilinear of the covariant gauge equals the standard one, $\Theta_{\mathrm{cov},\sigma,I}{}^J = \Theta_{\mathrm{std},I}{}^J$ (Proposition~\ref{prop:gf-open-konishi}).
   \item With $W, \Wb \neq 0$ all three terms of~\eqref{eq:three-ct-div-lock} are nonzero. For $I = J$ (no sum) the operator counterterm~\eqref{eq:konishi-O-ct} produces the bilinears $\bar{\phi}_N\psi_+{}^L$ with the coefficients $W_{ILM}\Wb^{IMN}$. When these are diagonal in $(N, L)$ for every $I$, the operator counterterm and the logarithms of the $\bar{F}F$ and $\bar{\psi}\psi$ terms of the bulk counterterm mix the Konishi family $J_I := \bar{\phi}_I\hat{\psi}_+{}^I$ (no sum over $I$) with the one-loop anomalous-dimension matrix, in units of $\frac{1}{16\pi^2}$ and with $(\Wb W)^I{}_J := \Wb^{IKL}W_{JKL}$,
   \begin{equation}\label{eq:konishi-family-gamma}
   \begin{gathered}
@@ -90,20 +103,24 @@ In the covariant gauges $\QGF_{\mathrm{cov}}(\sigma)$ and in $\Qsplit$:
   \gamma\big(\mathcal{O}_{\mathrm{Kon}}\big) = 3\sum_{\substack{I\\\mathrm{flavours}}}(\Wb W)^I{}_I\,J_I = 6\sum_{\substack{I\\\mathrm{flavours}}}\gamma_I\,J_I,
   \end{gathered}
   \end{equation}
-  where $\gamma_I$ is the Yukawa part of the anomalous dimension of the chiral field $\phi^I$. The Yukawa logarithm of $\mathcal{O}_{\mathrm{Kon}}$ is therefore a multiple of $\mathcal{O}_{\mathrm{Kon}}$ exactly when $(\Wb W)^I{}_I$ is the same for every $I$, as for one adjoint multiplet with $\Wb = \frac{\bar{y}}{3}\tr(\bar{\phi}^3)$ and for $\mathcal{N}=4$ super Yang--Mills theory viewed as an $\mathcal{N}=1$ theory, where it gives $\gamma_{\mathcal{K}} = \frac{3g^2N}{4\pi^2}$~\cite{EJSS,BKRS2000,Beisert2004}; the gauge part of order $g^2$ vanishes for the whole family, in agreement with~\cite{AGJ}. The variation $s_0\mathcal{O}_{\mathrm{Kon}} = -\ii\sqrt{2}\,\bar{\phi}_I\partial^I\Wb(\bar{\phi})$ has its own counterterm~\eqref{eq:konishi-O-ct}, which mixes into the equation of motion of $F$, and~\eqref{eq:three-ct-div-lock} holds with the three terms computed independently.
+  where $\gamma_I$ is the Yukawa part of the anomalous dimension of the chiral field $\phi^I$. These Yukawa logarithms are the same in every gauge $\QGF_{\mathrm{cov}}(\sigma)$, since no graph that depends on $\sigma$ contains a Yukawa vertex, and they are a statement separate from the gauge logarithm of~(1). The Yukawa logarithm of $\mathcal{O}_{\mathrm{Kon}}$ is therefore a multiple of $\mathcal{O}_{\mathrm{Kon}}$ exactly when $(\Wb W)^I{}_I$ is the same for every $I$, as for one adjoint multiplet with $\Wb = \frac{\bar{y}}{3}\tr(\bar{\phi}^3)$ and for $\mathcal{N}=4$ super Yang--Mills theory viewed as an $\mathcal{N}=1$ theory, where it gives $\gamma_{\mathcal{K}} = \frac{3g^2N}{4\pi^2}$~\cite{EJSS,BKRS2000,Beisert2004}; the gauge part of order $g^2$ vanishes for the whole family, in agreement with~\cite{AGJ}. The variation $s_0\mathcal{O}_{\mathrm{Kon}} = -\ii\sqrt{2}\,\bar{\phi}_I\partial^I\Wb(\bar{\phi})$ has its own counterterm~\eqref{eq:konishi-O-ct}, which mixes into the equation of motion of $F$, and~\eqref{eq:three-ct-div-lock} holds with the three terms computed independently.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-\emph{(1).} At $W = \Wb = 0$, $s_0\bar{\phi}_I = +\ii g\ghc^A\bar{\phi}_J(t_A)^J{}_I$ and $s_0\hat{\psi}_+{}^I = -\ii g\ghc^A(t_A)^I{}_J\hat{\psi}_+{}^J$ by~\eqref{eq:bv-completed-q-action}, so the colour rotations cancel in the trace. In the gauge $\QGF_{\mathrm{cov}}(\sigma)$, the bridgeless gluon-exchange triangle on $\bar{\phi}_I\psi_+{}^J$, with $P_\sigma(V_\mu, V_\nu) = \kappa^{AB}\delta_{\mu\nu}\mathcal{D}_{\eps,L}(q)$, carries the colour factor $\kappa^{AB}(t_A)^N{}_I(t_B)^J{}_L$, which is $C_2(\cR)\delta^N{}_L$ on the trace, and has the ultraviolet integrand $-g^2\kappa^{AB}(t_A)^N{}_I(t_B)^J{}_L\,\delta_+{}^c q^2\mathcal{D}_{\eps,L}(q)^3$ after the Clifford relation of Appendix~\ref{app:conventions}. The gauge-fixing fermion mixes $V$ with the auxiliary field $D$, $P_\sigma(V_\mu, D) = -\hchg{\sigma}\kappa^{AB}q_\mu\mathcal{D}_{\eps,L}(q)$ (Figure~\ref{fig:sec3-qstd-rules}(b)), and the exchange that connects $+gD\bar{\phi}t\phi$ to $-g\bar{\psi}\bar{\sigma}^\mu V_\mu t\psi_+$ through it contributes $+g^2\hchg{\sigma}\kappa^{AB}(t_A)^N{}_I(t_B)^J{}_L\,\delta_+{}^c q^2\mathcal{D}_{\eps,L}(q)^3$. On the trace the sum is logarithmic,
+\emph{(1).} At $W = \Wb = 0$, $s_0\bar{\phi}_I = +\ii g\ghc^A\bar{\phi}_J(t_A)^J{}_I$ and $s_0\hat{\psi}_+{}^I = -\ii g\ghc^A(t_A)^I{}_J\hat{\psi}_+{}^J$ by~\eqref{eq:bv-completed-q-action}, so the colour rotations cancel in the trace. In the gauge $\QGF_{\mathrm{cov}}(\sigma)$, the bridgeless gluon-exchange triangle on $\bar{\phi}_I\hat{\psi}_+{}^J$, with $P_\sigma(V_\mu, V_\nu) = \kappa^{AB}\delta_{\mu\nu}\mathcal{D}_{\eps,L}(q)$, carries the colour factor $\kappa^{AB}(t_A)^N{}_I(t_B)^J{}_L$, which is $C_2(\cR)\delta^N{}_L$ on the trace. Its ultraviolet integrand follows from the terms $+\ii g\bar{\phi}V^\mu t\partial_\mu\phi$ and $-g\bar{\psi}\bar{\sigma}^\nu V_\nu t\psi$ of~\eqref{eq:L-mat}, which enter $-S_{\mathrm{int}}$ with one minus sign each, the scalar line $\langle\phi\bar{\phi}\rangle = \mathcal{D}_{\eps,L}$ and the fermion line $-(\sigma\cdot q)\mathcal{D}_{\eps,L}$: the scalar vertex and the derivative on the scalar line give $\ii g\cdot\ii q_\mu$, the fermion vertex gives $-g\bar{\sigma}^\nu$, and the angular average $q_\mu q_\rho\,\sigma^\rho\bar{\sigma}^\mu \mapsto \frac{1}{4}q^2\,\sigma^\mu\bar{\sigma}_\mu = -q^2$ of the Clifford relation of Appendix~\ref{app:conventions} leaves
+\[
++g^2\kappa^{AB}(t_A)^N{}_I(t_B)^J{}_L\,\delta_+{}^c\,q^2\mathcal{D}_{\eps,L}(q)^3 .
+\]
+The gauge-fixing fermion mixes $V$ with the auxiliary field $D$, $P_\sigma(V_\mu, D) = -\hchg{\sigma}\kappa^{AB}q_\mu\mathcal{D}_{\eps,L}(q)$ (Figure~\ref{fig:sec3-qstd-rules}(b)), and the exchange that connects $+gD\bar{\phi}t\phi$ to $-g\bar{\psi}\bar{\sigma}^\mu V_\mu t\psi_+$ through it contributes $-\hchg{\sigma}$ times the same integrand. Both exchanges end on the full letter $\hat{\psi}_+{}^L$, whose two components $\psi_+{}^L$ and $-\ii\sqrt{2}\,\bar{F}^{\ddagger L}$ enter with the same coefficient. On the trace the sum is logarithmic,
 \[
 \begin{aligned}
--\hchg{(1 - \sigma)}g^2 C_2(\cR)\int_{\RR^4}\frac{\dd^4q}{(2\pi)^4}\,q^2\,\mathcal{D}_{\eps,L}(q)^3
-&= -\hchg{(1 - \sigma)}\frac{g^2 C_2(\cR)}{16\pi^2}\log\frac{L}{\eps} + \mathcal{O}(1)\\
-&= +\hchg{(1 - \sigma)}\frac{g^2 C_2(\cR)}{16\pi^2}\Big(\log(\eps\mu^2) - \log(L\mu^2)\Big) + \mathcal{O}(1),
++\hchg{(1 - \sigma)}g^2 C_2(\cR)\int_{\RR^4}\frac{\dd^4q}{(2\pi)^4}\,q^2\,\mathcal{D}_{\eps,L}(q)^3
+&= +\hchg{(1 - \sigma)}\frac{g^2 C_2(\cR)}{16\pi^2}\log\frac{L}{\eps} + \mathcal{O}(1)\\
+&= -\hchg{(1 - \sigma)}\frac{g^2 C_2(\cR)}{16\pi^2}\Big(\log(\eps\mu^2) - \log(L\mu^2)\Big) + \mathcal{O}(1),
 \end{aligned}
 \]
-and the counterterm~\eqref{eq:konishi-O-ct} cancels its dependence on $\eps$. At $\sigma = 1$ the gluon and $D$ exchanges cancel in the integrand, together with the triangles on $-\ii\sqrt{2}\,\bar{\phi}_I\bar{F}^{\ddagger I}$, so $\mathcal{O}_{\mathrm{Kon}}$ acquires no logarithm in $\Qstd$, in agreement with the absence of a one-loop anomalous dimension for the Konishi current when the superpotential vanishes.
+and the counterterm~\eqref{eq:konishi-O-ct}, $+\hchg{(1-\sigma)}\frac{g^2C_2(\cR)}{16\pi^2}\log(\eps\mu^2)\,\mathcal{O}_{\mathrm{Kon}}$, cancels its dependence on $\eps$. At $\sigma = 1$ the gluon and $D$ exchanges cancel in the integrand, together with the triangles on $-\ii\sqrt{2}\,\bar{\phi}_I\bar{F}^{\ddagger I}$, so $\mathcal{O}_{\mathrm{Kon}}$ acquires no logarithm in $\Qstd$, in agreement with the absence of a one-loop anomalous dimension for the Konishi current when the superpotential vanishes.
 
 In the channel $\mathcal{O}_{\mathrm{Kon}} \to V_\mu{}^A\bar{\lambda}^{\dot{c}B}$ at zero external momenta, the scalar--gluon triangle contributes the numerator $+2q_\mu(\sigma\cdot q)_{+\dot{c}}$ and the fermion--gluon triangle $-q^2(\sigma_\mu)_{+\dot{c}} + 2q_\mu(\sigma\cdot q)_{+\dot{c}}$, both multiplying $\mathcal{D}_{\eps,L}(q)^3$ and the same trace $\tr_\cR(t_At_B)$. The angular average $\langle q_\mu q_\nu\rangle_{S^3} = \frac{1}{4}\delta_{\mu\nu}q^2$ annihilates their sum at every $|q|$,
 \[
@@ -126,7 +143,13 @@ Now couple $J\,\mathcal{O}_{\mathrm{Kon},I}{}^J$, with a source $J$ of parity $|
 \bar{\phi}_I \xrightarrow{\;k_1 = q\;} I_1(p_1) \xrightarrow{\;k_2 = q - p_1\;} I_2(p_2) \xrightarrow{\;k_3 = q - p_1 - p_2\;} \hat{\psi}_+{}^J,\qquad
 \partial_{+\dot{a}} \mapsto k_{+\dot{a}} = \ii(\sigma^\mu)_{+\dot{a}}k_\mu,
 \]
-with incoming external momentum $p_1$, and gauge index $C$ or chiral auxiliary $F^L$, at $I_1$, and incoming external momentum $p_2$, and gauge index $E$ or scalar $\bar{\phi}_N$, at $I_2$; we abbreviate $\mathcal{D} := \mathcal{D}_{\eps,L}(k)$ on a line of momentum $k$. Two selection rules reduce the graphs with two output letters to triangles. A bubble that closes both legs of $\mathcal{O}_{\mathrm{Kon},I}{}^J$ on one cubic vertex has a single output letter, with colour factor $(t_A)^J{}_I$: on the trace it vanishes by $\tr_\cR(t_A) = 0$, and for open indices it is the one-letter logarithm $A_1$ of Lemma~\ref{lem:composite-ct-trio}(3), whose bridge to a second vertex is a classical tree branch removed by $[\cdots]_{\hbar,\mathrm{irr}}$. A bubble through the quartic vertex $S^{(4)}$ (Proposition~\ref{prop:quartic-vertex-check}) would need $S^{(4)}$ at one end of the cut; but the cut pairs a letter of $\mathcal{O}_{\mathrm{Kon},I}{}^J$ or of a cubic vertex with its conjugate, and $S^{(4)}$ contains no antifield and none of $\bar{\phi}^{\ddagger I}, \psi^{\ddagger +}{}_I, \bar{F}_I$. An enumeration of the cubic vertices of~\eqref{eq:L-vec}--\eqref{eq:L-bv-xi} shows that no other two-vertex bubble and no triangle with an internal gluon or quartic scalar line has a cut for open $(I, J)$ and general $(W, \Wb)$; since $\Qmid = \Qsplit$ on chiral matter, all amplitudes are constant along $t' \in [0,1]$.
+with incoming external momentum $p_1$, and gauge index $C$ or chiral auxiliary $F^L$, at $I_1$, and incoming external momentum $p_2$, and gauge index $E$ or scalar $\bar{\phi}_N$, at $I_2$; we abbreviate $\mathcal{D} := \mathcal{D}_{\eps,L}(k)$ on a line of momentum $k$.
+
+Two selection rules reduce the graphs with two output letters to triangles. A bubble that closes both legs of $\mathcal{O}_{\mathrm{Kon},I}{}^J$ on one cubic vertex has a single output letter, with colour factor $(t_A)^J{}_I$. Its cut placements contribute nothing to $s_1$, by the twisted degree $\mathrm{tdeg} = \mathrm{gh} - R$ of Chapter~\ref{sec:twist-map}. The variation $s_1$ raises the twisted degree by one, so its output on the Konishi bilinear carries
+\[
+\mathrm{tdeg}\big(s_1\mathcal{O}_{\mathrm{Kon},I}{}^J\big) = \mathrm{tdeg}(\bar{\phi}_I) + \mathrm{tdeg}(\hat{\psi}_+{}^J) + 1 = 2,
+\]
+while every adjoint field and antifield has twisted degree at most one. The argument holds for every compact reductive $\fg$, whether or not the trace $\tr_\cR(t_A)$ vanishes. Its uncut part is the one-letter logarithm $A_1$ of Lemma~\ref{lem:composite-ct-trio}(3), whose bridge to a second vertex is a classical tree branch removed by $[\cdots]_{\hbar,\mathrm{irr}}$. A bubble through the quartic vertex $S^{(4)}$ (Proposition~\ref{prop:quartic-vertex-check}) would need $S^{(4)}$ at one end of the cut. The cut pairs a letter of the operator or of a cubic vertex with its conjugate, and $S^{(4)}$ contains no antifield and none of the conjugate letters $\bar{\phi}^{\ddagger I}, \psi^{\ddagger +}{}_I, \bar{F}_I$. An enumeration of the cubic vertices of~\eqref{eq:L-vec}--\eqref{eq:L-bv-xi} shows that no other two-vertex bubble and no triangle with an internal gluon or quartic scalar line has a cut for open $(I, J)$ and general $(W, \Wb)$; since $\Qmid = \Qsplit$ on chiral matter, all amplitudes are constant along $t' \in [0,1]$.
 
 We name each triangle by its gauge, by the BV origin of its cut, $\mathcal{O}$ for the bracket $+\{S_{\mathrm{int}}, \mathcal{O}\}_{\check{K}_\eps}$ and $\mathrm{QME}$ for the master-equation defect $-\frac{1}{2}\{S_{\mathrm{int}}, S_{\mathrm{int}}\}_{\check{K}_\eps}$, and by the letter that the cut line carries. In the standard gauge ($t = t' = 0$) one vertex is a BRST vertex of~\eqref{eq:L-bv-xi} emitting a ghost, the other is the Yukawa vertex emitting $\bar{\lambda}$, and the cut sits on the $\bar{\phi}$ leg, on a $\phi$ or $\bar{\psi}$ line between the vertices, or on the $\psi_+$ leg; since $\Qstd$ vanishes on all matter antifields (Proposition~\ref{prop:gauge}), the letter $-\ii\sqrt{2}\,\bar{\phi}_I\bar{F}^{\ddagger I}$ enters through a cut on $\bar{F}^\ddagger\bar{F}$ alone, at the vertex of $\Wb$, which gives a fifth triangle of order $W\Wb$:
 \[
@@ -134,6 +157,9 @@ We name each triangle by its gauge, by the BV origin of its cut, $\mathcal{O}$ f
 \qquad
 \underbrace{\Gamma^{\mathrm{std}}_{\mathrm{QME},\phi},\;\; \Gamma^{\mathrm{std}}_{\mathrm{QME},\bar{\psi}}}_{\text{cut from }\{S_{\mathrm{int}},S_{\mathrm{int}}\}_{\check{K}_\eps}}.
 \]
+
+Counted with the components $\psi_+{}^J$ and $-\ii\sqrt{2}\,\bar{F}^{\ddagger J}$ of $\hat{\psi}_+{}^J$ kept apart, the contractions along $t$ are $15 = 8 + 1 + 6$: Yukawa--BRST, $W\Wb$ and BRST--BRST contractions.\footnote{Of the $15$ contractions, $5$ survive in $\Qstd$, namely the five triangles above. The $4$ Yukawa--BRST contractions with an $\bar{F}^\ddagger$ leg exist for $0 < t < 1$ and carry the factor $\hchg{t(1-t)}$, and the $6$ BRST--BRST contractions recombine into the four split graphs below.}
+
 In the split gauge ($t = t' = 1$, $t'' = 0$), $P^{\mathrm{split}}_{\phi\bullet} = 0$ removes the Yukawa vertex and the vertices of $W$, the output becomes two ghosts from two BRST vertices, and the chiral lines are the Dolbeault (holomorphic) propagators of Lemma~\ref{lem:gauges}. The four triangles are $\Gamma^{\mathrm{split}}_{\mathcal{O},\psi_+}$ and $\Gamma^{\mathrm{split}}_{\mathcal{O},\bar{F}^\ddagger}$, with the cut on the two letters of $\hat{\psi}_+$, $\Gamma^{\mathrm{split}}_{\mathrm{QME},\bar{\psi}}$, and $\Gamma^{\mathrm{split}}_{\mathcal{O},\bar{\phi}}$. Figure~\ref{fig:konishi-combined} draws all of them with the split-gauge bilinear
 \begin{equation}\label{eq:Theta-defs}
 \Theta_{\mathrm{split},I}{}^J := -J\,\frac{\ii\sqrt{2}\,g^2}{64\pi^2}\,(t_C)^K{}_I(t_E)^J{}_K\,\big(\partial_{+\dot{a}}\ghc^C\big)\big(\partial_+{}^{\dot{a}}\ghc^E\big),
@@ -391,20 +417,20 @@ Couple $J\,\mathcal{O}_{\mathrm{Kon},I}{}^J$ to the action of Definition~\ref{de
   \mathcal{A}(\Gamma^{\mathrm{std}}_{\mathrm{QME},\phi}) &= +\mathcal{C}_{I,CE}{}^J\Big[\big(\tfrac{1}{12} + \tfrac{1}{2}\log\tfrac{3}{2}\big)(\partial_{+\dot{a}}\ghc^C)\bar{\lambda}^{\dot{a}E} + \big(\!-\tfrac{1}{12} + \tfrac{1}{2}\log\tfrac{3}{2}\big)\ghc^C(\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}E})\Big],\label{eq:amp-S2}\\
   \mathcal{A}(\Gamma^{\mathrm{std}}_{\mathrm{QME},\bar{\psi}}) &= +\mathcal{C}_{I,CE}{}^J\Big[\big(\tfrac{1}{12} + \tfrac{1}{2}\log\tfrac{3}{2}\big)(\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}C})\ghc^E + \big(\!-\tfrac{1}{12} + \tfrac{1}{2}\log\tfrac{3}{2}\big)\bar{\lambda}^{\dot{a}C}(\partial_{+\dot{a}}\ghc^E)\Big],\label{eq:amp-S3}\\
   \mathcal{A}(\Gamma^{\mathrm{std}}_{\mathcal{O},\psi_+}) &= -\mathcal{C}_{I,CE}{}^J\Big[\big(\tfrac{1}{12} + \tfrac{1}{2}\log\tfrac{3}{2}\big)(\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}C})\ghc^E + \tfrac{1}{6}\bar{\lambda}^{\dot{a}C}(\partial_{+\dot{a}}\ghc^E)\Big],\label{eq:amp-S4}\\
-  \mathcal{A}(\Gamma^{\mathrm{std}}_{\mathcal{O},W\Wb}) &= +J\,\frac{\ii\sqrt{2}}{16\pi^2}\big(\!\log\tfrac{3}{2}\big)\,W_{ILM}\Wb^{JMN}\,F^L\bar{\phi}_N,\label{eq:amp-S5-WWb}
+  \mathcal{A}(\Gamma^{\mathrm{std}}_{\mathcal{O},W\Wb}) &= -J\,\frac{\ii\sqrt{2}}{16\pi^2}\big(\!\log\tfrac{3}{2}\big)\,W_{ILM}\Wb^{JMN}\,F^L\bar{\phi}_N,\label{eq:amp-S5-WWb}
   \end{align}
   and their sum is the raw standard-gauge bilinear
   \[
-  \Theta_{\mathrm{std},I}{}^J = \mathcal{C}_{I,CE}{}^J\Big[\big(\tfrac{1}{4} + \tfrac{1}{2}\log\tfrac{3}{2}\big)(\partial_{+\dot{a}}\ghc^C)\bar{\lambda}^{\dot{a}E} - \big(\tfrac{1}{4} - \tfrac{1}{2}\log\tfrac{3}{2}\big)\bar{\lambda}^{\dot{a}C}(\partial_{+\dot{a}}\ghc^E)\Big] + J\,\frac{\ii\sqrt{2}}{16\pi^2}\big(\!\log\tfrac{3}{2}\big)W_{ILM}\Wb^{JMN}F^L\bar{\phi}_N .
+  \Theta_{\mathrm{std},I}{}^J = \mathcal{C}_{I,CE}{}^J\Big[\big(\tfrac{1}{4} + \tfrac{1}{2}\log\tfrac{3}{2}\big)(\partial_{+\dot{a}}\ghc^C)\bar{\lambda}^{\dot{a}E} - \big(\tfrac{1}{4} - \tfrac{1}{2}\log\tfrac{3}{2}\big)\bar{\lambda}^{\dot{a}C}(\partial_{+\dot{a}}\ghc^E)\Big] - J\,\frac{\ii\sqrt{2}}{16\pi^2}\big(\!\log\tfrac{3}{2}\big)W_{ILM}\Wb^{JMN}F^L\bar{\phi}_N .
   \]
-  The constant $\log\frac{3}{2}$ survives in it through $[t_E, t_C]^J{}_I$ and through $W_{ILM}\Wb^{JMN}$, but it is exact: with the local primitive
-  \[
+  The constant $\log\frac{3}{2}$ survives in it through $[t_E, t_C]^J{}_I$ and through $W_{ILM}\Wb^{JMN}$, but it is exact: with the local primitive $\mathcal{H}_{\mathrm{Kon},I}{}^J(t) := J\,h_I{}^J(t)$,
+  \begin{equation}\label{eq:H-Kon}
   \begin{aligned}
-  \mathcal{H}_{\mathrm{Kon},I}{}^J(t) &:= \frac{\ii\sqrt{2}\,g^2}{64\pi^2}\,\hchg{(1 - t)}\,(t_C)^K{}_I(t_E)^J{}_K\Big[\big(\tfrac{1}{2} + \log\tfrac{3}{2}\big)(\partial_{+\dot{a}}\ghc^C)V_+{}^{\dot{a}E} - \big(\tfrac{1}{2} - \log\tfrac{3}{2}\big)V_{+\dot{a}}{}^C(\partial_+{}^{\dot{a}}\ghc^E)\Big]\\
+  h_I{}^J(t) &= -\frac{\ii\sqrt{2}\,g^2}{64\pi^2}\,\hchg{(1 - t)}\,(t_C)^K{}_I(t_E)^J{}_K\Big[\big(\tfrac{1}{2} + \log\tfrac{3}{2}\big)(\partial_{+\dot{a}}\ghc^C)V_+{}^{\dot{a}E} - \big(\tfrac{1}{2} - \log\tfrac{3}{2}\big)V_{+\dot{a}}{}^C(\partial_+{}^{\dot{a}}\ghc^E)\Big]\\
   &\quad + \frac{\ii\sqrt{2}}{16\pi^2}\,\hchg{(1 - t)^2}\big(\!\log\tfrac{3}{2}\big)\,W_{ILM}\Wb^{JMN}\,\PacZ(F^L)\,\bar{\phi}_N,
   \end{aligned}
-  \]
-  one has $\Theta_{\mathrm{std},I}{}^J = \Theta_{\mathrm{split},I}{}^J + J\,(\QBV + \dsusy)\mathcal{H}_{\mathrm{Kon},I}{}^J(0)$ identically. The projection~\eqref{eq:pi-explicit} gives $\pi(\Theta_{\mathrm{std},I}{}^J) = \Theta_{\mathrm{split},I}{}^J$, and on the trace the logarithms cancel, $\Theta_{\mathrm{std},I}{}^I = +J\,\frac{\ii\sqrt{2}\,g^2}{32\pi^2}\tr_\cR\big((\partial_{+\dot{a}}\ghc)\bar{\lambda}^{\dot{a}}\big)$.
+  \end{equation}
+  one has $\Theta_{\mathrm{std},I}{}^J = \Theta_{\mathrm{split},I}{}^J + (\QBV + \dsusy)\mathcal{H}_{\mathrm{Kon},I}{}^J(0)$ identically; free of the source, $s_1^{\mathrm{std}}(\bar{\phi}_I\hat{\psi}_+{}^J) - s_1^{\mathrm{split}}(\bar{\phi}_I\hat{\psi}_+{}^J) = (\QBV + \dsusy)\,h_I{}^J(0)$.\footnote{The source is odd, $|J| = 1$, so $(\QBV + \dsusy)(J\,h) = -J\,(\QBV + \dsusy)h$; together with $\Theta = -J\,s_1$ this fixes the overall sign of $h_I{}^J$.} The projection~\eqref{eq:pi-explicit} gives $\pi(\Theta_{\mathrm{std},I}{}^J) = \Theta_{\mathrm{split},I}{}^J$, and on the trace at $W = \Wb = 0$ the logarithms cancel, $\Theta_{\mathrm{std},I}{}^I = +J\,\frac{\ii\sqrt{2}\,g^2}{32\pi^2}\tr_\cR\big((\partial_{+\dot{a}}\ghc)\bar{\lambda}^{\dot{a}}\big)$.
   \item \emph{Split gauge and the contraction onto $(\Ehol, \dbar^*)$.} In $\Qsplit$, $P^{\mathrm{split}}_{\phi\bar{\phi}} = 0$ removes every graph of tier~(a), $\Gamma^{\mathrm{std}}_{\mathcal{O},W\Wb}$ included, and
   \begin{equation}\label{eq:amp-split-four}
   \begin{aligned}
@@ -416,7 +442,10 @@ Couple $J\,\mathcal{O}_{\mathrm{Kon},I}{}^J$ to the action of Definition~\ref{de
   \end{equation}
   whose sum is $\Theta_{\mathrm{split},I}{}^J = -J\,s_1^{\mathrm{split}}(\mathcal{O}_{\mathrm{Kon},I}{}^J)$, that is $s_1^{\mathrm{split}}(\bar{\phi}_I\hat{\psi}_+{}^J) = +\frac{\ii\sqrt{2}\,g^2}{64\pi^2}(t_C)^K{}_I(t_E)^J{}_K(\partial_{+\dot{a}}\ghc^C)(\partial_+{}^{\dot{a}}\ghc^E)$. Along the whole path the total amplitude is
   \begin{equation}\label{eq:Theta-t-affine}
-  \Theta_{t,I}{}^J = \Theta_{\mathrm{split},I}{}^J + J\,(\QBV + \dsusy)\,\mathcal{H}_{\mathrm{Kon},I}{}^J(t)\qquad(t \in [0,1]),
+  \begin{gathered}
+  \Theta_{t,I}{}^J = \Theta_{\mathrm{split},I}{}^J + (\QBV + \dsusy)\,\mathcal{H}_{\mathrm{Kon},I}{}^J(t),\\
+  s_1^{t}(\bar{\phi}_I\hat{\psi}_+{}^J) - s_1^{\mathrm{split}}(\bar{\phi}_I\hat{\psi}_+{}^J) = (\QBV + \dsusy)\,h_I{}^J(t)\qquad(t \in [0,1]),
+  \end{gathered}
   \end{equation}
   constant in $t' \in [0,1]$, and along $t'' \in [0,1]$ the split graphs contract as
   \begin{equation}\label{eq:amp-Atp}
@@ -457,14 +486,14 @@ The Gaussian integrals $\int\frac{\dd^4q'}{(2\pi)^4}\ee^{-\tau_{\mathrm{tot}}(q'
 \[
 P_t(\hat{\psi}_+{}^J, \bar{\psi}_{\dot{a}M})(k) = \Big[-\ii\big(1 - \tfrac{2}{3}\hchg{t}\big) - \ii\sqrt{2}\cdot\tfrac{\sqrt{2}}{3}\hchg{t}\Big]\delta^J{}_Mk_{+\dot{a}}\mathcal{D}_{\eps,L}(k) = -\ii\,\delta^J{}_Mk_{+\dot{a}}\mathcal{D}_{\eps,L}(k),
 \]
-is independent of $t$. The vertex factors, which are the terms of $-S_{\mathrm{int}}$, are the BRST vertex $I_1(\ghc^C)$, namely $-\ii g\ghc^C\bar{\phi}_K(t_C)^K{}_I\bar{\phi}^{\ddagger I}$ in $\Gamma^{\mathrm{std}}_{\mathcal{O},\bar{\phi}}$ and $+\ii g\ghc^C(t_C)^K{}_I\phi^I\phi^\ddagger_K$ in $\Gamma^{\mathrm{std}}_{\mathrm{QME},\phi}$, with the Yukawa vertex $I_2(\bar{\lambda}^{\dot{a}E})$, namely $+\ii\sqrt{2}\,g\bar{\psi}_{\dot{a}J}(t_E)^J{}_K\bar{\lambda}^{\dot{a}E}\phi^K$; or the Yukawa vertex $I_1(\bar{\lambda}^{\dot{a}C})$ with the BRST vertex $I_2(\ghc^E)$, namely $-\ii g\ghc^E\bar{\psi}_{\dot{b}J}(t_E)^J{}_K\bar{\psi}^{\ddagger\dot{b}K}$ in $\Gamma^{\mathrm{std}}_{\mathrm{QME},\bar{\psi}}$ and $+\ii g\ghc^E(t_E)^J{}_K\psi_+{}^K\psi^{\ddagger +}{}_J$ in $\Gamma^{\mathrm{std}}_{\mathcal{O},\psi_+}$, which for $0 < t < 1$ is accompanied by $+\ii g\ghc^E\bar{F}_K(t_E)^K{}_J\bar{F}^{\ddagger J}$ on the letter $-\ii\sqrt{2}\,\bar{F}^{\ddagger J}$; or $+\frac{1}{2}W_{ILM}F^L\phi^I\phi^M$ at $I_1$ with $-\frac{1}{2}\Wb^{JMN}\bar{F}_J\bar{\phi}_M\bar{\phi}_N$ at $I_2$ in $\Gamma^{\mathrm{std}}_{\mathcal{O},W\Wb}$. With $\widehat{\mathcal{C}}_{I,CE}{}^J := +J\,\ii\sqrt{2}\,g^2(t_C)^K{}_I(t_E)^J{}_K$ and the Grassmann letters ordered as written, they give at finite $(\eps, L)$
+is independent of $t$. The vertex factors, which are the terms of $-S_{\mathrm{int}}$, are the BRST vertex $I_1(\ghc^C)$, namely $-\ii g\ghc^C\bar{\phi}_K(t_C)^K{}_I\bar{\phi}^{\ddagger I}$ in $\Gamma^{\mathrm{std}}_{\mathcal{O},\bar{\phi}}$ and $+\ii g\ghc^C(t_C)^K{}_I\phi^I\phi^\ddagger_K$ in $\Gamma^{\mathrm{std}}_{\mathrm{QME},\phi}$, with the Yukawa vertex $I_2(\bar{\lambda}^{\dot{a}E})$, namely $+\ii\sqrt{2}\,g\bar{\psi}_{\dot{a}J}(t_E)^J{}_K\bar{\lambda}^{\dot{a}E}\phi^K$; or the Yukawa vertex $I_1(\bar{\lambda}^{\dot{a}C})$ with the BRST vertex $I_2(\ghc^E)$, namely $-\ii g\ghc^E\bar{\psi}_{\dot{b}J}(t_E)^J{}_K\bar{\psi}^{\ddagger\dot{b}K}$ in $\Gamma^{\mathrm{std}}_{\mathrm{QME},\bar{\psi}}$ and $+\ii g\ghc^E(t_E)^J{}_K\psi_+{}^K\psi^{\ddagger +}{}_J$ in $\Gamma^{\mathrm{std}}_{\mathcal{O},\psi_+}$, which for $0 < t < 1$ is accompanied by $+\ii g\ghc^E\bar{F}_K(t_E)^K{}_J\bar{F}^{\ddagger J}$ on the letter $-\ii\sqrt{2}\,\bar{F}^{\ddagger J}$; or, in $\Gamma^{\mathrm{std}}_{\mathcal{O},W\Wb}$, the two $F$-terms of~\eqref{eq:L-pot} with the same rule, $+\frac{1}{2}W_{ILM}F^L\phi^I\phi^M$ at $I_1$ and $+\frac{1}{2}\Wb^{JMN}\bar{F}_J\bar{\phi}_M\bar{\phi}_N$ at $I_2$. With $\widehat{\mathcal{C}}_{I,CE}{}^J := +J\,\ii\sqrt{2}\,g^2(t_C)^K{}_I(t_E)^J{}_K$ and the Grassmann letters ordered as written, they give at finite $(\eps, L)$
 \begin{equation}\label{eq:S14-finite-epsL}
 \begin{aligned}
 \mathcal{I}_{\eps,t}(\Gamma^{\mathrm{std}}_{\mathcal{O},\bar{\phi}}; L) &= -\hchg{(1-t)}\,\widehat{\mathcal{C}}_{I,CE}{}^J\,\ghc^C(p_1)\bar{\lambda}^{\dot{a}E}(p_2)\!\int\!\tfrac{\dd^4q}{(2\pi)^4}\,(k_3)_{+\dot{a}}\,\check{K}_\eps(k_1)\mathcal{D}_{\eps,L}(k_2)\mathcal{D}_{\eps,L}(k_3),\\
 \mathcal{I}_{\eps,t}(\Gamma^{\mathrm{std}}_{\mathrm{QME},\phi}; L) &= +\hchg{(1-t)}\,\widehat{\mathcal{C}}_{I,CE}{}^J\,\ghc^C(p_1)\bar{\lambda}^{\dot{a}E}(p_2)\!\int\!\tfrac{\dd^4q}{(2\pi)^4}\,(k_3)_{+\dot{a}}\,\mathcal{D}_{\eps,L}(k_1)\check{K}_\eps(k_2)\mathcal{D}_{\eps,L}(k_3),\\
 \mathcal{I}_{\eps,t}(\Gamma^{\mathrm{std}}_{\mathrm{QME},\bar{\psi}}; L) &= +\hchg{(1-t)}\,\widehat{\mathcal{C}}_{I,CE}{}^J\,\bar{\lambda}^{\dot{a}C}(p_1)\ghc^E(p_2)\!\int\!\tfrac{\dd^4q}{(2\pi)^4}\,(k_3)_{+\dot{a}}\,\mathcal{D}_{\eps,L}(k_1)\check{K}_\eps(k_2)\mathcal{D}_{\eps,L}(k_3),\\
 \mathcal{I}_{\eps,t}(\Gamma^{\mathrm{std}}_{\mathcal{O},\psi_+}; L) &= -\hchg{(1-t)}\,\widehat{\mathcal{C}}_{I,CE}{}^J\,\bar{\lambda}^{\dot{a}C}(p_1)\ghc^E(p_2)\!\int\!\tfrac{\dd^4q}{(2\pi)^4}\,(k_2)_{+\dot{a}}\,\mathcal{D}_{\eps,L}(k_1)\mathcal{D}_{\eps,L}(k_2)\check{K}_\eps(k_3),\\
-\mathcal{I}_{\eps,t}(\Gamma^{\mathrm{std}}_{\mathcal{O},W\Wb}; L) &= -\hchg{(1-t)^2}J\,\ii\sqrt{2}\,W_{ILM}\Wb^{JMN}F^L(p_1)\bar{\phi}_N(p_2)\!\int\!\tfrac{\dd^4q}{(2\pi)^4}\,\mathcal{D}_{\eps,L}(k_1)\mathcal{D}_{\eps,L}(k_2)\check{K}_\eps(k_3).
+\mathcal{I}_{\eps,t}(\Gamma^{\mathrm{std}}_{\mathcal{O},W\Wb}; L) &= +\hchg{(1-t)^2}J\,\ii\sqrt{2}\,W_{ILM}\Wb^{JMN}F^L(p_1)\bar{\phi}_N(p_2)\!\int\!\tfrac{\dd^4q}{(2\pi)^4}\,\mathcal{D}_{\eps,L}(k_1)\mathcal{D}_{\eps,L}(k_2)\check{K}_\eps(k_3).
 \end{aligned}
 \end{equation}
 The four Yukawa--BRST triangles contain one scalar line each and scale as $\hchg{(1-t)}$; the triangle of order $W\Wb$ contains two and scales as $\hchg{(1-t)^2}$.
@@ -509,7 +538,7 @@ In the third line, $\int_1^\infty\frac{v\,\dd v}{(c+v)^3} = \frac{1}{c+1} - \fra
 \Gamma^{\mathrm{std}}_{\mathcal{O},\psi_+}\ (3,\ k_2^*) & \frac{1}{2}\log\tfrac{3}{2} + \frac{1}{12} & \frac{1}{6}
 \end{array}
 \]
-For instance, in $\Gamma^{\mathrm{std}}_{\mathcal{O},\bar{\phi}}$ (cut $\tau_1$, rescaled $\tau_2, \tau_3$) the $p_1$ weight $-\frac{1}{(1+u+v)^3}$ gives $-\frac{1}{6}$ and the $p_2$ weight $-\big[\frac{1+u}{(1+u+v)^3} - \frac{u}{(u+v)^3}\big]$ gives $\frac{1}{2}\log\frac{3}{2} - \frac{1}{12}$; in $\Gamma^{\mathrm{std}}_{\mathcal{O},\psi_+}$ (cut $\tau_3$) the weights are $-\big[\frac{u}{(1+u+v)^3} - \frac{u}{(u+v)^3}\big]$ and $\frac{1}{(1+u+v)^3}$. Multiplying by the signs and letters of~\eqref{eq:S14-finite-epsL} gives~\eqref{eq:amp-S1}--\eqref{eq:amp-S4}, and the scalar triangle gives $-J\ii\sqrt{2}\,W_{ILM}\Wb^{JMN}F^L\bar{\phi}_N\cdot\frac{1}{16\pi^2}(-\log\frac{3}{2})$, which is~\eqref{eq:amp-S5-WWb}. Adding the rows, the coefficient of $(\partial_{+\dot{a}}\ghc^C)\bar{\lambda}^{\dot{a}E}$ is $\frac{1}{6} + \frac{1}{12} + \frac{1}{2}\log\frac{3}{2}$, those of $\ghc^C(\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}E})$ and $(\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}C})\ghc^E$ vanish, and that of $\bar{\lambda}^{\dot{a}C}(\partial_{+\dot{a}}\ghc^E)$ is $-\frac{1}{12} + \frac{1}{2}\log\frac{3}{2} - \frac{1}{6}$, which gives $\Theta_{\mathrm{std},I}{}^J$. On the trace, $\tr_\cR(t_Ct_E)$ is symmetric and $\bar{\lambda}^{\dot{a}C}(\partial_{+\dot{a}}\ghc^E) = -(\partial_{+\dot{a}}\ghc^E)\bar{\lambda}^{\dot{a}C}$, so the two logarithms cancel and the rational parts add to $\frac{1}{2}\mathcal{C}_{I,CE}{}^I(\partial_{+\dot{a}}\ghc^C)\bar{\lambda}^{\dot{a}E}$.
+For instance, in $\Gamma^{\mathrm{std}}_{\mathcal{O},\bar{\phi}}$ (cut $\tau_1$, rescaled $\tau_2, \tau_3$) the $p_1$ weight $-\frac{1}{(1+u+v)^3}$ gives $-\frac{1}{6}$ and the $p_2$ weight $-\big[\frac{1+u}{(1+u+v)^3} - \frac{u}{(u+v)^3}\big]$ gives $\frac{1}{2}\log\frac{3}{2} - \frac{1}{12}$; in $\Gamma^{\mathrm{std}}_{\mathcal{O},\psi_+}$ (cut $\tau_3$) the weights are $-\big[\frac{u}{(1+u+v)^3} - \frac{u}{(u+v)^3}\big]$ and $\frac{1}{(1+u+v)^3}$. Multiplying by the signs and letters of~\eqref{eq:S14-finite-epsL} gives~\eqref{eq:amp-S1}--\eqref{eq:amp-S4}, and the scalar triangle gives $+J\ii\sqrt{2}\,W_{ILM}\Wb^{JMN}F^L\bar{\phi}_N\cdot\frac{1}{16\pi^2}(-\log\frac{3}{2})$, which is~\eqref{eq:amp-S5-WWb}. Adding the rows, the coefficient of $(\partial_{+\dot{a}}\ghc^C)\bar{\lambda}^{\dot{a}E}$ is $\frac{1}{6} + \frac{1}{12} + \frac{1}{2}\log\frac{3}{2}$, those of $\ghc^C(\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}E})$ and $(\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}C})\ghc^E$ vanish, and that of $\bar{\lambda}^{\dot{a}C}(\partial_{+\dot{a}}\ghc^E)$ is $-\frac{1}{12} + \frac{1}{2}\log\frac{3}{2} - \frac{1}{6}$, which gives $\Theta_{\mathrm{std},I}{}^J$. On the trace, $\tr_\cR(t_Ct_E)$ is symmetric and $\bar{\lambda}^{\dot{a}C}(\partial_{+\dot{a}}\ghc^E) = -(\partial_{+\dot{a}}\ghc^E)\bar{\lambda}^{\dot{a}C}$, so the two logarithms cancel and the rational parts add to $\frac{1}{2}\mathcal{C}_{I,CE}{}^I(\partial_{+\dot{a}}\ghc^C)\bar{\lambda}^{\dot{a}E}$.
 
 \emph{Step 5: the exact primitive.} The free differential acts by $(\QBV + \dsusy)V_{+\dot{a}}{}^A = -\partial_{+\dot{a}}\ghc^A - 2\bar{\lambda}_{\dot{a}}{}^A$ and $(\QBV + \dsusy)\ghc^A = 0$; with $|\partial_+\ghc| = 1$, $|V_+| = 0$ and $w_{\dot{a}}z^{\dot{a}} = -w^{\dot{a}}z_{\dot{a}}$,
 \[
@@ -518,7 +547,14 @@ For instance, in $\Gamma^{\mathrm{std}}_{\mathcal{O},\bar{\phi}}$ (cut $\tau_1$,
 (\QBV + \dsusy)\big[V_{+\dot{a}}{}^C(\partial_+{}^{\dot{a}}\ghc^E)\big] &= -(\partial_{+\dot{a}}\ghc^C)(\partial_+{}^{\dot{a}}\ghc^E) + 2\bar{\lambda}^{\dot{a}C}(\partial_{+\dot{a}}\ghc^E).
 \end{aligned}
 \]
-In the combination of $\mathcal{H}_{\mathrm{Kon},I}{}^J(0)$ the terms $\pm(\partial_{+\dot{a}}\ghc^C)(\partial_+{}^{\dot{a}}\ghc^E)$ add to $\frac{\ii\sqrt{2}g^2}{64\pi^2}(t_C)^K{}_I(t_E)^J{}_K(\partial_{+\dot{a}}\ghc^C)(\partial_+{}^{\dot{a}}\ghc^E)$, which is $-\Theta_{\mathrm{split},I}{}^J/J$, and the gaugino terms reproduce the bracket of $\Theta_{\mathrm{std},I}{}^J$ with coefficients $(1 \pm 2\log\frac{3}{2})\cdot\frac{1}{4}$. For the superpotential part, $\PacZ F^L = \frac{1}{3}\bar{F}^{\ddagger L} - \frac{\ii\sqrt{2}}{3}\psi_+{}^L$ by~\eqref{eq:h0-chiral}, so $(\QBV + \dsusy)\PacZ(F^L) = \frac{1}{3}F^L + \frac{2}{3}F^L = F^L$ and, with $(\QBV+\dsusy)\bar{\phi}_N = 0$, it reproduces~\eqref{eq:amp-S5-WWb}. This proves $\Theta_{\mathrm{std},I}{}^J = \Theta_{\mathrm{split},I}{}^J + J\,(\QBV + \dsusy)\mathcal{H}_{\mathrm{Kon},I}{}^J(0)$; since $|J| = 1$, the same identity reads $\Theta_{\mathrm{std},I}{}^J = \Theta_{\mathrm{split},I}{}^J - (\QBV + \dsusy)\big(J\,\mathcal{H}_{\mathrm{Kon},I}{}^J(0)\big)$. Finally $\pi(\bar{\lambda}_{\dot{a}}{}^A) = -\frac{1}{2}\partial_{+\dot{a}}\ghc^{(0)A}$, $\pi(F^L) = 0$ and $\partial_{+\dot{a}}\partial_+{}^{\dot{a}} = 0$ give $\pi(\Theta_{\mathrm{std},I}{}^J) = -\frac{1}{4}\mathcal{C}_{I,CE}{}^J(\partial_{+\dot{a}}\ghc^C)(\partial_+{}^{\dot{a}}\ghc^E) = \Theta_{\mathrm{split},I}{}^J$, the two logarithms cancelling in the projection.
+For the superpotential part, $\PacZ F^L = \frac{1}{3}\bar{F}^{\ddagger L} - \frac{\ii\sqrt{2}}{3}\psi_+{}^L$ by~\eqref{eq:h0-chiral}, so $(\QBV + \dsusy)\PacZ(F^L) = \frac{1}{3}F^L + \frac{2}{3}F^L = F^L$, and $(\QBV+\dsusy)\bar{\phi}_N = 0$. The primitive~\eqref{eq:H-Kon} therefore has the image
+\[
+\begin{aligned}
+(\QBV + \dsusy)\,h_I{}^J(0) &= -\frac{\ii\sqrt{2}\,g^2}{64\pi^2}(t_C)^K{}_I(t_E)^J{}_K\Big[(\partial_{+\dot{a}}\ghc^C)(\partial_+{}^{\dot{a}}\ghc^E) + \big(1 + 2\log\tfrac{3}{2}\big)(\partial_{+\dot{a}}\ghc^C)\bar{\lambda}^{\dot{a}E}\\
+&\qquad - \big(1 - 2\log\tfrac{3}{2}\big)\bar{\lambda}^{\dot{a}C}(\partial_{+\dot{a}}\ghc^E)\Big] + \frac{\ii\sqrt{2}}{16\pi^2}\big(\!\log\tfrac{3}{2}\big)W_{ILM}\Wb^{JMN}F^L\bar{\phi}_N .
+\end{aligned}
+\]
+Multiplying by $-J$, the first term becomes $-\Theta_{\mathrm{split},I}{}^J$ by~\eqref{eq:Theta-defs}, the gaugino terms become the bracket of $\Theta_{\mathrm{std},I}{}^J$ with coefficients $\frac{1}{4}(1 \pm 2\log\frac{3}{2})$, and the last term becomes~\eqref{eq:amp-S5-WWb}. Since $|J| = 1$, $-J(\QBV + \dsusy)h = (\QBV + \dsusy)(Jh)$, which proves $\Theta_{\mathrm{std},I}{}^J = \Theta_{\mathrm{split},I}{}^J + (\QBV + \dsusy)\mathcal{H}_{\mathrm{Kon},I}{}^J(0)$ with $\mathcal{H}_{\mathrm{Kon},I}{}^J = J\,h_I{}^J$. Finally $\pi(\bar{\lambda}_{\dot{a}}{}^A) = -\frac{1}{2}\partial_{+\dot{a}}\ghc^{(0)A}$, $\pi(F^L) = 0$ and $\partial_{+\dot{a}}\partial_+{}^{\dot{a}} = 0$ give $\pi(\Theta_{\mathrm{std},I}{}^J) = -\frac{1}{4}\mathcal{C}_{I,CE}{}^J(\partial_{+\dot{a}}\ghc^C)(\partial_+{}^{\dot{a}}\ghc^E) = \Theta_{\mathrm{split},I}{}^J$, the two logarithms cancelling in the projection.
 
 \emph{Step 6: the split-gauge integrands.} At $t = t' = 1$, $t'' = 0$ the chiral lines are, by Table~\ref{tab:t-matter-propagators},
 \[
@@ -587,7 +623,7 @@ The terms $\mp\frac{2}{9}\hchg{t^2}$ cancel in $\mathcal{A}_t(\Gamma^{\mathrm{sp
 \[
 \Theta_{t,I}{}^J = \hchg{(1 - t)}\,\Theta_{\mathrm{std},I}{}^J\big|_{g^2} + \hchg{(1 - t)^2}\,\mathcal{A}\big(\Gamma^{\mathrm{std}}_{\mathcal{O},W\Wb}\big) + \hchg{t}\,\Theta_{\mathrm{split},I}{}^J,
 \]
-constant in $t'$. Since $\mathcal{H}_{\mathrm{Kon},I}{}^J(t)$ has the factors $\hchg{(1-t)}$ and $\hchg{(1-t)^2}$ on its two parts, Step~5 of the proof of Proposition~\ref{prop:konishi} turns this into~\eqref{eq:Theta-t-affine}; on the trace the primitive is $J\,\frac{\ii\sqrt{2}\,g^2}{64\pi^2}\hchg{(1-t)}\tr_\cR\big((\partial_{+\dot{a}}\ghc)V_+{}^{\dot{a}}\big)$ at $W = \Wb = 0$.
+constant in $t'$. Since $\mathcal{H}_{\mathrm{Kon},I}{}^J(t)$ has the factors $\hchg{(1-t)}$ and $\hchg{(1-t)^2}$ on its two parts, Step~5 of the proof of Proposition~\ref{prop:konishi} turns this into~\eqref{eq:Theta-t-affine}; on the trace at $W = \Wb = 0$ the symmetric $\tr_\cR(t_Ct_E)$ adds the two gauge terms of~\eqref{eq:H-Kon}, the two constants $\log\frac{3}{2}$ cancel, and the primitive is $h_I{}^I(t) = -\frac{\ii\sqrt{2}\,g^2}{64\pi^2}\hchg{(1-t)}\tr_\cR\big((\partial_{+\dot{a}}\ghc)V_+{}^{\dot{a}}\big)$.\footnote{The graph-by-graph values~\eqref{eq:amp-S1}--\eqref{eq:amp-S5-WWb}, the split weights~\eqref{eq:amp-split-four}, the scalings~\eqref{eq:amp-St} and~\eqref{eq:amp-At}, and the identity~\eqref{eq:Theta-t-affine} with the primitive~\eqref{eq:H-Kon} at symbolic $t$ were reproduced exactly by an independent evaluation of every triangle from the component action of Chapter~\ref{sec:twist-map}, in canonical unshifted coordinates, with the two components of $\hat{\psi}_+$ on the uncut line $k_3$ summed and the vertex $\ghc\bar{F}\bar{F}^\ddagger$ counted in $\Gamma^{\mathrm{std}}_{\mathcal{O},\psi_+}$ for $0 < t < 1$.}
 
 At $t = t' = 1$ the contraction along $t''$ moves the weight of $\beta^{(0)J}$ from $\psi_+{}^J$ to $\bar{F}^{\ddagger J}$: by Lemma~\ref{lem:acyclic-wick-op} and~\eqref{eq:tp-chiral-contacts}, $P_{t''}(\psi_+, \bar{\psi}) = -\ii\frac{\hchg{1-t''}}{3}k_+\mathcal{D}$ and $P_{t''}(\bar{F}^\ddagger, \bar{\psi}) = \frac{\hchg{2+t''}}{3\sqrt{2}}k_+\mathcal{D}$, while the lines of $\Gamma^{\mathrm{split}}_{\mathrm{QME},\bar{\psi}}$ and $\Gamma^{\mathrm{split}}_{\mathcal{O},\bar{\phi}}$ are unchanged. Replacing $(\frac{1}{3}, \frac{2}{3})$ by $(\frac{\hchg{1-t''}}{3}, \frac{\hchg{2+t''}}{3})$ in Step~7 gives~\eqref{eq:amp-Atp}, and the total stays $\Theta_{\mathrm{split},I}{}^J$ for every $t''$. At $t'' = 1$ the three surviving graphs are the three cut placements of the holomorphic $\beta\gamma$--$BF$ triangle:
 \[
@@ -681,7 +717,7 @@ Let $\Delta_2 := \{x \in \RR_{\ge 0}^3 : x_1 + x_2 + x_3 = 1\}$, parametrized by
   \begin{equation}\label{eq:simplex-tiling}
   \sum_{\substack{m\in\{1,2,3\}\\\mathrm{cut\ lines}}}\int_{[1,\infty)^2}f\big(x(u,v)\big)\frac{\dd u\,\dd v}{(1+u+v)^3} = \int_{\Delta_2}f(x)\,\dd^2x.
   \end{equation}
-  \item \emph{Arbitrary derivative orders.} In a split-gauge or holomorphic triangle, whose internal lines carry holomorphic numerators $k_{+\dot{b}}$, insert $m_1$ derivatives $\partial_{+\dot{c}_1}\cdots\partial_{+\dot{c}_{m_1}}$ on $\mathcal{X}$ and $m_2$ derivatives $\partial_{+\dot{d}_1}\cdots\partial_{+\dot{d}_{m_2}}$ on $\mathcal{Y}$. Then the Gaussian loop integral sets $q'_{+\dot{f}} \mapsto 0$ in every numerator, no divergence arises at any $(m_1, m_2)$, and on outputs $\mathcal{U}$ at $I_1$ and $\mathcal{V}$ at $I_2$ the derivatives act as
+  \item \emph{Arbitrary derivative orders.} In a triangle whose internal lines all carry holomorphic numerators $k_{+\dot{b}}$, that is every holomorphic triangle and every split-gauge triangle without a contact line, insert $m_1$ derivatives $\partial_{+\dot{c}_1}\cdots\partial_{+\dot{c}_{m_1}}$ on $\mathcal{X}$ and $m_2$ derivatives $\partial_{+\dot{d}_1}\cdots\partial_{+\dot{d}_{m_2}}$ on $\mathcal{Y}$. Then the Gaussian loop integral sets $q'_{+\dot{f}} \mapsto 0$ in every numerator, no divergence arises at any $(m_1, m_2)$, and on outputs $\mathcal{U}$ at $I_1$ and $\mathcal{V}$ at $I_2$ the derivatives act as
   \begin{equation}\label{eq:all-deriv-shift}
   \begin{aligned}
   &\int_{R_1}\dd r_1\,\dd r_2\,\left[\prod_{\substack{\alpha\in\{1,\dots,m_1\}\\\mathcal{X}\text{-derivatives}}}\!\Big((1 - r_1)\partial^{(1)}_{+\dot{c}_\alpha} + (1 - r_1 - r_2)\partial^{(2)}_{+\dot{c}_\alpha}\Big)\right]\\
@@ -711,7 +747,68 @@ The heat-kernel cut therefore distributes the single Feynman-parameter integral 
 \begin{equation}\label{eq:segment-points}
 x_1 = x' + r_1(x'' - x'),\qquad x_2 = x' + (r_1 + r_2)(x'' - x'),\qquad r_1, r_2 \ge 0,\quad r_1 + r_2 \le 1 .
 \end{equation}
-The triangle $R_1$ has area $\frac{1}{2}$, and its edges $r_1 = 0$ and $r_1 + r_2 = 1$ put the first output at $x'$ and the second at $x''$. To follow every pair along the path $\Qstd \to \Qmid \to \Qsplit$ we need the two-site versions of the maps of Theorem~\ref{thm:split}. On a bilinear $\Theta$ in two output letters, let $\iota\pi \otimes \iota\pi$ and $\PacZ \otimes \id$, $\id \otimes \PacZ$ act on the first and second letter, with the Koszul sign for the odd map $\PacZ$, and define the two-site homotopy
+The triangle $R_1$ has area $\frac{1}{2}$, and its edges $r_1 = 0$ and $r_1 + r_2 = 1$ put the first output at $x'$ and the second at $x''$.
+
+The nullity $\varepsilon_{++} = 0$ in the proof of Lemma~\ref{lem:simplex-sectors}(2) needs holomorphic numerators on every line. In the standard gauge $\Qstd$ the lines $\langle V_+V_-\rangle$, $\langle\lambda_-\bar{\lambda}\rangle$ and $\langle\psi_-\bar{\psi}\rangle$ and the momenta of the gauge vertices carry antiholomorphic components $q_{-\dot{b}}$, so the Gaussian contractions $q'_{-\dot{b}}q'_+{}^{\dot{b}}$ survive once the letters carry holomorphic derivatives. Each such contraction lowers the power of $\tau_{\mathrm{tot}}$ by one, and the question is which poles in $\eps$ it creates. The cut kernel $\check{K}_\eps = K_\eps - K_0$ answers it: the proper-time integrand of a cut graph is homogeneous, so a contraction raises the order of a power pole and never produces a logarithm (Figure~\ref{fig:cut-scaling}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.10, 2.30) {(a)};
+    \node[fins] (O) at (0.40, 1.10) {};
+    \node[fvtx] (I1) at (1.80, 1.85) {};
+    \node[fvtx] (I2) at (1.80, 0.35) {};
+    \draw[fcut] (O) -- node[above left=-2pt, lbl, text=BrickRed!85!black] {$\tau_m = \eps$} (I1);
+    \draw[fbos] (I1) -- node[right, lbl] {$\eps u$} (I2);
+    \draw[ffer] (I2) -- node[below left=-2pt, lbl] {$\eps v$} (O);
+    \node[lbl] at (1.10, -0.25) {$\ee^{-\eps k_m^2}$};
+  \end{scope}
+  \node[font=\small] at (2.75, 1.10) {$-$};
+  \begin{scope}[shift={(3.10,0)}]
+    \node[tag] at (-0.10, 2.30) {(b)};
+    \node[fins] (O) at (0.40, 1.10) {};
+    \node[fvtx] (I2) at (1.80, 1.10) {};
+    \draw[fbos] (O) to[bend left=40] node[above, lbl] {$\eps u$} (I2);
+    \draw[ffer] (I2) to[bend left=40] node[below, lbl] {$\eps v$} (O);
+    \fill[BrickRed!85!black] (0.40, 1.10) circle (1.6pt);
+    \node[lbl] at (1.10, -0.25) {$K_0$: $\tau_m = 0$};
+  \end{scope}
+  \begin{scope}[shift={(6.40,0)}]
+    \node[tag] at (-0.10, 2.30) {(c)};
+    \draw[->, line width=0.5pt] (0.0, 0.2) -- (3.4, 0.2) node[right, lbl] {$\log\frac{1}{\eps}$};
+    \draw[->, line width=0.5pt] (0.0, 0.2) -- (0.0, 2.2);
+    \draw[PineGreen!85!black, line width=0.7pt] (0.1, 0.75) -- (3.2, 0.75) node[right, lbl, text=black] {$C_0$};
+    \draw[RoyalBlue!85!black, line width=0.7pt] (0.1, 0.9) .. controls (1.8, 1.0) and (2.6, 1.4) .. (3.2, 2.0) node[right, lbl, text=black] {$\eps^{-k}$};
+    \draw[BrickRed!85!black, line width=0.7pt, densely dashed] (0.1, 0.30) -- (3.2, 1.45) node[right, lbl, text=black] {$\log\eps$};
+    \draw[BrickRed!85!black, line width=0.8pt] (1.55, 0.80) -- (1.85, 1.10) (1.55, 1.10) -- (1.85, 0.80);
+  \end{scope}
+\end{tikzpicture}
+\caption{The cut kernel of a one-loop graph (Lemma~\ref{lem:cut-scaling}): (a) the crimson double-rail slashed line at $\tau_m = \eps$ and (b) the same graph at $\tau_m = 0$, where the cut line shrinks to the contact $K_0$ and the graph becomes a bubble; after $\tau \mapsto \eps\tau$ both terms are homogeneous of the same degree, so (c) the limit $\eps \to 0^+$ contains the finite part $C_0$ (green) and power poles $\eps^{-k}$ (blue), and no $\log\eps$ (crossed), eq.~\eqref{eq:cut-scaling}.}
+\label{fig:cut-scaling}
+\end{figure}
+
+The scaling argument holds for every gauge-fixing operator of the path that is independent of $\eps$, at every derivative order of the letters, and the next lemma states it.
+
+\begin{lemma}[A cut graph carries no logarithm of the cutoff]\label{lem:cut-scaling}
+Let $P(\eps,L) = \QGF\int_\eps^L K_\tau\,\dd\tau$ with an $\eps$-independent gauge-fixing operator $\QGF$ at any point of the path $(\sigma, t, t', t'') \in [0,1]^4$, let $\mathcal{O}$ be a local operator with any holomorphic derivatives $(m_1, m_2)$ on its letters, and let $\mathcal{I}_{\Gamma,c}(\check{K}_\eps; P(\eps,L))$ be a one-loop graph of~\eqref{eq:s1-master-workflow} with $E$ lines, one of them cut. Then, at fixed $L > 0$,
+\begin{equation}\label{eq:cut-scaling}
+\mathcal{I}_{\Gamma,c}\big(\check{K}_\eps; P(\eps,L)\big) = \sum_{\substack{k\in\{1,\dots,k_{\max}\}\\\mathrm{power\ poles}}}\eps^{-k}\,C_k(\Gamma, c) + C_0(\Gamma, c) + \mathcal{O}(\eps\log\eps),
+\end{equation}
+where $C_k$ are local polynomials in the external momenta, $k_{\max} = \lfloor\frac{d}{2}\rfloor + 3 - E$ for a numerator of degree $d$ in the loop momentum, and $C_0$ is, monomial by monomial, a rational number times $\log\frac{E}{E-1}$ plus a rational number. In particular the cut graphs contribute no $\log(\eps\mu^2)$ to~\eqref{eq:three-ct-div-lock}, at every derivative order and in every gauge of the path.
+\end{lemma}
+
+\begin{proof}
+Write $\check{K}_\eps(k_m) = [\ee^{-\tau_m k_m^2}]_{\tau_m = 0}^{\tau_m = \eps}$ and $P(\eps,L)(k_a) = \QGF(k_a)\int_\eps^L\ee^{-\tau_a k_a^2}\dd\tau_a$ on the other lines. The Gaussian integral over $q = q' + \tau_{\mathrm{tot}}^{-1}\sum_{\substack{e\\\mathrm{lines}}}\tau_e s_e$ gives $\frac{1}{16\pi^2\tau_{\mathrm{tot}}^2}$ times a polynomial in $\tau_{\mathrm{tot}}^{-1}$, one factor per Wick pair $\langle q'_\mu q'_\nu\rangle = \frac{\delta_{\mu\nu}}{2\tau_{\mathrm{tot}}}$, including the pairs $q'_{-\dot{b}}q'_+{}^{\dot{b}}$, and in $\tau_e/\tau_{\mathrm{tot}}$, times $\exp(-\Delta_\tau)$ with $\Delta_\tau$ homogeneous of degree one in the $\tau_e$. Expanding $\exp(-\Delta_\tau)$, a term with $n$ Wick pairs and $j$ powers of $\Delta_\tau$ is homogeneous of degree $j - n - 2$ in $(\tau_1, \dots, \tau_E)$. The substitution $\tau_m = \eps$, $\tau_e = \eps u_e$ on the $E - 1$ uncut lines therefore multiplies it by exactly $\eps^{-k}$ with $k = n + 3 - E - j$, leaving the integral
+\[
+\int_{[1, L/\eps]^{E-1}}\big[f(1, u) - f(0, u)\big]\,\dd^{E-1}u,
+\]
+with $f$ homogeneous of degree $-k-(E-1)$. For $k \ge 1$ the integrand decays as $|u|^{-k-E}$ and the integral converges on $[1,\infty)^{E-1}$. For $k = 0$ the two terms $f(1,u)$ and $f(0,u)$ have the same leading behaviour $|u|^{1-E}$, their logarithms cancel, and the integral leaves $\log\frac{E}{E-1}$, which is $\log\frac{3}{2}$ for triangles, and rationals, as in~\eqref{eq:three-master-uv-ints}. For $k < 0$ the term is $\mathcal{O}(\eps\log\eps)$. A power of the cut time $\tau_m$ in the numerator removes the $\tau_m = 0$ term and leaves the convergent integral of $f(1,u)$. No term produces $\log\eps$.
+\end{proof}
+
+By Lemma~\ref{lem:cut-scaling}, the coefficient of $\log(\eps\mu^2)$ in~\eqref{eq:three-ct-div-lock} has zero on its right-hand side at every derivative order: the hypothesis of Lemma~\ref{lem:composite-ct-trio}(3) holds for every operator and in every gauge of the path, the logarithms of the standard gauge live in the three counterterms, which obey~\eqref{eq:three-ct-two-leg} by themselves, and the contractions $q'_{-\dot{b}}q'_+{}^{\dot{b}}$ produce power poles $\eps^{-k}$ graph by graph, which~\eqref{eq:three-ct-div-lock} matches with the power poles of $(s_0\mathcal{O})^{\mathrm{CT}}_1$, $\mathcal{O}^{\mathrm{CT}}_1$ and $S^{\mathrm{CT}}_{\mathrm{int},1}$. Proposition~\ref{prop:std-derivative-towers} evaluates these poles and logarithms on the derivative towers of three pairs.
+
+To follow every pair along the path $\Qstd \to \Qmid \to \Qsplit$ we need the two-site versions of the maps of Theorem~\ref{thm:split}. On a bilinear $\Theta$ in two output letters, let $\iota\pi \otimes \iota\pi$ and $\PacZ \otimes \id$, $\id \otimes \PacZ$ act on the first and second letter, with the Koszul sign for the odd map $\PacZ$, and define the two-site homotopy
 \begin{equation}\label{eq:two-site-sdr}
 h^{(2)}_{\mathrm{ac},0} := \tfrac{1}{2}\big(\PacZ\otimes\id + \id\otimes\PacZ + \iota\pi\otimes\PacZ + \PacZ\otimes\iota\pi\big).
 \end{equation}
@@ -786,11 +883,11 @@ Let $\fg$ be any compact Lie algebra, $\cR$ any finite-dimensional unitary repre
   \{\hat{\psi}_+{}^M, \bar{\phi}_N\}_{\mathrm{hol}} = +\ii\sqrt{2}\,\delta^M{}_N = -\{\bar{\phi}_N, \hat{\psi}_+{}^M\}_{\mathrm{hol}},
   \]
   with all other pairings of letters zero. On $s_0\ghc^A = \frac{g}{2}C^A{}_{BC}\ghc^B\ghc^C$, $s_0\bar{\phi}_I = \ii g\ghc^A\bar{\phi}_K(t_A)^K{}_I$, $s_0\hat{\psi}_+{}^I = -\ii g\ghc^A(t_A)^I{}_K\hat{\psi}_+{}^K - \frac{\ii}{\sqrt{2}}\Wb^{IKM}\bar{\phi}_K\bar{\phi}_M$ and $s_0\fhat{}_A = gC^D{}_{AB}\ghc^B\fhat{}_D - 2\sqrt{2}\,g\bar{\phi}_K(t_A)^K{}_M\hat{\psi}_+{}^M$, formula~\eqref{eq:hol-kernel} reproduces every vanishing and nonvanishing entry of the kernel~\eqref{eq:all-16-general} (Table~\ref{tab:all-16-pairs}) and the glueball variation~\eqref{eq:glueball-q1}: the heat-kernel result equals the dimensional-regularization result entry by entry. Every gaugino pair follows through $\bar{\lambda}_{\dot{a}}{}^A = -\frac{1}{2}\partial_{+\dot{a}}\ghc^A - \frac{1}{2}(\QBV+\dsusy)V_{+\dot{a}}{}^A$.
-  \item Along $\Qstd \xrightarrow{t} \Qmid \xrightarrow{t'} \Qsplit$, the bilinear $\Theta_{t,t'}(\mathcal{X}, \mathcal{Y})$ of the cut triangles on a pair without derivatives is a polynomial of degree at most two in $\hchg{t}$ at $t' = 0$ and in $\hchg{t'}$ at $t = 1$, free of $1/\eps$ and of $\log(\eps/L)$, and
+  \item Along $\Qstd \xrightarrow{t} \Qmid \xrightarrow{t'} \Qsplit$, the bilinear $\Theta_{t,t'}(\mathcal{X}, \mathcal{Y})$ of the cut triangles on a pair without derivatives is a polynomial of degree at most two in $\hchg{t}$ at $t' = 0$ and of degree at most one in $\hchg{t'}$ at $t = 1$, constant in $\hchg{t'}$ on every pair except $(\fhat, \fhat)$, free of $1/\eps$ and of $\log(\eps/L)$, and
   \begin{equation}\label{eq:two-leg-Theta-homotopy}
   \Theta_{t,t'}(\mathcal{X}, \mathcal{Y}) = \big(\iota\pi \otimes \iota\pi\big)\Theta_{t,t'}(\mathcal{X}, \mathcal{Y}) + (\QBV+\dsusy)\,h_{\mathrm{ac},0}^{(2)}\big(\Theta_{t,t'}(\mathcal{X}, \mathcal{Y})\big),
   \end{equation}
-  with $(\iota\pi \otimes \iota\pi)\Theta_{t,t'}(\mathcal{X}, \mathcal{Y}) = \Theta_{\mathrm{split}}(\mathcal{X}, \mathcal{Y})$; every $\log\frac{3}{2}$ sits in the exact term. By the nullity $(\sigma^\mu)_{+\dot{a}}(\sigma_\mu)_{+\dot{b}} = 0$, every one-loop bubble of order $g^2$ from the quadratic part $f_{++}^{(2)A} = +\frac{g}{2}C^A{}_{BC}V_{+\dot{a}}{}^BV_+{}^{\dot{a}C}$ of $f_{++}{}^A$ vanishes before integration in both $\Qstd$ and $\Qsplit$.
+  where the class $(\iota\pi \otimes \iota\pi)\Theta_{t,t'}(\mathcal{X}, \mathcal{Y}) = (\iota\pi \otimes \iota\pi)\Theta_{\mathrm{split}}(\mathcal{X}, \mathcal{Y})$ is the entry of~\eqref{eq:all-16-general} and is independent of $(t, t')$; every $\log\frac{3}{2}$ sits in the exact term. On every pair except $(\fhat, \fhat)$ the raw split bilinear $\Theta_{\mathrm{split}}$ equals its class; on $(\fhat, \fhat)$ it differs from it by an exact term with $\log\frac{3}{2}$, from the graphs with a contact line, which lie outside the hypothesis of Lemma~\ref{lem:simplex-sectors}(2). By the nullity $(\sigma^\mu)_{+\dot{a}}(\sigma_\mu)_{+\dot{b}} = 0$, every one-loop bubble of order $g^2$ from the quadratic part $f_{++}^{(2)A} = +\frac{g}{2}C^A{}_{BC}V_{+\dot{a}}{}^BV_+{}^{\dot{a}C}$ of $f_{++}{}^A$ vanishes before integration in both $\Qstd$ and $\Qsplit$.
 \end{enumerate}
 \end{proposition}
 
@@ -867,7 +964,7 @@ which with $\{\bar{\phi}_K, \hat{\psi}_+{}^K\}_{\mathrm{hol}} = -\ii\sqrt{2}$ is
 \end{itemize}
 Each of these brackets equals the corresponding entry of~\eqref{eq:all-16-general} identically in the colour tensors.
 
-\emph{(2).} Each triangle along $t$ or $t'$ contains one cut, independent of the parameters, and two lines whose propagators are affine in $t$ on $\QGF_{t,0}$ and in $t'$ on $\QGF_{1,t'}$ (Tables~\ref{tab:t-matter-propagators}, \ref{tab:t-vector-propagators} and~\ref{tab:tp1-vector-propagators}), so $\Theta_{t,t'}$ is quadratic in each parameter; it is free of $1/\eps$ and $\log(\eps/L)$ triangle by triangle, as in Steps~2 and~7 of the proof of Proposition~\ref{prop:konishi}. The bilinear is $(\QBV+\dsusy)$-closed on two output letters, and the identity after~\eqref{eq:two-site-sdr} gives~\eqref{eq:two-leg-Theta-homotopy}; its projection is the split bilinear, as the Konishi pair shows explicitly through $\mathcal{H}_{\mathrm{Kon},I}{}^J(t)$. For the bubbles, at order $g^2$, $\check{K}_\eps$ pairs $V_{+\dot{a}}$ with $V^{\mu\ddagger}$ in $-gC^A{}_{BC}V_\mu{}^B\ghc^CV^{\mu\ddagger}{}_A$, while the gauge propagators of the two gauges are
+\emph{(2).} Each triangle along $t$ or $t'$ contains one cut, independent of the parameters, and two lines whose propagators are affine in $t$ on $\QGF_{t,0}$ and in $t'$ on $\QGF_{1,t'}$ (Tables~\ref{tab:t-matter-propagators}, \ref{tab:t-vector-propagators} and~\ref{tab:tp1-vector-propagators}), so each triangle is at most quadratic in each parameter; the evaluation of the sums in Proposition~\ref{prop:path-primitives} lowers the degree in $t'$ to one, and to zero away from $(\fhat, \fhat)$. Every triangle is free of $\log(\eps/L)$ by Lemma~\ref{lem:cut-scaling}; the power pole $\eps^{-1}$ that single Lorentz components of a standard-gauge line can carry cancels in the sum over the components of that line, on every pair as computed in Proposition~\ref{prop:path-primitives}(1), so the triangles are free of $1/\eps$, as in Steps~2 and~7 of the proof of Proposition~\ref{prop:konishi}. The bilinear is $(\QBV+\dsusy)$-closed on two output letters, and the identity after~\eqref{eq:two-site-sdr} gives~\eqref{eq:two-leg-Theta-homotopy}; its projection is the class of the split bilinear, as the Konishi pair shows explicitly through $\mathcal{H}_{\mathrm{Kon},I}{}^J(t)$. On $(\fhat, \fhat)$ the split gauge contains graphs with the contact line $k^2\PacZ$, whose numerator is not holomorphic; these graphs carry $\log\frac{3}{2}$ in an exact term, which Proposition~\ref{prop:path-primitives}(4) gives explicitly. For the bubbles, at order $g^2$, $\check{K}_\eps$ pairs $V_{+\dot{a}}$ with $V^{\mu\ddagger}$ in $-gC^A{}_{BC}V_\mu{}^B\ghc^CV^{\mu\ddagger}{}_A$, while the gauge propagators of the two gauges are
 \[
 P_{\mathrm{std}}(V_\mu{}^A, V_\nu{}^B) = \kappa^{AB}\delta_{\mu\nu}\mathcal{D}_{\eps,L},\qquad P_{\mathrm{split}}(V_{+\dot{a}}{}^A, V_\nu{}^B) = 0 .
 \]
@@ -877,7 +974,7 @@ In $\Qsplit$ no line ends on a leg $V_{+\dot{a}}$. In $\Qstd$ the contraction of
 The general kernel takes a concrete form on the benchmark theory used for the explicit evaluations of Chapter~\ref{sec:dr}, where the intermediate gauges can be followed graph by graph.
 
 \begin{example}[Benchmark: one adjoint chiral multiplet of $\mathfrak{gl}(N)$ along the gauge path]\label{ex:benchmark-adjoint-path}
-Take super Yang--Mills theory with gauge algebra $\mathfrak{gl}(N)$ and one adjoint chiral multiplet with antichiral superpotential $\Wb(\bar{\phi}) = \frac{\bar{y}}{3}\tr(\bar{\phi}^3)$. Every triangle along $\Qstd \xrightarrow{t} \Qmid \xrightarrow{t'} \Qsplit$ has one cut, independent of the parameters, and two lines whose propagators are affine in $t$ on the family $\QGF_{t,0}$ of~\eqref{eq:s1-s2-schedule} and affine in $t'$ on the family $\QGF_{1,t'}$ of~\eqref{eq:QGF-vec-t}. Each triangle is therefore a polynomial of degree at most two in $\hchg{t}$ at $t' = 0$ and in $\hchg{t'}$ at $t = 1$. It is free of $1/\eps$ and of $\log(\eps/L)$, triangle by triangle as in Steps~2 and~7 of the proof of Proposition~\ref{prop:konishi}, the terms even in $q'$ dropping out by the skew symmetry of the dotted contraction $q'_{+\dot{b}}q'_+{}^{\dot{b}} = 0$ or by nullity. The bilinear $\Theta_{t,t'}$ of the triangles is $(\QBV+\dsusy)$-closed, and~\eqref{eq:two-leg-Theta-homotopy} gives
+Take super Yang--Mills theory with gauge algebra $\mathfrak{gl}(N)$ and one adjoint chiral multiplet with antichiral superpotential $\Wb(\bar{\phi}) = \frac{\bar{y}}{3}\tr(\bar{\phi}^3)$. Every triangle along $\Qstd \xrightarrow{t} \Qmid \xrightarrow{t'} \Qsplit$ has one cut, independent of the parameters, and two lines whose propagators are affine in $t$ on the family $\QGF_{t,0}$ of~\eqref{eq:s1-s2-schedule} and affine in $t'$ on the family $\QGF_{1,t'}$ of~\eqref{eq:QGF-vec-t}. Each triangle is therefore a polynomial of degree at most two in $\hchg{t}$ at $t' = 0$ and in $\hchg{t'}$ at $t = 1$; in their sum the degree in $\hchg{t'}$ drops to one on $(\fhat, \fhat)$ and to zero on every other pair. It is free of $1/\eps$ and of $\log(\eps/L)$, triangle by triangle as in Steps~2 and~7 of the proof of Proposition~\ref{prop:konishi}, the terms even in $q'$ dropping out by the skew symmetry of the dotted contraction $q'_{+\dot{b}}q'_+{}^{\dot{b}} = 0$, by nullity, or in the sum over the Lorentz components of a line. The bilinear $\Theta_{t,t'}$ of the triangles is $(\QBV+\dsusy)$-closed, and~\eqref{eq:two-leg-Theta-homotopy} gives
 \[
 \Theta_{t,t'} = (\iota\pi\otimes\iota\pi)\Theta_{t,t'} + (\QBV+\dsusy)\,h^{(2)}_{\mathrm{ac},0}\Theta_{t,t'}
 \]
@@ -930,7 +1027,7 @@ For a general theory $(\fg, \cR, W, \Wb)$, at fixed $L > 0$ and $\eps \to 0^+$, 
 \end{proposition}
 
 \begin{proof}
-\emph{Graphs.} A triangle needs a cubic vertex next to each letter and a line between the two vertices. Listing the cubic vertices of Table~\ref{tab:sigma-vertices} that contain a field paired with a letter component by a cut ($\varphi$ with $\varphi^\ddagger$) or by a nonzero propagator gives the graphs of the tables; item~(1) holds because no such pair of vertices closes a loop on the listed letters, exactly as the vanishing pairs of Proposition~\ref{prop:allentries} have no conjugate letters in $\shol\ghc$ and $\shol\bar{\phi}$. The bubbles of item~(3) vanish by the colour factors $\tr_\cR(t_A) = C^B{}_{BA} = 0$ and by the nullity $(\sigma^\mu)_{+\dot{a}}(\sigma_\mu)_{+\dot{b}} = 0$, as in the selection rules of Section~\ref{subsec:konishi}.
+\emph{Graphs.} A triangle needs a cubic vertex next to each letter and a line between the two vertices. Listing the cubic vertices of Table~\ref{tab:sigma-vertices} that contain a field paired with a letter component by a cut ($\varphi$ with $\varphi^\ddagger$) or by a nonzero propagator gives the graphs of the tables; item~(1) holds because no such pair of vertices closes a loop on the listed letters, exactly as the vanishing pairs of Proposition~\ref{prop:allentries} have no conjugate letters in $\shol\ghc$ and $\shol\bar{\phi}$. The bubbles of item~(3) vanish by the twisted degree, which a single adjoint output cannot carry, as in the selection rules of Section~\ref{subsec:konishi}, by $C^B{}_{BA} = 0$, and by the nullity $(\sigma^\mu)_{+\dot{a}}(\sigma_\mu)_{+\dot{b}} = 0$; none of these uses $\tr_\cR(t_A) = 0$, so the statement holds for every compact reductive $\fg$.
 
 \emph{Values.} For each graph with the cut on line $m$, let $N_\Gamma(x)$ be the product of the vertex tensors and the propagator numerators after the Gaussian integral over the loop momentum, which evaluates them at the shifted momenta~\eqref{eq:shifted-k-star}; it is a polynomial in the external momenta and in $x = \tau/\tau_{\mathrm{tot}}$. Step~2 of the proof of Proposition~\ref{prop:konishi} applies verbatim, so every graph is finite at fixed $L$, with limit
 \begin{equation}\label{eq:pair-graph-integral}
@@ -1656,6 +1753,84 @@ $(\bar{\lambda}_{\dot{-}}, \bar{\phi})$ & $0$ & $0$ \\
 \label{tab:pairs-transport}
 \end{table}
 
+\subsubsection{The primitives along the whole path}
+
+The transport of Table~\ref{tab:pairs-transport} joins the two ends of the path. The two-site homotopy~\eqref{eq:two-site-sdr} gives more: an explicit primitive at every point of the two affine families $\QGF_{t,0} = (1-\hchg{t})\Qstd + \hchg{t}\Qmid$ and $\QGF_{1,t'} = (1-\hchg{t'})\Qmid + \hchg{t'}\Qsplit$ of Lemma~\ref{lem:gauges} (Figure~\ref{fig:path-primitives}). Write $\Theta_{t,t'}(\mathcal{X}, \mathcal{Y})$ for the sum of the cut triangles of $s_1(\mathcal{X}\mathcal{Y})$ on either family, without source, as a two-site bilinear in the letters emitted at $(I_1, I_2)$; its class is the entry of~\eqref{eq:all-16-general}, and its exact part is $(\QBV+\dsusy)h^{(2)}_{\mathrm{ac},0}\Theta_{t,t'}$ by~\eqref{eq:two-leg-Theta-homotopy}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, lbl/.style={font=\scriptsize}]
+  \coordinate (S) at (0,0); \coordinate (M) at (5.2,0); \coordinate (P) at (5.2,2.4);
+  \draw[line width=1.0pt, BrickRed!85!black] (S) -- node[below=2pt, lbl, text=black] {$\QGF_{\hchg{t},0}$: $\deg_t\Theta \le 2$} (M);
+  \draw[line width=1.0pt, BrickRed!85!black] (M) -- node[right=2pt, lbl, text=black, align=left] {$\QGF_{1,\hchg{t'}}$: $\deg_{t'}\Theta \le 1$} (P);
+  \fill (S) circle (1.8pt) node[left=3pt, lbl] {$\Qstd$};
+  \fill (M) circle (1.8pt) node[below right=1pt, lbl] {$\Qmid$};
+  \fill (P) circle (1.8pt) node[above=3pt, lbl] {$\Qsplit$};
+  \node[lbl] at (2.6, 0.55) {$h^{(2)}_{\mathrm{ac},0}\Theta_{t,0}$: factors $\hchg{(1-t)}$, $\hchg{(1-t)^2}$};
+  \node[lbl, align=left, anchor=east] at (5.0, 1.75) {$h^{(2)}_{\mathrm{ac},0}\Theta_{1,t'} = 0$\\ except $(\fhat,\fhat)$};
+\end{tikzpicture}
+\caption{The two affine families of the gauge path from $\Qstd$ through $\Qmid$ to $\Qsplit$ (red: the parameter that varies). Along $\QGF_{t,0}$ the bilinear $\Theta$ of the cut triangles is at most quadratic in $t$ and its primitive in~\eqref{eq:two-leg-Theta-homotopy} carries the factors $(1-t)$ and $(1-t)^2$, eqs.~\eqref{eq:H-Kon} and~\eqref{eq:path-h-cf}--\eqref{eq:path-h-ff}; along $\QGF_{1,t'}$ the primitive vanishes except on $(\fhat, \fhat)$, eq.~\eqref{eq:path-h-ff-tp}.}
+\label{fig:path-primitives}
+\end{figure}
+
+The primitives are local bilinears in which every term contains one image of $\PacZ$, namely $V_+ = -2\PacZ\bar{\lambda}$ or $\PacZ(F) = \frac{1}{3}\bar{F}^\ddagger - \frac{\ii\sqrt{2}}{3}\psi_+$, times a letter of the raw output; the next proposition lists them.
+
+\begin{proposition}[Explicit primitives along the gauge path]\label{prop:path-primitives}
+For every compact $\fg$, every unitary $\cR$ and every renormalizable $(W, \Wb)$, on every pair of letters without derivatives:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item after the sum over the Lorentz components of its lines, every cut triangle is free of $1/\eps$; $\Theta_{t,0}$ has degree at most $2$ in $\hchg{t}$, $\Theta_{1,t'}$ is constant in $\hchg{t'}$ except on $(\fhat, \fhat)$, where it is affine; $(\QBV+\dsusy)\Theta_{t,t'} = 0$ on the two-site outputs; the class $(\iota\pi\otimes\iota\pi)\Theta_{t,t'}$ is $\frac{1}{64\pi^2}$ times the entry of~\eqref{eq:all-16-general} at coincident points, with no $\log\frac{3}{2}$ and for every $(t, t')$; and the four graphs of order $gW$ on $(\bar{\phi}, \bar{\phi})$ in $\Qstd$ sum to zero;
+  \item the individual triangles in $\Qstd$ and in $\Qsplit$ carry the weights of Tables~\ref{tab:pairs-kon}--\ref{tab:pairs-ff-split};
+  \item along $\QGF_{t,0}$, in units of $\frac{1}{16\pi^2}$, with the first factor of each bilinear at $I_1$ and the second at $I_2$, the primitive on $(\bar{\phi}_I, \hat{\psi}_+{}^J)$ is $16\pi^2h_I{}^J(t)$ of~\eqref{eq:H-Kon}, and on the other pairs
+  \begin{align}
+  h^{(2)}_{\mathrm{ac},0}\Theta_{t,0}(\ghc^A, \fhat{}_B) &= g^2C^A{}_{FC}C^F{}_{BE}\Big[-\tfrac{1}{4}\hchg{(1-t)}\big(4\log\tfrac{3}{2} - 1 + 2\hchg{t}\log\tfrac{3}{2}\big)(\partial_{+\dot{a}}\ghc^C)V_+{}^{\dot{a}E}\nonumber\\
+  &\qquad + \tfrac{1}{4}\hchg{(1-t)}\big(1 - 2\hchg{t}\log\tfrac{3}{2}\big)V_+{}^{\dot{a}C}(\partial_{+\dot{a}}\ghc^E)\nonumber\\
+  &\qquad + \hchg{(1-t)^2}\log\tfrac{3}{2}\big(\bar{\lambda}_{\dot{a}}{}^C V_+{}^{\dot{a}E} - V_{+\dot{a}}{}^C\bar{\lambda}^{\dot{a}E}\big)\Big],\label{eq:path-h-cf}\\
+  h^{(2)}_{\mathrm{ac},0}\Theta_{t,0}(\bar{\phi}_I, \fhat{}_B) &= \hchg{(1-t)}g^2\Big[\tfrac{1}{2}\big(1-2\log\tfrac{3}{2}\big)(t_E)^L{}_I(t_B)^K{}_L\,V_+{}^{\dot{a}E}(\partial_{+\dot{a}}\bar{\phi}_K)\nonumber\\
+  &\qquad + \tfrac{\ii}{4}\big(1-6\log\tfrac{3}{2}\big)(t_F)^K{}_IC^F{}_{BE}(\partial_{+\dot{a}}\bar{\phi}_K)V_+{}^{\dot{a}E}\Big]\nonumber\\
+  &\quad + 2\sqrt{2}\,g\,\hchg{(1-t)^2}\log\tfrac{3}{2}\,W_{ILM}(t_B)^M{}_N\,\PacZ(F^L)\,\hat{\psi}_+{}^N,\label{eq:path-h-phif}\\
+  h^{(2)}_{\mathrm{ac},0}\Theta_{t,0}(\hat{\psi}_+{}^I, \fhat{}_B) &= \hchg{(1-t)}g^2\Big[(t_E)^I{}_L(t_B)^L{}_K\Big(\tfrac{1}{6}\big(1-6\log\tfrac{3}{2}\big)(\partial_{+\dot{a}}V_+{}^{\dot{a}E})\hat{\psi}_+{}^K\nonumber\\
+  &\qquad\qquad + \tfrac{1}{3}V_+{}^{\dot{a}E}(\partial_{+\dot{a}}\hat{\psi}_+{}^K)\Big)\nonumber\\
+  &\qquad + \ii(t_F)^I{}_KC^F{}_{BE}\Big(\tfrac{1}{3}\big(3\log\tfrac{3}{2}-1\big)(\partial_{+\dot{a}}\hat{\psi}_+{}^K)V_+{}^{\dot{a}E}\nonumber\\
+  &\qquad\qquad + \tfrac{1}{12}\big(6\log\tfrac{3}{2}-5\big)\hat{\psi}_+{}^K(\partial_{+\dot{a}}V_+{}^{\dot{a}E})\Big)\Big],\label{eq:path-h-psif}\\
+  h^{(2)}_{\mathrm{ac},0}\Theta_{t,0}(\hat{\psi}_+{}^I, \hat{\psi}_+{}^J) &= \tfrac{\ii}{12}\hchg{(1-t)}g\Big[(t_E)^I{}_M\Wb^{MJK}\Big(\big(1-6\log\tfrac{3}{2}\big)(\partial_{+\dot{a}}V_+{}^{\dot{a}E})\bar{\phi}_K\nonumber\\
+  &\qquad\qquad + 2V_+{}^{\dot{a}E}(\partial_{+\dot{a}}\bar{\phi}_K)\Big)\nonumber\\
+  &\qquad + \Wb^{IKM}(t_E)^J{}_M\Big(\big(6\log\tfrac{3}{2}-1\big)\bar{\phi}_K(\partial_{+\dot{a}}V_+{}^{\dot{a}E}) - 2(\partial_{+\dot{a}}\bar{\phi}_K)V_+{}^{\dot{a}E}\Big)\Big],\label{eq:path-h-psipsi}
+  \end{align}
+  and, with $C^E{}_{AF}C^F{}_{BG}$ the colour factor of the first line of~\eqref{eq:all-16-general} on $(\fhat{}_A, \fhat{}_B)$,
+  \begin{equation}\label{eq:path-h-ff}
+  \begin{aligned}
+  h^{(2)}_{\mathrm{ac},0}\Theta_{t,0}(\fhat{}_A, \fhat{}_B) &= g^2C^E{}_{AF}C^F{}_{BG}\Big[-\tfrac{2\ii}{3}\hchg{(1-t)}\big(3\log\tfrac{3}{2}-1\big)\big((\partial_{+\dot{a}}\lambda^{\ddagger-}{}_E)V_+{}^{\dot{a}G}\\
+  &\qquad + V_+{}^{\dot{a}E}(\partial_{+\dot{a}}\lambda^{\ddagger-}{}_G)\big)\\
+  &\quad - \tfrac{\ii}{6}\hchg{(1-t)}\big(6\log\tfrac{3}{2}-5\big)\big(\lambda^{\ddagger-}{}_E(\partial_{+\dot{a}}V_+{}^{\dot{a}G}) + (\partial_{+\dot{a}}V_+{}^{\dot{a}E})\lambda^{\ddagger-}{}_G\big)\\
+  &\quad + \tfrac{1}{54}\big(19-18\hchg{t}-54\hchg{(1-t)}\log\tfrac{3}{2}\big)\big((\partial_{+\dot{a}}\partial_{+\dot{b}}V_+{}^{\dot{a}E})V_+{}^{\dot{b}G}\\
+  &\qquad + V_+{}^{\dot{a}E}(\partial_{+\dot{a}}\partial_{+\dot{b}}V_+{}^{\dot{b}G})\big)\\
+  &\quad + \tfrac{1}{216}\big(36\log\tfrac{3}{2}+49\big)(\partial_{+\dot{a}}V_{+\dot{b}}{}^E)(\partial_+{}^{\dot{a}}V_+{}^{\dot{b}G})\\
+  &\quad + \tfrac{1}{108}\big(95-90\hchg{t}-144\log\tfrac{3}{2}+108\hchg{t}\log\tfrac{3}{2}\big)(\partial_{+\dot{a}}V_+{}^{\dot{a}E})(\partial_{+\dot{b}}V_+{}^{\dot{b}G})\Big];
+  \end{aligned}
+  \end{equation}
+  \item along $\QGF_{1,t'}$, $h^{(2)}_{\mathrm{ac},0}\Theta_{1,t'} = 0$ on every pair except $(\fhat{}_A, \fhat{}_B)$, where
+  \begin{equation}\label{eq:path-h-ff-tp}
+  \begin{aligned}
+  h^{(2)}_{\mathrm{ac},0}\Theta_{1,t'}(\fhat{}_A, \fhat{}_B) &= g^2C^E{}_{AF}C^F{}_{BG}\Big[\tfrac{1}{216}\big(4-(36\log\tfrac{3}{2}+5)\hchg{t'}\big)\big((\partial_{+\dot{a}}\partial_{+\dot{b}}V_+{}^{\dot{a}E})V_+{}^{\dot{b}G}\\
+  &\qquad + V_+{}^{\dot{a}E}(\partial_{+\dot{a}}\partial_{+\dot{b}}V_+{}^{\dot{b}G})\big)\\
+  &\quad + \tfrac{1}{216}\big(36\log\tfrac{3}{2}+49-32\hchg{t'}\big)(\partial_{+\dot{a}}V_{+\dot{b}}{}^E)(\partial_+{}^{\dot{a}}V_+{}^{\dot{b}G})\\
+  &\quad + \tfrac{1}{108}\big(5-36\log\tfrac{3}{2}-4\hchg{t'}\big)(\partial_{+\dot{a}}V_+{}^{\dot{a}E})(\partial_{+\dot{b}}V_+{}^{\dot{b}G})\Big],
+  \end{aligned}
+  \end{equation}
+  so that the raw split bilinear on $(\fhat{}_A, \fhat{}_B)$ is its class plus $(\QBV+\dsusy)$ of~\eqref{eq:path-h-ff-tp} at $\hchg{t'} = 1$, an exact term with $\log\frac{3}{2}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Every triangle is evaluated from the vertices of $-S_{\mathrm{int}}/\hbar$ in~\eqref{eq:L-vec}--\eqref{eq:L-bv-xi} and the propagators $P_{t,t'}(\eps,L) = \QGF_{t,t'}\mathcal{D}_{\eps,L}$, with the cuts of~\eqref{eq:s1-master-workflow}. After $q = q' + k_1^*$ the proper-time integrals reduce to
+\[
+\int_{[1,\infty)^2}\Big[\tau_2^j\,\tau_3^k\,\tau_{\mathrm{tot}}^{-(j+k+2)}\Big]^{\tau_m = 1}_{\tau_m = 0}\,\dd u\,\dd v \;\in\; \mathbb{Q} + \mathbb{Q}\log 2 + \mathbb{Q}\log 3,
+\]
+of which~\eqref{eq:three-master-uv-ints} are the three simplest.\footnote{The propagator of $\QGF_{t,t'}$ is $\langle\Phi_1(-k)\Phi_2(k)\rangle = (-1)^{|\Phi_1|+1}\{\Phi_2^\ddagger, \Phi_2\}\,[\QGF\Phi_1(-k)]_{\Phi_2^\ddagger}\,\mathcal{D}_{\eps,L}(k)$. It reproduces the propagators of Tables~\ref{tab:sigma-propagators}--\ref{tab:tp1-vector-propagators} entry by entry and obeys $\langle(\QBV+\dsusy)(ab)\rangle = (-1)^{|a|}\{a,b\}(K_\eps - K_L)$ on every pair of letters and for symbolic $(t, t')$.} The class is evaluated with $\iota\pi$ of Theorem~\ref{thm:split}. Equation~\eqref{eq:two-leg-Theta-homotopy} then follows letter by letter from~\eqref{eq:two-site-sdr}, and the primitives are $h^{(2)}_{\mathrm{ac},0}$ applied to the raw sums, written with the colour tensors of~\eqref{eq:all-16-general}. All identities hold exactly, with $t$ and $t'$ symbolic and with $\log\frac{3}{2}$ kept as a separate constant. The colour tensors are evaluated in two models, $\mathfrak{su}(2)$ with two doublets and a singlet and $\mathfrak{su}(2)$ with three adjoints. The weights of item~(2) are the coefficients of each graph's class on the lines of~\eqref{eq:all-16-general}. This evaluation in canonical unshifted coordinates agrees with the tables on every row, in both gauges and including every constant $\log\frac{3}{2}$. The comparison sums the ghost lines $\ghc$--$V^\ddagger$ and $\ghc$--$D^\ddagger$ of the unshifted coordinates into the line $\ghc$--$\ghc'$ of the tables, and the graphs with the same lines over their vertices.\footnote{The weights are ratios of a class to a line of~\eqref{eq:all-16-general}, so they are independent of the sign convention of $g$; all 160 rows of Tables~\ref{tab:pairs-kon}--\ref{tab:pairs-ff-split} with a nonzero entry agree.} At $\hchg{t} = 1$ and $\hchg{t'} = 0$ the primitives~\eqref{eq:path-h-ff} and~\eqref{eq:path-h-ff-tp} agree, with the coefficients $\frac{1}{54}$, $\frac{1}{216}(36\log\frac{3}{2}+49)$ and $\frac{1}{108}(5-36\log\frac{3}{2})$.
+\end{proof}
+
+The pairing of the letters in~\eqref{eq:hol-kernel} is fixed by the same computation.\footnote{Evaluating~\eqref{eq:hol-kernel} on $s_0$ of~\eqref{eq:bv-completed-q-action} with $\{\ghc^M, \fhat{}_N\}_{\mathrm{hol}} = +4\delta^M{}_N$ and $\{\hat{\psi}_+{}^M, \bar{\phi}_N\}_{\mathrm{hol}} = +\ii\sqrt{2}\,\delta^M{}_N$, as a right derivative on the first slot and a left derivative on the second, reproduces the classes of all pairs from the component action, and with them every absolute sign of~\eqref{eq:all-16-general}; the opposite pairing fails on every nonzero pair with this derivative rule.} Proposition~\ref{prop:path-primitives}(4) also separates two properties of the split gauge: its class is rational graph by graph on every pair, while its raw output on $(\fhat, \fhat)$ differs from the class, since the contact lines of that pair carry the non-holomorphic numerator $k^2$.
+
 \subsubsection{Gaugino pairs}
 
 The physical letter $\bar{\lambda}_{\dot{a}}{}^A$ is $s_0$-closed up to a gauge rotation and is cohomologous to $-\frac{1}{2}\partial_{+\dot{a}}\ghc^A$ by~\eqref{eq:Vplus-soldering}. We evaluate the graphs with $\bar{\lambda}_{\dot{a}}$ as an operator letter. In both gauges the class vanishes on
@@ -1781,6 +1956,78 @@ $\Qsplit$ & sum & $\tfrac{2 p_{1,+\dot{+}} p_{1,+\dot{-}} + 3 p_{1,+\dot{+}} p_{
 \label{tab:pairs-deriv-matter}
 \end{table}
 
+The split-gauge rule~\eqref{eq:sector-derivative-rule} rests on holomorphic numerators. In the standard gauge a derivative on a letter meets the antiholomorphic components $q'_{-\dot{b}}$ of the gauge and fermion lines, and Lemma~\ref{lem:cut-scaling} reduces the derivative towers of $\Qstd$ to three finite computations for every pair and every $(m_1, m_2)$: the power poles of the cut graphs, the logarithms of the three counterterms of~\eqref{eq:three-ct-div-lock}, and the finite remainder. We carry them out on the pairs $(\bar{\phi}, \hat{\psi}_+)$, $(\ghc, \fhat)$ and $(\bar{\phi}, \fhat)$ with one holomorphic derivative on either letter and with one on each (Figure~\ref{fig:std-derivative-tower}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.10, 2.35) {(a)};
+    \node[fins] (O) at (0.40, 1.10) {};
+    \fxi{O}{150}{0.40cm}
+    \node[fvtx] (I1) at (1.90, 1.90) {};
+    \node[fvtx] (I2) at (1.90, 0.30) {};
+    \draw[fglu] (O) -- node[above left=-2pt, lbl] {$V_+V_-$} (I1);
+    \draw[fcut] (I1) -- (I2);
+    \draw[ffer] (I2) -- node[below left=-2pt, lbl] {$\bar{\lambda}\lambda_-$} (O);
+    \draw[fgho] (I1) -- (2.80, 2.10);
+    \draw[fgho] (I2) -- (2.80, 0.10);
+    \node[lbl] at (1.30, -0.30) {$q'_{-\dot{b}}q'_+{}^{\dot{b}}$: $\eps^{-1}$};
+  \end{scope}
+  \begin{scope}[shift={(4.6,0)}]
+    \node[tag] at (-0.10, 2.35) {(b)};
+    \node[fins] (O) at (0.40, 1.10) {};
+    \fxi{O}{150}{0.40cm}
+    \node[fvtx] (I1) at (1.90, 1.90) {};
+    \node[fvtx] (I2) at (1.90, 0.30) {};
+    \draw[fbos] (O) -- (I1);
+    \draw[fglu] (I1) -- (I2);
+    \draw[ffer] (I2) -- (O);
+    \draw[fglu] (I1) -- (2.80, 2.10) node[right, lbl] {$V_+$};
+    \draw[ffer] (I2) -- (2.80, 0.10) node[right, lbl] {$\bar{\lambda}$};
+    \node[lbl] at (1.30, -0.30) {$\log(\eps\mu^2)$: $A_{\mathcal{O}}$};
+  \end{scope}
+  \begin{scope}[shift={(9.2,0)}]
+    \node[tag] at (-0.10, 2.35) {(c)};
+    \fill[BrickRed!14] (0.2, 0.2) -- (2.6, 0.2) -- (0.2, 2.2) -- cycle;
+    \draw[line width=0.6pt] (0.2, 0.2) -- (2.6, 0.2) -- (0.2, 2.2) -- cycle;
+    \node[lbl] at (0.95, 0.80) {$r_1^a r_2^b r_3^c$};
+    \node[lbl] at (1.40, -0.30) {class $=$ simplex moments};
+  \end{scope}
+\end{tikzpicture}
+\caption{Standard-gauge derivative towers (Proposition~\ref{prop:std-derivative-towers}); purple dashed leg with a dot: the external supersymmetry ghost $\xi$ of the letter components $\lambda^{\ddagger-}$ and $\bar{F}^\ddagger$. (a) A cut graph with antiholomorphic lines (coiled $\langle V_+V_-\rangle$, solid $\langle\bar{\lambda}\lambda_-\rangle$), where the contraction $q'_{-\dot{b}}q'_+{}^{\dot{b}}$ produces the pole $\eps^{-1}$ in single Lorentz components, cancelling in the sum over the components of each line; (b) an uncut graph whose logarithm is the operator counterterm $A_{\mathcal{O}}$ into $V_+\bar{\lambda}$ and $V_+\ghc$, eq.~\eqref{eq:konishi-deriv-AO}; (c) the finite remainder, whose class is the simplex moment of~\eqref{eq:all-deriv-shift}.}
+\label{fig:std-derivative-tower}
+\end{figure}
+
+The three computations give the following statement, evaluated in the adjoint benchmark of Example~\ref{ex:benchmark-adjoint-path}.
+
+\begin{proposition}[Standard-gauge derivative towers: poles, counterterms and finite remainder]\label{prop:std-derivative-towers}
+In $\Qstd$, for the adjoint benchmark with $\fg = \mathfrak{u}(2)$ and $W = \Wb = 0$, and for the operators $\tr(\partial_+^{m_1}\mathcal{X}\,\partial_+^{m_2}\mathcal{Y})$ with $(\mathcal{X}, \mathcal{Y}) \in \{(\bar{\phi}, \hat{\psi}_+), (\ghc, \fhat), (\bar{\phi}, \fhat)\}$ and the derivative patterns $(\partial_{+\dot{+}}\mathcal{X}, \mathcal{Y})$, $(\mathcal{X}, \partial_{+\dot{+}}\mathcal{Y})$, $(\partial_{+\dot{+}}\mathcal{X}, \partial_{+\dot{-}}\mathcal{Y})$:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item \emph{Poles of the cut graphs.} No cut graph carries $\log\eps$. On $(\bar{\phi}, \hat{\psi}_+)$ no cut graph carries any pole. On $(\ghc, \fhat)$ and $(\bar{\phi}, \fhat)$ single Lorentz components of a graph carry the power pole $\eps^{-1}$ from $q'_{-\dot{b}}q'_+{}^{\dot{b}}$, for instance the graph with the lines $\ghc\,\ghc'$, $VV^\ddagger$ (cut) and $VV$; their sum over the components of each line is pole-free, graph by graph, and in $\Qsplit$ no component carries a pole.
+  \item \emph{Counterterms.} $\mathcal{O}^{\mathrm{CT}}_{1,\mathrm{div}} = A_{\mathcal{O}}\log(\eps\mu^2)$ with $A_{\mathcal{O}} \neq 0$, the mixing of the plain derivative $\partial_{+\dot{c}}$ into $V_{+}\bar{\lambda}$, $V_+\ghc$ and $V_+\bar{\phi}$; $(s_0\mathcal{O})^{\mathrm{CT}}_{1,\mathrm{div}} = A_P\log(\eps\mu^2)$; there is no one-letter logarithm, $A_1 = 0$, and no power counterterm. The relation~\eqref{eq:three-ct-two-leg}, $\QBV A_{\mathcal{O}} - \{A_S, \mathcal{O}\}_0 = A_P$, holds exactly on every pattern except $(\partial_{+\dot{+}}\bar{\phi}, \partial_{+\dot{-}}\fhat)$, where $A_P$ was not evaluated.\footnote{With the superpotentials $W = y\tr\phi^3/3$, $\Wb = \bar{y}\tr\bar{\phi}^3/3$ the Konishi patterns $(\partial_{+\dot{+}}\bar{\phi}, \hat{\psi}_+)$ and $(\partial_{+\dot{+}}\bar{\phi}, \partial_{+\dot{-}}\hat{\psi}_+)$ add a Yukawa logarithm of order $y\bar{y}$ on $\bar{\phi}\psi_+$ to $A_{\mathcal{O}}$ and $F\bar{\phi}$ to $A_P$, the $W\Wb$ cut triangle has no pole, and the relation still holds exactly.}
+  \item \emph{Finite remainder.} The class of $s_1\mathcal{O}$ in $\Qstd$ equals its class in $\Qsplit$, which for each attachment equals the simplex moment $\ii^{m_1+m_2}\langle f\rangle_{R_1}$ of~\eqref{eq:all-deriv-shift} times the class at $(m_1, m_2) = (0,0)$; the raw outputs differ by $(\QBV+\dsusy)U$ with $U$ local and carrying every $\log\frac{3}{2}$.
+\end{enumerate}
+For $\tr(\bar{\phi}\,\partial_{+\dot{c}}\hat{\psi}_+)$ the operator counterterm is, in the trace normalization of the benchmark and with $\varepsilon^{\dot{+}\dot{-}} = +1$,
+\begin{equation}\label{eq:konishi-deriv-AO}
+A_{\mathcal{O}} = 2\sqrt{2}\,\ii\,g^2\,\tr\!\Big(V_{+\dot{c}}\big(\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}}\big) + \bar{\lambda}_{\dot{c}}\,f^{(1)}_{++}\Big),
+\end{equation}
+and $\QBV$ of~\eqref{eq:konishi-deriv-AO} reproduces $A_P + \{A_S, \mathcal{O}\}_0$ on $\ghc\,\bar{\lambda}$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:cut-scaling} the cut graphs are sums of $\eps^{-k}C_k$ and $C_0$. Every $C_k$ was computed with the exact proper-time integrals of the proof of that lemma, with $k = 0$ compared against~\eqref{eq:three-master-uv-ints}, for every field on every line and leg, both attachments of the trace, the three cut lines, the quartic and the $2\to 1$ bubbles. The counterterms come from the uncut graphs through $\mathcal{O}$ ($A_{\mathcal{O}}$, $A_1$), through $s_0\mathcal{O}$ with a spectator letter ($A_P$) and through the bulk bilinears ($A_S$, and the finite restoring counterterm, whose bracket with $\mathcal{O}$ vanishes). Each relation of the statement is an identity between polynomials in the external spinor momenta with exact coefficients, the constant $\log\frac{3}{2}$ kept separate, and it holds term by term. For~(3) the moment is
+\[
+\begin{aligned}
+\langle f\rangle_{R_1} &= 2\int_{R_1}f\,\dd r_1\dd r_2,\\
+f &= \prod_{\substack{\alpha\\\mathcal{X}\text{-derivatives}}}\big((1-r_1)p_{1,+\dot{c}_\alpha} + (1-r_1-r_2)p_{2,+\dot{c}_\alpha}\big)\prod_{\substack{\beta\\\mathcal{Y}\text{-derivatives}}}\big(r_1p_{1,+\dot{d}_\beta} + (r_1+r_2)p_{2,+\dot{d}_\beta}\big),
+\end{aligned}
+\]
+with the two densities exchanged for the second attachment. For instance, one derivative on $\mathcal{X}$ gives $\ii\langle f\rangle = \frac{\ii}{3}(2p_{1,+\dot{+}} + p_{2,+\dot{+}})$. The primitive $U$ is the two-site homotopy of the difference of the raw outputs.
+\end{proof}
+
+The logarithm~\eqref{eq:konishi-deriv-AO} is gauge-variant: the plain derivative of the Konishi current mixes with the partner whose free variation gives the terms $\ghc\,\bar{\lambda}$ of $A_P + \{A_S, \mathcal{O}\}_0$. This is the counterterm side of the covariant completion of Section~\ref{subsec:three-leg-dressing}, and it leaves the class of $s_1$ untouched.
+
 \subsubsection{Counterterm graphs pair by pair}
 
 The counterterm vertices of the action enter $s_1$ through the contact derivation of Proposition~\ref{prop:s1-decomposition}, and the composite counterterms through~\eqref{eq:three-ct-two-leg}. In the standard gauge the bulk counterterm at order $\hbar$ has three parts, in units of $\frac{1}{16\pi^2}$:
@@ -1823,16 +2070,48 @@ $\tr(\bar{\phi}\,\bar{\phi})$ & $0$ & $0$ & $0$ & yes & $0$ & -- \\
 \label{tab:pairs-ct}
 \end{table}
 
-\subsubsection{Independent check with complex representations}
+\subsubsection{Complex representations, the superpotential and the anomalous dimensions}
 
-The weights above are representation independent, and their totals reproduce~\eqref{eq:all-16-general}. A separate evaluation of the same graphs with complex matter reproduces every colour component of~\eqref{eq:all-16-general} in both gauges, including the lines of order $g\Wb$, the gaugino pairs and the derivative patterns, with equal classes in the two gauges, no $\log\frac{3}{2}$ in any class and no $1/\eps$. It uses the gauge algebra $\mathfrak{u}(2)$ with $\cR = \mathbf{2}\oplus\bar{\mathbf{2}}\oplus\mathbf{1}$ and $W = yS\tilde{Q}Q + \frac{y}{3}S^3$, and $\mathfrak{su}(3)$ with $\mathbf{3}\oplus\bar{\mathbf{3}}\oplus\mathbf{1}$ on the matter pairs. The superpotential $W$ enters there through exact standard-gauge terms, the complex-representation form of the graphs of order $W\Wb$ and $gW$ in Tables~\ref{tab:pairs-kon} and~\ref{tab:pairs-phif}; in units of $\frac{1}{16\pi^2}$ they read
+The weights above are representation independent, and their totals reproduce~\eqref{eq:all-16-general}. A separate evaluation of the same graphs with complex matter reproduces every colour component of~\eqref{eq:all-16-general} in both gauges, including the lines of order $g\Wb$, the gaugino pairs and the derivative patterns, with equal classes in the two gauges, no $\log\frac{3}{2}$ in any class and no $1/\eps$. It uses the gauge algebra $\mathfrak{u}(2)$ with $\cR = \mathbf{2}\oplus\bar{\mathbf{2}}\oplus\mathbf{1}$ and $W = yS\tilde{Q}Q + \frac{y}{3}S^3$, and $\mathfrak{su}(3)$ with $\mathbf{3}\oplus\bar{\mathbf{3}}\oplus\mathbf{1}$ on the matter pairs. The superpotential $W$ enters there through exact standard-gauge terms, the complex-representation form of the graphs of order $W\Wb$ and $gW$ in Tables~\ref{tab:pairs-kon} and~\ref{tab:pairs-phif}. In units of $\frac{1}{16\pi^2}$, the part of $s_1$ of order $W\Wb$ on $(\bar{\phi}_J, \hat{\psi}_+{}^I)$ and its primitive are
 \begin{equation}\label{eq:pairs-w-terms}
+\Delta_y = +\ii\sqrt{2}\log\tfrac{3}{2}\;\Wb^{IKL}W_{JML}\,F^M\bar{\phi}_K = (\QBV + \dsusy)U_y,\qquad
+U_y = \ii\sqrt{2}\log\tfrac{3}{2}\;\Wb^{IKL}W_{JML}\,\PacZ(F^M)\,\bar{\phi}_K,
+\end{equation}
+with one constant on every colour component, in $\mathfrak{u}(2)$ and in $\mathfrak{su}(3)$; it is the term of order $W\Wb$ of~\eqref{eq:amp-S5-WWb} and~\eqref{eq:H-Kon} with the indices relabelled, and $\pi U_y = 0$ because $\pi\PacZ = 0$. On $(\bar{\phi}_I, \fhat{}_B)$ the part of order $gW$ is $2\sqrt{2}\,g\log\frac{3}{2}\,W_{ILM}(t_B)^M{}_N\,F^L\hat{\psi}_+{}^N$, the image of the term of order $gW$ in~\eqref{eq:path-h-phif} at $t = 0$. In $\Qsplit$ neither term occurs, so the transport between the gauges removes every dependence of $s_1$ on $W$.
+
+The same theory with $W \neq 0$ also fixes the operator logarithms of the two-letter operators and their one-loop anomalous dimensions. Take $\mathfrak{u}(2)$ with $\cR = \mathbf{2}\oplus\bar{\mathbf{2}}\oplus\mathbf{1}$, the quark $Q$, the antiquark $\tilde{Q}$ and the singlet $S$, with $W = yS\tilde{Q}Q + \frac{y}{3}S^3$ and $\Wb = W^\dagger$, so that $|y|^2 = y\bar{y}$. The partial Konishi currents are $K_Q = \bar{\phi}_Q\hat{\psi}_+{}^Q$, $K_{\tilde{Q}}$ and $K_S$, the Konishi current is $K = K_Q + K_{\tilde{Q}} + K_S$ and the baryon current is $B = K_Q - K_{\tilde{Q}}$. The logarithm of $\mathcal{O}^{\mathrm{CT}}_1$ splits into a vertex part $A_{\mathcal{O}}$ and a field part, the derivation $\{G_S, -\}$ of the letter rescalings in $A_S = (\QBV+\dsusy)G_S$ of~\eqref{eq:bulk-ct-parts}. With $\gamma$ equal to $-2$ times the coefficient of $\log(L\mu^2)$ on the physical component of the operator at scale $L$, Table~\ref{tab:gamma-superspace} lists the computed values against the superspace prediction
+\begin{equation}\label{eq:gamma-superspace}
 \begin{gathered}
--\ii\sqrt{2}\log\tfrac{3}{2}\;\Wb^{IKL}W_{JML}\,F^M\bar{\phi}_K\quad\text{on }(\bar{\phi}_J, \hat{\psi}_+{}^I),\\
-\sqrt{2}\,gy\log\tfrac{3}{2}\;F\cdot\hat{\psi}_+\quad\text{on }(\bar{\phi}, \fhat),
+\gamma(J_I) = (\Wb W)^I{}_I\,J_I + 2\sum_{\substack{K,L\\\mathrm{flavours}}}\Wb^{IKL}W_{IKL}\,J_K,\\
+\gamma(\bar{\phi}_I\bar{\phi}_J) = \gamma(\hat{\psi}_+{}^I\hat{\psi}_+{}^J) = \gamma_I + \gamma_J,\qquad \gamma_I = \tfrac{1}{2}(\Wb W)^I{}_I,
 \end{gathered}
 \end{equation}
-with $y$ the coupling of $W$ in that example.
+of~\eqref{eq:konishi-family-gamma} and of the chiral ring.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}l l c c c c@{}}
+\toprule
+operator & basis & vertex $A_{\mathcal{O}}$ & field part & $\gamma$ (one loop) & superspace~\eqref{eq:gamma-superspace} \\
+\midrule
+$K_Q$ & $(K_Q, K_{\tilde{Q}}, K_S)$ & $(0, 2, 4)$ & $(2, 0, 0)$ & $(2, 2, 4)$ & $(2, 2, 4)$ \\
+$K_{\tilde{Q}}$ & $(K_Q, K_{\tilde{Q}}, K_S)$ & $(2, 0, 4)$ & $(0, 2, 0)$ & $(2, 2, 4)$ & $(2, 2, 4)$ \\
+$K_S$ & $(K_Q, K_{\tilde{Q}}, K_S)$ & $(2, 2, 8)$ & $(0, 0, 8)$ & $(2, 2, 16)$ & $(2, 2, 16)$ \\
+$K$ & $(K_Q, K_{\tilde{Q}}, K_S)$ & $(4, 4, 16)$ & $(2, 2, 8)$ & $(6, 6, 24)$ & $3(\Wb W)^I{}_I J_I$ \\
+$B = K_Q - K_{\tilde{Q}}$ & $(K_Q, K_{\tilde{Q}}, K_S)$ & $(-2, 2, 0)$ & $(2, -2, 0)$ & $0$ & $0$ \\
+$\bar{\phi}_Q\cdot\bar{\phi}_{\tilde{Q}}$ & $(\bar{\phi}_Q\cdot\bar{\phi}_{\tilde{Q}}, \bar{\phi}_S^2)$ & $0$ & $(2, 0)$ & $2 = \gamma_Q + \gamma_{\tilde{Q}}$ & $2$ \\
+$\bar{\phi}_S^2$ & $(\bar{\phi}_Q\cdot\bar{\phi}_{\tilde{Q}}, \bar{\phi}_S^2)$ & $0$ & $(0, 8)$ & $8 = 2\gamma_S$ & $8$ \\
+$\hat{\psi}_+{}^Q\cdot\hat{\psi}_+{}^{\tilde{Q}}$ & itself & $0$ & $2$ & $2 = \gamma_Q + \gamma_{\tilde{Q}}$ & $2$ \\
+\bottomrule
+\end{tabular}
+\caption{One-loop operator logarithms with $W \neq 0$ in $\Qstd$, in units of $\frac{|y|^2}{16\pi^2}$, for $\mathfrak{u}(2)$ with $\cR = \mathbf{2}\oplus\bar{\mathbf{2}}\oplus\mathbf{1}$, where $\gamma_Q = \gamma_{\tilde{Q}} = |y|^2$ and $\gamma_S = 4|y|^2$: the vertex part, the field part from the letter rescalings, their sum $\gamma$, and the prediction~\eqref{eq:gamma-superspace}. Every row obeys~\eqref{eq:three-ct-two-leg}, with the one-letter term $s^{(1)}(A_1)$ on $K_Q$, $K_{\tilde{Q}}$ and $B$, and has no $1/\eps$; the conserved baryon current has $\gamma = 0$, and the chiral-ring composites have no vertex logarithm.}
+\label{tab:gamma-superspace}
+\end{table}
+
+The vertex and field parts enter in the ratio $2 : 1$, computed here on three independent entries, and this ratio produces the factor $6$ of $\gamma(\mathcal{O}_{\mathrm{Kon}}) = 6\sum_{\substack{I\\\mathrm{flavours}}}\gamma_IJ_I$ in~\eqref{eq:konishi-family-gamma}. For three adjoint chiral multiplets with $\gamma_\Phi = 0$, as in $\mathcal{N}=4$ super Yang--Mills theory, the gauge part $-2g^2C_2(\mathrm{adj})/16\pi^2$ of $\gamma_\Phi$~\cite{AGJ} fixes the Yukawa part to $+2g^2N/16\pi^2$, which gives the value $\gamma_{\mathcal{K}} = \frac{3g^2N}{4\pi^2}$ of Lemma~\ref{lem:konishi-ct}(2).\footnote{For the composites charged under the rotation $N_{\bar{\Phi}} - N_\Phi$ of the free action, such as $\bar{\phi}\bar{\phi}$ and $\hat{\psi}_+\hat{\psi}_+$, the field part of order $g^2$ depends on how the closed rotation is split between $\Phi$ and $\bar{\Phi}$; the gauge fermion of $\Qstd$ places the gauge logarithm of the matter multiplets on $\bar{\psi}$, and the physical anomalous dimension of such a composite is fixed by the two-point function with its conjugate, a computation with chiral letters that lies beyond the antichiral letters of this chapter.}
 
 
 \subsubsection{One external gauge field, pair by pair}
@@ -1849,10 +2128,10 @@ pair & $\Qsplit$: every graph $0$ & $\Qstd$: $V_{-\dot{a}}$ parts $0$ & $\Qstd$:
 \midrule
 $(\bar{\phi}, \fhat)$ & yes & yes & yes & no \\
 $(\bar{\phi}, \hat{\psi}_+)$ & yes & yes & no & no \\
-$(\ghc, \fhat)$ & yes & -- & -- & -- \\
+$(\ghc, \fhat)$, $(\fhat, \ghc)$ & yes & yes & no & no \\
 $(\hat{\psi}_+, \fhat)$ & yes & -- & -- & -- \\
 $(\hat{\psi}_+, \hat{\psi}_+)$ & yes & -- & -- & -- \\
-$(\fhat, \fhat)$ & yes & -- & -- & -- \\
+$(\fhat, \fhat)$ & yes & yes & yes & no \\
 \bottomrule
 \end{tabular}
 \caption{The graphs of order $g^3$ with one external gauge field $V_\mu$ and two projected output letters, on one pair of each class (--: not evaluated): boxes with $V_\mu$ at each of the three positions along the loop, triangles with a quartic vertex, and on $\fhat$ the triangle of $f_{++}^{(2)}$, each with the cut on every line, evaluated exactly at rational momenta. The last column records whether the standard-gauge sum equals the naive covariant completion of the raw output of order $g^2$.}
@@ -1869,8 +2148,433 @@ In $\Qsplit$ every such graph vanishes on the pairs evaluated, as Proposition~\r
 Z, Z' \in \{\bar{\phi}_K,\ \hat{\psi}_+{}^K,\ \fhat{}_K\},
 \end{gathered}
 \end{equation}
-which is the rule~\eqref{eq:covariantization-rule} on the two outputs; with $\ghc = \varphi^\ddagger = 0$ it gives $Q_1$ on every pair of physical letters. In $\Qstd$ the components on $V_{-\dot{a}}$ cancel on the pairs evaluated. On the Konishi pair the graphs of order $g^3$ cancel between adjacent cut placements, as Proposition~\ref{prop:gauge-dressing}(2) states, and the physical result $\tr_\cR(\bar{\lambda}_{\dot{a}}\bar{\lambda}^{\dot{a}})$ needs no gauge field. On $(\bar{\phi}, \fhat)$ their components on $V_{+\dot{a}}$ are nonzero and contain $\log\frac{3}{2}$, and their sum is not the naive covariant completion $\partial \mapsto \nabla$ of the raw standard output of order $g^2$. The covariant form~\eqref{eq:pairs-covariant-lines} is a statement about the class, which exact terms realize in either gauge; Proposition~\ref{prop:gauge-dressing}(3) exhibits the exact term of $\Qstd$ on the bilinears $\mathcal{O}_\omega$.
+which is the rule~\eqref{eq:covariantization-rule} of Section~\ref{subsec:three-leg-dressing} on the two outputs; with $\ghc = \varphi^\ddagger = 0$ it gives $Q_1$ on every pair of physical letters.
+
+In the standard gauge the components on $V_{-\dot{a}}$ cancel on the pairs evaluated. On the Konishi pair the graphs of order $g^3$ cancel between adjacent cut placements, as Proposition~\ref{prop:gauge-dressing}(2) states, and the physical result needs no gauge field. On $(\ghc, \fhat)$ and its mirror every graph type vanishes after the sum over its cut placements, at each of the three positions of the gauge field. On $(\bar{\phi}, \fhat)$ the components on $V_{+\dot{a}}$ are nonzero and contain $\log\frac{3}{2}$. On $(\fhat, \fhat)$ the triangles of the quadratic part of the curvature on the two letters carry $\log\frac{3}{2}$ with opposite values. On none of these pairs is the sum the naive covariant completion $\partial \mapsto \nabla$ of the raw standard output of order $g^2$. The covariant form~\eqref{eq:pairs-covariant-lines} is a statement about the class, which exact terms realize in either gauge. Proposition~\ref{prop:gauge-dressing}(3) exhibits the exact term of the standard gauge on the bilinears $\mathcal{O}_\omega$, and Proposition~\ref{prop:g3-fieldstrength} gives the class-level form on the field-strength pairs.
 % === END all-pairs section ===
+
+%======================================================================
+\subsection{The covariant gauge family on every pair of letters}\label{subsec:gf-family}
+
+The gauge path begins at $\sigma = 1$. Its first leg, the covariant family $\QGF_{\mathrm{cov}}(\sigma)$ of Proposition~\ref{prop:gauge}, joins the Lorenz--Feynman gauge $\QLF$ at $\sigma = 0$, the gauge of textbook computations, to $\Qstd$. A physical answer cannot depend on $\sigma$, while the counterterms and the raw outputs can. This section computes at one loop, on every pair of letters, what depends on $\sigma$: the three counterterms of Lemma~\ref{lem:composite-ct-trio}, the operator logarithms and the finite variation $s_1$. The parameter enters through three lines; on the colour-open Konishi operator it enters the uncut exchange triangles alone; on every pair it leaves a logarithm $r(\sigma)$ in the operator counterterm; and $s_1$ changes by an exact local transport on the pairs with the letter $\fhat$.
+
+\subsubsection{Where the gauge parameter enters the Feynman rules}
+
+In the unshifted coordinates the interaction $S_{\mathrm{int}}(\xi_0)$, the free differential $\QBV$ and the supersymmetry variation $\dsusy$ are independent of $\sigma$, and the gauge-fixing operator of Proposition~\ref{prop:gauge} carries the whole $\sigma$-dependence. Its two defining relations differ:
+\begin{equation}\label{eq:gf-two-relations}
+\big[\QBV,\, \QGF_{\mathrm{cov}}(\sigma)\big] = (-\nabla^2)\,\mathbf{1}_{\sE},\qquad
+\big[\dsusy,\, \QGF_{\mathrm{cov}}(\sigma)\big] = \hchg{(\sigma - 1)}\times\big(\text{a $\sigma$-independent operator}\big).
+\end{equation}
+For $\sigma < 1$ the propagator is therefore built from $\QBV$ alone, and the quadratic functional $\SsusyBV$ is a two-point vertex of the interaction (Section~\ref{subsec:split-free}). At $\sigma = 1$ both commutators are those of~\eqref{eq:A2}: every graph with a two-point vertex of $\SsusyBV$ on a loop line cancels, and the free differential $\QBV + \dsusy$ of this chapter is recovered.
+
+We shift the antifields once by the standard gauge fermion, $\varphi^\ddagger_\Lambda \mapsto \varphi^\ddagger_\Lambda - \delta_l\Psi_1/\delta\varphi^\Lambda$. This canonical transformation is independent of $\sigma$, and the letters contain none of the shifted antifields $V^{\mu\ddagger}, D^\ddagger, B'^\ddagger, \ghc'^\ddagger$, so they are the same functions before and after the shift. In the shifted coordinates three Feynman rules of the family depend on $\sigma$ (Figure~\ref{fig:gf-sigma-lines}); every other vertex and every other propagator of Table~\ref{tab:sigma-propagators} that touches a vertex or a letter is that of $\Qstd$:
+\begin{equation}\label{eq:gf-sigma-lines}
+\begin{gathered}
+\langle V_\mu{}^A(-k)\,D^B(k)\rangle_\sigma = \hchg{\sigma}\,\langle V_\mu{}^A(-k)\,D^B(k)\rangle_1,\qquad
+\langle\ghc^A(-k)\,D^\ddagger_B(k)\rangle_\sigma = \ii\hchg{(1-\sigma)}\,\delta^A{}_B\,\mathcal{D}_{\eps,L}(k),\\
+\QGF_{\mathrm{cov}}(\sigma)\,\dsusy\,\QGF_{\mathrm{cov}}(\sigma)\big|_{\ghc^A \to \lambda^{\ddagger +}{}_B} = -\ii\hchg{(\sigma - 1)}\,\delta^A{}_B\,k^2,\qquad
+\QGF_{\mathrm{cov}}(\sigma)\,\dsusy\,\QGF_{\mathrm{cov}}(\sigma)\,\dsusy\,\QGF_{\mathrm{cov}}(\sigma) = 0 .
+\end{gathered}
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.15, 0.85) {(a)};
+    \draw[fglu] (0,0) -- (0.85,0);
+    \fill (0.85,0) circle (1.3pt);
+    \draw[faux] (0.85,0) -- (1.70,0);
+    \node[lbl, anchor=east] at (-0.02,0) {$V_\mu{}^A$};
+    \node[lbl, anchor=west] at (1.72,0) {$D^B$};
+    \node[lbl] at (0.85,-0.55) {$-\hchg{\sigma}\,\kappa^{AB}k_\mu\,\mathcal{D}_{\eps,L}(k)$};
+  \end{scope}
+  \begin{scope}[shift={(4.3,0)}]
+    \node[tag] at (-0.15, 0.85) {(b)};
+    \draw[fghoa] (0.85,0) -- (0,0);
+    \fill (0.85,0) circle (1.3pt);
+    \draw[fcon] (0.85,0) -- (1.70,0);
+    \node[lbl, anchor=east] at (-0.02,0) {$\ghc^A$};
+    \node[lbl, anchor=west] at (1.72,0) {$D^\ddagger_B$};
+    \node[lbl] at (0.85,-0.55) {$+\ii\hchg{(1-\sigma)}\,\delta^A{}_B\,\mathcal{D}_{\eps,L}(k)$};
+  \end{scope}
+  \begin{scope}[shift={(8.4,0)}]
+    \node[tag] at (-0.15, 0.85) {(c)};
+    \draw[fghoa] (1.05,0) -- (0,0);
+    \draw[fcon] (1.05,0) -- (1.80,0);
+    \node[rectangle, draw=black!85, fill=white, minimum size=2.4mm, inner sep=0pt] (d) at (1.80,0) {};
+    \fxi{d}{90}{0.46cm}
+    \draw[ffer] (1.80,0) -- (2.85,0);
+    \draw[ffer] (3.80,0) -- (2.85,0);
+    \node[lbl, anchor=east] at (-0.02,0) {$\ghc^A$};
+    \node[lbl, anchor=west] at (3.82,0) {$\lambda_+{}^B$};
+    \node[lbl, anchor=west] at (1.98,0.28) {$\dsusy$};
+    \node[lbl] at (1.90,-0.55) {$\hchg{(1-\sigma)}\,k^2\,\mathcal{D}_{\eps,L}(k)^2$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The Feynman rules of the covariant family $\QGF_{\mathrm{cov}}(\sigma)$ that depend on $\sigma$, in the coordinates adapted to the standard gauge fermion $\Psi_1$, eq.~\eqref{eq:gf-sigma-lines}. (a) The mixed propagator $\langle V_\mu D\rangle_\sigma$ (coiled half $V_\mu$, dot, dashed half $D$), a pole-free contact propagator; (b) the ghost line ending on the antifield $D^\ddagger$, present for $\sigma < 1$; (c) the line through the two-point vertex of $\SsusyBV$ (open square, with its external supersymmetry ghost $\xi$ as a purple dashed leg), built from (b), the vertex $-\ii(\sigma^\mu)_{-\dot{c}}(\partial_\mu\bar{\lambda}^{\dot{c}})^AD^\ddagger_A$ and the gaugino propagator; it carries two proper times, and its value is the unit $\ghc$--$\lambda_+$ contraction times $(1-\sigma)k^2\mathcal{D}_{\eps,L}(k)^2$. Lines (b) and (c) and the factor $\sigma - 1$ of (a) relative to $\Qstd$ vanish at $\sigma = 1$.}
+\label{fig:gf-sigma-lines}
+\end{figure}
+
+The first line of~\eqref{eq:gf-sigma-lines} is linear in $\sigma - 1$, so every propagator of the family is the standard one plus $\sigma - 1$ times a fixed propagator. The two-point vertex of $\SsusyBV$ joins the ghost to the gaugino $\lambda_+$ through the line $\langle\ghc D^\ddagger\rangle_\sigma$ and the gaugino propagator, and a loop line carries at most one such insertion. Matter lines carry none: on them the gauge-fixing operator is independent of $\sigma$ and commutes with $\dsusy$. The remaining entries of $\QGF_{\mathrm{cov}}(\sigma) - \Qstd$ pair a field with $\ghc'^\ddagger$ or $B'^\ddagger$, which occur in no vertex and in no letter. The next proposition records these facts.
+
+\begin{proposition}[The $\sigma$-dependent lines]\label{prop:gf-lines}
+In the coordinates shifted by $\Psi_1$, for every $\sigma \in [0,1]$, the gauge-fixing operator $\QGF_{\mathrm{cov}}(\sigma)$ squares to zero, is self-adjoint for the BV pairing, obeys~\eqref{eq:gf-two-relations}, equals $\Qstd$ at $\sigma = 1$, and~\eqref{eq:gf-sigma-lines} holds. Every one-loop graph that depends on $\sigma$ contains the factor $\sigma - 1$ from a line of Figure~\ref{fig:gf-sigma-lines}, and the graphs of $\mathcal{O}_\eps[L]$, of $S_{\mathrm{int},\eps}[L]$ and of the cut sums~\eqref{eq:s1-master-workflow} are polynomials in $\sigma$ of degree at most six.
+\end{proposition}
+
+\begin{proof}
+Write $T_\sigma$ for the antifield shift by $\Psi_\sigma - \Psi_1$, a constant-coefficient canonical transformation with $T_\sigma^{-1} = 2 - T_\sigma$. In the coordinates shifted by $\Psi_\sigma$ the gauge-fixing operator is $k^2$ times the inverse of the kinetic block at $\xi = 0$. Conjugation by $T_\sigma$ carries it to the coordinates shifted by $\Psi_1$, and carries the free differential of one set of coordinates to that of the other, with and without $\xi$; this identifies the two descriptions. The statements are then identities between finite matrices of polynomials in $(k_\mu, \sigma)$, and they hold exactly. A one-loop graph has at most six lines, counting the two halves of an inserted line, and each line is of degree at most one in $\sigma$.
+\end{proof}
+
+The cut of~\eqref{eq:check-Keps-def} may fall on either side of an insertion. A line with one two-point vertex of $\SsusyBV$ carries two proper times, so the graphs below are polygons with up to six sides; by Lemma~\ref{lem:cut-scaling} a polygon with $E$ sides produces $\log\frac{E}{E-1}$ in its cut parts, so $\log\frac{4}{3}$ and $\log\frac{5}{4}$ join $\log 2$ and $\log\frac{3}{2}$.
+
+\subsubsection{The bulk counterterm across the family}
+
+The bulk one-loop graphs with two external fields are bubbles, with up to two insertions of $\SsusyBV$. Their $\sigma$-dependent part fixes the change of the three pieces of the bulk counterterm of~\eqref{eq:bulk-ct-parts},
+\begin{equation}\label{eq:gf-bulk-ct}
+S_{\mathrm{int},1}^{\mathrm{CT},\sigma}(\eps) = -A_S^\sigma\log(\eps\mu^2) + \frac{B_S^\sigma}{\eps} - F_1^\sigma,
+\end{equation}
+the logarithm, the power term, and the finite part $\delta S_1^\sigma = -F_1^\sigma$ that restores the quantum master equation. The bubbles with a line $\langle V_\mu D\rangle$ or $\langle\ghc D^\ddagger\rangle$ give no finite defect; the defect comes from the insertion graphs alone, as the next proposition states.
+
+\begin{proposition}[Bulk counterterm in $\QGF_{\mathrm{cov}}(\sigma)$, two external fields]\label{prop:gf-bulk}
+In the adjoint benchmark of Example~\ref{ex:benchmark-adjoint-path}, for every $\sigma \in [0,1]$ and with $W, \Wb$ arbitrary:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item The power counterterm is independent of $\sigma$, $B_S^\sigma = B_S^1$. The cut bubbles have no $\sigma$-dependent pole $1/\eps$.
+  \item The change of the logarithm is a field redefinition,
+  \[
+  A_S^\sigma - A_S^1 = (\QBV + \dsusy)\,\Xi_\sigma,\qquad \Xi_\sigma\ \text{local}.
+  \]
+  No kinetic term of a physical field and no Yukawa term depends on $\sigma$. The nonzero entries are those of Table~\ref{tab:gf-bulk}, each a multiple of $\sigma - 1$.
+  \item The $\sigma$-dependent part of the one-loop master-equation defect is exact with a local primitive, separately in its rational, $\log\frac{3}{2}$ and $\log\frac{4}{3}$ parts,
+  \[
+  O_1^\sigma - O_1^1 = (\QBV+\dsusy)(F_1^\sigma - F_1^1).
+  \]
+  The primitive contains no field conjugate to a component of a letter, so $\{F_1^\sigma - F_1^1, \mathcal{X}\}_0 = 0$ on every letter $\mathcal{X}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.22}
+\footnotesize
+\begin{tabular}{@{}l c c@{}}
+\toprule
+bilinear (momentum $k$ on the first field) & coefficient in $A_S^\sigma - A_S^1$ & colour \\
+\midrule
+$D\,D$ & $\hchg{(\sigma-1)(\sigma+1)}$ & $C_2(\fg)$ \\
+$V_\mu\,D$ & $\frac{1}{2}\hchg{(\sigma-1)}\,k_\mu$ & $C_2(\fg)$ \\
+$V^{\mu\ddagger}\,\ghc$ & $\frac{\ii}{2}\hchg{(\sigma-1)(\sigma+1)}\,k_\mu$ & $C_2(\fg)$ \\
+$\ghc'\,\ghc$ & $\frac{1}{2}\hchg{\sigma(\sigma-1)}\,k^2$ & $C_2(\fg)$ \\
+$\ghc\,D^\ddagger$ & $-\frac{\ii}{2}\hchg{(\sigma-1)}\,k^2$ & $C_2(\fg)$ \\
+$\bar{\lambda}_{\dot{a}}\,D^\ddagger$, $\bar{\lambda}_{\dot{a}}\,\ghc'$ & $\hchg{(\sigma-1)}$ times $k_{-\dot{a}}$ & $C_2(\fg)$ \\
+$\lambda^{\ddagger +}\,V_\mu$, $\lambda^{\ddagger +}\,D$ & $\frac{1}{2}\hchg{(\sigma-1)}\,k_\mu$, $-\hchg{\sigma(\sigma-1)}$ & $C_2(\fg)$ \\
+$\lambda^{\ddagger +}\,\lambda^{\ddagger +}$ & $\hchg{(\sigma-1)^2}$ & $C_2(\fg)$ \\
+$\bar{\psi}^{\ddagger\dot{a}}\,\bar{\phi}$ & $\sqrt{2}\,\hchg{(\sigma-1)}\,k_{-\dot{a}}$ & $C_2(\cR)$ \\
+$\phi^\ddagger\,\psi_-$ & $\ii\sqrt{2}\,\hchg{(\sigma-1)}$ & $C_2(\cR)$ \\
+\bottomrule
+\end{tabular}
+\caption{The $\sigma$-dependent logarithm $A_S^\sigma - A_S^1$ of the bulk counterterm~\eqref{eq:gf-bulk-ct} with two external fields, in units of $\frac{g^2}{16\pi^2}$ times the colour factor, in the coordinates shifted by $\Psi_1$; each line also stands for its mirror with the fields exchanged, both orderings counted. All other bilinears, in particular every kinetic term of a physical field and every bilinear carrying $y$ or $\bar{y}$, are independent of $\sigma$; bulk outputs with three or more fields lie outside this table.}
+\label{tab:gf-bulk}
+\end{table}
+
+\begin{proof}[Proof of Proposition~\ref{prop:gf-bulk}]
+Each bubble is a polynomial in $\sigma$ by Proposition~\ref{prop:gf-lines}, and its $\sigma$-dependent part was computed exactly with $\sigma$ as a variable, with the proper-time integrals of Lemma~\ref{lem:cut-scaling}. The physical kinetic terms are independent of $\sigma$ because the mixed line $\langle V_\mu D\rangle$ couples to the divergence of the matter current, which cancels the scalar propagator on both orientations of the self-energy. For~(2) and~(3), closedness is an identity between local functionals, and the primitives follow from the two-site homotopy of the free differential together with the Koszul homotopy in the antiholomorphic momenta, which returns a local primitive and a class, here zero. The fields of $F_1^\sigma - F_1^1$ are read off from the primitive.
+\end{proof}
+
+\subsubsection{The colour-open Konishi operator across the family}
+
+The colour-open Konishi bilinear has the classical variation~\eqref{eq:konishi-open-s0}, with a ghost and a superpotential term, so all three counterterms of Lemma~\ref{lem:composite-ct-trio} can depend on $\sigma$. The lines of Figure~\ref{fig:gf-sigma-lines} settle which graphs do. Both letters of $\mathcal{O}_{\mathrm{Kon},I}{}^J$ are matter letters, and the lines that carry $\sigma$ are vector lines, so a graph of $\mathcal{O}_{\mathrm{Kon},I}{}^J$ depends on $\sigma$ exactly when the line $k_2$ between its two vertices is the mixed line $\langle V_\mu D\rangle$ or the ghost line $\langle\ghc D^\ddagger\rangle$ (Figure~\ref{fig:gf-open-konishi}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.25, 1.55) {(a)};
+    \node[fins, label=left:{\scriptsize$\mathcal{O}_{\mathrm{Kon},I}{}^J$}] (O) at (0.20, 0) {};
+    \node[fvtx] (I1) at (1.75, 0.85) {};
+    \node[fvtx] (I2) at (1.75, -0.85) {};
+    \draw[fbos] (I1) -- node[lbl, above left=-1pt] {$k_1$} (O);
+    \draw[ffer] (O) -- node[lbl, below left=-1pt] {$k_3$} (I2);
+    \draw[fglu] (I2) -- (1.75, 0.0);
+    \fill (1.75, 0.0) circle (1.3pt);
+    \draw[faux] (1.75, 0.0) -- (I1);
+    \draw[fbos] (2.55, 1.15) -- (I1);
+    \draw[ffer] (I2) -- (2.55, -1.15);
+    \fxi{I2}{-120}{0.40cm}
+    \node[lbl, anchor=west] at (1.82, 0.42) {$D^A$};
+    \node[lbl, anchor=west] at (1.82, -0.42) {$V_\mu{}^B$};
+    \node[lbl, anchor=west] at (2.58, 1.15) {$\bar{\phi}_N$};
+    \node[lbl, anchor=west] at (2.58, -1.15) {$\hat{\psi}_+{}^L$};
+    \node[lbl] at (1.20, -1.75) {$\hchg{(\sigma - 1)}\,\kappa^{AB}(t_A)^N{}_I(t_B)^J{}_L$};
+  \end{scope}
+  \begin{scope}[shift={(5.6,0)}]
+    \node[tag] at (-0.25, 1.55) {(b)};
+    \node[fins] (O) at (0.20, 0) {};
+    \node[fvtx] (I1) at (1.75, 0.85) {};
+    \node[fvtx] (I2) at (1.75, -0.85) {};
+    \draw[fcut] (O) -- node[lbl, above left=-1pt] {$\check{K}_\eps$} (I1);
+    \draw[ffer] (O) -- (I2);
+    \draw[fghoa] (I1) -- (1.75, 0.0);
+    \fill (1.75, 0.0) circle (1.3pt);
+    \draw[fcon] (1.75, 0.0) -- (I2);
+    \node[lbl, anchor=west] at (1.82, 0.42) {$\ghc$};
+    \node[lbl, anchor=west] at (1.82, -0.42) {$D^\ddagger$};
+    \node[lbl, anchor=south] at (1.75, 0.95) {$\bar{\phi}^\ddagger\ghc\,\bar{\phi}$};
+    \node[lbl] at (1.20, -1.55) {$D^\ddagger$ meets no matter line: $0$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The graphs of $\mathcal{O}_{\mathrm{Kon},I}{}^J$ with a line of Figure~\ref{fig:gf-sigma-lines} on $k_2$. (a) The exchange triangle: the mixed line $\langle V_\mu D\rangle$ joins the scalar line (end $D$, the auxiliary field couples to scalars) to the fermion line (end $V_\mu$); its colour factor is the exchange tensor $\kappa^{AB}(t_A)^N{}_I(t_B)^J{}_L$, it has no cut, and it gives the logarithm~\eqref{eq:gf-open-ct}; the purple dashed leg marks the external supersymmetry ghost $\xi$ of the component $\bar{F}^\ddagger$ of the output $\hat{\psi}_+$. (b) A cut on a letter line: $\check{K}_\eps$ joins $\bar{\phi}_I$ to $\bar{\phi}^{\ddagger I}$, so the vertex $I_1$ is the BRST vertex $\bar{\phi}^\ddagger\ghc\,\bar{\phi}$, its ghost line carries $\sigma$ through $\langle\ghc D^\ddagger\rangle$, and the antifield $D^\ddagger$ has no vertex with a matter field; the graph vanishes before integration, and so does every cut on $k_3$ and every cut on $k_2$, whose uncut lines $k_1, k_3$ are matter lines.}
+\label{fig:gf-open-konishi}
+\end{figure}
+
+The two cases of the figure decide every counterterm of the colour-open operator, and the finite part with them.
+
+\begin{proposition}[The colour-open Konishi operator across $\QGF_{\mathrm{cov}}(\sigma)$]\label{prop:gf-open-konishi}
+Let $(\fg, \cR, W, \Wb)$ be arbitrary and $\sigma \in [0,1]$. At one loop:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item the $\sigma$-dependent graphs of $\mathcal{O}_{\mathrm{Kon},I}{}^J$ are the exchange triangles of Figure~\ref{fig:gf-open-konishi}(a); no $\check{K}_\eps$-cut graph, no graph with a two-point vertex of $\SsusyBV$, no bubble and no graph with one output field depends on $\sigma$, so no pole of a cut graph depends on $\sigma$;
+  \item the operator counterterm is, with no $1/\eps$ part,
+  \begin{equation}\label{eq:gf-open-ct}
+  \mathcal{O}_{\mathrm{Kon},I,1}^{\mathrm{CT},\sigma}{}^J - \mathcal{O}_{\mathrm{Kon},I,1}^{\mathrm{CT},1}{}^J = +\hchg{(1 - \sigma)}\,\frac{g^2\kappa^{AB}(t_A)^N{}_I(t_B)^J{}_L}{16\pi^2}\log(\eps\mu^2)\,\bar{\phi}_N\hat{\psi}_+{}^L ;
+  \end{equation}
+  \item on the output with two fields the $\sigma$-parts of the three counterterms vanish one by one,
+  \[
+  \begin{gathered}
+  (\QBV + \dsusy)\big(\mathcal{O}_{\mathrm{Kon},I,1}^{\mathrm{CT},\sigma}{}^J - \mathcal{O}_{\mathrm{Kon},I,1}^{\mathrm{CT},1}{}^J\big) = 0,\qquad
+  \big\{S_{\mathrm{int},1}^{\mathrm{CT},\sigma} - S_{\mathrm{int},1}^{\mathrm{CT},1},\, \mathcal{O}_{\mathrm{Kon},I}{}^J\big\}_0 = 0,\\
+  (s_0\mathcal{O}_{\mathrm{Kon},I}{}^J)_1^{\mathrm{CT},\sigma} - (s_0\mathcal{O}_{\mathrm{Kon},I}{}^J)_1^{\mathrm{CT},1} = 0,
+  \end{gathered}
+  \]
+  and the right side of~\eqref{eq:three-ct-div-lock} has no $\sigma$-dependent part;
+  \item on the output $\ghc\,\bar{\phi}\,\hat{\psi}_+$ the first counterterm of~\eqref{eq:three-ct-div-lock} depends on $\sigma$:
+  \begin{equation}\label{eq:gf-open-s0ct}
+  \begin{aligned}
+  s_0\big(\mathcal{O}_{\mathrm{Kon},I,1}^{\mathrm{CT},\sigma}{}^J - \mathcal{O}_{\mathrm{Kon},I,1}^{\mathrm{CT},1}{}^J\big)\Big|_{\ghc\bar{\phi}\hat{\psi}} &= \hchg{(1 - \sigma)}\,\frac{g^2\kappa^{AB}(t_A)^N{}_I(t_B)^J{}_L}{16\pi^2}\log(\eps\mu^2)\\
+  &\quad\times\ii g\,\ghc^C\Big(\bar{\phi}_K(t_C)^K{}_N\hat{\psi}_+{}^L - \bar{\phi}_N(t_C)^L{}_K\hat{\psi}_+{}^K\Big),
+  \end{aligned}
+  \end{equation}
+  and, since $\kappa^{AB}t_A \otimes t_B$ commutes with $t_C \otimes 1 + 1 \otimes t_C$, it equals the exchange triangles of the ghost term of~\eqref{eq:konishi-open-s0} with $\ghc^C$ as spectator;
+  \item the finite remainder is independent of $\sigma$: $s_1^\sigma\mathcal{O}_{\mathrm{Kon},I}{}^J = s_1^1\mathcal{O}_{\mathrm{Kon},I}{}^J$ on the output with two fields, so the cut bilinear of the covariant gauge is $\Theta_{\mathrm{cov},\sigma,I}{}^J = \Theta_{\mathrm{std},I}{}^J$ for every $\sigma \in [0,1]$, and the local transport $U_\sigma$ with $s_1^\sigma - s_1^1 = (\QBV+\dsusy)U_\sigma$ vanishes on the colour-open operator, $U_\sigma(\mathcal{O}_{\mathrm{Kon},I}{}^J) = 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{(1).} By Proposition~\ref{prop:gf-lines} the lines that carry $\sigma$ are those of Figure~\ref{fig:gf-sigma-lines}, and each joins two vector fields or a ghost to a vector antifield. The lines $k_1, k_3$ leave matter letters and are therefore matter lines; a bubble through the operator has these two lines and no other. In a triangle the line $k_2$ carries $\sigma$. A cut on $k_2$ leaves two matter lines; a cut on $k_1$ is Figure~\ref{fig:gf-open-konishi}(b), and a cut on $k_3$ is the same with the fermion in place of the scalar.
+
+\emph{(2).} In graph (a) each vertex carries one generator on its matter line, so the colour factor is the exchange tensor times a kinematic factor free of colour indices; on the trace this factor is the value $+(1-\sigma)g^2/16\pi^2$ of the proof of Lemma~\ref{lem:konishi-ct}(1). The output letter is the full $\hat{\psi}_+$, whose two components enter with the same coefficient.
+
+\emph{(3).} The letters are closed for $\QBV + \dsusy$, so~\eqref{eq:gf-open-ct} is closed on the output with two fields. The bulk counterterm of Table~\ref{tab:gf-bulk} contains no conjugate of a component of $\bar{\phi}$ or $\hat{\psi}_+$; its sole entry with a conjugate of a letter component, $V^{\mu\ddagger}k_\mu\ghc$, is a linearized gauge transformation, under which the letters are invariant at linear order. A graph of~\eqref{eq:konishi-open-s0} with two output fields closes two of its letters through one vertex; it would need a line of Figure~\ref{fig:gf-sigma-lines} that ends on a matter letter, or a vertex with $D^\ddagger$ and a matter field, and neither exists.
+
+\emph{(4).} The classical variations of the two letters are
+\[
+s_0\bar{\phi}_N = \ii g\,\ghc^C\bar{\phi}_K(t_C)^K{}_N,\qquad s_0\hat{\psi}_+{}^L = -\ii g\,\ghc^C(t_C)^L{}_K\hat{\psi}_+{}^K - \ii\sqrt{2}\,\partial^L\Wb ;
+\]
+applied to~\eqref{eq:gf-open-ct} they give~\eqref{eq:gf-open-s0ct}.
+
+\emph{(5).} By (1) no cut graph depends on $\sigma$, and the finite bulk term of Proposition~\ref{prop:gf-bulk}(3) contains no conjugate of a letter.
+\end{proof}
+
+The proposition was also evaluated graph by graph on the gauge theory $\mathfrak{gl}(2)$ with $\cR = \mathbf{2} \oplus \bar{\mathbf{2}} \oplus \mathbf{1}$, whose doublet components carry open indices $I, J \in \{1, 2\}$. There the exchange tensor is $\delta^J{}_I\,\delta^N{}_L$, and~\eqref{eq:gf-open-ct} predicts the $\sigma$-dependent logarithms
+\[
+\mathcal{O}_{\mathrm{Kon},1}{}^1 \;\to\; \hchg{(1-\sigma)}\big(\bar{\phi}_1\hat{\psi}_+{}^1 + \bar{\phi}_2\hat{\psi}_+{}^2\big),\qquad
+\mathcal{O}_{\mathrm{Kon},1}{}^2 \;\to\; 0 .
+\]
+The graphs give the same numbers (Table~\ref{tab:gf-open-konishi}). The cut graphs, the poles $1/\eps$, the outputs with a ghost or a gaugino and the counterterm of $s_0\mathcal{O}_{\mathrm{Kon},I}{}^J$ are independent of $\sigma$. On the trace this reproduces $C_2(\mathbf{2}) = 2$ against $C_2(\mathrm{adj}) = 4$ of the adjoint benchmark, so the group factor of the Konishi logarithm is $C_2(\cR)$ in a representation other than the adjoint.
+
+\begin{table}[H]
+\centering\renewcommand{\arraystretch}{1.25}\footnotesize
+\begin{tabularx}{\linewidth}{@{}l X c c c@{}}\toprule
+operator & output & $\log(\eps\mu^2)$ coefficient & other graphs & $(s_0\mathcal{O})_1^{\mathrm{CT}}$ \\ \midrule
+$\mathcal{O}_{\mathrm{Kon},1}{}^1$ & $\bar{\phi}_1\hat{\psi}_+{}^1$ & $\hchg{1 - \sigma}$ & none & 0 \\
+$\mathcal{O}_{\mathrm{Kon},1}{}^1$ & $\bar{\phi}_2\hat{\psi}_+{}^2$ & $\hchg{1 - \sigma}$ & none & 0 \\
+$\mathcal{O}_{\mathrm{Kon},1}{}^2$ & $\bar{\phi}_1\hat{\psi}_+{}^2$ & $0$ & none & 0 \\
+$\mathcal{O}_{\mathrm{Kon},1}{}^2$ & ghost and gaugino outputs & $0$ & none & 0 \\
+\bottomrule\end{tabularx}
+\caption{The colour-open Konishi operator on the gauge theory $\mathfrak{gl}(2)$ with $\cR = \mathbf{2} \oplus \bar{\mathbf{2}} \oplus \mathbf{1}$ (doublet components, units $\frac{g^2}{16\pi^2}$), every $\sigma$-dependent graph of Figure~\ref{fig:gf-open-konishi} evaluated exactly with $\sigma$ kept as a variable; every column is the $\sigma$-dependent part. Third column: the coefficient of the output component in $\mathcal{O}_{\mathrm{Kon},I,1}^{\mathrm{CT},\sigma}{}^J - \mathcal{O}_{\mathrm{Kon},I,1}^{\mathrm{CT},1}{}^J$, against the prediction $(1 - \sigma)\,\delta^J{}_I\,\delta^N{}_L$ of~\eqref{eq:gf-open-ct}. Fourth column: poles $1/\eps$ and $1/\eps^2$, cut graphs, graphs with a two-point vertex of $\SsusyBV$, and outputs with one field.}
+\label{tab:gf-open-konishi}
+\end{table}
+
+The ghost-dependent pieces of $(s_0\mathcal{O}_{\mathrm{Kon},I}{}^J)_1^{\mathrm{CT}}$ in which the ghost line enters the loop, and the matching $\sigma$-dependent cubic terms of $S_{\mathrm{int},1}^{\mathrm{CT}}$, the counterterms of the BRST vertices $\bar{\phi}^\ddagger\ghc\,\bar{\phi}$ and $\hat{\psi}^\ddagger\ghc\,\hat{\psi}$, are graphs with three output fields; Lemma~\ref{lem:composite-ct-trio} pairs them, and their evaluation is a direction for further work.\footnote{The same holds for the $\Wb$ term of~\eqref{eq:konishi-open-s0}: its exchange graphs and the $\sigma$-dependent cubic counterterm of $\bar{F}\Wb(\bar{\phi})$ have three output fields.}
+
+\subsubsection{The gauge-dependent logarithms of every pair}
+
+The same analysis applies to every pair of letters. On a two-letter operator $\mathcal{O} = \mathcal{X}\mathcal{Y}$ the $\sigma$-dependent graphs have at least one line of Figure~\ref{fig:gf-sigma-lines}, and they come in the three kinds of Figure~\ref{fig:gf-graphs}: the mixed line exchanged between the two letter lines, the ghost line $\langle\ghc D^\ddagger\rangle_\sigma$ leaving a ghost letter, and the insertion of $\SsusyBV$ on the line of a ghost letter.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.10, 1.55) {(a)};
+    \node[fins] (O) at (0.20, 0) {};
+    \node[fvtx] (I1) at (1.55, 0.85) {};
+    \node[fvtx] (I2) at (1.55, -0.85) {};
+    \draw[fbos] (I1) -- (O);
+    \draw[ffer] (O) -- (I2);
+    \draw[fglu] (I2) -- (1.55, 0.0);
+    \fill (1.55, 0.0) circle (1.3pt);
+    \draw[faux] (1.55, 0.0) -- (I1);
+    \draw[fbos] (2.25, 1.10) -- (I1);
+    \draw[ffer] (I2) -- (2.25, -1.10);
+    \fxi{I2}{-120}{0.38cm}
+    \node[lbl, anchor=west] at (1.62, 0.42) {$D$};
+    \node[lbl, anchor=west] at (1.62, -0.42) {$V_\mu$};
+    \node[lbl] at (0.95, -1.55) {$\hchg{(\sigma - 1)}\langle V_\mu D\rangle_1$};
+  \end{scope}
+  \begin{scope}[shift={(4.10,0)}]
+    \node[tag] at (-0.10, 1.55) {(b)};
+    \node[fins] (O) at (0.20, 0) {};
+    \node[fvtx] (I1) at (1.55, 0.85) {};
+    \node[fvtx] (I2) at (1.55, -0.85) {};
+    \draw[fghoa] (I1) -- (O);
+    \draw[fcon] (0.88, 0.43) -- (I1);
+    \draw[faux] (I1) -- (I2);
+    \draw[fbos] (O) -- (I2);
+    \draw[fghoa] (2.25, 1.10) -- (I1);
+    \draw[fbos] (I2) -- (2.25, -1.10);
+    \node[lbl, anchor=south east] at (0.82, 0.48) {$\ghc\;D^\ddagger$};
+    \node[lbl] at (0.95, -1.55) {$\langle\ghc D^\ddagger\rangle_\sigma$};
+  \end{scope}
+  \begin{scope}[shift={(8.20,0)}]
+    \node[tag] at (-0.10, 1.55) {(c)};
+    \node[fins] (O) at (0.20, 0) {};
+    \node[fvtx] (I1) at (1.75, 0.85) {};
+    \node[fvtx] (I2) at (1.75, -0.85) {};
+    \node[rectangle, draw=black!85, fill=white, minimum size=2.2mm, inner sep=0pt] (d) at (0.98, 0.43) {};
+    \fxi{d}{120}{0.40cm}
+    \draw[fghoa] (d) -- (O);
+    \draw[ffer] (d) -- (I1);
+    \draw[fglu] (I1) -- (I2);
+    \draw[fbos] (O) -- (I2);
+    \draw[ffer] (2.45, 1.10) -- (I1);
+    \draw[fbos] (I2) -- (2.45, -1.10);
+    \node[lbl, anchor=north west] at (1.02, 0.36) {$\dsusy$};
+    \node[lbl] at (1.05, -1.55) {cut on either sub-line};
+  \end{scope}
+\end{tikzpicture}
+\caption{The three kinds of $\sigma$-dependent one-loop graphs through a two-letter operator $\mathcal{O}$ ($\otimes$), drawn for representative letters with the line styles of Figure~\ref{fig:konishi-combined}. (a) The mixed propagator of Figure~\ref{fig:gf-sigma-lines}(a) exchanged between the two letter lines, here $\bar{\phi}$ and $\hat{\psi}_+$, the Konishi channel of~\eqref{eq:gf-open-ct}; (b) the ghost line $\langle\ghc D^\ddagger\rangle_\sigma$ leaving a ghost letter; (c) a two-point vertex of $\SsusyBV$ (open square, with its external supersymmetry ghost $\xi$) on the line of a ghost letter, with the subtracted cut $\check{K}_\eps$ on either side of it. Graphs (a)--(c) carry the factor $\sigma - 1$ of~\eqref{eq:gf-sigma-lines}.}
+\label{fig:gf-graphs}
+\end{figure}
+
+A $\sigma$-dependent graph with a multiple of $\mathcal{O}$ as output carries a gauge line between the lines of the two letters, so its colour factor is the exchange tensor
+\begin{equation}\label{eq:gf-log-form}
+\mathsf{T}_{\mathcal{X}\mathcal{Y}} := \kappa^{AB}\,T_A^{(\mathcal{X})}\,T_B^{(\mathcal{Y})},\qquad
+\mathcal{O}_{1,\mathrm{div}}^{\mathrm{CT},\sigma} - \mathcal{O}_{1,\mathrm{div}}^{\mathrm{CT},1} = \frac{g^2}{16\pi^2}\log(\eps\mu^2)\Big(\hchg{r_{\mathcal{X}\mathcal{Y}}(\sigma)}\,(-\mathsf{T}_{\mathcal{X}\mathcal{Y}})\,\mathcal{X}\mathcal{Y} + \text{mixing}\Big),
+\end{equation}
+with $T_A^{(\mathcal{X})}$ the generator acting on the letter $\mathcal{X}$ in its representation, adjoint for $\ghc$ and $\fhat$, $\cR$ for $\hat{\psi}_+$ and $\bar{\cR}$ for $\bar{\phi}$. On a gauge-invariant pair, $(T^{(\mathcal{X})} + T^{(\mathcal{Y})})\mathcal{O} = 0$ gives $-\mathsf{T}_{\mathcal{X}\mathcal{Y}}\mathcal{O} = C_2(\cR)\,\mathcal{O}$ for matter letters and $C_2(\fg)\,\mathcal{O}$ for gauge letters. The mixing of a pair with a gauge letter into a matter bilinear runs through a matter loop, whose colour factor is the product $\kappa^{AB}t_At_B = C_2(\cR)$ on the matter outputs. Table~\ref{tab:gf-logs} gives $r_{\mathcal{X}\mathcal{Y}}(\sigma)$ on every pair, and Table~\ref{tab:gf-mixing} the mixing.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\footnotesize
+\begin{tabular}{@{}l c l c@{}}
+\toprule
+pair $\mathcal{X}\mathcal{Y}$ & $r_{\mathcal{X}\mathcal{Y}}(\sigma)$ & lines of Figure~\ref{fig:gf-sigma-lines} & extra $\sigma$-dependence from $W, \Wb$ \\
+\midrule
+$\ghc\,\ghc$ & $0$ & -- & none \\
+$\ghc\,\bar{\phi}$ & $\hchg{(1 - \sigma)(1 + \sigma)}$ & (a), (b) & none \\
+$\ghc\,\hat{\psi}_+$ & $\hchg{(1 - \sigma)(1 + \sigma)}$ & (a), (b) & none \\
+$\ghc\,\fhat$ & $\hchg{(1 - \sigma)(1 + \sigma)}$ $+$ mixing & (a), (b), (c) & none \\
+$\bar{\phi}\,\bar{\phi}$ & $\hchg{2(1 - \sigma)}$ & (a) & none \\
+$\bar{\phi}\,\hat{\psi}_+$ & $\hchg{1 - \sigma}$ & (a) & none \\
+$\hat{\psi}_+\,\hat{\psi}_+$ & $0$ & -- & none \\
+$\fhat\,\bar{\phi}$ & $\hchg{1 - \sigma}$ $+$ mixing & (a) & none \\
+$\fhat\,\hat{\psi}_+$ & $0$ & -- & none \\
+$\fhat\,\fhat$ & $0$ & -- & none \\
+$\partial_{+\dot{+}}\ghc\,\partial_{+\dot{-}}\ghc$ & $\hchg{(1 - \sigma)(1 + \sigma)}$, class form & (a), (b), (c) & none \\
+$\partial_{+\dot{+}}\ghc\,\ghc$ & $\hchg{(1 - \sigma)(1 + \sigma)}$, class form & (a), (b), (c) & none \\
+$\partial_{+\dot{+}}\ghc\,\bar{\phi}$ & $\frac{1}{2}\hchg{(1 - \sigma)(3 + \sigma)}$, class form & (a), (b), (c) & none \\
+$\partial_{+\dot{+}}\ghc\,\hat{\psi}_+$ & $\frac{1}{2}\hchg{(1 - \sigma)(1 + \sigma)}$ & (a), (b) & none \\
+$\partial_{+\dot{+}}\ghc\,\fhat$ & $\frac{1}{2}\hchg{(1 - \sigma)(1 + \sigma)}$ $+$ mixing & (a), (b), (c) & none \\
+$\partial_{+\dot{+}}\bar{\phi}\,\hat{\psi}_+$ & $\frac{1}{2}\hchg{(1 - \sigma)}$ & (a) & none \\
+$\bar{\phi}\,\partial_{+\dot{+}}\hat{\psi}_+$ & $\hchg{1 - \sigma}$ $+$ mixing & (a) & none \\
+\bottomrule
+\end{tabular}
+\caption{The $\sigma$-dependent logarithm~\eqref{eq:gf-log-form} of the operator counterterm on every pair, computed in the adjoint benchmark and converted with the exchange tensor $\mathsf{T}_{\mathcal{X}\mathcal{Y}}$, with the lines of Figure~\ref{fig:gf-sigma-lines} that the $\sigma$-dependent graphs contain; on a gauge-invariant pair $-\mathsf{T}_{\mathcal{X}\mathcal{Y}} = C_2$ of the letters' representation. ``Class form'': the class of the logarithm in the cohomology of $\QBV + \dsusy$ is $r_{\mathcal{X}\mathcal{Y}}(\sigma)$ times that of $\mathcal{O}$, the logarithm itself differing by a closed bilinear. The poles $1/\eps$ and the outputs with one field are independent of $\sigma$ on every pair; the derivative rows of $\bar{\phi}$ and $\hat{\psi}_+$ are evaluated at $W = \Wb = 0$.}
+\label{tab:gf-logs}
+\end{table}
+
+\begin{table}[H]
+\centering\renewcommand{\arraystretch}{1.25}\footnotesize
+\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule
+pair & $\sigma$-dependent logarithm $\delta A_{\mathcal{O}}$ (units $\frac{g^2}{16\pi^2}$, adjoint benchmark) \\ \midrule
+$\fhat\,\bar{\phi}$ & $4\hchg{(1 - \sigma)}\,\mathcal{O} + \ii\hchg{(\sigma - 1)}\,\tr(V_{+\dot{a}}\partial_+{}^{\dot{a}}\bar{\phi})$ \\
+$\partial_{+\dot{+}}\ghc\,\fhat$ & $2\hchg{(1 - \sigma)(1 + \sigma)}\,\mathcal{O} + 2\sqrt{2}\,\hchg{(1 - \sigma)}\,\tr((\partial_{+\dot{+}}\bar{\phi})\hat{\psi}_+) + \frac{\ii}{3}\hchg{(\sigma - 1)(\sigma + 1)}\,\tr(V_{+\dot{a}}\partial_+{}^{\dot{a}}\partial_{+\dot{+}}\ghc)$ \\
+$\ghc\,\fhat$ & $4\hchg{(1 - \sigma)(1 + \sigma)}\,\mathcal{O} + 4\sqrt{2}\,\hchg{(1 - \sigma)}\,\tr(\bar{\phi}\hat{\psi}_+) + \ii\hchg{(\sigma - 1)(\sigma + 1)}\,\tr(V_{+\dot{a}}\partial_+{}^{\dot{a}}\ghc)$ \\
+$\partial_{+\dot{+}}\bar{\phi}\,\hat{\psi}_+$ & $2\hchg{(1 - \sigma)}\,\mathcal{O}$ \\
+$\bar{\phi}\,\partial_{+\dot{+}}\hat{\psi}_+$ & $4\hchg{(1 - \sigma)}\,\mathcal{O} + 2\hchg{(1 - \sigma)}\,\tr((\partial_{+\dot{+}}\bar{\phi})\hat{\psi}_+)$ \\
+\bottomrule\end{tabularx}
+\caption{The $\sigma$-dependent part $\delta A_{\mathcal{O}}$ of the logarithm of $\mathcal{O}_1^{\mathrm{CT}}$ on the pairs where it is not a multiple of $\mathcal{O}$, decomposed into named two-field operators, in the normalization of the traced operators of the adjoint benchmark ($\mathfrak{gl}(2)$, where $C_2(\fg) = C_2(\cR) = 4$). The multiple of $\mathcal{O}$ carries the exchange tensor of Table~\ref{tab:gf-logs}; the mixing of a pair with $\fhat$ into $\tr(\bar{\phi}\hat{\psi}_+)$ or $\tr((\partial_{+\dot{+}}\bar{\phi})\hat{\psi}_+)$ comes from the matter loop and carries $\kappa^{AB}t_At_B = C_2(\cR)$; on $\bar{\phi}\,\partial_{+\dot{+}}\hat{\psi}_+$ the second operator is the other member of the derivative tower of $\mathcal{O}_{\mathrm{Kon}}$, and the two rows of the tower add up to $4(1 - \sigma)\,\partial_{+\dot{+}}\mathcal{O}_{\mathrm{Kon}}$.}
+\label{tab:gf-mixing}
+\end{table}
+
+The pattern of the two tables has a simple origin. Every $\sigma$-dependent logarithm carries $1 - \sigma$ from a line of Figure~\ref{fig:gf-sigma-lines}; the ghost letter brings the second factor $1 + \sigma$ through the line $\langle\ghc D^\ddagger\rangle$, which is linear in $1 - \sigma$ and multiplies the mixed line $\sigma$. The auxiliary field $D$ couples to scalars and to no fermion, so $\hat{\psi}_+\hat{\psi}_+$ has no $\sigma$-dependent logarithm while $\bar{\phi}\bar{\phi}$ has two exchange channels. The superpotential enters no $\sigma$-dependent logarithm, so the Yukawa logarithm of the Konishi operator in~\eqref{eq:konishi-family-gamma} is the same in every gauge of the family. These facts form the next proposition.
+
+\begin{proposition}[The three counterterms across the family]\label{prop:gf-logs}
+In the adjoint benchmark, for every pair of Table~\ref{tab:gf-logs}, every $\sigma \in [0,1]$ and $W, \Wb$ arbitrary, the operator counterterm has no $\sigma$-dependent pole $1/\eps$ and no $\sigma$-dependent output with one field, its $\sigma$-dependent logarithm is~\eqref{eq:gf-log-form} with Tables~\ref{tab:gf-logs} and~\ref{tab:gf-mixing}, and the operator counterterm, the bulk counterterm and the counterterm of $s_0\mathcal{O}$ satisfy~\eqref{eq:three-ct-div-lock} at $\log(\eps\mu^2)$ and at $1/\eps$, each computed from its own graphs; their $\sigma$-dependent parts satisfy the relation separately,
+\begin{equation}\label{eq:gf-trio-sigma}
+(\QBV + \dsusy)\big(A_{\mathcal{O}}^\sigma - A_{\mathcal{O}}^1\big) - \big\{A_S^\sigma - A_S^1,\, \mathcal{O}\big\}_0 = A_{s_0\mathcal{O}}^\sigma - A_{s_0\mathcal{O}}^1 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:gf-lines} every graph is the standard-gauge graph plus a polynomial in $\sigma - 1$, obtained by expanding each propagator in the lines of Figure~\ref{fig:gf-sigma-lines}. The $\sigma$-dependent graphs of the three kinds of Figure~\ref{fig:gf-graphs}, with the cut on every line and with up to three insertions of $\SsusyBV$, were evaluated exactly with $\sigma$ as a variable, with the proper-time integrals of Lemma~\ref{lem:cut-scaling}, and added to the standard-gauge values; each statement is an identity between local functionals with coefficients polynomial in $\sigma$, which holds term by term. At $\sigma = 1$ the insertion graphs sum to zero, so the expansion reproduces the standard gauge.
+\end{proof}
+
+\subsubsection{The transport of \texorpdfstring{$s_1$}{s1} across the family}
+
+Proposition~\ref{prop:ren-canonical}(3) predicts the form of the finite change. Two gauges of the family are joined by a renormalized canonical transformation, which conjugates $\hat{s}$, so at one loop
+\begin{equation}\label{eq:gf-transport-form}
+s_1^\sigma - s_1^{\sigma'} = \big[s_0,\, U_\sigma - U_{\sigma'}\big] + \big\{\delta S_1^\sigma - \delta S_1^{\sigma'},\, -\big\}_0,
+\end{equation}
+with $U_\sigma$ the order-$\hbar$ part of the transformation on operators and $\hbar\,\delta S_1^\sigma$ the change of the finite bulk counterterm. The theorem below computes both terms on every pair of letters; on a two-letter operator with $s_0\mathcal{O} = 0$ on the output with two fields, $[s_0, U_\sigma]\mathcal{O}$ reduces there to $(\QBV+\dsusy)\,U_\sigma\mathcal{O}$.
+
+\begin{theorem}[$\sigma$-transport of the one-loop supercharge]\label{thm:gf-transport}
+In the adjoint benchmark, let $\mathcal{O}$ be any of the two-letter operators of Table~\ref{tab:gf-logs} other than $\tr(\fhat\fhat)$, with $W, \Wb$ arbitrary. On the output with two fields, for all $\sigma, \sigma' \in [0,1]$:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item The derivation term of~\eqref{eq:gf-transport-form} vanishes on every letter.
+  \item The change of $s_1$ is exact with the local transport of Table~\ref{tab:gf-transport},
+  \[
+  s_1^\sigma\mathcal{O} - s_1^{\sigma'}\mathcal{O} = (\QBV + \dsusy)\big(U_\sigma\mathcal{O} - U_{\sigma'}\mathcal{O}\big),
+  \]
+  a polynomial in $\sigma$ with $U_1 = 0$. On every pair without the letter $\fhat$ the transport vanishes and $s_1^\sigma\mathcal{O}$ is independent of $\sigma$.
+  \item The cohomology class of $s_1^\sigma\mathcal{O}$ is independent of $\sigma$, free of $\log\frac{3}{2}$, $\log\frac{4}{3}$ and $\log\frac{5}{4}$, and equal to the kernel~\eqref{eq:all-16-general}.
+  \item The three counterterms obey~\eqref{eq:three-ct-div-lock} at $\log(\eps\mu^2)$ and at $1/\eps$ for every $\sigma$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Item~(1) is Proposition~\ref{prop:gf-bulk}(3), and item~(4) is Proposition~\ref{prop:gf-logs}. For~(2) and~(3), the difference $s_1^\sigma\mathcal{O} - s_1^1\mathcal{O}$, computed exactly as in the proof of Proposition~\ref{prop:gf-logs}, is $(\QBV+\dsusy)$-closed. Its projection to the holomorphic complex is closed for the transferred differential, which is linear in the antiholomorphic momenta $k_{-\dot{a}}$ of the two output fields and acts on two free exterior modules; the Koszul homotopy in these momenta writes the projection as an exact term with a polynomial primitive plus its component of degree zero in $k_{-\dot{a}}$ and of top exterior degree, which vanishes. The primitive, lifted by $\iota$ and completed by the homotopy of the strong deformation retract, is the local operator $U_\sigma\mathcal{O}$, and the identity of~(2) holds term by term in each of the parts rational, $\log\frac{3}{2}$ and $\log\frac{4}{3}$.
+\end{proof}
+
+On $\tr(\fhat\fhat)$ the counterterms behave as on the other pairs: the logarithm, the pole $1/\eps$, the counterterm of $s_0\mathcal{O}$ and the bracket with the bulk counterterm are independent of $\sigma$. Its cut graphs do depend on $\sigma$, and so do those of the three-letter operator $s_0\mathcal{O}$: the bubbles of $s_0\mathcal{O}$ with a two-point vertex of $\SsusyBV$ on a loop line have a two-field output. The order-$\hbar$ part of $\hat{s}^2 = 0$ then reads, on the output with two fields,
+\begin{equation}\label{eq:gf-ff-closure}
+(\QBV + \dsusy)\big(s_1^\sigma\mathcal{O} - s_1^1\mathcal{O}\big) + \big(s_1^\sigma - s_1^1\big)(s_0\mathcal{O}) = 0,\qquad \mathcal{O} = \tr(\fhat\fhat),
+\end{equation}
+which holds exactly, with both terms nonzero in the rational part and in the part with $\log\frac{3}{2}$. The transport on this pair needs $U_\sigma$ on the three-letter operator $s_0\mathcal{O}$, and we leave it as a direction for further work. On the other pairs with $\fhat$, Table~\ref{tab:gf-transport} lists the transport.
+
+\begin{table}[H]
+\centering\renewcommand{\arraystretch}{1.25}\footnotesize
+\begin{tabularx}{\linewidth}{@{}l l X@{}}\toprule
+pair & part & $U_\sigma\mathcal{O}$ (units $\frac{g^2}{16\pi^2}$, adjoint benchmark) \\ \midrule
+$\fhat\,\hat{\psi}_+$ & rational & $\frac{\ii}{6}\hchg{(\sigma - 1)}\,\tr((\partial_+{}^{\dot{a}}V_{+\dot{a}})\hat{\psi}_+)$ \\
+$\fhat\,\hat{\psi}_+$ & $\log\frac{3}{2}$ & $-\ii\hchg{(\sigma - 1)}\,\tr((\partial_+{}^{\dot{a}}V_{+\dot{a}})\hat{\psi}_+)$ \\
+$\fhat\,\bar{\phi}$ & rational & $-\frac{\ii}{6}\hchg{(\sigma - 1)}\,\tr(V_{+\dot{a}}\partial_+{}^{\dot{a}}\bar{\phi}) - \frac{\ii}{6}\hchg{(\sigma - 1)}\,\tr((\partial_+{}^{\dot{a}}V_{+\dot{a}})\bar{\phi})$ \\
+$\fhat\,\bar{\phi}$ & $\log\frac{3}{2}$ & $-\ii\hchg{(\sigma - 1)}\,\tr(V_{+\dot{a}}\partial_+{}^{\dot{a}}\bar{\phi}) - \ii\hchg{(\sigma - 1)}\,\tr((\partial_+{}^{\dot{a}}V_{+\dot{a}})\bar{\phi})$ \\
+$\partial_{+\dot{+}}\ghc\,\fhat$ & $\log\frac{3}{2}$ & $\frac{\ii}{2}\hchg{(\sigma - 1)}\,\tr((\partial_{+\dot{+}}V_{+\dot{a}})\partial_+{}^{\dot{a}}\ghc) - \frac{\ii}{6}\hchg{(\sigma - 1)(2\sigma + 5)}\,\tr(V_{+\dot{a}}\partial_+{}^{\dot{a}}\partial_{+\dot{+}}\ghc) - \ii\hchg{(\sigma - 1)}\,\tr((\partial_{+\dot{+}}V_{+\dot{a}})\bar{\lambda}^{\dot{a}}) - \ii\hchg{(\sigma - 1)}\,\tr(V_{+\dot{a}}\partial_{+\dot{+}}\bar{\lambda}^{\dot{a}}) - \ii\hchg{(\sigma - 1)}\,\tr((\partial_+{}^{\dot{a}}V_{+\dot{a}})\partial_{+\dot{+}}\ghc)$ \\
+$\partial_{+\dot{+}}\ghc\,\fhat$ & $\log\frac{4}{3}$ & $-\frac{\ii}{2}\hchg{(\sigma - 1)}\,\tr((\partial_{+\dot{+}}V_{+\dot{a}})\partial_+{}^{\dot{a}}\ghc) + \frac{\ii}{2}\hchg{(\sigma - 1)}\,\tr(V_{+\dot{a}}\partial_+{}^{\dot{a}}\partial_{+\dot{+}}\ghc) + \ii\hchg{(\sigma - 1)}\,\tr((\partial_{+\dot{+}}V_{+\dot{a}})\bar{\lambda}^{\dot{a}}) + \ii\hchg{(\sigma - 1)}\,\tr(V_{+\dot{a}}\partial_{+\dot{+}}\bar{\lambda}^{\dot{a}}) + \frac{\ii}{2}\hchg{(\sigma - 1)}\,\tr((\partial_+{}^{\dot{a}}V_{+\dot{a}})\partial_{+\dot{+}}\ghc)$ \\
+$\ghc\,\fhat$ & rational & $-\frac{\ii}{6}\hchg{(\sigma - 1)(\sigma + 1)}\,\tr(V_{+\dot{a}}\partial_+{}^{\dot{a}}\ghc) - \frac{\ii}{3}\hchg{(\sigma - 1)(\sigma + 1)}\,\tr((\partial_+{}^{\dot{a}}V_{+\dot{a}})\ghc)$ \\
+$\ghc\,\fhat$ & $\log\frac{3}{2}$ & $-\ii\hchg{(\sigma - 1)(\sigma + 1)}\,\tr(V_{+\dot{a}}\partial_+{}^{\dot{a}}\ghc) - 4\ii\hchg{(\sigma - 1)}\,\tr(V_{+\dot{a}}\bar{\lambda}^{\dot{a}})$ \\
+$\ghc\,\fhat$ & $\log\frac{4}{3}$ & $4\ii\hchg{(\sigma - 1)}\,\tr(V_{+\dot{a}}\bar{\lambda}^{\dot{a}})$ \\
+\bottomrule\end{tabularx}
+\caption{The local transport $U_\sigma\mathcal{O}$ of~\eqref{eq:gf-transport-form} and Theorem~\ref{thm:gf-transport}, $s_1^\sigma\mathcal{O} - s_1^1\mathcal{O} = (\QBV+\dsusy)U_\sigma\mathcal{O}$, symmetrized in the two output fields, on the pairs where $s_1\mathcal{O}$ depends on $\sigma$; on every other pair, the colour-open Konishi operator included, $U_\sigma\mathcal{O} = 0$, and on $\tr(\fhat\fhat)$ the closure~\eqref{eq:gf-ff-closure} holds. Each transcendental part is a primitive by itself; on $\partial_{+\dot{+}}\ghc\,\fhat$ the rational part is a local primitive given in components.}
+\label{tab:gf-transport}
+\end{table}
+
+The transport is built from three gauge-variant bilinears,
+\begin{equation}\label{eq:gf-transport-basis}
+\tr\big(V_{+\dot{a}}\partial_+{}^{\dot{a}}\mathcal{X}\big),\qquad \tr\big((\partial_+{}^{\dot{a}}V_{+\dot{a}})\mathcal{X}\big),\qquad \tr\big(V_{+\dot{a}}\bar{\lambda}^{\dot{a}}\big),
+\end{equation}
+with $\mathcal{X}$ the partner of $\fhat$, and with one more holomorphic derivative on the gaugino pair. These are the operators that shift the representative of the ghost output in Section~\ref{subsec:q1-workflow}: a change of gauge inside the family acts on $s_1$ as a finite redefinition of the representatives of the letter $\fhat$, with coefficients that carry the factor $\hchg{\sigma - 1}$ and the constants $\log\frac{3}{2}$ and $\log\frac{4}{3}$ of the polygons with one insertion.
 
 %======================================================================
 \subsection{Three-leg gauge-field diagrams and covariant dressing into \texorpdfstring{$\nabla_{+\dot{a}}$}{nabla\_\{+a-dot\}}}\label{subsec:three-leg-dressing}
@@ -1946,7 +2650,7 @@ Let $(\fg, \cR, W, \Wb)$ be a general theory with $s_0V_{+\dot{a}}{}^A = -\parti
   F_{\mathrm{std}} := \frac{1}{16\pi^2}\Big[\tfrac{1}{3}\mathcal{K}(V_+,\mathcal{W}) + \tfrac{1}{12}\big(6\log\tfrac{3}{2}-1\big)\big(\partial_{+\dot{a}}V_+{}^{\dot{a}A}\big)\mathcal{W}_A - c_{VV}\,\tfrac{g}{2}C^B{}_{AE}V_{+\dot{a}}{}^AV_+{}^{\dot{a}E}\mathcal{W}_B\Big]
   \]
   gives $+\frac{1}{16\pi^2}\bar{\lambda}_{\dot{a}}{}^A(\nabla_+{}^{\dot{a}}\mathcal{W})_A$: the term $\frac{1}{3}s_0\mathcal{K}(V_+,\mathcal{W})$ supplies $\frac{2}{3}$ of the gauge term $+gC^B{}_{AE}\bar{\lambda}_{\dot{a}}{}^AV_+{}^{\dot{a}E}\mathcal{W}_B$, and the three-leg graphs supply the remaining $\frac{1}{3}$. The constant $c_{VV}$ is fixed by the finite parts of the three-propagator graphs, including the constant of~\eqref{eq:mix-triple-integral}.
-  \item \emph{Scalar--curvature bilinears.} On $\mathcal{O}_\eta := \eta^{AI}\bar{\phi}_I\fhat{}_A$ with $\eta^{AI} \in (\fg\otimes\cR)^\fg$ at $W = \Wb = 0$, the adjacent-cut boxes and $\Gamma_{f_{++}^{(2)}}$ cancel pairwise, while the quartic seagull $\Gamma_{\mathrm{seagull}}$ yields $\bar{\lambda}_{\dot{a}}{}^AV_+{}^{\dot{a}E}$ and $(\partial_{+\dot{a}}\ghc^A)V_+{}^{\dot{a}E}$ in the ratio $2 : 1$ of the coboundary~\eqref{eq:rosetta-K}, which assembles $(\nabla_{+\dot{a}}\bar{\phi})_I$.
+  \item \emph{Scalar--curvature bilinears.} On $\mathcal{O}_\eta := \eta^{AI}\bar{\phi}_I\fhat{}_A$ with $\eta^{AI} \in (\fg\otimes\cR)^\fg$ at $W = \Wb = 0$, the three-leg graphs of $\Qstd$ assemble $(\nabla_{+\dot{a}}\bar{\phi})_I$ in the class and not graph by graph: in one of the two cyclic orderings of the three output fields of the closed word, their sum differs from the naive completion $\partial \mapsto \nabla$ by the nonlinear variation of the order-$g^2$ transport primitive and a multiple of the exact term $s_0\mathcal{K}(V_+, J)$ of~\eqref{eq:rosetta-K}, as computed in Proposition~\ref{prop:g3-fieldstrength}(3), while the other ordering keeps a remainder with $\log\frac{3}{2}$ from graphs beyond the two-site densities.
 \end{enumerate}
 \end{proposition}
 
@@ -1976,15 +2680,69 @@ For the second integral, the $u_3$ and $u_2$ integrals give $\frac{1}{2}\big[\fr
 \]
 and the $u_1$ integral gives the bracket of~\eqref{eq:mix-triple-integral}, whose three logarithms tend to $\log\frac{L}{\eps} - \log 3$, $\log 2$ and $\log\frac{3}{2}$, so the constant is $\frac{1}{2}(-\log 3 - 2\log 2 + \log 3 - \log 2) = -\frac{3}{2}\log 2$. For the two-leg part, $-\frac{1}{48\pi^2}s_0\mathcal{K}(V_+,\mathcal{W})$ adds $\frac{1}{48\pi^2}\big[(\partial_{+\dot{a}}\ghc^A)(\partial_+{}^{\dot{a}}\mathcal{W}_A) + 2\bar{\lambda}_{\dot{a}}{}^A(\nabla_+{}^{\dot{a}}\mathcal{W})_A\big]$ by~\eqref{eq:rosetta-K}, which removes the ghost term of~\eqref{eq:O12-std-2leg} and raises the coefficient of $\bar{\lambda}_{\dot{a}}{}^A\partial_+{}^{\dot{a}}\mathcal{W}_A$ from $\frac{1}{48\pi^2}$ to $\frac{3}{48\pi^2} = \frac{1}{16\pi^2}$, while $s_0\big((\partial_{+\dot{a}}V_+{}^{\dot{a}A})\mathcal{W}_A\big) \ni -2(\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}A})\mathcal{W}_A$ removes the last term. The gauge term arrives with $\frac{2}{3}$ of its coefficient from $\mathcal{K}$; $\mathcal{A}(\Gamma_{\mathrm{box},\bar{\lambda}}) + \mathcal{A}_{\mathrm{mix}}$ carries $\log\frac{4}{3} + \log\frac{3}{2} = \log 2$, and the term $c_{VV}$ collects these finite parts, so that the three-leg graphs supply the remaining $\frac{1}{3}$. Since $F_{\mathrm{std}}$ enters through the $s_0$-exact term $s_0(F_{\mathrm{std}})$, an operator redefinition, the value of $c_{VV}$ leaves the class $\frac{1}{16\pi^2}\bar{\lambda}_{\dot{a}}{}^A(\nabla_+{}^{\dot{a}}\mathcal{W})_A$ unchanged.
 
-\emph{(4).} Adjacent cut placements on the same box carry opposite Koszul signs and equal values, and the two placements of the cut on $\Gamma_{f_{++}^{(2)}}$ cancel in the same way. The seagull attaches the gauge field to the scalar line of $\bar{\phi}_I$; its gaugino and ghost outputs are the two terms of~\eqref{eq:rosetta-K} with $J$ replaced by the scalar current of $\mathcal{O}_\eta$, in the same ratio $2 : 1$, so they form the variation $s_0$ of a local term and the covariant derivative $(\nabla_{+\dot{a}}\bar{\phi})_I$.
+\emph{(4).} The gauge field enters the class through the soldering functional: by~\eqref{eq:rosetta-K} with $J$ the scalar current of $\mathcal{O}_\eta$, $s_0\mathcal{K}(V_+, J)$ trades the ghost output for $-2\bar{\lambda}$ and completes $\partial_{+\dot{a}}J$ into $(\nabla_{+\dot{a}}J)$, so the class of the three-leg graphs is the covariant derivative $(\nabla_{+\dot{a}}\bar{\phi})_I$ whenever their sum differs from the naive completion by exact terms. The graph-by-graph evaluation of these exact terms is Proposition~\ref{prop:g3-fieldstrength}.
 \end{proof}
+
+The order-$g^3$ graphs with one external gauge field also act on the field-strength pairs $(\ghc, \fhat)$, $(\fhat, \ghc)$ and $(\fhat, \fhat)$, where the exact primitive of the non-covariant raw output can be identified. The objects are the order-$g^3$ outputs $(\mathcal{E}, \mathcal{E}', V_\mu)$ of the two-site density of two adjacent letters $\mathcal{X}(x')\mathcal{Y}(x'')$ of a single-trace word, with the gauge field in the three boundary positions $V\mathcal{E}\mathcal{E}'$, $\mathcal{E}V\mathcal{E}'$, $\mathcal{E}\mathcal{E}'V$ (Figure~\ref{fig:g3-positions}); the graphs are the boxes with three cubic vertices, the triangles with one quartic vertex of Proposition~\ref{prop:quartic-vertex-check}, and the triangles of the quadratic part $f^{(2)}_{++}$ of $\fhat$ on either letter. The order-$g^2$ data enter through the transport primitive $U^{(2)}$, the local solution of $R^{(2)}_{\mathrm{std}} - R^{(2)}_{\mathrm{split}} = (\QBV+\dsusy)U^{(2)}$ of the raw two-leg outputs, and through its nonlinear variation
+\begin{equation}\label{eq:g3-delta1-U}
+\delta_1U^{(2)} := \{S^{(3)}, U^{(2)}\}_0,
+\end{equation}
+which splits one leg of $U^{(2)}$ into a letter and $V_\mu(p_3)$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}]
+  \foreach \xs/\tg/\pos in {0/a/1, 4.3/b/2, 8.6/c/3} {
+    \begin{scope}[shift={(\xs,0)}]
+      \node[tag] at (-0.15, 2.05) {(\tg)};
+      \node[fins] (O) at (0.30, 0.95) {};
+      \fxi{O}{150}{0.38cm}
+      \node[fvtx] (A) at (1.30, 1.75) {};
+      \node[fvtx] (B) at (2.15, 0.95) {};
+      \node[fvtx] (C) at (1.30, 0.15) {};
+      \draw[fbos] (O) -- (A);
+      \draw[fglu] (A) -- (B);
+      \draw[fcut] (B) -- (C);
+      \draw[ffer] (C) -- (O);
+      \ifnum\pos=1 \draw[fglu] (A) -- ++(0.55, 0.45) node[right, lbl] {$V_\mu$}; \draw[fgho] (B) -- ++(0.65, 0) node[right, lbl] {$\mathcal{E}$}; \draw[fgho] (C) -- ++(0.55, -0.40) node[right, lbl] {$\mathcal{E}'$}; \fi
+      \ifnum\pos=2 \draw[fgho] (A) -- ++(0.55, 0.45) node[right, lbl] {$\mathcal{E}$}; \draw[fglu] (B) -- ++(0.65, 0) node[right, lbl] {$V_\mu$}; \draw[fgho] (C) -- ++(0.55, -0.40) node[right, lbl] {$\mathcal{E}'$}; \fi
+      \ifnum\pos=3 \draw[fgho] (A) -- ++(0.55, 0.45) node[right, lbl] {$\mathcal{E}$}; \draw[fgho] (B) -- ++(0.65, 0) node[right, lbl] {$\mathcal{E}'$}; \draw[fglu] (C) -- ++(0.55, -0.40) node[right, lbl] {$V_\mu$}; \fi
+    \end{scope}
+  }
+\end{tikzpicture}
+\caption{The three boundary positions of the external gauge field $V_\mu$ (coiled) on the order-$g^3$ box of two adjacent letters at $\otimes$: (a) $V\mathcal{E}\mathcal{E}'$, (b) $\mathcal{E}V\mathcal{E}'$, (c) $\mathcal{E}\mathcal{E}'V$; dotted legs are the projected output letters, the crimson double-rail slashed line is one of the four cut placements, and the purple dashed leg with a dot is the external supersymmetry ghost $\xi$ of the letter components $\lambda^{\ddagger-}$ and $\bar{F}^\ddagger$. Summed over the two gaps of a closed word, the positions form the cyclic classes $\tr(\mathcal{E}\mathcal{E}'V)$ and $\tr(\mathcal{E}V\mathcal{E}')$ of~\eqref{eq:g3-closed-words}.}
+\label{fig:g3-positions}
+\end{figure}
+
+On closed words the boxes, triangles and the transport combine into a single relation, computed in the next proposition.
+
+\begin{proposition}[Order-$g^3$ gauge-field legs on the field-strength pairs in $\Qstd$]\label{prop:g3-fieldstrength}
+In the adjoint benchmark with $\fg = \mathfrak{u}(2)$, with the letters $\mathcal{E}, \mathcal{E}'$ projected by $\pi$:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item in $\Qsplit$ every order-$g^3$ graph vanishes on $(\ghc, \fhat)$, $(\fhat, \ghc)$ and $(\fhat, \fhat)$, and also on $(\bar{\phi}, \fhat)$, $(\fhat, \bar{\phi})$, $(\bar{\phi}, \hat{\psi}_+)$, $(\hat{\psi}_+, \bar{\phi})$, including the triangles of $f^{(2)}_{++}$ on either letter;
+  \item in $\Qstd$, on $(\ghc, \fhat)$ and $(\fhat, \ghc)$, every graph type vanishes after summing its cut placements, in all three positions; the $V_-$ components vanish and no graph carries a pole after the sum over the components of its lines. On $(\fhat, \fhat)$ in the pure gauge theory the quartic triangles vanish, the boxes are rational, their $\log\frac{4}{3}$ cancelling in the sum over cut placements, and the triangles of $f^{(2)}_{++}$ on $\mathcal{X}$ and on $\mathcal{Y}$ carry $\log\frac{3}{2}$ with opposite values, so that the class $\tr(\mathcal{E}\mathcal{E}'V)$ of the closed word $\tr(\fhat\fhat)$ vanishes and its class $\tr(\mathcal{E}V\mathcal{E}')$ is rational;
+  \item the difference of the two gauges is, position by position, $\delta_1U^{(2)}$ plus terms of $U^{(2)}(s_0(\mathcal{X}\mathcal{Y}))$ in which a letter of $s_0(\mathcal{X}\mathcal{Y})$ stays outside the loop; these terms telescope between neighbouring pairs of a word. For the closed words, summing the two gaps,
+  \begin{equation}\label{eq:g3-closed-words}
+  \sum_{\substack{\mathrm{gaps}\\\mathrm{of\ the\ word}}}\Big(R^{(3)}_{\mathrm{std}} - R^{(3)}_{\mathrm{split}}\Big)\Big|_{\pi} = \sum_{\substack{\mathrm{gaps}\\\mathrm{of\ the\ word}}}\delta_1U^{(2)}\Big|_{\pi} + \kappa\,\mathrm{Cov}^{(3)},\qquad
+  \kappa = \begin{cases}\frac{1}{2}, & \tr(\bar{\phi}\hat{\psi}_+),\\[2pt] \frac{1}{4} - \log\frac{3}{2}, & \tr(\ghc\,\fhat),\end{cases}
+  \end{equation}
+  exactly in both cyclic classes $\tr(\mathcal{E}\mathcal{E}'V)$ and $\tr(\mathcal{E}V\mathcal{E}')$, where $\mathrm{Cov}^{(3)}$ is the $\partial \to \nabla$ completion of the order-$g^2$ class. For $\tr(\bar{\phi}\fhat)$ the same holds in the class $\tr(\mathcal{E}\mathcal{E}'V)$ with $\kappa = \frac{3}{8} - \frac{5}{4}\log\frac{3}{2}$;
+  \item $\mathrm{Cov}^{(3)}|_\pi$ is the order-$g^3$ projection of $s_0\mathcal{K}(V_+, J)$ of~\eqref{eq:rosetta-K} and of $\nabla_{+\dot{a}}\ghc = -s_0V_{+\dot{a}}$, whose order-$g^2$ projections vanish, $\pi\,(\QBV+\dsusy)\mathcal{K}^{(2)} = \pi\big(-(\partial_{+\dot{a}}\ghc)(\partial_+{}^{\dot{a}}J) - 2\bar{\lambda}_{\dot{a}}\partial_+{}^{\dot{a}}J\big) = 0$ by $\pi\bar{\lambda}_{\dot{a}} = -\frac{1}{2}\partial_{+\dot{a}}\ghc$. Hence, on $\tr(\bar{\phi}\hat{\psi}_+)$ and $\tr(\ghc\,\fhat)$, the raw output of $\Qstd$ equals the covariant completion modulo $s_0\big(U^{(2)} + \kappa'\mathcal{K}\big)$ after projection of the letters, for a constant $\kappa'$ fixed by $\kappa$; the primitive of order $g^3$ is $U^{(3)} = \kappa'\,\frac{g}{2}C^B{}_{AE}V_{+\dot{a}}{}^A V_+{}^{\dot{a}E}J_B$, and every $\log\frac{3}{2}$ of the raw output sits in $\delta_1U^{(2)}$ and in $\kappa$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Every graph was evaluated exactly with one cut line and propagators on the others, summed over the cut line, at rational external momenta. By Lemma~\ref{lem:cut-scaling} with four and three lines, boxes give $\log\frac{4}{3}$ and triangles $\log\frac{3}{2}$. The primitive $U^{(2)}$ is the two-site homotopy of the raw order-$g^2$ density difference. That difference is closed with zero class, and the free variation of $U^{(2)}$ equals it. The primitive is evaluated at the momenta of the split leg, and $\delta_1U^{(2)}$ is its bracket with the cubic vertex in the planar order of each position. The closed-word sums add the densities of the two orders of the letters in the cyclic classes. The coefficients $\kappa$ are common to all four components of $V_\mu$ and to both classes. Each relation is homogeneous of order $g^3$, so it is independent of the sign convention of $g$. Item~(4) is~\eqref{eq:rosetta-K} at orders $g^2$ and $g^3$ followed by $\pi$, and it identifies $\kappa\,\mathrm{Cov}^{(3)}$ with the projection of $s_0(\kappa'\mathcal{K})$ at the level of projected letters.
+\end{proof}
+
+Proposition~\ref{prop:g3-fieldstrength} leaves three computations open, which we list as directions.\footnote{On $\tr(\bar{\phi}\fhat)$ the class $\tr(\mathcal{E}V\mathcal{E}')$ has the rational part $\frac{3}{8}\mathrm{Cov}^{(3)}$ and a remainder with $\log\frac{3}{2}$, which involves the graphs with both $V_+$ of $f^{(2)}_{++}$ on the loop and $\bar{\phi}$ outside it, beyond the two-site densities; on $(\fhat, \fhat)$ the nonlinear variation $\delta_1U^{(2)}$ awaits evaluation; and the order-$g^4$ graphs with two external gauge fields, the pentagons, remain to be computed.} In each case the target is the class-level form~\eqref{eq:g3-closed-words}; the class itself is the covariant completion that Proposition~\ref{prop:bmhv-covariant} of Chapter~\ref{sec:dr} establishes at every order in $g$ in dimensional regularization.
 
 The dressing explains why the physical supercharge is written with symmetrized covariant derivatives. The holomorphic derivatives $\partial_{+\dot{a}}$ of the twist commute, so a holomorphic letter carrying $k$ derivatives is the symmetric string $\partial_{+(\dot{a}_1}\cdots\partial_{+\dot{a}_k)}X$. Their physical images $\nabla_{+\dot{a}}$ fail to commute, but the commutator is itself a letter. An antisymmetric pair of dotted indices is $A_{\dot{a}\dot{b}} = -\frac{1}{2}\varepsilon_{\dot{a}\dot{b}}\varepsilon^{\dot{c}\dot{d}}A_{\dot{c}\dot{d}}$, and $\varepsilon^{\dot{c}\dot{d}}\nabla_{+\dot{d}} = \nabla_+{}^{\dot{c}}$. For a letter $X$ in the representation $\mathcal{V}$ of~\eqref{eq:covariantization-rule}, the relations $\partial_{+\dot{c}}\partial_+{}^{\dot{c}} = 0$ and $[t^{\mathcal{V}}_B, t^{\mathcal{V}}_C] = \ii C^A{}_{BC}t^{\mathcal{V}}_A$ then give
 \begin{equation}\label{eq:nabla-commutator}
 \big[\nabla_{+\dot{a}}, \nabla_{+\dot{b}}\big]X = -\varepsilon_{\dot{a}\dot{b}}\,\nabla_{+\dot{c}}\nabla_+{}^{\dot{c}}X = +\ii g\,\varepsilon_{\dot{a}\dot{b}}\,f_{++}{}^A\,t^{\mathcal{V}}_AX,\qquad
 f_{++}{}^A = \partial_{+\dot{c}}V_+{}^{\dot{c}A} + \tfrac{g}{2}C^A{}_{BC}V_{+\dot{c}}{}^BV_+{}^{\dot{c}C},
 \end{equation}
-where the cross terms $V_+{}^{\dot{c}}\partial_{+\dot{c}}X + V_{+\dot{c}}\partial_+{}^{\dot{c}}X$ cancel, the derivative of the gauge field survives, and the product of two gauge fields reduces to the commutator of generators. The antisymmetric part of a string $\nabla_{+\dot{a}_1}\cdots\nabla_{+\dot{a}_k}X$ is therefore a word with one more letter $f_{++}$ and two fewer derivatives, while the symmetrized string $\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_k)}X$ is the covariant completion of $\partial_{+(\dot{a}_1}\cdots\partial_{+\dot{a}_k)}X$ that adds no letter. Proposition~\ref{prop:gauge-dressing} exhibits the first step of this completion graph by graph: the boxes, seagulls and nonlinear-curvature triangles supply exactly the gauge-field term of one $\nabla_{+\dot{a}}$. Accordingly, $Q_1$ on physical operators is obtained from~\eqref{eq:all-16-general} by replacing $\partial_{+(\dot{a}_1}\cdots\partial_{+\dot{a}_k)}$ by $\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_k)}$ on every letter; Proposition~\ref{prop:bmhv-covariant} of Chapter~\ref{sec:dr} states this completion at all orders in $g$ on two-letter words, and Appendix~\ref{app:two-loop} develops the argument.
+where the cross terms $V_+{}^{\dot{c}}\partial_{+\dot{c}}X + V_{+\dot{c}}\partial_+{}^{\dot{c}}X$ cancel, the derivative of the gauge field survives, and the product of two gauge fields reduces to the commutator of generators. The antisymmetric part of a string $\nabla_{+\dot{a}_1}\cdots\nabla_{+\dot{a}_k}X$ is therefore a word with one more letter $f_{++}$ and two fewer derivatives, while the symmetrized string $\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_k)}X$ is the covariant completion of $\partial_{+(\dot{a}_1}\cdots\partial_{+\dot{a}_k)}X$ that adds no letter. Proposition~\ref{prop:gauge-dressing} exhibits the first step of this completion on the graphs: on $\mathcal{O}_\omega$ the boxes and the mixing graph, together with the exact term $s_0F_{\mathrm{std}}$, supply the gauge-field term of one $\nabla_{+\dot{a}}$, and on the scalar--curvature and field-strength pairs the graphs supply it in the class, through the exact terms of Proposition~\ref{prop:g3-fieldstrength}. Accordingly, $Q_1$ on physical operators is obtained from~\eqref{eq:all-16-general} by replacing $\partial_{+(\dot{a}_1}\cdots\partial_{+\dot{a}_k)}$ by $\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_k)}$ on every letter; Proposition~\ref{prop:bmhv-covariant} of Chapter~\ref{sec:dr} states this completion at all orders in $g$ on two-letter words, and Appendix~\ref{app:two-loop} develops the argument.
 
 %======================================================================
 \subsection{Split-gauge dropout and decoupling of the physical \texorpdfstring{$W = (\Wb)^\dagger$}{W = (W-bar)\^dagger}}\label{subsec:cubic-cert}\label{subsec:cond-bridge}
@@ -2058,28 +2816,119 @@ In Definition~\ref{def:n1-bv-action} with the gauge fermion $\Psi_\xi$ of the st
   \begin{equation}\label{eq:quartic-offshell}
   S^{(4)} = \int_{\RR^4}\dd^4x\,\Big[\tfrac{g^2}{4}\kappa_{AB}C^A{}_{CE}C^B{}_{FG}\delta^{\mu\rho}\delta^{\nu\sigma}V_\mu{}^CV_\nu{}^EV_\rho{}^FV_\sigma{}^G + g^2\delta^{\mu\nu}V_\mu{}^AV_\nu{}^B\bar{\phi}_J(t_A)^J{}_I(t_B)^I{}_K\phi^K\Big];
   \end{equation}
-  it has no leg on which $\PacZ$ acts, $\pi(S^{(4)}) = 0$, $\Delta_LS^{(4)} = 0$, and it vanishes pointwise in every bare $\Qsplit$ graph with $\pi$-projected external legs and at most one marked heat line $K_L$;
-  \item $(\QBV+\dsusy)S^{(3)} = 0$ holds sector by sector; every cubic monomial has at most one leg on which $\PacZ$ acts; at $W = 0$, every $\pi$-projected cubic monomial has at most one $(\ghb,\beta)$ leg, none on the $\Wb$ vertex, with zero acyclic remainder when it has one; and every two-cubic-vertex bubble at $W = 0$ with one marked $K_L$ and one $\PacZ$ line or $\iota\dbar^*\pi$ line vanishes identically after the sum over internal species, for unprojected external legs.
+  it has no letter in the support of $\PacZ$, $\pi(S^{(4)}) = 0$, $\Delta_LS^{(4)} = 0$, and it vanishes pointwise in every bare $\Qsplit$ graph with $\pi$-projected external legs and at most one marked heat line $K_L$;
+  \item $(\QBV+\dsusy)S^{(3)} = 0$ holds sector by sector; every cubic monomial has at most one letter in the support of $\PacZ$, the set of letters at the ends of a contact line; at $W = 0$, every $\pi$-projected cubic monomial has at most one $(\ghb,\beta)$ leg, none on the $\Wb$ vertex, with zero acyclic remainder when it has one; and every two-cubic-vertex bubble at $W = 0$ with one marked $K_L$ and one $\PacZ$ line or $\iota\dbar^*\pi$ line vanishes identically after the sum over internal species, for unprojected external legs.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-\emph{(1).} The quartic terms of $\mathcal{L}_{\mathrm{vec}}$ and $\mathcal{L}_{\mathrm{mat}}$ in~\eqref{eq:L-vec}--\eqref{eq:L-mat} are the two terms of~\eqref{eq:quartic-offshell}; the auxiliary and antifield terms are at most cubic. The legs of $S^{(4)}$ are $V_\mu$, $\phi$, $\bar{\phi}$, none of which appears in the list~\eqref{eq:h0-chiral}--\eqref{eq:h0-vector} of coordinates on which $\PacZ$ is nonzero. In bispinor components, $\delta^{\mu\nu}V_\mu{}^AV_\nu{}^B = -\frac{1}{2}\big(V_{+\dot{a}}{}^AV_-{}^{B\dot{a}} + V_-{}^{A\dot{a}}V_{+\dot{a}}{}^B\big)$ by the bispinor coordinates of Appendix~\ref{app:conventions} with $\varepsilon^{\dot{+}\dot{-}} = +1$, so each metric contraction carries one $V_+$: the $V^4$ term has two $V_+$ legs and the $V^2\bar{\phi}\phi$ term one $V_+$ leg and one $\phi$ leg. The projection~\eqref{eq:pi-explicit} kills both kinds of leg, and $S^{(4)}$ contains no antifield, so
+\emph{(1).} The quartic terms of $\mathcal{L}_{\mathrm{vec}}$ and $\mathcal{L}_{\mathrm{mat}}$ in~\eqref{eq:L-vec}--\eqref{eq:L-mat} are the two terms of~\eqref{eq:quartic-offshell}; the auxiliary and antifield terms are at most cubic. The legs of $S^{(4)}$ are $V_\mu$, $\phi$, $\bar{\phi}$, none of which lies in the support of $\PacZ$ read off from~\eqref{eq:h0-chiral}--\eqref{eq:h0-vector}. In bispinor components, $\delta^{\mu\nu}V_\mu{}^AV_\nu{}^B = -\frac{1}{2}\big(V_{+\dot{a}}{}^AV_-{}^{B\dot{a}} + V_-{}^{A\dot{a}}V_{+\dot{a}}{}^B\big)$ by the bispinor coordinates of Appendix~\ref{app:conventions} with $\varepsilon^{\dot{+}\dot{-}} = +1$, so each metric contraction carries one $V_+$: the $V^4$ term has two $V_+$ legs and the $V^2\bar{\phi}\phi$ term one $V_+$ leg and one $\phi$ leg. The projection~\eqref{eq:pi-explicit} kills both kinds of leg, and $S^{(4)}$ contains no antifield, so
 \[
 \pi(V_{+\dot{a}}) = \pi(\phi^I) = 0 \;\Longrightarrow\; \pi(S^{(4)}) = 0,\qquad \Delta_LS^{(4)} = 0 .
 \] In a bare $\Qsplit$ graph, $P^{\mathrm{split}}_{V_+\bullet} = P^{\mathrm{split}}_{\phi\bullet} = 0$, so a $V_+$ or $\phi$ leg of $S^{(4)}$ can end on an external leg, where $\pi$ kills it, or on the marked line $K_L$; the marked line absorbs at most one of the two such legs, and the vertex vanishes.
 
-\emph{(2).} The classical master equation $\{S, S\} = 0$ at cubic order in the fields reads $(\QBV+\dsusy)S^{(3)} = 0$, since $\frac{1}{2}\{S^{(3)}, S^{(3)}\}$ is quartic; with $[t_B, t_C] = \ii C^A{}_{BC}t_A$ and the Jacobi identity it holds separately in each sector of fields. The contact lines of~\eqref{eq:h0-chiral}--\eqref{eq:h0-vector} pair the letters
+\emph{(2).} The classical master equation $\{S, S\} = 0$ at cubic order in the fields reads $(\QBV+\dsusy)S^{(3)} = 0$, since $\frac{1}{2}\{S^{(3)}, S^{(3)}\}$ is quartic; with $[t_B, t_C] = \ii C^A{}_{BC}t_A$ and the Jacobi identity it holds separately in each sector of fields. The contact lines of~\eqref{eq:h0-chiral}--\eqref{eq:h0-vector} pair the letters of the support of $\PacZ$,
 \[
 (\psi_-, \phi^\ddagger),\quad (F, \bar{F}),\quad (F, \psi^{\ddagger +}),\quad (\bar{\lambda}, V^{\ddagger +}),\quad (D, \lambda^{\ddagger +}),\quad (\lambda^{\ddagger +}, \lambda^{\ddagger +}),\quad (B', \ghc'^\ddagger);
 \]
 inspection of the cubic terms of~\eqref{eq:L-vec}--\eqref{eq:L-bv-xi} shows at most one such letter in each monomial (for instance $\bar{\psi}\bar{\lambda}\phi$ has $\bar{\lambda}$, $\bar{\phi}\lambda^a\psi_a$ has $\psi_-$ in $\lambda_+\psi_-$ and none in $\lambda_-\psi_+$, and $\ghc\lambda_+\lambda^{\ddagger +}$ has $\lambda^{\ddagger +}$). The $\pi$-projected cubic monomials at $W = 0$ are the vertices of~\eqref{eq:sum-Ihol}: $\ghb\ghc\ghc$ and $\ghc\gamma\beta$ carry one $(\ghb,\beta)$ leg and $\Wb(\gamma)$ none. For the bubbles, the colour factor of a two-vertex bubble with external legs in a single channel is a quadratic Casimir, and the boson and fermion species circulating in it enter with opposite statistics and equal weights, so the sum over internal species cancels; the $\cR^*$-typed legs of $\Wb$ prevent it from forming a two-line bubble at $W = 0$.
 \end{proof}
 
-Combining the quartic dropout and the bubble cancellations with a count of $(\ghb,\beta)$ legs and a conserved chiral grading collapses every bare split-gauge amplitude onto $\C^2$ and decouples $W$ to all loop orders.
+The count of letters in item~(2) decides which cycles of contact lines can close. The contact propagator $\Pac(\eps,L) = \Delta_{\eps,L}\,\PacZ$ of~\eqref{eq:Psplit} joins two letters $x, y$ of $\sE$ exactly when $\omega(\PacZ x, y) \neq 0$, so its two ends lie in the support of $\PacZ$, which~\eqref{eq:h0-chiral}--\eqref{eq:h0-vector} fix as the letters
+\begin{equation}\label{eq:pac-support}
+\operatorname{supp}\PacZ = \big\{\psi_-{}^I,\ \phi^\ddagger_I,\ F^I,\ \bar{F}_I,\ \psi^{\ddagger +}{}_I,\ \bar{\lambda}_{\dot{a}}{}^A,\ V^{\ddagger +\dot{a}}{}_A,\ D^A,\ \lambda^{\ddagger +}{}_A,\ B'_A,\ \ghc'^{\ddagger A}\big\},
+\end{equation}
+with the contact lines of $\Qsplit$ the seven pairings listed in the proof of Proposition~\ref{prop:quartic-vertex-check}(2),
+\begin{equation}\label{eq:pac-edges}
+\langle\psi_-,\phi^\ddagger\rangle_{\mathrm{ac}},\quad
+\langle F,\bar{F}\rangle_{\mathrm{ac}},\quad
+\langle F,\psi^{\ddagger +}\rangle_{\mathrm{ac}},\quad
+\langle\bar{\lambda}_{\dot{a}}, V^{\ddagger +\dot{b}}\rangle_{\mathrm{ac}},\quad
+\langle D,\lambda^{\ddagger +}\rangle_{\mathrm{ac}},\quad
+\langle\lambda^{\ddagger +},\lambda^{\ddagger +}\rangle_{\mathrm{ac}},\quad
+\langle B',\ghc'^\ddagger\rangle_{\mathrm{ac}}.
+\end{equation}
+The support differs from the image of $\PacZ$: it holds both ends of every contact line. Counting its letters vertex by vertex turns the contact lines of every bare $\Qsplit$ graph into a matching (Figure~\ref{fig:contact-matching}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}, xkill/.style={line width=0.85pt, draw=BrickRed!85!black}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.10, 2.45) {(a)};
+    \node[fvtx] (v) at (1.30, 1.15) {};
+    \draw[fcon] (v) -- (0.20, 1.95);
+    \draw[fbos] (2.40, 1.95) -- (v);
+    \draw[ffer] (2.40, 0.35) -- (v);
+    \fill[RoyalBlue!85!black] (0.20, 1.95) circle (1.3pt);
+    \node[lbl, anchor=east] at (0.15, 1.95) {$\operatorname{supp}\PacZ$};
+    \node[lbl] at (1.30, -0.10) {$\le 1$ contact end};
+  \end{scope}
+  \begin{scope}[shift={(4.6,0)}]
+    \node[tag] at (-0.10, 2.45) {(b)};
+    \node[fvtx] (v1) at (0.40, 0.35) {};
+    \node[fvtx] (v2) at (2.40, 0.35) {};
+    \node[fvtx] (v3) at (1.40, 2.00) {};
+    \draw[fcut] (v1) -- node[below, lbl, text=BrickRed!85!black] {$K_L$} (v2);
+    \draw[fcon] (v2) -- (v3);
+    \draw[fcon] (v3) -- (v1);
+    \draw[xkill] (1.22, 2.18) -- (1.58, 1.82) (1.22, 1.82) -- (1.58, 2.18);
+    \node[lbl] at (1.40, -0.30) {$m = 3$: $v_3$ needs two};
+  \end{scope}
+  \begin{scope}[shift={(9.2,0)}]
+    \node[tag] at (-0.10, 2.45) {(c)};
+    \node[fvtx] (w1) at (0.30, 0.35) {};
+    \node[fvtx] (w2) at (2.30, 0.35) {};
+    \node[fvtx] (w3) at (2.30, 1.95) {};
+    \node[fvtx] (w4) at (0.30, 1.95) {};
+    \draw[fcut] (w1) -- (w2);
+    \draw[fcon] (w2) -- (w3);
+    \draw[fcon] (w3) -- (w4);
+    \draw[fcon] (w4) -- (w1);
+    \draw[xkill] (2.12, 2.13) -- (2.48, 1.77) (2.12, 1.77) -- (2.48, 2.13);
+    \draw[xkill] (0.12, 2.13) -- (0.48, 1.77) (0.12, 1.77) -- (0.48, 2.13);
+    \node[lbl] at (1.30, -0.30) {$m = 4$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Contact lines form a matching (Lemma~\ref{lem:contact-matching}): (a) every monomial of $S_{\mathrm{int}}$ carries at most one letter of $\operatorname{supp}\PacZ$~\eqref{eq:pac-support} (blue dot, RoyalBlue dashed contact line~\eqref{eq:pac-edges}); (b), (c) a cycle with one crimson double-rail slashed line $K_L$ and $m - 1 \ge 2$ contact lines has a vertex (crossed) where two contact lines meet, and vanishes identically~\eqref{eq:contact-cycle-zero}.}
+\label{fig:contact-matching}
+\end{figure}
+
+The count reaches every vertex of the interaction and every letter, and the next lemma records the consequence for cycles.
+
+\begin{lemma}[Contact lines of $\Qsplit$ form a matching]\label{lem:contact-matching}
+Let $\fg$ be any compact Lie algebra, $\cR$ any finite-dimensional representation and $(W, \Wb)$ any renormalizable superpotentials.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item Every monomial of the cubic and quartic interaction $S_{\mathrm{int}}$ of~\eqref{eq:L-vec}--\eqref{eq:L-bv-xi} contains at most one letter of $\operatorname{supp}\PacZ$; the quartic monomials~\eqref{eq:quartic-offshell} contain none.
+  \item The BPS letters $\ghc^A$, $\bar{\phi}_I$, $\hat{\psi}_+{}^I = \psi_+{}^I - \ii\sqrt{2}\,\bar{F}^{\ddagger I}$ and $\fhat{}^A = \partial_{+\dot{a}}V_+{}^{\dot{a}A} + \frac{g}{2}C^A{}_{BC}V_{+\dot{a}}{}^B V_+{}^{\dot{a}C} + 2\ii\kappa^{AB}\lambda^{\ddagger -}{}_B$, with any number of covariant derivatives $\nabla_{+\dot{a}}$, contain no letter of $\operatorname{supp}\PacZ$.
+\end{enumerate}
+Consequently, in every bare $\Qsplit$ graph built from $S_{\mathrm{int}}$ and BPS operators, each vertex meets at most one contact line, and for every $m \ge 3$ the cycle $(K_L, \Pac, \dots, \Pac)$ through $m$ cubic vertices vanishes identically at every $(\eps, L)$:
+\begin{equation}\label{eq:contact-cycle-zero}
+\Big(\prod_{\substack{j\in\{2,\dots,m\}\\\mathrm{contact\ lines}}}\partial_{\Pac,j}\Big)\,\partial_{K_L,1}\Big(\prod_{\substack{i\in\{1,\dots,m\}\\\mathrm{cubic\ vertices}}}S^{(3)}_{v_i}\Big) = 0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In~(1), the support~\eqref{eq:pac-support} contains no gauge field, no scalar, none of the fermions $\psi_+$, $\bar{\psi}$, $\lambda_\pm$, no ghost, and five antifields. Going through~\eqref{eq:L-vec}--\eqref{eq:L-bv-xi} at $\xi_0{}^a = \delta^a{}_-$, the letters of the support sit in the cubic monomials as follows:
+\[
+\renewcommand{\arraystretch}{1.15}
+\begin{array}{ll}
+\text{letter of }\operatorname{supp}\PacZ & \text{cubic monomials that contain it}\\
+\bar{\lambda} & g\bar{\lambda}V\lambda,\ g\bar{\psi}\bar{\lambda}\phi,\ g\ghc\bar{\lambda}\bar{\lambda}^\ddagger,\ g\,\xi V\bar{\lambda}D^\ddagger\\
+\psi_- & g\bar{\psi}V\psi_-,\ g\bar{\phi}\lambda_+\psi_-,\ \partial_I\partial_J W\,\phi\,\psi_+\psi_-,\ g\ghc\psi_-\psi^{\ddagger -}\\
+D,\ F,\ \bar{F} & gD\bar{\phi}\phi,\ g\ghc DD^\ddagger;\quad F\,\partial W(\phi),\ g\ghc FF^\ddagger;\quad \bar{F}\,\partial\Wb(\bar{\phi}),\ g\ghc\bar{F}\bar{F}^\ddagger\\
+\phi^\ddagger,\ \psi^{\ddagger +},\ V^{\ddagger +} & g\ghc\phi\phi^\ddagger;\quad g\ghc\psi_+\psi^{\ddagger +};\quad gV\ghc V^\ddagger\\
+\lambda^{\ddagger +} & g\ghc\lambda_+\lambda^{\ddagger +},\ g\,\xi VV\lambda^\ddagger\\
+\text{none} & VV\partial V,\ \bar{\phi}V\partial\phi,\ \bar{\psi}V\psi_+,\ \bar{\phi}\lambda_-\psi_+,\ \bar{\phi}\bar{\psi}\bar{\psi},\ \ghc\ghc\ghc^\ddagger,\ \ghc\bar{\phi}\bar{\phi}^\ddagger,\ \ghc\bar{\psi}\bar{\psi}^\ddagger,\\
+ & \xi V\bar{\phi}\bar{\psi}^\ddagger,\ \xi V\bar{\psi}\bar{F}^\ddagger,\ \xi\lambda_-\bar{\phi}\bar{F}^\ddagger,\ V^4,\ V^2\bar{\phi}\phi
+\end{array}
+\]
+Each monomial carries at most one such letter.\footnote{When the gauge fermion of $\Qstd$ is absorbed into the antifields, three further cubic monomials appear, $g\,D\ghc\ghc'$, $g\,\xi V\bar{\lambda}\ghc'$ and $gV\ghc\ghc'$; they carry $D$, $\bar{\lambda}$ and no letter of~\eqref{eq:pac-support}, respectively, so the count is unchanged.} In~(2), the letters of $\ghc$, $\bar{\phi}$, $\hat{\psi}_+$ and $\fhat$ are $\ghc, \bar{\phi}, \psi_+, \bar{F}^\ddagger, V_+, \lambda^{\ddagger -}$. None of them lies in~\eqref{eq:pac-support}, and $\nabla_{+\dot{a}} = \partial_{+\dot{a}} - \ii g[V_{+\dot{a}}, -]$ adds $V_+$ letters alone. A contact line removes one letter of~\eqref{eq:pac-support} at each end by~\eqref{eq:pac-edges}, so two contact lines at one vertex need two such letters in one monomial, which~(1) and~(2) exclude. In a cycle through $m$ vertices with one $K_L$ line, the $m - 1$ contact lines are consecutive, so for $m \ge 3$ the vertex between the first two of them meets two contact lines and~\eqref{eq:contact-cycle-zero} vanishes before any loop integration.
+\end{proof}
+
+The matching property is a statement about the letters alone: it holds at every $(\eps, L)$, for every colour structure and every derivative order of the operator, and it reduces the cycles through contact lines to the two-vertex bubbles $(K_L, \Pac)$ of Proposition~\ref{prop:quartic-vertex-check}(2).\footnote{Bilinear counterterm vertices are outside the lemma: a bilinear vertex with two letters of~\eqref{eq:pac-support}, such as $D\,D$ or a term $\lambda^{\ddagger +}\bar{\lambda}$ of a non-holomorphic bulk counterterm, would let two contact lines meet. The bare split-gauge graphs of Theorem~\ref{thm:bridge-bare} contain $S_{\mathrm{int}}$ vertices alone.} Contracting the vertices of the triangles and boxes one contact line at a time, over every colour assignment of $\mathfrak{gl}(2)$ with nonzero vertices, gives zero for $m = 3$ and $m = 4$ after the second contact line, while the first contact contraction $\Pac(v_1v_2)$ alone is nonzero. Combining the quartic dropout, the bubble cancellations and the matching with a count of $(\ghb,\beta)$ legs and a conserved chiral grading collapses every bare split-gauge amplitude onto $\C^2$ and decouples $W$ to all loop orders.
 
 \begin{theorem}[Bare split-gauge reduction and chiral-charge decoupling of $W = (\Wb)^\dagger$]\label{thm:bridge-bare}\label{thm:bcount}\label{thm:chiral-W}
-Work in the gauge $\Qsplit$ for semisimple $\fg$ and finite-dimensional $\cR$.
+Work in the gauge $\Qsplit$ for compact reductive $\fg$, Abelian factors included, and finite-dimensional $\cR$.
 \begin{enumerate}[label=(\arabic*),leftmargin=*]
   \item \emph{Dropout of loops at $W = 0$.} Under the vertex and bubble properties of Proposition~\ref{prop:quartic-vertex-check}, every connected component $C$ of holomorphic vertices and Dolbeault lines obeys
   \begin{equation}\label{eq:B-count-ineq}
@@ -2095,7 +2944,7 @@ Work in the gauge $\Qsplit$ for semisimple $\fg$ and finite-dimensional $\cR$.
 \[
 \#\{\text{external $(\ghb,\beta)$ legs of }C\} = V(C) - V_{\Wb}(C) - E(C) - E_{\mathrm{out}}(C),\qquad b_1(C) = E(C) - V(C) + 1,
 \]
-which together give~\eqref{eq:B-count-ineq}. Nonnegativity of the left side then gives $b_1(C) + V_{\Wb}(C) + E_{\mathrm{out}}(C) \le 1$. A cycle of the full graph through such a tree component must therefore pass through a contact line $\PacZ$ or the marked line $K_L$; since each cubic vertex has at most one $\PacZ$ leg, such a cycle is a two-vertex bubble or a tadpole, which vanishes by Proposition~\ref{prop:quartic-vertex-check}(2). The quartic vertex drops out by Proposition~\ref{prop:quartic-vertex-check}(1). The surviving graphs are trees of holomorphic vertices joined to $\mathcal{O}$ by Dolbeault and contact lines with $\pi$-projected leaves, which is the holomorphic graph of $\pi_\infty\mathcal{O}$ by~\eqref{eq:pi-infty-def} and Proposition~\ref{prop:bps-letter-dict}.
+which together give~\eqref{eq:B-count-ineq}. Nonnegativity of the left side then gives $b_1(C) + V_{\Wb}(C) + E_{\mathrm{out}}(C) \le 1$. A cycle of the full graph through such a tree component must therefore pass through a contact line $\PacZ$ or the marked line $K_L$. By Lemma~\ref{lem:contact-matching} the contact lines form a matching, so such a cycle is a two-vertex bubble $(K_L, \Pac)$, which vanishes by Proposition~\ref{prop:quartic-vertex-check}(2), or a tadpole. A tadpole closes a line at one vertex: the line $\langle\phi\bar{\phi}\rangle$ of the vertex $D\bar{\phi}t\phi$ vanishes in $\Qsplit$, and a heat line $K_L$ contracts a field with its own antifield, whose matter contributions cancel pairwise between $\phi$ and $\bar{\phi}$, $F$ and $\bar{F}$, $\psi$ and $\bar{\psi}$ and between bosons and fermions, and whose ghost contribution carries $C^B{}_{BA} = \tr\ad(e_A) = 0$ for every compact $\fg$; none of these steps uses $\tr_\cR(t_A) = 0$. The quartic vertex drops out by Proposition~\ref{prop:quartic-vertex-check}(1). The surviving graphs are trees of holomorphic vertices joined to $\mathcal{O}$ by Dolbeault and contact lines with $\pi$-projected leaves, which is the holomorphic graph of $\pi_\infty\mathcal{O}$ by~\eqref{eq:pi-infty-def} and Proposition~\ref{prop:bps-letter-dict}.
 
 \emph{(2).} The split-gauge propagator pairs $\psi_-$ with $\phi^\ddagger$ in its contact part~\eqref{eq:tp-chiral-contacts} and involves no other of the four counted letters, and $K_L$ pairs $\phi$ with $\phi^\ddagger$ and $\psi_-$ with $\psi^{\ddagger -}$; each pairing has $\chi = 1 - 1 = 0$. The superpotential terms carry positive charge,
 \[
@@ -2104,6 +2953,16 @@ which together give~\eqref{eq:B-count-ineq}. Nonnegativity of the left side then
 \]
 where $m_{IJ}\psi_+{}^I\psi_-{}^J$ is the part of $\frac{1}{2}m_{IJ}\psi^{aI}\psi_a{}^J$ that contains $\psi_-$. The antifields $\phi^\ddagger_I$ and $\psi^{\ddagger -}{}_I$ appear in the interaction exclusively in the BRST vertices $\ghc\phi\phi^\ddagger$ and $\ghc\psi_-\psi^{\ddagger -}$, of charge $0$, so $\chi(v) \ge 0$ for every vertex. By~\eqref{eq:pi-explicit}, $\pi$ kills $\phi$, $\psi_-$, $\psi^{\ddagger -}$ and keeps $\phi^\ddagger$, so projected legs have $\chi \le 0$, and the completed letters contain none of the four. Since lines carry $\chi = 0$, the total charge of the vertices equals the charge of the external legs, $\chi_{\mathrm{ext}} \le 0$, and $\chi_{\mathrm{ext}} = 0$ on the image $\iota(\Ehol)$; with $\chi(v) \ge 0$ every vertex has $\chi(v) = 0$, which excludes the $W$ vertices from every bare $\Qsplit$ graph. Finally, $\delta_0\phi^I = -\ii\sqrt{2}\psi_-{}^I$ and $\delta_0\psi^{\ddagger -}{}_I = -\ii\sqrt{2}\phi^\ddagger_I$ (Table~\ref{tab:pac0-comparison}), so the derivation $\frac{\ii}{\sqrt{2}}\sum_{\substack{I\\\mathrm{components}}}\big(\phi^I\partial_{\psi_-{}^I} - \psi^{\ddagger -}{}_I\partial_{\phi^\ddagger_I}\big)$ has commutator with $\delta_0$ equal to the number operator $N$ of the four letters; composed with $\int_0^1\frac{\dd\lambda}{\lambda}\,\lambda^N$, this Euler homotopy inverts $N$ on monomials of positive degree in these letters and contracts $F^1 = \{\chi \ge 1\}$, which therefore contains every $W$-dependent counterterm of the quantum master equation.
 \end{proof}
+
+An Abelian factor of $\fg$ admits one coupling that the theorem has not met, the Fayet--Iliopoulos term $\zeta_a\int\dd^4x\,D^a$, a vertex with the single leg $D^a$ at zero momentum. It is inert in every gauge of the path, for a reason visible on the propagators.
+
+\begin{remark}[Fayet--Iliopoulos terms are inert]\label{rem:fi-inert}
+The heat-kernel propagator $P(\eps,L)(k) = \QGF(k)\,\mathcal{D}_{\eps,L}(k)$ has $\mathcal{D}_{\eps,L}(0) = L - \eps$. At zero momentum $\Qstd$ has no entry in the rows and columns of $D$ and $D^\ddagger$, and $\Qsplit$ vanishes. Along $t'$ the contact line between $D^a$ and $\lambda^{\ddagger +}{}_a$ survives at zero momentum, but the antifield $\lambda^{\ddagger +}{}_a$ of an Abelian factor occurs in no interaction vertex, since $C^a{}_{BC} = 0$. No line leaves the vertex $\zeta_a D^a$, so at every order in $\hbar$ and exactly in $\zeta$
+\[
+S_{\mathrm{int},\zeta}[L] = S_{\mathrm{int}}[L] + \zeta_a\int\dd^4x\,D^a .
+\]
+The counterterms are independent of $\zeta$, and so are $\hat{s}$ and every $s_n$.\footnote{In $\Qstd$ the scalar loop on the vertex $D\bar{\phi}t\phi$ gives $S_{\mathrm{int},1}[L] \ni g\,\tr_\cR(t_a)\frac{1}{16\pi^2}\big(\frac{1}{\eps} - \frac{1}{L}\big)\int\dd^4x\,D^a$, removed by a Fayet--Iliopoulos counterterm when $\tr_\cR(t_a) \neq 0$; by the inertness it changes neither the quantum master equation nor any $s_n$, and in $\Qsplit$ it vanishes with $\langle\phi\bar{\phi}\rangle_{\mathrm{split}} = 0$.} The term is also exact in the twist: Proposition~\ref{prop:dfm-fi} of Section~\ref{sec:deformations} writes it as the constant antifield shift $\lambda^{\ddagger +}{}_a \mapsto \lambda^{\ddagger +}{}_a - \zeta_a$, with vanishing twisted image.
+\end{remark}
 
 The three dropout mechanisms can be stated in one place for later use.
 

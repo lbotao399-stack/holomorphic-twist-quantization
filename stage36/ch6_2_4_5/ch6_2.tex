@@ -1,0 +1,64 @@
+% Audit item Ch6-2 (answer), part 2: standard-gauge derivative towers on (phibar, psihat), (c, fhat), (phibar, fhat).
+% Drop-in for sec4_diagrams.tex after ch6_2_lemma.tex (Lemma lem:cut-scaling).  Macros of article_current/main.tex.
+% Numbers: units 1/(16 pi^2), adjoint benchmark u(2) (double-line gl(2), external colours E01 at p_1, E10 at p_2),
+% adjoint chiral multiplet at W = Wbar = 0; derivative factors with \partial_{+\dot a} <-> i p_{+\dot a}.
+
+With Lemma~\ref{lem:cut-scaling} the derivative towers of the standard gauge reduce to three finite computations for every pair and every $(m_1, m_2)$: the power poles of the cut graphs, the logarithms of the three counterterms of~\eqref{eq:three-ct-div-lock}, and the finite remainder. We carry them out on the pairs $(\bar{\phi}, \hat{\psi}_+)$, $(\ghc, \fhat)$ and $(\bar{\phi}, \fhat)$ at $(m_1, m_2) = (1,0), (0,1), (1,1)$ (Figure~\ref{fig:std-derivative-tower}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.10, 2.35) {(a)};
+    \node[fins] (O) at (0.40, 1.10) {};
+    \node[lbl, anchor=east] at (0.22, 1.10) {$\partial_+^{m_1}\mathcal{X}\,\partial_+^{m_2}\mathcal{Y}$};
+    \node[fvtx] (I1) at (1.90, 1.90) {};
+    \node[fvtx] (I2) at (1.90, 0.30) {};
+    \draw[fglu] (O) -- node[above left=-2pt, lbl] {$V_+V_-$} (I1);
+    \draw[fcut] (I1) -- (I2);
+    \draw[ffer] (I2) -- node[below left=-2pt, lbl] {$\bar{\lambda}\lambda_-$} (O);
+    \draw[fgho] (I1) -- (2.80, 2.10);
+    \draw[fgho] (I2) -- (2.80, 0.10);
+    \node[lbl] at (1.30, -0.30) {$q'_{-\dot{b}}q'_+{}^{\dot{b}}$: $\eps^{-1}$};
+  \end{scope}
+  \begin{scope}[shift={(4.6,0)}]
+    \node[tag] at (-0.10, 2.35) {(b)};
+    \node[fins] (O) at (0.40, 1.10) {};
+    \node[fvtx] (I1) at (1.90, 1.90) {};
+    \node[fvtx] (I2) at (1.90, 0.30) {};
+    \draw[fglu] (O) -- (I1);
+    \draw[fbos] (I1) -- (I2);
+    \draw[ffer] (I2) -- (O);
+    \draw[fglu] (I1) -- (2.80, 2.10) node[right, lbl] {$V_+$};
+    \draw[ffer] (I2) -- (2.80, 0.10) node[right, lbl] {$\bar{\lambda}$};
+    \node[lbl] at (1.30, -0.30) {$\log(\eps\mu^2)$: $A_{\mathcal{O}}$};
+  \end{scope}
+  \begin{scope}[shift={(9.2,0)}]
+    \node[tag] at (-0.10, 2.35) {(c)};
+    \fill[BrickRed!14] (0.2, 0.2) -- (2.6, 0.2) -- (0.2, 2.2) -- cycle;
+    \draw[line width=0.6pt] (0.2, 0.2) -- (2.6, 0.2) -- (0.2, 2.2) -- cycle;
+    \node[lbl] at (0.95, 0.80) {$r_1^a r_2^b r_3^c$};
+    \node[lbl] at (1.40, -0.30) {class $=$ simplex moments};
+  \end{scope}
+\end{tikzpicture}
+\caption{Standard-gauge derivative towers (Proposition~\ref{prop:std-derivative-towers}): (a) a cut graph with an antiholomorphic line (wavy $\langle V_+V_-\rangle$, solid $\langle\bar{\lambda}\lambda_-\rangle$) where the contraction $q'_{-\dot{b}}q'_+{}^{\dot{b}}$ produces the pole $\eps^{-1}$ in single Lorentz components, canceling in the sum over the components of each line; (b) the uncut graph whose logarithm is the operator counterterm $A_{\mathcal{O}}$ into $V_+\bar{\lambda}$ and $V_+\ghc$; (c) the finite remainder, whose class is the simplex moment~\eqref{eq:all-deriv-shift}.}
+\label{fig:std-derivative-tower}
+\end{figure}
+
+\begin{proposition}[Standard-gauge derivative towers: poles, counterterms and finite remainder]\label{prop:std-derivative-towers}
+In $\Qstd$, for the adjoint benchmark ($\fg = \mathfrak{u}(2)$ in double-line form, adjoint chiral multiplet, $W = \Wb = 0$) and the operators $\tr(\partial_+^{m_1}\mathcal{X}\,\partial_+^{m_2}\mathcal{Y})$ with $(\mathcal{X}, \mathcal{Y}) \in \{(\bar{\phi}, \hat{\psi}_+), (\ghc, \fhat), (\bar{\phi}, \fhat)\}$ and $(m_1, m_2) \in \{(1,0), (0,1), (1,1)\}$:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item \emph{Poles of the cut graphs.} No cut graph carries $\log\eps$. On $(\bar{\phi}, \hat{\psi}_+)$ every internal line is holomorphic and no cut graph carries any pole. On $(\ghc, \fhat)$ and $(\bar{\phi}, \fhat)$ single Lorentz components of a graph carry the power pole $\eps^{-1}$ from $q'_{-\dot{b}}q'_+{}^{\dot{b}}$ (for instance the graph with the lines $\ghc\,\ghc'$, the cut $V V^\ddagger$ and $V V$); their sum over the components of each line is pole-free, graph by graph, in both gauges, and in $\Qsplit$ no component carries a pole.
+  \item \emph{Counterterms.} $\mathcal{O}^{\mathrm{CT}}_{1,\mathrm{div}} = A_{\mathcal{O}}\log(\eps\mu^2)$ with $A_{\mathcal{O}} \neq 0$ (the non-covariant mixing of $\partial_{+\dot{c}}$ into $V_{+}\bar{\lambda}$, $V_+\ghc$ and $V_+\bar{\phi}$), $(s_0\mathcal{O})^{\mathrm{CT}}_{1,\mathrm{div}} = A_P\log(\eps\mu^2)$, no one-letter logarithm ($A_1 = 0$) and no power counterterm; the relation~\eqref{eq:three-ct-two-leg} holds exactly, $\QBV A_{\mathcal{O}} - \{A_S, \mathcal{O}\}_0 = A_P$, on every pattern except $(\partial_{+\dot{1}}\bar{\phi}, \partial_{+\dot{2}}\fhat)$, where $A_P$ was left unevaluated.\footnote{With the superpotentials $W = y\tr\phi^3/3$, $\Wb = \bar{y}\tr\bar{\phi}^3/3$ the Konishi patterns $(1,0)$ and $(1,1)$ add a Yukawa logarithm of order $y\bar{y}$ on $\bar{\phi}\psi_+$ to $A_{\mathcal{O}}$ and $F\bar{\phi}$ to $A_P$, and the relation still holds exactly.}
+  \item \emph{Finite remainder.} The class of $s_1\mathcal{O}$ in $\Qstd$ equals its class in $\Qsplit$, which for each attachment equals the simplex moment $\ii^{m_1+m_2}\langle f\rangle_{R_1}$ of~\eqref{eq:all-deriv-shift} times the class at $(m_1, m_2) = (0,0)$; the raw outputs differ by $(\QBV+\dsusy)U$ with $U$ local and carrying every $\log\frac{3}{2}$.
+\end{enumerate}
+For $\tr(\bar{\phi}\,\partial_{+\dot{c}}\hat{\psi}_+)$ the operator counterterm is
+\begin{equation}\label{eq:konishi-deriv-AO}
+A_{\mathcal{O}} = 2\sqrt{2}\,\ii\,g^2\,\tr\!\Big(V_{+\dot{c}}\big(\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}}\big) + \bar{\lambda}_{\dot{c}}\,f^{(1)}_{++}\Big)\qquad\big(\varepsilon^{\dot{1}\dot{2}} = +1,\ \partial_{+\dot{a}} \leftrightarrow \ii\,p_{+\dot{a}},\ \text{benchmark normalization of }\tr\big),
+\end{equation}
+and $\QBV$ of~\eqref{eq:konishi-deriv-AO} reproduces $A_P + \{A_S, \mathcal{O}\}_0$ on $\ghc\,\bar{\lambda}$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:cut-scaling} the cut graphs are sums of $\eps^{-k}C_k$ and $C_0$; we computed every $C_k$ with the exact proper-time integrals of the proof of Lemma~\ref{lem:cut-scaling} ($k = 0$ against~\eqref{eq:three-master-uv-ints}), for every field on every line and leg, both attachments of the trace, the three cut lines, the quartic and the $2\to 1$ bubbles, and the counterterms from the uncut graphs through $\mathcal{O}$ ($A_{\mathcal{O}}$, $A_1$), through $s_0\mathcal{O}$ with a spectator letter ($A_P$) and through the bulk bilinears ($A_S$, and the finite restoring counterterm, whose bracket with $\mathcal{O}$ vanishes). Each relation of the statement is an identity between polynomials in the external spinor momenta with coefficients in $\mathbb{Q}(\ii,\sqrt{2})$ and $\log\frac{3}{2}$, checked term by term. For~(3), $\langle f\rangle_{R_1} = 2\int_{R_1}f\,\dd r_1\dd r_2$ with $f$ the product of $(1-r_1)p_{1,+\dot{a}} + (1-r_1-r_2)p_{2,+\dot{a}}$ over the derivatives of $\mathcal{X}$ and $r_1p_{1,+\dot{a}} + (r_1+r_2)p_{2,+\dot{a}}$ over those of $\mathcal{Y}$ (the two densities exchanged for the second attachment), and $U$ is the tensor-trick primitive of the difference of the raw outputs.
+\end{proof}

@@ -1,0 +1,58 @@
+% Stage 36, audit item Ch3-5: drop-in for sec3_dr_oneloop.tex, after the proof of Theorem thm:bmhv-nonbps.
+% Explicit one-loop graphs on the non-BPS composite  W = phibar_I nabla_{-adot} phi^I  (adjoint matter, W = Wbar = 0).
+
+\begin{example}[Explicit graphs on $\bar{\phi}_I(\nabla_{-\dot{a}}\phi)^I$]\label{ex:bmhv-nonbps-phi}
+Take the adjoint chiral multiplet ($\cR = \fg$, real, so $\Delta_{\mathrm{BRST}} = 0$) at $W = \Wb = 0$, and the non-BPS composite and its $s_0$-image
+\begin{equation}\label{eq:bmhv-nonbps-phi}
+\mathcal{W}_{\dot{a}} := \kappa^{AB}\bar{\phi}_A(\nabla_{-\dot{a}}\phi)_B,\qquad
+s_0\mathcal{W}_{\dot{a}} = -\ii\sqrt{2}\,\kappa^{AB}\bar{\phi}_A(\nabla_{-\dot{a}}\psi_-)_B\quad(\ghc = 0),
+\end{equation}
+using $s_0\phi = -\ii\sqrt{2}\psi_-$, $s_0\bar{\phi} = 0$ and $Q_-V_{-\dot{a}} = 0$. Both operators have identically vanishing operator cut: $\{S_d, \mathcal{W}\}_d = s_0\mathcal{W}$ and $\{S_d, s_0\mathcal{W}\}_d = s_0^2\mathcal{W} = 0$, because $\phi$ and $\psi_-$ enter through constant four-dimensional spinors and the rank-one hat bilinear $\bar{\zeta}\hat{\gamma}^m\xi$ vanishes (Lemma~\ref{lem:bmhv-pp}). Hence~\eqref{eq:bmhv-s1} reduces to the bulk cut $-\frac{1}{\hbar}\Delta_0\,\mathcal{O}$ together with $\{\delta S_1, \mathcal{O}\}$, with $\Delta_0$ the cubic and quartic $\mathcal{O}(\xi^1)$ parts of $\frac{1}{2}\{S_d, S_d\}_d$ including the matter Yukawa, scalar--gluon, seagull and $D$-term variations (Figure~\ref{fig:bmhv-nonbps-phi}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.85, lab/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.6,1.1) {(a)};
+    \node[fins] (O) at (0,0) {};
+    \node[fvtx] (d) at (1.15,0.75) {}; \fxi{d}{70}{0.42}
+    \node[fvtx] (v) at (1.15,-0.75) {};
+    \draw[fcut] (0.35,0.55) -- (0.85,0.75);
+    \draw[fbos] (O) -- (d); \draw[ffer] (d) -- (v); \draw[fbos] (v) -- (O);
+    \draw[ffer] (d) -- (1.9,1.05) node[right, lab] {$\psi_-$};
+    \draw[fbos] (v) -- (1.9,-1.05) node[right, lab] {$\bar{\phi}$};
+    \node[lab] at (1.0,-1.55) {$(\bar{\phi}, \psi_-)$: $41$ graphs};
+  \end{scope}
+  \begin{scope}[shift={(5.0,0)}]
+    \node[tag] at (-0.6,1.1) {(b)};
+    \node[fins] (O) at (0,0) {};
+    \node[fvtx] (d) at (1.15,0.75) {}; \fxi{d}{70}{0.42}
+    \node[fvtx] (v) at (1.15,-0.75) {};
+    \draw[fcut] (0.35,0.55) -- (0.85,0.75);
+    \draw[fbos] (O) -- (d); \draw[ffer] (d) -- (v); \draw[fbos] (v) -- (O);
+    \draw[ffer] (d) -- (1.9,1.05) node[right, lab] {$\bar{\lambda}$};
+    \draw[fglu] (v) -- (1.9,-1.05) node[right, lab] {$V_-$};
+    \node[lab] at (1.0,-1.55) {$(\bar{\lambda}, V_-)$: $45$ graphs};
+  \end{scope}
+  \begin{scope}[shift={(10.0,0)}]
+    \node[tag] at (-0.6,1.1) {(c)};
+    \node[fins] (O) at (0,0) {};
+    \node[fvtx] (d) at (1.25,0) {}; \fxi{d}{90}{0.42}
+    \draw[fcut] (0.55,0.32) -- (0.75,0.52);
+    \draw[fbos] (O) to[bend left=45] (d); \draw[fbos] (d) to[bend left=45] (O);
+    \draw[ffer] (d) -- (2.0,0.55) node[right, lab] {$\bar{\lambda}$};
+    \draw[fglu] (d) -- (2.0,-0.55) node[right, lab] {$V_-$};
+    \node[lab] at (1.0,-1.55) {quartic-cut bubbles};
+  \end{scope}
+\end{tikzpicture}
+\caption{One-loop graphs of~\eqref{eq:bmhv-s1} on $\mathcal{W}_{\dot{a}}$ at order $g^2$ (purple dashed leg: supersymmetry ghost $\xi$; crimson slashed rail: the bulk cut $\Delta_0$; dashed lines: scalars): (a) the $(\bar{\phi}, \psi_-)$ channel, (b) the $(\bar{\lambda}, V_{-\dot{a}})$ channel with a cubic cut, (c) its bubbles with a quartic cut.}
+\label{fig:bmhv-nonbps-phi}
+\end{figure}
+
+\noindent Conservation of $J_L$ (exact under the BMHV split) places one $\psi_-$ or $V_{-\dot{b}}$ and one $p_{-\dot{c}}$ in every output of $s_1\mathcal{W}_{\dot{a}}$, and the graphs populate the two channels of Figure~\ref{fig:bmhv-nonbps-phi}; for $s_1(s_0\mathcal{W}_{\dot{a}})$ every two-leg channel compatible with $J_L$ and power counting, $(\bar{\lambda}, \bar{\lambda})$, $(\bar{\lambda}, \psi)$ and $(\psi, \psi)$, receives no non-vanishing graph, and neither do $(\bar{\phi}, F)$ and $(\bar{\phi}, \bar{\phi})$. In units $\frac{g^2C_2(\fg)}{16\pi^2}$ and in momentum space, the ten non-vanishing graphs of channel (a) equal $\pm\frac{\sqrt{2}}{24}$ or $\pm\frac{\sqrt{2}}{12}$ times $\kappa^{AB}\bar{\phi}_A\,(p_{\bar{\phi}} + 2p_{\psi})_{-\dot{a}}\,\psi_{-B}$; they cancel within the Yukawa graphs (hat-gluon against $D$-term part of $\Delta_0$) and within the scalar--gluon graphs. The eight non-vanishing graphs of channel (b) equal $\pm\frac{\ii}{12}$ times $\kappa^{AB}\varepsilon^{\dot{b}\dot{c}}\bar{\lambda}_{\dot{b}A}V_{-\dot{c}B}(p_{\bar{\lambda}} + 2p_V)_{-\dot{a}}$ and cancel within the Yukawa graphs between the barred matter-gluon and the hat matter-kinetic parts of $\Delta_0$; all poles cancel as well. Therefore, at $\ghc = \Phi^\ddagger = 0$,
+\begin{equation}\label{eq:bmhv-nonbps-phi-result}
+s_1\mathcal{W}_{\dot{a}} = \{\delta S_1, \mathcal{W}_{\dot{a}}\} = z_\phi\,s_0\mathcal{W}_{\dot{a}} = s_0\big(z_\phi\mathcal{W}_{\dot{a}}\big),\qquad
+s_1\big(s_0\mathcal{W}_{\dot{a}}\big) = \{\delta S_1, s_0\mathcal{W}_{\dot{a}}\} = 0,
+\end{equation}
+where $z_\phi$ is the coefficient of the canonical generator $\{S, z_\phi\mathcal{N}_\phi\}$ in $\delta S_1$; $\delta S^{\mathrm{part}}_{\mathrm{recover\ susy}}$, built from $V_\mu$ and $\lambda^{\ddagger +}$, brackets to zero with both operators. The identity $s_1(s_0\mathcal{W}) = -s_0(s_1\mathcal{W})$ of~\eqref{eq:bmhv-nonbps-exact} holds term by term, the explicit $s_0$-primitive of $s_1\mathcal{W}$ is $z_\phi\mathcal{W}$, and at $z_\phi = 0$ both sides vanish graph sum by graph sum.\footnote{The two-loop analogue on words other than $\tr(\fhat\,\fhat\,\fhat)$ needs, beyond the theta and figure-eight topologies of Appendix~\ref{app:dr-higherloop}, the $\mathcal{O}(\xi)$ ghost--gaugino mixing vertex inside two-loop graphs for ghost words, derivative letters generated by $\ee^{\alpha\cdot\nabla_+}$ with Taylor degree raised by the derivative order for words on $R_2$, and the one-loop counterterm insertions $\delta S_{\mathrm{fin}}^{(1)}$ and $\mathcal{O}_1$ on every subgraph.}
+\end{example}

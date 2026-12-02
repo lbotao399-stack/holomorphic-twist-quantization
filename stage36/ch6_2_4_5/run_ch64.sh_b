@@ -1,0 +1,13 @@
+#!/bin/bash
+# Stage 36 / Ch6-4: (fhat, fhat) pure SYM split into graph runs and delta_1 U runs (memory); after run_ch64.sh
+cd "$(dirname "$0")"
+while kill -0 88149 2>/dev/null; do sleep 5; done
+CAP=1450
+g() { local log=$1; shift; [ -s "out/$log.json" ] && { echo skip $log; return; }; python3 guard.py out/$log.log $CAP -- "$@"; }
+for pos in left middle right; do
+  g ch64_b_b_A_${pos}_graphs_pure python3 -u ch64_gauge3.py b b A --gauges G0,GS --positions $pos --insertions none --tag _graphs --pure
+done
+for ins in left midL midR right; do
+  g ch64_b_b_A_left-middle-right_d1U_${ins}_pure python3 -u ch64_gauge3.py b b A --skip-g3 --insertions $ins --tag _d1U_$ins --pure
+done
+echo CH64B DONE

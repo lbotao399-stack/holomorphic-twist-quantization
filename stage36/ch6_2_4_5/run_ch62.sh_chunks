@@ -1,0 +1,13 @@
+#!/bin/bash
+# Stage 36: chunked (s_0 O)^CT for (D phibar, D fhat) after the main Ch6-2 queue (pid 65487); its name contains
+# "run_ch62.sh" so that the Ch6-4 queue keeps waiting for it.
+cd "$(dirname "$0")"
+while kill -0 65487 2>/dev/null; do sleep 15; done
+for spec in spec2 spec1; do for ca in 0 1 2 3; do
+  t=s0ct_G0_g1_b2_gauge_chunk_${spec}_${ca}
+  [ -s out/$t.json ] || GKEY=G0 python3 guard.py out/$t.log 1450 -- python3 -u ch62_s0ct.py g 1 b 2 gauge --spec $spec --ca $ca
+done; done
+python3 merge_s0ct.py G0 g1_b2_gauge
+python3 ch62_analysis.py > out/ch62_analysis.log 2>&1
+python3 ch62_report.py > /dev/null 2>&1
+echo CHUNKS DONE

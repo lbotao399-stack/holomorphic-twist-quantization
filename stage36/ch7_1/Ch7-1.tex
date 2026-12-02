@@ -1,0 +1,107 @@
+% Stage 36 -- answer to [CLAUDE-AUDIT: Ch7-1]: the explicit transport u_n of thm:path through two loops, its graph
+% formula, the relation at order hbar^2, and the explicit two-loop graphs on three-letter words along both segments.
+% Drop-in: ch07b (two-loop chapter), as a subsection after prop:q2-standard; it uses thm:path (ch05), thm:q2-general
+% and Step 2 of prop:q2-standard.  Conventions: C135, C136; units 1/(16 pi^2) per loop.
+
+\subsection{The gauge path at two loops}\label{subsec:ch71-gauge-path}
+
+
+The proof of Theorem~\ref{thm:path} constructs the transport abstractly. The next paragraphs make it explicit: they identify the transport of a composite operator as a sum of graphs, expand it through two loops, and evaluate the two-loop graphs on the three-letter words on which $Q_2$ acts. Along a segment $(1-t)\QGF_0 + t\QGF_1$ write $\dd G := \QGF_1 - \QGF_0$. Over the interval the free differential becomes $\QBV + \dsusy + \dd_{\mathrm{dR}}$ with $\dd_{\mathrm{dR}} = \dd t\,\partial_t$, the generalized Laplacian becomes $[\QBV + \dsusy + \dd_{\mathrm{dR}}, \QGF_t] = -\nabla^2 + \dd t\,\dd G$, and $\dd G$ commutes with $\nabla^2$. The heat kernel and the propagator of the family over $[0,1]$ are therefore, with $\dd t$ on the left,
+\begin{equation}\label{eq:ch71-family-kernels}
+\widetilde{K}_\ell = K_\ell - \dd t\,R_t(\ell),\qquad
+\widetilde{P}(\eps,L) = \int_\eps^L\QGF_t\widetilde{K}_\ell\,\dd\ell = P_t(\eps,L) + \dd t\,P'_t(\eps,L),
+\end{equation}
+with $R_t$ and $P'_t$ of Theorem~\ref{thm:path}, and $(\QBV + \dsusy + \dd_{\mathrm{dR}})\widetilde{P}(\eps,L) = \widetilde{K}_\eps - \widetilde{K}_L$ as kernels is~\eqref{eq:Pt-prime-homotopy}. Figure~\ref{fig:ch71-marked} shows the two ways in which a graph of the cut formula~\eqref{eq:check-Keps-derivation} picks up the coefficient of $\dd t$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries},
+  fmark/.style={line width=1.5pt, draw=RoyalBlue!80!black}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-2.35,0.2) {(a)};
+    \node[fins] (O) at (0,0) {}; \fxi{O}{200}{0.40cm}
+    \node[fvtx] (a0) at (-1.3,1.35) {}; \node[fvtx] (a2) at (0,1.6) {}; \node[fvtx] (a1) at (1.3,1.35) {};
+    \draw[fcut] (O) -- (a0);
+    \draw[line width=0.65pt, black!85] (O) -- (a2); \draw[line width=0.65pt, black!85] (O) -- (a1);
+    \draw[fmark] (a0) -- node[above, lbl] {$P'_t$} (a2);
+    \draw[line width=0.65pt, black!85] (a2) -- (a1);
+    \draw[line width=0.65pt, black!85] (a0) -- (-1.75,1.8); \draw[line width=0.65pt, black!85] (a1) -- (1.75,1.8);
+    \node[lbl, anchor=south east] at (-1.75,1.8) {$\fhat$}; \node[lbl, anchor=south west] at (1.75,1.8) {$\fhat$};
+    \node[lbl] at (0,-0.55) {cut spoke, marked rail};
+  \end{scope}
+  \begin{scope}[shift={(5.6,0)}]
+    \node[tag] at (-2.35,0.2) {(b)};
+    \node[fins] (O) at (0,0) {}; \fxi{O}{200}{0.40cm}
+    \node[fvtx] (a0) at (-1.3,1.35) {}; \node[fvtx] (a2) at (0,1.6) {}; \node[fvtx] (a1) at (1.3,1.35) {};
+    \draw[line width=0.65pt, black!85] (O) -- (a0);
+    \draw[line width=0.65pt, black!85] (O) -- (a2); \draw[line width=0.65pt, black!85] (O) -- (a1);
+    \draw[fmark, dashed] (a0) -- node[above, lbl] {$R_t(\eps)$} (a2);
+    \draw[line width=0.65pt, black!85] (a2) -- (a1);
+    \draw[line width=0.65pt, black!85] (a0) -- (-1.75,1.8); \draw[line width=0.65pt, black!85] (a1) -- (1.75,1.8);
+    \node[lbl, anchor=south east] at (-1.75,1.8) {$\fhat$}; \node[lbl, anchor=south west] at (1.75,1.8) {$\fhat$};
+    \node[lbl] at (0,-0.55) {boundary kernel on a rail};
+  \end{scope}
+\end{tikzpicture}
+\caption{The two marked elements of~\eqref{eq:ch71-u-graphs} on the two-loop fan of a three-letter word ($\otimes$: the operator with its $\xi$ leg; crimson double-rail slashed line: the cut $\check{K}_\eps$; thick blue line: the marked propagator $P'_t$; dashed blue line: the boundary kernel $R_t(\eps)$ in place of the cut; black lines: $P_t$). Panels (a) and (b) are the two channel types that survive on segment $\QGF_{t,0}$, Proposition~\ref{prop:ch71-explicit}(3).}
+\label{fig:ch71-marked}
+\end{figure}
+
+The local quantum differential of the family is $\hat{s}_{\mathrm{fam}} = \dd t\,\partial_t + \hat{s}_t + \dd t\,u_t$, and the cut formula with the kernels~\eqref{eq:ch71-family-kernels} computes $u_t$; the next proposition records the result.
+
+\begin{proposition}[Explicit gauge transport through two loops]\label{prop:ch71-explicit}
+Let $\{S_{\mathrm{int},t}\}$ be the family of quantizations over a segment of Lemma~\ref{lem:gauges} constructed in the proof of Theorem~\ref{thm:path}, and let $J^{\mathrm{loc}}_t = \hbar J^{\mathrm{loc}}_{1,t} + \hbar^2 J^{\mathrm{loc}}_{2,t} + \cdots$ be the local $\dd t$-part of its bare action. The local defect $O'_t$ of that proof is $s_0J^{\mathrm{loc}}_t$ up to sign, after the class of $O'_t$ has been removed there by shifting $S_{\mathrm{int},t}$.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item For every local operator $\mathcal{O}$,
+  \begin{equation}\label{eq:ch71-u-graphs}
+  \begin{aligned}
+  u_t\mathcal{O} &= \lim_{\eps\to 0^+}\Big[\sum_{\substack{\Gamma\\\mathrm{graphs\ through\ }\mathcal{O}}}\;\sum_{\substack{c\\\mathrm{cut\ lines}}}\Big(\sum_{\substack{m\neq c\\\mathrm{lines}}}\mathcal{I}_{\Gamma,c}\big(\check{K}_\eps;\,P'_t\ \mathrm{on}\ m;\,P_t\big) - \mathcal{I}_{\Gamma}\big(R_t(\eps)\ \mathrm{on}\ c;\,P_t\big)\Big)\\
+  &\qquad\qquad + \mathcal{C}'_t(\mathcal{O})\Big]_{\mathrm{irr}} + \big\{J^{\mathrm{loc}}_t, \mathcal{O}\big\}_0,
+  \end{aligned}
+  \end{equation}
+  where $\mathcal{C}'_t$ collects the $\dd t$-parts of the three counterterm terms of~\eqref{eq:s1-master-workflow} and, from two loops on, the subtraction of the one-loop dressings of the local vertices $u_{1,t}\mathcal{O}$ and $s_{1,t}\mathcal{O}$. The relation $\hat{s}_{\mathrm{fam}}^2 = 0$ reads $\partial_t\hat{s}_t = [\hat{s}_t, u_t]$, that is
+  \begin{equation}\label{eq:ch71-flow}
+  \partial_t s_{1,t} = [s_0, u_{1,t}],\qquad
+  \partial_t s_{2,t} = [s_{1,t}, u_{1,t}] + [s_0, u_{2,t}].
+  \end{equation}
+  \item The transport $\mathcal{T}_{\mathrm{path}} := \mathrm{P}\exp\big(-\int_0^1u_t\,\dd t\big)$ satisfies $\hat{s}_{(1)}\mathcal{T}_{\mathrm{path}} = \mathcal{T}_{\mathrm{path}}\hat{s}_{(0)}$ and
+  \begin{equation}\label{eq:ch71-Tpath}
+  \mathcal{T}_{\mathrm{path}} = 1 - \hbar U_1 + \hbar^2\Big(-U_2 + \int_0^1u_{1,t}\,U_1(t)\,\dd t\Big) + O(\hbar^3),\qquad
+  U_n := \int_0^1u_{n,t}\,\dd t,\quad U_1(t) := \int_0^tu_{1,t'}\,\dd t',
+  \end{equation}
+  and at order $\hbar^2$
+  \begin{equation}\label{eq:ch71-hbar2}
+  s_2^{(1)} - s_2^{(0)} = [s_1^{(0)}, U_1] + \int_0^1\big[[s_0, U_1(t)], u_{1,t}\big]\,\dd t + [s_0, U_2] = \int_0^1[s_{1,t}, u_{1,t}]\,\dd t + [s_0, U_2].
+  \end{equation}
+  For the path $\Qstd\to\Qmid\to\Qsplit$ the transport is the product of the two segments.
+  \item On a three-letter word in the letters $\ghc, \fhat, \bar{\phi}, \hat{\psi}_+$ (no $\Wb$ vertex), with outputs projected by $\pi\otimes\pi$ onto the holomorphic zero-form letters and external momenta on the holomorphic plane:
+  \begin{enumerate}[label=(\alph*)]
+    \item along $\QGF_{1,t'}$ every graph of~\eqref{eq:ch71-u-graphs} vanishes identically, so $(\pi\otimes\pi)\,u_{2,t'} = 0$ on three letters;
+    \item along $\QGF_{t,0}$ every bubble graph vanishes identically, the quartic graphs have no projected part at order $\eps^0$ by the count~\eqref{eq:q2-quartic-count}, and on the fan the surviving numerators are those of Figure~\ref{fig:ch71-marked}: $P'_t$ on a rail with the cut on a spoke, and $R_t(\eps)$ on a rail. On $\tr(\fhat\fhat\fhat)$ they emit $(\fhat,\fhat)$, and each is exactly linear in the antiholomorphic components of the loop momenta;
+    \item consequently each surviving graph is finite and equals its single $(q_+, q_-)$ Gaussian pairing, before the dressing subtractions of~(1),
+    \begin{equation}\label{eq:ch71-single-pairing}
+    \mathcal{I}_{\Gamma,c,m} = \frac{1}{(16\pi^2)^2}\int_{[1,\infty)^4}\dd^4u\;w_m\Big[U^{-2}\sum_{\substack{I,J\in\{q,l\}\\\mathrm{loops}}}\tfrac{1}{2}(A^{-1})_{IJ}\,\varepsilon^{\dot{a}\dot{b}}\,\partial_{I,+\dot{a}}C_{J,\dot{b}}(\bar{q})\Big]^{u_c=1}_{u_c=0},
+    \end{equation}
+    with $C_{J,\dot{b}}$ the coefficient of $q_{J,-}{}^{\dot{b}}$ in the numerator, $A$ the Kirchhoff matrix, $\bar{q}$ the holomorphic saddle, $w_m = u_m$ for $P'_t$ and $w_m = 1$ without the $u_c = 0$ term for $R_t(\eps)$; it is a multiple of $\varepsilon(p_1,p_2)\,\fhat(p_1)\fhat(p_2)$ for each colour structure;
+    \item $(\pi\otimes\pi)[s_0, u_2]$ has no three-letter part, so~\eqref{eq:ch71-single-pairing} drops out of~\eqref{eq:ch71-hbar2} on three letters, and $\{J^{\mathrm{loc}}_t, \cdot\}$, a derivation, has no part from three letters to two;
+    \item the projected numerator of every two-loop graph of $s_{2,t}$ on $\tr(\fhat\fhat\fhat)$, $\tr(\ghc\fhat\fhat)$, $\tr(\bar{\phi}\fhat\hat{\psi}_+)$ is independent of $\hchg{t}$ and of $\hchg{t'}$ on the holomorphic plane; hence the three-letter class of $s_2$, the fan of Theorem~\ref{thm:q2-general}, is the same at every point of both segments.
+  \end{enumerate}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{(1).} Since $\dd t\,\dd G$ commutes with $-\nabla^2$, $\ee^{-\ell(-\nabla^2 + \dd t\,\dd G)} = K_\ell - \dd t\,\ell\,\dd G\,K_\ell$; moving $\QGF_t$ past $\dd t$ gives~\eqref{eq:ch71-family-kernels}. Applying $\QBV + \dsusy + \dd_{\mathrm{dR}}$ to $\widetilde{P}$ gives $K_\eps - K_L + \dd t\,\partial_tP_t - \dd t\,[\QBV + \dsusy, P'_t]$, which equals $\widetilde{K}_\eps - \widetilde{K}_L$ by~\eqref{eq:Pt-prime-homotopy}. The derivation of~\eqref{eq:check-Keps-derivation} uses the free differential through this identity alone, so it holds verbatim over $[0,1]$ with $\widetilde{P}$, $\widetilde{K}$ and the bare family action $S^B + \dd t\,J^B$. Its $\dd t$-coefficient is~\eqref{eq:ch71-u-graphs}. The cut $\check{K}_\eps = K_\eps - K_0$ becomes $\check{K}_\eps - \dd t\,R_t(\eps)$ because $R_t(0) = 0$, which gives the sign of the second term. The bracket $\{S^B + \dd t\,J^B, \mathcal{O}^B\}_\eps$ contributes $\{J^{\mathrm{loc}}_t, \mathcal{O}\}_0$ in the limit, and the family master equation fixes $J^{\mathrm{loc}}_t$ by $\pm s_0J^{\mathrm{loc}}_t = O'_t$ once the class of $O'_t$ is absorbed into $S_{\mathrm{int},t}$. The square of $\hat{s}_{\mathrm{fam}}$ is $\hat{s}_t^2 + \dd t\,(\partial_t\hat{s}_t - [\hat{s}_t, u_t])$, and it vanishes because the family solves the master equation; expanding in $\hbar$ with $s_0$ independent of $t$ gives~\eqref{eq:ch71-flow}.
+
+\emph{(2).} The ordered exponential solves $\partial_t\mathcal{T}_t = -u_t\mathcal{T}_t$, and $\partial_t(\mathcal{T}_t\hat{s}_{(0)}\mathcal{T}_t^{-1}) = [\mathcal{T}_t\hat{s}_{(0)}\mathcal{T}_t^{-1}, u_t]$, so $\mathcal{T}_t\hat{s}_{(0)}\mathcal{T}_t^{-1}$ and $\hat{s}_t$ solve the same equation with the same initial value. Expanding $\mathrm{P}\exp$ gives~\eqref{eq:ch71-Tpath}. Integrating~\eqref{eq:ch71-flow} with $s_{1,t} = s_1^{(0)} + [s_0, U_1(t)]$ gives the second form of~\eqref{eq:ch71-hbar2}, and the first follows from $\int_0^1\!\!\int_0^1[s_0,u_t]u_{t'} - \int_0^1[s_0,u_t]U_1(t) = \int_0^1[s_0,U_1(t')]u_{t'}$.
+
+\emph{(3a).} Along $\QGF_{1,t'}$ every kernel is block diagonal for $\sE = \iota(\Ehol)\oplus\Eac$: $\Qholb$ pairs $\iota(\Ehol)$ with itself, while $\Qacb$, $(-\nabla^2)\PacZ$, $\dd G = (-\nabla^2)\PacZ - \Qacb$, $P'_{t'} = \Qacb(-\nabla^2)\PacZ\int_\eps^L\ell K_\ell\,\dd\ell$ and $R_{t'}$ pair $\Eac$ with itself, and the cut pairs each summand with itself. Every line of a graph therefore lies in one summand. The lines in $\Eac$ form a subgraph that avoids the operator, because a letter vanishes on $\Eac$, and avoids the projected outputs. Every cubic vertex of the action other than the $\Wb$ vertex vanishes with exactly one leg in $\Eac$ and two in $\iota(\Ehol)$, so each vertex of the subgraph has degree at least two in it. In the fan, the bubbles and the quartic graphs the interaction vertices span a forest, since every cycle passes through the operator, and a nonempty forest has a vertex of degree one. The subgraph is therefore empty: every line lies in $\iota(\Ehol)$, no marked kernel survives, and the unmarked numerators carry $\Qholb$ alone. The scan of all $3\times 5\times 5$ marked numerators on $\tr(\fhat\fhat\fhat)$ returns zero.
+
+\emph{(3b).} This is a direct evaluation of the fan and the two bubbles, all cut lines and all marked lines, with every field on every line, at a generic point of the holomorphic plane. A quartic graph has two powers of momentum fewer than the fan; with the external degree $2$ of~(3c) it would need either no pairing, which is of order $\eps$, or external degree $0$. The antiholomorphic components of the two free loop momenta are $\delta$ times fixed vectors with $\delta$ symbolic. The projected numerators that are nonzero have the stated support and are monomials of degree one in $\delta$.
+
+\emph{(3c).} Rescale every proper time by $\eps$. The marked weight contributes one power of $\eps$, $U^{-2}$ and the measure are scale invariant, and each $(q_+,q_-)$ pairing contributes $\eps^{-1}$. The holomorphic saddle has $\bar{q}_- = 0$, and $(\sigma^\mu)_{+\dot{a}}(\sigma_\mu)_{+\dot{b}} = 0$ pairs $q_+$ with $q_-$ alone. A numerator linear in $q_-$ therefore has exactly one pairing, which gives~\eqref{eq:ch71-single-pairing}; on the holomorphic plane the Kirchhoff exponent vanishes, so no further power of $\eps$ appears. The integrand has total degree $-5$ in $u$, so the integral converges at large overall scale; the regions in which a subset of the $u$ grows are those removed by the dressing subtractions of~(1). By the twisted weight, $u_2$ has weight $0$, so its projected three-letter part carries two holomorphic derivatives.
+
+\emph{(3d).} On the holomorphic plane, $\pi\QBV = \dbar\pi$ has no zero-form component, and $(\QBV + \dsusy)$ maps each letter to terms with a factor $p_-$. The bilinear part of $s_0$ raises the number of letters. A derivation acts on one letter at a time.
+
+\emph{(3e).} The path parameter enters the numerators as a ring variable, and every projected numerator on the plane is free of it. By Step~2 of the proof of Proposition~\ref{prop:q2-standard}, the plane numerator at the Kirchhoff saddle is the whole three-letter class of each graph.
+\end{proof}
+
+The proposition leaves one quantity unevaluated: the integrals~\eqref{eq:ch71-single-pairing} of the eight fan channels on $\tr(\fhat\fhat\fhat)$ along $\QGF_{t,0}$.\footnote{Their values are transport data. By Proposition~\ref{prop:ch71-explicit}(3d) they enter neither~\eqref{eq:ch71-hbar2} on three letters nor the class of $s_2$; they first enter at order $\hbar^3$, through $[s_1, u_2]$. The two-letter part $u_2^{2\to2}$, which carries the $s_0$-exact part of the standard-gauge $s_2$, needs the two-loop graphs with four cubic vertices on two letters, together with their one-loop subgraphs.} At one loop, the same family kernels give $u_{1,t}$ explicitly. Its triangles reproduce every $\log\frac{3}{2}$ term of $\partial_t s_{1,t}$ through $(\QBV + \dsusy)u_{1,t}$, as~\eqref{eq:ch71-flow} requires, on every ordered pair of letters other than $(\fhat,\fhat)$ along both segments. The rational terms also involve the two-letter bubbles of $u_{1,t}$ and the single-letter term $\{J^{\mathrm{loc}}_{1,t}, \cdot\}$. On one letter, $s_1$ and the graphs through the letter vanish, so~\eqref{eq:ch71-flow} reduces to $(\QBV+\dsusy)u^{(1\to1)}_{1,t} - u^{(1\to1)}_{1,t}(\QBV+\dsusy) = u_{1,t}^{(2\to1)}\circ s_0^{(1)}$. Along $\QGF_{t,0}$ the right side is nonzero on $\hat{\psi}_+$, where it is $\hchg{(1-t)}\,W\Wb$ times $F$, and on $\fhat$. Along $\QGF_{1,t'}$ it vanishes. The transport therefore includes a finite normalization of $\hat{\psi}_+$ and $\fhat$ along the first segment, generated by $J^{\mathrm{loc}}_{1,t}$.\footnote{In~\eqref{eq:Pt-prime-homotopy} the three terms on the right are contractions with the single kernel $\dd G$ weighted by $\int_\eps^L\ee^{-\ell k^2}\dd\ell$, $\eps\,\ee^{-\eps k^2}$ and $L\,\ee^{-Lk^2}$, which come from $k^2\int_\eps^L\ell\,\ee^{-\ell k^2}\dd\ell$ by integration by parts. In the operator form, $\partial_t(\dP{P_t})$ and $\dP{R_t(\eps)}$ therefore carry the same sign, and $\dP{R_t(L)}$ the opposite one: $[\QBV+\dsusy, \dP{P'_t}] = \sigma\big(\partial_t(\dP{P_t}) + \dP{R_t(\eps)} - \dP{R_t(L)}\big)$, with $\sigma$ the sign of the convention~\eqref{eq:costello-QdP}.}

@@ -1,0 +1,341 @@
+% Stage 36 -- answer to [CLAUDE-AUDIT: Ch6-3]: standard-gauge cut triangles on every BPS pair and the explicit
+% primitives h^{(2)}_{ac,0} Theta_{t,t'} of eq:two-leg-Theta-homotopy, computed graph by graph from the literal component
+% action (eq:L-vec)--(eq:L-bv-xi) in canonical unshifted BV coordinates.  Drop-in after prop:allentries.
+% Conventions: L := log(3/2) is written out; the first factor of every bilinear sits at I_1 (next to X), the second at
+% I_2 (next to Y); \partial means \partial_{+\dot a} contracted as in eq:all-16-general.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, lbl/.style={font=\scriptsize}]
+  \foreach \m/\xs/\cutA/\cutB/\cutC in {1/0/1/0/0, 2/4.3/0/1/0, 3/8.6/0/0/1} {
+    \begin{scope}[shift={(\xs,0)}]
+      \coordinate (O) at (0,0); \coordinate (A) at (1.6,1.1); \coordinate (B) at (1.6,-1.1);
+      \fill (O) circle (1.6pt); \fill (A) circle (1.4pt); \fill (B) circle (1.4pt);
+      \draw[thick] (O) -- (A); \draw[thick] (A) -- (B); \draw[thick] (B) -- (O);
+      \ifnum\cutA=1 \draw[BrickRed, thick] ($(O)!0.5!(A)+(-0.12,0.12)$) -- ($(O)!0.5!(A)+(0.12,-0.12)$); \fi
+      \ifnum\cutB=1 \draw[BrickRed, thick] ($(A)!0.5!(B)+(-0.15,0)$) -- ($(A)!0.5!(B)+(0.15,0)$); \fi
+      \ifnum\cutC=1 \draw[BrickRed, thick] ($(B)!0.5!(O)+(-0.12,-0.12)$) -- ($(B)!0.5!(O)+(0.12,0.12)$); \fi
+      \draw (A) -- ++(0.7,0.25) node[right, lbl] {$I_1(p_1)$};
+      \draw (B) -- ++(0.7,-0.25) node[right, lbl] {$I_2(p_2)$};
+      \node[left, lbl] at (O) {$\mathcal{X}\mathcal{Y}$};
+      \node[lbl] at (0.55,0.85) {$k_1$}; \node[lbl] at (1.95,0) {$k_2$}; \node[lbl] at (0.55,-0.85) {$k_3$};
+      \node[lbl] at (1.0,-1.75) {cut on $k_{\m}$};
+    \end{scope}
+  }
+\end{tikzpicture}
+\caption{The three cut placements of a one-loop triangle on $\mathcal{X}(x')\mathcal{Y}(x'')$ (crimson slash: $\check{K}_\eps$; the two other lines carry $P(\eps,L)$ of $\QGF_{t,0}$ or $\QGF_{1,t'}$); $\mathcal{X}$ sits on $k_1$ and $\mathcal{Y}$ on $k_3$.}
+\label{fig:ch63-cut-placements}
+\end{figure}
+
+For every ordered pair $(\mathcal{X},\mathcal{Y})$ of $\{\ghc^A, \bar{\phi}_I, \hat{\psi}_+{}^I, \fhat{}_A\}$ write $\Theta_{t,t'}(\mathcal{X},\mathcal{Y})$ for the sum of the cut triangles of Figure~\ref{fig:ch63-cut-placements} in $s_1(\mathcal{X}\mathcal{Y})$ along $\QGF_{t,0}$ ($t' = 0$) and $\QGF_{1,t'}$ ($t = 1$), as a two-site bilinear in the letters emitted at $(I_1, I_2)$.
+
+\begin{proposition}[Standard-gauge triangles and explicit two-site primitives on all BPS pairs]\label{prop:ch63-std-all-pairs}
+For every compact $\fg$, every unitary $\cR$ and every renormalizable $(W, \Wb)$:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item every physical cut triangle is free of $1/\eps$ (after summing the Lorentz components of its lines), $\Theta_{t,0}$ is a polynomial of degree at most $2$ in $\hchg{t}$, $\Theta_{1,t'}$ of degree at most $1$ in $\hchg{t'}$, $(\QBV+\dsusy)\Theta_{t,t'} = 0$, and
+  \begin{equation}\label{eq:ch63-class}
+  (\iota\pi\otimes\iota\pi)\,\Theta_{t,t'}(\mathcal{X},\mathcal{Y}) = \frac{1}{64\pi^2}\,\mathcal{K}_{\mathrm{hol}}(\mathcal{X},\mathcal{Y})\Big|_{x_1 = x_2 = x},\qquad
+  \Theta_{t,t'} = (\iota\pi\otimes\iota\pi)\Theta_{t,t'} + (\QBV+\dsusy)\,h^{(2)}_{\mathrm{ac},0}\Theta_{t,t'},
+  \end{equation}
+  for every $(t,t')$ on both families, with no $\log\frac{3}{2}$ in the class; the six pairs $(\ghc,\ghc)$, $(\ghc,\bar{\phi})$, $(\bar{\phi},\ghc)$, $(\ghc,\hat{\psi}_+)$, $(\hat{\psi}_+,\ghc)$, $(\bar{\phi},\bar{\phi})$ have no cut triangle except four order-$gW$ graphs on $(\bar{\phi},\bar{\phi})$ in $\Qstd$, whose sum vanishes;
+  \item the individual $\Qstd$ and $\Qsplit$ triangles carry the weights of Tables~\ref{tab:ch63-cf-std}--\ref{tab:ch63-ff-split};
+  \item the primitives of~\eqref{eq:ch63-class} along $\QGF_{t,0}$ read, in units of $\frac{1}{16\pi^2}$ and with $L := \log\frac{3}{2}$,
+  \begin{align}
+  h^{(2)}_{\mathrm{ac},0}\Theta_{t,0}(\bar{\phi}_I, \hat{\psi}_+{}^J) &= -\frac{\ii\sqrt{2}\,g^2}{8}\hchg{(1-t)}(t_C)^K{}_I(t_E)^J{}_K\Big[(1+2L)(\partial_{+\dot{a}}\ghc^C)V_+{}^{\dot{a}E} + (1-2L)V_+{}^{\dot{a}C}(\partial_{+\dot{a}}\ghc^E)\Big]\nonumber\\
+  &\quad + \ii\sqrt{2}\,\hchg{(1-t)^2}L\,W_{ILM}\Wb^{JMN}\,\PacZ(F^L)\,\bar{\phi}_N,\label{eq:ch63-h-kon}\\
+  h^{(2)}_{\mathrm{ac},0}\Theta_{t,0}(\ghc^A, \fhat{}_B) &= g^2C^A{}_{FC}C^F{}_{BE}\Big[-\tfrac{\hchg{(1-t)}(4L-1+2\hchg{t}L)}{4}(\partial_{+\dot{a}}\ghc^C)V_+{}^{\dot{a}E} + \tfrac{\hchg{(1-t)}(1-2\hchg{t}L)}{4}V_+{}^{\dot{a}C}(\partial_{+\dot{a}}\ghc^E)\nonumber\\
+  &\qquad\qquad\qquad + \hchg{(1-t)^2}L\big(\bar{\lambda}_{\dot{a}}{}^C V_+{}^{\dot{a}E} - V_{+\dot{a}}{}^C\bar{\lambda}^{\dot{a}E}\big)\Big],\label{eq:ch63-h-cf}\\
+  h^{(2)}_{\mathrm{ac},0}\Theta_{t,0}(\bar{\phi}_I, \fhat{}_B) &= \hchg{(1-t)}g^2\Big[\tfrac{1-2L}{2}(t_E)^L{}_I(t_B)^K{}_L\,V_+{}^{\dot{a}E}(\partial_{+\dot{a}}\bar{\phi}_K) + \tfrac{\ii(1-6L)}{4}(t_F)^K{}_IC^F{}_{BE}(\partial_{+\dot{a}}\bar{\phi}_K)V_+{}^{\dot{a}E}\Big]\nonumber\\
+  &\quad + 2\sqrt{2}\,g\,\hchg{(1-t)^2}L\,W_{ILM}(t_B)^M{}_N\,\PacZ(F^L)\,\hat{\psi}_+{}^N,\label{eq:ch63-h-phif}\\
+  h^{(2)}_{\mathrm{ac},0}\Theta_{t,0}(\hat{\psi}_+{}^I, \fhat{}_B) &= \hchg{(1-t)}g^2\Big[(t_E)^I{}_L(t_B)^L{}_K\Big(\tfrac{1-6L}{6}(\partial_{+\dot{a}}V_+{}^{\dot{a}E})\hat{\psi}_+{}^K + \tfrac{1}{3}V_+{}^{\dot{a}E}(\partial_{+\dot{a}}\hat{\psi}_+{}^K)\Big)\nonumber\\
+  &\qquad\qquad + \ii(t_F)^I{}_KC^F{}_{BE}\Big(\tfrac{3L-1}{3}(\partial_{+\dot{a}}\hat{\psi}_+{}^K)V_+{}^{\dot{a}E} + \tfrac{6L-5}{12}\hat{\psi}_+{}^K(\partial_{+\dot{a}}V_+{}^{\dot{a}E})\Big)\Big],\label{eq:ch63-h-psif}\\
+  h^{(2)}_{\mathrm{ac},0}\Theta_{t,0}(\hat{\psi}_+{}^I, \hat{\psi}_+{}^J) &= \tfrac{\ii}{12}\hchg{(1-t)}g\Big[(t_E)^I{}_M\Wb^{MJK}\big((1-6L)(\partial_{+\dot{a}}V_+{}^{\dot{a}E})\bar{\phi}_K + 2V_+{}^{\dot{a}E}(\partial_{+\dot{a}}\bar{\phi}_K)\big)\nonumber\\
+  &\qquad\qquad + \Wb^{IKM}(t_E)^J{}_M\big((6L-1)\bar{\phi}_K(\partial_{+\dot{a}}V_+{}^{\dot{a}E}) - 2(\partial_{+\dot{a}}\bar{\phi}_K)V_+{}^{\dot{a}E}\big)\Big],\label{eq:ch63-h-psipsi}
+  \end{align}
+  and, with $C^E{}_{AF}C^F{}_{BG}$ the colour factor of the first line of~\eqref{eq:all-16-general} on $(\fhat{}_A,\fhat{}_B)$,
+  \begin{equation}\label{eq:ch63-h-ff}
+  \begin{aligned}
+  h^{(2)}_{\mathrm{ac},0}\Theta_{t,0}(\fhat{}_A, \fhat{}_B) &= g^2C^E{}_{AF}C^F{}_{BG}\Big[-\tfrac{2\ii\hchg{(1-t)}(3L-1)}{3}\big((\partial_{+\dot{a}}\lambda^{\ddagger-}{}_E)V_+{}^{\dot{a}G} + V_+{}^{\dot{a}E}(\partial_{+\dot{a}}\lambda^{\ddagger-}{}_G)\big)\\
+  &\quad - \tfrac{\ii\hchg{(1-t)}(6L-5)}{6}\big(\lambda^{\ddagger-}{}_E(\partial_{+\dot{a}}V_+{}^{\dot{a}G}) + (\partial_{+\dot{a}}V_+{}^{\dot{a}E})\lambda^{\ddagger-}{}_G\big)\\
+  &\quad + \tfrac{19-18\hchg{t}-54L\hchg{(1-t)}}{54}\big((\partial_{+\dot{a}}\partial_{+\dot{b}}V_+{}^{\dot{a}E})V_+{}^{\dot{b}G} + V_+{}^{\dot{a}E}(\partial_{+\dot{a}}\partial_{+\dot{b}}V_+{}^{\dot{b}G})\big)\\
+  &\quad + \tfrac{36L+49}{216}(\partial_{+\dot{a}}V_{+\dot{b}}{}^E)(\partial_+{}^{\dot{a}}V_+{}^{\dot{b}G}) + \tfrac{95-90\hchg{t}-144L+108L\hchg{t}}{108}(\partial_{+\dot{a}}V_+{}^{\dot{a}E})(\partial_{+\dot{b}}V_+{}^{\dot{b}G})\Big];
+  \end{aligned}
+  \end{equation}
+  \item along $\QGF_{1,t'}$, $h^{(2)}_{\mathrm{ac},0}\Theta_{1,t'} = 0$ on every pair except $(\fhat{}_A,\fhat{}_B)$, where
+  \begin{equation}\label{eq:ch63-h-ff-tp}
+  \begin{aligned}
+  h^{(2)}_{\mathrm{ac},0}\Theta_{1,t'}(\fhat{}_A, \fhat{}_B) &= g^2C^E{}_{AF}C^F{}_{BG}\Big[\tfrac{4-(36L+5)\hchg{t'}}{216}\big((\partial_{+\dot{a}}\partial_{+\dot{b}}V_+{}^{\dot{a}E})V_+{}^{\dot{b}G} + V_+{}^{\dot{a}E}(\partial_{+\dot{a}}\partial_{+\dot{b}}V_+{}^{\dot{b}G})\big)\\
+  &\quad + \tfrac{36L+49-32\hchg{t'}}{216}(\partial_{+\dot{a}}V_{+\dot{b}}{}^E)(\partial_+{}^{\dot{a}}V_+{}^{\dot{b}G}) + \tfrac{5-36L-4\hchg{t'}}{108}(\partial_{+\dot{a}}V_+{}^{\dot{a}E})(\partial_{+\dot{b}}V_+{}^{\dot{b}G})\Big],
+  \end{aligned}
+  \end{equation}
+  so that the raw split-gauge amplitude on $(\fhat{}_A,\fhat{}_B)$ equals its class plus $(\QBV+\dsusy)$ of~\eqref{eq:ch63-h-ff-tp} at $\hchg{t'} = 1$, and carries $\log\frac{3}{2}$ in this exact part.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Every triangle is evaluated from the vertices of $-S_{\mathrm{int}}/\hbar$ in~\eqref{eq:L-vec}--\eqref{eq:L-bv-xi} and the propagators $P_{t,t'}(\eps,L) = \QGF_{t,t'}\mathcal{D}_{\eps,L}$, with $\{S_{\mathrm{int}},\mathcal{O}\}_{\check{K}_\eps}$ on the operator cuts and $-\frac{1}{2}\{S_{\mathrm{int}},S_{\mathrm{int}}\}_{\check{K}_\eps}$ on the bulk cut as in~\eqref{eq:s1-master-workflow}; after $q = q' + q_0(\tau)$ the proper-time integrals reduce to $\int_{[1,\infty)^2}\big[\tau_2^j\tau_3^k\tau_{\mathrm{tot}}^{-(j+k+2)}\big]^{\tau_m = 1}_{\tau_m = 0}\dd u\,\dd v \in \mathbb{Q} + \mathbb{Q}\log 2 + \mathbb{Q}\log 3$, of which~\eqref{eq:three-master-uv-ints} are the three simplest.\footnote{The propagator of $\QGF_{t,t'}$ is fixed by $\langle\Phi_1(-k)\Phi_2(k)\rangle = (-1)^{|\Phi_1|+1}\{\Phi_2^\ddagger, \Phi_2\}\,[\QGF\Phi_1(-k)]_{\Phi_2^\ddagger}\,\mathcal{D}_{\eps,L}(k)$, which reproduces the $\sigma$-gauge atlas of Section~\ref{sec:action-gauges} entry by entry and obeys $\langle(\QBV+\dsusy)(ab)\rangle = (-1)^{|a|}\{a,b\}(K_\eps - K_L)$ on every pair of letters and for every $(t,t')$.}
+The class is evaluated with $\iota\pi$ of Theorem~\ref{thm:split}, and~\eqref{eq:ch63-class} then follows letter by letter from~\eqref{eq:two-leg-homotopy-def}; the weights of the tables are the coefficients of each graph's class on the lines of~\eqref{eq:all-16-general}.
+\end{proof}
+
+\noindent
+Equation~\eqref{eq:ch63-h-kon} is $h^{(2)}_{\mathrm{ac},0}$ of the colour-open Konishi amplitude and coincides with $h_I{}^J(t)$ of~\eqref{eq:H-Kon-corrected}.\footnote{On the letter pairing of~\eqref{eq:hol-triangle-simplex}: $\{\ghc^M, \fhat{}_N\}_{\mathrm{hol}} = +4\delta^M{}_N = -\{\fhat{}_N, \ghc^M\}_{\mathrm{hol}}$ and $\{\hat{\psi}_+{}^M, \bar{\phi}_N\}_{\mathrm{hol}} = +\ii\sqrt{2}\delta^M{}_N = -\{\bar{\phi}_N, \hat{\psi}_+{}^M\}_{\mathrm{hol}}$, acting as a right derivative on the first slot and a left derivative on the second, reproduce the classes of all sixteen pairs, and with them every absolute sign of~\eqref{eq:all-16-general}; the opposite pairing fails on all ten nonzero pairs with this derivative rule and on five of them with the transposed rule.}
+
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}c l l c @{}}
+\toprule
+cut & lines $\mathcal{O}I_1\,|\,I_1I_2\,|\,I_2\mathcal{O}$ & vertices $I_1,\,I_2$ & line 1 \\
+\midrule
+1 & ${\bar{\phi}}{\bar{\phi}^\ddagger}\,|\,{\bar{\phi}}{\phi}\,|\,{\bar{\psi}}{\psi_+}$ & $\ghc\bar{\phi}\bar{\phi}^\ddagger,\ \bar{\psi}\bar{\lambda}\phi$ & $\frac{1}{3}$ \\
+2 & ${\bar{\phi}}{\phi}\,|\,{\phi^\ddagger}{\phi}\,|\,{\bar{\psi}}{\psi_+}$ & $\ghc\phi\phi^\ddagger,\ \bar{\psi}\bar{\lambda}\phi$ & $\frac{1}{6}+\log\tfrac{3}{2}$ \\
+2 & ${\bar{\phi}}{\phi}\,|\,{\bar{\psi}}{\bar{\psi}^\ddagger}\,|\,{\bar{\psi}}{\psi_+}$ & $\bar{\psi}\bar{\lambda}\phi,\ \ghc\bar{\psi}\bar{\psi}^\ddagger$ & $\frac{1}{6}-\log\tfrac{3}{2}$ \\
+3 & ${\bar{\phi}}{\phi}\,|\,{\bar{\psi}}{\psi_+}\,|\,{\psi^{\ddagger+}}{\psi_+}$ & $\bar{\psi}\bar{\lambda}\phi,\ \ghc\psi\psi^\ddagger$ & $\frac{1}{3}$ \\
+\midrule
+ &  & sum & $1$ \\
+\bottomrule
+\end{tabular}
+\caption{Cut triangles of $32\pi^2 s_1$ on $(\bar{\phi}_I, \hat{\psi}_+{}^J)$ in $\Qstd$ with nonzero class: weight of each graph on each line of~\eqref{eq:all-16-general} (line 1: $\ii\sqrt{2}(t_C)^K{}_I(t_E)^J{}_K\,\partial\ghc^C\,\partial\ghc^E$); every column sums to $1$ and every $\log\frac{3}{2}$ cancels.}
+\label{tab:ch63-kon-std}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}c l l c @{}}
+\toprule
+cut & lines $\mathcal{O}I_1\,|\,I_1I_2\,|\,I_2\mathcal{O}$ & vertices $I_1,\,I_2$ & line 1 \\
+\midrule
+1 & ${\ghc}{\ghc^\ddagger}\,|\,{\ghc}{D^\ddagger}\,|\,{V}{V}$ & $\ghc\ghc\ghc^\ddagger,\ V\bar{\lambda}D^\ddagger$ & $\frac{1}{6}$ \\
+1 & ${\ghc}{\ghc^\ddagger}\,|\,{\ghc}{V^\ddagger}\,|\,{V}{V}$ & $\ghc\ghc\ghc^\ddagger,\ V\ghc V^\ddagger$ & $\frac{1}{6}$ \\
+2 & ${\ghc}{D^\ddagger}\,|\,{D}{D^\ddagger}\,|\,{V}{V}$ & $\ghc DD^\ddagger,\ V\bar{\lambda}D^\ddagger$ & $\frac{1}{12}+\frac{1}{2}\log\tfrac{3}{2}$ \\
+2 & ${\ghc}{D^\ddagger}\,|\,{V}{V^\ddagger}\,|\,{V}{V}$ & $V\bar{\lambda}D^\ddagger,\ V\ghc V^\ddagger$ & $\frac{1}{12}- \frac{1}{2}\log\tfrac{3}{2}$ \\
+2 & ${\ghc}{V^\ddagger}\,|\,{V}{V^\ddagger}\,|\,{V}{V}$ & $V\ghc V^\ddagger,\ V\ghc V^\ddagger$ & $\frac{1}{6}$ \\
+3 & ${\ghc}{D^\ddagger}\,|\,{D}{V}\,|\,{V^\ddagger}{V}$ & $\ghc DD^\ddagger,\ V\ghc V^\ddagger$ & $\frac{1}{12}+\frac{1}{2}\log\tfrac{3}{2}$ \\
+3 & ${\ghc}{D^\ddagger}\,|\,{D}{V}\,|\,{\lambda_-}{\lambda^{\ddagger-}}$ & $\ghc DD^\ddagger,\ \bar{\lambda}V\lambda$ & $- \frac{1}{12}- \frac{1}{2}\log\tfrac{3}{2}$ \\
+3 & ${\ghc}{D^\ddagger}\,|\,{V}{V}\,|\,{V^\ddagger}{V}$ & $V\bar{\lambda}D^\ddagger,\ V\ghc V^\ddagger$ & $\frac{1}{6}+\log\tfrac{3}{2}$ \\
+3 & ${\ghc}{D^\ddagger}\,|\,{V}{V}\,|\,{\lambda_-}{\lambda^{\ddagger-}}$ & $V\bar{\lambda}D^\ddagger,\ \bar{\lambda}V\lambda$ & $-\log\tfrac{3}{2}$ \\
+3 & ${\ghc}{V^\ddagger}\,|\,{V}{V}\,|\,{V^\ddagger}{V}$ & $V\ghc V^\ddagger,\ V\ghc V^\ddagger$ & $\frac{1}{12}+\frac{1}{2}\log\tfrac{3}{2}$ \\
+3 & ${\ghc}{V^\ddagger}\,|\,{V}{V}\,|\,{\lambda_-}{\lambda^{\ddagger-}}$ & $V\ghc V^\ddagger,\ \bar{\lambda}V\lambda$ & $\frac{1}{12}- \frac{1}{2}\log\tfrac{3}{2}$ \\
+\midrule
+ &  & sum & $1$ \\
+\bottomrule
+\end{tabular}
+\caption{Cut triangles of $32\pi^2 s_1$ on $(\ghc^A, \fhat{}_B)$ in $\Qstd$ with nonzero class: weight of each graph on each line of~\eqref{eq:all-16-general} (line 1: $-4C^A{}_{FC}C^F{}_{BE}\,\partial\ghc^C\,\partial\ghc^E$); every column sums to $1$ and every $\log\frac{3}{2}$ cancels.}
+\label{tab:ch63-cf-std}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}c l l c c @{}}
+\toprule
+cut & lines $\mathcal{O}I_1\,|\,I_1I_2\,|\,I_2\mathcal{O}$ & vertices $I_1,\,I_2$ & line 1 & line 2 \\
+\midrule
+1 & ${\bar{\phi}}{\bar{\phi}^\ddagger}\,|\,{\ghc}{D^\ddagger}\,|\,{V}{V}$ & $\ghc\bar{\phi}\bar{\phi}^\ddagger,\ V\bar{\lambda}D^\ddagger$ & $0$ & $\frac{1}{6}$ \\
+1 & ${\bar{\phi}}{\bar{\phi}^\ddagger}\,|\,{\ghc}{V^\ddagger}\,|\,{V}{V}$ & $\ghc\bar{\phi}\bar{\phi}^\ddagger,\ V\ghc V^\ddagger$ & $0$ & $\frac{1}{6}$ \\
+1 & ${\bar{\phi}}{\bar{\phi}^\ddagger}\,|\,{\bar{\phi}}{\phi}\,|\,{V}{V}$ & $\ghc\bar{\phi}\bar{\phi}^\ddagger,\ \bar{\phi}V\phi$ & $\frac{1}{3}$ & $0$ \\
+2 & ${\bar{\phi}}{\phi}\,|\,{D}{D^\ddagger}\,|\,{V}{V}$ & $D\bar{\phi}\phi,\ V\bar{\lambda}D^\ddagger$ & $0$ & $\frac{1}{12}+\frac{1}{2}\log\tfrac{3}{2}$ \\
+2 & ${\bar{\phi}}{\phi}\,|\,{V}{V^\ddagger}\,|\,{V}{V}$ & $\bar{\phi}V\phi,\ V\ghc V^\ddagger$ & $0$ & $\frac{1}{4}- \frac{1}{2}\log\tfrac{3}{2}$ \\
+2 & ${\bar{\phi}}{\phi}\,|\,{\phi^\ddagger}{\phi}\,|\,{V}{V}$ & $\ghc\phi\phi^\ddagger,\ \bar{\phi}V\phi$ & $\frac{1}{6}+\log\tfrac{3}{2}$ & $0$ \\
+2 & ${\bar{\phi}}{\phi}\,|\,{\bar{\psi}}{\bar{\psi}^\ddagger}\,|\,{V}{V}$ & $\bar{\psi}\bar{\lambda}\phi,\ V\bar{\phi}\bar{\psi}^\ddagger$ & $\frac{1}{6}-\log\tfrac{3}{2}$ & $0$ \\
+3 & ${\bar{\phi}}{\phi}\,|\,{D}{V}\,|\,{V^\ddagger}{V}$ & $D\bar{\phi}\phi,\ V\ghc V^\ddagger$ & $0$ & $\frac{1}{12}+\frac{1}{2}\log\tfrac{3}{2}$ \\
+3 & ${\bar{\phi}}{\phi}\,|\,{D}{V}\,|\,{\lambda_-}{\lambda^{\ddagger-}}$ & $D\bar{\phi}\phi,\ \bar{\lambda}V\lambda$ & $0$ & $- \frac{1}{12}- \frac{1}{2}\log\tfrac{3}{2}$ \\
+3 & ${\bar{\phi}}{\phi}\,|\,{V}{V}\,|\,{V^\ddagger}{V}$ & $\bar{\phi}V\phi,\ V\ghc V^\ddagger$ & $0$ & $\frac{1}{4}+\frac{3}{2}\log\tfrac{3}{2}$ \\
+3 & ${\bar{\phi}}{\phi}\,|\,{V}{V}\,|\,{\lambda_-}{\lambda^{\ddagger-}}$ & $\bar{\phi}V\phi,\ \bar{\lambda}V\lambda$ & $0$ & $\frac{1}{12}- \frac{3}{2}\log\tfrac{3}{2}$ \\
+3 & ${\bar{\phi}}{\phi}\,|\,{\bar{\psi}}{\psi_+}\,|\,{\lambda_-}{\lambda^{\ddagger-}}$ & $\bar{\psi}\bar{\lambda}\phi,\ \bar{\phi}\lambda\psi$ & $\frac{1}{3}$ & $0$ \\
+\midrule
+ &  & sum & $1$ & $1$ \\
+\bottomrule
+\end{tabular}
+\caption{Cut triangles of $32\pi^2 s_1$ on $(\bar{\phi}_I, \fhat{}_B)$ in $\Qstd$ with nonzero class: weight of each graph on each line of~\eqref{eq:all-16-general} (line 1: $-4(t_E)^L{}_I(t_B)^K{}_L\,\partial\ghc^E\,\partial\bar{\phi}_K$; line 2: $4\ii(t_F)^K{}_IC^F{}_{BE}\,\partial\bar{\phi}_K\,\partial\ghc^E$); every column sums to $1$ and every $\log\frac{3}{2}$ cancels.}
+\label{tab:ch63-phif-std}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}c l l c c c @{}}
+\toprule
+cut & lines $\mathcal{O}I_1\,|\,I_1I_2\,|\,I_2\mathcal{O}$ & vertices $I_1,\,I_2$ & line 1 & line 2 & line 3 \\
+\midrule
+1 & ${\bar{F}^\ddagger}{\bar{F}}\,|\,{\ghc}{D^\ddagger}\,|\,{V}{V}$ & $\ghc\bar{F}\bar{F}^\ddagger,\ V\bar{\lambda}D^\ddagger$ & $0$ & $\frac{1}{9}$ & $0$ \\
+1 & ${\bar{F}^\ddagger}{\bar{F}}\,|\,{\ghc}{V^\ddagger}\,|\,{V}{V}$ & $\ghc\bar{F}\bar{F}^\ddagger,\ V\ghc V^\ddagger$ & $0$ & $\frac{1}{9}$ & $0$ \\
+1 & ${\bar{F}^\ddagger}{\bar{F}}\,|\,{\bar{\phi}}{\phi}\,|\,{V}{V}$ & $\Wb\bar{F}\bar{\phi}\bar{\phi},\ \bar{\phi}V\phi$ & $0$ & $0$ & $\frac{1}{3}$ \\
+1 & ${\psi_+}{\psi^{\ddagger+}}\,|\,{\ghc}{D^\ddagger}\,|\,{V}{V}$ & $\ghc\psi\psi^\ddagger,\ V\bar{\lambda}D^\ddagger$ & $0$ & $\frac{1}{18}$ & $0$ \\
+1 & ${\psi_+}{\psi^{\ddagger+}}\,|\,{\ghc}{V^\ddagger}\,|\,{V}{V}$ & $\ghc\psi\psi^\ddagger,\ V\ghc V^\ddagger$ & $0$ & $\frac{1}{18}$ & $0$ \\
+1 & ${\psi_+}{\psi^{\ddagger+}}\,|\,{\psi_+}{\bar{\psi}}\,|\,{V}{V}$ & $\ghc\psi\psi^\ddagger,\ V\bar{\psi}\bar{F}^\ddagger$ & $\frac{2}{9}$ & $0$ & $0$ \\
+1 & ${\psi_+}{\psi^{\ddagger+}}\,|\,{\psi_+}{\bar{\psi}}\,|\,{V}{V}$ & $\ghc\psi\psi^\ddagger,\ \bar{\psi}V\psi$ & $\frac{1}{9}$ & $0$ & $0$ \\
+2 & ${\psi_+}{\bar{\psi}}\,|\,{V}{V^\ddagger}\,|\,{V}{V}$ & $V\bar{\psi}\bar{F}^\ddagger,\ V\ghc V^\ddagger$ & $0$ & $\frac{2}{9}$ & $0$ \\
+2 & ${\psi_+}{\bar{\psi}}\,|\,{V}{V^\ddagger}\,|\,{V}{V}$ & $\bar{\psi}V\psi,\ V\ghc V^\ddagger$ & $0$ & $\frac{1}{9}$ & $0$ \\
+2 & ${\psi_+}{\bar{\psi}}\,|\,{\bar{\psi}}{\bar{\psi}^\ddagger}\,|\,{V}{V}$ & $\Wb\bar{\phi}\bar{\psi}\bar{\psi},\ V\bar{\phi}\bar{\psi}^\ddagger$ & $0$ & $0$ & $\frac{1}{3}$ \\
+2 & ${\psi_+}{\bar{\psi}}\,|\,{\bar{\psi}^\ddagger}{\bar{\psi}}\,|\,{V}{V}$ & $\ghc\bar{\psi}\bar{\psi}^\ddagger,\ V\bar{\psi}\bar{F}^\ddagger$ & $\frac{2}{9}$ & $0$ & $0$ \\
+2 & ${\psi_+}{\bar{\psi}}\,|\,{\bar{\psi}^\ddagger}{\bar{\psi}}\,|\,{V}{V}$ & $\ghc\bar{\psi}\bar{\psi}^\ddagger,\ \bar{\psi}V\psi$ & $\frac{1}{9}$ & $0$ & $0$ \\
+3 & ${\psi_+}{\bar{\psi}}\,|\,{V}{V}\,|\,{V^\ddagger}{V}$ & $V\bar{\psi}\bar{F}^\ddagger,\ V\ghc V^\ddagger$ & $0$ & $\frac{1}{9}+\frac{2}{3}\log\tfrac{3}{2}$ & $0$ \\
+3 & ${\psi_+}{\bar{\psi}}\,|\,{V}{V}\,|\,{V^\ddagger}{V}$ & $\bar{\psi}V\psi,\ V\ghc V^\ddagger$ & $0$ & $\frac{1}{18}+\frac{1}{3}\log\tfrac{3}{2}$ & $0$ \\
+3 & ${\psi_+}{\bar{\psi}}\,|\,{V}{V}\,|\,{\lambda_-}{\lambda^{\ddagger-}}$ & $V\bar{\psi}\bar{F}^\ddagger,\ \bar{\lambda}V\lambda$ & $0$ & $\frac{1}{9}- \frac{2}{3}\log\tfrac{3}{2}$ & $0$ \\
+3 & ${\psi_+}{\bar{\psi}}\,|\,{V}{V}\,|\,{\lambda_-}{\lambda^{\ddagger-}}$ & $\bar{\psi}V\psi,\ \bar{\lambda}V\lambda$ & $0$ & $\frac{1}{18}- \frac{1}{3}\log\tfrac{3}{2}$ & $0$ \\
+3 & ${\psi_+}{\bar{\psi}}\,|\,{\phi}{\bar{\phi}}\,|\,{\lambda_-}{\lambda^{\ddagger-}}$ & $\bar{\psi}\bar{\lambda}\phi,\ \lambda_-\bar{\phi}\bar{F}^\ddagger$ & $\frac{2}{9}$ & $0$ & $0$ \\
+3 & ${\psi_+}{\bar{\psi}}\,|\,{\phi}{\bar{\phi}}\,|\,{\lambda_-}{\lambda^{\ddagger-}}$ & $\bar{\psi}\bar{\lambda}\phi,\ \bar{\phi}\lambda\psi$ & $\frac{1}{9}$ & $0$ & $0$ \\
+3 & ${\psi_+}{\bar{\psi}}\,|\,{\bar{\psi}}{\psi_+}\,|\,{\lambda_-}{\lambda^{\ddagger-}}$ & $\Wb\bar{\phi}\bar{\psi}\bar{\psi},\ \bar{\phi}\lambda\psi$ & $0$ & $0$ & $\frac{1}{3}$ \\
+\midrule
+ &  & sum & $1$ & $1$ & $1$ \\
+\bottomrule
+\end{tabular}
+\caption{Cut triangles of $32\pi^2 s_1$ on $(\hat{\psi}_+{}^I, \fhat{}_B)$ in $\Qstd$ with nonzero class: weight of each graph on each line of~\eqref{eq:all-16-general} (line 1: $-4(t_E)^I{}_L(t_B)^L{}_K\,\partial\ghc^E\,\partial\hat{\psi}_+{}^K$; line 2: $4\ii(t_F)^I{}_KC^F{}_{BE}\,\partial\hat{\psi}_+{}^K\,\partial\ghc^E$; line 3: $4\sqrt{2}\Wb^{IKM}(t_B)^L{}_M\,\partial\bar{\phi}_K\,\partial\bar{\phi}_L$); every column sums to $1$ and every $\log\frac{3}{2}$ cancels.}
+\label{tab:ch63-psif-std}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}c l l c c @{}}
+\toprule
+cut & lines $\mathcal{O}I_1\,|\,I_1I_2\,|\,I_2\mathcal{O}$ & vertices $I_1,\,I_2$ & line 1 & line 2 \\
+\midrule
+1 & ${\bar{F}^\ddagger}{\bar{F}}\,|\,{\bar{\phi}}{\phi}\,|\,{\bar{\psi}}{\psi_+}$ & $\Wb\bar{F}\bar{\phi}\bar{\phi},\ \bar{\psi}\bar{\lambda}\phi$ & $0$ & $\frac{1}{3}$ \\
+1 & ${\psi_+}{\psi^{\ddagger+}}\,|\,{\psi_+}{\bar{\psi}}\,|\,{\bar{\psi}}{\psi_+}$ & $\ghc\psi\psi^\ddagger,\ \Wb\bar{\phi}\bar{\psi}\bar{\psi}$ & $\frac{1}{3}$ & $0$ \\
+2 & ${\psi_+}{\bar{\psi}}\,|\,{\bar{\psi}}{\bar{\psi}^\ddagger}\,|\,{\bar{\psi}}{\psi_+}$ & $\Wb\bar{\phi}\bar{\psi}\bar{\psi},\ \ghc\bar{\psi}\bar{\psi}^\ddagger$ & $0$ & $\frac{1}{3}$ \\
+2 & ${\psi_+}{\bar{\psi}}\,|\,{\bar{\psi}^\ddagger}{\bar{\psi}}\,|\,{\bar{\psi}}{\psi_+}$ & $\ghc\bar{\psi}\bar{\psi}^\ddagger,\ \Wb\bar{\phi}\bar{\psi}\bar{\psi}$ & $\frac{1}{3}$ & $0$ \\
+3 & ${\psi_+}{\bar{\psi}}\,|\,{\phi}{\bar{\phi}}\,|\,{\bar{F}}{\bar{F}^\ddagger}$ & $\bar{\psi}\bar{\lambda}\phi,\ \Wb\bar{F}\bar{\phi}\bar{\phi}$ & $\frac{1}{3}$ & $0$ \\
+3 & ${\psi_+}{\bar{\psi}}\,|\,{\bar{\psi}}{\psi_+}\,|\,{\psi^{\ddagger+}}{\psi_+}$ & $\Wb\bar{\phi}\bar{\psi}\bar{\psi},\ \ghc\psi\psi^\ddagger$ & $0$ & $\frac{1}{3}$ \\
+\midrule
+ &  & sum & $1$ & $1$ \\
+\bottomrule
+\end{tabular}
+\caption{Cut triangles of $32\pi^2 s_1$ on $(\hat{\psi}_+{}^I, \hat{\psi}_+{}^J)$ in $\Qstd$ with nonzero class: weight of each graph on each line of~\eqref{eq:all-16-general} (line 1: $-2\ii(t_E)^I{}_M\Wb^{MJK}\,\partial\ghc^E\,\partial\bar{\phi}_K$; line 2: $-2\ii\Wb^{IKM}(t_E)^J{}_M\,\partial\bar{\phi}_K\,\partial\ghc^E$); every column sums to $1$ and every $\log\frac{3}{2}$ cancels.}
+\label{tab:ch63-psipsi-std}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}c l l c c c c @{}}
+\toprule
+cut & lines $\mathcal{O}I_1\,|\,I_1I_2\,|\,I_2\mathcal{O}$ & vertices $I_1,\,I_2$ & line 1 & line 2 & line 3 & line 4 \\
+\midrule
+1 & ${V}{V^\ddagger}\,|\,{V}{V}\,|\,{V}{V}$ & $V\ghc V^\ddagger,\ VV\lambda^\ddagger$ & $0$ & $\frac{1}{6}+\log\tfrac{3}{2}$ & $0$ & $0$ \\
+1 & ${\lambda^{\ddagger-}}{\lambda_-}\,|\,{V}{V}\,|\,{V}{V}$ & $\bar{\lambda}V\lambda,\ VV\lambda^\ddagger$ & $0$ & $\frac{1}{6}-\log\tfrac{3}{2}$ & $0$ & $0$ \\
+1 & ${\lambda^{\ddagger-}}{\lambda_-}\,|\,{\ghc}{D^\ddagger}\,|\,{V}{V}$ & $\ghc\lambda\lambda^\ddagger,\ V\bar{\lambda}D^\ddagger$ & $\frac{1}{6}$ & $0$ & $0$ & $0$ \\
+1 & ${\lambda^{\ddagger-}}{\lambda_-}\,|\,{\ghc}{V^\ddagger}\,|\,{V}{V}$ & $\ghc\lambda\lambda^\ddagger,\ V\ghc V^\ddagger$ & $\frac{1}{6}$ & $0$ & $0$ & $0$ \\
+1 & ${\lambda^{\ddagger-}}{\lambda_-}\,|\,{\bar{\phi}}{\phi}\,|\,{V}{V}$ & $\lambda_-\bar{\phi}\bar{F}^\ddagger,\ \bar{\phi}V\phi$ & $0$ & $0$ & $\frac{2}{9}$ & $0$ \\
+1 & ${\lambda^{\ddagger-}}{\lambda_-}\,|\,{\bar{\phi}}{\phi}\,|\,{V}{V}$ & $\bar{\phi}\lambda\psi,\ \bar{\phi}V\phi$ & $0$ & $0$ & $\frac{1}{9}$ & $0$ \\
+1 & ${\lambda^{\ddagger-}}{\lambda_-}\,|\,{\psi_+}{\bar{\psi}}\,|\,{V}{V}$ & $\bar{\phi}\lambda\psi,\ V\bar{\psi}\bar{F}^\ddagger$ & $0$ & $0$ & $0$ & $\frac{2}{9}$ \\
+1 & ${\lambda^{\ddagger-}}{\lambda_-}\,|\,{\psi_+}{\bar{\psi}}\,|\,{V}{V}$ & $\bar{\phi}\lambda\psi,\ \bar{\psi}V\psi$ & $0$ & $0$ & $0$ & $\frac{1}{9}$ \\
+2 & ${V}{V}\,|\,{V}{V^\ddagger}\,|\,{V}{V}$ & $VV\lambda^\ddagger,\ V\ghc V^\ddagger$ & $\frac{1}{3}$ & $0$ & $0$ & $0$ \\
+2 & ${V}{V}\,|\,{V^\ddagger}{V}\,|\,{V}{V}$ & $V\ghc V^\ddagger,\ VV\lambda^\ddagger$ & $0$ & $\frac{1}{3}$ & $0$ & $0$ \\
+2 & ${V}{V}\,|\,{\bar{\psi}}{\bar{\psi}^\ddagger}\,|\,{V}{V}$ & $V\bar{\psi}\bar{F}^\ddagger,\ V\bar{\phi}\bar{\psi}^\ddagger$ & $0$ & $0$ & $\frac{2}{9}$ & $0$ \\
+2 & ${V}{V}\,|\,{\bar{\psi}}{\bar{\psi}^\ddagger}\,|\,{V}{V}$ & $\bar{\psi}V\psi,\ V\bar{\phi}\bar{\psi}^\ddagger$ & $0$ & $0$ & $\frac{1}{9}$ & $0$ \\
+2 & ${V}{V}\,|\,{\bar{\psi}^\ddagger}{\bar{\psi}}\,|\,{V}{V}$ & $V\bar{\phi}\bar{\psi}^\ddagger,\ V\bar{\psi}\bar{F}^\ddagger$ & $0$ & $0$ & $0$ & $\frac{2}{9}$ \\
+2 & ${V}{V}\,|\,{\bar{\psi}^\ddagger}{\bar{\psi}}\,|\,{V}{V}$ & $V\bar{\phi}\bar{\psi}^\ddagger,\ \bar{\psi}V\psi$ & $0$ & $0$ & $0$ & $\frac{1}{9}$ \\
+3 & ${V}{V}\,|\,{D^\ddagger}{\ghc}\,|\,{\lambda_-}{\lambda^{\ddagger-}}$ & $V\bar{\lambda}D^\ddagger,\ \ghc\lambda\lambda^\ddagger$ & $0$ & $\frac{1}{6}$ & $0$ & $0$ \\
+3 & ${V}{V}\,|\,{V}{V}\,|\,{V^\ddagger}{V}$ & $VV\lambda^\ddagger,\ V\ghc V^\ddagger$ & $\frac{1}{6}+\log\tfrac{3}{2}$ & $0$ & $0$ & $0$ \\
+3 & ${V}{V}\,|\,{V}{V}\,|\,{\lambda_-}{\lambda^{\ddagger-}}$ & $VV\lambda^\ddagger,\ \bar{\lambda}V\lambda$ & $\frac{1}{6}-\log\tfrac{3}{2}$ & $0$ & $0$ & $0$ \\
+3 & ${V}{V}\,|\,{V^\ddagger}{\ghc}\,|\,{\lambda_-}{\lambda^{\ddagger-}}$ & $V\ghc V^\ddagger,\ \ghc\lambda\lambda^\ddagger$ & $0$ & $\frac{1}{6}$ & $0$ & $0$ \\
+3 & ${V}{V}\,|\,{\phi}{\bar{\phi}}\,|\,{\lambda_-}{\lambda^{\ddagger-}}$ & $\bar{\phi}V\phi,\ \lambda_-\bar{\phi}\bar{F}^\ddagger$ & $0$ & $0$ & $0$ & $\frac{2}{9}$ \\
+3 & ${V}{V}\,|\,{\phi}{\bar{\phi}}\,|\,{\lambda_-}{\lambda^{\ddagger-}}$ & $\bar{\phi}V\phi,\ \bar{\phi}\lambda\psi$ & $0$ & $0$ & $0$ & $\frac{1}{9}$ \\
+3 & ${V}{V}\,|\,{\bar{\psi}}{\psi_+}\,|\,{\lambda_-}{\lambda^{\ddagger-}}$ & $V\bar{\psi}\bar{F}^\ddagger,\ \bar{\phi}\lambda\psi$ & $0$ & $0$ & $\frac{2}{9}$ & $0$ \\
+3 & ${V}{V}\,|\,{\bar{\psi}}{\psi_+}\,|\,{\lambda_-}{\lambda^{\ddagger-}}$ & $\bar{\psi}V\psi,\ \bar{\phi}\lambda\psi$ & $0$ & $0$ & $\frac{1}{9}$ & $0$ \\
+\midrule
+ &  & sum & $1$ & $1$ & $1$ & $1$ \\
+\bottomrule
+\end{tabular}
+\caption{Cut triangles of $32\pi^2 s_1$ on $(\fhat{}_A, \fhat{}_B)$ in $\Qstd$ with nonzero class: weight of each graph on each line of~\eqref{eq:all-16-general} (line 1: $4C^E{}_{AF}C^F{}_{BG}\,\partial\fhat{}_E\,\partial\ghc^G$; line 2: $-4C^F{}_{AE}C^G{}_{BF}\,\partial\ghc^E\,\partial\fhat{}_G$; line 3: $-8\sqrt{2}\ii(t_A)^M{}_K(t_B)^L{}_M\,\partial\hat{\psi}_+{}^K\,\partial\bar{\phi}_L$; line 4: $8\sqrt{2}\ii(t_A)^K{}_M(t_B)^M{}_L\,\partial\bar{\phi}_K\,\partial\hat{\psi}_+{}^L$); every column sums to $1$ and every $\log\frac{3}{2}$ cancels.}
+\label{tab:ch63-ff-std}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}c l l c @{}}
+\toprule
+cut & lines $\mathcal{O}I_1\,|\,I_1I_2\,|\,I_2\mathcal{O}$ & vertices $I_1,\,I_2$ & line 1 \\
+\midrule
+1 & ${\ghc}{\ghc^\ddagger}\,|\,{\ghc}{V^\ddagger}\,|\,{V}{\lambda^{\ddagger-}}$ & $\ghc\ghc\ghc^\ddagger,\ V\ghc V^\ddagger$ & $\frac{1}{3}$ \\
+2 & ${\ghc}{V^\ddagger}\,|\,{V}{V^\ddagger}\,|\,{V}{\lambda^{\ddagger-}}$ & $V\ghc V^\ddagger,\ V\ghc V^\ddagger$ & $\frac{1}{3}$ \\
+3 & ${\ghc}{V^\ddagger}\,|\,{V}{\lambda^{\ddagger-}}\,|\,{\lambda_-}{\lambda^{\ddagger-}}$ & $V\ghc V^\ddagger,\ \ghc\lambda\lambda^\ddagger$ & $\frac{1}{3}$ \\
+\midrule
+ &  & sum & $1$ \\
+\bottomrule
+\end{tabular}
+\caption{Cut triangles of $32\pi^2 s_1$ on $(\ghc^A, \fhat{}_B)$ in $\Qsplit$ with nonzero class: weight of each graph on each line of~\eqref{eq:all-16-general} (line 1: $-4C^A{}_{FC}C^F{}_{BE}\,\partial\ghc^C\,\partial\ghc^E$); every column sums to $1$ and every $\log\frac{3}{2}$ cancels.}
+\label{tab:ch63-cf-split}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}c l l c c @{}}
+\toprule
+cut & lines $\mathcal{O}I_1\,|\,I_1I_2\,|\,I_2\mathcal{O}$ & vertices $I_1,\,I_2$ & line 1 & line 2 \\
+\midrule
+1 & ${\bar{\phi}}{\bar{\phi}^\ddagger}\,|\,{\ghc}{V^\ddagger}\,|\,{V}{\lambda^{\ddagger-}}$ & $\ghc\bar{\phi}\bar{\phi}^\ddagger,\ V\ghc V^\ddagger$ & $0$ & $\frac{1}{3}$ \\
+1 & ${\bar{\phi}}{\bar{\phi}^\ddagger}\,|\,{\bar{\phi}}{\bar{\psi}^\ddagger}\,|\,{V}{\lambda^{\ddagger-}}$ & $\ghc\bar{\phi}\bar{\phi}^\ddagger,\ V\bar{\phi}\bar{\psi}^\ddagger$ & $\frac{1}{3}$ & $0$ \\
+2 & ${\bar{\phi}}{\bar{\psi}^\ddagger}\,|\,{V}{V^\ddagger}\,|\,{V}{\lambda^{\ddagger-}}$ & $V\bar{\phi}\bar{\psi}^\ddagger,\ V\ghc V^\ddagger$ & $0$ & $\frac{1}{3}$ \\
+2 & ${\bar{\phi}}{\bar{\psi}^\ddagger}\,|\,{\bar{\psi}}{\bar{\psi}^\ddagger}\,|\,{V}{\lambda^{\ddagger-}}$ & $\ghc\bar{\psi}\bar{\psi}^\ddagger,\ V\bar{\phi}\bar{\psi}^\ddagger$ & $\frac{1}{3}$ & $0$ \\
+3 & ${\bar{\phi}}{\bar{\psi}^\ddagger}\,|\,{V}{\lambda^{\ddagger-}}\,|\,{\lambda_-}{\lambda^{\ddagger-}}$ & $V\bar{\phi}\bar{\psi}^\ddagger,\ \ghc\lambda\lambda^\ddagger$ & $0$ & $\frac{1}{3}$ \\
+3 & ${\bar{\phi}}{\bar{\psi}^\ddagger}\,|\,{\bar{\psi}}{\bar{F}^\ddagger}\,|\,{\lambda_-}{\lambda^{\ddagger-}}$ & $\ghc\bar{\psi}\bar{\psi}^\ddagger,\ \lambda_-\bar{\phi}\bar{F}^\ddagger$ & $\frac{2}{9}$ & $0$ \\
+3 & ${\bar{\phi}}{\bar{\psi}^\ddagger}\,|\,{\bar{\psi}}{\psi_+}\,|\,{\lambda_-}{\lambda^{\ddagger-}}$ & $\ghc\bar{\psi}\bar{\psi}^\ddagger,\ \bar{\phi}\lambda\psi$ & $\frac{1}{9}$ & $0$ \\
+\midrule
+ &  & sum & $1$ & $1$ \\
+\bottomrule
+\end{tabular}
+\caption{Cut triangles of $32\pi^2 s_1$ on $(\bar{\phi}_I, \fhat{}_B)$ in $\Qsplit$ with nonzero class: weight of each graph on each line of~\eqref{eq:all-16-general} (line 1: $-4(t_E)^L{}_I(t_B)^K{}_L\,\partial\ghc^E\,\partial\bar{\phi}_K$; line 2: $4\ii(t_F)^K{}_IC^F{}_{BE}\,\partial\bar{\phi}_K\,\partial\ghc^E$); every column sums to $1$ and every $\log\frac{3}{2}$ cancels.}
+\label{tab:ch63-phif-split}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}c l l c c c c @{}}
+\toprule
+cut & lines $\mathcal{O}I_1\,|\,I_1I_2\,|\,I_2\mathcal{O}$ & vertices $I_1,\,I_2$ & line 1 & line 2 & line 3 & line 4 \\
+\midrule
+1 & ${\lambda^{\ddagger-}}{\lambda_-}\,|\,{\bar{F}^\ddagger}{\bar{\psi}}\,|\,{V}{\lambda^{\ddagger-}}$ & $\lambda_-\bar{\phi}\bar{F}^\ddagger,\ V\bar{\psi}\bar{F}^\ddagger$ & $0$ & $0$ & $0$ & $\frac{4}{27}$ \\
+1 & ${\lambda^{\ddagger-}}{\lambda_-}\,|\,{\bar{F}^\ddagger}{\bar{\psi}}\,|\,{V}{\lambda^{\ddagger-}}$ & $\lambda_-\bar{\phi}\bar{F}^\ddagger,\ \bar{\psi}V\psi$ & $0$ & $0$ & $0$ & $\frac{2}{27}$ \\
+1 & ${\lambda^{\ddagger-}}{\lambda_-}\,|\,{\ghc}{V^\ddagger}\,|\,{V}{\lambda^{\ddagger-}}$ & $\ghc\lambda\lambda^\ddagger,\ V\ghc V^\ddagger$ & $\frac{1}{3}$ & $0$ & $0$ & $0$ \\
+1 & ${\lambda^{\ddagger-}}{\lambda_-}\,|\,{\lambda^{\ddagger-}}{V}\,|\,{V}{\lambda^{\ddagger-}}$ & $\ghc\lambda\lambda^\ddagger,\ VV\lambda^\ddagger$ & $0$ & $\frac{1}{3}$ & $0$ & $0$ \\
+1 & ${\lambda^{\ddagger-}}{\lambda_-}\,|\,{\bar{\phi}}{\bar{\psi}^\ddagger}\,|\,{V}{\lambda^{\ddagger-}}$ & $\lambda_-\bar{\phi}\bar{F}^\ddagger,\ V\bar{\phi}\bar{\psi}^\ddagger$ & $0$ & $0$ & $\frac{2}{9}$ & $0$ \\
+1 & ${\lambda^{\ddagger-}}{\lambda_-}\,|\,{\bar{\phi}}{\bar{\psi}^\ddagger}\,|\,{V}{\lambda^{\ddagger-}}$ & $\bar{\phi}\lambda\psi,\ V\bar{\phi}\bar{\psi}^\ddagger$ & $0$ & $0$ & $\frac{1}{9}$ & $0$ \\
+1 & ${\lambda^{\ddagger-}}{\lambda_-}\,|\,{\psi_+}{\bar{\psi}}\,|\,{V}{\lambda^{\ddagger-}}$ & $\bar{\phi}\lambda\psi,\ V\bar{\psi}\bar{F}^\ddagger$ & $0$ & $0$ & $0$ & $\frac{2}{27}$ \\
+1 & ${\lambda^{\ddagger-}}{\lambda_-}\,|\,{\psi_+}{\bar{\psi}}\,|\,{V}{\lambda^{\ddagger-}}$ & $\bar{\phi}\lambda\psi,\ \bar{\psi}V\psi$ & $0$ & $0$ & $0$ & $\frac{1}{27}$ \\
+2 & ${\lambda^{\ddagger-}}{V}\,|\,{V}{V^\ddagger}\,|\,{V}{\lambda^{\ddagger-}}$ & $VV\lambda^\ddagger,\ V\ghc V^\ddagger$ & $\frac{1}{3}$ & $0$ & $0$ & $0$ \\
+2 & ${\lambda^{\ddagger-}}{V}\,|\,{V^\ddagger}{V}\,|\,{V}{\lambda^{\ddagger-}}$ & $V\ghc V^\ddagger,\ VV\lambda^\ddagger$ & $0$ & $\frac{1}{3}$ & $0$ & $0$ \\
+2 & ${\lambda^{\ddagger-}}{V}\,|\,{\bar{\psi}}{\bar{\psi}^\ddagger}\,|\,{V}{\lambda^{\ddagger-}}$ & $V\bar{\psi}\bar{F}^\ddagger,\ V\bar{\phi}\bar{\psi}^\ddagger$ & $0$ & $0$ & $\frac{2}{9}$ & $0$ \\
+2 & ${\lambda^{\ddagger-}}{V}\,|\,{\bar{\psi}}{\bar{\psi}^\ddagger}\,|\,{V}{\lambda^{\ddagger-}}$ & $\bar{\psi}V\psi,\ V\bar{\phi}\bar{\psi}^\ddagger$ & $0$ & $0$ & $\frac{1}{9}$ & $0$ \\
+2 & ${\lambda^{\ddagger-}}{V}\,|\,{\bar{\psi}^\ddagger}{\bar{\psi}}\,|\,{V}{\lambda^{\ddagger-}}$ & $V\bar{\phi}\bar{\psi}^\ddagger,\ V\bar{\psi}\bar{F}^\ddagger$ & $0$ & $0$ & $0$ & $\frac{2}{9}$ \\
+2 & ${\lambda^{\ddagger-}}{V}\,|\,{\bar{\psi}^\ddagger}{\bar{\psi}}\,|\,{V}{\lambda^{\ddagger-}}$ & $V\bar{\phi}\bar{\psi}^\ddagger,\ \bar{\psi}V\psi$ & $0$ & $0$ & $0$ & $\frac{1}{9}$ \\
+3 & ${\lambda^{\ddagger-}}{V}\,|\,{V}{\lambda^{\ddagger-}}\,|\,{\lambda_-}{\lambda^{\ddagger-}}$ & $VV\lambda^\ddagger,\ \ghc\lambda\lambda^\ddagger$ & $\frac{1}{3}$ & $0$ & $0$ & $0$ \\
+3 & ${\lambda^{\ddagger-}}{V}\,|\,{V^\ddagger}{\ghc}\,|\,{\lambda_-}{\lambda^{\ddagger-}}$ & $V\ghc V^\ddagger,\ \ghc\lambda\lambda^\ddagger$ & $0$ & $\frac{1}{3}$ & $0$ & $0$ \\
+3 & ${\lambda^{\ddagger-}}{V}\,|\,{\bar{\psi}}{\bar{F}^\ddagger}\,|\,{\lambda_-}{\lambda^{\ddagger-}}$ & $V\bar{\psi}\bar{F}^\ddagger,\ \lambda_-\bar{\phi}\bar{F}^\ddagger$ & $0$ & $0$ & $\frac{4}{27}$ & $0$ \\
+3 & ${\lambda^{\ddagger-}}{V}\,|\,{\bar{\psi}}{\bar{F}^\ddagger}\,|\,{\lambda_-}{\lambda^{\ddagger-}}$ & $\bar{\psi}V\psi,\ \lambda_-\bar{\phi}\bar{F}^\ddagger$ & $0$ & $0$ & $\frac{2}{27}$ & $0$ \\
+3 & ${\lambda^{\ddagger-}}{V}\,|\,{\bar{\psi}}{\psi_+}\,|\,{\lambda_-}{\lambda^{\ddagger-}}$ & $V\bar{\psi}\bar{F}^\ddagger,\ \bar{\phi}\lambda\psi$ & $0$ & $0$ & $\frac{2}{27}$ & $0$ \\
+3 & ${\lambda^{\ddagger-}}{V}\,|\,{\bar{\psi}}{\psi_+}\,|\,{\lambda_-}{\lambda^{\ddagger-}}$ & $\bar{\psi}V\psi,\ \bar{\phi}\lambda\psi$ & $0$ & $0$ & $\frac{1}{27}$ & $0$ \\
+3 & ${\lambda^{\ddagger-}}{V}\,|\,{\bar{\psi}^\ddagger}{\bar{\phi}}\,|\,{\lambda_-}{\lambda^{\ddagger-}}$ & $V\bar{\phi}\bar{\psi}^\ddagger,\ \lambda_-\bar{\phi}\bar{F}^\ddagger$ & $0$ & $0$ & $0$ & $\frac{2}{9}$ \\
+3 & ${\lambda^{\ddagger-}}{V}\,|\,{\bar{\psi}^\ddagger}{\bar{\phi}}\,|\,{\lambda_-}{\lambda^{\ddagger-}}$ & $V\bar{\phi}\bar{\psi}^\ddagger,\ \bar{\phi}\lambda\psi$ & $0$ & $0$ & $0$ & $\frac{1}{9}$ \\
+\midrule
+ &  & sum & $1$ & $1$ & $1$ & $1$ \\
+\bottomrule
+\end{tabular}
+\caption{Cut triangles of $32\pi^2 s_1$ on $(\fhat{}_A, \fhat{}_B)$ in $\Qsplit$ with nonzero class: weight of each graph on each line of~\eqref{eq:all-16-general} (line 1: $4C^E{}_{AF}C^F{}_{BG}\,\partial\fhat{}_E\,\partial\ghc^G$; line 2: $-4C^F{}_{AE}C^G{}_{BF}\,\partial\ghc^E\,\partial\fhat{}_G$; line 3: $-8\sqrt{2}\ii(t_A)^M{}_K(t_B)^L{}_M\,\partial\hat{\psi}_+{}^K\,\partial\bar{\phi}_L$; line 4: $8\sqrt{2}\ii(t_A)^K{}_M(t_B)^M{}_L\,\partial\bar{\phi}_K\,\partial\hat{\psi}_+{}^L$); every column sums to $1$ and every $\log\frac{3}{2}$ cancels.}
+\label{tab:ch63-ff-split}
+\end{table}

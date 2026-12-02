@@ -1,0 +1,82 @@
+% Audit item Ch6-5 (answer): pure-contact cycles with m >= 3 cubic vertices vanish in Q_split.
+% Drop-in for sec4_diagrams.tex, Section "Split-gauge quartic/bubble dropout ...", right after the proof of
+% Proposition prop:quartic-vertex-check (replaces the sentence "since each acyclic cubic vertex has <= 1
+% P_ac,0-endpoint, no cycle of >= 3 vertices can form through P_ac" in the proof of thm:bridge-bare(1) by a citation of
+% Lemma lem:contact-matching).  Macros of article_current/main.tex.
+
+The contact propagator $\Pac(\eps,L) = \Delta_{\eps,L}\,\PacZ$ of~\eqref{eq:Psplit} joins two letters $x, y$ of $\sE$ exactly when $\omega(\PacZ x, y) \neq 0$, so its two ends always lie in the support of $\PacZ$ in~\eqref{eq:h0-chiral}--\eqref{eq:h0-vector}. Reading off~\eqref{eq:h0-chiral}--\eqref{eq:h0-vector}, this support is the set of eleven letters
+\begin{equation}\label{eq:pac-support}
+\operatorname{supp}\PacZ = \big\{\psi_-{}^I,\ \phi^\ddagger_I,\ F^I,\ \bar{F}_I,\ \psi^{\ddagger +}{}_I,\ \bar{\lambda}_{\dot{a}}{}^A,\ V^{\ddagger +\dot{a}}{}_A,\ D^A,\ \lambda^{\ddagger +}{}_A,\ B'_A,\ \ghc'^{\ddagger A}\big\},
+\end{equation}
+and the contact lines of $\Qsplit$ are the seven pairings
+\begin{equation}\label{eq:pac-edges}
+\langle\psi_-,\phi^\ddagger\rangle_{\mathrm{ac}},\quad
+\langle F,\bar{F}\rangle_{\mathrm{ac}},\quad
+\langle F,\psi^{\ddagger +}\rangle_{\mathrm{ac}},\quad
+\langle\bar{\lambda}_{\dot{a}}, V^{\ddagger +\dot{b}}\rangle_{\mathrm{ac}},\quad
+\langle D,\lambda^{\ddagger +}\rangle_{\mathrm{ac}},\quad
+\langle\lambda^{\ddagger +},\lambda^{\ddagger +}\rangle_{\mathrm{ac}},\quad
+\langle B',\ghc'^\ddagger\rangle_{\mathrm{ac}}.
+\end{equation}
+Counting these letters vertex by vertex turns the contact lines of every bare $\Qsplit$ graph into a matching, which is the content of the next lemma (Figure~\ref{fig:contact-matching}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}, xkill/.style={line width=0.85pt, draw=BrickRed!85!black}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.10, 2.45) {(a)};
+    \node[fvtx] (v) at (1.30, 1.15) {};
+    \draw[fcon] (v) -- (0.20, 1.95);
+    \draw[fbos] (2.40, 1.95) -- (v);
+    \draw[ffer] (2.40, 0.35) -- (v);
+    \fill[RoyalBlue!85!black] (0.20, 1.95) circle (1.3pt);
+    \node[lbl, anchor=east] at (0.15, 1.95) {$\operatorname{supp}\PacZ$};
+    \node[lbl] at (1.30, -0.10) {$\le 1$ contact end};
+  \end{scope}
+  \begin{scope}[shift={(4.6,0)}]
+    \node[tag] at (-0.10, 2.45) {(b)};
+    \node[fvtx] (v1) at (0.40, 0.35) {};
+    \node[fvtx] (v2) at (2.40, 0.35) {};
+    \node[fvtx] (v3) at (1.40, 2.00) {};
+    \draw[fcut] (v1) -- node[below, lbl, text=BrickRed!85!black] {$K_L$} (v2);
+    \draw[fcon] (v2) -- (v3);
+    \draw[fcon] (v3) -- (v1);
+    \draw[xkill] (1.22, 2.18) -- (1.58, 1.82) (1.22, 1.82) -- (1.58, 2.18);
+    \node[lbl] at (1.40, -0.30) {$m = 3$: $v_3$ needs two};
+  \end{scope}
+  \begin{scope}[shift={(9.2,0)}]
+    \node[tag] at (-0.10, 2.45) {(c)};
+    \node[fvtx] (w1) at (0.30, 0.35) {};
+    \node[fvtx] (w2) at (2.30, 0.35) {};
+    \node[fvtx] (w3) at (2.30, 1.95) {};
+    \node[fvtx] (w4) at (0.30, 1.95) {};
+    \draw[fcut] (w1) -- (w2);
+    \draw[fcon] (w2) -- (w3);
+    \draw[fcon] (w3) -- (w4);
+    \draw[fcon] (w4) -- (w1);
+    \draw[xkill] (2.12, 2.13) -- (2.48, 1.77) (2.12, 1.77) -- (2.48, 2.13);
+    \draw[xkill] (0.12, 2.13) -- (0.48, 1.77) (0.12, 1.77) -- (0.48, 2.13);
+    \node[lbl] at (1.30, -0.30) {$m = 4$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Contact lines form a matching (Lemma~\ref{lem:contact-matching}): (a) every monomial of $S_{\mathrm{int}}$ carries at most one letter of $\operatorname{supp}\PacZ$~\eqref{eq:pac-support} (blue dot, RoyalBlue dashed contact line~\eqref{eq:pac-edges}); (b), (c) a cycle with one crimson double-rail slashed cut $K_L$ and $m - 1 \ge 2$ contact lines has a vertex (crossed) where two contact lines meet, and vanishes identically~\eqref{eq:contact-cycle-zero}.}
+\label{fig:contact-matching}
+\end{figure}
+
+\begin{lemma}[Contact lines of $\Qsplit$ form a matching]\label{lem:contact-matching}
+Let $\fg$ be any compact Lie algebra, $\cR$ any finite-dimensional representation and $(W, \Wb)$ any renormalizable superpotentials.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item Every monomial of the cubic and quartic interaction $S_{\mathrm{int}}$ of~\eqref{eq:L-vec}--\eqref{eq:L-bv-xi} contains at most one letter of $\operatorname{supp}\PacZ$; the quartic monomials~\eqref{eq:quartic-offshell} contain none.
+  \item The BPS letters $\ghc^A$, $\bar{\phi}_I$, $\hat{\psi}_+{}^I = \psi_+{}^I - \ii\sqrt{2}\,\bar{F}^{\ddagger I}$ and $\fhat{}^A = \partial_{+\dot{a}}V_+{}^{\dot{a}A} + \frac{g}{2}C^A{}_{BC}V_{+\dot{a}}{}^B V_+{}^{\dot{a}C} + 2\ii\kappa^{AB}\lambda^{\ddagger -}{}_B$, with any number of covariant derivatives $\nabla_{+\dot{a}}$, contain no letter of $\operatorname{supp}\PacZ$.
+\end{enumerate}
+Consequently, in every bare $\Qsplit$ graph built from $S_{\mathrm{int}}$ and BPS operators, each vertex meets at most one contact line, and for every $m \ge 3$ the cycle $(K_L, \Pac, \dots, \Pac)$ through $m$ cubic vertices vanishes identically at every $(\eps, L)$:
+\begin{equation}\label{eq:contact-cycle-zero}
+\Big(\prod_{\substack{j\in\{2,\dots,m\}\\\mathrm{contact\ lines}}}\partial_{\Pac,j}\Big)\,\partial_{K_L,1}\Big(\prod_{\substack{i\in\{1,\dots,m\}\\\mathrm{cubic\ vertices}}}S^{(3)}_{v_i}\Big) = 0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In~(1), the support~\eqref{eq:pac-support} contains no gauge field $V_\mu$, no scalar $\phi$ or $\bar{\phi}$, no $\psi_+$, $\bar{\psi}$, $\lambda_\pm$, $\ghc$, and no antifield other than $\phi^\ddagger, \psi^{\ddagger +}, V^{\ddagger +}, \lambda^{\ddagger +}, \ghc'^\ddagger$. Going through~\eqref{eq:L-vec}--\eqref{eq:L-bv-xi} at $\xi_0{}^a = \delta^a{}_-$, the letters of $\operatorname{supp}\PacZ$ in each monomial are: $\bar{\lambda}$ in $g\bar{\lambda}V\lambda$, $g\bar{\psi}\bar{\lambda}\phi$, $g\ghc\bar{\lambda}\bar{\lambda}^\ddagger$ and $g\,\xi V\bar{\lambda}D^\ddagger$; $\psi_-$ in $g\bar{\psi}V\psi_-$, $g\bar{\phi}\lambda_+\psi_-$, $\partial_I\partial_J W\,\phi\,\psi_+\psi_-$ and $g\ghc\psi_-\psi^{\ddagger -}$; $D$ in $gD\bar{\phi}\phi$ and $g\ghc DD^\ddagger$; $F$ in $F\,\partial W(\phi)$ and $g\ghc FF^\ddagger$; $\bar{F}$ in $\bar{F}\,\partial\Wb(\bar{\phi})$ and $g\ghc\bar{F}\bar{F}^\ddagger$; $\phi^\ddagger$ in $g\ghc\phi\phi^\ddagger$; $\psi^{\ddagger +}$ in $g\ghc\psi_+\psi^{\ddagger +}$; $V^{\ddagger +}$ in $gV\ghc V^\ddagger$; $\lambda^{\ddagger +}$ in $g\ghc\lambda_+\lambda^{\ddagger +}$ and $g\,\xi VV\lambda^\ddagger$. Each of these monomials carries exactly one such letter, the remaining cubic monomials ($VV\partial V$, $\bar{\phi}V\partial\phi$, $\bar{\psi}V\psi_+$, $\bar{\phi}\lambda_-\psi_+$, $\bar{\phi}\bar{\psi}\bar{\psi}$, $\ghc\ghc\ghc^\ddagger$, $\ghc\bar{\phi}\bar{\phi}^\ddagger$, $\ghc\bar{\psi}\bar{\psi}^\ddagger$ and the $\xi$-terms with $V\bar{\phi}\bar{\psi}^\ddagger$, $V\bar{\psi}\bar{F}^\ddagger$, $\lambda_-\bar{\phi}\bar{F}^\ddagger$) carry none, and $V^4$, $V^2\bar{\phi}\phi$ carry none.\footnote{When the gauge fermion of $\Qstd$ is absorbed into the antifields, three further cubic monomials appear, $g\,D\ghc\ghc'$, $g\,\xi V\bar{\lambda}\ghc'$ and $gV\ghc\ghc'$; they carry $D$, $\bar{\lambda}$ and no letter of~\eqref{eq:pac-support}, respectively, so the count is unchanged.} In~(2), the letters of $\ghc$, $\bar{\phi}$, $\hat{\psi}_+$ and $\fhat$ are $\ghc, \bar{\phi}, \psi_+, \bar{F}^\ddagger, V_+, \lambda^{\ddagger -}$, none of which lies in~\eqref{eq:pac-support}, and $\nabla_{+\dot{a}} = \partial_{+\dot{a}} - \ii g[V_{+\dot{a}}, -]$ adds $V_+$ letters alone. A contact line removes one letter of~\eqref{eq:pac-support} at each end by~\eqref{eq:pac-edges}, so two contact lines at one vertex need two such letters in one monomial, which~(1) and~(2) exclude. In a cycle through $m$ vertices with one $K_L$ line, the $m - 1$ contact lines are consecutive, so for $m \ge 3$ the vertex between the first two of them meets two contact lines and~\eqref{eq:contact-cycle-zero} vanishes before any loop integration.
+\end{proof}
+
+The matching property is a statement about the letters alone: it holds at every $(\eps, L)$, for every colour structure and every derivative order of the operator, and it reduces the cycles through contact lines to the two-vertex bubbles $(K_L, \Pac)$ of Proposition~\ref{prop:quartic-vertex-check}(2).\footnote{Bilinear counterterm vertices are outside the lemma: a bilinear vertex with two letters of~\eqref{eq:pac-support}, such as $D\,D$ or $\lambda^{\ddagger +}\bar{\lambda}$-type terms of a non-holomorphic bulk counterterm, would let two contact lines meet. The bare split-gauge graphs of Theorem~\ref{thm:bridge-bare} contain $S_{\mathrm{int}}$ vertices alone.} Contracting the vertices of the triangles and boxes one contact line at a time, over every colour assignment of $\mathfrak{gl}(2)$ with nonzero vertices, gives zero for $m = 3$ and $m = 4$ after the second contact line, while the first contact contraction $\Pac(v_1v_2)$ alone is nonzero, and the two-vertex bubble $(K_L, \Pac)$ vanishes after the sum over species, as stated in Proposition~\ref{prop:quartic-vertex-check}(2).

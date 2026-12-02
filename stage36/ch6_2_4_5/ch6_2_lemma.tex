@@ -1,0 +1,60 @@
+% Audit item Ch6-2 (answer), part 1: a cut graph never carries log(eps).
+% Drop-in for sec4_diagrams.tex right after the proof of Lemma lem:simplex-sectors (replaces the comment
+% [CLAUDE-AUDIT: Ch6-2]); part 2 (the standard-gauge derivative towers) is ch6_2.tex.  Macros of article_current/main.tex.
+
+In the standard gauge $\Qstd$ the lines $\langle V_+V_-\rangle$, $\langle\lambda_-\bar{\lambda}\rangle$ and $\langle\psi_-\bar{\psi}\rangle$ and the momenta of the gauge vertices carry antiholomorphic components $q_{-\dot{b}}$, so Lemma~\ref{lem:simplex-sectors}(2) no longer removes the Gaussian contractions $q'_{-\dot{b}}q'_+{}^{\dot{b}}$ once the letters carry holomorphic derivatives. Each such contraction lowers the power of $\tau_{\mathrm{tot}}$ by one, and the question is which poles in $\eps$ it can create. The cut kernel $\check{K}_\eps = K_\eps - K_0$ answers it: the proper-time integrand of a cut graph is homogeneous, so a contraction raises the order of a power pole and never produces a logarithm (Figure~\ref{fig:cut-scaling}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.10, 2.30) {(a)};
+    \node[fins] (O) at (0.40, 1.10) {};
+    \node[fvtx] (I1) at (1.80, 1.85) {};
+    \node[fvtx] (I2) at (1.80, 0.35) {};
+    \draw[fcut] (O) -- node[above left=-2pt, lbl, text=BrickRed!85!black] {$\tau_m = \eps$} (I1);
+    \draw[fbos] (I1) -- node[right, lbl] {$\eps u$} (I2);
+    \draw[ffer] (I2) -- node[below left=-2pt, lbl] {$\eps v$} (O);
+    \node[lbl] at (1.10, -0.25) {$\ee^{-\eps k_m^2}$};
+  \end{scope}
+  \node[font=\small] at (2.75, 1.10) {$-$};
+  \begin{scope}[shift={(3.10,0)}]
+    \node[tag] at (-0.10, 2.30) {(b)};
+    \node[fins] (O) at (0.40, 1.10) {};
+    \node[fvtx] (I2) at (1.80, 1.10) {};
+    \draw[fbos] (O) to[bend left=40] node[above, lbl] {$\eps u$} (I2);
+    \draw[ffer] (I2) to[bend left=40] node[below, lbl] {$\eps v$} (O);
+    \fill[BrickRed!85!black] (0.40, 1.10) circle (1.6pt);
+    \node[lbl] at (1.10, -0.25) {$K_0$: $\tau_m = 0$};
+  \end{scope}
+  \begin{scope}[shift={(6.40,0)}]
+    \node[tag] at (-0.10, 2.30) {(c)};
+    \draw[->, line width=0.5pt] (0.0, 0.2) -- (3.4, 0.2) node[right, lbl] {$\log\frac{1}{\eps}$};
+    \draw[->, line width=0.5pt] (0.0, 0.2) -- (0.0, 2.2);
+    \draw[PineGreen!85!black, line width=0.7pt] (0.1, 0.75) -- (3.2, 0.75) node[right, lbl, text=black] {$C_0$};
+    \draw[RoyalBlue!85!black, line width=0.7pt] (0.1, 0.9) .. controls (1.8, 1.0) and (2.6, 1.4) .. (3.2, 2.0) node[right, lbl, text=black] {$\eps^{-k}$};
+    \draw[BrickRed!85!black, line width=0.7pt, densely dashed] (0.1, 0.30) -- (3.2, 1.45) node[right, lbl, text=black] {$\log\eps$};
+    \draw[BrickRed!85!black, line width=0.8pt] (1.55, 0.80) -- (1.85, 1.10) (1.55, 1.10) -- (1.85, 0.80);
+  \end{scope}
+\end{tikzpicture}
+\caption{The cut kernel of a one-loop graph (Lemma~\ref{lem:cut-scaling}): (a) the crimson double-rail slashed line at $\tau_m = \eps$ and (b) the same graph at $\tau_m = 0$, where the cut line shrinks to the contact $K_0$ and the graph becomes a bubble; after $\tau \mapsto \eps\tau$ both terms are homogeneous of the same degree, so (c) the limit $\eps \to 0^+$ contains the finite part $C_0$ (green) and power poles $\eps^{-k}$ (blue), and no $\log\eps$ (crossed)~\eqref{eq:cut-scaling}.}
+\label{fig:cut-scaling}
+\end{figure}
+
+\begin{lemma}[A cut graph carries no logarithm of the cutoff]\label{lem:cut-scaling}
+Let $P(\eps,L) = \QGF\int_\eps^L K_\tau\,\dd\tau$ with an $\eps$-independent gauge-fixing operator $\QGF$ (any point of the path $(\sigma, t, t', t'') \in [0,1]^4$), let $\mathcal{O}$ be a local operator with any holomorphic derivatives $(m_1, m_2) \ge 0$, and let $\mathcal{I}_{\Gamma,c}(\check{K}_\eps; P(\eps,L))$ be a one-loop graph of~\eqref{eq:s1-master-workflow} with $E$ lines, one of them cut. Then, at fixed $L > 0$,
+\begin{equation}\label{eq:cut-scaling}
+\mathcal{I}_{\Gamma,c}\big(\check{K}_\eps; P(\eps,L)\big) = \sum_{\substack{k\in\{1,\dots,k_{\max}\}\\\mathrm{power\ poles}}}\eps^{-k}\,C_k(\Gamma, c) + C_0(\Gamma, c) + \mathcal{O}(\eps\log\eps),
+\end{equation}
+where $C_k$ are local polynomials in the external momenta, $k_{\max} = \lfloor\frac{d}{2}\rfloor + 3 - E$ for a numerator of degree $d$ in the loop momentum, and $C_0$ is a rational number times $\log\frac{E}{E-1}$ plus a rational number for each monomial. In particular the cut graphs contribute no $\log(\eps\mu^2)$ to~\eqref{eq:three-ct-div-lock}, at every derivative order and in every gauge of the path.
+\end{lemma}
+
+\begin{proof}
+Write $\check{K}_\eps(k_m) = [\ee^{-\tau_m k_m^2}]_{\tau_m = 0}^{\tau_m = \eps}$ and $P(\eps,L)(k_a) = \QGF(k_a)\int_\eps^L\ee^{-\tau_a k_a^2}\dd\tau_a$ on the other lines. The Gaussian integral over $q = q' + \tau_{\mathrm{tot}}^{-1}\sum_e\tau_e s_e$ gives $\frac{1}{16\pi^2\tau_{\mathrm{tot}}^2}$ times a polynomial in $\tau_{\mathrm{tot}}^{-1}$ (one factor per Wick pair, $\langle q'_\mu q'_\nu\rangle = \frac{\delta_{\mu\nu}}{2\tau_{\mathrm{tot}}}$, including the pairs $q'_{-\dot{b}}q'_+{}^{\dot{b}}$) and in $\tau_e/\tau_{\mathrm{tot}}$, times $\exp(-\Delta_\tau)$ with $\Delta_\tau$ homogeneous of degree one in the $\tau_e$. Expanding $\exp(-\Delta_\tau)$, a term with $n$ Wick pairs and $j$ powers of $\Delta_\tau$ is homogeneous of degree $j - n - 2$ in $(\tau_1, \dots, \tau_E)$; the substitution $\tau_m = \eps$, $\tau_e = \eps u_e$ on the $E - 1$ uncut lines therefore multiplies it by exactly $\eps^{-k}$ with $k = n + 3 - E - j$, leaving the integral
+\[
+\int_{[1, L/\eps]^{E-1}}\big[f(1, u) - f(0, u)\big]\,\dd^{E-1}u,
+\]
+with $f$ homogeneous of degree $-k-(E-1)$. For $k \ge 1$ the integrand decays as $|u|^{-k-E}$ and the integral converges on $[1,\infty)^{E-1}$; for $k = 0$ the two terms $f(1,u)$ and $f(0,u)$ have the same leading behaviour $|u|^{1-E}$, their logarithms cancel, and the integral leaves $\log\frac{E}{E-1}$ ($\log\frac{3}{2}$ for triangles) and rationals as in~\eqref{eq:three-master-uv-ints}; for $k < 0$ the term is $\mathcal{O}(\eps\log\eps)$. A power of the cut time $\tau_m$ in the numerator removes the $\tau_m = 0$ term and leaves the convergent integral of $f(1,u)$. No term produces $\log\eps$.
+\end{proof}
+
+By Lemma~\ref{lem:cut-scaling}, the coefficient of $\log(\eps\mu^2)$ in~\eqref{eq:three-ct-div-lock} has zero on its right-hand side at every derivative order: the logarithms of the standard gauge live in the three counterterms, which obey~\eqref{eq:three-ct-two-leg} by themselves, while the contractions $q'_{-\dot{b}}q'_+{}^{\dot{b}}$ produce power poles $\eps^{-k}$ graph by graph, which~\eqref{eq:three-ct-div-lock} matches with the power poles of $(s_0\mathcal{O})^{\mathrm{CT}}_1$, $\mathcal{O}^{\mathrm{CT}}_1$ and $S^{\mathrm{CT}}_{\mathrm{int},1}$.
