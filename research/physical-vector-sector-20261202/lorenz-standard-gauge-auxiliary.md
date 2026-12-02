@@ -25,3 +25,13 @@ The explicit gauge-fermion graph at lines 267–272 substitutes \(D^\ddagger_A=-
    =+i\sigma g\int C^A{}_{BC}c^B D^C c'_A .
 \]
 This term is not in the displayed \(S_{\rm gf,\sigma}\) at lines 274–279, even at rigid ghosts zero. It is algebraically nonzero (for example the \(C^1{}_{23}c^2D^3c'_1\) monomial in \(SU(2)\)). The unshifted propagator and vertex atlas *does* carry it through its \(c\,D^\ddagger\) covariance and the \(cD D^\ddagger\) vertex. The ordinary physical \(\xi g^2 V\Lambda\) output-source census in the preceding note is unaffected: pairing with this cubic has no compatible remaining vector–gaugino and ghost endpoints in a marked 1PI ring with the declared exterior fields. But the term must be retained in the shifted formulation for the quantum gauge map and for other rows with ghost or auxiliary attachments. Substituting \(D=D_0-i\sigma B'\) does not remove it from the interacting action. No dependence claim about the renormalized Ward row is made from the Gaussian identity.
+
+## Rigid-SUSY part of the shifted restriction
+
+The same substitution shows that the printed \((1-\sigma)\nabla_{-\dot a}\bar\lambda^{\dot a}\,c'\) is only right at the free level. To see the coefficient without relying on spinor shorthand, restore the chiral ghost \(\xi^a\). Integration by parts of the term \(-\xi^a(\sigma_\mu)_{a\dot a}\bar\lambda^{\dot a A}\partial^\mu c'_A\) gives \(+\xi^a(\sigma^\mu)_{a\dot a}(\partial_\mu\bar\lambda^{\dot a})^A c'_A\). The \(-i\xi^a(\sigma^\mu)_{a\dot a}(\nabla_\mu\bar\lambda^{\dot a})^A D_A^\ddagger\) term gives \(-\sigma\xi^a(\sigma^\mu)_{a\dot a}(\nabla_\mu\bar\lambda^{\dot a})^A c'_A\), since \((-i)(-i\sigma)=-\sigma\). Thus the interacting restriction is
+\[
+ \xi^a(\sigma^\mu)_{a\dot a}
+ \big[(1-\sigma)\partial_\mu\bar\lambda^{\dot a}
+      -\sigma(\nabla_\mu-\partial_\mu)\bar\lambda^{\dot a}\big]^A c'_A .
+\]
+In particular the ordinary quadratic gaugino–antighost term vanishes at \(\sigma=1\), as asserted, but its nonlinear cubic does not. Replacing the first \(\partial_\mu\) by \(\nabla_\mu\) changes the local action by one \(c'V\bar\lambda\) vertex. The independently listed unshifted rules already retain this nonlinear \(D^\ddagger\) vertex, which is used in the B/B0 graphs in this draft. These observations concern equivalent graph bookkeeping as defined by the manuscript's explicit action and shift; they do not contradict free gauge compatibility at \(\sigma=1\).
