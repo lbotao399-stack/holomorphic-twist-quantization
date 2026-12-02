@@ -44,3 +44,5 @@ These follow from \(s^{HK}T=T s^{DR}\), not from comparing raw diagrams. If reno
 [Adjacent two-vector curvature-antifield cuts](nonlinear-scalar-two-vector-adjacent-curvature-cut.md): two Costello class-(a) diagrams at order g³, with exact off-shell finite-scale integrals and their two local regulator representatives. Other cut locations and the auxiliary sector remain separate.
 
 [Non-adjacent curvature-antifield cut and complete two-vector cycle census](nonlinear-scalar-two-vector-nonadjacent-cut.md): the curvature cut sum includes a bulk-to-bulk cut on the same source cycle. The canonical unsplit standard-gauge incidence replay identifies seven primitive families, with four auxiliary rows left to integrate.
+
+[Complete two-vector auxiliary cuts](nonlinear-scalar-two-vector-auxiliary-cuts.md): all four auxiliary/BRST paths are now integrated, completing the seven primitive cut families in the chosen gauge. The cut sums are 3 log(32/27) at finite scale and 3 log(3/4) for the direct UV convention, in the specified stripped units. These are not the restored physical charge.
