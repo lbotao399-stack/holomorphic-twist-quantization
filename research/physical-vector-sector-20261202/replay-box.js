@@ -22,11 +22,22 @@ for(let a=0;a<4;a++)for(let b=0;b<4;b++)for(let c=0;c<4;c++)for(let d=0;d<4;d++)
   assert(T===4*(A-B+C),"four gamma trace");
   assert(K===32*(A+C)-64*B,"barred log-residue tensor (multiply T_2 by 4)");
   assert(-2*T+M===-24*(A+C)+40*B,"hat local tensor (multiply by 12)");
+  const wick5=(slots)=>trace([...v.flatMap((x,i)=>[x,slots[i]]),0,1,2,3]);
+  let K5=0;
+  for(let q=0;q<4;q++)for(let r=0;r<4;r++)
+    for(const t of [[q,q,r,r],[q,r,q,r],[q,r,r,q]])K5+=wick5(t);
+  assert(K5===0,"chiral parity-odd rank-four logarithmic tensor");
   tensors++;
 }
 const cycles=[[0,1,2,3],[0,1,3,2],[0,2,1,3],[0,2,3,1],[0,3,1,2],[0,3,2,1]];
 const eq=(a,b)=>+(a===b);
 let r3=0,cartanR3=0,cartanHat3=0;
+let axial12= -2*trace([0,0,0,0]);
+for(let i=0;i<4;i++) for(let k=i+1;k<4;k++){
+  let m=0;for(let q=0;q<4;q++)m+=trace([0,0,0,0].flatMap((z,at)=>at===i||at===k?[z,q]:[z]));
+  axial12+=((k-i)%2===1?-1:1)*m;
+}
+assert(axial12===56,"general-Majorana diagonal axial color control");
 for(const p of cycles){
   const [a,b,c,d]=p.map(i=>[0,0,1,1][i]);
   const A=eq(a,b)*eq(c,d), B=eq(a,c)*eq(b,d), C=eq(a,d)*eq(b,c);
