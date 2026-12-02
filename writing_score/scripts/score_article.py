@@ -145,6 +145,7 @@ CUSTOM_LANG_POLLUTION: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\\mathrm\{(?:S_[1-4]|S_r|S_\{[1-4r]F\}|A_[12]|B|C|H_[123]|D_[1-4])\}"), "Opaque alphanumeric diagram label ('\\mathrm{S}_1..\\mathrm{S}_4 / \\mathrm{A}_1..\\mathrm{C} / \\mathrm{H}_1..\\mathrm{H}_3 / \\mathrm{D}_1..\\mathrm{D}_4'); name diagrams by their physical/BV meaning (e.g. '\\Gamma^{\\mathrm{std}}_{\\mathcal{O},\\psi_+}', '\\Gamma_{\\mathrm{box},\\bar{\\lambda}}')."),
     (re.compile(r"\bA_1\s*:=\s*(?:\\ii\s*\\int|\(\\bar\{\\xi\})|_{0,A_1}|_\{A_1\}|\bBRST--\$?A_1\$?"), "Opaque mixing-vertex name ('A_1'); use a self-documenting physical symbol such as 'S_{\\lambda\\ghc\'}'."),
     (re.compile(r"\b(?:primitive|gauge\s+change)\s+\$?U_1\$?"), "Undefined opaque symbol ('U_1') for gauge-change primitive; state 'gauge-homotopy coboundary' directly."),
+    (re.compile(r"\\pi_\{\\mathrm\{coh\}\}\s*(?:\\!|\\big|\\Big|\\left)?\s*\(\s*\\(?:ee|mathrm\{e\})\^\{\\hbar"), "Ill-typed '\\pi_{\\mathrm{coh}}(\\mathrm{e}^{\\hbar\\partial_P}...)' on functionals; write explicit fiber evaluation '[...]_{\\Phi = \\Phi_0 \\in \\ker H}' and prove observable closure \\hat{s}\\mathcal{O} = 0 for slice independence (C133)."),
 ]
 
 # Prompt / Rubric / Skill Meta-Writing Leaks that must NEVER appear in manuscript text or titles (Gate B & Axis B1)

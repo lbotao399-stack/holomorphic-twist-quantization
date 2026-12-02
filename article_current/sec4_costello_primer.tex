@@ -54,27 +54,36 @@ obeying $(\QLF)^2 = 0$ and $[\QBV, \QLF] = (-\nabla^2)\,\mathbf{1}_{\sE}$ with $
 
 \subsection{Homotopy contraction, Polchinski RG at finite \texorpdfstring{$L$}{L}, and the scale-\texorpdfstring{$L$}{L} QME}\label{subsec:costello-rg-qme}
 
-\subsubsection{Propagator $P$ as homotopy inverse of $\QBV$ and Polchinski's Wilsonian RG}
-Since $\QBV\varphi^\ddagger_\Lambda = -(H_\Psi\varphi)_\Lambda + \cdots$ packages the kinetic operator, a propagator $P$ plays the role of an inverse $\QBV^{-1}$ along the gauge slice $\mathcal{L} = \im\QGF$. Because $\QBV^2 = 0$ has nontrivial cohomology $H^\bullet(\sE, \QBV)$, $\QBV$ admits a \textbf{chain-homotopy inverse} $h := \QGF H^{-1}\Pi_{H>0} = \int_0^\infty\QGF\ee^{-t H}\Pi_{H>0}\,\dd t$ turning $[\QBV, \QGF] = H$ into the \textbf{strong deformation retraction (homotopy contraction)}
+\subsubsection{Propagator $P$ as homotopy inverse of $\QBV$, BV fiber integration, and Polchinski's RG}
+Since $\QBV\varphi^\ddagger_\Lambda = -(H_\Psi\varphi)_\Lambda + \cdots$ packages the kinetic operator, a propagator $P$ plays the role of an inverse $\QBV^{-1}$ along the gauge slice $\im\QGF$. Consider first a mode spectrum where the harmonic zero-mode subspace $\ker H = \ker\QBV \cap \ker\QGF \cong H^\bullet(\sE, \QBV)$ (classical on-shell solutions obeying the linear gauge condition $\QGF\Phi_0 = 0$, with orthogonal projector $\Pi_{H=0} := \id_{\sE} - \Pi_{H>0}$) is separated from nonzero modes $\sE_{>0}$. Because $[\QBV, H] = [\QBV, \QBV\QGF + \QGF\QBV] = 0$, $\QBV$ commutes with $H^{-1}\Pi_{H>0}$, so the \textbf{chain-homotopy inverse} $h := \QGF H^{-1}\Pi_{H>0} = \int_0^\infty\QGF\ee^{-t H}\Pi_{H>0}\,\dd t$ turns $[\QBV, \QGF] = H$ into the \textbf{strong deformation retraction (homotopy contraction)}
 \begin{equation}\label{eq:primer-sdr-homotopy}
-\QBV h + h\QBV = \id_{\sE} - \iota_{\mathrm{coh}}\pi_{\mathrm{coh}},
+\QBV h + h\QBV = [\QBV, \QGF]\,H^{-1}\Pi_{H>0} = \Pi_{H>0} = \id_{\sE} - \Pi_{H=0},\qquad
+\sE = \im\QBV \oplus \ker H \oplus \im\QGF,
 \end{equation}
-which decomposes $\sE = \im\QBV \oplus H^\bullet(\sE,\QBV) \oplus \im\QGF$ with harmonic projection $\iota_{\mathrm{coh}}\pi_{\mathrm{coh}}$ onto classical on-shell states modulo gauge transformations (Figure~\ref{fig:bv-contraction}(a)). Letting $\dP{P(0,\infty)}$ denote the second-order Wick contraction operator along the formal uncutoff propagator $P(0,\infty) = (h\otimes\id)\Omega_{\mathrm{BV}}$, the formal BV path integral over $\mathcal{L} = \im\QGF$,
+where $\ker\QBV = \im\QBV \oplus \ker H$, both $\QBV$ and $h$ vanish identically on $\ker H$, and $\QBV : \im\QGF \xrightarrow{\cong} \im\QBV$ and $h : \im\QBV \xrightarrow{\cong} \im\QGF$ are mutual inverses between linearized gauge/equation-of-motion modes and the fluctuating slice $\mathcal{L}_{>0} := \im(\QGF\Pi_{H>0})$ (Figure~\ref{fig:bv-contraction}(a)).
+
+Splitting $\Phi = \Phi_0 + \Phi_{\mathrm{fl}}$ into a harmonic background $\Phi_0 \in \ker H$ ($\QBV\Phi_0 = 0$, so $\SfreeBV(\Phi_0 + \Phi_{\mathrm{fl}}) = \SfreeBV(\Phi_{\mathrm{fl}})$) plus fluctuations $\Phi_{\mathrm{fl}} \in \mathcal{L}_{>0}$, let $\dP{P(0,\infty)}$ denote the second-order Wick contraction operator along the formal uncutoff propagator $P(0,\infty) = (h\otimes\id)\Omega_{\mathrm{BV}}$. Integrating out the Gaussian fluctuations $\Phi_{\mathrm{fl}} \in \mathcal{L}_{>0}$ contracts internal $\Phi_{\mathrm{fl}}$-pairs via $P(0,\infty)$ and \textbf{evaluates all remaining uncontracted legs at $\Phi = \Phi_0 \in \ker H$} by setting $\Phi_{\mathrm{fl}} = 0$ (and setting $\Phi_0 = 0$ as well for vacuum expectation values; Figure~\ref{fig:bv-contraction}(b)):
 \begin{equation}\label{eq:primer-path-integral-contraction}
-\int_{\mathcal{L}\subset\sE}\mathcal{D}\Phi_{\mathcal{L}}\;\ee^{-(\SfreeBV(\Phi) + S_{\mathrm{int}}(\Phi))/\hbar}\,\mathcal{O}(\Phi)
+\int_{\mathcal{L}_{>0}}\mathcal{D}\Phi_{\mathrm{fl}}\;\ee^{-\frac{1}{\hbar}\SfreeBV(\Phi_{\mathrm{fl}}) - \frac{1}{\hbar}S_{\mathrm{int}}(\Phi_0 + \Phi_{\mathrm{fl}})}\,\mathcal{O}(\Phi_0 + \Phi_{\mathrm{fl}})
 \;\stackrel{\mathrm{formal}}{=}\;
-\pi_{\mathrm{coh}}\!\Big(\ee^{\hbar\dP{P(0,\infty)}}\big(\ee^{-S_{\mathrm{int}}(\Phi)/\hbar}\mathcal{O}(\Phi)\big)\Big),
+\Big[\ee^{\hbar\dP{P(0,\infty)}}\!\Big(\ee^{-S_{\mathrm{int}}(\Phi)/\hbar}\,\mathcal{O}(\Phi)\Big)\Big]_{\Phi = \Phi_0 \in \ker H}.
 \end{equation}
-has the direct physical interpretation of \textbf{homotopically contracting the full off-shell field--antifield algebra onto the cohomology $H^\bullet(\QBV)$ of physical observables}: BRST-closed operators modulo BRST-exact gauge artefacts and modulo Euler--Lagrange equations of motion (Figure~\ref{fig:bv-contraction}(b)).
+Crucially, an arbitrary functional $\mathcal{O}(\Phi)$ cannot be inserted into~\eqref{eq:primer-path-integral-contraction} as a gauge-invariant observable: when $S = \SfreeBV + S_{\mathrm{int}}$ satisfies the bulk Quantum Master Equation $(\QBV - \hbar\Delta_{\mathrm{BV}})\ee^{-S/\hbar} = 0$, integration by parts $\int_{\mathcal{L}_{>0}}\mathcal{D}\Phi_{\mathrm{fl}}\,\Delta_{\mathrm{BV}}(\cdots) = 0$ under an infinitesimal gauge-fermion deformation $\Psi \mapsto \Psi + \delta\Psi$ yields (Figure~\ref{fig:bv-contraction}(c))
+\begin{equation}\label{eq:primer-bv-observable-closure}
+-\hbar\Delta_{\mathrm{BV}}\!\big(\ee^{-S/\hbar}\mathcal{O}\big) = \ee^{-S/\hbar}\,\hat{s}\mathcal{O},\qquad
+\delta_\Psi\!\int_{\mathcal{L}_{>0}}\!\mathcal{D}\Phi_{\mathrm{fl}}\;\ee^{-S/\hbar}\,\mathcal{O}
+= \frac{1}{\hbar}\int_{\mathcal{L}_{>0}}\!\mathcal{D}\Phi_{\mathrm{fl}}\;\ee^{-S/\hbar}\big(\hat{s}\mathcal{O}\big)\,\delta\Psi\quad(\text{at }\Phi_0 = 0),
+\end{equation}
+where $\hat{s}\mathcal{O} = \{S, \mathcal{O}\} - \hbar\Delta_{\mathrm{BV}}\mathcal{O}$. Independence of the Lagrangian gauge slice $\mathcal{L}_{>0}$ therefore requires $\mathcal{O}$ to be \textbf{quantum-BV-closed} ($\hat{s}\mathcal{O} = 0$), while every $\hat{s}$-exact operator $\mathcal{O} = \hat{s}\mathcal{X}$ ($\ee^{-S/\hbar}\hat{s}\mathcal{X} = -\hbar\Delta_{\mathrm{BV}}(\ee^{-S/\hbar}\mathcal{X})$) integrates to zero at $\Phi_0 = 0$ (and to a $\QBV$-exact functional on $\ker H$ at general $\Phi_0$), descending to quantum BV cohomology $H^\bullet(\hat{s})$.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.98\textwidth]{fig_bv_contraction.pdf}
-\caption{Homological meaning of BV gauge fixing and path integration: (a) $\QGF$ selects the fluctuating slice $\mathcal{L} = \im\QGF$ so $h = \QGF H^{-1}$ contracts $\im\QBV$ (BRST-exact artefacts and equations of motion) via $\QBV h + h\QBV = \id - \iota_{\mathrm{coh}}\pi_{\mathrm{coh}}$~\eqref{eq:primer-sdr-homotopy}; (b) the Gaussian path integral $\ee^{\hbar\dP{P}}$~\eqref{eq:primer-path-integral-contraction} contracts internal $\mathcal{L}$-fluctuations along $P \leftrightarrow \QBV^{-1}$ onto physical cohomology $H^\bullet(\QBV)$.}
+\includegraphics[width=0.99\textwidth]{fig_bv_contraction.pdf}
+\caption{Explicit homological anatomy of BV gauge fixing, fiber integration, and observable closure~\eqref{eq:primer-sdr-homotopy}--\eqref{eq:primer-bv-observable-closure}: (a) direct-sum decomposition $\sE = \im\QBV \oplus \ker H \oplus \im\QGF$ ($\ker\QBV = \im\QBV \oplus \ker H$), where $\QBV$ and $h = \QGF H^{-1}\Pi_{H>0}$ are mutual inverses between $\mathcal{L}_{>0} = \im\QGF$ and $\im\QBV$ while vanishing on harmonic on-shell modes $\Phi_0 \in \ker H$; (b) Gaussian fiber integration over $\Phi_{\mathrm{fl}} \in \mathcal{L}_{>0}$ contracts internal $\Phi_{\mathrm{fl}}$-legs via $\ee^{\hbar\dP{P}}$ and restricts external legs to $\Phi = \Phi_0 \in \ker H$ ($\Phi_{\mathrm{fl}} = 0$); and (c) deforming $\mathcal{L}_{>0} \mapsto \mathcal{L}'_{>0}$ by $\delta\Psi$ shows via $-\hbar\Delta_{\mathrm{BV}}(\ee^{-S/\hbar}\mathcal{O}) = \ee^{-S/\hbar}\hat{s}\mathcal{O}$ that slice-independent path integrals require $\hat{s}\mathcal{O} = 0$ and annihilate $\hat{s}\mathcal{X}$.}
 \label{fig:bv-contraction}
 \end{figure}
 
-Pairing $\ee^{-t H} : \sE \to \sE$ with $\Omega_{\mathrm{BV}} = \omega_{\mathrm{BV}}^{-1}$ defines the smooth heat kernel $K_t(x,y) := (\ee^{-t H_x}\Omega_{\mathrm{BV}})(x,y)$ and the regulated Schwinger propagator
+On massless flat $\RR^4$, $t \to 0^+$ produces ultraviolet coincidence singularities in $\Delta_{\mathrm{BV}}$ while $H = -\nabla^2$ has continuous spectrum $[0,\infty)$ down to $p^2 = 0$, producing $1/p^2$ infrared singularities in $P(0,\infty)$ at $t \to \infty$; moreover, to renormalize $S$ and compute the off-shell operator $\hat{s}\mathcal{O}(\Phi)$ on general local operators prior to imposing $\hat{s}\mathcal{O} = 0$, we keep arbitrary external fields and antifields $\Phi \in \sE$ unprojected and pair $\ee^{-t H} : \sE \to \sE$ with $\Omega_{\mathrm{BV}} = \omega_{\mathrm{BV}}^{-1}$ to define the smooth heat kernel $K_t(x,y) := (\ee^{-t H_x}\Omega_{\mathrm{BV}})(x,y)$ and the regulated Schwinger propagator
 \begin{equation}\label{eq:primer-P-def}
 P(\eps, L)(x, y) := \int_\eps^L \dd t\,\big(\QGF_x \ee^{-t H_x}\Omega_{\mathrm{BV}}\big)(x, y),
 \end{equation}

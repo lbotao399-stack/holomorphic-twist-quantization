@@ -835,77 +835,127 @@ Export[FileNameJoin[{artDir, "fig_wick_cut.pdf"}], gridWick];
 Export[FileNameJoin[{here, "preview_wick_cut.png"}], gridWick, ImageResolution -> 165, Background -> White];
 
 (* ==========================================================================
-   7b. fig_bv_contraction.pdf: Chain-homotopy SDR & path-integral contraction (a)-(b)
+   7b. fig_bv_contraction.pdf: Explicit 3-panel Hodge-BV decomposition,
+       Gaussian fiber integration at Phi = Phi_0, and s_hat O = 0 slice invariance
    ========================================================================== *)
-bvcRange = {{0.0, 26.0}, {1.9, 17.2}};
-bvcSz = 540;
+bvcRange = {{0.0, 24.0}, {1.3, 17.6}};
+bvcSz = 405;
+shatSym = Overscript[lab["s", 11.8], up["^", 8.6]];
+Phi0Sym = Subscript[up["\[CapitalPhi]", 11.6], up["0", 8.8]];
+PhiflSym = Subscript[up["\[CapitalPhi]", 11.6], rmS["fl"]];
+calLz   = Subscript[up[FromCharacterCode[16^^2112], 12.2], up[">0", 8.8]];
+calLzp  = Subsuperscript[up[FromCharacterCode[16^^2112], 12.2], up[">0", 8.8], up["\[Prime]", 9.6]];
 
 pBVC1 = Graphics[{
-  (* Outer ambient field-antifield space E *)
-  {EdgeForm[{GrayLevel[0.62], AbsoluteThickness[1.1], AbsoluteDashing[{4, 3}]}], GrayLevel[0.985],
-   Rectangle[{0.9, 4.1}, {25.1, 16.3}, RoundingRadius -> 2.2]},
-  Text[calE, {23.8, 15.1}],
-  (* Left lobe: im Q_BV *)
+  (* Ambient graded space E *)
+  {EdgeForm[{GrayLevel[0.62], AbsoluteThickness[1.05], AbsoluteDashing[{4, 3}]}], GrayLevel[0.988],
+   Rectangle[{0.6, 3.55}, {23.4, 16.5}, RoundingRadius -> 1.8]},
+  Text[calE, {22.2, 15.35}],
+  (* Dashed ker Q_BV envelope enclosing im Q_BV (+) ker H *)
+  {EdgeForm[{cohCol, AbsoluteThickness[1.05], AbsoluteDashing[{3.2, 2.4}]}], Opacity[0.0],
+   Rectangle[{1.25, 6.75}, {15.10, 13.85}, RoundingRadius -> 1.35]},
+  Text[Style[Row[{up["ker ", 10.6], Subscript[lab["Q", 10.8], rmS["BV"]]}], FontColor -> cohCol], {4.2, 14.55}],
+  (* Block 1: im Q_BV *)
   {EdgeForm[{cutc, AbsoluteThickness[1.3]}], RGBColor[0.99, 0.92, 0.92],
-   Disk[{5.6, 10.2}, {3.55, 3.35}]},
-  Text[Style[Row[{up["im ", 12.4], Subscript[lab["Q", 12.6], rmS["BV"]]}], FontColor -> cutc], {5.6, 10.9}],
-  Text[Style[up["BRST & EOM", 10.6], FontColor -> cutc], {5.6, 9.1}],
-  (* Right lobe: L = im Q^GF *)
+   Rectangle[{1.65, 7.15}, {7.75, 13.2}, RoundingRadius -> 1.15]},
+  Text[Style[Row[{up["im ", 11.4], Subscript[lab["Q", 11.6], rmS["BV"]]}], FontColor -> cutc], {4.7, 11.45}],
+  Text[Style[up["pure gauge", 9.5], FontColor -> cutc], {4.7, 9.8}],
+  Text[Style[up["& free EOM", 9.5], FontColor -> cutc], {4.7, 8.4}],
+  Text[up[FromCharacterCode[16^^2295], 11.8], {8.55, 10.18}],
+  (* Block 2: ker H ~= H^*(Q_BV) *)
+  {EdgeForm[{cohCol, AbsoluteThickness[1.55]}], RGBColor[0.90, 0.98, 0.94],
+   Rectangle[{9.35, 7.15}, {14.70, 13.2}, RoundingRadius -> 1.15]},
+  Text[Style[Row[{up["ker ", 11.0], lab["H", 11.2]}], FontColor -> cohCol], {12.02, 11.75}],
+  Text[Style[Row[{up["on-shell ", 9.3], Phi0Sym}], FontColor -> cohCol], {12.02, 10.05}],
+  Text[Style[Row[{Subscript[lab["Q", 9.4], rmS["BV"]], up[" = ", 9.2], lab["h", 9.4], up[" = 0", 9.2]}], FontColor -> cohCol], {12.02, 8.4}],
+  Text[up[FromCharacterCode[16^^2295], 11.8], {15.72, 10.18}],
+  (* Block 3: L_{>0} = im Q^GF *)
   {EdgeForm[{ctcol, AbsoluteThickness[1.3]}], effFill,
-   Disk[{20.4, 10.2}, {3.55, 3.35}]},
-  Text[Style[Row[{calL, up[" = im ", 12.2], Superscript[lab["Q", 12.4], rmS["GF"]]}], FontColor -> ctcol], {20.4, 10.9}],
-  Text[Style[up["gauge slice", 10.6], FontColor -> ctcol], {20.4, 9.1}],
-  (* Center harmonic lens: H^*(Q_BV) *)
-  {EdgeForm[{cohCol, AbsoluteThickness[1.65]}], RGBColor[0.90, 0.98, 0.94],
-   Disk[{13.0, 10.2}, {2.15, 3.50}]},
-  Text[Style[Row[{Superscript[lab["H", 12.6], up["\[Bullet]", 10.0]], up["(", 12.2], Subscript[lab["Q", 12.4], rmS["BV"]], up[")", 12.2]}], FontColor -> cohCol], {13.0, 10.9}],
-  Text[Style[up["on-shell", 10.6], FontColor -> cohCol], {13.0, 9.1}],
-  (* Curved arrows Q_BV (top: L -> im Q_BV) and h = Q^GF H^-1 (bottom: im Q_BV -> L) *)
+   Rectangle[{16.35, 7.15}, {22.65, 13.2}, RoundingRadius -> 1.15]},
+  Text[Style[Row[{calLz, up[" = im ", 10.6], Superscript[lab["Q", 10.8], rmS["GF"]]}], FontColor -> ctcol], {19.5, 11.45}],
+  Text[Style[up["gauge slice", 9.5], FontColor -> ctcol], {19.5, 9.8}],
+  Text[Style[Row[{up["fluct. ", 9.3], PhiflSym}], FontColor -> ctcol], {19.5, 8.4}],
+  (* Mutual-inverse arrows Q_BV (top: im Q^GF -> im Q_BV) and h (bottom: im Q_BV -> im Q^GF) *)
   {cutc, AbsoluteThickness[1.45], Arrowheads[0.032],
-   Arrow[BezierCurve[{{17.9, 13.0}, {13.0, 14.9}, {8.1, 13.0}}]]},
-  Text[Style[Subscript[lab["Q", 12.4], rmS["BV"]], FontColor -> cutc], {13.0, 15.15}],
+   Arrow[BezierCurve[{{19.2, 13.35}, {12.1, 15.65}, {5.1, 13.35}}]]},
+  Text[Style[Row[{Subscript[lab["Q", 11.2], rmS["BV"]], up["  (" <> FromCharacterCode[16^^2245] <> ")", 10.0]}], FontColor -> cutc], {12.2, 15.68}],
   {ctcol, AbsoluteThickness[1.45], Arrowheads[0.032],
-   Arrow[BezierCurve[{{8.1, 7.4}, {13.0, 5.5}, {17.9, 7.4}}]]},
-  Text[Style[Row[{lab["h", 12.4], up[" = ", 12.0], Superscript[lab["Q", 12.4], rmS["GF"]], Superscript[lab["H", 12.4], up["\[Minus]1", 9.6]]}], FontColor -> ctcol], {13.0, 5.2}],
-  (* Projection arrows pi_coh onto center *)
-  {cohCol, AbsoluteThickness[1.35], Arrowheads[0.026],
-   Arrow[{{9.35, 10.2}, {10.72, 10.2}}], Arrow[{{16.65, 10.2}, {15.28, 10.2}}]},
-  Text[up[Style["(a)", Bold, FontSize -> 14.4]], {0.6, 16.7}],
-  Text[Row[{Subscript[lab["Q", 12.0], rmS["BV"]], lab["h", 12.0], up[" + ", 12.0], lab["h", 12.0], Subscript[lab["Q", 12.0], rmS["BV"]], up[" = id \[Minus] ", 12.0], Subscript[lab["\[Iota]", 12.0], rmS["coh"]], Subscript[lab["\[Pi]", 12.0], rmS["coh"]]}], {13.0, 2.75}]
+   Arrow[BezierCurve[{{5.1, 7.0}, {12.1, 4.95}, {19.2, 7.0}}]]},
+  Text[Style[Row[{lab["h", 11.0], up[" = ", 10.4], Superscript[lab["Q", 10.8], rmS["GF"]], Superscript[lab["H", 10.8], up["\[Minus]1", 8.4]], Subscript[up["\[CapitalPi]", 10.6], up["H>0", 8.2]], up["  (" <> FromCharacterCode[16^^2245] <> ")", 9.8]}], FontColor -> ctcol], {12.1, 4.35}],
+  Text[up[Style["(a)", Bold, FontSize -> 13.8]], {0.55, 17.0}],
+  Text[Row[{Subscript[lab["Q", 11.0], rmS["BV"]], lab["h", 11.0], up[" + ", 10.8], lab["h", 11.0], Subscript[lab["Q", 11.0], rmS["BV"]], up[" = id \[Minus] ", 10.8], Subscript[up["\[CapitalPi]", 11.0], up["H=0", 8.6]]}], {12.0, 2.25}]
 }, PlotRange -> bvcRange, ImageSize -> bvcSz];
 
 pBVC2 = Graphics[{
-  (* Left: gauge slice L with off-shell vertices contracted by P <-> Q_BV^-1 *)
+  (* Fluctuating fiber box L_{>0}: all Phi_fl legs contracted internally by P *)
   {EdgeForm[{ctcol, AbsoluteThickness[1.3]}], effFill,
-   Rectangle[{1.5, 5.5}, {11.8, 14.9}, RoundingRadius -> 1.8]},
-  Text[Style[calL, FontColor -> ctcol], {2.7, 13.7}],
-  wavyArc[{6.8, 10.2}, 2.7, 2.2, 0, Pi, 5, 0.30],
-  fermArc[{6.8, 10.2}, 2.7, 2.2, Pi, 2 Pi],
-  fermSeg[{2.3, 10.2}, {4.1, 10.2}, False],
-  wavySeg[{9.5, 10.2}, {11.3, 12.2}, 2, 0.28],
-  {ctcol, AbsoluteDashing[{4.0, 2.6}], AbsoluteThickness[1.25], Line[{{9.5, 10.2}, {11.3, 8.2}}]},
-  opVertex[{4.1, 10.2}, 0.56, opcol], {Black, Disk[{9.5, 10.2}, 0.32]},
-  Text[calO, {4.1, 8.4}],
-  Text[Style[Row[{lab["P", 11.8], up[" " <> FromCharacterCode[16^^2194] <> " ", 11.2], Superscript[Subscript[lab["Q", 11.8], rmS["BV"]], up["\[Minus]1", 9.2]]}], FontColor -> ctcol], {6.8, 13.5}],
-  (* Contraction arrow e^{hbar partial_P} *)
-  {cohCol, AbsoluteThickness[2.0], Arrowheads[0.038], Arrow[{{12.4, 10.2}, {16.2, 10.2}}]},
-  Text[Style[Row[{Subscript[lab["\[Pi]", 12.0], rmS["coh"]], Superscript[up["e", 12.2], Row[{lab["\[HBar]", 10.2], Subscript[up["\[PartialD]", 10.2], lab["P", 9.0]]}]]}], FontColor -> cohCol], {14.3, 11.9}],
-  (* Right: Physical cohomology observable in H^*(Q_BV) *)
-  {EdgeForm[{cohCol, AbsoluteThickness[1.6]}], RGBColor[0.90, 0.98, 0.94],
-   Rectangle[{16.8, 5.9}, {24.8, 14.5}, RoundingRadius -> 1.8]},
-  Text[Style[Row[{Superscript[lab["H", 12.6], up["\[Bullet]", 9.8]], up["(", 12.2], Subscript[lab["Q", 12.4], rmS["BV"]], up[")", 12.2]}], FontColor -> cohCol], {20.8, 13.3}],
-  fermSeg[{17.7, 11.4}, {20.6, 9.6}, False],
-  fermSeg[{17.7, 7.8}, {20.6, 9.6}, False],
-  wavySeg[{20.6, 9.6}, {23.9, 9.6}, 3, 0.32],
-  {EdgeForm[{cohCol, AbsoluteThickness[1.5]}], White, Disk[{20.6, 9.6}, 0.72]},
-  Text[Style[up["[", 11.6], FontColor -> cohCol], {20.1, 9.6}],
-  Text[Style[calO, FontColor -> cohCol], {20.6, 9.6}],
-  Text[Style[up["]", 11.6], FontColor -> cohCol], {21.1, 9.6}],
-  Text[up[Style["(b)", Bold, FontSize -> 14.4]], {0.6, 16.7}],
-  Text[Row[{up["\[Integral]", 13.0], Subscript["", up[FromCharacterCode[16^^2112], 9.8]], Superscript[up["e", 12.0], up["\[Minus]S/\[HBar]", 9.6]], up[" ", 12.0], calO, up["  " <> FromCharacterCode[16^^2192] <> "  ", 12.0], Superscript[lab["H", 12.0], up["\[Bullet]", 9.6]], up["(", 12.0], Subscript[lab["Q", 12.0], rmS["BV"]], up[")", 12.0]}], {13.0, 2.75}]
+   Rectangle[{0.9, 5.1}, {12.7, 15.6}, RoundingRadius -> 1.6]},
+  Text[Style[Row[{PhiflSym, up[" " <> FromCharacterCode[16^^2208] <> " ", 10.4], calLz}], FontColor -> ctcol], {4.4, 14.55}],
+  (* External background Phi_0 legs (emerald) passing out of L_{>0} unintegrated *)
+  {cohCol, AbsoluteThickness[1.6],
+   Line[{{0.25, 12.15}, {4.0, 10.4}}], Line[{{0.25, 8.65}, {4.0, 10.4}}],
+   Line[{{9.4, 10.4}, {13.35, 10.4}}]},
+  Text[Style[Phi0Sym, FontColor -> cohCol], {1.65, 12.65}],
+  Text[Style[Phi0Sym, FontColor -> cohCol], {1.65, 8.05}],
+  (* Clean 2-propagator P loop between O and -S_int/hbar *)
+  wavyArc[{6.7, 10.4}, 2.7, 2.05, 0, Pi, 5, 0.28],
+  fermArc[{6.7, 10.4}, 2.7, 2.05, Pi, 2 Pi],
+  opVertex[{4.0, 10.4}, 0.54, opcol],
+  {Black, Disk[{9.4, 10.4}, 0.30]},
+  Text[Row[{calOs, up[" (", 9.4], shatSym, calOs, up["=0)", 9.4]}], {4.1, 7.15}],
+  Text[Row[{up["\[Minus]", 9.8], Subscript[lab["S", 10.0], rmS["int"]], up["/", 9.6], lab["\[HBar]", 9.8]}], {10.25, 7.95}],
+  Text[Style[lab["P", 11.4], FontColor -> ctcol], {6.7, 13.35}],
+  Text[Style[lab["P", 11.4], FontColor -> ctcol], {6.7, 7.45}],
+  (* Wick + Phi_fl = 0 arrow *)
+  {cohCol, AbsoluteThickness[1.9], Arrowheads[0.036], Arrow[{{13.65, 10.4}, {16.75, 10.4}}]},
+  Text[Style[Superscript[up["e", 11.4], Row[{lab["\[HBar]", 9.4], Subscript[up["\[PartialD]", 9.4], lab["P", 8.6]]}]], FontColor -> cohCol], {15.2, 11.95}],
+  Text[Style[Row[{PhiflSym, up[" = 0", 9.4]}], FontColor -> cohCol], {15.2, 8.95}],
+  (* Right box: induced functional on ker H *)
+  {EdgeForm[{cohCol, AbsoluteThickness[1.55]}], RGBColor[0.90, 0.98, 0.94],
+   Rectangle[{17.15, 5.8}, {23.45, 15.0}, RoundingRadius -> 1.5]},
+  Text[Style[Row[{Phi0Sym, up[" " <> FromCharacterCode[16^^2208] <> " ker ", 10.2], lab["H", 10.6]}], FontColor -> cohCol], {20.3, 13.85}],
+  {cohCol, AbsoluteThickness[1.6],
+   Line[{{17.9, 11.9}, {20.3, 10.1}}], Line[{{17.9, 8.3}, {20.3, 10.1}}], Line[{{20.3, 10.1}, {22.75, 10.1}}]},
+  {EdgeForm[{cohCol, AbsoluteThickness[1.45]}], White, Disk[{20.3, 10.1}, 0.72]},
+  Text[Style[Subscript[calOs, rmS["eff"]], FontColor -> cohCol], {20.3, 10.1}],
+  Text[Style[Phi0Sym, FontColor -> cohCol], {22.15, 11.15}],
+  Text[up[Style["(b)", Bold, FontSize -> 13.8]], {0.55, 17.0}],
+  Text[Row[{up["[", 11.0], Superscript[up["e", 10.8], Row[{lab["\[HBar]", 8.8], Subscript[up["\[PartialD]", 8.8], lab["P", 8.0]]}]], up["(", 10.6], Superscript[up["e", 10.6], Row[{up["\[Minus]", 8.4], Subscript[lab["S", 8.6], Style["int", FontFamily -> font, FontSlant -> Plain, FontSize -> 7.0]], up["/\[HBar]", 8.4]}]], calOs, up[")]", 10.6], Subscript["", Row[{up["\[CapitalPhi]=", 8.6], Phi0Sym}]]}], {12.0, 2.25}]
 }, PlotRange -> bvcRange, ImageSize -> bvcSz];
 
-rowBVC = GraphicsGrid[{{pBVC1, pBVC2}}, Spacings -> {0, 0}, ImageSize -> 1120];
+pBVC3 = Graphics[{
+  (* Ambient fluctuating space E_{>0} *)
+  {EdgeForm[{GrayLevel[0.62], AbsoluteThickness[1.05], AbsoluteDashing[{4, 3}]}], GrayLevel[0.988],
+   Rectangle[{0.8, 4.8}, {23.2, 16.0}, RoundingRadius -> 1.7]},
+  Text[Subscript[calE, up[">0", 9.0]], {21.7, 14.9}],
+  (* Shaded homologous cobordism region between L_{>0} and L'_{>0} *)
+  {RGBColor[0.91, 0.93, 0.99],
+   Polygon[Join[
+     Table[{1 - t, t} . {{2.2, 10.4}, {21.8, 10.4}} + {0, -3.55 Sin[Pi t]}, {t, 0, 1, 0.04}],
+     Reverse[Table[{1 - t, t} . {{2.2, 10.4}, {21.8, 10.4}} + {0, 3.55 Sin[Pi t]}, {t, 0, 1, 0.04}]]
+   ]]},
+  (* Lower slice L_{>0} *)
+  {ctcol, AbsoluteThickness[1.65],
+   Line[Table[{1 - t, t} . {{2.2, 10.4}, {21.8, 10.4}} + {0, -3.55 Sin[Pi t]}, {t, 0, 1, 0.02}]]},
+  (* Upper deformed slice L'_{>0} *)
+  {RGBColor[0.44, 0.16, 0.62], AbsoluteThickness[1.65], AbsoluteDashing[{5.0, 2.6}],
+   Line[Table[{1 - t, t} . {{2.2, 10.4}, {21.8, 10.4}} + {0, 3.55 Sin[Pi t]}, {t, 0, 1, 0.02}]]},
+  {Black, Disk[{2.2, 10.4}, 0.24], Disk[{21.8, 10.4}, 0.24]},
+  (* Deformation arrows delta Psi *)
+  {RGBColor[0.44, 0.16, 0.62], AbsoluteThickness[1.15], Arrowheads[0.026],
+   Arrow[{{6.6, 8.2}, {6.6, 12.5}}], Arrow[{{17.4, 8.2}, {17.4, 12.5}}]},
+  Text[Style[Row[{lab["\[Delta]", 10.4], up["\[CapitalPsi]", 10.4]}], FontColor -> RGBColor[0.44, 0.16, 0.62]], {5.25, 10.4}],
+  (* Labels on the two slices and Stokes identity in middle *)
+  Text[Style[Row[{calLzp, up["  (\[CapitalPsi] + \[Delta]\[CapitalPsi])", 9.8]}], FontColor -> RGBColor[0.44, 0.16, 0.62]], {12.0, 14.85}],
+  Text[Style[Row[{calLz, up["  (\[CapitalPsi])", 9.8]}], FontColor -> ctcol], {12.0, 5.85}],
+  {EdgeForm[{GrayLevel[0.72], AbsoluteThickness[0.8]}], White,
+   Rectangle[{7.55, 9.15}, {16.45, 11.65}, RoundingRadius -> 0.7]},
+  Text[Style[Row[{up["\[Minus]", 10.0], lab["\[HBar]", 10.0], Subscript[up["\[CapitalDelta]", 10.2], rmS["BV"]], up["(", 9.8], Superscript[up["e", 10.0], up["\[Minus]S/\[HBar]", 8.2]], calOs, up[") = ", 9.8], Superscript[up["e", 10.0], up["\[Minus]S/\[HBar]", 8.2]], shatSym, calOs}], FontColor -> cutc], {12.0, 10.4}],
+  Text[up[Style["(c)", Bold, FontSize -> 13.8]], {0.55, 17.0}],
+  Text[Row[{shatSym, calOs, up[" = 0 " <> FromCharacterCode[16^^21D2] <> " ", 10.6], Subscript[lab["\[Delta]", 10.6], up["\[CapitalPsi]", 8.6]], up["\[Integral] = 0;   ", 10.6], shatSym, lab["X", 10.6], up[" " <> FromCharacterCode[16^^21A6] <> " 0", 10.6]}], {12.0, 2.25}]
+}, PlotRange -> bvcRange, ImageSize -> bvcSz];
+
+rowBVC = GraphicsGrid[{{pBVC1, pBVC2, pBVC3}}, Spacings -> {0, 0}, ImageSize -> 1240];
 Export[FileNameJoin[{artDir, "fig_bv_contraction.pdf"}], rowBVC];
 Export[FileNameJoin[{here, "preview_bv_contraction.png"}], rowBVC, ImageResolution -> 165, Background -> White];
 
