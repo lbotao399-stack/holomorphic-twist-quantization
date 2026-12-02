@@ -46,3 +46,5 @@ These follow from \(s^{HK}T=T s^{DR}\), not from comparing raw diagrams. If reno
 [Non-adjacent curvature-antifield cut and complete two-vector cycle census](nonlinear-scalar-two-vector-nonadjacent-cut.md): the curvature cut sum includes a bulk-to-bulk cut on the same source cycle. The canonical unsplit standard-gauge incidence replay identifies seven primitive families, with four auxiliary rows left to integrate.
 
 [Complete two-vector auxiliary cuts](nonlinear-scalar-two-vector-auxiliary-cuts.md): all four auxiliary/BRST paths are now integrated, completing the seven primitive cut families in the chosen gauge. The cut sums are 3 log(32/27) at finite scale and 3 log(3/4) for the direct UV convention, in the specified stripped units. These are not the restored physical charge.
+
+[Two-vector raw sewing in Costello and ordinary BMHV matching](nonlinear-scalar-two-vector-raw-sewing.md): all four bulk contact families and the two incoming variations account for the cut-prescription difference. Independently evaluating the direct BMHV bulk evanescent insertions and restoring the full Ward differential remain separate.
