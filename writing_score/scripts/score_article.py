@@ -409,8 +409,10 @@ def check_gate_a(records: list[LineRec], signature: str, vault_dir: pathlib.Path
             violations.append(GateViolation("Gate A", loc, "Forbidden gauge-shifted '\\QBV(\\sigma)'; Q_BV := \\{S_free, -\\} is intrinsic and gauge-fixing independent."))
         if re.search(r"\\Sigma\s*(?:\^|_)\s*\{?(?:\\mu\\nu|MN|\\rho\\tau|\\rho\\sigma)\b", c):
             violations.append(GateViolation("Gate A", loc, "Forbidden '\\Sigma^{\\mu\\nu}' spin generator; always use S^{\\mu\\nu} := -(i/4)[\\gamma^\\mu, \\gamma^\\nu]_- (C108)."))
-        if re.search(r"\\delta_\{\\mathrm\{gauge\}\}\\phi\^I\s*=\s*-\s*\\(?:ii|mathrm\{i\})\s*g|s_\{\\mathrm\{BRST\}\}V_\\mu(?:\{\}\^A|\^A)\s*=\s*\+?\(\\nabla_\\mu\\ghc\)", c):
-            violations.append(GateViolation("Gate A", loc, "Old gauge/BRST transformation sign; use s_{\\mathrm{BRST}}V_\\mu{}^A = -(\\nabla_\\mu\\ghc)^A and \\delta_{\\mathrm{gauge}}\\phi^I = +\\ii g\\ghc^A(t_A)^I{}_J\\phi^J globally (C111)."))
+        if re.search(r"\\(?:bar\{)?\\?sigma\}?\s*(?:\^|_)\s*\{(?:\\mu\\nu|\\rho\\tau|\\rho\\sigma|MN|mn)\}", c):
+            violations.append(GateViolation("Gate A", loc, "Forbidden two-index '\\sigma^{\\mu\\nu}' / '\\bar{\\sigma}^{\\mu\\nu}'; retain solely S^{\\mu\\nu} and its chiral/antichiral blocks (S_L^{\\mu\\nu})_a{}^b, (S_R^{\\mu\\nu})^{\\dot{a}}{}_{\\dot{b}} (C135)."))
+        if re.search(r"\\delta_\{\\mathrm\{gauge\}\}\\phi\^I\s*=\s*\+\s*\\(?:ii|mathrm\{i\})\s*g|\\partial_\\mu\s*\\phi\^I\s*\+\s*\\(?:ii|mathrm\{i\})\s*g\s*V_\\mu|s_\{\\mathrm\{BRST\}\}V_\\mu(?:\{\}\^A|\^A)\s*=\s*\+?\(\\nabla_\\mu\\ghc\)", c):
+            violations.append(GateViolation("Gate A", loc, "Mismatched gauge/covariant-derivative sign; pair \\nabla_\\mu = \\partial_\\mu - \\ii g V_\\mu uniformly with s_{\\mathrm{BRST}}V_\\mu{}^A = -(\\nabla_\\mu\\ghc)^A = -\\partial_\\mu\\ghc^A - g C^A{}_{BC}V_\\mu{}^B\\ghc^C and \\delta_{\\mathrm{gauge}}\\phi^I = -\\ii g\\ghc^A(t_A)^I{}_J\\phi^J (C135)."))
 
     if vault_dir is not None and vault_dir.exists():
         twist_note = vault_dir / "notes" / "22-4d-holomorphic-twist.md"
@@ -422,13 +424,17 @@ def check_gate_a(records: list[LineRec], signature: str, vault_dir: pathlib.Path
                 violations.append(GateViolation("Gate A (Z Sync)", twist_note.name, "Propagator '<V_mu V_nu>_t' not fed back into 22-4d-holomorphic-twist.md."))
             if r"S(\varphi; \xi_0)" not in vtxt or r"S_E" in vtxt:
                 violations.append(GateViolation("Gate A (Z Sync)", twist_note.name, "Default '_E'-free action 'S(\\varphi; \\xi_0)' not synced into 22-4d-holomorphic-twist.md."))
-            if r"s_{\mathrm{BRST}}V_\mu{}^A = -(\nabla_\mu\ghc)^A" not in vtxt:
-                violations.append(GateViolation("Gate A (Z Sync)", twist_note.name, "Minus-sign BRST variation 's_BRST V_mu^A = -(nabla_mu c)^A' not synced into 22-4d-holomorphic-twist.md (C111)."))
+            if r"s_{\mathrm{BRST}}V_\mu{}^A = -(\nabla_\mu\ghc)^A" not in vtxt or (r"\delta_{\mathrm{gauge}}\phi^I = -\mathrm{i}g" not in vtxt and r"\delta_{\mathrm{gauge}}\phi^I = -\ii g" not in vtxt):
+                violations.append(GateViolation("Gate A (Z Sync)", twist_note.name, "Standard gauge pairing 's_BRST V_mu^A = -(nabla_mu c)^A, delta_gauge phi^I = -i g c^A (t_A)^I_J phi^J' not synced into 22-4d-holomorphic-twist.md (C135)."))
+            if r"\sigma^{\mu\nu}" in vtxt or r"\bar{\sigma}^{\mu\nu}" in vtxt:
+                violations.append(GateViolation("Gate A (Z Sync)", twist_note.name, "Stale '\\sigma^{\\mu\\nu}' in 22-4d-holomorphic-twist.md; use S_L^{\\mu\\nu}, S_R^{\\mu\\nu} (C135)."))
         spin_note = vault_dir / "notes" / "20-spinors-twists.md"
         if spin_note.exists():
             stxt = spin_note.read_text(encoding="utf-8")
             if "Weinberg–Srednicki" in stxt or "Weinberg--Srednicki" in stxt:
                 violations.append(GateViolation("Gate A (Z Sync)", spin_note.name, "Stale 'Weinberg-Srednicki' label in 20-spinors-twists.md (C107)."))
+            if r"\sigma^{\mu\nu}" in stxt or r"\bar{\sigma}^{\mu\nu}" in stxt:
+                violations.append(GateViolation("Gate A (Z Sync)", spin_note.name, "Stale '\\sigma^{\\mu\\nu}' in 20-spinors-twists.md; use S_L^{\\mu\\nu}, S_R^{\\mu\\nu} (C135)."))
     return violations
 
 
