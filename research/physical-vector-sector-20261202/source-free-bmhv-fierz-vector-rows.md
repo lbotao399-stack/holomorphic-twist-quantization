@@ -84,3 +84,5 @@ The three diagrams above give \(+\hbar\, 2g^2 C_A/[3(4\pi)^2]\) times \(i\bar\xi
 The [replay](replay-source-free-fierz.js) checks the rank-one bubble, triangle and box tensors, Majorana sign and SU(2) color contractions. The \(\xi\Lambda^3\), antifield and mixed-rigid-ghost channels remain separate. No composite \(Q_1\) follows without matching the normalized Ward complex and source representatives.
 
 [Independent resolution via the graded Ward identity and the transverse propagator](source-free-bmhv-ward-sign-audit.md): the ordered odd external pair accounts for the sign between the tabulated Ward coefficient and the positive 1PI insertion.
+
+[The separate three-gaugino triangle](source-free-bmhv-three-gaugino-fierz.md) has now been checked: the physical local projection vanishes after exterior permutations.

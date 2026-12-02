@@ -56,3 +56,5 @@ These follow from \(s^{HK}T=T s^{DR}\), not from comparing raw diagrams. If reno
 [Source-free BMHV Fierz bubble, triangle, and box](source-free-bmhv-fierz-vector-rows.md): derives the transverse and both nonlinear vector tensors directly. The coefficient in the positive-insertion convention has the opposite sign to the printed frontal formula; the sign audit is explicit and the manuscript is unchanged.
 
 [Source-free BMHV Ward sign resolution](source-free-bmhv-ward-sign-audit.md): the ordered (V\Lambda) pair is odd. The manuscript’s negative unamputated loop coefficient remains correct; a direct transverse propagator test fixes the opposite sign of the pure gauge-kinetic restoring term in the stated convention.
+
+[Source-free BMHV three-gaugino triangle](source-free-bmhv-three-gaugino-fierz.md): the ordered Majorana kernel has antisymmetric adjoint color; the fully labeled local physical spin projection vanishes. This exhausts the field-only primitive one-rigid-ghost Fierz channels in pure SYM, not the full Ward algebra.
