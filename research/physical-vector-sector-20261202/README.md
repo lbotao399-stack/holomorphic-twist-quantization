@@ -32,3 +32,5 @@ These follow from \(s^{HK}T=T s^{DR}\), not from comparing raw diagrams. If reno
 [Original Majorana Ward-source triangle and cut](majorana-ward-source.md): explicit two-vector momentum polynomial in both regulators for the original gaugino field-rescaling insertion. This is a \(\xi^0\) total-BV source component and does not calculate the physical supersymmetry charge.
 
 [Complete pure-SYM 1PI Cartan quartic](cartan-quartic.md): all vector, FP and Majorana graphs on the constant-Cartan UV slice are included. The heat-minus-BMHV finite contact is nonzero although the combined Cartan log residue vanishes. This supplies one local vector-antifield action coefficient, not the complete physical charge.
+
+[Physical SUSY-ghost BMHV source bubble](xi-one-evanescent.md) and [physical SUSY-ghost heat-kernel cut](xi-one-heat-cut.md): explicit unprojected terms linear in the rigid supercharge ghost, in two different off-shell source tests. The BMHV direct cubic-source part of the specified scalar-source vector–gaugino row is evaluated at order \(g^2\); the quadratic source, bulk insertion and finite Ward matching are still separate.
