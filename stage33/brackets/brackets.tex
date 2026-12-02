@@ -1,0 +1,556 @@
+\section{Higher brackets of the physical theory and their quadratic identities}\label{sec:br}
+
+A composite operator in an interacting theory obeys its Ward identity up to local terms produced where loops close near it, and Chapter~\ref{sec:workflow} turned these local terms into the loop corrections $s_n$ of the quantum differential. Products of operators bring a second question. Two operators $A$ and $B$ at separated points obey the Ward identity separately, but when they meet, $s_n(AB)$ differs from $s_n(A)B \pm As_n(B)$ by graphs whose loops run through both factors; the Konishi anomaly is the simplest instance. The natural bookkeeping couples every operator to its own source. The renormalized master equation of the action with several sources then fails by a single local functional of all sources, and its Taylor coefficients are the \emph{higher brackets} of the physical theory. This chapter constructs them from the graphs of the physical theory, writes $s_n$ through them, derives their quadratic identities from the nilpotence of the BV operator, and identifies where renormalization enters.
+
+The holomorphic twist has the same structure with fewer graphs~\cite{LLC,GKW,BGKWY,Wang}: there the brackets are integrals over the boundary of Schwinger space, and their quadratic identities are boundary relations of these integrals. In the physical theory the same strata carry ultraviolet subdivergences, so we derive the identities from a generating identity instead, and the strata reappear as the subtraction terms of the recursion of Theorem~\ref{thm:wf-recursion}. Figure~\ref{fig:br-overview} shows the objects of the chapter in one picture.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}, ln/.style={line width=0.6pt, black!80},
+  blob/.style={ellipse, draw=BrickRed!80!black, fill=BrickRed!6, minimum width=1.15cm, minimum height=0.7cm, inner sep=0pt}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.7,1.45) {(a)};
+    \node[fins] (X1) at (-0.3,0.9) {}; \node[fins] (X2) at (-0.3,-0.9) {}; \node[fins] (X3) at (1.9,0) {};
+    \node[fvtx] (v) at (0.8,0) {};
+    \draw[fcut] (X1) -- (v); \draw[ln] (X2) -- (v); \draw[ln] (v) -- (X3); \draw[ln] (X1) to[bend left=25] (X3);
+    \draw[ln] (X2) -- (-0.9,-1.25); \draw[ln] (X3) -- (2.5,0.35);
+    \node[lbl] at (-0.65,0.9) {$X_1$}; \node[lbl] at (-0.65,-0.9) {$X_2$}; \node[lbl] at (2.15,-0.3) {$X_3$};
+    \node[lbl] at (0.8,-1.45) {$\{S_{\mathrm{cl}},X_1,X_2,X_3\}^{(1)}$};
+  \end{scope}
+  \begin{scope}[shift={(5.3,0)}]
+    \node[tag] at (-1.0,1.45) {(b)};
+    \node[blob] (in) at (0,0) {\scriptsize $\{X_I\}$};
+    \node[fins] (Y1) at (1.8,0.85) {}; \node[fins] (Y2) at (1.8,-0.85) {};
+    \draw[ln] (in) -- (Y1); \draw[ln] (in) -- (Y2); \draw[ln] (Y1) -- (Y2);
+    \draw[ln] (Y1) -- (2.4,1.15); \draw[ln] (in) -- (-0.95,0.5);
+    \node[lbl] at (2.25,-0.85) {$X_j$};
+    \node[lbl] at (0.7,-1.45) {$\{\{X_I\},X_{I^c}\}$};
+  \end{scope}
+  \begin{scope}[shift={(10.0,0)}]
+    \node[tag] at (-1.1,1.45) {(c)};
+    \node[fins] (A) at (-0.5,0) {}; \node[fins] (B) at (1.3,0) {}; \node[fvtx] (w) at (0.4,1.0) {};
+    \draw[ln] (w) -- (A); \draw[fcut] (w) -- (B);
+    \draw[line width=0.7pt, densely dashed, draw=RoyalBlue!85!black] (A) -- node[below=1pt, lbl] {$\gamma$} (B);
+    \draw[ln] (w) -- (0.4,1.6);
+    \node[lbl] at (-0.85,0) {$A$}; \node[lbl] at (1.65,0) {$B$};
+    \node[lbl] at (0.4,-0.75) {$\{S_{\mathrm{cl}},A,B\}^{(1),\gamma}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The objects of this chapter ($\otimes$: operator entries; dots: interaction vertices; crimson double rail: the cut $K_\eps$; black lines: propagators $P(\eps,L)$). (a) A graph of a bracket~\eqref{eq:br-def}: entries $X_1, X_2, X_3$ and one interaction vertex, one loop, one cut line. (b) A boundary stratum of the quadratic identity~\eqref{eq:br-linf}: an inner bracket of the entries $X_I$ has collapsed to a local vertex inside an outer bracket. (c) A marked bracket~\eqref{eq:br-marked}: the blue dashed line $\gamma$ is the auxiliary pairing that turns the product $AB$ into a bracket.}
+\label{fig:br-overview}
+\end{figure}
+
+Throughout, the notation is that of Chapters~\ref{sec:costello} and~\ref{sec:workflow}: the free BV differential $Q$, the heat kernel $K_t$, the propagator $P(\eps,L) = \int_\eps^L\dd t\,Q^{\mathrm{GF}}K_t$, the BV Laplacian $\Delta_\tau$ and antibracket $\{-,-\}_\tau$ at proper time $\tau$, the master-equation defect $D_\tau(F) = QF + \frac{1}{2}\{F,F\}_\tau - \hbar\Delta_\tau F$, the Wick map $\mathcal{W}$ of~\eqref{eq:primer-wick-exp}, and the renormalized effective interaction $S_{\mathrm{int}}[L;\mathcal{V}]$ of a local series $\mathcal{V}$, eq.~\eqref{eq:costello-SLV}. The interaction is
+\begin{equation}\label{eq:br-interaction}
+S_{\mathrm{int}} = S_{\mathrm{cl}} + \sum_{\substack{j\ge1\\\mathrm{loop\ orders}}}\hbar^j\,\delta S_j,
+\end{equation}
+with the finite counterterms $\hbar^j\delta S_j$ chosen so that the quantum master equation holds (Step~0 of Chapter~\ref{sec:workflow}); the singular counterterms of Input~\ref{inp:costello}(1) sit inside $S_{\mathrm{int}}[L;\mathcal{V}]$. Finite operator counterterms are written $\mathcal{O}\mapsto\mathcal{O}_n$ as in~\eqref{eq:working-freedom}. For a series $F$ in $\hbar$ and in nilpotent parameters, $[F]_{\hbar^n}$ and $[F]_{t_I}$ denote coefficients.
+
+\subsection{Several sources and the master identity}\label{subsec:br-master}
+
+Couple $k$ local operators $\mathcal{O}_1, \dots, \mathcal{O}_k$ to sources. A source $t_i$ is a constant with the parity of $\mathcal{O}_i$ and ghost number $-\mathrm{gh}(\mathcal{O}_i)$, so that $t_i\mathcal{O}_i$ is even of ghost number zero, and each source enters at most once:
+\begin{equation}\label{eq:br-base}
+\mathbb{A}_k := \C[t_1, \dots, t_k]/(t_1^2, \dots, t_k^2),\qquad t_I := t_{i_1}t_{i_2}\cdots t_{i_r}\quad\text{for } I = \{i_1 < \dots < i_r\}\subseteq\{1,\dots,k\}.
+\end{equation}
+This is a pro-nilpotent base with zero differential in the sense of the Background Card of Subsection~\ref{subsec:costello-input}; for $k = 1$ it is the base $\C[J]/(J^2)$ of Chapter~\ref{sec:costello}. An operator localized at a point arises from a smeared source $t_if_i(x)$ with $f_i\in C^\infty_c(\RR^4)$ concentrating at the point, an integrated operator from $f_i = 1$ on a large region; we write $\mathcal{O}_i$ for the smeared operator $\int\dd^4x\,f_i\mathcal{O}_i$.
+
+Products of sources $t_it_j$ survive in $\mathbb{A}_k$, so the singular counterterms of Input~\ref{inp:costello}(1) for the local series $\mathcal{V} = S_{\mathrm{int}} + \sum_{\substack{i\in\{1,\dots,k\}\\\mathrm{sources}}}t_i\mathcal{O}_i$ over $\mathbb{A}_k$ contain terms with several sources. Writing the counterterm series as $\mathcal{V}^{\mathrm{CT}}(\eps) = -S^{\mathrm{CT}}_{\mathrm{int}}(\eps) - \sum_{\substack{I\neq\emptyset\\\mathrm{source\ sets}}}t_I\,\mathcal{O}^{\mathrm{CT}}_I(\eps)$, the bare interaction with $k$ sources is
+\begin{equation}\label{eq:br-bare}
+V_t := S^B_{\mathrm{int},\eps} + \sum_{\substack{I\neq\emptyset\\\mathrm{source\ sets}}}t_I\,\mathcal{O}^B_{I,\eps},\qquad
+\mathcal{O}^B_{\{i\},\eps} = \mathcal{O}^B_{i,\eps}\ \text{as in~\eqref{eq:costello-source-eps}},\qquad
+\mathcal{O}^B_{I,\eps} = \mathcal{O}^{\mathrm{CT}}_I(\eps)\ \ (|I|\ge2).
+\end{equation}
+For $|I|\ge 2$, $\mathcal{O}^{\mathrm{CT}}_I(\eps)$ is the \emph{contact counterterm} of the operators $\mathcal{O}_i$, $i\in I$. It removes the divergences of subgraphs that contain all of these operators and shrink to a point, and it is a local functional of the smearing functions: an integral of products $f_{i_1}\cdots f_{i_r}$ and their derivatives. It vanishes when the supports of the $f_i$, $i\in I$, have no common point. Separated operators therefore need no contact counterterm, while operators brought to one point need it at every loop order where the collision diverges. The regularized family over $\mathbb{A}_k$ is
+\begin{equation}\label{eq:br-family}
+S_\eps[L;t] := \mathcal{W}\big(P(\eps,L), V_t\big) = S_{\mathrm{int},\eps}[L] + \sum_{\substack{I\neq\emptyset\\\mathrm{source\ sets}}}t_I\,\mathcal{O}_{I,\eps}[L],
+\end{equation}
+where $\mathcal{O}_{I,\eps}[L]$ collects the connected graphs whose vertices carry exactly the sources in $I$, and the flow through $[\eps, L]$ in the background of all sources is
+\begin{equation}\label{eq:br-flow}
+\mathrm{Fl}^t_{\eps,L}(Y) := \ee^{S_\eps[L;t]/\hbar}\,\ee^{\hbar\dP{P(\eps,L)}}\big(Y\,\ee^{-V_t/\hbar}\big).
+\end{equation}
+For $k = 1$, $\mathrm{Fl}^t$ reduces to $\mathrm{Fl}$ at order $t^0$ and to $\mathrm{Fl}^{\mathrm{c}}$ of~\eqref{eq:wf-flow} at order $t^1$ (up to the sign convention of the source). The master identity of Proposition~\ref{prop:wf-master} generalizes as follows.
+
+\begin{proposition}[Master identity with several sources]\label{prop:br-master}
+For all $0 < \eps < L$,
+\begin{equation}\label{eq:br-master}
+D_L\big(S_\eps[L;t]\big) = \mathrm{Fl}^t_{\eps,L}\big(D_\eps(V_t)\big),
+\end{equation}
+and the argument splits by the sources carried by the inserted vertex into seven insertion classes,
+\begin{equation}\label{eq:br-classes}
+\begin{aligned}
+D_\eps(V_t) ={}& \underbrace{D_\eps\big(S^B_{\mathrm{int},\eps}\big)}_{\text{(III), (IV), (V)}}
++ \sum_{\substack{I\neq\emptyset\\\mathrm{source\ sets}}}t_I\Big(\underbrace{Q\mathcal{O}^B_{I,\eps} + \{S_{\mathrm{cl}}, \mathcal{O}^B_{I,\eps}\}_0}_{\text{classical; (VII) if }|I|\ge2}
++ \underbrace{\{S^B_{\mathrm{int},\eps}, \mathcal{O}^B_{I,\eps}\}_{\check{K}_\eps}}_{\text{(I)}}\\
+&\qquad\;\underbrace{-\,\hbar\Delta_\eps\mathcal{O}^B_{I,\eps}}_{\text{(II)}}
++ \underbrace{\{S^B_{\mathrm{int},\eps} - S_{\mathrm{cl}}, \mathcal{O}^B_{I,\eps}\}_0}_{\text{(V)}}\Big)\\
+&+ \frac{1}{2}\sum_{\substack{I\cap J = \emptyset\\ I,J\neq\emptyset}}\underbrace{\big\{t_I\mathcal{O}^B_{I,\eps},\, t_J\mathcal{O}^B_{J,\eps}\big\}_\eps}_{\text{(VI) cut between two sources}},
+\end{aligned}
+\end{equation}
+with $\check{K}_\eps = K_\eps - K_0$ as in~\eqref{eq:wf-five-insertions}. Classes (I)--(V) are those of~\eqref{eq:wf-five-insertions}, now for every source vertex; class (VI) is new: its cut joins two vertices with disjoint source sets, and its part $\{\mathcal{O}_i, \mathcal{O}_j\}_0$ is the classical antibracket of two operators; class (VII) collects the contact-counterterm vertices.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: the intertwining identity over $\mathbb{A}_k$.} The operators $Q$, $\Delta_\tau$ and $\dP{P(\eps,L)}$ are $\mathbb{A}_k$-linear, so~\eqref{eq:primer-qme-intertwine} holds for $V_t$ with coefficients in $\mathbb{A}_k$:
+\[
+D_L\big(S_\eps[L;t]\big)\,\ee^{-S_\eps[L;t]/\hbar} = \ee^{\hbar\dP{P(\eps,L)}}\big(D_\eps(V_t)\,\ee^{-V_t/\hbar}\big).
+\]
+\emph{Step 2: the flow.} Multiplying by $\ee^{S_\eps[L;t]/\hbar}$ and using the definition~\eqref{eq:br-flow} gives~\eqref{eq:br-master}.
+
+\emph{Step 3: the classes.} Insert $V_t = S^B_{\mathrm{int},\eps} + \sum_I t_I\mathcal{O}^B_{I,\eps}$ into $D_\eps$. The part without sources is $D_\eps(S^B_{\mathrm{int},\eps})$, split into (III)--(V) by~\eqref{eq:wf-five-insertions}. The part linear in a single $t_I\mathcal{O}^B_{I,\eps}$ is $Q\mathcal{O}^B_I + \{S^B, \mathcal{O}^B_I\}_\eps - \hbar\Delta_\eps\mathcal{O}^B_I$, split as in Step~4 of the proof of Proposition~\ref{prop:wf-master} by $\{-,-\}_\eps = \{-,-\}_0 + \{-,-\}_{\check{K}_\eps}$ and $S^B = S_{\mathrm{cl}} + (S^B - S_{\mathrm{cl}})$. The part quadratic in the sources is $\frac{1}{2}\sum_{I,J}\{t_I\mathcal{O}^B_I, t_J\mathcal{O}^B_J\}_\eps$, and the terms with $I\cap J\neq\emptyset$ vanish because $t_i^2 = 0$. Moving the sources to the left produces Koszul signs, which we absorb into the $t_I$ as in Proposition~\ref{prop:wf-master}.
+\end{proof}
+
+Figure~\ref{fig:br-classes} draws the two new classes next to class (I). At separated points they disappear as $\eps\to0^+$: the contact counterterms vanish, the classical antibracket of two operators vanishes, and the cut $K_\eps$ between two separated vertices is exponentially small, as in~\cite[eq.~(3.53)]{LLC}. The identity~\eqref{eq:br-master} then reduces to the single-source identities, one per operator; this is the statement that $\hat{s}$ acts as a derivation on separated operators.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}, ln/.style={line width=0.6pt, black!80},
+  ctv/.style={rectangle, fill=black, minimum size=1.8mm, inner sep=0pt}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.5,1.45) {(I)};
+    \node[fins] (O) at (0,0) {}; \node[fvtx] (a) at (1.2,0.75) {}; \node[fvtx] (b) at (1.2,-0.75) {};
+    \draw[fcut] (O) -- (a); \draw[ln] (O) -- (b); \draw[ln] (a) -- (b);
+    \draw[ln] (a) -- (1.8,1.05); \draw[ln] (b) -- (1.8,-1.05);
+    \node[lbl] at (-0.35,-0.35) {$\mathcal{O}_i$};
+    \node[lbl] at (0.9,-1.4) {$\{S,\mathcal{O}_i\}_{\check{K}_\eps}$};
+  \end{scope}
+  \begin{scope}[shift={(4.0,0)}]
+    \node[tag] at (-0.5,1.45) {(VI)};
+    \node[fins] (O1) at (0,0.75) {}; \node[fins] (O2) at (0,-0.75) {}; \node[fvtx] (a) at (1.3,0) {};
+    \draw[fcut] (O1) -- (O2); \draw[ln] (O1) -- (a); \draw[ln] (O2) -- (a);
+    \draw[ln] (a) -- (1.9,0.3); \draw[ln] (O1) -- (-0.5,1.1); \draw[ln] (O2) -- (-0.5,-1.1);
+    \node[lbl] at (-0.4,0.45) {$\mathcal{O}_i$}; \node[lbl] at (-0.4,-0.45) {$\mathcal{O}_j$};
+    \node[lbl] at (0.8,-1.4) {$\{\mathcal{O}_i,\mathcal{O}_j\}_\eps$};
+  \end{scope}
+  \begin{scope}[shift={(8.0,0)}]
+    \node[tag] at (-0.5,1.45) {(VII)};
+    \node[ctv] (C) at (0,0) {}; \node[fvtx] (a) at (1.2,0.7) {}; \node[fvtx] (b) at (1.2,-0.7) {};
+    \draw[ln] (C) -- (a); \draw[fcut] (C) -- (b); \draw[ln] (a) -- (b);
+    \draw[ln] (a) -- (1.8,1.0); \draw[ln] (b) -- (1.8,-1.0); \draw[ln] (C) -- (-0.55,0.4);
+    \node[lbl] at (-0.2,-0.4) {$\mathcal{O}^{\mathrm{CT}}_{ij}$};
+    \node[lbl] at (0.8,-1.4) {contact counterterm};
+  \end{scope}
+\end{tikzpicture}
+\caption{Insertion classes of~\eqref{eq:br-classes} at one loop ($\otimes$: operators $\mathcal{O}_i$; dots: interaction vertices; black square: the contact counterterm $\mathcal{O}^{\mathrm{CT}}_{\{i,j\}}$; crimson double rail: the cut). (I) The cut at one operator, as in Figure~\ref{fig:wf-insertions}. (VI) The cut between two operators. (VII) A contact-counterterm vertex, present where the supports of the sources meet.}
+\label{fig:br-classes}
+\end{figure}
+
+\subsection{The local defect and the higher brackets}\label{subsec:br-def}
+
+The left side of~\eqref{eq:br-master} has a limit as $\eps\to0^+$, and the question is what kind of object this limit is. For one source, Proposition~\ref{prop:amwi_op} says it is the renormalized insertion of a local operator, $\hat{s}\mathcal{O}$. For several sources the answer is the same, with one local functional of all sources at once. To state it, write the renormalized insertion of a local functional $X$ in the background $\mathcal{V}$ as the derivative of the effective map,
+\begin{equation}\label{eq:br-insertion}
+X_R[L;\mathcal{V}] := \partial_\lambda\,S_{\mathrm{int}}\big[L;\,\mathcal{V} + \lambda X\big]\Big|_{\lambda=0},
+\end{equation}
+with $\lambda$ a further square-zero parameter of the parity of $X$; for $\mathcal{V} = S_{\mathrm{int}}$ this is $X_R[L]$ of~\eqref{eq:sum-bogoliubov}.
+
+\begin{theorem}[Local defect with several sources]\label{thm:br-local-defect}
+Let $S_{\mathrm{int}}$ obey the quantum master equation, possibly over a pro-nilpotent dg base $(\mathbb{B},\dd_{\mathbb{B}})$, and let $\mathcal{V} = S_{\mathrm{int}} + \sum_{\substack{i\in\{1,\dots,k\}\\\mathrm{sources}}}t_i\mathcal{O}_i$ over $\mathbb{B}\otimes\mathbb{A}_k$. There is a unique odd local functional $D_{\mathrm{loc}}(\mathcal{V}) = \sum_{\substack{I\neq\emptyset\\\mathrm{source\ sets}}}t_I\,D_{\mathrm{loc},I}$ with
+\begin{equation}\label{eq:br-local-defect}
+(Q + \dd_{\mathbb{B}})S_{\mathrm{int}}[L;\mathcal{V}] + \tfrac{1}{2}\big\{S_{\mathrm{int}}[L;\mathcal{V}], S_{\mathrm{int}}[L;\mathcal{V}]\big\}_L - \hbar\Delta_LS_{\mathrm{int}}[L;\mathcal{V}] = D_{\mathrm{loc}}(\mathcal{V})_R[L;\mathcal{V}]\qquad\text{for all } L > 0 .
+\end{equation}
+Moreover:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item $D_{\mathrm{loc},I}$ depends multilinearly on the operators $\mathcal{O}_i$, $i\in I$, and is independent of $L$;
+  \item its tree part is classical, $D_{\mathrm{loc}}(\mathcal{V}) = Q\mathcal{V} + \frac{1}{2}\{\mathcal{V},\mathcal{V}\} + \mathcal{O}(\hbar)$ (the part without sources being zero);
+  \item for smeared operators with compact supports, $D_{\mathrm{loc},I} = 0$ whenever $\bigcap_{i\in I}\Supp f_i = \emptyset$: the coefficient of $t_I$ is supported on the small diagonal of the sources;
+  \item for $k = 1$, $D_{\mathrm{loc}}(S_{\mathrm{int}} + t\mathcal{O}) = t\,\hat{s}\mathcal{O}$, with $\hat{s}$ of Proposition~\ref{prop:amwi_op};
+  \item \eqref{eq:br-local-defect} extends to every local series $\mathcal{V} = S_{\mathrm{int}} + \mathcal{U}$ with $\mathcal{U}$ of degree zero in the maximal ideal of a pro-nilpotent base, $D_{\mathrm{loc}}(\mathcal{V})$ being the Taylor series in $\mathcal{U}$ whose symmetric multilinear coefficients are the $D_{\mathrm{loc},I}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: one source over a dg base.} The proof of Proposition~\ref{prop:amwi_op} uses Input~\ref{inp:costello} over the base $\C[J,J']/(J^2,JJ',(J')^2)$. Over a dg base $(\mathbb{B},\dd_{\mathbb{B}})$ it runs verbatim with $Q$ replaced by $Q + \dd_{\mathbb{B}}$ and $\C$ by $\mathbb{B}$, since Input~\ref{inp:costello} holds over $\mathbb{B}\otimes\C[J,J']$. This gives the case $k = 1$ and item~(4).
+
+\emph{Step 2: induction on $k$.} Assume the theorem for $k - 1$ sources over every pro-nilpotent dg base. Over $\mathbb{B}$ form the dg base $\mathbb{B}' := \mathbb{B}\otimes\C[t_k, t_k']/(t_k^2, t_kt_k', (t_k')^2)$ with $\dd t_k' = \pm t_k$, the sign fixed as in~\eqref{eq:dg-source-pair}. By~\eqref{eq:costello-dg-check} and Step~1, $S' := S_{\mathrm{int}} + t_k\mathcal{O}_k + t_k'\,\hat{s}\mathcal{O}_k$ is a quantization over $\mathbb{B}'$. The induction hypothesis over $\mathbb{B}'$ with the sources $t_1,\dots,t_{k-1}$ gives a local $D'$ with
+\[
+\begin{gathered}
+(Q + \dd_{\mathbb{B}'})S_{\mathrm{int}}[L;\mathcal{V}'] + \tfrac{1}{2}\{S_{\mathrm{int}}[L;\mathcal{V}'], S_{\mathrm{int}}[L;\mathcal{V}']\}_L - \hbar\Delta_LS_{\mathrm{int}}[L;\mathcal{V}'] = D'_R[L;\mathcal{V}'],\\
+\mathcal{V}' := S' + \sum_{\substack{i<k\\\mathrm{sources}}}t_i\mathcal{O}_i .
+\end{gathered}
+\]
+\emph{Step 3: forgetting the partner source.} Let $\rho$ set $t_k' = 0$. It is a map of graded algebras, though not of dg algebras, and the purely singular counterterms of Input~\ref{inp:costello}(1) are natural under it by their uniqueness, so $\rho\,S_{\mathrm{int}}[L;\mathcal{V}'] = S_{\mathrm{int}}[L;\mathcal{V}]$ and $\rho(D'_R[L;\mathcal{V}']) = (\rho D')_R[L;\mathcal{V}]$. The map $\rho$ commutes with $Q$, $\dd_{\mathbb{B}}$, $\{-,-\}_L$ and $\Delta_L$, and the remaining part of $\dd_{\mathbb{B}'}$ acts by $t_k'\mapsto\pm t_k$; it contributes $\pm t_k\,\partial_{t_k'}S_{\mathrm{int}}[L;\mathcal{V}']|_{t_k'=0} = \pm t_k(\hat{s}\mathcal{O}_k)_R[L;\mathcal{V}]$, where the background $t_k$ is invisible because $t_k^2 = 0$. Applying $\rho$ to the identity of Step~2 gives~\eqref{eq:br-local-defect} with $D_{\mathrm{loc}} := \rho D' \mp t_k\hat{s}\mathcal{O}_k$.
+
+\emph{Step 4: uniqueness.} The leading term of $X_R[L;\mathcal{V}]$ in the filtration by powers of $\hbar$ and of the sources consists of trees of the background attached to the leading coefficient of $X$; by the dominated-convergence argument (i) in the proof of Proposition~\ref{prop:amwi_op}, these trees tend to that coefficient as $L\to0^+$. Hence $X_R[L;\mathcal{V}] = 0$ for all $L$ forces $X = 0$, and $D_{\mathrm{loc}}$ is unique.
+
+\emph{Step 5: the properties.} Uniqueness and the naturality of Input~\ref{inp:costello}(1) under maps of bases give~(1): rescaling $t_i$ gives homogeneity, and the algebra map that identifies two sources $t_i, t_i'$ with one gives additivity. The tree part of~\eqref{eq:br-master} is the flow of $QV_t + \frac{1}{2}\{V_t, V_t\}_0$, because on a tree every cut $\check{K}_\eps$ sits on a bridge and vanishes as $\eps\to0^+$; this gives~(2). For~(3), use the parametrix form of Input~\ref{inp:costello}(2): at scale $L$ every graph of the $t_I$-coefficient of either side of~\eqref{eq:br-local-defect} is supported on configurations in which the vertices carrying the sources $t_i$, $i\in I$, lie within a distance $C\sqrt{L}$ of one another. If the compact supports have no common point, these configurations are absent for small $L$. Both sides then vanish at order $t_I$, the insertions of the $D_{\mathrm{loc},J}$ with $J\subsetneq I$ vanish by the same support argument, and Step~4 at order $t_I$ gives $D_{\mathrm{loc},I} = 0$. For~(5), both sides of~\eqref{eq:br-local-defect} are formal series in $\mathcal{U}$ given by graph expansions, and the coefficient of $\mathcal{U}^k/k!$ of each side is the symmetric multilinear coefficient at order $t_1\cdots t_k$ with all entries equal to $\mathcal{U}$, where the two sides agree.
+\end{proof}
+
+Theorem~\ref{thm:br-local-defect} applies in particular with the free theory as background, $S_{\mathrm{int}} = 0$, which obeys the master equation trivially. Then every vertex, the interaction included, is a source, and $D_{\mathrm{loc}}$ becomes a formal function of an arbitrary local series $\mathcal{V}$; the background $S_{\mathrm{int}}$ is recovered by evaluating at $\mathcal{V} = S_{\mathrm{int}} + \sum_it_i\mathcal{O}_i$, since both descriptions satisfy~\eqref{eq:br-local-defect} for the same family and $D_{\mathrm{loc}}$ is unique. At fixed order in $\hbar$ and fixed number of external fields this evaluation is a finite sum, because each additional vertex of valence at least three adds at least one external field. Its Taylor coefficients are the higher brackets.
+
+\begin{definition}[Higher brackets of the physical theory]\label{def:br-brackets}
+The \emph{higher brackets} $\{X_1, \dots, X_k\}_\hbar = \sum_{\substack{n\ge0\\\mathrm{loop\ orders}}}\hbar^n\{X_1,\dots,X_k\}^{(n)}$ are the graded-symmetric multilinear maps on local functionals, of odd degree, fixed by
+\begin{equation}\label{eq:br-def}
+D_{\mathrm{loc}}(\mathcal{V}) = \sum_{\substack{k\ge1\\\mathrm{entries}}}\frac{1}{k!}\{\underbrace{\mathcal{V},\dots,\mathcal{V}}_{k}\}_\hbar
+\end{equation}
+for even $\mathcal{V}$ (the free theory as background) and extended to entries of either parity by the Koszul rule. The \emph{dressed brackets} in the background of a solution $S_{\mathrm{int}}$ of the quantum master equation are
+\begin{equation}\label{eq:br-dressed}
+\{X_1,\dots,X_k\}_{S_{\mathrm{int}}} := \sum_{\substack{m\ge0\\\mathrm{interaction\ entries}}}\frac{1}{m!}\{\underbrace{S_{\mathrm{int}},\dots,S_{\mathrm{int}}}_{m}, X_1,\dots,X_k\}_\hbar ,
+\end{equation}
+the Taylor coefficients of $D_{\mathrm{loc}}$ at $S_{\mathrm{int}}$.
+\end{definition}
+
+By Theorem~\ref{thm:br-local-defect}(2) the brackets start with the classical BV structure: $\{X\}^{(0)} = QX$, $\{X,Y\}^{(0)}$ is the antibracket $\{X,Y\}$ for even entries, and $\{X_1,\dots,X_k\}^{(0)} = 0$ for $k\ge3$. The loop corrections are given by graphs. Read at order $t_{\{1,\dots,k\}}$ with the free background, the master identity~\eqref{eq:br-master} and the local defect~\eqref{eq:br-local-defect} give a recursion with the same structure as Theorem~\ref{thm:wf-recursion}.
+
+\begin{proposition}[Graph formula and recursion for the brackets]\label{prop:br-graph}
+Let $X_1,\dots,X_k$ be local functionals with sources $t_1,\dots,t_k$ and $V_t$ their bare interaction~\eqref{eq:br-bare} over the free background. Then
+\begin{equation}\label{eq:br-recursion}
+\{X_1,\dots,X_k\}^{(n)} = \lim_{\eps\to0^+}\Big[\mathrm{Fl}^t_{\eps,L}\big(D_\eps(V_t)\big) - \sum_{\substack{(m,I)\prec(n,\{1,\dots,k\})\\\mathrm{lower\ brackets}}}\hbar^m\,\mathrm{Fl}^t_{\eps,L}\Big(t_I\{X_I\}^{(m)B}_\eps\Big)\Big]_{\hbar^n\,t_1\cdots t_k},
+\end{equation}
+where $\{X_I\}^{(m)}$ is the bracket of the entries $X_i$, $i\in I$, with its counterterms over the base, and $(m,I)\prec(n,\{1,\dots,k\})$ means $I\subsetneq\{1,\dots,k\}$, or $I = \{1,\dots,k\}$ and $m < n$. In words, $\{X_1,\dots,X_k\}^{(n)}$ is the $\eps\to0^+$ limit of the connected graphs on the vertices $X_1^B,\dots,X_k^B$ and their contact counterterms with exactly one defect insertion of~\eqref{eq:br-classes} (a cut line $K_\eps$, a cut self-loop $-\hbar\Delta_\eps$, or $Q$ on a vertex) and all other lines $P(\eps,L)$, minus the lower brackets inserted as local vertices and joined to the remaining entries. The limit exists, it is local and supported on the small diagonal of the entries, and it is independent of $L$. For the dressed brackets the same formula holds with $S_{\mathrm{int}}$ as background, and the left side becomes $T_L(\{X_1,\dots,X_k\}^{(n)}_{S_{\mathrm{int}}})$ with the tree dressing $T_L$ of~\eqref{eq:tree-field-map}.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1.} Take the coefficient of $\hbar^n t_1\cdots t_k$ in~\eqref{eq:br-local-defect}. The right side is the sum over the brackets $(m,I)$ of the terms $\hbar^m\,t_I\,(D_{\mathrm{loc},I})_R[L;\mathcal{V}]$, in which $D_{\mathrm{loc},I}$ is joined to the remaining entries $X_j$, $j\notin I$. The term $(m,I) = (n,\{1,\dots,k\})$ is the bracket itself, with no further vertex and no loop, so its insertion at order $\hbar^n$ is the bracket (with the free background the tree dressing is the identity).
+
+\emph{Step 2.} The left side is the $\eps\to0^+$ limit of the left side of~\eqref{eq:br-master}, which equals the flow of $D_\eps(V_t)$. Each lower insertion is the $\eps\to0^+$ limit of its regularized flow, because its counterterms are included through the relevant order, as in Step~2 of the proof of Theorem~\ref{thm:wf-recursion}. Solving for the bracket gives~\eqref{eq:br-recursion}; the limit exists because every other term in it converges.
+
+\emph{Step 3.} Locality, support and $L$-independence are Theorem~\ref{thm:br-local-defect}(1),(3). The dressed version is the same computation with background $S_{\mathrm{int}}$, where the leading insertion is the tree dressing $T_L$, invertible by~\eqref{eq:tree-field-map}.
+\end{proof}
+
+The subtracted terms in~\eqref{eq:br-recursion} have a geometric meaning. In Schwinger form, a graph of the first term carries proper times $\tau_e\in[\eps,L]$ on its propagators and the cut sits at the boundary $\tau = \eps$. The insertion of a lower bracket $\{X_I\}^{(m)}$ joined to the other entries is the leading part of the region in which the subgraph containing the entries $X_I$ and the cut shrinks to a point, all its proper times being of order $\eps$, while the rest stays at finite proper time (Figure~\ref{fig:br-overview}(b)). These are the boundary strata of Schwinger space. In the holomorphic twist their contributions are finite and organize into the quadratic relations of~\cite[Thm.~7, eq.~(4.8)]{Wang} and~\cite[Sect.~3.2, eq.~(3.13)]{BGKWY}; in the physical theory they carry the logarithms $\log\frac{L}{\eps}$ of subdivergences, which the counterterm vertices and the subtraction remove.
+
+\subsection{The loop corrections \texorpdfstring{$s_n$}{s\_n} as higher brackets}\label{subsec:br-sn}
+
+At $k = 1$ in the background $S_{\mathrm{int}}$, Theorem~\ref{thm:br-local-defect}(4) identifies the unary dressed bracket with the quantum differential. Expanding the dressing~\eqref{eq:br-dressed} in the loop order of the brackets and in the counterterms~\eqref{eq:br-interaction} gives $s_n$ as a finite sum of brackets.
+
+\begin{theorem}[Bracket formula for the loop corrections]\label{thm:br-sn}
+For every local operator $\mathcal{O}$,
+\begin{equation}\label{eq:br-shat}
+\hat{s}\mathcal{O} = \{\mathcal{O}\}_{S_{\mathrm{int}}} = \sum_{\substack{m\ge0\\\mathrm{interaction\ entries}}}\frac{1}{m!}\{\underbrace{S_{\mathrm{int}},\dots,S_{\mathrm{int}}}_{m},\mathcal{O}\}_\hbar,
+\end{equation}
+and with $\delta S_0 := S_{\mathrm{cl}}$,
+\begin{equation}\label{eq:br-sn}
+s_n\mathcal{O} = \sum_{\substack{m\ge0\\\mathrm{interaction\ entries}}}\frac{1}{m!}\sum_{\substack{\ell + j_1 + \dots + j_m = n\\\mathrm{loop\ orders}}}\big\{\delta S_{j_1},\dots,\delta S_{j_m},\mathcal{O}\big\}^{(\ell)} .
+\end{equation}
+Here $\ell$ counts the loops of the bracket graphs, with a singular counterterm vertex of order $\hbar^j$ counted as $j$ loops as in~\eqref{eq:wf-loop-count}, and $j_1,\dots,j_m$ are the orders of the finite counterterms entering as entries. The factor $\frac{1}{m!}$ is the symmetry of identical entries; the automorphism factors of graphs sit inside the brackets. At fixed $n$ and fixed output field content the sum is finite.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1.} By Theorem~\ref{thm:br-local-defect}(4) and uniqueness, $t\,\hat{s}\mathcal{O} = D_{\mathrm{loc}}(S_{\mathrm{int}} + t\mathcal{O})$, and the coefficient of $t$ of the Taylor expansion~\eqref{eq:br-def} at $S_{\mathrm{int}}$ is~\eqref{eq:br-shat}.
+
+\emph{Step 2.} Insert $S_{\mathrm{int}} = \sum_{\substack{j\ge0\\\mathrm{loop\ orders}}}\hbar^j\delta S_j$ and use multilinearity:
+\[
+\frac{1}{m!}\{S_{\mathrm{int}}^m,\mathcal{O}\}_\hbar = \frac{1}{m!}\sum_{\substack{j_1,\dots,j_m\ge0\\\mathrm{counterterm\ orders}}}\hbar^{j_1+\dots+j_m}\sum_{\substack{\ell\ge0\\\mathrm{loops}}}\hbar^\ell\{\delta S_{j_1},\dots,\delta S_{j_m},\mathcal{O}\}^{(\ell)} .
+\]
+The coefficient of $\hbar^n$ is~\eqref{eq:br-sn}.
+
+\emph{Step 3: finiteness.} A connected graph with $m$ entries $S_{\mathrm{cl}}$, each of valence at least three, the vertex $\mathcal{O}$ of valence $v_{\mathcal{O}}$ and $\ell$ loops has $\ell + m$ internal lines and therefore at least $m + v_{\mathcal{O}} - 2\ell$ external legs. Each entry $\delta S_j$ with $j\ge1$ and each counterterm vertex costs at least one power of $\hbar$. For fixed external field content and fixed $n$, the number of entries is therefore bounded.
+\end{proof}
+
+At one loop, \eqref{eq:br-sn} reads
+\begin{equation}\label{eq:br-s1}
+s_1\mathcal{O} = \underbrace{\{\mathcal{O}\}^{(1)}}_{\text{(II), (V)}} + \underbrace{\{S_{\mathrm{cl}},\mathcal{O}\}^{(1)}}_{\text{(I), (II): bubbles}} + \underbrace{\tfrac{1}{2}\{S_{\mathrm{cl}},S_{\mathrm{cl}},\mathcal{O}\}^{(1)}}_{\text{(I), (III): triangles}} + \sum_{\substack{m\ge3\\\mathrm{vertices}}}\frac{1}{m!}\{S_{\mathrm{cl}}^m,\mathcal{O}\}^{(1)} + \underbrace{\{\delta S_1,\mathcal{O}\}}_{\text{(V), finite}},
+\end{equation}
+and the labels show the insertion classes of~\eqref{eq:wf-five-insertions} that each bracket collects: summed over $m$ with the weights $\frac{1}{m!}$, the graphs of the brackets with entries $S_{\mathrm{cl}},\dots,S_{\mathrm{cl}},\mathcal{O}$ are the graphs of the one-source identity~\eqref{eq:wf-master}, the contact counterterms between the entries $S_{\mathrm{cl}}$ and $\mathcal{O}$ being the ordinary counterterms $S^{\mathrm{CT}}$ and $\mathcal{O}^{\mathrm{CT}}$ expanded in the number of vertices. The last term is the finite part of class~(V) found in the one-loop pass, $s_1\mathcal{O} = (\text{cut graphs}) + \{S^{\mathrm{fin}}_1,\mathcal{O}\}_0$.
+
+The same resummation identifies the recursions. Summing~\eqref{eq:br-recursion} over the entries $S_{\mathrm{cl}},\dots,S_{\mathrm{cl}},\mathcal{O}$ with weights $\frac{1}{m!}$, the lower brackets that contain $\mathcal{O}$ assemble into
+\begin{equation}\label{eq:br-subtraction}
+\sum_{\substack{a,b\ge0\\\mathrm{vertices}}}\frac{1}{a!\,b!}\,\mathrm{Fl}\Big(\{S_{\mathrm{int}}^a,\mathcal{O}\}^{(<n)}\ \text{joined to } b \text{ vertices } S^B_{\mathrm{int},\eps}\Big)
+= \sum_{\substack{m\in\{0,\dots,n-1\}\\\mathrm{lower\ loops}}}\hbar^m\big(s_m\mathcal{O}\big)_\eps[L] ,
+\end{equation}
+which is the subtraction of Theorem~\ref{thm:wf-recursion}, while those without $\mathcal{O}$ sum to $D_{\mathrm{loc}}(S_{\mathrm{int}}) = 0$ by the quantum master equation. In bracket language the subtraction therefore removes the strata in which a sub-cluster of interaction vertices has collapsed onto $\mathcal{O}$ together with the cut, leaving its local vertex $\{S_{\mathrm{int}}^a,\mathcal{O}\}^{(m)}$ dressed by the remaining vertices; this is the content of Figure~\ref{fig:wf-letter-bound}(b).
+
+In the holomorphic twist the same formula collapses. The counterterms vanish, and a holomorphic bracket graph with $m + 1$ entries is nonzero solely at $m - 1$ loops by the Laman count, so~\eqref{eq:br-sn} becomes $Q_n\mathcal{O} = \frac{1}{(n+1)!}\{\mathcal{I}^{n+1},\mathcal{O}\}$, the formula~\cite[eq.~(3.61)]{LLC}. The physical formula~\eqref{eq:br-sn} has, at a given loop order, brackets with any number of interaction entries, together with the finite counterterms $\hbar^j\delta S_j$ as entries.
+
+\subsection{Quadratic identities}\label{subsec:br-quadratic}
+
+The BV operator squares to zero at every scale, and with several sources this single fact produces all relations among the brackets. Physically, a graph with two defect insertions can be read in two orders, and the two readings must agree.
+
+\begin{theorem}[Quadratic identities]\label{thm:br-linf}
+For every local series $\mathcal{V}$ (free background),
+\begin{equation}\label{eq:br-bianchi}
+D_{\mathrm{loc}}'(\mathcal{V})\big[D_{\mathrm{loc}}(\mathcal{V})\big] = 0,
+\end{equation}
+where $D_{\mathrm{loc}}'(\mathcal{V})[Y]$ is the derivative of $D_{\mathrm{loc}}$ at $\mathcal{V}$ in the direction $Y$. Equivalently, for all homogeneous local functionals $X_1,\dots,X_N$,
+\begin{equation}\label{eq:br-linf}
+\sum_{\substack{i\in\{1,\dots,N\}\\\mathrm{inner\ entries}}}\ \sum_{\substack{\sigma\in\mathrm{Sh}(i,N-i)\\\mathrm{unshuffles}}}\epsilon(\sigma;X)\,\Big\{\{X_{\sigma(1)},\dots,X_{\sigma(i)}\}_\hbar,\, X_{\sigma(i+1)},\dots,X_{\sigma(N)}\Big\}_\hbar = 0,
+\end{equation}
+with $\epsilon(\sigma;X)$ the Koszul sign of the permutation, and at each loop order $n$,
+\begin{equation}\label{eq:br-linf-n}
+\sum_{\substack{a+b=n\\\mathrm{loop\ orders}}}\ \sum_{\substack{i,\,\sigma\\\mathrm{unshuffles}}}\epsilon(\sigma;X)\,\Big\{\{X_{\sigma(1)},\dots,X_{\sigma(i)}\}^{(a)},\, X_{\sigma(i+1)},\dots,X_{\sigma(N)}\Big\}^{(b)} = 0 .
+\end{equation}
+The brackets form an $L_\infty$ algebra on local functionals (graded by parity, all brackets of odd degree), and the dressed brackets~\eqref{eq:br-dressed} of a solution of the quantum master equation form one as well, with unary bracket $\hat{s}$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: the defect at scale $L$ is closed.} For every even functional $F$ write $\hat{s}_F := Q + \{F,-\}_L - \hbar\Delta_L$. By the product formula in the proof of Lemma~\ref{lem:costello-shat}(1),
+\[
+0 = (Q - \hbar\Delta_L)^2\ee^{-F/\hbar} = -\tfrac{1}{\hbar}(Q - \hbar\Delta_L)\big(\ee^{-F/\hbar}D_L(F)\big) = -\tfrac{1}{\hbar}\ee^{-F/\hbar}\Big(\hat{s}_FD_L(F) - \tfrac{1}{\hbar}D_L(F)\,D_L(F)\Big),
+\]
+and $D_L(F)\,D_L(F) = 0$ because $D_L(F)$ is odd. Hence $\hat{s}_F D_L(F) = 0$.
+
+\emph{Step 2: two ways of computing one defect.} Let $\lambda$ be an odd square-zero parameter, $\mathcal{V}_\lambda := \mathcal{V} + \lambda D_{\mathrm{loc}}(\mathcal{V})$ and $F := S_{\mathrm{int}}[L;\mathcal{V}]$. By~\eqref{eq:br-insertion} and~\eqref{eq:br-local-defect}, $S_{\mathrm{int}}[L;\mathcal{V}_\lambda] = F + \lambda D_L(F)$, so
+\[
+D_L\big(S_{\mathrm{int}}[L;\mathcal{V}_\lambda]\big) = D_L(F) - \lambda\,\hat{s}_FD_L(F) = D_L(F)
+\]
+by Step~1. On the other hand, Theorem~\ref{thm:br-local-defect}(5) over the base enlarged by $\lambda$ gives $D_L(S_{\mathrm{int}}[L;\mathcal{V}_\lambda]) = D_{\mathrm{loc}}(\mathcal{V}_\lambda)_R[L;\mathcal{V}_\lambda]$. Expand to first order in $\lambda$: $D_{\mathrm{loc}}(\mathcal{V}_\lambda) = D_{\mathrm{loc}}(\mathcal{V}) + \lambda D_{\mathrm{loc}}'(\mathcal{V})[D_{\mathrm{loc}}(\mathcal{V})]$, and the change of background contributes the double insertion of $D_{\mathrm{loc}}(\mathcal{V})$ with itself.
+
+\emph{Step 3: the double insertion vanishes.} For an odd $Y$ and odd parameters $\lambda,\lambda'$, the series $\mu := \lambda + \lambda'$ obeys $\mu^2 = 0$, so $S_{\mathrm{int}}[L;\mathcal{V} + \mu Y] = S_{\mathrm{int}}[L;\mathcal{V}] + \mu\,Y_R[L;\mathcal{V}]$ exactly, and the coefficient of $\lambda\lambda'$ in $S_{\mathrm{int}}[L;\mathcal{V} + \lambda Y + \lambda'Y]$ vanishes. This coefficient is the double insertion of $Y$ with itself, which therefore vanishes for $Y = D_{\mathrm{loc}}(\mathcal{V})$.
+
+\emph{Step 4: injectivity.} Comparing the coefficients of $\lambda$ gives $\big(D_{\mathrm{loc}}'(\mathcal{V})[D_{\mathrm{loc}}(\mathcal{V})]\big)_R[L;\mathcal{V}] = 0$ for all $L$, and Step~4 of the proof of Theorem~\ref{thm:br-local-defect} gives~\eqref{eq:br-bianchi}.
+
+\emph{Step 5: Taylor coefficients.} Insert~\eqref{eq:br-def}: $D_{\mathrm{loc}}'(\mathcal{V})[Y] = \sum_k\frac{1}{(k-1)!}\{\mathcal{V}^{k-1},Y\}_\hbar$, so~\eqref{eq:br-bianchi} reads $\sum_{i,j}\frac{1}{(j-1)!\,i!}\{\mathcal{V}^{j-1},\{\mathcal{V}^i\}_\hbar\}_\hbar = 0$ for all even $\mathcal{V}$. Polarizing with $\mathcal{V} = \sum_rt_rX_r$ and reading off the coefficient of $t_1\cdots t_N$ gives~\eqref{eq:br-linf}, the Koszul signs arising from moving the sources to the left; the $\hbar$-expansion gives~\eqref{eq:br-linf-n}. For the dressed brackets, $\mathcal{V}\mapsto D_{\mathrm{loc}}(S_{\mathrm{int}} + \mathcal{V})$ obeys the same identity, its value at $\mathcal{V} = 0$ is zero by the quantum master equation, and its Taylor coefficients at $0$ are~\eqref{eq:br-dressed}.
+\end{proof}
+
+At loop order zero, \eqref{eq:br-linf-n} is the classical structure: $Q^2 = 0$, $Q$ is a derivation of the antibracket, and the antibracket obeys the Jacobi identity. At higher orders each identity relates the brackets of loop order $n$ to products of lower ones; Figure~\ref{fig:br-overview}(b) shows a term of the sum.
+
+\subsubsection{$L_\infty$, not $\mathrm{BV}_\infty$}\label{subsubsec:br-not-bv}
+The self-loops $-\hbar\Delta_\eps$ of classes (II) and (IV) could suggest a $\mathrm{BV}_\infty$ structure, in which an extra second-order term accompanies the quadratic relations. Two facts exclude it. First, at the bare level the self-loop is a unary operation: $Q - \hbar\Delta_\eps$ and $\{-,-\}_\eps$ form a differential graded Lie algebra, whose curvature is $D_\eps$, and every self-loop sits inside a bracket graph as a loop at one of its vertices. Second, the would-be extra term of~\eqref{eq:br-bianchi} is the double insertion of the defect with itself, and Step~3 of the proof shows that it vanishes: each graph carries one cut, and an odd insertion squares to zero. A $\mathrm{BV}_\infty$ structure lives on a commutative algebra, and local functionals have no product. On the commutative algebra $\mathcal{F}$ of local operators at a point it does appear, as a property of the single operator $\hat{s}$: by Proposition~\ref{prop:wf-letter-bound}, $s_n$ is a differential operator of order at most $n + 1$, which is the defining property of a $\mathrm{BV}_\infty$ operator $\hat{s} = \sum_n\hbar^ns_n$ with $s_n$ of order $n + 1$. Its Koszul brackets $\Phi^{(n)}_k$ are the subject of Subsection~\ref{subsec:br-consequences}.
+
+\subsubsection{Where renormalization enters}\label{subsubsec:br-renorm}
+Three places, each with a precise role:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+  \item \emph{Ultraviolet strata.} A term $\{\{X_I\},X_{I^c}\}$ of~\eqref{eq:br-linf} is the contribution of the stratum where the entries $X_I$ and one cut collapse (Figure~\ref{fig:br-overview}(b)). In the holomorphic twist these strata are finite, and the quadratic relations follow from the boundary of Schwinger space~\cite{BGKWY,Wang}. In the physical theory the same strata carry subdivergences; the proof above never evaluates them, and they enter~\eqref{eq:br-recursion} as the subtracted lower brackets.
+  \item \emph{Counterterm vertices.} The singular counterterms of the entries and the contact counterterms $\mathcal{O}^{\mathrm{CT}}_I$ are vertices of the bracket graphs; they cancel the singular parts of collapsing subgraphs, as in the three-counterterm relation~\eqref{eq:three-ct-div-lock}. The finite counterterms $\hbar^j\delta S_j$ enter $s_n$ as entries, by~\eqref{eq:br-sn}, and finite operator counterterms enter through the prescription map of Theorem~\ref{thm:br-scheme}.
+  \item \emph{Scheme dependence.} A change of the splitting into singular and finite parts, or of any finite counterterm, changes the brackets by an $L_\infty$ isomorphism (Theorem~\ref{thm:br-scheme}).
+\end{enumerate}
+
+\subsubsection{Finite renormalizations}\label{subsubsec:br-finite}
+The finite counterterms of the action and of all composite operators, products included, form one prescription map $Z$: a formal local map $\mathcal{V}\mapsto Z(\mathcal{V}) = \mathcal{V} + \mathcal{O}(\hbar)$ of Stückelberg--Petermann type (Input~\ref{inp:main-thm}), with $Z(S_{\mathrm{int}}) = S_{\mathrm{int}} + \sum_n\hbar^n\delta S_n$ for the action and $dZ_{S_{\mathrm{int}}}(\mathcal{O}) = \mathcal{O} + \sum_n\hbar^n\mathcal{O}_n$ for an operator. The new prescription is $\widetilde{S}_{\mathrm{int}}[L;\mathcal{V}] = S_{\mathrm{int}}[L;Z(\mathcal{V})]$.
+
+\begin{theorem}[Finite renormalizations act by $L_\infty$ isomorphisms]\label{thm:br-scheme}
+The local defects of the two prescriptions are related by
+\begin{equation}\label{eq:br-scheme}
+Z'(\mathcal{V})\big[\widetilde{D}_{\mathrm{loc}}(\mathcal{V})\big] = D_{\mathrm{loc}}\big(Z(\mathcal{V})\big),
+\end{equation}
+so the Taylor coefficients of $Z$ form an $L_\infty$ isomorphism from the brackets $\widetilde{\{\cdots\}}_\hbar$ to $\{\cdots\}_\hbar$. Consequently:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item $\widetilde{S}$ solves the quantum master equation of the new prescription precisely when $Z(\widetilde{S})$ solves that of the old one;
+  \item the map $\mathcal{V}\mapsto Z(\widetilde{S} + \mathcal{V}) - Z(\widetilde{S})$ is an $L_\infty$ isomorphism of the dressed brackets, whose linear part $dZ_{\widetilde{S}}$ conjugates the quantum differentials, $\widetilde{\hat{s}} = (dZ_{\widetilde{S}})^{-1}\hat{s}[Z(\widetilde{S})]\,dZ_{\widetilde{S}}$, which is~\eqref{eq:ren-conj} and, for $Z(S) = S$, Proposition~\ref{prop:spg-covariance};
+  \item an exact counterterm $\hbar^n\delta S_n = \hbar^n s_0F$ moves the solution $S_{\mathrm{int}}$ along a gauge orbit: the path $S_\tau$ with $\partial_\tau S_\tau = \hbar^n\{F\}_{S_\tau}$, $S_0 = S_{\mathrm{int}}$, consists of solutions of the quantum master equation and reaches $S_{\mathrm{int}} + \hbar^n s_0F + \mathcal{O}(\hbar^{n+1})$, and the dressed brackets along it are $L_\infty$ isomorphic; a non-exact $\delta S_n$ moves the solution in an $H^0(\Oloc, s_0)$ direction, a change of couplings.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1.} By Theorem~\ref{thm:br-local-defect} for both prescriptions,
+\[
+\widetilde{D}_{\mathrm{loc}}(\mathcal{V})_{\widetilde{R}}[L;\mathcal{V}] = D_L\big(S_{\mathrm{int}}[L;Z(\mathcal{V})]\big) = D_{\mathrm{loc}}(Z(\mathcal{V}))_R[L;Z(\mathcal{V})],
+\]
+and the chain rule gives $Y_{\widetilde{R}}[L;\mathcal{V}] = (Z'(\mathcal{V})[Y])_R[L;Z(\mathcal{V})]$. Injectivity (Step~4 of the proof of Theorem~\ref{thm:br-local-defect}) gives~\eqref{eq:br-scheme}. A formal map whose derivative carries one homological vector field to the other is an $L_\infty$ morphism, and $Z = \id + \mathcal{O}(\hbar)$ is invertible.
+
+\emph{Step 2.} Item~(1) is~\eqref{eq:br-scheme} at $\mathcal{V} = \widetilde{S}$, since $Z'(\widetilde{S})$ is invertible. Item~(2) is~\eqref{eq:br-scheme} at $\widetilde{S} + \mathcal{V}$, expanded in $\mathcal{V}$; its linear part is the conjugation stated.
+
+\emph{Step 3.} For~(3), note that $\{F\}_{\mathcal{V}} = D_{\mathrm{loc}}'(\mathcal{V})[F]$ by~\eqref{eq:br-dressed}. Set $G(\tau) := D_{\mathrm{loc}}(S_\tau)$, so that $\partial_\tau G = \hbar^nD_{\mathrm{loc}}'(S_\tau)\big[D_{\mathrm{loc}}'(S_\tau)[F]\big]$. Differentiating~\eqref{eq:br-bianchi} in the direction of $F$ gives $D_{\mathrm{loc}}'(\mathcal{V})\big[D_{\mathrm{loc}}'(\mathcal{V})[F]\big] = \pm D_{\mathrm{loc}}''(\mathcal{V})\big[F, D_{\mathrm{loc}}(\mathcal{V})\big]$, hence
+\[
+\partial_\tau G = \pm\hbar^n\{F, G(\tau)\}_{S_\tau},\qquad G(0) = 0,
+\]
+a linear equation whose solution is $G\equiv0$ order by order in $\tau$ and $\hbar$. At order $\hbar^n$, $\{F\}_{S_\tau} = s_0F + \mathcal{O}(\hbar)$, which gives the endpoint. The vector field $\mathcal{V}\mapsto\hbar^nD_{\mathrm{loc}}'(\mathcal{V})[F]$ is the commutator of the constant field $F$ with the homological vector field $D_{\mathrm{loc}}$, which commutes with $D_{\mathrm{loc}}$ by~\eqref{eq:br-bianchi} and the Jacobi identity of vector fields; its flow is therefore an $L_\infty$ automorphism carrying $S_0$ to $S_\tau$, and it identifies the dressed brackets along the path. In the language of operators this is Lemma~\ref{lem:homotopy-operators}.
+\end{proof}
+
+Theorem~\ref{thm:br-scheme} is the statement that the renormalization freedom acts by redefinitions: on the brackets by an $L_\infty$ isomorphism, on solutions of the master equation by gauge transformations for exact counterterms and by coupling changes for non-exact ones (Section~\ref{subsec:working-def}).
+
+\subsubsection{Relation to the anomalous master Ward identity}\label{subsubsec:br-mwi}
+In perturbative algebraic quantum field theory the failure of the master Ward identity is a local functional of the interaction, the anomaly, and its Taylor coefficients are the counterparts of our brackets. Table~\ref{tab:br-paqft} lists the correspondence with verified equation numbers. The identifications are structural: the cited works are Lorentzian with weight $\ee^{\ii V/\hbar}$, and the factors of $\ii$ and the signs differ.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+\textbf{Object} & \textbf{Perturbative algebraic QFT} & \textbf{This chapter} \\
+\midrule
+anomaly map & linear symmetric $\Delta_A$ on the tensor algebra of local functionals, anomalous MWI~\cite[Thm.~7, eqs.~(5.11)--(5.12)]{BD}; anomalous Ward identity~\cite[Prop.~3, eq.~(337)]{Hollands}; renormalized QME~\cite[Prop.~4.1, eqs.~(68)--(69), (71)]{FR2} & $D_{\mathrm{loc}}$, Theorem~\ref{thm:br-local-defect} \\
+Taylor coefficients & interacting anomalies $\hat{A}_n$, quantum BRST operator and quantum antibracket~\cite[Def.~20, eqs.~(128), (130)]{TaslimiTehrani} & dressed brackets~\eqref{eq:br-dressed} \\
+derivative in an operator direction & MWI with the derivative of the anomaly~\cite[eq.~(70)]{FR2} & $\hat{s} = \{-\}_{S_{\mathrm{int}}}$, \eqref{eq:br-shat} \\
+consistency condition & \cite[Prop.~5, eq.~(364)]{Hollands}; \cite[Thm.~7]{Froeb}; \cite[eqs.~(73)--(74)]{FR2} & \eqref{eq:br-bianchi}, all entries equal \\
+higher identities & $\hat{q}^2 = 0$, derivation of the quantum antibracket, Jacobi identity up to $\hat{A}_3$~\cite[Cor.~21, eqs.~(134)--(136)]{TaslimiTehrani}; $L_\infty$ structure~\cite[Thm.~11]{Froeb} & \eqref{eq:br-linf} with $N = 1, 2, 3$, dressed \\
+finite renormalization & conjugation of the quantum BV operator~\cite[eq.~(84)]{FR2} & Theorem~\ref{thm:br-scheme} \\
+\bottomrule
+\end{tabularx}
+\caption{The higher brackets and the anomalous master Ward identity. Equation numbers refer to the versions: Brennecke--Dütsch arXiv v4, Hollands arXiv v4, Fredenhagen--Rejzner arXiv v3, Taslimi Tehrani arXiv v3.}
+\label{tab:br-paqft}
+\end{table}
+
+In these terms, the consistency condition of the anomaly is the quadratic identity~\eqref{eq:br-bianchi} with all entries equal to the interaction, $D_{\mathrm{loc}}(\mathcal{V}) = Q\mathcal{V} + \frac{1}{2}\{\mathcal{V},\mathcal{V}\} + \mathcal{A}(\mathcal{V})$ with $\mathcal{A} = \mathcal{O}(\hbar)$:
+\begin{equation}\label{eq:br-wz}
+\big(Q + \{\mathcal{V},-\}\big)\mathcal{A}(\mathcal{V}) + \mathcal{A}'(\mathcal{V})\Big[Q\mathcal{V} + \tfrac{1}{2}\{\mathcal{V},\mathcal{V}\}\Big] + \mathcal{A}'(\mathcal{V})\big[\mathcal{A}(\mathcal{V})\big] = 0,
+\end{equation}
+term by term the three terms of~\cite[eq.~(364)]{Hollands}, and its polarization is~\eqref{eq:br-linf}. The heat-kernel version adds the loop-by-loop graph formula~\eqref{eq:br-recursion} for every Taylor coefficient.
+
+\subsection{Several insertions: the identities in general form}\label{subsec:br-several}
+
+Products, deformations and marked lines all reduce to brackets with several entries, and the quantum BPS ring of the physical theory (Chapter~\ref{ring:sec}) uses four identities of this kind. We state them for any number of entries; each is a specialization of Theorem~\ref{thm:br-local-defect} or of Theorem~\ref{thm:br-linf}.
+
+\begin{lemma}[One source over a dg base]\label{lem:br-dg}
+Let $S_{\mathrm{int}}$ obey the quantum master equation over a pro-nilpotent dg base $(\mathbb{B},\dd_{\mathbb{B}})$, with $Q + \dd_{\mathbb{B}}$ in place of $Q$. There is a unique local differential $\hat{s}^{\mathbb{B}} = \dd_{\mathbb{B}} + s + \sum_{\substack{n\ge1\\\mathrm{loop\ orders}}}\hbar^ns^{\mathbb{B}}_n$ on $\Oloc(\sE)\otimes\mathbb{B}[[\hbar]]$ with
+\begin{equation}\label{eq:br-dg}
+\big(Q + \dd_{\mathbb{B}} + \{S_{\mathrm{int}}[L], -\}_L - \hbar\Delta_L\big)X_R[L] = \big(\hat{s}^{\mathbb{B}}X\big)_R[L]\quad\text{for all } L > 0,\qquad (\hat{s}^{\mathbb{B}})^2 = 0,
+\end{equation}
+and $D_{\mathrm{loc}}(S_{\mathrm{int}} + tX) = t\,\hat{s}^{\mathbb{B}}X$ in~\eqref{eq:br-local-defect}.
+\end{lemma}
+
+\begin{proof}
+This is Step~1 of the proof of Theorem~\ref{thm:br-local-defect}: the proof of Proposition~\ref{prop:amwi_op} with $Q$ replaced by $Q + \dd_{\mathbb{B}}$ and Input~\ref{inp:costello} over $\mathbb{B}\otimes\C[J,J']$.
+\end{proof}
+
+\begin{corollary}[Ward identity at separated points, $k$ insertions]\label{cor:br-separated}
+Let $\mathcal{O}_1,\dots,\mathcal{O}_k$ be smeared with test functions of pairwise disjoint supports, and define the joint insertion $(\mathcal{O}_1\cdots\mathcal{O}_k)_R[L]$ by $\ee^{-S_{\mathrm{int}}[L]/\hbar}(\mathcal{O}_1\cdots\mathcal{O}_k)_R[L] := \lim_{\eps\to0^+}\ee^{\hbar\dP{P(\eps,L)}}\big(\mathcal{O}^B_{1,\eps}\cdots\mathcal{O}^B_{k,\eps}\ee^{-S^B_{\mathrm{int},\eps}/\hbar}\big)$, as in~\eqref{ring:eq-joint}. Then no contact counterterm occurs, $D_{\mathrm{loc}}(S_{\mathrm{int}} + \sum_it_i\mathcal{O}_i) = \sum_it_i\,\hat{s}\mathcal{O}_i$, and
+\begin{equation}\label{eq:br-separated}
+\hat{s}_L\big(\mathcal{O}_1\cdots\mathcal{O}_k\big)_R[L] = \sum_{\substack{j\in\{1,\dots,k\}\\\mathrm{insertions}}}(-1)^{|\mathcal{O}_1|+\dots+|\mathcal{O}_{j-1}|}\big(\mathcal{O}_1\cdots(\hat{s}\mathcal{O}_j)\cdots\mathcal{O}_k\big)_R[L].
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+\emph{Step 1.} By Theorem~\ref{thm:br-local-defect}(3), $D_{\mathrm{loc},I} = 0$ for $|I|\ge2$, and the contact counterterms vanish by the support property of~\eqref{eq:br-bare}; by item~(4) the components with one source are $t_i\hat{s}\mathcal{O}_i$.
+
+\emph{Step 2.} With no contact counterterm, $\ee^{-V_t/\hbar} = \ee^{-S^B_{\mathrm{int},\eps}/\hbar}\prod_i(1 - t_i\mathcal{O}^B_{i,\eps}/\hbar)$, so the coefficient of $t_1\cdots t_k$ of $\ee^{-S_{\mathrm{int}}[L;\mathcal{V}]/\hbar}$ is $(-\hbar)^{-k}$ times the joint insertion times $\ee^{-S_{\mathrm{int}}[L]/\hbar}$, up to the Koszul sign of ordering the sources. By~\eqref{eq:costello-qme-exp} and~\eqref{eq:br-local-defect},
+\[
+(Q - \hbar\Delta_L)\ee^{-S_{\mathrm{int}}[L;\mathcal{V}]/\hbar} = -\tfrac{1}{\hbar}\sum_{\substack{i\\\mathrm{sources}}}t_i\,(\hat{s}\mathcal{O}_i)_R[L;\mathcal{V}]\,\ee^{-S_{\mathrm{int}}[L;\mathcal{V}]/\hbar},
+\]
+and the right side is the same generating function with $\mathcal{O}_i$ replaced by $\hat{s}\mathcal{O}_i$, one $i$ at a time. Lemma~\ref{lem:costello-shat}(1) turns the left side into $\hat{s}_L$ acting on the coefficients, and the coefficient of $t_1\cdots t_k$ gives~\eqref{eq:br-separated}; the passage from smeared to point insertions is Step~4 of the proof of Lemma~\ref{ring:lem-separated}.
+\end{proof}
+
+An integrated local functional $\mathcal{J}$ added to the action, such as the integrated descendant $\mathcal{J}_A$ of Lemma~\ref{ring:lem-JA}, changes the quantum differential by its dressed binary bracket. For several such deformations the changes are the dressed brackets with several integrated entries, and the quadratic identities organize them.
+
+\begin{corollary}[Deformation by integrated entries]\label{cor:br-integrated}
+Let $\mathcal{J}_1,\dots,\mathcal{J}_r$ be local functionals and $u_1,\dots,u_r$ square-zero parameters with $u_a\mathcal{J}_a$ even. For $I = \{a_1<\dots<a_p\}\subseteq\{1,\dots,r\}$ put
+\begin{equation}\label{eq:br-delta}
+\delta_{\mathcal{J}_I}\hat{s}\,(Y) := \{\mathcal{J}_{a_1},\dots,\mathcal{J}_{a_p}, Y\}_{S_{\mathrm{int}}}.
+\end{equation}
+Then the differential on operators of the deformed family $S_{\mathrm{int}} + \sum_au_a\mathcal{J}_a$ is $\hat{s} + \sum_{I\neq\emptyset}u_I\,\delta_{\mathcal{J}_I}\hat{s}$ (up to the Koszul signs of the parameters), $\delta_{\mathcal{J}_I}\hat{s}$ is local, and its tree part is $\{\mathcal{J}_a, -\}$ for $|I| = 1$ and zero for $|I|\ge2$. The quadratic identity~\eqref{eq:br-linf} with the entries $\mathcal{J}_1,\dots,\mathcal{J}_r,Y$ reads
+\begin{equation}\label{eq:br-integrated}
+\sum_{\substack{I\sqcup I' = \{1,\dots,r\}\\\mathrm{splittings}}}\pm\Big(\delta_{\mathcal{J}_I}\hat{s}\,\delta_{\mathcal{J}_{I'}}\hat{s} + \sum_{\substack{\emptyset\neq K\subseteq I'\\\mathrm{inner\ entries}}}\pm\,\delta_{\{\mathcal{J}_K\}_{S_{\mathrm{int}}},\,\mathcal{J}_{I}}\hat{s}\Big) = 0,
+\end{equation}
+where $\delta_{\mathcal{J}_\emptyset}\hat{s} = \hat{s}$, $\{\mathcal{J}_K\}_{S_{\mathrm{int}}}$ is the dressed bracket of the entries $\mathcal{J}_a$, $a\in K$, and the signs are the Koszul signs of~\eqref{eq:br-linf}. In particular:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item for $r = 1$: $\hat{s}\,\delta_{\mathcal{J}}\hat{s} + (-1)^{|\mathcal{J}|}\delta_{\mathcal{J}}\hat{s}\,\hat{s} = -\delta_{\hat{s}\mathcal{J}}\hat{s}$, which is~\eqref{ring:eq-deform} for $\mathcal{J} = \mathcal{J}_A$, $\hat{s}\mathcal{J}_A = \mathcal{J}_{\hat{s}A}$, up to the sign convention of the source;
+  \item for $r = 2$ and $\hat{s}\mathcal{J}_1 = \hat{s}\mathcal{J}_2 = 0$: the five terms $\delta_{\mathcal{J}_1}\hat{s}\,\delta_{\mathcal{J}_2}\hat{s}$, $\delta_{\mathcal{J}_2}\hat{s}\,\delta_{\mathcal{J}_1}\hat{s}$, $\hat{s}\,\delta_{\mathcal{J}_1\mathcal{J}_2}\hat{s}$, $\delta_{\mathcal{J}_1\mathcal{J}_2}\hat{s}\,\hat{s}$ and $\delta_{E}\hat{s}$ with $E = \{\mathcal{J}_1,\mathcal{J}_2\}_{S_{\mathrm{int}}}$ sum to zero with Koszul signs, which is~\eqref{ring:eq-quadratic}; here $E$ is the coefficient of $u_1u_2$ of the local defect, the defect $E_{AD}$ of the proof of Proposition~\ref{ring:prop-common-root}.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:br-local-defect} with the entries $u_a\mathcal{J}_a$ and $tY$, the coefficient of $t$ of $D_{\mathrm{loc}}$ is the Taylor coefficient of~\eqref{eq:br-dressed} with the entries $\mathcal{J}_I$ and $Y$, which is~\eqref{eq:br-delta}; this is the differential on operators of the deformed family by Lemma~\ref{lem:br-dg} applied over $\C[u_1,\dots,u_r]/(u_a^2)$ (with the partner sources of~\eqref{eq:dg-source-pair} when the $\mathcal{J}_a$ are not closed). Locality is Theorem~\ref{thm:br-local-defect}(1), and the tree part is Theorem~\ref{thm:br-local-defect}(2). In~\eqref{eq:br-linf} with the entries $\mathcal{J}_1,\dots,\mathcal{J}_r,Y$ for the dressed brackets, an unshuffle either puts $Y$ in the inner bracket together with $\mathcal{J}_{I'}$, which gives $\delta_{\mathcal{J}_I}\hat{s}\,\delta_{\mathcal{J}_{I'}}\hat{s}(Y)$, or leaves $Y$ outside with a nonempty $\mathcal{J}_K$ inside, which gives the second term; the empty inner bracket is $D_{\mathrm{loc}}(S_{\mathrm{int}}) = 0$. For $r = 1, 2$ the terms are those listed.
+\end{proof}
+
+The marked lines of the auxiliary pair of Definition~\ref{ring:def-aux} carry one more property: several marks from one integrated vertex to one point cancel.
+
+\begin{lemma}[Parallel marks, $r$ lines]\label{lem:br-parallel}
+Let $r\ge2$ auxiliary pairs be as in Definition~\ref{ring:def-aux}, let $E$ be an integrated local functional linear in $a_{1,\mathrm{aux}},\dots,a_{r,\mathrm{aux}}$, and $Z := b^{(0)}_{1,\mathrm{aux}}\cdots b^{(0)}_{r,\mathrm{aux}}B$. Then $\big[\delta_E\hat{s}(Z)\big]_{\mathrm{aux}=0} = 0$, and the same holds for every dressed bracket in which $r\ge2$ marked lines join one integrated vertex to $Z$.
+\end{lemma}
+
+\begin{proof}
+An auxiliary-free term contracts every $b^{(0)}_{k,\mathrm{aux}}$ with the vertex $E$ at $x$, the sole vertex carrying auxiliary fields. The density of $E$ is a $(0,2)$-form containing $a^{(i_1)}_{1,\mathrm{aux}}\cdots a^{(i_r)}_{r,\mathrm{aux}}$ with $i_1 + \dots + i_r\le2$, and $b^{(0)}$ pairs with $a^{(1)}$ or $a^{(2)}$ (Lemma~\ref{ring:lem-aux}(3)), so every $i_k\ge1$. For $r\ge3$ this is impossible. For $r = 2$, $i_1 = i_2 = 1$, and the two lines are $f_k(|x|)\,x^-{}_{\dot{a}}\dd x^{-\dot{a}}$ with the same displacement, whose wedge product vanishes. The physical lines of the graph carry no form degree in the auxiliary directions and leave this unchanged.
+\end{proof}
+
+\subsection{Marked brackets and the Leibniz rule}\label{subsec:br-marked}
+
+The product $AB$ of two operators at one point is a single composite operator, and its quantum differential differs from $\hat{s}(A)B \pm A\hat{s}(B)$. In the holomorphic twist, Gaiotto, Kulp and Wu turn the product into a bracket by an auxiliary free pair whose contraction is placed on a marked line~\cite[Sect.~4.3, eqs.~(4.18)--(4.19)]{GKW}, and the marked product obeys an exact Leibniz rule~\cite[Thm.~6.3]{LLC}. In the physical theory the construction is Definition~\ref{ring:def-marked}. In bracket language it reads as follows, with the auxiliary pair of Definition~\ref{ring:def-aux} and the integrated descendant $\mathcal{J}_A$ of Lemma~\ref{ring:lem-JA}:
+\begin{equation}\label{eq:br-marked}
+\{X_1,\dots,X_m,A,B\}^{(n),\gamma} := \big[\{X_1,\dots,X_m,\mathcal{J}_A,\, b^{(0)}_{\mathrm{aux}}B\}^{(n)}\big]_{\mathrm{aux}=0},\qquad
+A\star B = \pm\big[\{\mathcal{J}_A,\, b^{(0)}_{\mathrm{aux}}B\}_{S_{\mathrm{int}}}\big]_{\mathrm{aux}=0}.
+\end{equation}
+Setting the auxiliary fields to zero keeps the graphs in which the marked line $\gamma$ joins $\mathcal{J}_A$ to $b^{(0)}_{\mathrm{aux}}$, since each appears once. Three properties of the auxiliary pair enter (Lemma~\ref{ring:lem-aux}): (M1) the letter $b^{(0)}_{\mathrm{aux}}$ is closed, and $\hat{s}_{\mathrm{tot}}$ maps operators with auxiliary letters to operators with auxiliary letters; (M2) at tree level the marked line gives the product, $\{A,B\}^{(0),\gamma} = AB$; (M3) the integrated descendant obeys $\hat{s}_{\mathrm{tot}}\mathcal{J}_A = \mathcal{J}_{\hat{s}A}$, by the quantum descent identity of Proposition~\ref{ring:prop-descent}.
+
+\begin{proposition}[One-mark quadratic identities and the Leibniz rule]\label{prop:br-onemark}
+The dressed binary bracket of any solution of the quantum master equation obeys
+\begin{equation}\label{eq:br-binary}
+\hat{s}\{X,Y\}_{S_{\mathrm{int}}} + \{\hat{s}X,Y\}_{S_{\mathrm{int}}} + (-1)^{|X|}\{X,\hat{s}Y\}_{S_{\mathrm{int}}} = 0,
+\end{equation}
+the case $N = 2$ of~\eqref{eq:br-linf} for the dressed brackets. Under (M1)--(M3) the marked product obeys
+\begin{equation}\label{eq:br-leibniz}
+\hat{s}(A\star B) = (\hat{s}A)\star B + (-1)^{|A|}A\star(\hat{s}B),
+\end{equation}
+with the sign in~\eqref{eq:br-marked} fixed by (M2). With $m_j(A,B) := [A\star B]_{\hbar^j}$, so that $m_0(A,B) = AB$, and for $s_0$-closed $A$ and $B$, the coefficient of $\hbar^n$ reads
+\begin{equation}\label{eq:br-onemark-n}
+s_n(AB) - s_n(A)B - (-1)^{|A|}As_n(B) = -\sum_{\substack{j\in\{1,\dots,n\}\\\mathrm{marked\ orders}}}\Big(s_{n-j}\,m_j(A,B) - m_j(s_{n-j}A,B) - (-1)^{|A|}m_j(A,s_{n-j}B)\Big).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1.} The case $N = 2$ of~\eqref{eq:br-linf} for the dressed brackets has three terms with an inner bracket containing an entry, which are~\eqref{eq:br-binary}, and one with the inner bracket of no entries, $\{D_{\mathrm{loc}}(S_{\mathrm{int}}),X,Y\}_{S_{\mathrm{int}}} = 0$. The theory with the auxiliary pair is again a theory of Chapter~\ref{sec:costello}, so~\eqref{eq:br-binary} holds there.
+
+\emph{Step 2.} Take $X = \mathcal{J}_A$ and $Y = b^{(0)}_{\mathrm{aux}}B$. By (M1), $\hat{s}_{\mathrm{tot}}Y = \pm b^{(0)}_{\mathrm{aux}}\hat{s}B$, and the auxiliary-free part of $\hat{s}_{\mathrm{tot}}$ applied to an element is $\hat{s}$ applied to its auxiliary-free part; by (M3), $\{\hat{s}_{\mathrm{tot}}\mathcal{J}_A, Y\} = \{\mathcal{J}_{\hat{s}A}, Y\}$. Setting the auxiliary fields to zero in~\eqref{eq:br-binary} gives~\eqref{eq:br-leibniz}; (M2) gives the leading term. This is Theorem~\ref{ring:thm-marked}(2).
+
+\emph{Step 3.} Expand~\eqref{eq:br-leibniz} in $\hbar$ with $\hat{s} = \sum\hbar^ns_n$; for $s_0A = s_0B = 0$ the coefficient of $\hbar^n$ is~\eqref{eq:br-onemark-n}.
+\end{proof}
+
+Equation~\eqref{eq:br-onemark-n} expresses the failure of the Leibniz rule at $n$ loops through the marked brackets of lower order. In the twist, $m_j(A,B) = \frac{1}{j!}\{\mathcal{I}^j,A,B\}^{\gamma}$ has $j$ interaction vertices, at most $n$, one fewer than the $n + 1$ vertices of $Q_n$~\cite[eqs.~(6.17)--(6.18)]{LLC}. At one loop it reads $\Phi^{(1)}_2(A,B) = -s_0\,m_1(A,B)$: the Koszul bracket is the $s_0$-variation of the marked triangle with one interaction vertex (Figure~\ref{fig:br-overview}(c)), Theorem~\ref{ring:thm-marked}(4), which in the twist is~\cite[eqs.~(6.2), (6.17), (6.31)]{LLC}.
+
+The construction needs integrated descendants, and the reason is a degree count.
+
+\begin{lemma}[Marked lines need descendants]\label{lem:br-no-pair}
+Let a free BV theory have the kinetic term $\int b\,\mathcal{K}a$ with $(a,b)$ a conjugate pair of fields and a nonzero kinetic operator $\mathcal{K}$. Then the point letters $a(x)$, $b(x)$ are not closed. If the fields are form valued with $Q$ the de Rham or Dolbeault differential, the zero-form letters are closed, two zero forms have no contraction, and the inverse pairing joins a zero form to a top form, which an integrated entry supplies through its descendants.
+\end{lemma}
+
+\begin{proof}
+For a conjugate pair, $Qa(x) = \pm(\mathcal{K}a)(x)$ and $Qb(x) = \pm(\mathcal{K}^{\mathrm{t}}b)(x)$, nonzero as functionals when $\mathcal{K}\neq0$. For form-valued fields, $Q$ raises the form degree, so it annihilates the evaluation of the zero-form component at a point, and the pairing $\int a\wedge b$ (with the holomorphic volume form in the Dolbeault case) pairs degree $p$ with the complementary degree.
+\end{proof}
+
+The physical theory has these descendants for every operator through the quantum descent identity of Proposition~\ref{ring:prop-descent}, which is how Chapter~\ref{ring:sec} builds the chain-level marked product. The twist gives an independent proof of its consequence on the pages.
+
+\begin{corollary}[The pages are rings and the $d_r$ are derivations]\label{cor:br-derivation}
+Let $S_{\mathrm{int}}$ be a physical quantization matched to $\Ihol(\Wb(\hbar))$ as in Theorem~\ref{thm:obs}. For every $r\ge1$, the product of leading representatives is well defined on $\BPS_r^{\mathrm{phys}}$ and makes it a graded-commutative ring, and $d_r^{\mathrm{phys}}$ is a derivation of it. In particular, for $s_0$-closed $A$, $B$,
+\begin{equation}\label{eq:br-koszul-exact}
+\Phi^{(1)}_2(A,B) = s_1(AB) - s_1(A)B - (-1)^{|A|}As_1(B) \in s_0\big(\mathcal{F}\big).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+\emph{Step 1.} By Theorem~\ref{thm:obs}(1), $\mathcal{T}_{\mathrm{twist},\hbar}$ induces isomorphisms $\varphi_r$ of all pages, and $\varphi_1$ is induced by $\pi_\infty$, which is multiplicative (Proposition~\ref{prop:connection}(1)); hence $\varphi_1$ is a ring isomorphism $\BPS_1^{\mathrm{phys}}\to\BPS_1^{\mathrm{hol}}$. The page $\BPS_r$ is the quotient of the $r$-cycles by the $r$-boundaries, both subspaces of $\BPS_1$ (Definition~\ref{def:bps-pages}), and $\varphi_1$ maps these subspaces onto their holomorphic counterparts.
+
+\emph{Step 2.} In the holomorphic theory, which obeys the quantum master equation at the matched coupling, the $r$-cycles form a subring, the $r$-boundaries an ideal in it, the product of leading representatives is the product of $\BPS_r^{\mathrm{hol}}$, and $d_r^{\mathrm{hol}}$ is a derivation~\cite[Thm.~6.4]{LLC}. Pulling back by the multiplicative bijection $\varphi_1$ gives the same statements for the physical pages, and $d_r^{\mathrm{phys}} = \varphi_r^{-1}d_r^{\mathrm{hol}}\varphi_r$ is a derivation. At $r = 1$ the derivation property on classes of $s_0$-closed $A$, $B$ is~\eqref{eq:br-koszul-exact}, which is also Corollary~\ref{ring:cor-d1}.
+\end{proof}
+
+\subsection{Consequences}\label{subsec:br-consequences}
+
+\subsubsection{Koszul brackets through brackets}\label{subsubsec:br-koszul}
+The Koszul brackets $\Phi^{(n)}_k$ of~\eqref{eq:wf-koszul} measure how far $s_n$ is from a derivation on products of $k$ factors. In bracket language they are the graphs of $s_n$ whose cut component reaches every factor.
+
+\begin{proposition}[Koszul brackets as attached graphs]\label{prop:br-koszul}
+For $a_1,\dots,a_k\in\mathcal{F}$, $\Phi^{(n)}_k(a_1,\dots,a_k)$ is the sum of the graphs of~\eqref{eq:br-sn} on the vertex $a_1\cdots a_k$, after the subtraction of~\eqref{eq:br-recursion}, in which the component carrying the cut is joined by at least one line to each factor $a_i$. Consequently $\Phi^{(n)}_k = 0$ for $k > n+1$, and the finite counterterm entries $\{\delta S_j,-\}$ contribute to $\Phi^{(n)}_1$ alone.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: attached sets.} By the proof of Proposition~\ref{prop:wf-letter-bound}, after the subtraction every graph of $T_L(s_n(a_1\cdots a_k))$ acts through its cut component on the letters it reaches and multiplies the others. Grouping graphs by the set $J$ of factors reached, $s_n(a_1\cdots a_k) = \sum_J\pm\,G_J(a_J)\,a_{J^c}$, where $G_J(a_J)$ is the sum of graphs reaching every factor in $J$, the same for every word containing $a_J$.
+
+\emph{Step 2: inversion.} The Koszul bracket is the alternating sum $\Phi_k(a_1,\dots,a_k) = \sum_{J}(-1)^{k-|J|}\pm s_n(a_J)\,a_{J^c}$. Inserting Step~1 and using $\sum_{J'\subseteq J\subseteq\{1,\dots,k\}}(-1)^{k-|J|} = \delta_{J',\{1,\dots,k\}}$ gives $\Phi_k = G_{\{1,\dots,k\}}$.
+
+\emph{Step 3: counting.} A cut component joined to the vertex by $k$ lines closes at least $k - 1$ loops through it, so $k - 1\le n$ by~\eqref{eq:wf-loop-count}. A bracket $\{\delta S_j,-\}^{(0)}$ is the antibracket, a derivation, whose graphs reach one factor.
+\end{proof}
+
+At one loop, Proposition~\ref{prop:br-koszul} writes $\Phi^{(1)}_2(A,B)$ through the brackets of~\eqref{eq:br-s1} with zero, one and two interaction vertices: the cut self-loop joining a letter of $A$ to a letter of $B$, the bubbles in which one vertex absorbs one letter of each, and the triangles with one spoke on each factor. In the twist the triangle alone survives, and $\Phi^{(1)}_2$ is the collision term~\cite[eq.~(6.2)]{LLC}; on $s_0$-closed factors it is $s_0$-exact by~\eqref{eq:br-koszul-exact}, with the explicit primitive $-m_1(A,B)$ of~\eqref{eq:br-onemark-n}, the marked triangle of Theorem~\ref{ring:thm-marked}(4).
+
+\subsubsection{$\hat{s}^2 = 0$ as a shadow of the quadratic identities}\label{subsubsec:br-shadow}
+Take $N = m + 1$ entries $S_{\mathrm{int}},\dots,S_{\mathrm{int}},\mathcal{O}$ in~\eqref{eq:br-linf}, multiply by $\frac{1}{m!}$ and sum over $m$. The terms whose inner bracket contains $\mathcal{O}$ assemble into $\hat{s}\hat{s}\mathcal{O}$, and the others into $\{D_{\mathrm{loc}}(S_{\mathrm{int}}),\mathcal{O}\}_{S_{\mathrm{int}}}$, as in~\cite[eqs.~(6.6)--(6.7)]{LLC}:
+\begin{equation}\label{eq:br-s2}
+\hat{s}^2\mathcal{O} = -\big\{D_{\mathrm{loc}}(S_{\mathrm{int}}),\mathcal{O}\big\}_{S_{\mathrm{int}}} = 0,\qquad\text{at order }\hbar^n:\quad \sum_{\substack{a+b=n\\\mathrm{loop\ orders}}}s_as_b = 0 .
+\end{equation}
+The consistency condition~\eqref{eq:wf-consistency} is thus the image of the unary identities. The two-loop closure $Q_0Q_2 + Q_2Q_0 + Q_1Q_1 = 0$ of~\eqref{eq:q2-closure}, established on every triple of letters and on four-letter words, tests the identities~\eqref{eq:br-linf-n} with one operator entry at $n = 2$, in the twist-adapted scheme, where by the Laman count it is the single identity with entries $\mathcal{I},\mathcal{I},\mathcal{I},\mathcal{I},\mathcal{O}$. It leaves untested the identities with two or more entries besides the interaction, among them the binary identity~\eqref{eq:br-binary} and the one-mark identities~\eqref{eq:br-onemark-n}, and the contact counterterms of products. Subsection~\ref{subsec:br-check} tests the binary identity with one integrated entry.
+
+\subsubsection{The twist intertwines the brackets}\label{subsubsec:br-twist}
+Theorem~\ref{thm:obs} compares the unary brackets. The comparison extends to all brackets.
+
+\begin{theorem}[The twist as an $L_\infty$ quasi-isomorphism; sketched]\label{thm:br-twist}
+Let $S_{\mathrm{int}}$ be matched to $\Ihol(\Wb(\hbar))$ as in Theorem~\ref{thm:obs}. The twist map extends to a formal local map $\mathcal{V}\mapsto\Ttwist(\mathcal{V})$ on physical local functionals near $S_{\mathrm{int}}$, with $\Ttwist(S_{\mathrm{int}}) = \Ihol(\Wb(\hbar))$, whose Taylor coefficients form an $L_\infty$ quasi-isomorphism from the physical dressed brackets to the holomorphic dressed brackets of~\cite[Def.~3.4]{LLC}; its linear part is $\mathcal{T}_{\mathrm{twist},\hbar}$ of Theorem~\ref{thm:obs}.
+\end{theorem}
+
+\begin{proof}[Sketch]
+\emph{Step 1.} Each step of $\Ttwist$ (dressing, transport, pushforward) is built from Wick maps $\ee^{\hbar\dP{P'}}$ that obey the intertwining identity of Proposition~\ref{prop:bv-rg-intertwine} with their own boundary Laplacians, and it is linear over the base. Applied to the $k$-source family over $\mathbb{A}_k$, it maps a family with defect $D_{\mathrm{loc}}(\mathcal{V})_R$ to a family whose defect is the image insertion, as for one source in Step~1 of the proof of Theorem~\ref{thm:obs}.
+
+\emph{Step 2.} The image family is again the effective family of a local series $\Ttwist(\mathcal{V})$ by Propositions~\ref{prop:dressing} and~\ref{prop:push}(3), and uniqueness of the holomorphic local defect gives $\Ttwist'(\mathcal{V})[D_{\mathrm{loc}}(\mathcal{V})] = D^{\mathrm{hol}}_{\mathrm{loc}}(\Ttwist(\mathcal{V}))$, the $L_\infty$-morphism property as in Theorem~\ref{thm:br-scheme}.
+
+\emph{Step 3.} Its linear part at $S_{\mathrm{int}}$ is $\mathcal{T}_{\mathrm{twist},\hbar}$, a quasi-isomorphism by Theorem~\ref{thm:obs}(1).
+
+Step~1 for families with several sources and their contact counterterms, and the locality in Step~2, are the points that this sketch asserts and the article proves for one source.
+\end{proof}
+
+The two-loop supercharge is the worked example. In the twist-adapted scheme, $s_2$ on letters is $\frac{1}{3!}\{\mathcal{I},\mathcal{I},\mathcal{I},\mathcal{O}\}^{\mathrm{hol}}$, the fan of~\eqref{eq:q2-general}. On the physical side, \eqref{eq:br-sn} at $n = 2$ contains brackets with any number of entries, and the three-letter kernel $\Phi^{(2)}_3$ is carried by the graphs of $\frac{1}{3!}\{S_{\mathrm{cl}},S_{\mathrm{cl}},S_{\mathrm{cl}},\mathcal{O}\}^{(2)}$ with three cubic vertices that reach three letters. By Proposition~\ref{prop:q2-standard} these are the fans, while the bubble and quartic-vertex graphs, which belong to $\frac{1}{2}\{S_{\mathrm{cl}},S_{\mathrm{cl}},\mathcal{O}\}^{(2)}$ and $\{S_{\mathrm{cl}}^{(4)},S_{\mathrm{cl}}^{(3)},\mathcal{O}\}^{(2)}$, vanish on that kernel; here $S_{\mathrm{cl}}^{(3)}$, $S_{\mathrm{cl}}^{(4)}$ are the cubic and quartic parts. The quadratic identity~\eqref{eq:br-linf-n} at $n = 2$ with entries $S_{\mathrm{int}},\dots,S_{\mathrm{int}},\mathcal{O}$, projected on letters, is the closure~\eqref{eq:q2-closure}.
+
+\subsection{A test of the binary identity with an integrated counterterm entry}\label{subsec:br-check}
+
+The closure~\eqref{eq:q2-closure} tests the identities with the interaction and one operator as entries, at one value of the couplings. The identity~\eqref{eq:br-integrated} with one integrated entry is a different statement. Take for $\mathcal{J}$ the integrated deformation of the antichiral superpotential, $\Wb\mapsto\Wb + w\,\Wb_1$ with $\Wb_1$ a gauge-invariant cubic; it is closed, $\hat{s}\mathcal{J} = 0$, and Corollary~\ref{cor:br-integrated}(1) states that $\delta_{\mathcal{J}}\hat{s} = \partial_w\hat{s}$ commutes with $\hat{s}$. In the twist-adapted scheme, where $\hat{s}$ on letters is $Q = \sum_n\hbar^nQ_n$ with the fan kernels of Chapter~\ref{sec:q2}, its first two orders are
+\begin{equation}\label{eq:br-check}
+\begin{aligned}
+&Q_0\,\partial_wQ_1 + \partial_wQ_1\,Q_0 + Q_1\,\partial_wQ_0 + \partial_wQ_0\,Q_1 = 0,\\
+&Q_0\,\partial_wQ_2 + \partial_wQ_2\,Q_0 + Q_1\,\partial_wQ_1 + \partial_wQ_1\,Q_1 + Q_2\,\partial_wQ_0 + \partial_wQ_0\,Q_2 = 0 .
+\end{aligned}
+\end{equation}
+The first line is also the two-loop closure in the scheme with the finite coupling counterterm $\hbar\,\Wb_1$, i.e.\ with $\Wb(\hbar) = \Wb + \hbar\Wb_1$ in~\eqref{eq:q2-other-schemes}, given the closure at $\Wb$: by Theorem~\ref{thm:br-scheme} this scheme is the image of the twist-adapted one under an $L_\infty$ isomorphism with a non-exact counterterm, a change of coupling. Neither line follows from the closure at a single coupling.
+
+\begin{proposition}[The binary identity with an integrated entry through two loops]\label{prop:br-check}
+For $\mathfrak{su}_2$ with $\cR = \mathbf{2}\oplus\mathbf{2}\oplus\mathbf{3}$, for $\mathfrak{su}_2\oplus\mathfrak{u}_1$ with $\cR = \mathbf{2}_{+1}\oplus\mathbf{2}_{-1}\oplus\mathbf{1}_0$, and for $\mathfrak{u}_1$ with charges $(1,-1,0)$, each with a generic invariant $\Wb$ and a generic invariant $\Wb_1$, the first line of~\eqref{eq:br-check} holds on all words of two and three letters with at most one derivative on each letter and on a sample of four-letter words; the second line holds on all words of three letters without derivatives, and for $\mathfrak{su}_2$ also on all three-letter words with at most one derivative on each letter and on a sample of four-letter words. With a non-invariant $\Wb_1$, for which $\hat{s}\mathcal{J}\neq0$, the first line fails, as Corollary~\ref{cor:br-integrated}(1) requires; omitting the terms $Q_1\,\partial_wQ_1 + \partial_wQ_1\,Q_1$ makes the second line fail.
+\end{proposition}
+
+\subsection{Status}\label{subsec:br-status}
+
+Proved, with the article's Inputs: the multi-source master identity (Proposition~\ref{prop:br-master}); the local defect (Theorem~\ref{thm:br-local-defect}); the definition and graph formula of the brackets (Definition~\ref{def:br-brackets}, Proposition~\ref{prop:br-graph}); the bracket formula for $s_n$ (Theorem~\ref{thm:br-sn}); the quadratic identities and the $L_\infty$ structure (Theorem~\ref{thm:br-linf}); the action of finite renormalizations (Theorem~\ref{thm:br-scheme}); the identities for several insertions (Lemma~\ref{lem:br-dg}, Corollaries~\ref{cor:br-separated} and~\ref{cor:br-integrated}, Lemma~\ref{lem:br-parallel}); the Koszul brackets (Proposition~\ref{prop:br-koszul}); the ring structure of the pages (Corollary~\ref{cor:br-derivation}). Proved given the properties (M1)--(M3) of the auxiliary pair, which Chapter~\ref{ring:sec} establishes: the one-mark identities and the Leibniz rule (Proposition~\ref{prop:br-onemark}). Sketched: the twist as an $L_\infty$ quasi-isomorphism (Theorem~\ref{thm:br-twist}).
