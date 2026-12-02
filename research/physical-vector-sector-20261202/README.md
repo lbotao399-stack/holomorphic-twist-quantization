@@ -1,0 +1,30 @@
+# Direct physical supercharge calculation
+
+Starting point: main e1c7e80a07d7620ff426bcb99c7ec892fd3d6e14. The manuscript's projected two-letter and fan results are regression checks, not a substitute for off-shell vector-sector Wick calculations. In particular Chapters 3–4 already contain specific BMHV and standard-gauge cut boxes, and Stage 31 already documents the finite bilinear heat-kernel restoration. The same Stage 31 before its selected ghost-channel test leaves the bulk \(cVV\) component of the cut defect and the unprojected trilinear primitive open. The two-loop general kernel principally computes the \(3\to2\) representative in a twist-adapted scheme; full standard-gauge, scheme-dependent \(s_2\) is separate.
+
+## What is being computed
+
+The full operator here is the differential induced on renormalized local insertions after matching the same physical theory, not a lone vertex renormalization or an anomaly in the conserved SUSY charge. Retain the ordinary BRST, rigid supersymmetry and translation ghost sources in the physical master action before isolating the chosen supercharge; the Ward identities needed for that isolation must first hold on the full extended system. At one loop keep bulk restoration, composite mixing, the graphs with one marked operator and all defect/cut placements. At two loops keep one-loop counterterm insertions, forests, evanescent mixing (including evanescent-times-pole terms), and connected higher-source contacts where required. Report the bulk BV derivation, the renormalized composite representative, and the induced twisted/BPS component separately.
+
+Begin with pure semisimple SYM as a control; extend to any anomaly-free unitary representation and invariant renormalizable superpotential, with complex matter handled by the sterile-partner four-component BMHV continuation, not by assuming a gauge-invariant real-Majorana metric. Abelian factors, when included, must come with their own normalization conditions and Ward identities. A nonvanishing gauge anomaly obstructs this comparison rather than giving a scheme choice.
+
+## Graph census and test contract
+
+For a connected graph with one marked bare vertex of field valence \(n\), bulk vertices of valences \(r_i\) and \(h\) loops, half-edge counting requires
+\[
+ E=n+\sum_i(r_i-2)-2h.
+\]
+Here \(E\) counts all external ordinary BV slots and field antifields, with the constant rigid coefficients recorded separately; include nonlinear terms from the operator vertex at each actual valence. A marked edge replaces a propagator, not the underlying incidence. Count the retained auxiliary/nonminimal variables as dictated by the fixed gauge; treat quadratic free mixing in the inverse or enumerate explicit insertions, never both. Ghost degree, Grassmann parity, color, coupling, and orientations are subsequent filters, not substitutes for incidence.
+
+For an ordinary one-loop two-field source with four physical output fields, the cubic/quartic bulk candidates are four cubics, two cubics plus one quartic, or two quartics. The source's nonlinear three-field part adds three cubics or one cubic plus one quartic; its four-field part adds two cubics or one quartic. Derived from the equation above; none is declared zero merely by cohomology. Attach external vectors independently at the original insertion and its nonlinear contacts, throughout the internal paths and vertices, and in the output. Use generic nonexceptional physical momenta before Taylor extraction. Label each configuration with origin, color/Grassmann signs, numerator, regularized integral, subtractions/finite local part, and comparison status. For a full fixed-jet row require every entry computed or ruled out by a graph-level reason, then verify the Slavnov–Taylor identity and the twist reduction.
+
+With weakly equivalent schemes at the same couplings and a normalized operator map \(T=1+\hbar R_1+\hbar^2 R_2+\dots\) from DR to heat kernel, 
+\[
+ s_1^{HK}-s_1^{DR}=[R_1,s_0],\qquad
+ s_2^{HK}-s_2^{DR}=[R_2,s_0]+R_1s_1^{DR}-s_1^{HK}R_1 .
+\]
+These follow from \(s^{HK}T=T s^{DR}\), not from comparing raw diagrams. If renormalized couplings are not identified, fix their matching first. Use the manuscript's C111 signs in comparisons and state any temporary changes of weight convention.
+
+## First checkpoint
+
+[Ordered four-vector box and marked kinetic insertion](ordered-vector-box.md): a physical, unprojected gaugino-sector computation in both regularizations, including the finite evanescent tensor and the off-shell four-vector kinetic-source channel. No claim to have computed the restored full \(s_1\). Next isolate the linear vector-antifield row and bulk \(cVV\)/\(\xi VV\bar\lambda\) completion, then assemble a nonlinear composite row with incoming and outgoing vector components. Only move the claimed full-operator result to \(s_2\) after one-loop graph census, finite scheme map and checks are explicit.
