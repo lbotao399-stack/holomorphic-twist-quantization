@@ -1,5 +1,7 @@
 # Free antifield variation and an off-shell scale check for the scalar source
 
+> **Update:** The ordinary residual below is from a five-graph output list. The [second nonlinear-curvature bubble](scalar-source-second-curvature-bubble.md) supplies precisely the opposite slope, reproducing the direct-UV raw cut after sewing. The incoming antifield derivation below is unchanged.
+
 Use the [finite-scale ordinary source entries](scalar-source-finite-scale-ordinary.md) and [finite-scale dressed cuts](xi-one-scalar-heat-cut-row.md). All fields are the fixed standard-gauge BV coordinates of that calculation, with \(B'\) retained, and \(L\) is finite. Write \(p,q\) for the exterior vector and gaugino momenta, \(r=p+q\), \(B=\gamma_\mu,\ P=\not p,\ Q=\not q\), \(G=g^2\operatorname{tr}_{\rm ad}(T^bT^d)/(4\pi)^2\), \(\mathfrak c=g^2C_A/(4\pi)^2\), and \(\mathcal L_2=\log(L\mu^2)-\log4,\ \mathcal L_3=\log(L\mu^2)-\log8\). In this color row \(G=-\mathfrak c\delta_{bd}\).
 
 ## The incoming antifield term does feed the off-shell physical row

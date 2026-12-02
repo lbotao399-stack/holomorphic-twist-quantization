@@ -1,5 +1,7 @@
 # Finite-scale ordinary scalar-source entries, including an antifield source
 
+> **Update:** The ordinary output sum below omits the [second nonlinear-curvature bubble](scalar-source-second-curvature-bubble.md). Add its ordinary entry at the same finite scale. The incoming antifield graph and the four triangle contributions are unchanged.
+
 Consider the same pure-SYM operator \(O=\frac12\Lambda^TC\Lambda\) as in the [scalar Ward row](xi-one-scalar-heat-cut-row.md), in the canonical standard gauge and at the chosen chiral rigid ghost. Take heat edges \(P(\varepsilon,L)\) **before** numerator cancellation. Define \(p,q\) to be exterior vector and gaugino momenta in the physical-output row, \(r=p+q,\ B=\gamma_\mu,\ P=\not p,\ Q=\not q\), \(G=g^2\operatorname{tr}_{\rm ad}(T^bT^d)/(4\pi)^2\), and \(\mathfrak c=g^2C_A/(4\pi)^2\). Use fixed fields and minimal cutoff subtraction at scale \(\mu\). Define \(\mathcal L_2=\log(L\mu^2)-\log4\), \(\mathcal L_3=\log(L\mu^2)-\log8\). These are local Taylor coefficients at **fixed finite** \(L\), not Taylor coefficients of the unregulated massless functions at \(p=q=0\).
 
 ## 1. Physical outgoing source at finite \(L\)

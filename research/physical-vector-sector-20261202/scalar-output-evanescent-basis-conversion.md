@@ -1,5 +1,7 @@
 # Evanescent output-basis conversion for the scalar Ward comparison
 
+> **Update:** The direct evanescent subtotal below already contains the mixed-index counterpart of the [second nonlinear-curvature bubble](scalar-source-second-curvature-bubble.md). The ordinary full-output matching must include that bubble, without adding its evanescent subtotal again.
+
 There are two distinct dimensionally continued versions of the **same four-dimensional** classical output \(s_0O\) for \(O=\Lambda^TC\Lambda/2\).
 
 * \(F_{\rm full,d}\) uses the full vector curvature and the full Majorana chain. This is the literal output insertion used in [the ordinary curvature matching](scalar-output-remaining-ordinary.md).
