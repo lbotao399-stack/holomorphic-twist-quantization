@@ -40,10 +40,10 @@ $g^3/(4\pi)^2$, with the rigid ghost and exterior fields suppressed.
 
 | Exterior field at the source | Hat-independent tag | Coefficient of $d-4$ |
 | --- | ---: | ---: |
-| Rigid, curvature spectator | $-7ab/2$ | $-3ab/4$ |
-| Rigid, gluino spectator | $-(a^2+b^2)/2-5ab$ | $0$ |
+| Rigid, curvature spectator | $-3ab$ | $-2ab/3$ |
+| Rigid, gluino spectator | $-2ab$ | $(a^2+b^2)/12+ab/4$ |
 | Gauge, curvature spectator, one rigid mixing | $5ab/2$ | $7ab/12$ |
-| Sum of these primitive cycles | $-(a^2+b^2)/2-6ab$ | $-ab/6$ |
+| Sum of these primitive cycles | $-5ab/2$ | $(a^2+b^2)/12+ab/6$ |
 
 The reduced and unreduced sources agree separately by cyclic sequence,
 momentum monomial, and hat tag. They share the propagators, momentum
@@ -61,15 +61,53 @@ $t^{\epsilon-1}e^{-tM^2}$ after Gaussian integration. In spherical
 coordinates the angle and radius Pochhammer symbols cancel before
 the expansion in $\epsilon$. Differentiating only the angular
 denominator would introduce a spurious term. The explicit
-$d-4=-2\epsilon$ tag therefore contributes $+ab/3$ to the local
+$d-4=-2\epsilon$ tag therefore contributes $-(a^2+b^2)/6-ab/3$ to the local
 evanescent-times-pole part of these primitive cycles, before the
 Ward difference. This argument does not compute the finite massless
 amplitude at exceptional momenta.
 
 Bridges, source partners, and the Ward-completed outgoing subtraction
-are not included. In particular, $+1/3$ is not to be subtracted on its
-own from the bare relative coefficient $+8$.
+are not included. This primitive evanescent part cannot be subtracted
+on its own from the bare relative coefficient $+8$.
 
 Run **OPENBLAS_NUM_THREADS=1 python replay_outgoing_charged.py** with
 the Stage 36 derivative replay files described in the bare-probe note.
 The JSON output retains individual sequences, including zero sequences.
+
+## Independent Ward check and Taylor denominator correction
+
+At rigid degree zero couple the classical rigid tensor, with the rigid
+ghost removed, to an ordinary dual adjoint spurion with arbitrary profile.
+On the neutral Cartan jet its adjoint tensor vanishes and its neutral
+component has zero first variation. Thus the source-antifield contact
+and the source–bulk-pole bracket vanish on this jet. The ordinary
+Slavnov test with an affine Cartan ghost then says that a constant
+shift of the Cartan vector cannot change the completed pole. It
+follows that the pole at $a=0$ or $b=0$ must vanish with the
+corresponding zero-momentum **vector slot retained**. The other vector
+packet carries nonzero operator transfer. This is a test of a local
+Taylor polynomial, not a loop evaluation at exceptional momenta.
+
+That test exposed an error in the previous specialized propagator
+Taylor tag. For a null momentum shift $P$, the actual expansion is
+$$\frac{1}{(k+P)^2}
+ =\frac{1}{k^2}-\frac{2k\cdot P}{(k^2)^2}
+ +\frac{(2k\cdot P)^2}{(k^2)^3}+\cdots.$$
+Previously each increment added a numerator but did not raise the
+denominator exponent. The logarithmic extraction thus misclassified
+terms. The generic Stage 25 propagator already used the correct
+denominator power. The specialized expansion now agrees term by term
+with both that generic implementation restricted to the probe and the
+geometric series, through degree three for five routings.
+
+On the rigid gluino-spectator row the coefficient of either pure square
+is $5/3$ from one cubic gauge vertex, $1/3$ from one quartic gauge
+vertex, and $-2$ from two cubic gauge vertices. The sum is zero as
+required. The rigid curvature-spectator and gauge/mixing rows only have
+mixed momentum support. These checks do not require an extra diagram
+or a finite counterterm to cancel the old pure-square **pole**.
+
+The prior primitive outgoing table is superseded by the corrected
+table above. The two connection rows of the bare derivative probe
+are unchanged under this correction; see the separate bare-probe
+replay for its full result.

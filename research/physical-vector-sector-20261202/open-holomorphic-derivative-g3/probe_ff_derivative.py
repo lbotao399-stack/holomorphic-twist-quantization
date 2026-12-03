@@ -25,6 +25,9 @@ class Probe(B.Engine):
 
     def inv_sq(self, mom):
         loop, ext = mom
+        # Each step of the geometric series contributes an additional
+        # denominator k^2, as well as one factor 2 loop k.P. The first
+        # key is the inverse-denominator power, not a numerator tag.
         lin = {}
         for j,c in enumerate(ext):
             if not c:
@@ -34,7 +37,7 @@ class Probe(B.Engine):
                     continue
                 k,e = [0]*4, [0]*(4*self.NE)
                 k[i],e[4*j] = 1,1
-                lin[(0,tuple(k),tuple(e))] = np.array(2*loop*c*v)
+                lin[(1,tuple(k),tuple(e))] = np.array(2*loop*c*v)
         res = term = B.PT([], {(1,self.zero_k,self.zero_e): np.array(1.)})
         for _ in range(self.EMAX):
             term = self.scale(self.mul(term, B.PT([],lin)), -1)

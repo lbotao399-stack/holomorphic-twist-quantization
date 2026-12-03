@@ -140,9 +140,14 @@ def main(mode):
         (L.OUT/f"outgoing-charged-{mode}.json").write_text(json.dumps(out,indent=2)+"\n")
     Q = S.Rational
     target = ({((1,1),0): Q(5,2), ((1,1),1): Q(7,12)} if ghost else
-              {((0,2),0): -Q(1,2), ((1,1),0): -Q(17,2), ((2,0),0): -Q(1,2),
-               ((1,1),1): -Q(3,4)})
+              {((1,1),0): -Q(5), ((1,1),1): -Q(5,12),
+               ((0,2),1): Q(1,12), ((2,0),1): Q(1,12)})
     assert {key: value for key, value in summed.items() if value} == target
+    if not ghost:
+        # Independent ordinary-gauge Ward check, keeping the vector of
+        # momentum zero as an external insertion.
+        for degree in ((0,2), (2,0)):
+            assert summed[degree,0] == 0
     print(mode, len(out), "sequence comparisons passed", target, flush=True)
 
 
