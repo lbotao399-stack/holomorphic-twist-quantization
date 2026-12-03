@@ -84,3 +84,5 @@ In the local basis \(\rho^2,\ p\cdot q,\ \not p\not q\), the \(\rho^2\) coeffici
 in the same units and at fixed tree field coordinates. The subtraction sign is stated explicitly so it can be inserted in either convention for the source-map commutator. This is the ordinary source-normalization part, **not** the direct BMHV evanescent source insertion, the bulk Ward sewing, the Costello cut sum, or a value of \(s_1 O_F\) on cohomology. A different literal DR outgoing avatar can shift the separate outgoing value.
 
 [Replay](replay-curvature-squared-outgoing-source.js) evaluates the angular jets with the signed Clifford product and full-dimensional spherical moments, and independently checks the derivative of the DR jet.
+
+[The independent literal BMHV insertion](curvature-squared-evanescent-matter-source.md) computes the hatted avatar change. It belongs either in the literal outgoing comparison or as a separate marked defect, not both.
