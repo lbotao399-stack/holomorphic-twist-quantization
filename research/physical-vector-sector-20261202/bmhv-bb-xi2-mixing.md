@@ -9,7 +9,7 @@ spinor. Work at \(g^2t^2\), off shell, with external
 \(\theta(p)=\lambda^{\ddagger-}(p)\) and the projected gaugino
 \(\bar\lambda(q)\). Both \(p,q\) are barred momenta and
 \(\rho=p+q\) is the transfer to the local mark. Use the
-[shifted BMHV action](../../article_current/sec2_primer.tex)
+[shifted BMHV action](https://github.com/lbotao399-stack/holomorphic-twist-quantization/blob/3dbdd6e35494fb3d5fc5061ffeca2ffb8d4c8f4a/article_current/sec2_primer.tex)
 with weight \(e^{-S_d/\hbar}\), \(\partial\mapsto+ik\),
 \(\{\gamma^M,\gamma^N\}=2g^{MN}\), \(d=4-2\epsilon\).
 We write \(C_{\rm adj}\) for \(C_{ABC}C_{FBC}/\delta_{AF}\)

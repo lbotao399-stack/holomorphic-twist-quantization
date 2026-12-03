@@ -2,7 +2,7 @@
 
 The target is pure \(\mathcal N=1\) SYM, not the Lorentz-scalar \(F^2\)
 source. On the BV complex the dictionary of the
-[holomorphic-twist manuscript](../../article_current/sec3_action_gauges.tex)
+[holomorphic-twist manuscript](https://github.com/lbotao399-stack/holomorphic-twist-quantization/blob/3dbdd6e35494fb3d5fc5061ffeca2ffb8d4c8f4a/article_current/sec3_action_gauges.tex)
 is \(b_A=-\widehat f_A/4\), with
 \(\widehat f_A=\kappa_{AB} f_{++}^B+2i\lambda^{\ddagger-}_A\).
 Thus \(O_b=\kappa^{AB}b_A b_B=O_{\widehat f}/16\), where

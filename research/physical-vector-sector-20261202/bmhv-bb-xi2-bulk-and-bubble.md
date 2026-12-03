@@ -11,9 +11,9 @@ Here bars on the curvature and gamma matrices restrict their
 external components to four dimensions, but \(d=4-2\epsilon\) in
 the loop. All momenta are nonexceptional. We use the shifted
 Feynman-gauge BMHV action in
-[eq. (bmhv-full-action)](../../article_current/sec2_primer.tex)
+[eq. (bmhv-full-action)](https://github.com/lbotao399-stack/holomorphic-twist-quantization/blob/3dbdd6e35494fb3d5fc5061ffeca2ffb8d4c8f4a/article_current/sec2_primer.tex)
 and the external spinor projection in
-[the BMHV spinor lemma](../../article_current/sec3_dr_oneloop.tex).
+[the BMHV spinor lemma](https://github.com/lbotao399-stack/holomorphic-twist-quantization/blob/3dbdd6e35494fb3d5fc5061ffeca2ffb8d4c8f4a/article_current/sec3_dr_oneloop.tex).
 The source remains the full homogeneous BV representative.
 
 ## 1. Bulk \(\Delta_0\): zero for the two-field \(t^2g^2\) primitive

@@ -17,7 +17,7 @@ where \(e_+\) selects the first chiral component.
 
 In the **action** the mixing comes from
 \((-i\bar\xi\gamma^M\lambda)\partial_M c'\), as printed in
-[the tree Ward check](../../article_current/sec2_primer.tex).
+[the tree Ward check](https://github.com/lbotao399-stack/holomorphic-twist-quantization/blob/3dbdd6e35494fb3d5fc5061ffeca2ffb8d4c8f4a/article_current/sec2_primer.tex).
 Both \(\lambda\) and \(c'\) are odd, and \(\xi\) is commuting.
 Thus in the Wick-slot order used in
 [the previous calculation](bmhv-bb-xi2-mixing.md) it is
