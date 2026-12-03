@@ -4,13 +4,13 @@ Assemble the one-loop local master-equation row with external \(\xi,V,\bar\phi,\
 
 ## 1. Signed local variation in the Majorana coordinates
 
-Let \(a=ge_i\) for the exterior flavor, \(b=-i\sqrt2\), \(\Psi_L=P_L\Psi\), and let \(\bar\xi\) denote the row formed from the constant chiral ghost by charge conjugation, in the tree normalizations of the [physical BV action](../../article_current/sec3_action_gauges.tex). Write \(F^V_{\mu\nu}=\partial_\mu V_\nu-\partial_\nu V_\mu\) for the Abelian curvature, to distinguish it from the matter auxiliary \(F\). Put
+Let \(a=ge_i\) for the exterior flavor, \(b=+i\sqrt2\), \(\Psi_L=P_L\Psi\), and let \(\bar\xi\) denote the row formed from the constant chiral ghost by charge conjugation, in the tree normalizations of the [physical BV action](../../article_current/sec3_action_gauges.tex). Write \(F^V_{\mu\nu}=\partial_\mu V_\nu-\partial_\nu V_\mu\) for the Abelian curvature, to distinguish it from the matter auxiliary \(F\). Put
 \[
   \Gamma^{\mu\nu}=\tfrac12[\gamma^\mu,\gamma^\nu],\qquad
   \nabla_\mu\Psi_L=(\partial_\mu+ia V_\mu)\Psi_L,\qquad
   \nabla_\mu\bar\phi=(\partial_\mu-ia V_\mu)\bar\phi.
 \]
-Use the following two tensors with the ghost at the left of the spinor order:
+The sign of \(b\) is for the Majorana row: on the upper physical block \(\bar\xi^a=-\xi^a\) and \(\bar\Lambda^a=-\lambda^a\), so the scalar transformation and chiral Yukawa have the same \(b=+i\sqrt2\) in this row convention. Use the following two tensors with the ghost at the left of the spinor order:
 \[
  {\cal M}=\int (\nabla_\mu\bar\phi)\bar\xi\,\nabla_\mu\Psi_L,\qquad
  {\cal C}=\tfrac12\int\bar\phi\,\bar\xi\,\Gamma^{\mu\nu}[\nabla_\mu,\nabla_\nu]\Psi_L .
