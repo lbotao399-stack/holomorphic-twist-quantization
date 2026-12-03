@@ -10,8 +10,10 @@ Thus \(O_b=\kappa^{AB}b_A b_B=O_{\widehat f}/16\), where
 For this audit, we sum the projected \(\xi^1\) diagrams in pure BMHV
 with no exterior ghosts or antifields, but do **not** set the exterior
 gaugino equation of motion or impose a transverse vector polarization.
-Use \(d=4-2\epsilon\). The operator in the diagrams contains both terms
-in \(\widehat f\) even though the output projection has no antifields.
+Use \(d=4-2\epsilon\). The literal marked vertex uses the hat equation-of-motion defect of
+\(\widehat f\). The exported field-sector engine uses \(f_{++}\) for its
+unvaried site, since this projection has no exterior antifields. This
+certificate does not extend that replacement to the raw BV channels.
 
 ## Upstream status and precise claim
 
