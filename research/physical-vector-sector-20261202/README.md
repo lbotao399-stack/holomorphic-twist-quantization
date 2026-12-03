@@ -68,3 +68,5 @@ These follow from \(s^{HK}T=T s^{DR}\), not from comparing raw diagrams. If reno
 [Opposite-chirality transverse translation projector](rigid-opposite-chirality-translation-projector.md): no primitive bare BMHV defect graph contributes to this two-rigid-ghost vector-antifield row. The projected finite algebra is a separate normalization check.
 
 [Sterile-partner gauge breaking in the gaugino Ward identity](sterile-matter-gauge-breaking-gaugino.md): both signed Psi–Z paths reduce to a hatted square times the exterior ghost momentum. Their radial residue fixes the projected DR finite restoring coefficient without fitting the ordinary cubic vertex.
+
+[Local curvature-squared scalar source at nonzero transfer](curvature-squared-local-scalar-source.md): the ordinary marked seagull supplies an independent source-derivative entry, invisible to integrated sources, with a finite two-profile contact. This is the incoming side of the matched Ward map.
