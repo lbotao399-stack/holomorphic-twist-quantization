@@ -62,7 +62,9 @@ done
 python3 stage37/two_site_plane.py --general scratch/two-site
 ```
 
-For a two-loop BMHV replay, `python3 stage37/dr_exact.py cff scratch/cff --workers 1 --chunks 0` evaluates the first batch from the source-field vertices. `python3 stage37/dr_batch.py scratch --workers 2` evaluates all ten channels. For the two-site proper-time integrals, [the sector reduction](two_site_schwinger.py) consumes the recorded Gaussian moments, and [the forest reduction](two_site_forests.py) integrates each short loop at fixed remaining loop momentum.
+For a two-loop BMHV replay, `python3 stage37/dr_exact.py cff scratch/cff --workers 1 --chunks 36` computes Wick contractions 7057–7440 from the source-field vertices. The output `scratch/cff/0036.jsonl.gz` has 384 contractions. The 128 with nonzero entries contribute 288 genuine graph coefficients and 160 one-loop counterterm coefficients. Each entry can be compared with the corresponding row of the [Laurent table](data/dr_parent_coefficients.jsonl.gz). To evaluate all ten channels, run `python3 stage37/dr_batch.py scratch --workers 2`.
+
+For the two-site proper-time integrals, [the sector reduction](two_site_schwinger.py) consumes the recorded Gaussian moments, and [the forest reduction](two_site_forests.py) integrates each short loop at fixed remaining loop momentum.
 
 To rebuild the plates from their incidences, run the following commands with a Wolfram kernel that loads FeynCalc and FeynArts 3.12. The painted curves are also stored in the repository, so the last command alone rebuilds the PDFs from those curves.
 
