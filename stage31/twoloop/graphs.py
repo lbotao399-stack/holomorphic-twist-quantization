@@ -142,7 +142,7 @@ class GraphModes(QP.PairModes):
         return [m for d, m in self.dart_mode.items() if d[0] == v]
 
     def quartic(self, quad):
-        self.active = list(quad) + [self.negof[m] for m in quad]
+        self.active = list(dict.fromkeys([*quad, *(self.negof[m] for m in quad)]))
         S, f = self.S, self.field
         tr = lambda x: MC.trace(S, x)
         comm = MC.comm
@@ -186,7 +186,7 @@ class Graph:
                 P = md.S.clean(proj(Vv))
                 Vv = {mono: cf for mono, cf in P.items() if all(g % NP in keep for g in mono if g // NP in extm)}
             self.V[v] = Vv
-        self.sign = (-1) ** (3 - len(G["inter"]))        # relative to q2_fan's (-1)^3
+        self.sign = (-1) ** ((3 - len(G["inter"])) % 2)        # relative to q2_fan's (-1)^3
         # order of contraction: after vertex j, contract lines with both ends present
         # vertex order: minimize the largest number of open lines (one end present) over the steps
         best = None
@@ -213,7 +213,7 @@ class Graph:
         (abelian part: multiplication by i k_{+a} of the letter's spoke momentum)"""
         md, S = self.md, self.md.S
         O = md.letter(Z, "p0", "")
-        for j in reversed(range(3)):
+        for j in reversed(range(len(word))):
             O = S.mul(md.letter(word[j], md.dart_mode[("O", f"X{j}")], dots[j]), O)
         odd = S.parity(O) == 1
         if odd:

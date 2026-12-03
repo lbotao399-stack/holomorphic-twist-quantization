@@ -112,7 +112,7 @@ def open_operator(md, X, dX, Y, dY, omodes, open_op):
 
 
 def run(X, dX, Y, dY, theory="matter", fullcheck=False, k2block=None, qsectors=None, checkzero=False,
-        ncol=2, ext_colours=None, modes_cls=None, tag_suffix="", units=None, open_op=None):
+        ncol=2, ext_colours=None, modes_cls=None, tag_suffix="", units=None, open_op=None, visit_graph=None):
     """k2block: restrict the internal triangle line to the 'vector' or 'chiral' block (triangles only);
     qsectors: run only the bubbles, with the quartic vertex restricted to these sectors (colour classification)"""
     t0 = time.time()
@@ -197,6 +197,9 @@ def run(X, dX, Y, dY, theory="matter", fullcheck=False, k2block=None, qsectors=N
             w = HALF if kind != "T" else Exact.const(1)
             nE = len(edges)
             cls = "I" if ins else "D"
+            if visit_graph is not None:
+                visit_graph(md, kind, ins, verts, edges, w)
+                continue
             for cut_at in [None] + list(range(nE)):
                 tag = "un" if cut_at is None else cut_at + 1
                 # every uncut line is G_sigma = G0 + (sigma - 1) E with E sigma-free (sigma_engine): expand the graph
@@ -225,6 +228,9 @@ def run(X, dX, Y, dY, theory="matter", fullcheck=False, k2block=None, qsectors=N
             cacheV.clear()     # low-memory mode: vertices rebuilt per colour configuration
         print("colour", (k1c, k3c, (c, d)), len(num), sum(len(v) for v in num.values()), round(time.time() - t0, 1),
               flush=True)
+
+    if visit_graph is not None:
+        return
 
     # integrate
     integ = {}

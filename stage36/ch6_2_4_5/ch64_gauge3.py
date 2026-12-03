@@ -34,8 +34,9 @@ ap.add_argument("--positions", default="left,middle,right")
 ap.add_argument("--pure", action="store_true", help="pure SYM vertices (no matter multiplet)")
 ap.add_argument("--insertions", default=None, help="restrict delta_1 U to these insertions (left,midL,midR,right); 'none' skips")
 ap.add_argument("--tag", default="", help="extra suffix of the output file")
-ARGS = ap.parse_args()
-os.environ["LX"], os.environ["LY"] = ARGS.LX, ARGS.LY
+ARGS = ap.parse_args() if __name__ == "__main__" else None
+if ARGS is not None:
+    os.environ["LX"], os.environ["LY"] = ARGS.LX, ARGS.LY
 sys.path.insert(0, str(ROOT / "stage35" / "ch06_explicit"))
 sys.path.insert(0, str(ROOT / "stage31" / "oneloop"))
 import covd_pairs as CP  # noqa: E402  (stage24 planar machinery, letters LX, LY)
@@ -47,7 +48,7 @@ SPLUS, SMINUS = CP.SPLUS, CP.SMINUS
 B, I1, I2 = CP.B, CP.I1, CP.I2
 g_, y_, yb_ = CP.g_, CP.y_, CP.yb_
 L32, L43 = LOG[2], LOG[3]
-SECTORS = ("pure_gauge",) if ARGS.pure else ("pure_gauge", "gauge_matter", "W", "Wbar")
+SECTORS = ("pure_gauge",) if ARGS and ARGS.pure else ("pure_gauge", "gauge_matter", "W", "Wbar")
 
 
 def vertex_of(md, triple):
@@ -61,7 +62,7 @@ def vertex_of(md, triple):
 
 
 def quartic_of(md, modes):
-    if not ARGS.pure:
+    if not (ARGS and ARGS.pure):
         return md.quartic(modes)
     md.active = list(modes) + [md.negof[m] for m in modes]
     S, f = md.S, md.field
@@ -81,14 +82,16 @@ class PGraph:
     xextra / yextra: the external V of f_quad on X (left of everything) / on Y (right of everything);
     project: pi on the letter legs (p1, p2) and V_mu only on p3 (False: every field on every leg, for R^(2))"""
 
-    def __init__(self, groups, mom, kinds, key, xextra=None, yextra=None, project=True, colours=None):
+    def __init__(self, groups, mom, kinds, key, xextra=None, yextra=None, project=True, colours=None, letters=None, source_boundary=None):
         n = len(groups)
         self.n, self.key = n, key
-        bnd = ([xextra] if xextra else []) + [e for grp in groups for e in grp] + ([yextra] if yextra else [])
+        lx, ly = letters or (CP.LX, CP.LY)
+        left, right = source_boundary if source_boundary is not None else (([xextra] if xextra else []), ([yextra] if yextra else []))
+        bnd = list(left) + [e for grp in groups for e in grp] + list(right)
         idxs = colours or ([0, I1, I2, 2] if len(bnd) == 3 else [0, I1, 2])
         assert len(idxs) == len(bnd) + 1
         colour = {e: (idxs[t], idxs[t + 1]) for t, e in enumerate(bnd)}
-        pos = 1 if xextra else 0
+        pos = len(left)
         colour["k1"] = (idxs[pos], B)
         loop, shift = {"k1": [0, 0, 0, 0]}, [0, 0, 0, 0]
         for j, grp in enumerate(groups):
@@ -114,8 +117,8 @@ class PGraph:
                 if any(e in ("p1", "p2") for e in grp):
                     Vt = S.clean(proj(Vt))
                 Vt = {mono: cf for mono, cf in Vt.items()
-                      if all((ext_idx[gg // NP] == "p3" and gg % NP < 4) or
-                             (ext_idx[gg // NP] != "p3" and gg % NP in keep_letters)
+                      if all((ext_idx[gg // NP] not in ("p1", "p2") and gg % NP < 4) or
+                             (ext_idx[gg // NP] in ("p1", "p2") and gg % NP in keep_letters)
                              for gg in mono if gg // NP in ext_idx)}
             self.V.append(Vt)
         sV = lambda a, mode: {(md.idx[mode] * NP + mu,): Exact.const(SPLUS[a][mu]) for mu in range(4) if SPLUS[a][mu] != 0}
@@ -124,11 +127,11 @@ class PGraph:
         if xextra:     # X = (ig/2)[V_+1, V_+2] with the external V on the left: V(ext) V(k1)
             X = S.scale(half, S.add(S.mul(sV(0, xextra), sV(1, "k1")), S.scale(-1, S.mul(sV(1, xextra), sV(0, "k1")))))
         else:
-            X = md.letter(CP.LX, "k1", "")
+            X = md.letter(lx, "k1", "")
         if yextra:     # Y = (ig/2)[V_+1, V_+2] with the external V on the right: V(loop) V(ext)
             Y = S.scale(half, S.add(S.mul(sV(0, last), sV(1, yextra)), S.scale(-1, S.mul(sV(1, last), sV(0, yextra)))))
         else:
-            Y = md.letter(CP.LY, last, "")
+            Y = md.letter(ly, last, "")
         self.O = S.mul(X, Y)
         if S.parity(self.O) == 1:
             self.O = S.mul({(md.eta,): Exact.const(1)}, self.O)

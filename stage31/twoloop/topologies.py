@@ -106,7 +106,8 @@ def embeddings(G):
     """planar embeddings of graph G: list of dicts with dart colours.  Darts: ('O','X0') ... ('v', j), ('v','E'),
     ('v',"E'"), ('O','Z'); the oo vertex has darts ('oo','E'), ('oo',"E'"), ('oo','Z')."""
     inter, val = G["inter"], G["val"]
-    darts_at = {"O": [("O", "X0"), ("O", "X1"), ("O", "X2"), ("O", "Z")]}
+    source_darts = sorted(dart for pair in G["matching"] for dart in pair if dart[0] == "O")
+    darts_at = {"O": G.get("source_order", source_darts + [("O", "Z")])}
     for v in inter:
         ds = []
         k = val[v] - (G["ext"]["E"] == v) - (G["ext"]["E'"] == v)
