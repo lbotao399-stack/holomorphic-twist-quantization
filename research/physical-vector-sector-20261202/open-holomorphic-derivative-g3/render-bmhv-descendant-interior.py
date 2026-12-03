@@ -70,11 +70,12 @@ for x,n,headers in [(0.57,3,"Three currents"),(5.10,2,"Two currents, one cubic g
         put(o[0]+.03,o[1]+.095,r"$\bar\lambda^C$" if j==n else r"$V$",10.8)
         dot(vertex)
     dot(a,True)
-    put(x,-2.53,r"$\frac{2g^3}{3(4\pi)^2}$",14,red)
+    coeff = {3:r"\frac{1}{2}",2:r"\frac{2}{3}",1:r"\frac{5}{6}"}[n]
+    put(x,-2.53,r"$"+coeff+r"\frac{g^3}{(4\pi)^2}$",14,red)
     put(x+1.12,-2.53,"both marks and both vector orderings",8.4,grey)
 put(.56,-2.91,r"Black-dot insertions: "+cur+" (current);  "+cubic+" (cubic gauge).",12.3)
 put(.56,-3.33,r"Source insertions: $-\frac{1}{4}\partial_{+\dot1}(-2i\Gamma^m\hat\partial_m\lambda_{+,A})f^{(1)}_{++,B}$",12.5,red)
 put(.56,-3.71,r"and $-\frac{1}{4}(\partial_{+\dot1} f^{(1)}_{++,A})(-2i\Gamma^m\hat\partial_m\lambda_{+,B})$.",12.5,red)
 put(.56,-4.09,r"Box sum $2$ + interior connection $2$ gives $4$ for the mixed-momentum coefficient. The pure momentum squares cancel.",12.4,grey)
 
-fig.savefig("bmhv-descendant-interior.png",dpi=160,facecolor="white")
+fig.savefig("bmhv-descendant-box-coefficients-corrected.png",dpi=160,facecolor="white")

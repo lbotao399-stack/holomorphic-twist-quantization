@@ -79,8 +79,10 @@ ordinary derivative gives \(\big((p_1)_{+\dot2}+(p_2)_{+\dot2}\big)^2\).
 The sum is \(4(p_1)_{+\dot2}(p_2)_{+\dot2}\) for the derivative on \(A\).
 For the ordinary derivative's mixed-momentum coefficient, the boxes
 with three currents, two currents and one cubic gauge vertex, and one
-current and two cubic gauge vertices each contribute \(2/3\); each
-family has \(1/3\) from each mark. The other graph classes contribute
+current and two cubic gauge vertices contribute \(1/2,2/3,5/6\),
+respectively; each mark contributes half of its family coefficient.
+These are the corrected values after
+[restoring the propagator denominator powers](outgoing-charged-replay.md#independent-ward-check-and-taylor-denominator-correction). The other graph classes contribute
 zero to this mixed-momentum coefficient. Exchanging the source sites
 gives \(-4(p_1)_{+\dot2}(p_2)_{+\dot2}\) for the derivative on \(B\).
 The relative derivative therefore gives \(8(p_1)_{+\dot2}(p_2)_{+\dot2}\),
