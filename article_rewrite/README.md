@@ -1,7 +1,10 @@
 # Rewrite of the article (2026-11-29)
 
 `article_rewrite.pdf` is the compiled rewrite; `main.tex` inputs `ch00_abstract.tex` … `ch10_conclusion.tex` and
-`appendix_a_conventions.tex`, `appendix_b_two_loop.tex`, `appendix_c_enumeration.tex`.
+`appendix_a_conventions.tex`, `appendix_b_two_loop.tex`, `appendix_c_enumeration.tex`, and
+[`appendix_d_graphs.tex`](appendix_d_graphs.tex). [Appendix D](chapters/appD_graphs.pdf)
+contains the graph calculations and all diagram plates. The [electronic supplement](../stage37/README.md)
+links the individual Wick contractions and subtractions.
 
 Built from `article_current/` (as of commit bbb6007) plus the stage-28/29/30 reports, under the author's writing
 skill (`../writing_score/`, a synced copy of `article-write-and-score`).
