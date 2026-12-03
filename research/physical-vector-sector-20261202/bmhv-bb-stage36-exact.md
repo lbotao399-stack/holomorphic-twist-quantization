@@ -108,8 +108,33 @@ single-adjoint output is excluded here by fermion parity and simple
 color invariance. This field-sector argument does not eliminate
 ghost/antifield channels by extrapolation.
 
+## A projected EOM term is not itself BV exact
+
+Let \(\mathcal T_{\rm top}=[g^2]T_1\), where the coefficient extraction
+acts inside the basis tensors, before the common \(g^2\) prefactor.
+At highest field degree, invariance of \(\kappa\) gives
+\([g^2]T_2=-\mathcal T_{\rm top}\); write the two covariant connections
+in \(T_3\) and use the antisymmetric dotted contraction to obtain
+\([g^2]T_3=-2\mathcal T_{\rm top}\), and the two dotted placements
+in \(T_4\) give \([g^2]T_4=-2\mathcal T_{\rm top}\).
+Thus the checked coefficient is
+\[
+ 4-\frac43+\frac43-1=3 .
+\]
+These are relations among the projected field monomials, not in
+off-shell BV cohomology. The candidate BV statement from Stage 36 is
+about \(s_0\mathcal B_{\rm glue}\) **before** the projection, with the
+lower coupling orders and antifield/ghost pieces present. Even if
+\(\Pi_{g^4,\bar\lambda V^3}s_0\mathcal B_{\rm glue}\) is a nonzero multiple
+of \(\mathcal T_{\rm top}\), this does **not** express
+\(\mathcal T_{\rm top}\) as \(s_0\) of an operator. Both selecting a
+coupling coefficient and dropping antifields can fail to commute with
+\(s_0\). In particular the BV variation of \(\lambda^{\ddagger-}\)
+has a nonzero field-only equation-of-motion term.
+
 The formula is the checked off-shell **field projection** in the pinned
-representative. On shell \(E=0\), leaving the first term, but for the
+representative. On shell \(E=0\) in the unexpanded polynomial, leaving
+the first term, but for the
 full off-shell BV operator the missing quadratic-rigid-ghost
 antifield channels and finite composite-source convention still
 have to be checked separately. A tree \(s_0\)-exact candidate is
