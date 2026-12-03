@@ -54,3 +54,5 @@ After matching the same subtraction scale, the finite heat-minus-uniform-\(\over
 Omitting the \(VD\) graph would give \(3/2\) in place of \(2\) in this formula and in the relative pole coefficient. Holding \(\alpha\) fixed, the restoring shift required on \(\beta\) is \(Z_\phi-Z_\psi-\beta_{\rm ordinary}\) in each prescription's local part, not the negative of the ordinary vertex by itself. The kinetic coefficients, the separate \(\bar F^\ddagger\) row (which has both a vector–fermion bubble and a gaugino–scalar gauge-Yukawa bubble), and the BV implementation of those finite corrections are distinct. This computation closes the ordinary \(\beta\) entry, not the whole rigid Ward identity or the physical \(Q_1\).
 
 [Replay](replay-rigid-matter-antifield.js) checks the exact two numerators, their reflection identity and the independent proper-time scale constant.
+
+[The subsequent same-gauge kinetic and auxiliary calculation](rigid-auxiliary-and-scalar-kinetic.md) supplies the finite terms for both quadratic projections.
