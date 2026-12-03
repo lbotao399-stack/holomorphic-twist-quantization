@@ -84,7 +84,7 @@ and vary the other letter literally. Write \(H_f\) for its
 evanescent marked variation with \(t\) stripped:
 \[
  H_{f,A}=-2i\Gamma^m(\widehat\nabla_m\lambda_+)_A,\qquad
- H^{\rm conn}_{f,A}=+2ig\, C_{ABC}\widehat V^B_m e_+\Gamma^m\lambda^C .
+ H^{\rm conn}_{f,A}=-2ig\, C_{ABC}\widehat V^B_m e_+\Gamma^m\lambda^C .
 \]
 Here \(e_+\) picks the physical chiral component and its hat
 projection. Work in a \(\kappa\)-orthonormal basis. The
@@ -97,7 +97,7 @@ supply a primitive bubble.
 
 The linearized ordinary action current, ordered with the
 internal fermion on the left and the exterior fermion on the
-right, is \(-g C_{DBF}\widehat V^B_m
+right, is \(+g C_{DBF}\widehat V^B_m
 \lambda^{DT}C_d\widehat\gamma^m\lambda_{\rm ext}^F\).
 Its contribution in the Wick expansion is the negative of
 this action coefficient. The usual two placements of the
