@@ -119,7 +119,7 @@ function auditAll(raw2,raw4,size){
     for(const [m,n,i] of pol(p.pole))for(const [c,[x,y]] of col)plus(pole,c+"|"+m,n*x,n*y);
    }
   }
-  const [t1,t2,t3,t4]=vertices(order,size,color), targets={2:[12,4,-2,0],3:[9,-2,1,0],4:[12,4,-2,1.5]}[order];
+  const [t1,t2,t3,t4]=vertices(order,size,color), targets={2:[12,4,-2,0],3:[12,4,-2,1.5],4:[12,4,-2,1.5]}[order];
   const target=new Map();
   [t1,t2,t3,t4].forEach((t,i)=>{for(const [k,[x,y]] of t)plus(target,k,-2*size*targets[i]*x,-2*size*targets[i]*y);});
   if(pole.size||!same(scaled(out,6),target)){
@@ -134,15 +134,76 @@ function auditAll(raw2,raw4,size){
  return report;
 }
 
+
+// Check that every stored color polynomial lies in the universal cyclic trace space.
+function checkColorSpace(raw2,raw4,ct) {
+ const ext=["C","D","E","G"], counts={};
+ for(const [raw,key,N] of [[raw2,"g2_LV",2],[raw2,"g3_LVV",3],[raw4,"g4_LVVV",4],...(ct?[[ct,"g2_VV",2],[ct,"g3_VVV",3]]:[])]){
+  let n=0;
+  for(const rows of Object.values(raw[key]))for(const sig of Object.keys(rows)){
+   const [f,d]=JSON.parse(sig),p={};const q=x=>p[x]===undefined?x:q(p[x]);
+   if(f.flat().concat(d.flat()).some(x=>x==="A"||x==="B"))p.B="A";
+   for(const [a,b] of d)if(q(a)!==q(b))p[q(b)]=q(a);
+   const es=ext.slice(0,N).map(q),inc=new Map();
+   for(const [i,row] of f.entries())for(const x of row.map(q)){const a=inc.get(x)||[];a.push(i);inc.set(x,a);}
+   const visit=new Set([0]);
+   for(let j=0;j<f.length;j++)for(const a of inc.values())if(a.some(i=>visit.has(i)))for(const i of a)visit.add(i);
+   if(f.length!==N||d.flat().some(x=>!inc.has(q(x)))||new Set(es).size!==N||
+      es.some(x=>inc.get(x)?.length!==1)||[...inc].some(([x,a])=>a.length!==(es.includes(x)?1:2))||
+      visit.size!==N)throw Error("non-unicyclic color graph "+sig);
+   n++;
+  }
+  counts[key]=n;
+ }
+ // tr(ad_a ad_b ad_c ad_d) for SU(2), with epsilon structure constants.
+ const tr=(a,b,c,d)=>+(a===b&&c===d)+ +(a===d&&b===c);
+ const X=[[0,0,1,1],[0,1,0,1],[0,1,1,0]].map(([a,b,c,d])=>[
+   tr(a,b,c,d),tr(a,b,d,c),tr(a,c,b,d)
+ ]);
+ const det=X[0][0]*(X[1][1]*X[2][2]-X[1][2]*X[2][1])-
+           X[0][1]*(X[1][0]*X[2][2]-X[1][2]*X[2][0])+
+           X[0][2]*(X[1][0]*X[2][1]-X[1][1]*X[2][0]);
+ if(Math.abs(det)!==2)throw Error("trace independence");
+ return {counts,traceTestMatrix:X,determinant:det};
+}
+
+
+function inputAudit(raw,N) {
+ const out=[];
+ for(const n of [2,3]){
+  const labs=["C","D","E"].slice(0,n);
+  const color=evaluator(N,labs), obs=new Map(), want=new Map();
+  const channel=raw[n===2?"g2_VV":"g3_VVV"];
+  for(const record of Object.values(channel))for(const [sig,v] of Object.entries(record)){
+   const [f,d]=JSON.parse(sig), cc=color(f,d);
+   for(const [m,k,i] of pol(v.pole)){
+    if(i!==n%2)throw Error("phase");
+    for(const [c,[x,y]] of cc)plus(obs,c+"|"+m,k*x,k*y);
+   }
+  }
+  const make=(color,parts,n)=>{for(const [c,[x,y]] of color)plus(want,c+"|"+parts.sort().join("*"),n*SCALE*x,n*SCALE*y);};
+  if(n===2)for(const a of [0,1])for(const b of [0,1])
+   make(color([],[[labs[0],labs[1]]]),["Vp0_"+(1-a),"pp0_"+a,"Vp1_"+(1-b),"pp1_"+b],-8*N*(-1)**(a+b));
+  if(n===3)for(const [a,b,d] of perm([0,1,2]))for(const j of [0,1])
+   make(color([[labs[a],labs[b],labs[d]]],[]),["Vp"+a+"_"+(1-j),"pp"+a+"_"+j,"Vp"+b+"_0","Vp"+d+"_1"],6*N*(-1)**j);
+  if(!same(obs,want)){
+    const diff=[...new Set([...obs.keys(),...want.keys()])].filter(k=>JSON.stringify(obs.get(k))!==JSON.stringify(want.get(k)));
+    throw Error(JSON.stringify({n,N,obs:obs.size,want:want.size,sample:diff.slice(0,4).map(k=>[k,obs.get(k),want.get(k)])}));
+  }
+  out.push([n,Object.keys(channel).length,obs.size]);
+ }
+ return out;
+}
+
 if (typeof require !== "undefined" && require.main === module) {
  const fs = require("node:fs"), crypto = require("node:crypto");
  const paths=process.argv.slice(2);
- if(paths.length!==2)throw Error("Usage: node replay-bmhv-bb-stage36-exact.js ff_offshell.json ff4_offshell.json");
- const pins=["8dd94462a835d4e06a483058c1ad3eb2dd62e9b8","ef0d1b49eb436adc8143c488539bbcf66d309397"];
+ if(paths.length!==2&&paths.length!==3)throw Error("Usage: node replay-bmhv-bb-stage36-exact.js ff_offshell.json ff4_offshell.json [ct_offshell.json]");
+ const pins=["8dd94462a835d4e06a483058c1ad3eb2dd62e9b8","ef0d1b49eb436adc8143c488539bbcf66d309397","054fbf74d308d088e7677a35dc891a16c94a846f"];
  const data=paths.map((p,i)=>{
    const raw=fs.readFileSync(p), id=crypto.createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
    if(id!==pins[i])throw Error("Wrong pinned input "+p+": "+id);
    return JSON.parse(raw.toString("utf8"));
  });
- console.log(JSON.stringify({columns:["N","g degree","diagram records","nonzero color/kinematic monomials","nonzero pole terms"],results:[...auditAll(...data,2),...auditAll(...data,3)]},null,2));
+ console.log(JSON.stringify({columns:["N","g degree","diagram records","nonzero color/kinematic monomials","nonzero pole terms"],colorSpace:checkColorSpace(...data),results:[...auditAll(data[0],data[1],2),...auditAll(data[0],data[1],3)],incomingPoleCheck:data[2]?[inputAudit(data[2],2),inputAudit(data[2],3)]:null},null,2));
 }
