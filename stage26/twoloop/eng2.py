@@ -354,7 +354,7 @@ def route(terms, lines, assign, NE):
     return mom, len(chords)
 
 
-def theta_basis(lines, mom, NE, loops):
+def theta_basis(lines, mom, NE, loops, terms=()):
     """new loop variables: theta -> path a = k, path c = l, path b = k - l (no external momentum);
     figure eight -> the two loop classes; one loop -> k.  Returns (mom_new, classes[li] in {0: a, 1: b, 2: c}, kind)"""
     def norm(v):
@@ -389,8 +389,18 @@ def theta_basis(lines, mom, NE, loops):
                 cand.append(v)
         assert cand, "no clean path"
         cand.sort(key=lambda v: len(classes[v]))           # a single massless line keeps the graph IR safe
-        assert len(classes[cand[0]]) == 1, ("massless path with several lines", [len(classes[v]) for v in cand])
         vb = cand[0]
+        inner_lines = [lines[i] for i, _, _ in classes[vb]]
+        if len(inner_lines) != 1:
+            # The two legs of the differentiated ghost--gaugino insertion carry
+            # opposite unshifted r=k-l. Its explicit momentum makes d^4r r/(r^2)^2
+            # locally integrable, including after Taylor expansion in external momenta.
+            shared = {v for v, _ in inner_lines[0]} & {v for v, _ in inner_lines[-1]}
+            if len(inner_lines) != 2 or not any(
+                len(terms[v].slots) == 2 and terms[v].name in ('mix_bar', 'mix_hat')
+                and (terms[v].mom_slots or terms[v].hat_mom) for v in shared if terms
+            ):
+                raise ValueError('massless path needs an infrared-safe rearrangement')
         va, vc = [v for v in vecs if v != vb]
         # vb = s1 va + s2 vc
         det = va[0] * vc[1] - va[1] * vc[0]
@@ -544,7 +554,17 @@ class TwoLoop:
             t = terms[vi]
             axes = [ax((vi, si)) for si, s in enumerate(t.slots) if s.axis()]
             maxes = [f"m{vi}_{j}" for j in range(len(t.mom_slots))]
-            P = E.const(axes + maxes, t.tensor)
+            tensor = t.tensor
+            if getattr(self, "external_components", None) is not None:
+                # Evaluate prescribed external spin/vector components at their source
+                # before forming an internal product. Scalar external ghosts have no axis.
+                entries = [(j, self.external_components[assign[(vi, si)]])
+                           for j, si in enumerate(i for i, slot in enumerate(t.slots) if slot.axis())
+                           if (vi, si) in assign]
+                for j, value in reversed(entries):
+                    tensor = np.take(tensor, value, axis=j)
+                    del axes[j]
+            P = E.const(axes + maxes, tensor)
             for j, si in enumerate(t.mom_slots):
                 P = E.mul(P, E.momvec(mv(mom[(vi, si)]), "n" + maxes[j]), [(maxes[j], "n" + maxes[j])])
             return P
@@ -553,7 +573,19 @@ class TwoLoop:
         branches = [(term_pt(0), {})]
         present = {0}
         done = set()
-        for vi in range(1, len(terms) + 1):
+        order_vertices = list(range(1, len(terms)))
+        if getattr(self, "small_frontier", False):
+            chosen = {0}
+            def cost(v):
+                vs = chosen | {v}
+                return (sum(terms[a[0]].slots[a[1]].axis() and ((a[0] in vs) != (b[0] in vs))
+                            for a,b in line_pairs), v)
+            order_vertices = []
+            while len(chosen) < len(terms):
+                v = min(set(range(len(terms))) - chosen, key=cost)
+                order_vertices.append(v)
+                chosen.add(v)
+        for vi in order_vertices + [len(terms)]:
             if vi < len(terms):
                 P = term_pt(vi)
                 nb = []
@@ -582,6 +614,8 @@ class TwoLoop:
                 branches = nb
         assert len(done) == L
         ext_axes = [ax(x) for x in ext_order if terms[x[0]].slots[x[1]].axis()]
+        if getattr(self, "external_components", None) is not None:
+            ext_axes = []
         colour = self.ring.colour(terms, line_pairs, assign, externals)
         if colour is None:
             return None
@@ -934,8 +968,9 @@ def _special(terms, Vg):
 
 def evaluate(TL, terms, lines, assign, externals, weight, results, stats=None):
     E = TL.E
+    emit = getattr(TL, "accumulate_series", add_ser)
     raw, L = route(terms, lines, assign, TL.NE)
-    mom, cls, kind = theta_basis(lines, raw, TL.NE, L)
+    mom, cls, kind = theta_basis(lines, raw, TL.NE, L, terms)
     r = TL.numerator(terms, lines, assign, mom, externals)
     if r is None:
         return
@@ -1013,13 +1048,17 @@ def evaluate(TL, terms, lines, assign, externals, weight, results, stats=None):
             hp = TL.hat_pairs(hs, "G" if name == "G" else ("L1" if name == "L1" else "ct"), subst, Lg, Vg)
             if not hp:
                 continue
-            acc = results.setdefault(group, {}).setdefault(ckey, {})
+            group_key = name if getattr(TL, "separate_forests", False) else group
+            acc = results.setdefault(group_key, {}).setdefault(ckey, {})
             KA, VA = A
             for row, arr in zip(KA.tolist(), VA):
                 d, ke, he = tuple(row[:3]), tuple(row[3:11]), tuple(row[11:])
                 if sum(he) != E.EMAX:
                     continue
-                arr = arr * (weight * sgn)
+                if getattr(TL, "rational_weight", False):
+                    TL.wick_weight = weight * sgn
+                else:
+                    arr = arr * (weight * sgn)
                 if name == "G":
                     for bk, bc in TL.bar_pairs2(ke).items():
                         for hk, hd in hp.items():
@@ -1032,7 +1071,7 @@ def evaluate(TL, terms, lines, assign, externals, weight, results, stats=None):
                                     stats["mpow"] = stats.get("mpow", 0) + 1
                                 continue
                             for (ni, no), hc in hd.items():
-                                add_ser(acc.setdefault(he, {}), arr, eps_pow(ni + no, ser), bc * float(hc))
+                                emit(acc.setdefault(he, {}), arr, eps_pow(ni + no, ser), bc * hc)
                 elif name == "L1":
                     if any(ke[4:]) or any(x % 2 for x in ke[:4]):
                         continue
@@ -1048,7 +1087,7 @@ def evaluate(TL, terms, lines, assign, externals, weight, results, stats=None):
                         if mp != 0:
                             continue
                         for (ni, no), hc in hd.items():
-                            add_ser(acc.setdefault(he, {}), arr, eps_pow(ni + no, ser), bc * float(hc))
+                            emit(acc.setdefault(he, {}), arr, eps_pow(ni + no, ser), bc * hc)
                 else:
                     for (pin, pout), bc in TL.bar_pairs_sep(ke).items():
                         for hk, hd in hp.items():
@@ -1068,7 +1107,7 @@ def evaluate(TL, terms, lines, assign, externals, weight, results, stats=None):
                                     continue
                                 T = SE.Ser(keep, min(keep), 50)
                                 tot = T * eps_pow(no, r2[1])
-                                add_ser(acc.setdefault(he, {}), arr, tot, -bc * float(hc))
+                                emit(acc.setdefault(he, {}), arr, tot, -bc * hc)
 
 
 def run(TL, X, pool, externals, loops, order, results, pinned=(), maxv=4, stats=None, verbose=False):
