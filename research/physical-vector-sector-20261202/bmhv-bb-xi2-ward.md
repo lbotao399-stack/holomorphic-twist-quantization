@@ -1,5 +1,7 @@
 # Nonzero local Ward residual for the current \(g^2\) \(bb\) subtotal
 
+> **Superseded calculation.** The mixing sign was reversed when ordering the antighost, and the ordinary rigid-curvature antifield triangle was missing. The [corrected calculation and restored local check](bmhv-bb-xi2-curvature-terminal.md) replace this historical subtotal.
+
 This is a consistency check, not a new diagram amplitude or a claim
 that the full renormalized differential fails. Use the pure-SYM
 shifted Feynman-gauge BMHV prescription of the manuscript at

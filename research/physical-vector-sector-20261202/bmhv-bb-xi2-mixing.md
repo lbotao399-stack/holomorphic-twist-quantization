@@ -1,5 +1,7 @@
 # BMHV one-loop \(bb\) insertion: the gaugino-antifield mixing channel
 
+> **Superseded calculation.** The mixing sign was reversed when ordering the antighost, and the ordinary rigid-curvature antifield triangle was missing. The [corrected calculation and restored local check](bmhv-bb-xi2-curvature-terminal.md) replace this historical subtotal.
+
 Use \(O_b(t)=\kappa^{AB}\widehat f_A(t)\widehat f_B(t)/16\),
 \(\widehat f_A(t)=\kappa_{AB}\bar f_{++}^B+2it\lambda_A^{\ddagger-}\),
 and \(\xi=t\xi_0\), with \(\xi_0\) the fixed commuting chiral
