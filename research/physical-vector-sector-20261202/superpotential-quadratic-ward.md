@@ -46,3 +46,5 @@ As an independent mixed-jet check, the active dimensionally regulated fermion sp
 At fixed kinetic normalization the gauge-restoring current shift is \(-\hbar Y_i/[6(4\pi)^2]\) relative to tree. If one **also** chooses the scalar kinetic shift in section 3, add its own covariant completion to the current (another \(-\hbar Y_i/[6(4\pi)^2]\)); a covariant kinetic counterterm alone cannot cancel a gauge defect. This result closes only the stated DR mixed scalar projection. The heat analogue, the exterior matter fermion mixed row, and the coupled superpotential-dependent nonlinear rigid/composite terms are separate.
 
 [Replay](replay-superpotential-quadratic.js) checks the signed auxiliary/fermion reduction, simplex residue and the charged routing/trace consistency for a nontrivial invariant cubic.
+
+[The subsequent mixed-current calculation](superpotential-mixed-currents.md) derives the heat analogue and the mixed exterior Majorana projection in both schemes.
