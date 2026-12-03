@@ -1,5 +1,7 @@
 # BMHV incoming antifield source and an off-shell Ward diagnostic
 
+**Follow-up:** the nonzero diagnostic in section 2 identified an omitted [incoming two-fermion source component](curvature-squared-incoming-fermion.md). The enlarged strict-four-dimensional numerator passes the generic Ward check. The antifield result in section 1 is unchanged.
+
 Keep the literal full-dimensional \(O_{F,d}=F^a_{MN}F_a^{MN}/4\),
 the sterile-partner BMHV matter prescription at \(d=4-2\eta\), and the
 external physical momenta \(p,q\) of the
