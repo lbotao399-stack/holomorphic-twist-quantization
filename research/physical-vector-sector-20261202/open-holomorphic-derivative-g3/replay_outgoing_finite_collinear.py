@@ -93,6 +93,13 @@ def canon_logs(d,coef):
 def collect(shape,mode):
     ghost=mode=="gauge"
     marked=mode.startswith("marked-")
+    noncommuting=mode.endswith("-noncommuting")
+    label_mode=mode
+    COLORS.update(dict(zip("ABCDE",(0,1,2,2,2))))
+    if noncommuting:
+        assert marked
+        mode=mode.removesuffix("-noncommuting")
+        COLORS.update(dict(zip("ABCDE",(0,1,0,0,2))))
     if marked:
         _,site,kind=mode.split("-")
         vertex,_=R.sources(site,kind,0)
@@ -134,14 +141,17 @@ def collect(shape,mode):
         for k,v in output.items():
             totals[k]+=v
         records.append([label,{k:str(v) for k,v in output.items()}])
-        (L.OUT/f"finite-collinear-{mode}-{'-'.join(map(str,shape))}.json").write_text(
+        (L.OUT/f"finite-collinear-{label_mode}-{'-'.join(map(str,shape))}.json").write_text(
             json.dumps(records,indent=2)+"\n")
     print("TOTAL",shape,mode,{k:v for k,v in totals.items() if v},flush=True)
     if marked:
         # IR-safe nonexceptional tensor integration must leave only the
         # explicit evanescent part, with no ordinary finite terms.
-        assert {k:v for k,v in totals.items() if v} == {
-            "evanescent":2 if site=="A" else -2}
+        expected=2 if site=="A" else -2
+        if noncommuting:
+            expected={("A","partial"):S.Rational(2,3),("B","partial"):-S.Rational(2,3),
+                      ("A","connection"):1,("B","connection"):-S.Rational(1,2)}[site,kind]
+        assert {k:v for k,v in totals.items() if v} == {"evanescent":expected}
         return
     expected = (S.Rational(5,2),-S.Rational(7,6)) if ghost else (-5,S.Rational(5,6))
     assert (totals["pole"], totals["evanescent"]) == expected, (totals,expected)
