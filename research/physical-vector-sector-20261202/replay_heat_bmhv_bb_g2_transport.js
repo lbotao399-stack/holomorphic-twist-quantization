@@ -148,6 +148,47 @@ function* grid(dim,degree,prefix=[]) {
  if(dim===0){yield prefix;return;}
  for(let j=0;j<=degree;j++)yield* grid(dim-1,degree-j,[...prefix,BigInt(j)]);
 }
+
+const vslots=['V0','V1','V2','V3'];
+const eye=n=>Array.from({length:4},(_,i)=>i===n?1n:0n);
+const z4=[0n,0n,0n,0n];
+const vpCoeff=(a,v)=>VP[a].get(v)??cz();
+const compound=(p,q)=>p.map((v,j)=>v+q[j]);
+const curv=(p,v)=>times(i,fLinear(p).get(v)??cz());
+const nonlin=(v,a)=>a===1?times(i,vpCoeff(0,v)):times(neg(i),vpCoeff(1,v));
+function traceComm(A,B,C){
+ const mm=(a,b)=>[a[0]*b[0]+a[1]*b[2],a[0]*b[1]+a[1]*b[3],a[2]*b[0]+a[3]*b[2],a[2]*b[1]+a[3]*b[3]];
+ const BC=mm(B,C),CB=mm(C,B),Z=mm(A,BC.map((n,j)=>n-CB[j]));
+ return Z[0]+Z[3];
+}
+function liftPhysical(data,ps,vs,a,colors){
+ const T=traceComm(...colors);
+ let r=cz(),l=cz(),rd=cz(),ld=cz();
+ for (const [x,y,k] of [[0,1,T],[1,0,-T]]){
+  const p=ps[x],q=compound(ps[y],ps[2]),v=vs[x];
+  const H=readRows(data.rat.free_primitive,p,q),J=readRows(data.log3_2.free_primitive,p,q),B=vCurvPrimitive(p,q);
+  const pref=times(cn(k),nonlin(vs[y],a)),id=key(v,L);
+  r=plus(r,times(pref,minus(B,H).get(id)??cz()));
+  l=plus(l,times(pref,neg(J.get(id)??cz())));
+  rd=plus(rd,times(pref,plus(times(cn(3n),curv(p,v)),times(cn(-2n),curv(q,v)))));
+  ld=plus(ld,times(pref,plus(times(cn(-2n),curv(p,v)),times(cn(-4n),curv(q,v)))));
+ }
+ for(const [s,t] of [[r,rd],[l,ld]])if(!plus(s,neg(t)).every(([n])=>n===0n))throw Error('Physical nonlinear transport mismatch');
+ return [show(r),show(l)];
+}
+function auditNonlinearPhysical(data){
+ const colors=[[0n,1n,0n,0n],[0n,0n,1n,0n],[1n,0n,0n,-1n]];
+ const momenta=[[z4,z4,z4]];
+ for(let s=0;s<3;s++)for(let j=0;j<4;j++){const ps=[z4,z4,z4];ps[s]=eye(j);momenta.push(ps);}
+ let checked=0;
+ for(const ps of momenta)for(const v of vslots)for(const w of vslots)for(let a=0;a<2;a++){
+   liftPhysical(data,ps,[v,w],a,colors);checked++;
+ }
+ const probe=liftPhysical(data,[eye(0),eye(1),eye(2)],['V1','V0'],1,colors);
+ if(JSON.stringify(probe)!==JSON.stringify([['0','6'],['0','-4']]))throw Error('Unexpected nonlinear test packet');
+ return {nonlinearPhysicalChecks:checked,nonlinearProbeRational:probe[0],nonlinearProbeLog:probe[1]};
+}
+
 const fs=require('node:fs'),path=require('node:path');
 const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../../stage31/oneloop/out/covariant_bb_g2_free_ward.json'),'utf8'));
 if(data.log2.free_class.length||data.log3_2.free_class.length)throw Error('Nonzero log class');
@@ -155,4 +196,4 @@ for(const k of ['rat','log3_2'])for(const rows of Object.values(data[k]))for(con
  for(const [_,i,parts] of termList(row.coefficient))
   if(parts.reduce((s,[x,n])=>s+(/^[bc][0-3]$/.test(x)?n:0),0)>3)throw Error('External degree bound');
 for(const a of grid(8,3))audit(data,a.slice(0,4),a.slice(4));
-console.log(JSON.stringify({gridNodes:165,...audit(data,[1n,0n,0n,0n],[0n,1n,0n,0n])}));
+console.log(JSON.stringify({gridNodes:165,...auditNonlinearPhysical(data),...audit(data,[1n,0n,0n,0n],[0n,1n,0n,0n])}));

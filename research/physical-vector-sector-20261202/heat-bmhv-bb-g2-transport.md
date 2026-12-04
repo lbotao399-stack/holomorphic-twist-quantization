@@ -107,3 +107,60 @@ gaugino antifield. It checks the two heat primitives, the converted
 BMHV primitive, both free classes and the finite difference. This is
 an exact local comparison, not a proof of a finite map of the full
 interacting BV differential.
+
+
+## Inherited physical three-field transport term
+
+This is a tree insertion induced by the already fixed finite two-field
+source change, not a new one-loop graph. It applies after the
+classical interacting coordinates are aligned. Let \(L(p,V)=i f_{++}^{\rm lin}(p,V)\)
+and let \(p\) label the vector slot and \(q\) the independent antifield
+slot in the two-field primitive. The coefficient multiplying that
+vector and \(\lambda^{\ddagger-}_{\rm H}\) in the heat-to-BMHV change is
+\[
+3L(p,V)-2L(q,V)
+-\log(3/2)\,[2L(p,V)+4L(q,V)].
+\]
+This follows by subtracting the actual rational and logarithmic heat
+primitives from the displayed BMHV primitive, with the two slot
+assignments retained. The two-vector terms cannot produce a physical
+barred gaugino from the nonlinear part of the classical differential.
+
+For two external vectors and one barred gaugino, replace the antifield
+by \(ig([V_{+\dot1},\bar\lambda_{\dot2}]-[V_{+\dot2},\bar\lambda_{\dot1}])\).
+The sign follows from integrating by parts the adjoint covariant
+fermion kinetic term. Take the momentum in the removed antifield slot
+to be the sum of the momenta of the vector and gaugino replacing it.
+Include both choices of which vector replaces that slot; their trace
+commutator color factors have opposite signs. The replay independently
+compares this polynomial with the exported heat and explicit BMHV
+primitives at the origin and all 12 unit momentum vectors for all 32
+choices of physical polarizations (416 coefficient evaluations).
+These nodes determine the polynomial because it is linear in the 12
+independent momentum components.
+
+For \(V_1(p_1)\) of color \(E_{01}\), \(V_0(p_2)\) of color \(E_{10}\),
+and \(\bar\lambda_{\dot 2}(p_3)\) of color
+\(\operatorname{diag}(1,-1)\), choose \(p_1=(1,0,0,0)\),
+\(p_2=(0,1,0,0)\), \(p_3=(0,0,1,0)\). The coefficient is
+\[
+6i-4i\log(3/2)
+\]
+in historical \(g^3/(4\pi)^2\) source units; divide by four for literal
+\(bb\). This cannot be identified with the full order-\(g^3\) Ward
+difference or with a source UV logarithm.
+
+If \(R_n\) is the order-\(g^n\) BMHV-minus-heat difference in the common
+interacting coordinates and \(P_n\) the corresponding finite input
+source change, write the shared classical BV differential as
+\(M+g\,s_0^{[1]}+g^2s_0^{[2]}\). One should test free exactness of
+\(R_3-s_0^{[1]}P_2\), not of \(R_3\) alone. Closure follows from
+\(R_2=MP_2\), \(MR_3=-s_0^{[1]}R_2\), and
+\(Ms_0^{[1]}=-s_0^{[1]}M\) if the matched Ward representatives are
+closed. The corresponding order-\(g^4\) residual is
+\(R_4-s_0^{[1]}P_3-s_0^{[2]}P_2\). The last term is zero for this
+chosen \(P_2\) in the pinned ordinary pure-gauge action: the quartic
+action is a vector polynomial and \(P_2\) contains no vector
+antifield. These identities do not establish the interacting
+coordinate alignment itself, the higher-order loop coefficients,
+or matching in all ghost and antifield channels.
