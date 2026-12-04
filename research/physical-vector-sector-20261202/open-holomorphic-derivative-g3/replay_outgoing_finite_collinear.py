@@ -90,11 +90,11 @@ def canon_logs(d,coef):
     return {int(prime):2*k*coef for prime,k in S.factorint(root).items()}
 
 
-def collect(shape,mode):
+def collect(shape,mode, *, color_function=None, output_suffix="", expected_marked=None):
     ghost=mode=="gauge"
     marked=mode.startswith("marked-")
     noncommuting=mode.endswith("-noncommuting")
-    label_mode=mode
+    label_mode=mode+output_suffix
     COLORS.update(dict(zip("ABCDE",(0,1,2,2,2))))
     if noncommuting:
         assert marked
@@ -119,7 +119,7 @@ def collect(shape,mode):
         values=defaultdict(lambda:S.S.Zero)
         for by_color in ring.store.values():
             for ck,coeffs in by_color.items():
-                color=P.su2(ck,COLORS)
+                color=P.su2(ck,COLORS) if color_function is None else color_function(ck)
                 for (tag,barred,hats),parts in coeffs.items():
                     dpoly={h:rational(P.v_dir @ arr[2] @ P.v_dir)*color
                            for h,arr in parts.items() if h in (0,1)}
@@ -151,8 +151,10 @@ def collect(shape,mode):
         if noncommuting:
             expected={("A","partial"):S.Rational(2,3),("B","partial"):-S.Rational(2,3),
                       ("A","connection"):1,("B","connection"):-S.Rational(1,2)}[site,kind]
+        if expected_marked is not None:
+            expected=expected_marked
         assert {k:v for k,v in totals.items() if v} == {"evanescent":expected}
-        return
+        return totals
     expected = (S.Rational(5,2),-S.Rational(7,6)) if ghost else (-5,S.Rational(5,6))
     assert (totals["pole"], totals["evanescent"]) == expected, (totals,expected)
 
