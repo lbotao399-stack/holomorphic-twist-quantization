@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Primitive outgoing form factors at nonexceptional, collinear barred shifts.
+"""Primitive outgoing and paired marked form factors at collinear barred shifts.
 
 No bridges, source partners, or incoming subtraction are included. The
 polynomial key encodes propagator multiplicities before integration.
@@ -92,12 +92,19 @@ def canon_logs(d,coef):
 
 def collect(shape,mode):
     ghost=mode=="gauge"
-    vertex=gauge_full() if ghost else rigid_full()
+    marked=mode.startswith("marked-")
+    if marked:
+        _,site,kind=mode.split("-")
+        vertex,_=R.sources(site,kind,0)
+        nmax=3
+    else:
+        vertex=gauge_full() if ghost else rigid_full()
+        nmax=2
     opts={"extra":MD.mixing()} if ghost else {}
     totals=defaultdict(lambda:S.S.Zero)
     records=[]
-    for seq in L.sequences(R.R.ORD,2,**opts):
-        if sum(v.order for v in seq)>2:
+    for seq in L.sequences(R.R.ORD,nmax,**opts):
+        if sum(v.order for v in seq)>nmax:
             continue
         eng=Collinear(shape)
         ring=ChargedRing(eng,{})
@@ -130,6 +137,12 @@ def collect(shape,mode):
         (L.OUT/f"finite-collinear-{mode}-{'-'.join(map(str,shape))}.json").write_text(
             json.dumps(records,indent=2)+"\n")
     print("TOTAL",shape,mode,{k:v for k,v in totals.items() if v},flush=True)
+    if marked:
+        # IR-safe nonexceptional tensor integration must leave only the
+        # explicit evanescent part, with no ordinary finite terms.
+        assert {k:v for k,v in totals.items() if v} == {
+            "evanescent":2 if site=="A" else -2}
+        return
     expected = (S.Rational(5,2),-S.Rational(7,6)) if ghost else (-5,S.Rational(5,6))
     assert (totals["pole"], totals["evanescent"]) == expected, (totals,expected)
 
