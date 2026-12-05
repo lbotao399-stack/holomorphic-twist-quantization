@@ -44,6 +44,7 @@ def main():
     ap.add_argument("connection",nargs="*",type=Path)
     ap.add_argument("--connection-only",action="store_true")
     ap.add_argument("--exhibit",action="store_true")
+    ap.add_argument("--export",type=Path)
     ap.add_argument("--undifferentiated",type=Path)
     ap.add_argument("--connection-taylor",type=Path)
     args=ap.parse_args()
@@ -108,9 +109,9 @@ def main():
     def eps(vals):
         if len(set(vals))!=3:return 0
         return (-1)**sum(vals[i]>vals[j] for i,j in ((0,1),(0,2),(1,2)))
-    def su2(assignment):
+    def su2(assignment, tensor=rel):
         out=0
-        for (fs,ds),v in rel.items():
+        for (fs,ds),v in tensor.items():
             internal=sorted({x for group in (fs,ds) for row in group for x in row if x not in assignment})
             for choices in product((1,2,3),repeat=len(internal)):
                 d=assignment|dict(zip(internal,choices))
@@ -131,7 +132,31 @@ def main():
             if gaugino:
                 c,m=gaugino[0]
                 print("first:",c*S.prod(v**k for v,k in zip(variables,m)))
+    # Additional component missed by the older zero-gluino-momentum projection.
+    monomial=L0[2]*V1[0]*V2[0]*p0[1]**2
+    conf=dict(zip("ABCDE",(1,2,1,1,3)))
+    def by_family(tables):
+        families=defaultdict(dict)
+        for table in tables:
+            for label,row in table.items():
+                family="+".join(sorted(label.split(" :: ",1)[0].split("|")))
+                for ck,entry in row.items():
+                    term=S.expand(S.sympify(entry["fin"])).coeff(monomial)
+                    if term:
+                        color=tuple(tuple(tuple(x) for x in part) for part in json.loads(ck))
+                        f=families[family]
+                        f[color]=f.get(color,0)+term
+        swapped=conf|{"A":conf["B"],"B":conf["A"]}
+        found={name:su2(conf,terms)-su2(swapped,terms) for name,terms in families.items()}
+        return {k:v for k,v in found.items() if v}
+    assert by_family([a])=={"3g+3g+gg":S.Rational(1,16),"3g+gg+gg":S.Rational(1,6)}
+    assert by_family(connection_files)=={"3g+gg":-S.Rational(1,4)}
+    assert su2(conf).coeff(monomial)==-S.Rational(1,48)
+    print("gluino derivative: box contributions 1/6 and 1/16, connection triangle -1/4")
     print("exact crossing, antisymmetry, degree and old projections passed")
+    if args.export:
+        rows=[[c,str(v)] for c,v in sorted(rel.items())]
+        args.export.write_text(json.dumps(rows,indent=0)+"\n")
 
 if __name__=="__main__":
     main()
