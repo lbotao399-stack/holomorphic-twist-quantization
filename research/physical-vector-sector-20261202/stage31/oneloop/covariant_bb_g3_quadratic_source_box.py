@@ -175,9 +175,10 @@ def run():
     # each of the three bulk vertices is a commutator vertex.
     rev=(2,1,0)
     raw_checks=0
-    for a,b in [('ordinary','ordinary')]+[(f'mark{j}',f'mark{5-j}') for j in (1,2,3,4)]:
-        compare(relabel(nums[a],rev,True),rowsym(nums[b]))
-        raw_checks+=len(nums[a])
+    if PACKET is None or PACKET==PACKET[::-1]:
+        for a,b in [('ordinary','ordinary')]+[(f'mark{j}',f'mark{5-j}') for j in (1,2,3,4)]:
+            compare(relabel(nums[a],rev,True),rowsym(nums[b]))
+            raw_checks+=len(nums[a])
     print('raw reflection checks:',raw_checks,flush=True)
     if '--raw-only' in sys.argv:
         return
