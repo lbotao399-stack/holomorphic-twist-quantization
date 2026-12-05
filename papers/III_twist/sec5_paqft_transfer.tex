@@ -1,0 +1,412 @@
+% ======================================================================
+% Section 3 of Paper III. The quantum twist map: construction.
+% Source: article_rewrite/ch05_twist_map.tex (transfer parts). The physical Feynman rules of the
+% sigma family and the propagator tables along t, t' are imported from Paper II; explicit coordinate
+% tables, the t''-lemma and full proofs are in supp_twist.tex. The definition of the map on all
+% local operators and its induced maps are Section 5 (sec5_paqft_transfer_all_operators.tex).
+% ======================================================================
+\section{The quantum twist map}\label{sec:twist-map}\label{sec:action-gauges}\label{sec:transfer}
+
+We construct, at finite cutoff and order by order in $\hbar$, an explicit map from the physical $\mathcal{N}=1$ gauge theory on $\RR^4$ to its holomorphic twist on $\C^2$. Classically the twist is a canonical transformation to holomorphic $BF$--$\beta\gamma$ theory plus contractible field pairs, which are discarded; the quantum map does both in three steps: a field--antifield shift (the dressing), a transport along a path of gauge-fixing operators $\QGF$ that decouples the pairs, and a Gaussian integration over them that keeps every functional local (Section~\ref{sec:twist-map-all}).
+
+We use Appendix~\ref{app:conventions} and~\cite[Section~\Iref{sec:dr}]{PaperI}: the ghost $\ghc^A$, $\nabla_\mu = \partial_\mu - \ii gV_\mu$, $s_{\mathrm{BRST}}V_\mu{}^A = -(\nabla_\mu\ghc)^A$, $Q_- = \xi_0{}^aQ_a$ with $\xi_0{}^a = \delta^a{}_-$, and holomorphic coordinates $z^{\dot{a}} = x^{+\dot{a}}$. With $\dd x^-_{\dot{a}} := \varepsilon_{\dot{a}\dot{b}}\,\dd x^{-\dot{b}}$, the holomorphic volume form $\Omega$ and the Dolbeault operator $\dbar$ are
+\begin{equation}\label{eq:twist-geometry}
+\Omega := 2\,\dd x^{+\dot{+}}\wedge\dd x^{+\dot{-}},\qquad
+\dbar := \tfrac{1}{2}\dd x^-_{\dot{a}}\partial_-{}^{\dot{a}},\qquad
+-\nabla^2 = \partial_{+\dot{a}}\partial_-{}^{\dot{a}},\qquad
+\Omega\wedge\dd x^{-\dot{+}}\wedge\dd x^{-\dot{-}} = -8\,\dd^4x ,
+\end{equation}
+and $(s_{\mathrm{BRST}} + Q_-)V_{+\dot{a}}{}^A = -(\nabla_{+\dot{a}}\ghc)^A - 2\,\bar{\lambda}_{\dot{a}}{}^A$, $Q_-V_{-\dot{a}}{}^A = 0$ (Proposition~\ref{prop:spinor-soldering}): $V_{+\dot{a}}$ and $\bar{\lambda}_{\dot{a}} + \frac{1}{2}\nabla_{+\dot{a}}\ghc$ form a pair that the twist removes, while $V_{-\dot{a}}$ survives in a Dolbeault form.
+
+The map is built along a path of gauge fixings that starts at the Lorenz--Feynman gauge-fixing operator $\QLF$ of~\cite[Section~\IIref{subsec:costello-qgf}]{PaperII} and is governed by four parameters in $[0,1]$:
+\[
+\QLF\ \xrightarrow{\ \hchg{\sigma}\ }\ \text{standard gauge}\ \xrightarrow{\ \hchg{t}\ }\ \text{intermediate gauge}\ \xrightarrow{\ \hchg{t'}\ }\ \text{split gauge}\ \xrightarrow{\ \hchg{t''}\ }\ \text{holomorphic theory} .
+\]
+Along $\sigma$ the gauge fixing comes to commute with $Q_-$ (Section~\ref{subsec:split-free}); along $t$ and $t'$, affinely, the non-BPS fields stop propagating and decouple (Sections~\ref{subsec:contact-retraction}--\ref{subsec:split-homotopy}); along $t''$ they are integrated out at a fixed proper-time cutoff $L$ (Section~\ref{subsec:feynman-rules-blocks}, Figure~\ref{fig:sec3-gauge-path}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.74cm, y=0.44cm,
+  mnode/.style={circle, draw=MidnightBlue!85!black, fill=white, inner sep=1.5pt, line width=0.8pt},
+  hnode/.style={circle, draw=PineGreen!85!black, fill=PineGreen!12, inner sep=1.7pt, line width=0.9pt},
+  tar/.style={-{Stealth[length=2.0mm,width=1.4mm]}, line width=0.7pt, draw=MidnightBlue!85!black},
+  xkill/.style={line width=0.95pt, draw=BrickRed!85!black},
+  lbl/.style={font=\scriptsize}
+]
+  \foreach \xx in {2.5, 5.7, 8.9, 12.1, 15.1} {
+    \draw[densely dashed, black!18, line width=0.5pt] (\xx, 0.40) -- (\xx, 3.30);
+  }
+  \draw[tar] (2.68, 3.48) -- node[above=0pt, lbl] {$\hchg{\sigma}$} (5.52, 3.48);
+  \draw[tar] (5.88, 3.48) -- node[above=0pt, lbl] {$\hchg{t}$} (8.72, 3.48);
+  \draw[tar] (9.08, 3.48) -- node[above=0pt, lbl] {$\hchg{t'}$} (11.92, 3.48);
+  \draw[tar, draw=PineGreen!85!black] (12.28, 3.48) -- node[above=0pt, lbl] {$\hchg{t''}$} (14.92, 3.48);
+  \node[mnode, label={[yshift=-2pt]above:{\scriptsize$\QLF$}}] at (2.5, 3.48) {};
+  \node[mnode, label={[yshift=-2pt]above:{\scriptsize standard}}] at (5.7, 3.48) {};
+  \node[mnode, label={[yshift=-2pt]above:{\scriptsize intermediate}}] at (8.9, 3.48) {};
+  \node[mnode, label={[yshift=-2pt]above:{\scriptsize split}}] at (12.1, 3.48) {};
+  \node[hnode, label={[yshift=-2pt, text=PineGreen!85!black]above:{\scriptsize holomorphic}}] at (15.1, 3.48) {};
+  \node[lbl, anchor=east] at (2.28, 2.78) {$\langle V_\mu V_\nu\rangle,\;\langle\ghc\ghc'\rangle$};
+  \draw[fglu] (2.5, 2.87) -- (8.72, 2.87);
+  \draw[fghoa] (8.72, 2.64) -- (2.5, 2.64);
+  \draw[xkill] (8.80, 2.66) -- (9.00, 2.90) (8.80, 2.90) -- (9.00, 2.66);
+  \node[lbl, text=BrickRed!85!black, anchor=west] at (9.05, 2.78) {$=0$};
+  \node[lbl, anchor=east] at (2.28, 2.10) {$\langle V_\mu D\rangle_{\hchg{\sigma}}$};
+  \draw[xkill] (2.40, 1.98) -- (2.60, 2.22) (2.40, 2.22) -- (2.60, 1.98);
+  \draw[fglu] (2.68, 2.10) -- (7.30, 2.10);
+  \fill[black!85] (7.30, 2.10) circle (1.2pt);
+  \draw[faux] (7.30, 2.10) -- (11.92, 2.10);
+  \draw[xkill] (12.00, 1.98) -- (12.20, 2.22) (12.00, 2.22) -- (12.20, 1.98);
+  \node[lbl, anchor=east] at (2.28, 1.45) {$\langle\lambda_+\bar{\lambda}\rangle,\;\langle\phi\bar{\phi}\rangle$};
+  \draw[ffer] (11.92, 1.57) -- (2.5, 1.57);
+  \draw[fbos] (8.72, 1.33) -- (2.5, 1.33);
+  \draw[xkill] (8.80, 1.21) -- (9.00, 1.45) (8.80, 1.45) -- (9.00, 1.21);
+  \draw[xkill] (12.00, 1.45) -- (12.20, 1.69) (12.00, 1.69) -- (12.20, 1.45);
+  \node[lbl, text=BrickRed!85!black, anchor=west] at (12.25, 1.57) {$=0$};
+  \node[lbl, text=RoyalBlue!85!black, anchor=east] at (2.28, 0.95) {pole-free contact};
+  \draw[fcon, line width=0.75pt] (5.7, 0.95) -- (12.1, 0.95);
+  \draw[fcon, -{Stealth[length=1.7mm,width=1.2mm]}, line width=0.75pt] (12.1, 0.95) -- (14.98, 0.95);
+  \fill[RoyalBlue!85!black] (15.1, 0.95) circle (1.4pt);
+  \node[lbl, text=RoyalBlue!85!black, anchor=west] at (15.18, 0.95) {$\delta^{(4)}(x\!-\!y)$};
+  \node[lbl, text=PineGreen!85!black, anchor=east] at (2.28, 0.35) {Dolbeault (holomorphic)};
+  \draw[PineGreen!85!black, fill=white, line width=0.7pt] (5.7, 0.35) circle (1.3pt);
+  \draw[fhol] (12.1, 0.35) -- (5.82, 0.35);
+  \draw[fhol] (15.1, 0.35) -- (12.1, 0.35);
+  \fill[PineGreen!85!black] (15.1, 0.35) circle (1.4pt);
+\end{tikzpicture}
+\caption{Gauge path from $\QLF$ to the holomorphic theory. Gluon and ghost lines vanish from the intermediate gauge on; the mixed line $\langle V_\mu(-k)D(k)\rangle_\sigma = -\hchg{\sigma}\kappa^{AB}k_\mu\mathcal{D}_{\eps,L}(k)$ vanishes at $\sigma = 0$ and from $t' = 1$ on; pole-free contacts $\ee^{-\eps k^2} - \ee^{-Lk^2}$ (blue) shrink to $\delta^{(4)}(x-y)$ at $t'' = 1$; Dolbeault lines (green) become the holomorphic propagators; a red cross marks a vanishing line.}
+\label{fig:sec3-gauge-path}
+\end{figure}
+
+\subsection{The BV master action and the classical twist}\label{subsec:rev-n1}
+
+The theory $(\fg, \cR, W, \Wb)$ is a vector multiplet on a compact Lie algebra $\fg$ with invariant metric $\kappa_{AB}$, coupled to chiral matter in a unitary representation $\cR$ with renormalizable superpotentials $W$, $\Wb$; its BV field space $\sE$ is spanned by the letters
+\[
+\varphi^\Lambda \in \big\{V_\mu{}^A,\, \lambda_a{}^A,\, \bar{\lambda}_{\dot{a}}{}^A,\, D^A,\, \ghc^A,\, \ghc'_A,\, B'_A;\; \phi^I,\, \psi_a{}^I,\, F^I,\, \bar{\phi}_I,\, \bar{\psi}_{\dot{a}I},\, \bar{F}_I\big\}
+\]
+and their antifields $\varphi^\ddagger_\Lambda$; local point operators form the algebra $\mathcal{F}$ and their integrals $\Oloc(\sE)$ (Section~\ref{subsec:rev-paqft}).
+
+\begin{definition}[Off-shell $4\mathrm{D}$ $\mathcal{N}=1$ BV master action~{\cite[Chs.~26--27]{Weinberg}, \cite[\S3.1]{LLC}}]\label{def:n1-bv-action}
+On $\sE$, with the supersymmetry ghost $\xi^a \in S_+$, a rigid commuting chiral spinor, the BV master action, with weight $\ee^{-S(\xi)/\hbar}$, $\{S(\xi), S(\xi)\} = 0$ and $s_\xi := \{S(\xi), -\}$, is linear in the antifields,
+\begin{equation}\label{eq:L-bv-xi}
+S(\xi) = S_{\mathrm{phys}} + \int_{\RR^4}\dd^4x\,\mathcal{L}_{\mathrm{BV}}(\xi),\qquad
+\mathcal{L}_{\mathrm{BV}}(\xi) = \big(s_{\mathrm{BRST}}\varphi^\Lambda + \xi^aQ_a\varphi^\Lambda\big)\,\varphi^\ddagger_\Lambda ,
+\end{equation}
+with $s_{\mathrm{BRST}}$ the BRST differential ($s_{\mathrm{BRST}}\ghc^A = \frac{g}{2}C^A{}_{BC}\ghc^B\ghc^C$, $s_{\mathrm{BRST}}\ghc'_A = B'_A$) and $Q_a$ the off-shell supersymmetry in Wess--Zumino gauge. The physical action, with $W \in (\Sym^{\le 3}\cR^*)^\fg$, $\Wb \in (\Sym^{\le 3}\cR)^\fg$ and $\mathcal{L}_{\Wb} = -\bar{F}_I\partial^I\Wb + \frac{1}{2}\partial^I\partial^J\Wb\,\bar{\psi}_{\dot{a}I}\bar{\psi}^{\dot{a}}{}_J$ its $\Wb$-part, is
+\begin{equation}\label{eq:Sphys-superspace}
+\begin{aligned}
+S_{\mathrm{phys}} = \int\!\dd^4x\,\bigg[&\int\!\dd^4\theta\;\bar{\Phi}_I\big(\ee^{+2gV}\big)^I{}_J\Phi^J + \int\!\dd^2\theta\,\Big(-\tfrac{1}{4}\kappa_{AB}\mathcal{W}^{aA}\mathcal{W}_a{}^B + W(\Phi)\Big)\\
+&+ \int\!\dd^2\bar{\theta}\,\Big(-\tfrac{1}{4}\kappa_{AB}\bar{\mathcal{W}}_{\dot{a}}{}^A\bar{\mathcal{W}}^{\dot{a}B} + \Wb(\bar{\Phi})\Big)\bigg],
+\end{aligned}
+\end{equation}
+with component densities~\cite[Definition~\IIref{def:n1-bv-action}]{PaperII}. With $\mathcal{L}_W + \mathcal{L}_{\Wb}$ in the interaction, $S$ at $\xi_0$ splits canonically,
+\begin{equation}\label{eq:I2-decomp}
+S(\varphi,\varphi^\ddagger; \xi_0) = \SfreeBV + \SsusyBV + S_{\mathrm{int}},\qquad
+\QBV := \{\SfreeBV, -\},\qquad
+\dsusy := \{\SsusyBV, -\},
+\end{equation}
+where $\SfreeBV = S(0)|_{g=W=\Wb=0}$ and $\SsusyBV = S(\xi_0)|_{g=W=\Wb=0} - \SfreeBV$ obey $\QBV^2 = \QBV\dsusy + \dsusy\QBV = \dsusy^2 = 0$. For cubic $W, \Wb$ of $R$-charges $\pm 2$, $S(\xi_0)$ has twisted degree $\mathrm{tdeg} := \mathrm{gh} - R = 0$ and weight $\mathrm{wt} := \Delta_{\mathrm{can}} + \frac{1}{2}R + \mathrm{tdeg} = 4$.
+\end{definition}
+
+On fields $s_{\xi_0} = s_{\mathrm{BRST}} + Q_-$, with free parts $\QBV$ and the free twisting supercharge $\dsusy$. Modulo the topological density $\frac{1}{8}\kappa_{AB}\varepsilon^{\mu\nu\rho\sigma}f_{\mu\nu}{}^A f_{\rho\sigma}{}^B$ every piece of~\eqref{eq:Sphys-superspace} except $\int\dd^2\bar{\theta}\,\Wb$ is a chiral $\dd^2\theta$ integral, and keeping $\int\dd\theta^+$ gives a functional whose $Q_-$-variation is the physical action: the classical twist~\cite{CostelloNotes,SW,ESW,BGKWWY,LLC}.
+
+\begin{proposition}[Review of the classical BV canonical twist to holomorphic $BF$--$\beta\gamma$ theory~{\cite[\S3.1--\S3.2]{LLC}}]\label{prop:classical-canonical-twist}
+The gauge-invariant degree-$(-1)$ twisting functional $\Psi_{\mathrm{tw}}$ on $\sE|_{\ghc'=B'=0}$ (Supplementary eq.~\Sref{supp:twist-Psi-tw-superspace}) obeys $(s_{\mathrm{BRST}} + Q_-)\Psi_{\mathrm{tw}} = -S_{\mathrm{phys}} + \int\mathcal{L}_{\Wb}$ modulo the topological density. The canonical antifield shift by $\Psi_{\mathrm{tw}}$ followed by the triangular change of coordinates of Table~\ref{tab:contractible-pairs} splits the action as $S_{\mathrm{hol}} + S_{\mathcal{T}}$ with $\{S_{\mathrm{hol}}, S_{\mathcal{T}}\} = 0$, where $S_{\mathcal{T}} = \int a_{uv}\,v\,u^\ddagger_{\mathrm{new}}$, summed over the pairs, is acyclic.
+  \begin{center}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \renewcommand{\arraystretch}{1.08}
+  \begin{tabular}{@{}lll|lll@{}}
+  \toprule
+  $u$ & partner $v$ & $a_{uv}$ & $u$ & partner $v$ & $a_{uv}$ \\
+  \midrule
+  $V_{+\dot{a}}{}^A$ & $\bar{\lambda}'_{\dot{a}}{}^A := \bar{\lambda}_{\dot{a}}{}^A + \tfrac{1}{2}(\nabla_{+\dot{a}}\ghc)^A$ & $-2$ &
+  $\phi^I$ & $\psi'_-{}^I := \psi_-{}^I + \tfrac{g}{\sqrt{2}}\ghc^A(t_A)^I{}_J\phi^J$ & $-\ii\sqrt{2}$ \\
+  $\lambda_+{}^A$ & $D'^A := D^A - g C^A{}_{BC}\ghc^B\lambda_+{}^C - \ii f_{+-}{}^A$ & $-1$ &
+  $\psi_+{}^I$ & $F'^I := F^I - \tfrac{g}{\sqrt{2}}\ghc^A(t_A)^I{}_J\psi_+{}^J$ & $+\ii\sqrt{2}$ \\
+  \bottomrule
+  \end{tabular}
+  \captionof{table}{Contractible pairs $(u, v) \in \mathcal{T}$, $\{S_{\mathrm{new}}, u\} = a_{uv}v$~\cite[Table~1]{LLC}, and $(\ghc'_A, B'_A)$ with $a_{uv} = +1$.}
+  \label{tab:contractible-pairs}
+  \end{center}
+The retained letters $\mathcal{S} = \{\ghc^A, V_-{}^{A\dot{a}}, \lambda_-{}^A; \bar{\phi}_I, \bar{\psi}^{\dot{a}}{}_I, \bar{F}_I\}$ and their shifted antifields assemble, with $\dd^2x^- := \dd x^{-\dot{+}}\wedge\dd x^{-\dot{-}}$, into the Dolbeault superfields
+  \begin{equation}\label{eq:dolbeault-assembly}
+  \begin{aligned}
+  \ghc^A &= \ghc^{(0)A} + \tfrac{1}{2}\dd x^-_{\dot{a}}V_-{}^{A\dot{a}} - \tfrac{\ii}{4}\dd^2x^-\,\lambda_-{}^A,&
+  \ghb_A &= \ghb^{(0)}_A + \tfrac{1}{4}\dd x^-_{\dot{a}}V^{\ddagger -\dot{a}}_{A,\mathrm{new}} - \tfrac{1}{8}\dd^2x^-\,\ghc^\ddagger_{A,\mathrm{new}},\\
+  \gamma_I &= \bar{\phi}_I - \tfrac{1}{2\sqrt{2}}\dd x^-_{\dot{a}}\bar{\psi}^{\dot{a}}{}_I + \tfrac{1}{8}\dd^2x^-\,\bar{F}_I,&
+  \beta^I &= \beta^{(0)I} - \tfrac{1}{2\sqrt{2}}\dd x^-_{\dot{a}}\bar{\psi}^{\ddagger\dot{a}I}_{\mathrm{new}} - \tfrac{1}{8}\dd^2x^-\,\bar{\phi}^{\ddagger I}_{\mathrm{new}},
+  \end{aligned}
+  \end{equation}
+with $\ghc^{(0)A} = \ghc^A$, $\ghb^{(0)}_A = -\frac{1}{4}\kappa_{AB}f_{++}{}^B - \frac{\ii}{2}\lambda^{\ddagger -}{}_A$ and $\beta^{(0)I} = -\bar{F}^{\ddagger I} - \frac{\ii}{\sqrt{2}}\psi_+{}^I$, on the Dolbeault BV space $\Ehol := \Omega^{0,\bullet}(\C^2, \fg)[1] \oplus \Omega^{2,\bullet}(\C^2, \fg^*) \oplus \Omega^{0,\bullet}(\C^2, \cR^*) \oplus \Omega^{2,\bullet}(\C^2, \cR)[1]$. With the holomorphic interaction
+  \begin{equation}\label{eq:sum-Ihol}
+  \Ihol := \int_{\C^2}\Omega\wedge\Bigl[+\tfrac{g}{2}C^A{}_{BC}\ghb_A\ghc^B\ghc^C + \ii g\ghc^A(t_A)^J{}_I\gamma_J\beta^I - \Wb(\gamma)\Bigr]_{(0,2)},
+  \end{equation}
+the reduced action is $S_{\mathrm{hol}} = \int_{\C^2}\Omega\wedge[\ghb_A\dbar\ghc^A + (\dbar\gamma_I)\beta^I]_{(0,2)} + \Ihol$, with differential $\shol$, the antibracket with $S_{\mathrm{hol}}$.
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+See~\cite[\S3.1--\S3.2]{LLC}; full proof: Supplementary Section~\Sref{supp:twist-classical}.
+\end{proof}
+
+The $(0,0)$-form components are, up to normalization, the BV-completed BPS letters of~\cite[eq.~\Iref{eq:bmhv-letters}]{PaperI}: with the self-dual curvature component $\fpp{}^A$,
+\begin{equation}\label{eq:letters-as-hol}
+\hat{\psi}_+{}^I := \psi_+{}^I - \ii\sqrt{2}\,\bar{F}^{\ddagger I} = \ii\sqrt{2}\,\beta^{(0)I},\qquad
+\fhat{}^A := \fpp{}^A + 2\ii\kappa^{AB}\lambda^{\ddagger -}{}_B = -4\kappa^{AB}\ghb^{(0)}_B,
+\end{equation}
+and $\gamma^{(0)}_I = \bar{\phi}_I$; their antifield terms remove the equations of motion from $Q_-$ (Supplementary eq.~\Sref{supp:twist-letter-variations}).
+
+\emph{The holomorphic theory and the standard gauge.}\label{subsec:split-free} With $\partial_\mu \mapsto \ii k_\mu$, $k_{a\dot{a}} := \ii(\sigma^\mu)_{a\dot{a}}k_\mu$, the cutoff scalar propagator is $\mathcal{D}_{\eps,L}(k) = \int_\eps^L\ee^{-\tau k^2}\dd\tau$, and the pole-free contact kernel $\Delta_{\eps,L} := k^2\mathcal{D}_{\eps,L} = \ee^{-\eps k^2} - \ee^{-L k^2}$ is $K_\eps - K_L$ in position space, $K_L$ the heat kernel. The holomorphic theory is quantized in the Dolbeault gauge $\dbar^* := 2\,\partial_+{}^{\dot{a}}\big(\tfrac{\partial}{\partial x^{-\dot{a}}}\lrcorner\,\cdot\,\big)$, $[\dbar, \dbar^*] = -\nabla^2$, with $(0,2)$-form heat kernel $\Khol_L$ and Bochner--Martinelli propagator $\Phol$,
+\begin{equation}\label{eq:hol-heat-kernel}
+\begin{gathered}
+[\Khol_L(x,y)]_\Omega = -\tfrac{1}{8}K_L(x,y)\,\dd(x-y)^{-\dot{+}}\wedge\dd(x-y)^{-\dot{-}},\qquad
+\Phol(\eps, L) := \int_\eps^L(\dbar^*\otimes\id)\Khol_\tau\,\dd\tau ,\\
+\langle\ghc^{(0)A}\,\ghb^{(1)\dot{a}}_B\rangle_{\mathrm{hol}} = \tfrac{1}{4}\delta^A{}_B k_+{}^{\dot{a}}\mathcal{D}_{\eps,L}(k) = -\langle\ghc^{(1)A\dot{a}}\,\ghb^{(0)}_B\rangle_{\mathrm{hol}},\qquad
+\langle\gamma^{(0)}_I\,\beta^{(1)\dot{a}J}\rangle_{\mathrm{hol}} = -\tfrac{1}{4}\delta_I{}^J k_+{}^{\dot{a}}\mathcal{D}_{\eps,L}(k),
+\end{gathered}
+\end{equation}
+with BV Laplacian $\Dhol_L$ smeared by $\Khol_L$. Since $\Ihol$ contains no derivatives and $\Omega$ is holomorphic, its BV variation integrates a total derivative, $\dbar\Ihol = 0$, and the classical master equation of $S_{\mathrm{hol}}$ reduces to $\{\Ihol, \Ihol\} = 0$.
+
+The Lorenz--Feynman gauge breaks $Q_-$ through the vertex $\int(\partial_{-\dot{c}}\bar{\lambda}^{\dot{c}A})\ghc'_A$. The gauge fermions $\Psi_\sigma = -\int\ghc'_A(\partial^\mu V_\mu{}^A + \ii\hchg{\sigma}D^A + \frac{1}{2}(1-\hchg{\sigma}^2)\kappa^{AB}B'_B)$ turn it into $(1-\sigma)\int(\partial_{-\dot{c}}\bar{\lambda}^{\dot{c}A})\ghc'_A$, and their gauge-fixing operators $\QGF_{\mathrm{cov}}(\sigma)$ interpolate from $\QLF = \QGF_{\mathrm{cov}}(0)$ to the standard gauge-fixing operator $\Qstd := \QGF_{\mathrm{cov}}(1)$, which obeys~\cite[Proposition~\IIref{prop:gauge}]{PaperII}
+\begin{equation}\label{eq:A2}
+(\Qstd)^2 = 0,\qquad [\QBV, \Qstd] = (-\nabla^2)\,\mathbf{1}_{\sE},\qquad [\dsusy, \Qstd] = 0,\qquad (\dsusy\Qstd)^2 = 0 ,
+\end{equation}
+so $[\QBV + \dsusy, \Qstd] = -\nabla^2$; the propagators are~\cite[Table~\IIref{tab:sigma-propagators}]{PaperII}, and the vertices of $-S_{\mathrm{int}}(\xi_0)/\hbar$ are the same in every gauge of the path. In the standard gauge non-BPS fields stay joined to BPS letters by massless lines such as $\langle V_{+\dot{a}}{}^A(-k)\,V_-{}^{B\dot{b}}(k)\rangle_{\mathrm{std}} = -2\kappa^{AB}\delta_{\dot{a}}{}^{\dot{b}}\mathcal{D}_{\eps,L}(k)$, and integrating out the contractible sector there would give nonlocal vertices.
+
+\subsection{The constant contact contraction}\label{subsec:contact-retraction}
+
+A gauge-fixing operator $\QGF$ with $[\QBV+\dsusy, \QGF] = -\nabla^2$ has the propagator $P(\eps,L)(k) = \QGF\,\Delta_{\eps,L}(k)/k^2$~\cite[eq.~\IIref{eq:primer-P-def}]{PaperII}; the pole survives when $\QGF$ carries at most one derivative, as $\Qstd\phi^I = -\bar{\phi}^{\ddagger I}$, and cancels on $D^A$, where $\Qstd D^A \ni (-\nabla^2)D^\ddagger_A$. The same cancellation on the whole non-BPS sector requires an inclusion $\iota : \Ehol \hookrightarrow \sE$ and a projection $\pi : \sE \twoheadrightarrow \Ehol$, with acyclic complement $\Eac := \ker\pi$, and a differential-order-zero operator $\PacZ : \sE \to \sE$, a constant matrix, inverting $\QBV + \dsusy$ on $\Eac$; with the gauge-fixing operator $(-\nabla^2)\PacZ$ there, the contact propagator is $\Pac(\eps, L) := (K_\eps - K_L)\PacZ$,
+\begin{equation}\label{eq:Pac-def}
+\Pac(\eps, L)(k) = \big(k^2\PacZ\big)\,\frac{\ee^{-\eps k^2} - \ee^{-L k^2}}{k^2} = \Delta_{\eps,L}(k)\,\PacZ \;\xrightarrow{\eps\to 0^+,\,L\to\infty}\; \PacZ ,
+\end{equation}
+which is $\delta^{(4)}(x-y)\PacZ$ in position space: every non-BPS pair contracts locally with its own partner. On the pairs of Table~\ref{tab:contractible-pairs} and their antifield partners $\PacZ$ inverts $\delta_0 := (\QBV + \dsusy)|_{\partial=0}$ backwards, $\delta_0u = a_{uv}v \Rightarrow \PacZ v = a_{uv}^{-1}u$, orthogonally to the closed combination where $\QBV$ and $\dsusy$ share a target (Supplementary Table~\Sref{supp:twist-tab-pac0}); the derivative part $\delta_\partial$ leaves it unchanged, by the following tools.
+
+\begin{summaryblock}{Background Card: Symplectic Strong Deformation Retractions and Homological Perturbation [ZK:21-bv-paqft]}
+\label{inp:hpl-sdr}
+A strong deformation retraction (SDR) $(\iota_0, \pi_0, h_0)$ of $(\mathcal{E}, \delta_0)$ onto $(\mathcal{E}', d_0)$ is an inclusion, a projection and a homotopy contracting the complement: cochain maps $\iota_0, \pi_0$ and $h_0$ of degree $-1$ with $\pi_0\iota_0 = \id$, $\delta_0 h_0 + h_0\delta_0 = \id - \iota_0\pi_0$ and $h_0^2 = h_0\iota_0 = \pi_0 h_0 = 0$, as Costello's propagator~\cite[eq.~\IIref{eq:primer-sdr-homotopy}]{PaperII}. It is \emph{symplectic}~\cite{Mnev} when $\iota_0$ preserves the odd symplectic pairings, $\ker\pi_0 = (\im\iota_0)^{\perp}$ and $h_0$ is graded-symmetric, so that $\iota_0, \pi_0$ preserve antibrackets. Homological perturbation~\cite[\S2]{Crainic},~\cite{Mnev}: if $(\delta_0 + \delta')^2 = 0$ and $\delta'h_0$ is locally nilpotent, with $(\id + \delta' h_0)^{-1} := \sum_{\substack{k\ge 0\\\mathrm{steps}}}(-1)^k(\delta' h_0)^k$, the deformed SDR is
+\begin{equation}\label{eq:hpl-general}
+\begin{gathered}
+\iota' := (\id + h_0\delta')^{-1}\iota_0,\qquad
+\pi' := \pi_0(\id + \delta' h_0)^{-1},\qquad
+h' := h_0(\id + \delta' h_0)^{-1},\\
+d' := d_0 + \pi_0\delta'(\id + h_0\delta')^{-1}\iota_0 = \pi'(\delta_0 + \delta')\iota',
+\end{gathered}
+\end{equation}
+symplectic when $\delta'$ preserves the pairing; if $h_0\delta' h_0 = 0$ the series stop at $k = 1$ and $h' = h_0$.
+\end{summaryblock}
+
+Applied with $\delta' = \delta_\partial$, the lemma gives the contraction used in the rest of the paper, with a series that stops after the first term.
+
+\begin{theorem}[Symplectic strong deformation retraction with a constant contact propagator]\label{thm:split}
+In canonical unshifted BV coordinates there exist translation- and $\SU(2)_-$-equivariant linear operators $\iota : \Ehol \hookrightarrow \sE$ and $\pi : \sE \twoheadrightarrow \Ehol$ and the local contact propagator $\PacZ$, inverting $\QBV+\dsusy$ on $\Eac = \ker\pi$ at all momenta $k_\mu \in \RR^4$ and preserving all antibrackets:
+\begin{equation}\label{eq:split-sdr}
+\begin{gathered}
+\pi\iota = \id_{\Ehol},\qquad (\QBV+\dsusy)\PacZ + \PacZ(\QBV+\dsusy) = \id_{\sE} - \iota\pi,\\
+\PacZ^2 = \PacZ\iota = \pi\PacZ = 0,\qquad \pi\Qstd\iota = \dbar^* .
+\end{gathered}
+\end{equation}
+The contraction $\PacZ$ is nonzero exclusively on the coordinates listed in Supplementary eq.~\Sref{supp:twist-h0-list}, for instance
+\begin{equation}\label{eq:h0-chiral}
+\PacZ\psi_-{}^I = \tfrac{\ii}{\sqrt{2}}\phi^I,\quad
+\PacZ F^I = \tfrac{1}{3}\bar{F}^{\ddagger I} - \tfrac{\ii\sqrt{2}}{3}\psi_+{}^I,\quad
+\PacZ\bar{\lambda}_{\dot{a}}{}^A = -\tfrac{1}{2}V_{+\dot{a}}{}^A,\quad
+\PacZ D^A = -\lambda_+{}^A .
+\end{equation}
+The projection $\pi$ kills the contractible pairs, their antifield partners and the free shifted partners, and acts by Supplementary eq.~\Sref{supp:twist-pi-explicit} otherwise, e.g.\ $\pi(\psi_+{}^I) = \frac{\ii\sqrt{2}}{3}\beta^{(0)I}$, $\pi(\bar{F}^{\ddagger I}) = -\frac{2}{3}\beta^{(0)I}$; the closed embedding $\iota$ is Supplementary Table~\Sref{supp:twist-tab-components}.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+The matrix $\PacZ$ inverts the derivative-free part $\delta_0$ blockwise on coordinates paired with their antifield partners, a symplectic SDR onto $(\Ehol, 0)$; the derivative part obeys $\PacZ\delta_\partial\PacZ = 0$, so~\eqref{eq:hpl-general} stops at first order, keeps $\PacZ$, and gives $\iota = (\id - \PacZ\delta_\partial)\iota_0$, $\pi = \pi_0(\id - \delta_\partial\PacZ)$ and $\pi(\QBV+\dsusy)\iota = \dbar$. Full proof: Supplementary Section~\Sref{supp:twist-split}.
+\end{proof}
+
+\emph{Interacting tree projection.}\label{subsec:interacting-tree-proj} BPS composites such as $\tr(\bar{\phi}\,\nabla_{+\dot{a}}\hat{\psi}_+)$ are closed under the classical differential $s = \QBV + \dsusy + s_{\mathrm{int}}$, $s_{\mathrm{int}} := \{S_{\mathrm{int}}, -\}$, but their gluon tails, as in $\nabla_{+\dot{a}} = \partial_{+\dot{a}} - \ii g[V_{+\dot{a}}, -]$, break $\pi(s\mathcal{O}) = \shol(\pi\mathcal{O})$. Lift $\pi, \iota$ multiplicatively to composite operators as $\pi_{\mathrm{alg}}, \iota_{\mathrm{alg}}$, and $\PacZ$ by the symmetrized tensor-trick homotopy $\PacZ^{\mathrm{poly}}$~\cite{Weibel} (Supplementary eq.~\Sref{supp:twist-sym-tensor}); then $s_{\mathrm{int}}$ is a linear derivation of $\sO(\sE)$ that raises the field arity, and~\eqref{eq:hpl-general} defines the classical interacting contraction:
+\begin{equation}\label{eq:pi-infty-def}
+\begin{gathered}
+\iota_\infty := \big(\id + \PacZ^{\mathrm{poly}} s_{\mathrm{int}}\big)^{-1}\iota_{\mathrm{alg}},\qquad P_{\mathrm{ac},\infty} := \PacZ^{\mathrm{poly}}\big(\id + s_{\mathrm{int}}\PacZ^{\mathrm{poly}}\big)^{-1},\\
+\pi_\infty := \pi_{\mathrm{alg}}\big(\id + s_{\mathrm{int}}\PacZ^{\mathrm{poly}}\big)^{-1} : \Oloc(\sE) \to \Oloc(\Ehol),\qquad
+\pi_\infty\circ s = \shol\circ\pi_\infty .
+\end{gathered}
+\end{equation}
+The interacting tree projection $\pi_\infty(\mathcal{O})$ integrates out $\Eac$ at order $\hbar^0$: it attaches to the legs of $\mathcal{O}$ all rooted trees of vertices of $S_{\mathrm{int}}$ joined by contact edges $\PacZ$ and projects the leaves by $\pi$ (Supplementary Figure~\Sref{supp:twist-fig-pi-infty}). It is multiplicative, $\pi_\infty(\mathcal{O}_1\mathcal{O}_2) = \pi_\infty(\mathcal{O}_1)\,\pi_\infty(\mathcal{O}_2)$, since disjoint trees contract the two factors, and on single letters
+\begin{equation}\label{eq:pi-infty-letter-rec}
+\pi_\infty(\Phi) = \pi(\Phi) - \pi_\infty\!\Big(\big\{S_{\mathrm{int}},\, \PacZ\Phi\big\}\Big).
+\end{equation}
+
+
+
+On the BPS letters the trees vanish identically, which gives an exact dictionary; loops enter in Section~\ref{subsec:transfer-three}.
+
+\begin{proposition}[Off-shell BPS letter dictionary and exact collapse of nonlinear tails]\label{prop:bps-letter-dict}
+The free embedding lifts the $(0,0)$-form components to the letters~\eqref{eq:letters-as-hol} (Supplementary eq.~\Sref{supp:twist-letter-lift}), and the interacting tree projection acts on them, to all orders in the fields, by
+\begin{equation}\label{eq:sum-letter-proj}
+\begin{aligned}
+\pi_\infty(\bar{\phi}_I) &= \gamma^{(0)}_I, &\quad
+\pi_\infty(\hat{\psi}_+{}^I) &= \ii\sqrt{2}\,\beta^{(0)I}, &\quad
+\pi_\infty(\fhat{}^A) &= -4\kappa^{AB}\ghb^{(0)}_B, &\quad
+\pi_\infty(\bar{\lambda}_{\dot{a}}{}^A) &= -\tfrac{1}{2}\partial_{+\dot{a}}\ghc^{(0)A},\\
+\pi_\infty(\phi^I) &= 0, &\quad
+\pi_\infty(\psi_-{}^I) &= 0, &\quad
+\pi_\infty(V_{+\dot{a}}{}^A) &= 0, &\quad
+\pi_\infty(\nabla_{+\dot{a}}X) &= \partial_{+\dot{a}}\bigl(\pi_\infty X\bigr),
+\end{aligned}
+\end{equation}
+for any polynomial $X$ in the fields and their derivatives.
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+$\PacZ$ vanishes on $\bar{\phi}, \phi, V_+, \psi_+, \bar{F}^\ddagger, \lambda^{\ddagger -}$, so the recursion~\eqref{eq:pi-infty-letter-rec} stops there, and multiplicativity removes every gluon tail. Full proof: Supplementary Section~\Sref{supp:twist-letters}.
+\end{proof}
+
+\subsection{The affine \texorpdfstring{$(t, t')$}{(t, t')}-homotopy to the split gauge}\label{subsec:split-homotopy}
+
+The target of the path along $t$ and $t'$ is the split gauge, which propagates $\iota(\Ehol)$ with $\dbar^*$ and $\Eac$ with the contact $\PacZ$:
+\begin{equation}\label{eq:Qsplit-def}
+\Qsplit := \iota\dbar^*\pi + (-\nabla^2)\PacZ ,\qquad
+[\QBV+\dsusy, \Qsplit] = \iota[\dbar,\dbar^*]\pi + (-\nabla^2)(\id_{\sE} - \iota\pi) = (-\nabla^2)\,\mathbf{1}_{\sE}.
+\end{equation}
+For square-zero $Q_0, Q_1$ of degree $-1$, $((1-u)Q_0 + uQ_1)^2 = u(1-u)[Q_0, Q_1]$, so a straight segment is a family of gauge-fixing operators precisely when its endpoints commute; $[\Qstd, \Qsplit] \neq 0$ on the vector and ghost sector, but the block-diagonal intermediate gauge
+\begin{equation}\label{eq:Qmid-def}
+\Qmid := \iota\pi\Qstd\iota\pi + (\id_{\sE}-\iota\pi)\Qstd(\id_{\sE}-\iota\pi)
+\end{equation}
+commutes with both endpoints, so two affine parameters replace the single segment.
+
+\begin{lemma}[Block decomposition of $\Qstd$, intermediate gauge $\Qmid$, and the affine $(t, t')$-homotopies]\label{lem:gauges}
+Along $\sE = \iota(\Ehol) \oplus \Eac$, decompose $\Qstd$ into its twisted holomorphic block $\Qholb$, the in-mixing $\Qinb$ and out-mixing $\Qoutb$, and the covariant acyclic block $\Qacb$:
+\begin{equation}\label{eq:ABCE-def}
+\begin{gathered}
+\Qstd = \Qholb + \Qinb + \Qoutb + \Qacb,\qquad
+\Qholb := \iota\pi\Qstd\iota\pi = \iota\dbar^*\pi,\qquad
+\Qacb := (\id_{\sE}-\iota\pi)\Qstd(\id_{\sE}-\iota\pi),\\
+\Qinb := \iota\pi\Qstd(\id_{\sE}-\iota\pi),\qquad
+\Qoutb := (\id_{\sE}-\iota\pi)\Qstd\iota\pi,
+\end{gathered}
+\end{equation}
+so that $\Qmid = \Qholb + \Qacb$ and $\Qsplit = \Qholb + (-\nabla^2)\PacZ$.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item On matter $\Qacb = (-\nabla^2)\PacZ$, so $\Qmid = \Qsplit$ there (all blocks: Supplementary eqs.~\Sref{supp:twist-Qmid-chiral}--\Sref{supp:twist-Qmid-vector}).
+  \item $(\Qmid)^2 = [\Qstd, \Qmid] = [\Qmid, \Qsplit] = 0$. Consequently the two affine families of gauge-fixing operators
+  \begin{align}
+  \QGF_{t,0} &:= (1 - \hchg{t})\,\Qstd + \hchg{t}\,\Qmid = \Qholb + (1 - \hchg{t})\big(\Qinb + \Qoutb\big) + \Qacb,\qquad t \in [0,1],\label{eq:s1-s2-schedule}\\
+  \QGF_{1,t'} &:= (1 - \hchg{t'})\,\Qmid + \hchg{t'}\,\Qsplit = \Qholb + (1 - \hchg{t'})\,\Qacb + \hchg{t'}\,(-\nabla^2)\PacZ,\qquad t' \in [0,1],\label{eq:QGF-vec-t}
+  \end{align}
+  satisfy $(\QGF_{t,0})^2 = [\QGF_{t,0}, \partial_t\QGF_{t,0}] = 0$, $(\QGF_{1,t'})^2 = [\QGF_{1,t'}, \partial_{t'}\QGF_{1,t'}] = 0$ and $[\QBV+\dsusy, \QGF_{t,0}] = [\QBV+\dsusy, \QGF_{1,t'}] = (-\nabla^2)\,\mathbf{1}_{\sE}$ for all $(t, t') \in [0,1]^2$; on matter $\QGF_{1,t'} = \Qsplit$. At $(t, t') = (1, 1)$ the propagator is
+  \begin{equation}\label{eq:Psplit}
+  P^{\mathrm{split}}(\eps, L) = (\iota\otimes\iota)\,\Phol(\eps, L) + \Pac(\eps, L).
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+$\Qoutb\Qinb = 0$ and the blocks of $(\Qstd)^2 = 0$ give $(\Qmid)^2 = [\Qstd, \Qmid] = 0$, $[\Qacb, \PacZ] = 0$ gives $[\Qmid, \Qsplit] = 0$, and the straight-segment identity gives~(2). Full proof: Supplementary Section~\Sref{supp:twist-gauges}.
+\end{proof}
+
+For the propagators along $t$, $t'$, see~\cite[Tables~\IIref{tab:t-matter-propagators}--\IIref{tab:tp1-vector-propagators}]{PaperII}; for example, the mixed gluon propagator along $t$ is $\langle V_{+\dot{a}}{}^A(-k)\,V_-{}^{B\dot{b}}(k)\rangle_t =\allowbreak -2\hchg{(1 - t)}\kappa^{AB}\delta_{\dot{a}}{}^{\dot{b}}\mathcal{D}_{\eps,L}(k)$. At $(t, t') = (1, 1)$ every propagator with an end on $V_{+\dot{a}}$ or $\phi$ vanishes, $\hchg{P^{\mathrm{split}}_{V_+\bullet} = P^{\mathrm{split}}_{\phi\bullet} = 0}$.
+
+\subsection{Integrating out the contractible sector along \texorpdfstring{$t''$}{t''}}\label{subsec:feynman-rules-blocks}
+
+In the split gauge every propagator inside $\Eac$ is the contact $\Delta_{\eps,L}\PacZ$. Integrating $\Eac$ over the tail $[L, \infty)$ with weight $t''$ multiplies each external $\Eac$ leg by $\hchg{(1 - t'')}$. On internal contact lines it gives the kernel
+\[
+\ee^{-\eps k^2} - \hchg{(1 - t'')}\ee^{-L k^2} \xrightarrow{\ t''\to 1,\ \eps\to 0^+\ } \delta^{(4)}(x-y).
+\]
+A closed unimodular canonical map moves the weight of $\beta^{(0)}$ from $\psi_+$ onto $\bar{F}^\ddagger$ affinely in $t''$ (Supplementary Lemma~\Sref{supp:twist-acyclic-lemma}). At $t'' = 1$ there remain $\Phol$ and the cubic vertices of $-\Ihol/\hbar$. The holomorphic effective interaction $\Ihol[L] = -\hbar\log(\lim_{\eps\to 0^+}\ee^{\hbar\dP{\Phol(\eps,L)}}\ee^{-\Ihol/\hbar})$ then needs no counterterms, by the following input, stated with the connected Wick sum $\mathcal{W}$ of Section~\ref{subsec:rev-paqft}.
+
+\begin{inputthm}[Ultraviolet finiteness of holomorphic theories~{\cite[Theorem~3.4, Proposition~4.4]{Williams}, \cite[Theorem~5, Corollary~4]{Wang}}]\label{inp:williams}
+On $\C^2$ in the gauge $\dbar^*$: (1) every one-loop graph of $\mathcal{W}(\Phol(\eps,L), \Ihol)$ converges as $\eps \to 0^+$, so $\Ihol^{\mathrm{CT}}(\eps) = 0$; (2) $\lim_{L\to 0^+}O_1[L]$, the one-loop obstruction of Input~\ref{inp:costello}(3), equals the sum of three-vertex wheel graphs; and (3) every connected decorated holomorphic graph without self-loops, paired with compactly supported test forms, has a distributional limit as $\eps \to 0^+$.
+\end{inputthm}
+
+By Theorem~\ref{thm:transfer} the $n$-loop part of $\Ihol[L]$ vanishes for $n \ge 2$, and finitely many smeared composite-operator sources in the $(0,0)$-form letters and $\partial_{+\dot{a}}$ need no counterterms either (Supplementary Proposition~\Sref{supp:twist-hol-source}).
+
+\subsection{The regularized quantum twist map}\label{subsec:transfer-three}
+
+\emph{Step 1: absorbing $\SsusyBV$ by an elementary field--antifield shift.} Physical diagrams are first renormalized with kinetic operator $\QBV$ and interaction $\SsusyBV + \mathcal{V}$. With $\mathcal{K}_L := \int_0^L\ee^{\tau\nabla^2}\dd\tau$, so $\mathcal{K}_L(-\nabla^2) = \id - \ee^{L\nabla^2}$, attaching $\SsusyBV$ to $P(0,L) = \mathcal{K}_L\Qstd$ defines the shift
+\begin{equation}\label{eq:XiL-def}
+\Xi_L := \id_{\sE} + \mathcal{K}_L\dsusy\Qstd ,\qquad \Xi_\infty\psi_+{}^I = \hat{\psi}_+{}^I,\quad \Xi_\infty f^{(1)}_{++}{}^A = \fhat^{(1)A},
+\end{equation}
+acting multiplicatively on composite operators. With $\mathcal{V}^B(\eps) := \mathcal{V} - \mathcal{V}^{\mathrm{CT}}(\eps)$, the minimal heat-kernel prescription of Input~\ref{inp:costello}(1) in the standard gauge is $\mathcal{S}^{(Q)}_L(\mathcal{V}) := \lim_{\eps\to 0^+}\ee^{\hbar\dP{P(\eps,L)}}\ee^{-\mathcal{V}^B(\eps)/\hbar}$, where $Q \in \{\QBV, \QBV+\dsusy\}$ records the free differential of the master equation; both use $P(\eps,L) = \int_\eps^L\Qstd K_\tau\,\dd\tau$, since $[\dsusy, \Qstd] = 0$.
+
+\begin{proposition}[Explicit action of $\Xi_L$ and exact $Z_{\mathrm{dress}}^{\mathrm{min}} = \id$ in the standard gauge]\label{prop:dressing}
+In the gauge $\Qstd$, $\Xi_L$ has inverse $\id_{\sE} - \mathcal{K}_L\dsusy\Qstd$, fixes every antifield, and shifts the fields by antifields as in Supplementary eq.~\Sref{supp:twist-XiL-explicit}. It preserves $\{-,-\}$ and $\Delta_L$, obeys $(\QBV+\dsusy)\Xi_L = \Xi_L(\QBV+\ee^{L\nabla^2}\dsusy)$, and at every $0 < \eps < L$ turns the graphs of $\SsusyBV + \mathcal{V}^B(\eps)$ into those of $\Xi_\eps(\mathcal{V}^B(\eps))$ (Supplementary eq.~\Sref{supp:twist-cutoff-dressing}). In minimal subtraction in $\Qstd$, $(\SsusyBV + \mathcal{V})^{\mathrm{CT}}(\eps) = \mathcal{V}^{\mathrm{CT}}(\eps)$, which gives the perturbative agreement~\cite{HW,DHP}
+\begin{equation}\label{eq:sum-agreement}
+\Xi_L\Big(\ee^{+\SsusyBV/\hbar}\mathcal{S}_L^{(\QBV)}\big(\SsusyBV + \mathcal{V}\big)\Big) = \mathcal{S}_L^{(\QBV+\dsusy)}\big(Z_{\mathrm{dress}}(\mathcal{V})\big),\qquad Z_{\mathrm{dress}}^{\mathrm{min}} = \id ;
+\end{equation}
+for any other prescription $\mathcal{S}_L^{(\QBV)}\circ Z_{\mathrm{scheme}}$, with $Z_{\mathrm{scheme}}$ a finite local Stückelberg--Petermann reparametrization of the couplings~\cite{SP} (Section~\ref{sec:foundations}), it holds with $Z_{\mathrm{dress}} = Z_{\mathrm{scheme}}$.
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+$\dsusy\Qstd$ maps fields into antifields and squares to zero by~\eqref{eq:A2}; each monomial of $\SsusyBV$ has one field and one antifield leg, so $-\SsusyBV$ shifts external legs, and as $\mathcal{K}_\eps = O(\eps)$ the remainder against the $\eps^{-1}$ pole cancels against $-\mathcal{V}^{\mathrm{CT}}(\eps)$. Full proof: Supplementary Section~\Sref{supp:twist-dressing}.
+\end{proof}
+
+\emph{Step 2: gauge-interval homotopy lifting.} We transport renormalized interactions along the segments $\Qstd \xrightarrow{t} \Qmid \xrightarrow{t'} \Qsplit$ of Lemma~\ref{lem:gauges}; the derivative in the segment parameter, written $t$ for either segment, marks one edge with $\partial_t P_t$, which is a BV homotopy plus boundary terms.
+
+\begin{theorem}[Gauge-interval homotopy lifting along $\Qstd \to \Qmid \to \Qsplit$]\label{thm:path}
+Let $(1-t)\QGF_0 + t\QGF_1$, $t \in [0,1]$, $[\QGF_0, \QGF_1] = 0$, be either commuting linear segment of Lemma~\ref{lem:gauges}, with difference $\dd G = \QGF_1 - \QGF_0$.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item \emph{Family kernels.} The marked-edge propagator $P'_t(\eps,L)(x,y) := \big(\hchg{(1-t)}\QGF_0 + \hchg{t}\QGF_1\big)\,\dd G\int_\eps^L \ell\,K_\ell(x,y)\,\dd\ell$ and the boundary kernel $R_t(\ell)(x,y) := \dd G\,\ell\,K_\ell(x,y)$ satisfy
+  \begin{equation}\label{eq:Pt-prime-homotopy}
+  \big[\QBV+\dsusy,\; P'_t(\eps,L)\big] = \partial_t P_t(\eps,L) + R_t(\eps) - R_t(L) .
+  \end{equation}
+  Equivalently, over the interval, with free differential $\QBV + \dsusy + \dd_{\mathrm{dR}}$, $\dd_{\mathrm{dR}} = \dd t\,\partial_t$, the family heat kernel and propagator are, with $\dd t$ on the left,
+  \begin{equation}\label{eq:path-family-kernels}
+  \widetilde{K}_\ell = K_\ell - \dd t\,R_t(\ell),\qquad
+  \widetilde{P}(\eps,L) = P_t(\eps,L) + \dd t\,P'_t(\eps,L),\qquad
+  \big(\QBV + \dsusy + \dd_{\mathrm{dR}}\big)\widetilde{P}(\eps,L) = \widetilde{K}_\eps - \widetilde{K}_L .
+  \end{equation}
+  On functionals, $[\QBV+\dsusy, \dP{P'_t}] = \sigma\big(\partial_t(\dP{P_t}) + \dP{R_t(\eps)} - \dP{R_t(L)}\big)$, with one sign $\sigma = \pm1$ fixed by the convention of Lemma~\ref{lem:bv-rg-intertwining}.
+  \item \emph{Quantizations.} Every quantization $\{S_{\mathrm{int},0}[L]\}$ modulo $\hbar^{n+1}$ in the gauge $\QGF_0$ transports along $t \in [0,1]$ to a quantization $\{S_{\mathrm{int},1}[L]\}$ in the gauge $\QGF_1$. The transport is unique up to BV homotopy through graphs with a single $P'_t$-marked edge or a single $R_t(\eps)$-marked cut, together with the canonical transformation generated by the local defect $O'_t$ of the proof, and it preserves the obstructions to the quantum master equation and the finite-jet locality of sources.
+  \item \emph{Local operators.} The local quantum differential of the family is $\hat{s}_{\mathrm{fam}} = \dd t\,\partial_t + \hat{s}_t + \dd t\,u_t$, where $\hat{s}_t = s_0 + \hbar s_{1,t} + \hbar^2s_{2,t} + \cdots$ is the quantum differential of Proposition~\ref{prop:amwi_op} on local operators in the gauge at $t$ and $u_t = \hbar u_{1,t} + \hbar^2u_{2,t} + \cdots$ is the transport of local operators. It obeys $\partial_t\hat{s}_t = [\hat{s}_t, u_t]$, and the ordered exponential
+  \begin{equation}\label{eq:path-Tpath}
+  \begin{gathered}
+  \mathcal{T}_{\mathrm{path}} = \mathrm{P}\exp\Big(-\int_0^1u_t\,\dd t\Big) = 1 - \hbar U_1 + \hbar^2\Big(-U_2 + \int_0^1u_{1,t}\,U_1(t)\,\dd t\Big) + \mathcal{O}(\hbar^3),\\
+  U_n = \int_0^1u_{n,t}\,\dd t,\qquad U_1(t) = \int_0^tu_{1,v}\,\dd v,
+  \end{gathered}
+  \end{equation}
+  intertwines the two ends, $\hat{s}_{(1)}\mathcal{T}_{\mathrm{path}} = \mathcal{T}_{\mathrm{path}}\hat{s}_{(0)}$, where $\hat{s}_{(i)}$ is the local quantum differential in the gauge $\QGF_i$. At order $\hbar^2$,
+  \begin{equation}\label{eq:path-hbar2}
+  s_2^{(1)} - s_2^{(0)} = \int_0^1\big[s_{1,t}, u_{1,t}\big]\,\dd t + \big[s_0, U_2\big].
+  \end{equation}
+  For the path $\Qstd \to \Qmid \to \Qsplit$ the transport is the product of the transports of the two segments, and~\eqref{eq:path-hbar2} applied to each segment gives $s_2^{\mathrm{split}} - s_2^{\mathrm{std}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (kernel identity).} Since $[\QBV+\dsusy, \QGF_i] = -\nabla^2$, $[\QBV+\dsusy, \dd G] = 0$ and $[\QBV+\dsusy, P'_t] = \dd G\int_\eps^L\ell\,(-\nabla^2)K_\ell\,\dd\ell$; with $(-\nabla^2)K_\ell = -\partial_\ell K_\ell$, integration by parts gives $\int_\eps^L\ell\,(-\partial_\ell K_\ell)\,\dd\ell = \eps K_\eps - L K_L + \int_\eps^L K_\ell\,\dd\ell$, which is~\eqref{eq:Pt-prime-homotopy} because $\partial_t P_t = \dd G\int_\eps^L K_\ell\,\dd\ell$.
+
+\emph{Step 2 (family kernels).} $[\dd_{\mathrm{dR}}, \QGF_t] = \dd t\,\dd G$ commutes with $-\nabla^2$, so $\ee^{-\ell(-\nabla^2 + \dd t\,\dd G)} = \widetilde{K}_\ell$, $\int_\eps^L\QGF_t\widetilde{K}_\ell\,\dd\ell = \widetilde{P}$, and Step~1 gives~\eqref{eq:path-family-kernels}.
+
+\emph{Step 3 (quantizations).} By~\eqref{eq:Pt-prime-homotopy}, $\partial_t\ee^{\hbar\dP{P_t(\eps,L)}}\ee^{-S_{\mathrm{int},t}^B(\eps)/\hbar}$ is a $(\QBV+\dsusy-\hbar\Delta_L)$-exact term with one $P'_t$-marked edge plus boundary terms at $\eps$ and $L$. Subtracting the poles by Input~\ref{inp:costello}(1) and shifting $S_{\mathrm{int},t} \mapsto S_{\mathrm{int},t} - \int_0^t O'_u\,\dd u$ by the local defect cancels the defects inductively in $\hbar$, giving a quantization over the interval with propagator $\widetilde{P}$ and bare action $S^B_{\mathrm{int},t} + \dd t\,J^B_t$; two transports differ by such a family, and $P'_t$, with its extra factor $\ell$, keeps sources finite-jet local.
+
+\emph{Step 4 (operators).} The cut formula~\cite[eq.~\IIref{eq:check-Keps-derivation}]{PaperII} uses the free differential solely through Lemma~\ref{lem:bv-rg-intertwining}, valid over the interval by Step~2, and defines $\hat{s}_{\mathrm{fam}}$. Then $0 = \hat{s}_{\mathrm{fam}}^2 = \hat{s}_t^2 + \dd t\,(\partial_t\hat{s}_t - [\hat{s}_t, u_t])$, with $u_t = O(\hbar)$ since $s_0$ is gauge independent; $\mathcal{T}_t\hat{s}_{(0)}\mathcal{T}_t^{-1}$ and $\hat{s}_t$ obey the same flow with the same initial value, which gives the intertwining and~\eqref{eq:path-Tpath}, and the order-$\hbar^2$ flow integrates to~\eqref{eq:path-hbar2}. Details: Supplementary Section~\Sref{supp:twist-path}.
+\end{proof}
+
+The transport $u_t$ consists of graphs with one $P'_t$-marked line or a cut $-R_t(\eps)$, plus the bracket with the local $\dd t$-action $J^{\mathrm{loc}}_t$.
+
+\begin{remark}[The local part of the transport]\label{rem:path-jloc}
+Along $\QGF_{t,0}$ the bracket with $J^{\mathrm{loc}}_{1,t}$ normalizes $\hat{\psi}_+$ and $\fhat$ by finite amounts, and along $\QGF_{1,t'}$ it vanishes on every letter. Its value follows from the marked bulk graphs with two and three external legs, whose evaluation closes the rational part of the one-loop flow (Supplementary Section~\Sref{supp:twist-jloc}).
+\end{remark}
+
+\emph{Step 3: Gaussian pushforward.} In the split gauge $\Eac$ has the proper-time tail $\Pac(L,\infty) = K_L\PacZ$ (Supplementary Figure~\Sref{supp:twist-fig-proper-time}), and since Theorem~\ref{thm:split} preserves the antibracket, the following input integrates it out.
+
+\begin{inputthm}[Odd-symplectic Gaussian BV integration~{\cite{Mnev}, \cite[Ch.~2]{Costello}}]\label{inp:hpl}
+If an SDR $(\iota, \pi, \PacZ)$ from $(\sE, Q)$ onto $(\sE_{\mathrm{red}}, Q_{\mathrm{red}})$ preserves the antibracket, Gaussian integration over $\Eac = \ker\pi$ with the propagator $\Pac$ intertwines the quantum BV operators: $\pi\,\ee^{\hbar\dP{\Pac}}\big(Q - \hbar\Delta\big) = \big(Q_{\mathrm{red}} - \hbar\Delta_{\mathrm{red}}\big)\,\pi\,\ee^{\hbar\dP{\Pac}}$.
+\end{inputthm}
+
+At finite $L$ it gives the pushforward, which is also parametrix- and finite-jet local (Supplementary Proposition~\Sref{supp:twist-push-locality}).
+
+\begin{proposition}[Gaussian BV pushforward over $\Eac$]\label{prop:push}\label{prop:local}\label{lem:shrinking-source-jets}
+In the gauge $\Qsplit$,
+\begin{equation}\label{eq:push-propagator-identity}
+\Pac(L,\infty) + P^{\mathrm{split}}(\eps, L) = (\iota\otimes\iota)\Phol(\eps, L) + \Pac(\eps, \infty),\qquad \Pac(\eps,\infty)(x,y) = K_\eps(x,y)\PacZ,
+\end{equation}
+and $\mathcal{T}_{\mathrm{push}}(S_{\mathrm{int}})[L] := -\hbar\log\big(\pi\,\ee^{\hbar\dP{\Pac(L,\infty)}}\ee^{-S_{\mathrm{int}}[L]/\hbar}\big)$ intertwines the renormalization group flows across $0 < L < L'$ and the BV differentials, and is evaluated from bare cutoffs without new counterterms:
+\begin{equation}\label{eq:push-intertwine-bare}
+\begin{gathered}
+\pi\,\ee^{\hbar\dP{\Pac(L,\infty)}}\big(\QBV + \dsusy - \hbar\Delta_L\big) = \big(\dbar-\hbar\Dhol_L\big)\,\pi\,\ee^{\hbar\dP{\Pac(L,\infty)}},\\
+\ee^{-\mathcal{T}_{\mathrm{push}}(S_{\mathrm{int}})[L]/\hbar} = \lim_{\eps\to 0^+}\ee^{\hbar\dP{\Phol(\eps,L)}}\pi\,\ee^{\hbar\dP{\Pac(\eps,\infty)}}\ee^{-S_{\mathrm{int}}^B(\eps)/\hbar}.
+\end{gathered}
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+Add $K_L\PacZ$ to~\eqref{eq:Psplit}; the identity at $(L, L')$ commutes pushforward and flow, and Input~\ref{inp:hpl} for Theorem~\ref{thm:split} gives the intertwining. Full proof: Supplementary Section~\Sref{supp:twist-push}.
+\end{proof}
+
+These three steps compose to the regularized quantum twist map of Definition~\ref{def:twist-map-all}, on quantizations and on all local operators.

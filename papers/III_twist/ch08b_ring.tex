@@ -1,0 +1,254 @@
+\section{The quantum BPS ring of the physical theory}\label{sec:ring}
+
+Two classically BPS operators $A$ and $B$ can be multiplied in two ways, which agree classically: the \emph{point-split product} averages $A$ over a small three-sphere around $B(0)$, and the \emph{coincident product} $AB$ multiplies them at one point and renormalizes. Quantum mechanically $s_n$ acts on up to $n + 1$ letters at once~\cite[Theorem~\IIref{thm:wf-recursion}]{PaperII}, so the coincident product acquires a collision term, while $\hat{s}$ acts on separated operators one at a time (Corollary~\ref{cor:br-separated}). We prove that the point-split product computes a corrected coincident product $A\star B = AB + \hbar\{A, B\}^{(1),\gamma} + \hbar^2\{A, B\}^{(2),\gamma} + \cdots$, built from physical graphs with one marked line $\gamma$ joining $A$ to $B$, that it obeys the Leibniz rule and makes the $\hat{s}$-cohomology and every page $(\BPS_r, d_r)$ a graded-commutative ring with $d_r$ a derivation, and that the twist map is a ring isomorphism onto the quantum BPS ring of~\cite[Theorem~6.4]{LLC}. The target identity (Theorem~\ref{thm:ring-compare}, Figure~\ref{fig:ring-contour}) is
+\begin{equation}\label{eq:ring-main}
+(A\star B)_R(0)[L] = \int_{S^3_r}\Omega\wedge\omega_{\mathrm{BM}}(x)\,\big(A(x)B(0)\big)_R[L] + \hat{s}_L\int_{B_r}\Omega\wedge\omega_{\mathrm{BM}}(x)\wedge\big(A^{(1)}(x)B(0)\big)^{\mathrm{coll}}_R[L],
+\end{equation}
+with $\omega_{\mathrm{BM}}$ the Bochner--Martinelli kernel, the analogue of $\dd z/(2\pi\ii z)$ in two-dimensional normal ordering~\cite[\S2.3]{BGKWWY},~\cite[\S2.2]{BGWW}, and $A^{(1)}$ the first supersymmetric descendant of $A$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, scale=0.58, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries},
+  ptA/.style={circle, fill=BrickRed!80!black, inner sep=1.5pt},
+  sq/.style={rectangle, draw=black!85, fill=black!18, line width=0.6pt, minimum size=3.0mm, inner sep=0pt}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-1.7, 1.3) {(a)};
+    \draw[line width=0.75pt, draw=MidnightBlue!80!black, fill=MidnightBlue!4] (0,0) circle (1.05cm);
+    \node[fins] (B) at (0,0) {};
+    \node[ptA] (a) at (40:1.05) {};
+    \node[lbl, right=1pt of a] {$A(x)$};
+    \node[lbl, above=1pt] at (0,1.05) {$\Omega\wedge\omega_{\mathrm{BM}}$};
+    \node[lbl, below=1pt] at (0,-1.05) {$S^3_r$ around $B(0)$};
+  \end{scope}
+  \begin{scope}[shift={(4.6,0)}]
+    \node[tag] at (-1.7, 1.3) {(b)};
+    \fill[RoyalBlue!10, even odd rule] (0,0) circle (1.05cm) (0,0) circle (0.55cm);
+    \draw[line width=0.7pt, draw=MidnightBlue!80!black] (0,0) circle (1.05cm);
+    \draw[line width=0.7pt, draw=MidnightBlue!80!black] (0,0) circle (0.55cm);
+    \node[fins] at (0,0) {};
+    \node[ptA] (a1) at (40:0.80) {};
+    \node[lbl, right=2pt] at (40:1.05) {$A^{(1)}$};
+    \node[lbl, right=1pt] at (1.05,-0.6) {$V$};
+    \node[lbl, below=1pt] at (0,-1.05) {$r_0 < |x| < r_1$};
+  \end{scope}
+  \begin{scope}[shift={(9.2,0)}]
+    \node[tag] at (-1.7, 1.3) {(c)};
+    \shade[inner color=BrickRed!22, outer color=white] (0,0) circle (1.05cm);
+    \draw[line width=0.7pt, draw=MidnightBlue!80!black] (0,0) circle (1.05cm);
+    \node[fins] at (0,0) {};
+    \node[ptA] at (200:0.55) {};
+    \draw[-{Stealth[length=1.6mm]}, line width=0.6pt, BrickRed!85!black] (200:0.50) -- (200:0.22);
+    \node[lbl, below=1pt] at (0,-1.05) {$x \to 0$ inside $B_r$};
+    \draw[-{Stealth[length=2.0mm]}, line width=0.75pt] (1.35,0) -- (2.15,0);
+    \node[sq] (S) at (2.7,0) {};
+    \node[lbl, below=2pt of S] {$A\star B$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The two products of~\eqref{eq:ring-main}. (a) $A$ averaged with $\Omega\wedge\omega_{\mathrm{BM}}$ over $S^3_r$ around $B(0)$. (b) A change of radius is the $\hat{s}_L$-variation of $A^{(1)}$ on the annulus $V$. (c) Inside the ball the descendant collides with $B$ and produces the local operator $A\star B$.}
+\label{fig:ring-contour}
+\end{figure}
+
+\subsection{Point operators and the exactness of antiholomorphic translations}\label{subsec:ring-setting}
+
+Throughout, $S_{\mathrm{int}}[L]$ is a quantization of $S(\xi_0)$ in the standard gauge (e.g.\ the restriction, Proposition~\ref{prop:rigid-ghost-restriction}, of one of Theorem~\ref{thm:physical-existence-full}), and $A_R(x)[L]$ is the insertion of $A\in\mathcal{F}$ with source $t\,\delta^{(4)}(y - x)$. All maps commute with translations, and the observable twist $\mathcal{T} = \mathcal{T}_{\mathrm{twist},\hbar}$ of Theorem~\ref{thm:obs} and its normalized lift $\iota_\hbar$, $P_\hbar$ of~\eqref{eq:matched-qsection} obey $\mathcal{T}\hat{s} = \hat{s}^{\mathrm{hol}}\mathcal{T}$, $\hat{s}\iota_\hbar = \iota_\hbar\hat{s}^{\mathrm{hol}}$, $\mathcal{T}\iota_\hbar = \id$, $\mathcal{T}P_\hbar = 0$ and
+\begin{equation}\label{eq:ring-lift-identities}
+\hat{s}P_\hbar + P_\hbar\hat{s} = \id - \iota_\hbar\mathcal{T}
+\end{equation}
+(Supplementary Lemma~\Sref{supp:ring-point}), with $\hat{s}^{\mathrm{hol}}$ at the matched coupling $\Wb(\hbar)$. Spheres need the pointwise form of Corollary~\ref{cor:br-separated}.
+
+\begin{definition}[Regular joint insertions]\label{def:ring-regular}
+A quantization has \emph{regular joint insertions} if, for all $O_1,\dots,O_k\in\mathcal{F}$, the joint insertion of the smeared operators is the integral against $f_1(x_1)\cdots f_k(x_k)$ of a smooth functional-valued function $(O_1(x_1)\cdots O_k(x_k))_R[L]$ on $\mathrm{Conf}_k = \{x_i \neq x_j\}$.
+\end{definition}
+
+Then~\eqref{eq:br-separated} holds pointwise on $\mathrm{Conf}_k$. At the twisting spinor $\xi_0{}^a = \delta^a{}_-$, $\{Q_a, \bar{Q}_{\dot{b}}\} = 2(\sigma^\mu)_{a\dot{b}}P_\mu$ makes the antiholomorphic translations $\dbar_{\dot{a}} = \partial/\partial x^{-\dot{a}}$ $Q_-$-exact~\cite[\S2.1]{CDSW}; the holomorphic theory supplies the homotopy, and the twist carries it over.
+
+\begin{proposition}[Quantum descent identity]\label{prop:ring-descent}
+(1) Let $\eta_{\dot{a}}$ be the derivation of $\mathcal{F}_{\mathrm{hol}}$ induced by the contraction $\iota_{\partial/\partial x^{-\dot{a}}}$ of the Dolbeault fields. To all orders in $\hbar$, $\hat{s}^{\mathrm{hol}}\eta_{\dot{a}} + \eta_{\dot{a}}\hat{s}^{\mathrm{hol}} = \dbar_{\dot{a}}$, $\eta_{\dot{a}}\eta_{\dot{b}} + \eta_{\dot{b}}\eta_{\dot{a}} = 0$ and $[\partial_\mu, \eta_{\dot{a}}] = 0$. (2) The local operator $\hat{G}_{\dot{a}} = \iota_\hbar\eta_{\dot{a}}\mathcal{T} + P_\hbar\dbar_{\dot{a}}$ on $\mathcal{F}[[\hbar]]$ obeys
+\begin{equation}\label{eq:ring-descent-identity}
+\hat{s}\hat{G}_{\dot{a}} + \hat{G}_{\dot{a}}\hat{s} = \dbar_{\dot{a}},\qquad
+[\partial_\mu, \hat{G}_{\dot{a}}] = 0,\qquad
+\mathcal{T}\hat{G}_{\dot{a}} = \eta_{\dot{a}}\mathcal{T}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+(1) The contraction $\iota_c$ on the field space $\Ehol$ is skew for $\int\Omega\wedge(\alpha\wedge\beta)$ and commutes with $\dbar^*$ and the heat kernel. It annihilates every $\int\Omega\wedge[\mathcal{P}]_{(0,2)}$, as $\C^2$ has no $(0,3)$-forms. So $\eta_{\dot{a}}$ commutes with the Wick operator, the Laplacian and the counterterm-free interaction (Input~\ref{inp:williams}). Cartan's formula $\dbar\iota_c + \iota_c\dbar = \partial/\partial x^{-\dot{a}}$ and injectivity of the insertion give the first identity. (2) The lift identities give the graded commutators $[\hat{s},\iota_\hbar\eta_{\dot{a}}\mathcal{T}] = \dbar_{\dot{a}}\iota_\hbar\mathcal{T}$ and $[\hat{s},P_\hbar\dbar_{\dot{a}}] = (\id - \iota_\hbar\mathcal{T})\dbar_{\dot{a}}$. They sum to $\dbar_{\dot{a}}$, and $\mathcal{T}\iota_\hbar = \id$, $\mathcal{T}P_\hbar = 0$ give the last identity.
+\end{proof}
+
+With the antichiral supercharges it is the Ward identity of $\{Q_-, \bar{Q}_{\dot{a}}\} = 2P_{-\dot{a}}$ (Supplementary Proposition~\Sref{supp:ring-ward}). It exponentiates to the descendant multiplet of $A\in\mathcal{F}[[\hbar]]$, the $(0,\bullet)$-form $\mathbf{A}(x) = \exp(\dd x^{-\dot{a}}\hat{G}_{\dot{a}})A(x) = A^{(0)} + A^{(1)} + A^{(2)}$ with $A^{(1)} = \dd x^{-\dot{a}}\hat{G}_{\dot{a}}A$ and $A^{(2)} = -\frac{1}{2}\dd x^{-\dot{a}}\wedge\dd x^{-\dot{b}}\hat{G}_{\dot{a}}\hat{G}_{\dot{b}}A$~\cite[eq.~(2.7)]{BGKWWY}. Since $X = \dd x^{-\dot{a}}\hat{G}_{\dot{a}}$ obeys $[\hat{s}, X] = -\dbar$ and $[\dbar, X] = 0$, conjugation by $\ee^{X}$ gives the descent equations (Supplementary Lemma~\Sref{supp:ring-descent})
+\begin{equation}\label{eq:ring-descent}
+(\hat{s} + \dbar)\mathbf{A} = \exp\big(\dd x^{-\dot{a}}\hat{G}_{\dot{a}}\big)(\hat{s}A),\qquad \mathcal{T}\mathbf{A} = \exp\big(\dd x^{-\dot{a}}\eta_{\dot{a}}\big)(\mathcal{T}A),
+\end{equation}
+so for $\hat{s}A = 0$: $\hat{s}A^{(1)} + \dbar A^{(0)} = 0$, $\hat{s}A^{(2)} + \dbar A^{(1)} = 0$ and $\dbar A^{(2)} = 0$.
+
+\subsection{The point-split and the coincident products}\label{subsec:ring-split}
+
+The averaging kernel is the scale-$\infty$ propagator of a holomorphic pair~\cite[eq.~(6.39)]{LLC},
+\begin{equation}\label{eq:ring-BM}
+\omega_{\mathrm{BM}}(x) = -\frac{x^-{}_{\dot{a}}\,\dd x^{-\dot{a}}}{8\pi^2|x|^4},\qquad
+\dd\big(\Omega\wedge\omega_{\mathrm{BM}}\big) = \delta^{(4)}(x)\,\dd^4x,\qquad
+\int_{S^3_r}\Omega\wedge\omega_{\mathrm{BM}} = 1,
+\end{equation}
+and for $\hat{s}$-closed $A$, $B$ and regular joint insertions the point-split product is $(A\star_rB)[L] = \int_{S^3_r}\Omega\wedge\omega_{\mathrm{BM}}(x)\,(A(x)B(0))_R[L]$. Since $\dbar_x(A(x)B(0))_R[L] = -\hat{s}_L(A^{(1)}(x)B(0))_R[L]$ by the descent equations, Stokes' theorem shows (Supplementary Theorem~\Sref{supp:ring-split}) that $(A\star_rB)[L]$ is $\hat{s}_L$-closed, $\hat{s}_L$-exact when $A$ or $B$ is $\hat{s}$-exact, and changes with the radius by
+\begin{equation}\label{eq:ring-annulus}
+(A\star_{r_1}B)[L] - (A\star_{r_0}B)[L] = -\hat{s}_L\int_{r_0\le|x|\le r_1}\Omega\wedge\omega_{\mathrm{BM}}(x)\wedge\big(A^{(1)}(x)B(0)\big)_R[L].
+\end{equation}
+
+The class of the joint insertion is holomorphic across the coincident point~\cite[\S2.2]{BGWW}, while the coincident product $AB$ fails the Leibniz rule by the collision term, the second Koszul bracket of $\hat{s}$,
+\begin{equation}\label{eq:ring-collision}
+\hat{s}(AB) - (\hat{s}A)B - (-1)^{|A|}A\,\hat{s}B = \Phi_2(A,B) = \sum_{\substack{n\ge1\\\mathrm{loop\ orders}}}\hbar^n\,\Phi^{(n)}_2(A,B),
+\end{equation}
+where $\Phi^{(n)}_2$ touches at most $n + 1$ letters, at least one in each factor, $\Phi^{(1)}_2$ being the biderivation of the two-site kernels of Lemma~\ref{lem:ren-two-site}. As in~\cite[\S\S4.3, 4.5]{GKW}, $A$ and $B$ talk through a decoupled \emph{auxiliary pair} of Dolbeault fields $a_{\mathrm{aux}}, b_{\mathrm{aux}}$ of degrees $0$, $1$ with action $\int\Omega\wedge a_{\mathrm{aux}}\dbar b_{\mathrm{aux}}$, pairing $\{\int\Omega\wedge f\,a_{\mathrm{aux}}, b^{(0)}_{\mathrm{aux}}(y)\} = f(y)$ and superfield $\mathbf{a}_{\mathrm{aux}}$; $[\,\cdot\,]_{\mathrm{aux}=0}$ drops auxiliary letters. Its differential $s_{\mathrm{aux}}$ is classical, $\hat{s}_{\mathrm{tot}} = \hat{s}\otimes\id + \id\otimes s_{\mathrm{aux}}$, and at its free scale $L' = \infty$ its propagator joins $b^{(0)}_{\mathrm{aux}}(0)$ to $a^{(1)}_{\mathrm{aux}}(x)$ by $\omega_{\mathrm{BM}}(x)$ while its heat kernel vanishes (Supplementary Lemma~\Sref{supp:ring-aux}). The integrated descendant
+\begin{equation}\label{eq:ring-JA}
+\mathcal{J}_A = \int_{\C^2}\Omega\wedge\big[\mathbf{A}\,\mathbf{a}_{\mathrm{aux}}\big]_{(0,2)} = \int_{\C^2}\Omega\wedge\Big(A^{(0)}a^{(2)}_{\mathrm{aux}} + A^{(1)}\wedge a^{(1)}_{\mathrm{aux}} + A^{(2)}a^{(0)}_{\mathrm{aux}}\Big)
+\end{equation}
+is linear in $A$, of its parity, with $\hat{s}_{\mathrm{tot}}\mathcal{J}_A = \mathcal{J}_{\hat{s}A}$ and $\mathcal{J}_1 = \int\Omega\wedge a^{(2)}_{\mathrm{aux}}$ (Supplementary Lemma~\Sref{supp:ring-JA}), and deforms the theory as in~\eqref{eq:br-deform}.
+
+Over $\C[t, t']/(t^2, tt', t'^2)$ with $|t| = |A|$, $\dd t' = (-1)^{|A|+1}t$, the family $S_{\mathrm{int}}[L] + t\,\mathcal{J}_{A,R}[L] + t'\,\mathcal{J}_{\hat{s}A,R}[L]$ is then a quantization (Supplementary Proposition~\Sref{supp:ring-deform}, from Theorem~\ref{thm:br-local-defect} over this base) with point-operator differential $\hat{s}_{\mathrm{tot}} + t\,\delta_A\hat{s} + t'\,\delta_{\hat{s}A}\hat{s}$, where $\delta_A\hat{s} = (-1)^{|A|}\{\mathcal{J}_A,-\}_{S_{\mathrm{int}}}$, with loop coefficients $\delta_As_n$, is local, linear in $A$, of parity $|A| + 1$, with tree term $\{\mathcal{J}_A, -\}$; and, with $\mathcal{Y}_A[L]$ the coefficient of $t$ in the insertion of $Y$ in the deformed theory and all insertions at scale $L$,
+\begin{equation}\label{eq:ring-deform}
+\hat{s}_{\mathrm{tot}}\,\delta_A\hat{s} + (-1)^{|A|}\,\delta_A\hat{s}\,\hat{s}_{\mathrm{tot}} = \delta_{\hat{s}A}\hat{s},\qquad
+(\delta_A\hat{s}\,Y)_R = (-1)^{|A|}\hat{s}_L\mathcal{Y}_A + \{\mathcal{J}_{A,R}, Y_R\}_{L} - \mathcal{Y}_{\hat{s}Y}\ \ (\hat{s}A = 0).
+\end{equation}
+
+Contracting the auxiliary pair gives the physical form of the marked product of~\cite[eq.~(6.11)]{LLC} and~\cite[eq.~(4.18)]{GKW}.
+
+\begin{definition}[Marked product]\label{def:ring-marked}
+$A\star B = [\delta_A\hat{s}(b^{(0)}_{\mathrm{aux}}B)]_{\mathrm{aux}=0} = (-1)^{|A|}[\{\mathcal{J}_A, b^{(0)}_{\mathrm{aux}}B\}_{S_{\mathrm{int}}}]_{\mathrm{aux}=0}$ and $\{A, B\}^{(n),\gamma} = [\delta_As_n(b^{(0)}_{\mathrm{aux}}B)]_{\mathrm{aux}=0}$: the $n$-loop graphs in which $A$ at $x$ and $B$ at $0$ are joined by the auxiliary line $\gamma$.
+\end{definition}
+
+The marked product repairs the coincident product at every loop order, as the following properties show.
+
+\begin{theorem}[The marked product]\label{thm:ring-marked}
+(1) $A\star B$ is local and bilinear, of parity $|A| + |B|$, and $\{A, B\}^{(0),\gamma} = AB$. (2) \emph{Leibniz rule}: for all $A, B \in \mathcal{F}[[\hbar]]$,
+\begin{equation}\label{eq:ring-leibniz}
+\hat{s}(A\star B) = (\hat{s}A)\star B + (-1)^{|A|}A\star(\hat{s}B).
+\end{equation}
+(3) \emph{Units}: $1\star B = B = B\star 1$. (4) \emph{One loop}: for $s$-closed $A, B$, $s\{A, B\}^{(1),\gamma} = -\Phi^{(1)}_2(A, B)$. (5) \emph{Choices}: a change of the finite counterterms of order $t$, or of the homotopy by $\hat{G}_{\dot{a}} \mapsto \hat{G}_{\dot{a}} + \hat{s}H_{\dot{a}} - H_{\dot{a}}\hat{s}$ with even $H_{\dot{a}}$ commuting with $\partial_\mu$, changes $\star$ by $[\hat{s}, h](A, B) = \hat{s}h(A,B) + h(\hat{s}A, B) + (-1)^{|A|}h(A, \hat{s}B)$ for an odd local bilinear $h$.
+\end{theorem}
+
+\begin{proof}
+(1) At tree level $a^{(2)}_{\mathrm{aux}}$ alone pairs with $b^{(0)}_{\mathrm{aux}}$, giving $A(0)B(0)$. (2) For $Y = b^{(0)}_{\mathrm{aux}}B$, $\hat{s}_{\mathrm{tot}}Y = -b^{(0)}_{\mathrm{aux}}\hat{s}B$, and the auxiliary-free part of~\eqref{eq:ring-deform} on $Y$ is~\eqref{eq:ring-leibniz}. (4) is the order $\hbar$ of~\eqref{eq:ring-leibniz} against~\eqref{eq:ring-collision}. (3) and~(5) use the insertion identity at $L' = \infty$ and a conjugation of $\dd + \hat{s}^{(t)}$ (Lemma~\ref{lem:homotopy-operators}); full proof: Supplementary Section~\Sref{supp:ring-marked}.
+\end{proof}
+
+Item~(4) is the one-loop repair, as in the twist~\cite[eq.~(6.17)]{LLC}: the marked graphs close one physical loop, the marked triangle through a vertex $v$ of $S_{\mathrm{int}}$ and the marked bubble, and cancel the collision graphs, which touch a letter of each factor (Figure~\ref{fig:ring-marked}),
+\begin{equation}\label{eq:ring-one-loop-pair}
+A\star B = AB + \hbar\{A,B\}^{(1),\gamma} + \mathcal{O}(\hbar^2),\qquad s\{A,B\}^{(1),\gamma} = -\Phi^{(1)}_2(A,B)\quad(sA = sB = 0).
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, scale=0.6, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries},
+  auxone/.style={line width=0.8pt, densely dashdotted, draw=PineGreen!80!black}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.5, 1.6) {(a)};
+    \node[fins] (A) at (0,0) {}; \node[lbl, below=1pt of A] {$A(x)$};
+    \node[fins] (B) at (2.4,0) {}; \node[lbl, below=1pt of B] {$B(0)$};
+    \draw[auxone] (A) -- node[above=1pt, lbl, text=PineGreen!70!black] {$\gamma$} (B);
+    \node[lbl] at (1.2,-1.45) {$\{A,B\}^{(0),\gamma} = AB$};
+  \end{scope}
+  \begin{scope}[shift={(4.8,0)}]
+    \node[tag] at (-0.5, 1.6) {(b)};
+    \node[fins] (A) at (0,0) {}; \node[fins] (B) at (2.4,0) {};
+    \node[fvtx] (v) at (1.2,1.2) {}; \node[lbl, right=2pt of v] {$v$};
+    \draw[auxone] (A) -- (B);
+    \draw[fcut] (A) -- (v); \draw[ffer] (v) -- (B);
+    \draw[fglu] (v) -- (1.2,1.9);
+    \node[lbl] at (1.2,-1.45) {marked triangle};
+  \end{scope}
+  \begin{scope}[shift={(9.6,0)}]
+    \node[tag] at (-0.5, 1.6) {(c)};
+    \node[fins] (A) at (0,0) {}; \node[fins] (B) at (2.4,0) {};
+    \draw[auxone] (A) -- (B);
+    \draw[ffer] (A) to[bend left=55] (B); \draw[fcut] (B) to[bend left=30] (A);
+    \node[lbl] at (1.2,-1.45) {marked bubble};
+  \end{scope}
+  \begin{scope}[shift={(14.4,0)}]
+    \node[tag] at (-0.5, 1.6) {(d)};
+    \node[circle, draw=black!85, fill=white, minimum size=4.6mm, inner sep=0pt, line width=0.6pt] (AB) at (1.0,0) {};
+    \node[lbl] at (1.0,0) {$AB$};
+    \node[fvtx] (v) at (1.0,1.5) {}; \fxi{v}{90}{0.30cm}
+    \draw[fcut] (AB.north west) to[bend left=30] (v);
+    \draw[ffer] (v) to[bend left=30] (AB.north east);
+    \draw[fglu] (v) -- (1.9,1.9);
+    \node[lbl] at (0.05,0.85) {$X$}; \node[lbl] at (1.95,0.85) {$Y$};
+    \node[lbl] at (1.0,-1.45) {$\Phi^{(1)}_2(A,B)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{One-loop graphs of~\eqref{eq:ring-one-loop-pair} (green dash-dotted: $\gamma$, kernel $\omega_{\mathrm{BM}}$; arrowed: matter; coiled: gauge field; double rail: the cut; purple: the ghost $\xi$). (a) Tree level. (b), (c) Marked graphs of $\{A,B\}^{(1),\gamma}$, the cut running over every physical line. (d) The collision term on letters $X$ of $A$ and $Y$ of $B$; $s$ of (b)+(c) cancels (d).}
+\label{fig:ring-marked}
+\end{figure}
+
+On the classical BPS ring the one-loop repair gives an explicit primitive.
+
+\begin{corollary}[The one-loop differential is a derivation of the classical BPS ring]\label{cor:ring-d1}
+The differential $d_1$ is a graded derivation of the product of $\BPS_1 = H^\bullet(\mathcal{F}, s)$: for $s$-closed $A, B$, the one-loop Koszul bracket~\eqref{eq:koszul-bracket-one} is $s$-exact, $\Phi^{(1)}_2(A, B) = -s\{A, B\}^{(1),\gamma}$. The content of the transformation law of Theorem~\ref{thm:ren-bracket} lies in the bracket on letters with open colour indices (Lemma~\ref{lem:ren-two-site}), which enters $d_1$ through words whose letters are not $s$-closed.
+\end{corollary}
+
+\begin{proof}
+$d_1([A][B]) - (d_1[A])[B] - (-1)^{|A|}[A]\,d_1[B] = [\Phi^{(1)}_2(A, B)] = -[s\{A, B\}^{(1),\gamma}] = 0$ by Theorem~\ref{thm:ring-marked}(4).
+\end{proof}
+
+At $L' = \infty$ the insertion identity and Stokes' theorem outside a ball relate $A\star B$ to the point-split product.
+
+\begin{theorem}[Point-split equals corrected coincident product]\label{thm:ring-compare}
+Let the quantization have regular joint insertions, let $A, B$ be $\hat{s}$-closed and $L, r > 0$. Then~\eqref{eq:ring-main} holds:
+\begin{equation*}
+(A\star B)_R(0)[L] = (A\star_rB)[L] + \hat{s}_L\mathcal{Y}_r[L],\qquad \mathcal{Y}_r[L] = \int_{B_r}\Omega\wedge\omega_{\mathrm{BM}}(x)\wedge\big(A^{(1)}(x)B(0)\big)^{\mathrm{coll}}_R[L].
+\end{equation*}
+Here $(\,\cdot\,)^{\mathrm{coll}}_R$ is the joint insertion completed at $x = 0$ by the counterterms of order $t$ of the deformed family. Consequently the point-split product is independent of $r$ up to $\hat{s}_L$-exact terms and is represented by the insertion of the local operator $A\star B$, with a primitive supported in $B_r$ up to Gaussian tails at scale $L$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1.} For $Y = b^{(0)}_{\mathrm{aux}}(0)B(0)$, $\hat{s}_{\mathrm{tot}}Y = 0$ and the insertion identity gives $(\delta_A\hat{s}\,Y)_R = (-1)^{|A|}\hat{s}_L\mathcal{Y}_A + \{\mathcal{J}_{A,R}, Y_R\}_{L}$. \emph{Step 2.} As $K^{\mathrm{aux}}_\infty = 0$ the bracket drops, and $\omega_{\mathrm{BM}}(x)$ selects $A^{(1)}\wedge a^{(1)}_{\mathrm{aux}}$: $(A\star B)_R(0)[L] = c'_A\hat{s}_L\mathcal{Y}_\infty[L]$ over $\C^2$. \emph{Step 3.} Stokes on $|x|\ge r$ gives $\hat{s}_L(\mathcal{Y}_\infty - \mathcal{Y}_r) = (A\star_rB)[L]$; tree level gives $c'_A = 1$. Full proof: Supplementary Section~\Sref{supp:ring-compare}.
+\end{proof}
+
+\subsection{Ring axioms and the comparison with the twist}\label{subsec:ring-ring}
+
+Let $A$, $D$, each with its own auxiliary pair, meet $B$: the two collision orders give $A\star(D\star B)$ and $D\star(A\star B)$, the bracket of the deformations reaches $B$ through parallel auxiliary lines whose kernels wedge to zero~\cite[eq.~(6.25)]{LLC}, and the quadratic identity of three inputs~\cite[eq.~(6.23)]{LLC} gives the common-root homotopy $A\star(D\star B) - (-1)^{|A||D|}D\star(A\star B) = \hat{s}H(A, D, B)$ for closed $A, D, B$, with $H$ local (Supplementary Proposition~\Sref{supp:ring-common-root}).
+
+\begin{theorem}[The quantum BPS ring of the physical theory]\label{thm:ring-ring}
+(1) The product $[A]\cdot[B] = [A\star B]$ is well defined on $H^\bullet(\mathcal{F}[[\hbar]], \hat{s})$ and makes it an associative, graded-commutative algebra with unit $[1]$. (2) For every $r \ge 1$ the page $\BPS_r$ carries the product induced by $\star$, the product $[a]\cdot[b] = [ab]$ of leading representatives; it is associative, graded-commutative and unital, $d_r$ is a graded derivation, $d_r([a][b]) = (d_r[a])[b] + (-1)^{|a|}[a]\,d_r[b]$, and $\BPS_{r+1} = H(\BPS_r, d_r)$ as algebras. (3) The structures in~(1) are independent of the choices of Theorem~\ref{thm:ring-marked}(5), and those in~(2) are carried along by the page isomorphisms of Proposition~\ref{prop:spg-covariance} and Theorem~\ref{thm:ct-independence}, whose tree-level parts are multiplicative.
+\end{theorem}
+
+\begin{proof}
+(1) By~\eqref{eq:ring-leibniz}, $\star$ maps closed pairs to closed elements and $(A + \hat{s}X)\star(B + \hat{s}Y) - A\star B = \hat{s}(X\star B + (-1)^{|A|}A\star Y + X\star\hat{s}Y)$~\cite[eq.~(6.14)]{LLC}; the common-root homotopy at $B = 1$ gives commutativity, and with it associativity on classes. (2) For $r$-cycles with $\hat{s}\tilde{a} = \hbar^ry + \cdots$, $\hat{s}\tilde{b} = \hbar^rz + \cdots$, \eqref{eq:ring-leibniz} gives $\hat{s}(\tilde{a}\star\tilde{b}) = \hbar^r(yb + (-1)^{|a|}az) + \cdots$, and $\hat{s}w = \hbar^ka + \cdots$ gives $\hat{s}(w\star\tilde{b}) = \hbar^kab + \cdots$. (3) The choices change $\star$ by $[\hat{s}, h]$. Full proof: Supplementary Section~\Sref{supp:ring-ring}.
+\end{proof}
+
+By Theorem~\ref{thm:ring-compare} the axioms hold for the point-split products up to $\hat{s}_L$-exact terms. The twist acts on the deformed theory as $\mathcal{T} + t\,\mathcal{T}'_A + t'\mathcal{T}'_{\hat{s}A}$, $\mathcal{T}'_A$ local of parity $|A|$, onto the holomorphic theory deformed by the twisted descendant (Supplementary Lemma~\Sref{supp:ring-twist-aux}), with marked product $\star_{\mathrm{hol}}$~\cite[eq.~(6.11)]{LLC} and marked triangle $\{a,b\}^{(1),\gamma}_{\mathrm{hol}}$~\cite[eq.~(6.31)]{LLC}.
+
+\begin{theorem}[The twist is a ring isomorphism]\label{thm:ring-twist}
+Let $\mathcal{T}^\star(A, B) = (-1)^{|A|}[\mathcal{T}'_A(b^{(0)}_{\mathrm{aux}}B)]_{\mathrm{aux}=0}$. (1) For all $A, B\in\mathcal{F}[[\hbar]]$,
+\begin{equation}\label{eq:ring-twist-product}
+\mathcal{T}(A\star B) - \mathcal{T}A\star_{\mathrm{hol}}\mathcal{T}B = \hat{s}^{\mathrm{hol}}\mathcal{T}^\star(A, B) + \mathcal{T}^\star(\hat{s}A, B) + (-1)^{|A|}\mathcal{T}^\star(A, \hat{s}B),
+\end{equation}
+whose right side is $\hat{s}^{\mathrm{hol}}\mathcal{T}^\star(A,B)$ for $\hat{s}$-closed $A, B$. (2) $\mathcal{T}$ induces an isomorphism of graded-commutative algebras $H^\bullet(\mathcal{F}[[\hbar]], \hat{s}) \cong H^\bullet(\mathcal{F}_{\mathrm{hol}}[[\hbar]], \hat{s}^{\mathrm{hol}}(\Wb(\hbar)))$, and on every page an isomorphism $(\BPS_r, \cdot) \cong (\BPS^{\mathrm{hol}}_r(\Wb(\hbar)), \cdot)$ of graded-commutative algebras intertwining $d_r$ with $d_r^{\mathrm{hol}}$: the physical quantum BPS ring is that of~\cite[Theorem~6.4]{LLC} at the matched coupling.
+\end{theorem}
+
+\begin{proof}
+(1) The twist intertwines $\dd + \hat{s}^{(t)}$ with $\dd + \hat{s}^{\mathrm{hol},(t)}$; its coefficient of $t$ on $Y = b^{(0)}_{\mathrm{aux}}B$, with $\mathcal{T}Y = b^{(0)}_{\mathrm{aux}}\mathcal{T}B$ and $\hat{s}_{\mathrm{tot}}Y = -b^{(0)}_{\mathrm{aux}}\hat{s}B$, has auxiliary-free part~\eqref{eq:ring-twist-product}. (2) follows from~(1), Theorem~\ref{thm:obs}(1) and the multiplicativity of $\pi_\infty$ on leading representatives.
+\end{proof}
+
+As for chiral rings~\cite{CDSW}, page products are classical and loop corrections act through the $d_r$ (Supplementary Section~\Sref{supp:ring-transfer}).
+
+\subsection{One loop: the marked triangle and the Konishi product rule}\label{subsec:ring-one-loop}
+
+The order $\hbar$ of~\eqref{eq:ring-twist-product} (Supplementary Proposition~\Sref{supp:ring-one-loop}) makes $\pi_\infty\Phi^{(1)}_2(A, B)$, for $s$-closed $A$, $B$, exact for the holomorphic classical differential $\shol$, with primitive $-\{\pi_\infty A, \pi_\infty B\}^{(1),\gamma}_{\mathrm{hol}}$ up to the Koszul bracket $K_{\mathcal{T}^{(1)}}(A,B) = \mathcal{T}^{(1)}_{\mathrm{twist}}(AB) - \mathcal{T}^{(1)}_{\mathrm{twist}}(A)\,\pi_\infty B - \pi_\infty A\,\mathcal{T}^{(1)}_{\mathrm{twist}}(B)$ of the one-loop twist map (Theorem~\ref{thm:ren-bracket}), a falsifiable prediction that the core worked example tests.
+
+\begin{example}[Benchmark: the Konishi anomaly of a double-trace product]\label{ex:ring-check}
+In $\mathcal{N}=1$ super Yang--Mills theory with one adjoint chiral multiplet, $W = \Wb = 0$ and adjoint indices raised with $\kappa^{XY}$, take $A = \kappa^{XY}\bar{\phi}_X\bar{\phi}_Y = \tr(\bar{\phi}\bar{\phi})$ and the $Q_+$-descendant of the Konishi superfield $K = \bar{\phi}_X\hat{\psi}_+{}^X = \tr(\bar{\phi}\hat{\psi}_+)$, both $s$-closed, with $\pi_\infty K = \ii\sqrt{2}\,\gamma_X\beta^X$~\eqref{eq:sum-letter-proj}. Predictions: (i) $d_r[A] = 0$ for all $r$, where $\pi_\infty A = \tr(\gamma\gamma)$ lacks $\beta$ and the antighost letter $\ghb$~\cite[Corollary~4.12]{LLC}; (ii) $d_1[K] = \frac{\ii\sqrt{2}g^2}{16\pi^2}T(\mathrm{adj})\,[\kappa_{CD}\bar{\lambda}_{\dot{a}}{}^C\bar{\lambda}^{\dot{a}D}]$, the Konishi anomaly of Proposition~\ref{prop:konishi-norm}; (iii) the product rule $d_1[AK] = [A]\,d_1[K]$ in $\BPS_1$, independent of gauge, regulator and counterterms, the graphs joining the two traces adding $\Phi^{(1)}_2(A, K) = -s\{A, K\}^{(1),\gamma}$:
+\begin{equation}\label{eq:ring-check}
+\pi_\infty\Phi^{(1)}_2(A, K) + \shol\{\pi_\infty A, \pi_\infty K\}^{(1),\gamma}_{\mathrm{hol}} = \shol K_{\mathcal{T}^{(1)}}(A, K),
+\end{equation}
+the bracket being the marked triangle with one vertex $\ghc\gamma\beta$ of the ghost $\ghc$, the sole one-loop marked graph of the twist here, lifted through $\pi_\infty\bar{\lambda}_{\dot{a}} = -\frac{1}{2}\partial_{+\dot{a}}\ghc$.
+
+The one-loop graphs of $s_1$ with open colour indices, in the standard and the split gauge for $\mathfrak{su}_2$ and $\mathfrak{su}_3$, give all three predictions exactly (\ghkey{ring-oneloop}{computation}): $s_1A = 0$, and the cross pair of $\bar{\phi}$ in $A$ and $\hat{\psi}_+$ in $K$ gives a collision term free of poles and of $\log\frac{3}{2}$ in its class,
+\begin{equation}\label{eq:ring-check-collision}
+\Phi^{(1)}_2(A,K) = \frac{2\ii\sqrt{2}\,g^2}{16\pi^2}\,\kappa_{YZ}\,C^Y{}_{EX}C^Z{}_{FW}\,\bar{\lambda}_{\dot{a}}{}^E\bar{\lambda}^{\dot{a}F}\bar{\phi}^X\bar{\phi}^W ,
+\end{equation}
+symmetric in $(E,F)$ and $s$-exact on the complete space of three-letter single-trace operators of these quantum numbers, which gives~(iii), with primitive (modulo $s$-closed ones)
+\begin{equation}\label{eq:ring-check-primitive}
+\{A,K\}^{(1),\gamma} = +\frac{\ii\sqrt{2}\,g}{16\pi^2}\,C^Y{}_{EX}\,\bar{\lambda}_{\dot{a}}{}^E(\nabla_+{}^{\dot{a}}\bar{\phi})^X\bar{\phi}_Y,\qquad
+\pi_\infty\{A,K\}^{(1),\gamma} = -\frac{\ii\sqrt{2}\,g}{32\pi^2}\,C^Y{}_{EX}\,(\partial_{+\dot{a}}\ghc^E)(\partial_+{}^{\dot{a}}\gamma^X)\gamma_Y,
+\end{equation}
+whose twisted image is the marked triangle of~\cite[eq.~(6.31)]{LLC}, coefficient and sign included; the transport term of~\eqref{eq:ring-check} carries no class, no one-loop twist graph joining $A$ and $K$ (Supplementary Section~\Sref{supp:ring-konishi}, \ghkey{ext-ring}{other pairs}).
+\end{example}

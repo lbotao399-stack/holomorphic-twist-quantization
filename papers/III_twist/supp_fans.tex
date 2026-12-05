@@ -1,0 +1,409 @@
+% Supplementary Material to Section 6 of Paper III (loop corrections as resistor fans).
+% The Feynman integrals of the twist with complete proofs, the proof of the all-loop fan formula, the letter
+% grading with its status, and the two-loop tensors. Sources: article_rewrite/ch08_foundations.tex,
+% Subsections 8.4--8.5; article_rewrite/ch07b_two_loop.tex (table of B_2, other schemes).
+\section{Loop corrections as resistor fans}\label{supp:fans}
+
+This section contains the integral identities behind the one-loop values used in Section~\ref{sec:fans}, the complete proof of Corollary~\ref{cor:physn}, the letter-grading statement with its status, and the table of two-loop tensors of Theorem~\ref{thm:q2-general}.
+
+\subsection{The Feynman integrals of the twist}\label{supp:fans-integrals}
+
+The one-loop computations of the companion papers meet three integral families: Feynman-parameter integrals over simplices (the BMHV triangles, boxes and bubbles of~\cite[Lemma~\Iref{lem:bmhv-feynman-cell}]{PaperI}), heat-kernel cut integrals over the proper-time quadrant $[1,\infty)^m$ (the Konishi triangles of~\cite[Proposition~\IIref{prop:konishi}]{PaperII} and the gauge-field boxes of the covariant completion), and the generating functions of all derivative patterns on the simplex $R_1$~\cite[Theorem~\Iref{thm:bmhv-alld}]{PaperI}. Their values follow from one mechanism: a Schwinger parametrization at fixed total proper time is a Feynman parametrization, and the proper-time cutoff of the cut line restricts it to a chamber of the Feynman simplex.
+
+For a one-loop graph with $n$ lines and Schwinger parameters $t_1, \dots, t_n$, the substitution $t_i = Tx_i$ with the total proper time $T = t_1 + \cdots + t_n$ trades $\RR_{>0}^n$ for $\RR_{>0}\times\Delta^{n-1}$, where
+\[
+\Delta^{n-1} = \big\{x \in \RR^n_{\ge 0} : x_1 + \cdots + x_n = 1\big\},\qquad \dd^{n-1}x = \dd x_1\cdots\dd x_{n-1}.
+\]
+After the Gaussian loop integral $\int\frac{\dd^4q'}{(2\pi)^4}\ee^{-T(q')^2} = \frac{1}{16\pi^2T^2}$, the shifted internal momenta and the exponent depend on the normalized proper times $x_i$ alone, so every numerator becomes a polynomial on $\Delta^{n-1}$. Its moments are Dirichlet integrals, and lines that share an exponent merge into one effective line.
+
+\begin{lemma}[Dirichlet integral and fibre pushforward]\label{supp:lem-dirichlet}
+Use the multi-index notation $x^a = \prod_{i}x_i^{a_i}$, $a! = \prod_{i}a_i!$ and $|a| = a_1 + \cdots + a_n$ for $a \in \ZZ^n_{\ge 0}$.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item $\displaystyle\int_{\Delta^{n-1}}x^a\,\dd^{n-1}x = \frac{a!}{(|a| + n - 1)!}$; in particular $\vol(\Delta^{n-1}) = \frac{1}{(n-1)!}$.
+  \item Let $\{1, \dots, n\} = I_1\sqcup\cdots\sqcup I_K$ with nonempty blocks, block sums $y_k = \sum_{\substack{i\in I_k\\\mathrm{block\ lines}}}x_i$, and block exponents $a_k = (a_i)_{i\in I_k}$. For every integrable function $f$ on $\Delta^{K-1}$,
+  \begin{equation}\label{supp:eq-dirichlet-push}
+  \int_{\Delta^{n-1}}x^a\,f\big(y(x)\big)\,\dd^{n-1}x = \int_{\Delta^{K-1}}\prod_{\substack{k\in\{1,\dots,K\}\\\mathrm{blocks}}}\frac{a_k!\;y_k^{|a_k| + |I_k| - 1}}{(|a_k| + |I_k| - 1)!}\,f(y)\,\dd^{K-1}y.
+  \end{equation}
+\end{enumerate}
+For $f(y) = \exp(\sum_{\substack{k\in\{1,\dots,K\}\\\mathrm{corners}}}y_kN_k)$, item~(2) is the pushforward~\cite[eq.~\Iref{eq:bmhv-dirichlet-push}]{PaperI}.
+\end{lemma}
+
+\begin{proof}
+(1) The Gamma integral $\int_{\RR_{>0}^n}t^a\ee^{-(t_1+\cdots+t_n)}\dd^nt = \prod_{i}a_i! = a!$ is evaluated a second time in the variables $(x_1, \dots, x_{n-1}, T)$, with $t_i = Tx_i$ for $i < n$ and $t_n = T(1 - x_1 - \cdots - x_{n-1})$. The Jacobian matrix has rows $(T e_i, x_i)$ for $i < n$ and $(-T, \dots, -T, x_n)$; adding the first $n-1$ rows to the last one turns it into $(0, \dots, 0, 1)$, so the determinant is $T^{n-1}$. Hence
+\[
+a! = \int_0^\infty T^{|a| + n - 1}\ee^{-T}\dd T\int_{\Delta^{n-1}}x^a\,\dd^{n-1}x = (|a| + n - 1)!\int_{\Delta^{n-1}}x^a\,\dd^{n-1}x.
+\]
+(2) Write the simplex measure as $\dd^{n-1}x = \delta(1 - x_1 - \cdots - x_n)\,\dd^nx$. On each block substitute $x_i = y_k\xi_i$ ($i \in I_k$) with $\xi^{(k)} \in \Delta^{|I_k|-1}$; by the computation in~(1), $\prod_{i\in I_k}\dd x_i = y_k^{|I_k|-1}\dd y_k\,\dd^{|I_k|-1}\xi^{(k)}$. Since $x_1 + \cdots + x_n = y_1 + \cdots + y_K$ and $x^a = \prod_{k}y_k^{|a_k|}(\xi^{(k)})^{a_k}$, the integral factorizes into $\int_{\Delta^{K-1}}\prod_{k}\big(y_k^{|a_k| + |I_k| - 1}\int_{\Delta^{|I_k|-1}}(\xi^{(k)})^{a_k}\big)f(y)\,\dd^{K-1}y$, and item~(1) evaluates each fibre integral as $a_k!/(|a_k| + |I_k| - 1)!$.
+\end{proof}
+
+Item~(2) has a propagator reading: lines with a common exponent combine like $r$ propagators of equal momentum into one line with proper-time density $y^{r-1}/(r-1)!$, the convolution of $r$ exponentials. In the one-loop formula~\cite[eq.~\IIref{eq:s1-master-workflow}]{PaperII}, a graph of $s_1\mathcal{O}$ with $m + 1$ lines carries the subtracted cut $\check{K}_\eps(k) = \ee^{-\eps k^2} - 1 = [\ee^{-\tau_0k^2}]_{\tau_0=0}^{\tau_0=\eps}$ on one line and propagators $P(\eps, L)$ with proper times $\tau_r \in [\eps, L]$ on the other $m$ lines. Rescaling $\tau_r = \eps u_r$ maps $[\eps, L]^m$ to $[1, L/\eps]^m$, and $\tau_0 = \eps u_0$ maps the two ends of the cut to $u_0 \in \{1, 0\}$. For the dimensionless coefficients the powers of $\eps$ cancel, the integrand is homogeneous of degree $-m$ in $(u_0, u)$, and with $|u| = u_1 + \cdots + u_m$ it reads
+\begin{equation}\label{supp:eq-cut-integrand}
+I(u) = \frac{N(1, u)}{(1 + |u|)^k} - \frac{N(0, u)}{|u|^k},
+\end{equation}
+with a polynomial $N(u_0, u)$ homogeneous of degree $k - m$; the first term comes from $K_\eps$ and the second from $-K_0$. The limit $\eps \to 0^+$ at fixed $L$ sends $L/\eps \to \infty$, so the integrals live on $[1,\infty)^m$.
+
+\begin{lemma}[Proper-time cut integrals]\label{supp:lem-cut-integrals}
+Let $m \ge 1$, $a \in \ZZ^m_{\ge 0}$ and $k \in \ZZ$, with the notation of Lemma~\ref{supp:lem-dirichlet} and $\frac{a!}{(a-j)!} = \prod_{r}\frac{a_r!}{(a_r - j_r)!}$ for $0 \le j \le a$ componentwise.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item If $k > m + |a|$ and $c \ge 0$, then
+  \[
+  \int_{[1,\infty)^m}\frac{u^a\,\dd^mu}{(c + |u|)^k} = \sum_{\substack{0\le j\le a\\\mathrm{lower\ moments}}}\frac{a!}{(a-j)!}\,\frac{(k - m - |j| - 1)!}{(k - 1)!}\,(c + m)^{m + |j| - k}.
+  \]
+  \item If $k = m + |a|$, the subtracted integrand $u^a\big[(1 + |u|)^{-k} - |u|^{-k}\big]$ is absolutely integrable on $[1,\infty)^m$, and
+  \[
+  \begin{aligned}
+  \int_{[1,\infty)^m}u^a\Big[\frac{1}{(1 + |u|)^k} - \frac{1}{|u|^k}\Big]\dd^mu &= -\frac{a!}{(k - 1)!}\log\frac{m + 1}{m}\\
+  &\quad + \sum_{\substack{0\le j\le a,\ j\neq a\\\mathrm{lower\ moments}}}\frac{a!}{(a-j)!}\,\frac{(k - m - |j| - 1)!}{(k - 1)!}\\
+  &\qquad\times\Big[(m + 1)^{m + |j| - k} - m^{m + |j| - k}\Big].
+  \end{aligned}
+  \]
+  \item Give $\Delta^m$ the coordinates $x = (x_0, \dots, x_m)$ and the measure $\dd^mx = \dd x_1\cdots\dd x_m$. The normalized proper times $x_r = u_r/(1 + |u|)$ ($1 \le r \le m$) and $x_0 = 1/(1 + |u|)$ map $[1,\infty)^m$ bijectively onto the chamber $\Delta^m_{\mathrm{cut}} := \{x \in \Delta^m : x_0 \le x_r,\ 1 \le r \le m\}$ minus its face $x_0 = 0$, with
+  \begin{equation}\label{supp:eq-cut-chamber}
+  \frac{\dd^mu}{(1 + |u|)^{m+1}} = \dd^mx,\qquad
+  \int_{[1,\infty)^m}\frac{u^a\,\dd^mu}{(1 + |u|)^k} = \int_{\Delta^m_{\mathrm{cut}}}x^a\,x_0^{\,k - m - 1 - |a|}\,\dd^mx .
+  \end{equation}
+  The $m + 1$ chambers on which one prescribed line is the shortest tile $\Delta^m$ and have equal volume $\vol(\Delta^m_{\mathrm{cut}}) = \frac{1}{(m+1)!}$.
+  \item If $k = m + |a|$, then $\int_{[1,\Lambda]^m}u^a|u|^{-k}\dd^mu = \frac{a!}{(k-1)!}\log\Lambda + \mathcal{O}(1)$ as $\Lambda \to \infty$, and $\frac{a!}{(k-1)!} = \int_{\Delta^{m-1}}\xi^a\,\dd^{m-1}\xi$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) For $c + |u| > 0$ the Schwinger representation $(c + |u|)^{-k} = \frac{1}{(k-1)!}\int_0^\infty T^{k-1}\ee^{-T(c + |u|)}\dd T$ holds, and Tonelli's theorem allows the exchange of integrals for the positive integrand. Integrating by parts $a$ times gives $\int_1^\infty u^a\ee^{-Tu}\dd u = \ee^{-T}\sum_{\substack{j\in\{0,\dots,a\}\\\mathrm{moments}}}\frac{a!}{(a-j)!}T^{-j-1}$, hence
+\[
+\int_{[1,\infty)^m}u^a\ee^{-T|u|}\dd^mu = \ee^{-mT}\sum_{\substack{0\le j\le a\\\mathrm{lower\ moments}}}\frac{a!}{(a-j)!}\,T^{-m-|j|}.
+\]
+Since $k - m - |j| \ge k - m - |a| \ge 1$, the remaining integrals $\int_0^\infty T^{k-m-|j|-1}\ee^{-(c+m)T}\dd T = (k - m - |j| - 1)!\,(c + m)^{m + |j| - k}$ converge and give~(1).
+
+(2) The same representation gives
+\[
+(1 + |u|)^{-k} - |u|^{-k} = \frac{1}{(k-1)!}\int_0^\infty T^{k-1}(\ee^{-T} - 1)\ee^{-T|u|}\dd T .
+\]
+The absolute value of this integrand integrates over $[1,\infty)^m$ to
+\[
+\frac{1}{(k-1)!}\sum_{\substack{0\le j\le a\\\mathrm{lower\ moments}}}\frac{a!}{(a-j)!}\int_0^\infty T^{k-1-m-|j|}(1 - \ee^{-T})\ee^{-mT}\dd T,
+\]
+which is finite: near $T = 0$ the factor $1 - \ee^{-T}$ is of order $T$, leaving the power $T^{|a| - |j|}$ with $|a| - |j| \ge 0$. Hence the subtracted integrand is absolutely integrable and Fubini's theorem applies. The term $j = a$ has $T^{-1}$ and gives, with weight $a!$, the Frullani integral $\int_0^\infty\frac{\dd T}{T}\big(\ee^{-(m+1)T} - \ee^{-mT}\big) = -\log\frac{m+1}{m}$, and each term with $j \ne a$ gives $(k - m - |j| - 1)!\,[(m+1)^{m+|j|-k} - m^{m+|j|-k}]$.
+
+(3) The derivatives are $\partial x_r/\partial u_q = (1 + |u|)^{-1}(\delta_{rq} - x_r)$, and the matrix determinant lemma gives $\det\frac{\partial x}{\partial u} = (1 + |u|)^{-m}(1 - x_1 - \cdots - x_m) = (1 + |u|)^{-m}x_0 = (1 + |u|)^{-m-1}$. The inverse map is $u_r = x_r/x_0$, so $u_r \ge 1$ is $x_r \ge x_0$. Substituting $u^a = x^ax_0^{-|a|}$ and $(1 + |u|)^{-k} = x_0^k$ gives~\eqref{supp:eq-cut-chamber}. The chambers $\{x_i \le x_r \text{ for all } r\}$, $i = 0, \dots, m$, cover $\Delta^m$ and overlap on sets of measure zero; permutations of the $m + 1$ barycentric coordinates preserve the measure $\delta(1 - x_0 - \cdots - x_m)\,\dd^{m+1}x$, so the chambers have equal volume $\vol(\Delta^m)/(m+1) = 1/(m+1)!$ by Lemma~\ref{supp:lem-dirichlet}(1).
+
+(4) Polar coordinates $u = \rho\xi$ with $\rho = |u|$ and $\xi \in \Delta^{m-1}$ turn the marginal integrand into a pure $\rho^{-1}$:
+\[
+\dd^mu = \rho^{m-1}\dd\rho\,\dd^{m-1}\xi,\qquad u^a|u|^{-k}\,\dd^mu = \rho^{-1}\xi^a\,\dd\rho\,\dd^{m-1}\xi .
+\] Write $\xi_>$ and $\xi_<$ for the largest and smallest coordinates of $\xi$. The box $[1,\Lambda]^m$ is $\{1/\xi_< \le \rho \le \Lambda/\xi_>\}$, so the integral equals $\int_{\Delta^{m-1}}\xi^a[\log\Lambda - \log(\xi_>/\xi_<)]_+\dd^{m-1}\xi$, where $\log(\xi_>/\xi_<) \ge 0$. This logarithm is integrable on the simplex, being bounded by $\sum_{\substack{r\in\{1,\dots,m\}\\\mathrm{coordinates}}}\log(1/\xi_r)$, so the integral is $\log\Lambda\int\xi^a - \int\xi^a\log(\xi_>/\xi_<) + o(1)$; the truncation $[\,\cdot\,]_+$ contributes at most the integral of $\xi^a\log(\xi_>/\xi_<)$ over the region where $\log(\xi_>/\xi_<) > \log\Lambda$, which tends to zero. Lemma~\ref{supp:lem-dirichlet}(1) evaluates $\int_{\Delta^{m-1}}\xi^a = a!/(|a| + m - 1)! = a!/(k-1)!$.
+\end{proof}
+
+Item~(3) explains the rational values, and Figure~\ref{supp:fig-cut-chamber} draws the map for a triangle: the cut line carries the smallest proper time $\tau_0 = \eps$, so in normalized proper times the integral runs over the chamber where the cut line is the shortest. At $k = m + 1$ with constant numerator the value is the chamber volume, $\frac{1}{6} = \frac{1}{3}\vol(\Delta^2)$ for triangles and $\frac{1}{24} = \frac{1}{4}\vol(\Delta^3)$ for boxes.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.9, lab/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.35, 1.70) {(a)};
+    \node[fins] (O) at (0, 0) {};
+    \fxi{O}{180}{0.42cm}
+    \node[fvtx] (I1) at (2.55, 1.30) {};
+    \node[fvtx] (I2) at (2.55, -1.30) {};
+    \draw[fcut] (O) -- node[above left=0pt, lab] {$q$} node[below right=-1pt, lab, text=BrickRed!85!black] {$\tau_0$} (I1);
+    \draw[line width=0.65pt, draw=black!85] (I1) -- node[right=1.5pt, lab] {$q\!-\!p_1$} node[left=1pt, lab] {$\eps u_1$} (I2);
+    \draw[line width=0.65pt, draw=black!85] (I2) -- node[below left=0pt, lab] {$q\!-\!p_1\!-\!p_2$} node[above right=-1pt, lab] {$\eps u_2$} (O);
+    \draw[line width=0.6pt, draw=black!85] (I1) -- (3.30, 1.75);
+    \draw[-{Stealth[length=1.3mm,width=1.0mm]}, black!70, line width=0.5pt] (3.40, 2.02) -- node[above=-0.5pt, lab] {$p_1$} (2.85, 1.70);
+    \draw[line width=0.6pt, draw=black!85] (I2) -- (3.30, -1.75);
+    \draw[-{Stealth[length=1.3mm,width=1.0mm]}, black!70, line width=0.5pt] (3.40, -2.02) -- node[below=-0.5pt, lab] {$p_2$} (2.85, -1.70);
+  \end{scope}
+  \begin{scope}[shift={(4.75,-1.25)}]
+    \node[tag] at (-0.55, 2.80) {(b)};
+    \fill[RoyalBlue!12] (0.75,0.75) rectangle (2.55,2.55);
+    \draw[densely dashed, black!55, line width=0.45pt] (0.75,0) -- (0.75,2.55);
+    \draw[densely dashed, black!55, line width=0.45pt] (0,0.75) -- (2.55,0.75);
+    \draw[-{Stealth[length=1.4mm,width=1.0mm]}, black!80] (0,0) -- (2.75,0) node[right, lab] {$u_1$};
+    \draw[-{Stealth[length=1.4mm,width=1.0mm]}, black!80] (0,0) -- (0,2.75) node[above, lab] {$u_2$};
+    \node[lab, below] at (0.75,0) {$1$};
+    \node[lab, left] at (0,0.75) {$1$};
+    \node[lab, text=RoyalBlue!80!black] at (1.65,1.65) {$[1,\infty)^2$};
+  \end{scope}
+  \draw[-{Stealth[length=1.8mm,width=1.3mm]}, line width=0.65pt, MidnightBlue!85!black] (7.75, 0.05) -- node[above=1pt, lab] {$x_r = \frac{u_r}{1+|u|}$} (9.25, 0.05);
+  \begin{scope}[shift={(9.75,-1.25)}]
+    \node[tag] at (-0.15, 2.80) {(c)};
+    \coordinate (E1) at (0,0); \coordinate (E2) at (3.0,0); \coordinate (E0) at (1.5,2.598);
+    \coordinate (G) at (1.5,0.866);
+    \fill[RoyalBlue!12] (E1) -- (E2) -- (G) -- cycle;
+    \draw[line width=0.6pt, black!80] (E1) -- (E2) -- (E0) -- cycle;
+    \draw[densely dashed, black!55, line width=0.45pt] (E0) -- (G) (E1) -- (G) (E2) -- (G);
+    \draw[BrickRed!85!black, line width=1.3pt] (E1) -- (E2);
+    \node[lab, below] at (1.5,-0.02) {$x_0 = 0$};
+    \node[lab, left] at (E1) {$x_1 = 1$};
+    \node[lab, right] at (E2) {$x_2 = 1$};
+    \node[lab, above] at (E0) {$x_0 = 1$};
+    \node[lab, text=RoyalBlue!80!black] at (1.5,0.36) {$\Delta^2_{\mathrm{cut}}$};
+    \fill[black] (G) circle (1.1pt);
+  \end{scope}
+\end{tikzpicture}
+\caption{Heat-kernel cut integrals as Feynman-parameter integrals (Lemma~\ref{supp:lem-cut-integrals}). (a) A one-loop triangle: crimson double rail, the subtracted cut $\check{K}_\eps$ with proper time $\tau_0 \in \{\eps, 0\}$; black lines, propagators $P(\eps, L)$ with proper times $\eps u_1, \eps u_2$; violet leg, the supersymmetry ghost $\xi$. (b) As $\eps \to 0^+$ the rescaled proper times fill $[1,\infty)^2$. (c) The normalized proper times map the quadrant onto the chamber $\Delta^2_{\mathrm{cut}}$ (shaded) with flat measure~\eqref{supp:eq-cut-chamber}; crimson edge, the face $x_0 = 0$ carrying $-K_0$ and its logarithm.}
+\label{supp:fig-cut-chamber}
+\end{figure}
+
+Table~\ref{supp:tab-twist-integrals} lists the integrals of this type that enter the companion papers.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Integral} & \textbf{Value} & \textbf{Lemma~\ref{supp:lem-cut-integrals}} & \textbf{Used in} \\
+\midrule
+$\int_{[1,\infty)^2}(1+u+v)^{-3}$ & $\frac{1}{6} = \vol(\Delta^2_{\mathrm{cut}})$ & (1), (3) & \cite[eq.~\IIref{eq:three-master-uv-ints}]{PaperII}\\
+$\int_{[1,\infty)^2}[(1+u+v)^{-2} - (u+v)^{-2}]$ & $-\log\frac{3}{2}$ & (2), $a = 0$ & \cite[eq.~\IIref{eq:amp-S5-WWb}]{PaperII}\\
+$\int_{[1,\infty)^2}v\,[(1+u+v)^{-3} - (u+v)^{-3}]$ & $-\frac{1}{2}\log\frac{3}{2} - \frac{1}{12}$ & (2), $a = (0,1)$ & \cite[eqs.~\IIref{eq:amp-S1}--\IIref{eq:amp-S4}]{PaperII}\\
+$\int_{[1,\infty)^3}(1+|u|)^{-4}$ & $\frac{1}{24} = \vol(\Delta^3_{\mathrm{cut}})$ & (1), (3) & gauge-field boxes\\
+$\int_{[1,\infty)^3}[(1+|u|)^{-3} - |u|^{-3}]$ & $-\frac{1}{2}\log\frac{4}{3}$ & (2), $a = 0$ & gauge-field boxes\\
+$\int_{[1,\infty)^3}u_1[(1+|u|)^{-4} - |u|^{-4}]$ & $-\frac{1}{72} - \frac{1}{6}\log\frac{4}{3}$ & (2), $a = (1,0,0)$ & gauge-field boxes\\
+\bottomrule
+\end{tabular}
+\caption{Heat-kernel cut integrals as instances of Lemma~\ref{supp:lem-cut-integrals}: convergent chamber moments (items (1), (3)) and subtracted integrals with a Frullani logarithm $\log\frac{m+1}{m}$ (item (2), $m = 2, 3$); the gauge-field boxes are those of the covariant completion in~\cite[Section~\IIref{subsec:three-leg-dressing}]{PaperII}.}
+\label{supp:tab-twist-integrals}
+\end{table}
+
+The logarithms appear in item~(2) alone, at the marginal degree $k = m + |a|$, with coefficients fixed by a Feynman-parameter average; this determines when they cancel between diagrams.
+
+\begin{proposition}[Origin and cancellation of the logarithms]\label{supp:prop-log-cancel}
+Let $I_\gamma$, $\gamma = 1, \dots, G$, be rescaled cut integrands~\eqref{supp:eq-cut-integrand} on $[1,\infty)^m$ with polynomials $N_\gamma(u_0, u)$ homogeneous of degree $k_\gamma - m$, and write $N_\gamma^{\mathrm{top}}(u) = N_\gamma(0, u)$ for the numerator of the $-K_0$ piece.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+
+  \item Each $\int_{[1,\infty)^m}I_\gamma$ converges absolutely and equals $r_\gamma + c_\gamma\log\frac{m+1}{m}$, with $r_\gamma$ and $c_\gamma$ rational linear combinations of the coefficients of $N_\gamma$, and $c_\gamma = -\int_{\Delta^{m-1}}N_\gamma^{\mathrm{top}}(\xi)\,\dd^{m-1}\xi$.
+
+  \item The coefficient $c_\gamma$ is minus the coefficient of $\log\Lambda$ in the zero-separation piece $\int_{[1,\Lambda]^m}N_\gamma(0, u)|u|^{-k_\gamma}\dd^mu$, that is minus the ultraviolet logarithm $\log(L/\eps)$ that the graph would carry with the cut $-K_0$ alone ($\Lambda = L/\eps$).
+
+  \item Consequently $\log\frac{m+1}{m}$ cancels from the sum of the graphs exactly when $\sum_{\substack{\gamma\in\{1,\dots,G\}\\\mathrm{graphs}}}\int_{\Delta^{m-1}}N_\gamma^{\mathrm{top}}(\xi)\,\dd^{m-1}\xi = 0$, that is, when the $-K_0$ pieces of the graphs carry no net logarithm $\log(L/\eps)$. A graph whose numerator carries an overall factor of the cut proper time, $N_\gamma(u_0, u) = u_0\widetilde{N}_\gamma(u_0, u)$, has no $-K_0$ piece, and its value is a rational chamber moment~\eqref{supp:eq-cut-chamber}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Split the integrand as
+\[
+I_\gamma(u) = N_\gamma^{\mathrm{top}}(u)\Big[\frac{1}{(1 + |u|)^{k_\gamma}} - \frac{1}{|u|^{k_\gamma}}\Big] + \frac{N_\gamma(1, u) - N_\gamma(0, u)}{(1 + |u|)^{k_\gamma}}.
+\]
+Every monomial of $N_\gamma(1, u) - N_\gamma(0, u)$ comes from a term containing $u_0$, so its degree $|a|$ in $u$ is below $k_\gamma - m$; the second term integrates absolutely by Lemma~\ref{supp:lem-cut-integrals}(1) with $c = 1$ to a rational number. Expand $N_\gamma^{\mathrm{top}} = \sum_{\substack{|a| = k_\gamma - m\\\mathrm{monomials}}}n_{\gamma,a}u^a$. Each monomial is subtracted at the marginal degree and integrates by Lemma~\ref{supp:lem-cut-integrals}(2), contributing $-n_{\gamma,a}\,a!/(k_\gamma - 1)!$ to the coefficient of $\log\frac{m+1}{m}$ plus a rational number. By Lemma~\ref{supp:lem-dirichlet}(1), $a!/(k_\gamma - 1)! = \int_{\Delta^{m-1}}\xi^a$, which sums to the stated $c_\gamma$ and proves~(1). For~(2), Lemma~\ref{supp:lem-cut-integrals}(4) gives the coefficient $\int_{\Delta^{m-1}}\xi^a$ of $\log\Lambda$ for each monomial of $N_\gamma^{\mathrm{top}}$. Item~(3) follows from~(1) and~(2) by summing over $\gamma$. For $N_\gamma = u_0\widetilde{N}_\gamma$ the $-K_0$ piece vanishes, and the $K_\eps$ piece has $u$-degree at most $k_\gamma - m - 1$, inside the convergent range of Lemma~\ref{supp:lem-cut-integrals}(1); by~\eqref{supp:eq-cut-chamber} its value is a chamber moment.
+\end{proof}
+
+The Konishi triangles of~\cite[Proposition~\IIref{prop:konishi}]{PaperII} illustrate both cases.
+
+In the standard gauge the numerator of each Yukawa--BRST triangle is the shifted momentum~\cite[eq.~\IIref{eq:shifted-k-star}]{PaperII} of its fermion line: $k_3^*$ when the cut is on line $1$ ($\Gamma^{\mathrm{std}}_{\mathcal{O},\bar{\phi}}$) or on line $2$ ($\Gamma^{\mathrm{std}}_{\mathrm{QME},\phi}$ and $\Gamma^{\mathrm{std}}_{\mathrm{QME},\bar{\psi}}$), and $k_2^*$ when it is on line $3$ ($\Gamma^{\mathrm{std}}_{\mathcal{O},\psi_+}$). With the cut proper time $\eps u_0$ and the two uncut proper times $(\eps u, \eps v)$ in the order of the lines, the numerators $N$ of the $p_1$ and $p_2$ components and the coefficients $c$ of $\log\frac{3}{2}$ given by item~(1) are
+\[
+\renewcommand{\arraystretch}{1.25}
+\begin{array}{lccccc}
+\text{graph} & \text{cut line} & N(p_1) & N(p_2) & c(p_1) & c(p_2)\\
+\Gamma^{\mathrm{std}}_{\mathcal{O},\bar{\phi}} & 1 & -u_0 & -(u_0 + u) & 0 & +\tfrac{1}{2}\\
+\Gamma^{\mathrm{std}}_{\mathrm{QME},\phi},\ \Gamma^{\mathrm{std}}_{\mathrm{QME},\bar{\psi}} & 2 & -u & -(u + u_0) & +\tfrac{1}{2} & +\tfrac{1}{2}\\
+\Gamma^{\mathrm{std}}_{\mathcal{O},\psi_+} & 3 & -u & +u_0 & +\tfrac{1}{2} & 0
+\end{array}
+\]
+
+
+A numerator with an overall factor $u_0$ has no $-K_0$ piece and gives $\pm\frac{1}{6}$, the chamber volume; every other numerator has $N^{\mathrm{top}} = -u$, hence $c = \int_{\Delta^1}\xi_1\,\dd\xi = +\frac{1}{2}$, and the rational part $\pm\frac{1}{12}$ of~\cite[eq.~\IIref{eq:three-master-uv-ints}]{PaperII}. The scalar triangle $\Gamma^{\mathrm{std}}_{\mathcal{O},W\Wb}$ has $N = 1$, so $c = -1$ and its integral is $-\log\frac{3}{2}$; with its vertex factors the amplitude is $-J\,\frac{\ii\sqrt{2}}{16\pi^2}\log\frac{3}{2}\,W_{ILM}\Wb^{JMN}F^L\bar{\phi}_N$. Weighted with the signs of~\cite[eq.~\IIref{eq:S14-finite-epsL}]{PaperII}, the logarithms on $\ghc^C(\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}E})$ cancel within the pair $\Gamma^{\mathrm{std}}_{\mathcal{O},\bar{\phi}}, \Gamma^{\mathrm{std}}_{\mathrm{QME},\phi}$, and those on $(\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}C})\ghc^E$ within the pair $\Gamma^{\mathrm{std}}_{\mathrm{QME},\bar{\psi}}, \Gamma^{\mathrm{std}}_{\mathcal{O},\psi_+}$, as item~(3) requires. The logarithms on $(\partial_{+\dot{a}}\ghc^C)\bar{\lambda}^{\dot{a}E}$ and $\bar{\lambda}^{\dot{a}C}(\partial_{+\dot{a}}\ghc^E)$ come from the two QME triangles alone, and for open colour indices they survive:
+\[
+\tfrac{1}{2}\log\tfrac{3}{2}\cdot J\,\frac{\ii\sqrt{2}\,g^2}{16\pi^2}\,[t_E, t_C]^J{}_I\,\big(\partial_{+\dot{a}}\ghc^C\big)\bar{\lambda}^{\dot{a}E}.
+\]
+Together with the logarithm of $\Gamma^{\mathrm{std}}_{\mathcal{O},W\Wb}$, this term is $(\QBV+\dsusy)$-exact through the primitive $\mathcal{H}_{\mathrm{Kon},I}{}^J$ of~\cite[eq.~\IIref{eq:H-Kon}]{PaperII}; on the trace $I = J$ the two surviving logarithms cancel against each other by the symmetry of $\tr_\cR(t_Ct_E)$. In the split gauge the skew pairing places one power of the cut proper time in every numerator~\cite[eq.~\IIref{eq:wedge-tau-cancel}]{PaperII}; the $-K_0$ subtraction then vanishes diagram by diagram and each triangle equals $\frac{1}{16\pi^2}\vol(\Delta^2_{\mathrm{cut}})\,p_{1,+\dot{a}}\,p_{2,+}{}^{\dot{a}}$ times its vertex factor, free of logarithms.
+
+The chambers also explain how the cut sum assembles a simplex integral. Summing the cut over the $m + 1$ lines of a one-loop graph sums over the chambers on which each line is the shortest, which tile the Feynman simplex by Lemma~\ref{supp:lem-cut-integrals}(3), so a common density on the simplex assembles the integral over the whole simplex. This is the case for the three cuts of the holomorphic triangle, whose numerators are the cut proper time times $p_{1,+\dot{a}}\,p_{2,+}{}^{\dot{a}}$: at coincident points each cut contributes $\vol(\Delta^2_{\mathrm{cut}})/\vol(\Delta^2) = \frac{1}{3}$ of the total. With derivative patterns the generating exponentials depend on the Feynman parameters alone, and the same tiling assembles the integral over the simplex $R_1$. On $R_1$ the plane-wave factor of two output letters at the interpolated points has an exponent affine in the Feynman parameters, fixed by the corner values at the three corners where one internal line carries zero momentum~\cite[Lemma~\Iref{lem:bmhv-feynman-cell}]{PaperI}; its integral over a simplex is a divided difference of the exponential.
+
+\begin{lemma}[Hermite--Genocchi formula]\label{supp:lem-hermite-genocchi}
+For $n \ge 1$ and corner values $N_0, \dots, N_n \in \C$, let $x\cdot N = x_0N_0 + \cdots + x_nN_n$ be the affine exponent on $\Delta^n$, with $x = (x_0, \dots, x_n)$ and measure $\dd^nx = \dd x_1\cdots\dd x_n$.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item If the $N_i$ are pairwise distinct,
+  \begin{equation}\label{supp:eq-hermite-genocchi}
+  \int_{\Delta^n}\ee^{x\cdot N}\,\dd^nx = \sum_{\substack{i\in\{0,\dots,n\}\\\mathrm{corners}}}\frac{\ee^{N_i}}{\prod_{j\neq i}(N_i - N_j)}.
+  \end{equation}
+  \item The left-hand side is an entire function of $(N_0, \dots, N_n)$; it extends~\eqref{supp:eq-hermite-genocchi} continuously to coincident corners, and $\int_{\Delta^n}x^a\ee^{x\cdot N}\dd^nx = \partial_N^a\int_{\Delta^n}\ee^{x\cdot N}\dd^nx$ generates all polynomial moments.
+  \item If the corners take $K$ distinct values $\omega_1, \dots, \omega_K$ with multiplicities $r_1, \dots, r_K$, then
+  \[
+  \int_{\Delta^n}\ee^{x\cdot N}\dd^nx = \int_{\Delta^{K-1}}\prod_{\substack{k\in\{1,\dots,K\}\\\mathrm{values}}}\frac{y_k^{r_k - 1}}{(r_k - 1)!}\;\ee^{y_1\omega_1 + \cdots + y_K\omega_K}\,\dd^{K-1}y .
+  \]
+\end{enumerate}
+For $n = 2$ and the three corner values of $R_1$, item~(1) is~\cite[eq.~\Iref{eq:bmhv-alld-gen}]{PaperI}, and item~(2) gives the moments~\cite[eq.~\Iref{eq:bmhv-alld}]{PaperI}.
+\end{lemma}
+
+\begin{proof}
+(1) Let $c$ be real with $c > \operatorname{Re}N_i$ for all $i$. Integrating the Schwinger parameters of $n + 1$ lines with masses $c - N_i$ in two ways,
+\[
+\int_{\RR_{>0}^{n+1}}\exp\Big(-\sum_{\substack{i\in\{0,\dots,n\}\\\mathrm{lines}}}t_i(c - N_i)\Big)\dd^{n+1}t = \prod_{\substack{i\in\{0,\dots,n\}\\\mathrm{lines}}}\frac{1}{c - N_i} = \sum_{\substack{i\in\{0,\dots,n\}\\\mathrm{poles}}}\frac{1}{\prod_{j\neq i}(N_i - N_j)}\,\frac{1}{c - N_i},
+\]
+where the last step is the partial-fraction decomposition at the simple poles $c = N_i$. On the left substitute $t_i = Tx_i$, with $\dd^{n+1}t = T^n\dd T\,\dd^nx$ by Lemma~\ref{supp:lem-dirichlet}(1); on the right write $(c - N_i)^{-1} = \int_0^\infty\ee^{-cT}\ee^{N_iT}\dd T$. Both sides become Laplace transforms in $T$, so
+\[
+\int_0^\infty\ee^{-cT}\Big[T^n\int_{\Delta^n}\ee^{T\,x\cdot N}\dd^nx - \sum_{\substack{i\in\{0,\dots,n\}\\\mathrm{corners}}}\frac{\ee^{N_iT}}{\prod_{j\neq i}(N_i - N_j)}\Big]\dd T = 0
+\]
+for all large $c$. The bracket is continuous and of exponential type, so it vanishes identically by uniqueness of the Laplace transform; at $T = 1$ this is~\eqref{supp:eq-hermite-genocchi}. (2) The integrand is entire in $N$ and the domain is compact, so the integral is entire, and differentiation under the integral sign gives the moments. (3) Group the corners with equal values into blocks of sizes $r_k$; then $x\cdot N = y_1\omega_1 + \cdots + y_K\omega_K$, and Lemma~\ref{supp:lem-dirichlet}(2) with $a = 0$ gives the claim.
+\end{proof}
+
+Item~(3) is the confluent divided difference: lines that share a corner exponent merge into one effective line with the weight of Lemma~\ref{supp:lem-dirichlet}(2), as for the boxes that repeat a corner of $R_1$ and the bubbles at a single corner. Section~\ref{sec:fans} extends this structure to all loops: the inverse Kirchhoff map of Proposition~\ref{prop:sn-fan} trades the Schwinger parameters of a fan for a total proper time and a flat measure on one of finitely many equal chambers of a product of two simplices.
+
+\subsection{The holomorphic fan formula and the proof of Corollary~\ref{cor:physn}}\label{supp:fans-physn}
+
+The holomorphic fan formula and the reconstruction of physical letters, on which Corollary~\ref{cor:physn} rests, read as follows.
+
+\begin{lemma}[Holomorphic fan formula and physical jet reconstruction~{\cite[Theorem~5.1]{LLC}}]\label{supp:lem-hol-fan}
+For arbitrary $(\fg, \cR, W, \Wb)$, with gauge Lie algebra $\fg$ and matter representation $\cR$, expand $\shol X_r = \sum_{\substack{U_r, W_r\\\mathrm{letters}}}(\shol X_r)_{U_rW_r}U_rW_r$. (1) For every $n \ge 1$,
+\begin{equation}\label{supp:eq-sum-fan}
+\begin{gathered}
+s_n^{\mathrm{hol}}\bigl[X_0(x_0)\cdots X_n(x_n)\bigr] = \frac{1}{(32\pi^2)^n}\!\sum_{\substack{\gamma \in \mathcal{W}_n\\\mathrm{chain\ contractions}}}\!B_n^{(\gamma)}\!\int_{R_n}\!\dd^n\alpha\,\dd^n\beta\,\bigl(\partial_{+\dot{a}} \otimes \partial_+{}^{\dot{a}}\bigr)^n E_\gamma\big(x(\alpha)\big)E'_\gamma\big(x(\beta)\big),\\
+B_n^{(\gamma)} := \bigl(\shol X_0\bigr)_{E_\gamma U_0}\{U_0, V_1\}\bigl(\shol X_1\bigr)_{V_1U_1}\{U_1, V_2\}\cdots\{U_{n-1}, V_n\}\bigl(\shol X_n\bigr)_{V_nE'_\gamma}.
+\end{gathered}
+\end{equation}
+
+
+(2) Under $(\Wmarg/\ff\cdot\Wb)^F = 0$, with $\Wmarg$ the marginal antichiral cubics and $\ff$ the flavour Lie algebra, projecting physical words by~\eqref{eq:sum-letter-proj} and reconstructing $\gamma_I \mapsto \bar{\phi}_I$, $\beta^I \mapsto -\tfrac{\ii}{\sqrt{2}}\hat{\psi}_+{}^I$, $\ghb_A \mapsto -\tfrac{1}{4}\kappa_{AB}\fhat{}^B$, $\partial_{+\dot{a}_1}\cdots\partial_{+\dot{a}_k}\ghc^A \mapsto -2\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_{k-1}}\bar{\lambda}_{\dot{a}_k)}{}^A$ replaces $\partial_{+\dot{a}}$ by $\nabla_{+\dot{a}}$ in~\eqref{supp:eq-sum-fan}.
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{supp:lem-hol-fan} and Corollary~\ref{cor:physn}]
+(1) By form-degree neutrality and the Laman bound, every graph of $s_n^{\mathrm{hol}}$ is an $(n+1)$-spoke fan. Reading the chain from $v_0$ to $v_n$, spoke $r$ delivers the letter $X_r$ to $v_r$, whose cubic vertex realizes the tree-level output $\shol X_r$, and chain edge $r$ contracts the outgoing letter $U_{r-1}$ of $v_{r-1}$ with the incoming letter $V_r$ of $v_r$ through $\{U_{r-1}, V_r\}$. The letters left uncontracted at the ends, $E_\gamma$ at $v_0$ and $E'_\gamma$ at $v_n$, are the outputs, and the product of these tensors along the chain contraction $\gamma$ is $B_n^{(\gamma)}$ of~\eqref{supp:eq-sum-fan}. Proposition~\ref{prop:sn-fan} trades the Schwinger parameters of the $2n + 1$ edges for a total proper time and a point of the chamber, with flat measure on $R_n$,
+\[
+(t_0, \dots, t_n, u_1, \dots, u_n) \in \RR^{2n+1}_{>0} \;\longleftrightarrow\; (\tau, \alpha, \beta) \in \RR_{>0}\times R_n .
+\]
+The outputs sit at the points~\eqref{eq:fan-output-points}. The remaining integral over $\tau$ and the normalization of the holomorphic propagator produce the prefactor $(32\pi^2)^{-n}$ and the $n$ derivative pairs $(\partial_{+\dot{a}}\otimes\partial_+{}^{\dot{a}})^n$~\cite[Theorem~5.1]{LLC}.
+
+(2) Under $(\Wmarg/\ff\cdot\Wb)^F = 0$, Theorem~\ref{thm:comparison} gives $\Wb(\hbar) = \Wb$, so the holomorphic side is the counterterm-free theory at the classical coupling. The letter dictionary of Proposition~\ref{prop:bps-letter-dict} and the projection~\eqref{eq:sum-letter-proj} identify the holomorphic letters with the physical ones listed, and Proposition~\ref{prop:connection}(1) promotes strings of $\partial_{+\dot{a}}$ on holomorphic letters to strings of $\nabla_{+\dot{a}}$ on physical letters. By Theorem~\ref{thm:obs}, the result computes the physical differential on $Q_-$-cohomology.
+
+Corollary~\ref{cor:physn}. The dictionary of~(2) rescales each letter by a constant, so the physical tree-level tensors $S_X$ and the pairing $M$ are the holomorphic tensors $(\shol X)_{UW}$ and brackets $\{U, V\}$ rescaled letter by letter, and the rescalings of the internal letters $U_r, V_r$ cancel along the chain. Summing $B_n^{(\gamma)}$ over the chain contractions with fixed end letters is therefore the matrix product $S_{X_{r_0}}MS_{X_{r_1}}\cdots MS_{X_{r_n}}$, up to a constant per vertex and per edge. Every sequence of distinct positions and its reversal describe the same fan, and $R_n$ is symmetric under the reversal $(\alpha_r, \beta_r) \mapsto (\beta_{n-r}, \alpha_{n-r})$, which the factor $\frac{1}{2}$ removes. The constants are fixed by the one-loop kernel as in Step~3 of the proof of Theorem~\ref{thm:q2-general} in Section~\ref{supp:fans-q2-proof}, and~\eqref{eq:q2-general} confirms them at $n = 2$.
+\end{proof}
+
+\subsection{Letter grading and page rigidity}\label{supp:fans-letter-grading}
+
+The fan formula fixes how many letters a loop order consumes. Combined with a grading by dimension and spin, it separates the parts of $Q_n$ that every quantization shares from the parts that depend on the scheme. With $J_L$ the $\SU(2)_+$ weight of Appendix~\ref{app:conventions}, $J_L(Q_-) = -\frac{1}{2}$, and $J_{\dot{a}} \ge 0$ the dotted $\SU(2)_-$ spin, the BPS weight and the collinear twist are
+\begin{equation}\label{supp:eq-bps-weight-twist}
+w_{\mathrm{BPS}} := \Delta_{\mathrm{can}} - J_L + \mathrm{gh},\qquad
+\tau_{\mathrm{BPS}} := \Delta_{\mathrm{can}} - J_L - J_{\dot{a}} .
+\end{equation}
+Write $Q_n = \sum_{\substack{k\in\ZZ\\\mathrm{letter\ changes}}}Q_n^{(k)}$, where $Q_n^{(k)}$ changes the number of letters by $k$; by the fan structure $Q_n^{(k)} = 0$ for $k < 1 - n$, and $Q_0$ raises the letter count by one.
+
+\begin{proposition}[Collinear-twist and page rigidity]\label{supp:prop-letter-grading}
+The following hold without assuming $\mathrm{U}(1)_R$.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item The BPS weights of the letters, of a holomorphic derivative and of the gaugino $\bar{\lambda}_{\dot{a}}{}^A$, which represents $-\frac{1}{2}\nabla_{+\dot{a}}\ghc^A$ in cohomology, are
+  \[
+  w_{\mathrm{BPS}}\big(\bar{\phi}_I, \hat{\psi}_+{}^I, \fhat{}^A, \ghc^A\big) = 1,\qquad
+  w_{\mathrm{BPS}}(\nabla_{+\dot{a}}) = \tfrac{1}{2},\qquad
+  w_{\mathrm{BPS}}(\bar{\lambda}_{\dot{a}}{}^A) = \tfrac{3}{2},
+  \]
+  and $Q_0$ raises $w_{\mathrm{BPS}}$ by one.
+  \item On single letters and on composites the collinear twist obeys
+  \[
+  \tau_{\mathrm{BPS}}\big(\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_k)}Z\big) = 1,\qquad
+  \tau_{\mathrm{BPS}}(Z_1Z_2\cdots Z_m) \ge m,
+  \]
+  for every single-letter operator built on $Z \in \{\bar{\phi}_I, \hat{\psi}_+{}^I, \fhat{}^A, \bar{\lambda}_{\dot{a}}{}^A\}$ that is not $s_0$-exact and every composite of $m \ge 2$ such letters. Local operator mixing therefore never relates a single letter to a composite of two or more letters; in particular it forbids $2 \to 1$ mixing.
+  \item Consequently the one-loop $2 \to 2$ density $Q_1^{(0)}$ at separated points is the same in all gauges, regulators and local operator renormalizations, and so is the separated-point $(n+1)$-spoke fan kernel~\eqref{eq:qn-matrix-chain} at every $n \ge 1$. The pages $(\BPS_r, d_r)$ are invariant by Theorem~\ref{thm:ct-independence}, and the coincident-point operator mixings are finite normal-ordering choices.
+\end{enumerate}
+\end{proposition}
+
+Item~(2) rests on a choice of grading, and the status of that choice is recorded before the proof.
+
+\begin{remark}[Status of item~(2)]\label{supp:rem-grading-status}
+The grading claim of item~(2) awaits confirmation. With the convention $J_L(Q_-) = -\frac{1}{2}$ of the appendix, the assignment $\Delta_{\mathrm{can}} + J_L = 1$ for the letters fails on $\bar{\lambda}_{\dot{a}}$ and on $\partial_{+\dot{a}}\ghc$, where it gives $\frac{3}{2}$; item~(2) uses the grading~\eqref{supp:eq-bps-weight-twist} instead, and the choice between the two gradings is the open step. Item~(3), the minimal-letter statement of Corollary~\ref{cor:physn}(3) in an arbitrary scheme, and the scheme comparison after Theorem~\ref{thm:q2-general} hold conditionally on item~(2). The calculation that settles it is the evaluation of $\tau_{\mathrm{BPS}}$ on $\bar{\lambda}_{\dot{a}}$ and $\partial_{+\dot{a}}\ghc$ in the convention of Appendix~\ref{app:conventions}, together with the mixing argument of item~(2) on these two letters.
+\end{remark}
+
+\begin{proof}[Proof of Proposition~\ref{supp:prop-letter-grading}]
+(1) The canonical dimension, the weight $J_L$ and the ghost number of the letters are
+\[
+\begin{gathered}
+(\Delta_{\mathrm{can}}, J_L, \mathrm{gh}):\qquad
+\bar{\phi}_I\ (1, 0, 0),\quad
+\hat{\psi}_+{}^I\ (\tfrac{3}{2}, \tfrac{1}{2}, 0),\quad
+\fhat{}^A\ (2, 1, 0),\\
+\ghc^A\ (0, 0, 1),\quad
+\nabla_{+\dot{a}}\ (1, \tfrac{1}{2}, 0),\quad
+\bar{\lambda}_{\dot{a}}{}^A\ (\tfrac{3}{2}, 0, 0),
+\end{gathered}
+\]
+since a lower spinor index $+$ carries $J_L = +\frac{1}{2}$ and dotted indices carry none. Inserting them in~\eqref{supp:eq-bps-weight-twist} gives the stated weights. The classical differential maps every letter to a sum of products of two letters of total weight $2$ (for instance $s\ghc^A = +\frac{g}{2}C^A{}_{BC}\ghc^B\ghc^C$ and the $\bar{\phi}\hat{\psi}_+$ term of $s\fhat{}_A$), and it is a derivation commuting with $\nabla_{+\dot{a}}$ up to such terms, so it raises $w_{\mathrm{BPS}}$ by one.
+
+(2) On a symmetrized string the $k$ dotted indices of the derivatives, together with that of $\bar{\lambda}_{\dot{a}}$, form the top spin, so $J_{\dot{a}}$ equals $\frac{k}{2}$, or $\frac{k+1}{2}$ for $Z = \bar{\lambda}$. With the values of~(1), $\tau_{\mathrm{BPS}} = 1$ for each $Z$.
+
+ An antisymmetrized pair of derivatives is a commutator, which is a field strength times $Z$ and thus has two letters, and the contraction $\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}}$ is an equation of motion, hence $s_0$-exact; so every single-letter operator that is not $s_0$-exact is a symmetrized string. On a product, $\Delta_{\mathrm{can}}$ and $J_L$ add while the dotted spin is at most the sum of the spins of the factors, so the collinear twist is superadditive,
+\[
+\tau_{\mathrm{BPS}}(AB) \ge \tau_{\mathrm{BPS}}(A) + \tau_{\mathrm{BPS}}(B),
+\]
+and it is at least the number of letters. A local operator mixing preserves the canonical dimension, the Lorentz quantum numbers and the ghost number, hence $\tau_{\mathrm{BPS}}$, and it cannot relate an operator with $\tau_{\mathrm{BPS}} = 1$ to one with $\tau_{\mathrm{BPS}} \ge 2$.
+
+(3) A change of gauge or regulator, or of the finite counterterms, conjugates $\hat{s}$ by a filtered local isomorphism $\id + \mathcal{O}(\hbar)$ and shifts the matched coupling (Proposition~\ref{prop:spg-covariance}, Theorem~\ref{thm:ct-independence}); a change of the operator renormalization conjugates $\hat{s}$ by~\eqref{eq:found-prescription-conj}. On a product of single letters at distinct points, locality of renormalization makes such a map act letter by letter, up to contact terms supported at coincident points, and by~(2) it maps each letter to single letters with the same quantum numbers. Writing the conjugating map as $\id + \sum_{\substack{a\ge1\\\mathrm{loop\ orders}}}\hbar^aT_a$ and its inverse as $\id + \sum_{\substack{b\ge1\\\mathrm{loop\ orders}}}\hbar^bT'_b$, the conjugated supercharge differs from $Q_\hbar$ at order $\hbar^n$ by
+\[
+Q_n' - Q_n = \sum_{\substack{a+m+b=n,\ m<n\\\mathrm{loop\ orders}}}T'_bQ_mT_a + \sum_{\substack{m<n\\\mathrm{loop\ orders}}}\partial_{\Wb}Q_m\cdot\Wb_{n-m},
+\]
+with $T_0 = T'_0 = \id$, where the maps $T_a, T'_b$ act letter by letter; each term on the right connects at most $m + 1 < n + 1$ of the separated points. The connected part on $n + 1$ separated single letters, which is the fan kernel~\eqref{eq:qn-matrix-chain} for $n \ge 1$ and the two-site density $Q_1^{(0)}$ for $n = 1$, is therefore unchanged. The remaining freedom consists of the contact terms at coincident points, which are finite operator renormalizations.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:q2-general}}\label{supp:fans-q2-proof}
+
+The two-loop supercharge follows from the fan structure, the factorization of the fan amplitude and the one-loop normalization of the pairing.
+
+\begin{proof}[Proof of Theorem~\ref{thm:q2-general}]
+\emph{Step 1.} In the twist-adapted scheme $\pi_\infty\widetilde{s}_2 = s_2^{\mathrm{hol}}\pi_\infty$ (Proposition~\ref{prop:connection}(2)), and every two-loop holomorphic graph is a fan with three letters on its spokes~\cite[Corollary~4.8]{LLC}; vertices of valence one or two leave fewer than two outputs, which removes the mass and linear terms, and $W$ is absent from the holomorphic action.
+
+\emph{Step 2.} Each fan factorizes into the chain of cubic tensors $S_X$ contracted by $M$~\cite[Section~5]{LLC}, times the kernel of Proposition~\ref{prop:sn-fan} at $n = 2$. \emph{Step 3.} The chain $B_1 = S_XMS_Y$ on $R_1$ must reproduce the one-loop kernel~\cite[eq.~\Iref{eq:all-16-general}]{PaperI}, which fixes $M$ and holds identically for every $(\fg, \cR)$; $\frac{1}{2}$ removes the two orientations of a chain.
+
+\emph{Step 4.} With charge $+1$ on $\bar{\phi}$ and $-1$ on $\hat{\psi}_+$, every vertex but the $\Wb$ vertex conserves it and the $\Wb$ vertex changes it by three, so three inputs and two outputs allow one $\Wb$ at most.
+\end{proof}
+
+\subsection{The two-loop tensors and other schemes}\label{supp:fans-q2}
+
+Table~\ref{supp:tab-q2-general} lists the tensors $B_2(X,Y,Z)_{EE'}$ of Theorem~\ref{thm:q2-general}; every triple of letter types absent from the table gives zero.
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}l l l@{}}
+\toprule
+input $(X,Y,Z)$ & output $(E,E')$ & $B_2(X,Y,Z)_{EE'}$ \\
+\midrule
+$(\ghc^{A},\ \fhat{}_{B},\ \fhat{}_{C})$ & $(\ghc^{D},\ \ghc^{E})$ & $16 g^{3}\,C^{A}{}_{DF}\,C^{F}{}_{BG}\,C^{G}{}_{CE}$ \\
+$(\fhat{}_{A},\ \ghc^{B},\ \fhat{}_{C})$ & $(\ghc^{D},\ \ghc^{E})$ & $- 16 g^{3}\,C^{B}{}_{FG}\,C^{F}{}_{AD}\,C^{G}{}_{CE}$ \\
+$(\fhat{}_{A},\ \fhat{}_{B},\ \ghc^{C})$ & $(\ghc^{D},\ \ghc^{E})$ & $- 16 g^{3}\,C^{C}{}_{EF}\,C^{F}{}_{BG}\,C^{G}{}_{AD}$ \\
+$(\fhat{}_{A},\ \fhat{}_{B},\ \fhat{}_{C})$ & $(\ghc^{D},\ \fhat{}_{E})$ & $16 g^{3}\,C^{E}{}_{CF}\,C^{F}{}_{BG}\,C^{G}{}_{AD}$ \\
+ & $(\fhat{}_{D},\ \ghc^{E})$ & $16 g^{3}\,C^{D}{}_{AF}\,C^{F}{}_{BG}\,C^{G}{}_{CE}$ \\
+ & $(\bar{\phi}_{L},\ \hat{\psi}_+{}^{M})$ & $32 \sqrt{2} g^{3}\,(t_{A})^{L}{}_{N}\,(t_{B})^{N}{}_{P}\,(t_{C})^{P}{}_{M}$ \\
+ & $(\hat{\psi}_+{}^{L},\ \bar{\phi}_{M})$ & $32 \sqrt{2} g^{3}\,(t_{A})^{N}{}_{L}\,(t_{B})^{P}{}_{N}\,(t_{C})^{M}{}_{P}$ \\
+$(\fhat{}_{A},\ \fhat{}_{B},\ \bar{\phi}_{K})$ & $(\ghc^{D},\ \bar{\phi}_{M})$ & $16 \ii g^{3}\,C^{F}{}_{AD}\,C^{G}{}_{BF}\,(t_{G})^{M}{}_{K}$ \\
+ & $(\bar{\phi}_{L},\ \ghc^{E})$ & $- 16 \ii g^{3}\,(t_{A})^{L}{}_{N}\,(t_{B})^{N}{}_{P}\,(t_{E})^{P}{}_{K}$ \\
+$(\fhat{}_{A},\ \fhat{}_{B},\ \hat{\psi}_+{}^{K})$ & $(\ghc^{D},\ \hat{\psi}_+{}^{M})$ & $- 16 \ii g^{3}\,C^{F}{}_{AD}\,C^{G}{}_{BF}\,(t_{G})^{K}{}_{M}$ \\
+ & $(\bar{\phi}_{L},\ \bar{\phi}_{M})$ & $16 \sqrt{2} \ii g^{2}\,\Wb^{KMN}\,(t_{A})^{L}{}_{P}\,(t_{B})^{P}{}_{N}$ \\
+ & $(\hat{\psi}_+{}^{L},\ \ghc^{E})$ & $- 16 \ii g^{3}\,(t_{A})^{N}{}_{L}\,(t_{B})^{P}{}_{N}\,(t_{E})^{K}{}_{P}$ \\
+$(\fhat{}_{A},\ \bar{\phi}_{J},\ \fhat{}_{C})$ & $(\ghc^{D},\ \bar{\phi}_{M})$ & $16 g^{3}\,C^{F}{}_{AD}\,(t_{C})^{M}{}_{N}\,(t_{F})^{N}{}_{J}$ \\
+ & $(\bar{\phi}_{L},\ \ghc^{E})$ & $16 g^{3}\,C^{F}{}_{CE}\,(t_{A})^{L}{}_{N}\,(t_{F})^{N}{}_{J}$ \\
+$(\fhat{}_{A},\ \bar{\phi}_{J},\ \hat{\psi}_+{}^{K})$ & $(\ghc^{D},\ \ghc^{E})$ & $- 4 \sqrt{2} \ii g^{3}\,C^{F}{}_{AD}\,(t_{E})^{K}{}_{N}\,(t_{F})^{N}{}_{J}$ \\
+$(\fhat{}_{A},\ \hat{\psi}_+{}^{J},\ \fhat{}_{C})$ & $(\ghc^{D},\ \hat{\psi}_+{}^{M})$ & $16 g^{3}\,C^{F}{}_{AD}\,(t_{C})^{N}{}_{M}\,(t_{F})^{J}{}_{N}$ \\
+ & $(\bar{\phi}_{L},\ \bar{\phi}_{M})$ & $- 16 \sqrt{2} \ii g^{2}\,\Wb^{JNP}\,(t_{A})^{L}{}_{N}\,(t_{C})^{M}{}_{P}$ \\
+ & $(\hat{\psi}_+{}^{L},\ \ghc^{E})$ & $- 16 g^{3}\,C^{F}{}_{CE}\,(t_{A})^{N}{}_{L}\,(t_{F})^{J}{}_{N}$ \\
+$(\fhat{}_{A},\ \hat{\psi}_+{}^{J},\ \bar{\phi}_{K})$ & $(\ghc^{D},\ \ghc^{E})$ & $- 4 \sqrt{2} \ii g^{3}\,C^{F}{}_{AD}\,(t_{E})^{N}{}_{K}\,(t_{F})^{J}{}_{N}$ \\
+$(\fhat{}_{A},\ \hat{\psi}_+{}^{J},\ \hat{\psi}_+{}^{K})$ & $(\ghc^{D},\ \bar{\phi}_{M})$ & $8 \ii g^{2}\,C^{F}{}_{AD}\,\Wb^{KMN}\,(t_{F})^{J}{}_{N}$ \\
+ & $(\bar{\phi}_{L},\ \ghc^{E})$ & $- 8 g^{2}\,\Wb^{JNP}\,(t_{A})^{L}{}_{N}\,(t_{E})^{K}{}_{P}$ \\
+$(\bar{\phi}_{I},\ \fhat{}_{B},\ \fhat{}_{C})$ & $(\ghc^{D},\ \bar{\phi}_{M})$ & $- 16 \ii g^{3}\,(t_{B})^{N}{}_{P}\,(t_{C})^{M}{}_{N}\,(t_{D})^{P}{}_{I}$ \\
+ & $(\bar{\phi}_{L},\ \ghc^{E})$ & $16 \ii g^{3}\,C^{F}{}_{BG}\,C^{G}{}_{CE}\,(t_{F})^{L}{}_{I}$ \\
+$(\bar{\phi}_{I},\ \fhat{}_{B},\ \hat{\psi}_+{}^{K})$ & $(\ghc^{D},\ \ghc^{E})$ & $- 4 \sqrt{2} g^{3}\,(t_{B})^{N}{}_{P}\,(t_{D})^{P}{}_{I}\,(t_{E})^{K}{}_{N}$ \\
+$(\bar{\phi}_{I},\ \hat{\psi}_+{}^{J},\ \fhat{}_{C})$ & $(\ghc^{D},\ \ghc^{E})$ & $4 \sqrt{2} \ii g^{3}\,C^{F}{}_{CE}\,(t_{D})^{N}{}_{I}\,(t_{F})^{J}{}_{N}$ \\
+$(\hat{\psi}_+{}^{I},\ \fhat{}_{B},\ \fhat{}_{C})$ & $(\ghc^{D},\ \hat{\psi}_+{}^{M})$ & $16 \ii g^{3}\,(t_{B})^{N}{}_{P}\,(t_{C})^{P}{}_{M}\,(t_{D})^{I}{}_{N}$ \\
+ & $(\bar{\phi}_{L},\ \bar{\phi}_{M})$ & $16 \sqrt{2} \ii g^{2}\,\Wb^{ILN}\,(t_{B})^{P}{}_{N}\,(t_{C})^{M}{}_{P}$ \\
+ & $(\hat{\psi}_+{}^{L},\ \ghc^{E})$ & $16 \ii g^{3}\,C^{F}{}_{BG}\,C^{G}{}_{CE}\,(t_{F})^{I}{}_{L}$ \\
+$(\hat{\psi}_+{}^{I},\ \fhat{}_{B},\ \bar{\phi}_{K})$ & $(\ghc^{D},\ \ghc^{E})$ & $4 \sqrt{2} g^{3}\,(t_{B})^{N}{}_{P}\,(t_{D})^{I}{}_{N}\,(t_{E})^{P}{}_{K}$ \\
+$(\hat{\psi}_+{}^{I},\ \fhat{}_{B},\ \hat{\psi}_+{}^{K})$ & $(\ghc^{D},\ \bar{\phi}_{M})$ & $- 8 g^{2}\,\Wb^{KMN}\,(t_{B})^{P}{}_{N}\,(t_{D})^{I}{}_{P}$ \\
+ & $(\bar{\phi}_{L},\ \ghc^{E})$ & $8 g^{2}\,\Wb^{ILN}\,(t_{B})^{P}{}_{N}\,(t_{E})^{K}{}_{P}$ \\
+$(\hat{\psi}_+{}^{I},\ \bar{\phi}_{J},\ \fhat{}_{C})$ & $(\ghc^{D},\ \ghc^{E})$ & $4 \sqrt{2} \ii g^{3}\,C^{F}{}_{CE}\,(t_{D})^{I}{}_{N}\,(t_{F})^{N}{}_{J}$ \\
+$(\hat{\psi}_+{}^{I},\ \hat{\psi}_+{}^{J},\ \fhat{}_{C})$ & $(\ghc^{D},\ \bar{\phi}_{M})$ & $8 g^{2}\,\Wb^{JNP}\,(t_{C})^{M}{}_{P}\,(t_{D})^{I}{}_{N}$ \\
+ & $(\bar{\phi}_{L},\ \ghc^{E})$ & $- 8 \ii g^{2}\,C^{F}{}_{CE}\,\Wb^{ILN}\,(t_{F})^{J}{}_{N}$ \\
+$(\hat{\psi}_+{}^{I},\ \hat{\psi}_+{}^{J},\ \hat{\psi}_+{}^{K})$ & $(\ghc^{D},\ \ghc^{E})$ & $- 2 \sqrt{2} \ii g^{2}\,\Wb^{JNP}\,(t_{D})^{I}{}_{N}\,(t_{E})^{K}{}_{P}$ \\
+\bottomrule
+\end{tabular}
+\caption{The two-loop fan tensors $B_2(X,Y,Z)_{EE'}$ of~\eqref{eq:q2-general} for a general $\mathcal{N}=1$ theory $(\fg,\cR,\Wb)$, in physical letters. Input indices $A,B,C$ (adjoint) or $I,J,K$ (matter) follow the chain order; the output $E$ sits at $x(\alpha)$ with index $D$ or $L$, $E'$ at $x(\beta)$ with index $E$ or $M$; $F,G$ and $N,P$ are summed. Inputs $\ghc$ are read as $\bar{\lambda} = -\frac{1}{2}\partial_+\ghc$.}
+\label{supp:tab-q2-general}
+\end{table}
+
+The answer in any other scheme follows from the conjugation~\eqref{eq:found-prescription-conj}. Suppose a scheme differs from the twist-adapted one by finite operator counterterms $\hbar\mathcal{O}_1 + \hbar^2\mathcal{O}_2 + \cdots$ and by a matched coupling $\Wb(\hbar) = \Wb + \hbar\Wb_1 + \hbar^2\Wb_2 + \cdots$, and write $\partial_{\Wb}Q_k\cdot\Wb_j$ for the first-order change of $Q_k$ under $\Wb \mapsto \Wb + \Wb_j$; since $Q_0$ is linear in $\Wb$, no second derivative appears. Expanding the intertwining relation to second order~\cite[eq.~\IIref{eq:q2-other-schemes}]{PaperII} gives
+\begin{equation}\label{supp:eq-q2-other-schemes}
+\begin{aligned}
+Q_1'\mathcal{O} &= Q_1\mathcal{O} + (\partial_{\Wb}Q_0\cdot\Wb_1)\mathcal{O} + Q_0\mathcal{O}_1 - (Q_0\mathcal{O})_1,\\
+Q_2'\mathcal{O} &= Q_2\mathcal{O} + (\partial_{\Wb}Q_1\cdot\Wb_1)\mathcal{O} + (\partial_{\Wb}Q_0\cdot\Wb_2)\mathcal{O} + Q_0\mathcal{O}_2 - (Q_0\mathcal{O})_2\\
+&\quad + \big(Q_1 + \partial_{\Wb}Q_0\cdot\Wb_1\big)\mathcal{O}_1 - (Q_1'\mathcal{O})_1 .
+\end{aligned}
+\end{equation}
+On separated letters no local operator counterterm lowers the number of letters (Proposition~\ref{supp:prop-letter-grading}(2), with the status of Remark~\ref{supp:rem-grading-status}), so the three-letter kernel is unchanged, because $Q_0$ raises the number of letters by one and $Q_1$ and $\partial_{\Wb}Q_1\cdot\Wb_1$ act on letter pairs without changing their number. The remaining terms act on one and two letters; they are the redefinitions and the reparametrization of the coupling, and their invariant content is carried by the pages of Definition~\ref{def:bps-pages}.

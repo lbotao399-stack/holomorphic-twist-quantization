@@ -1,0 +1,628 @@
+% Supplementary Material, Paper III: complete proofs and further results for Section 6 (deformations) and Appendix B (enumeration).
+% Source: article_rewrite/ch07c_deformations.tex and article_rewrite/appendix_c_enumeration.tex. Every label starts with supp:.
+
+\section{Deformations of general \texorpdfstring{$\mathcal{N}=1$}{N=1} theories: complete proofs}\label{supp:deformations}
+
+This section contains the complete proofs of Section~\ref{sec:deformations} and the results that the main text states in summary form. Throughout, $S_{\mathrm{int}}$ is a quantization with quantum differential $\hat{s} = s + \sum_{\substack{n\ge1\\\mathrm{loop\ orders}}}\hbar^ns_n$ on the integrated operators $\Oloc(\sE)[[\hbar]]$, defined by the operator Ward identity of~\cite[Proposition~\IIref{prop:amwi_op}]{PaperII}, and first-order deformations are those of Definition~\ref{def:dfm-deformation}. The full chapter of the extended article is~\ghkey{ext-deformations}{the deformation chapter}; the calculations behind it are summarized in~\ghkey{deformations-notes}{the repository notes}.
+
+\subsection{Deformations are quantum cocycles}\label{supp:dfm-cocycles}
+
+The family of Definition~\ref{def:dfm-deformation} is $S_{\mathrm{int}}[L; S_{\mathrm{int}} + J\,\delta S]$: its counterterms are those of $S_{\mathrm{int}}$ plus $J$ times those of the insertion. Its master equation is the hierarchy~\eqref{eq:dfm-hierarchy}, as the following proposition shows.
+
+\begin{proposition}[Deformations are quantum cocycles]\label{supp:dfm-hierarchy}
+\leavevmode
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item $\delta S$ is a first-order deformation precisely when $\hat{s}\,\delta S = 0$, that is, precisely when~\eqref{eq:dfm-hierarchy} holds at every order.
+  \item Two first-order deformations $\delta S$ and $\delta S'$ are equivalent precisely when $\delta S' - \delta S = \hat{s}\Psi$ for some $\Psi \in \Oloc^{-1}(\sE)[[\hbar]]$. The first-order deformations modulo equivalence therefore form $H^0(\Oloc(\sE)[[\hbar]], \hat{s})$, the tangent space of the space of quantizations at $S_{\mathrm{int}}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) \emph{Step 1: the master equation of the family.} The source $J$ is even and constant with $J^2 = 0$, so $\ee^{-(S_{\mathrm{int}}[L] + J(\delta S)_R[L])/\hbar} = (1 - \hbar^{-1}J(\delta S)_R[L])\,\ee^{-S_{\mathrm{int}}[L]/\hbar}$. The defect of $S_{\mathrm{int}}[L]$ vanishes, and~\cite[Proposition~\IIref{prop:bv-rg-intertwine}]{PaperII} gives
+\[
+\big(\QBV - \hbar\Delta_L\big)\ee^{-(S_{\mathrm{int}}[L] + J(\delta S)_R[L])/\hbar} = -\frac{J}{\hbar}\big(\hat{s}_L(\delta S)_R[L]\big)\,\ee^{-S_{\mathrm{int}}[L]/\hbar}.
+\]
+The family is a quantization over $\C[J]/(J^2)$ precisely when $\hat{s}_L(\delta S)_R[L] = 0$ for every $L$.
+
+\emph{Step 2: passage to local functionals.} By the Ward identity, $\hat{s}_L(\delta S)_R[L] = (\hat{s}\,\delta S)_R[L]$, and the map $X \mapsto \{X_R[L]\}_{L>0}$ is injective by Step~1 of the proof of~\cite[Proposition~\IIref{prop:amwi_op}]{PaperII}. Hence the condition of Step~1 is $\hat{s}\,\delta S = 0$. With $s_0 = s$, its coefficient of $\hbar^k$ is
+\[
+\sum_{\substack{m\in\{0,\dots,k\}\\\mathrm{loop\ corrections}}}s_m\,\delta S_{k-m} = 0,
+\]
+which is~\eqref{eq:dfm-hierarchy}.
+
+(2) \emph{Step 3: exact deformations are trivial.} For $\Psi \in \Oloc^{-1}(\sE)[[\hbar]]$, consider over $\Omega^*(\Delta^1)\otimes\C[J]/(J^2)$ the family
+\[
+S(t)[L] = S_{\mathrm{int}}[L] + J\big((\delta S)_R[L] + t\,(\hat{s}\Psi)_R[L]\big) + J\,\dd t\,\Psi_R[L].
+\]
+The $J\,\dd t$-component of its master equation, with $\dd_t + \QBV - \hbar\Delta_L$, is $-(\hat{s}\Psi)_R[L] + \hat{s}_L\Psi_R[L] = 0$ by the Ward identity, and its $J$-component is $\hat{s}_L(\delta S + t\,\hat{s}\Psi)_R[L] = 0$ because $\hat{s}^2 = 0$. The family is constant modulo $J$, so $\delta S$ and $\delta S + \hat{s}\Psi$ are equivalent.
+
+\emph{Step 4: equivalent deformations differ by an exact term.} A homotopy constant modulo $J$ has the form $S_{\mathrm{int}}[L] + J A(t)[L] + J\,\dd t\,B(t)[L]$. Steps~1--2 over the base $\Omega^*(\Delta^1)\otimes\C[J]/(J^2)$, with~\cite[Input~\IIref{inp:costello}(1)]{PaperII} for the sources $J$ and $J\,\dd t$, give local $a(t)$ and $b(t)$ with $A(t) = a(t)_R$ and $B(t) = b(t)_R$, and the $J\,\dd t$-component reads $\partial_ta(t) = \hat{s}\,b(t)$. Integrating over $t \in [0,1]$,
+\[
+a(1) - a(0) = \hat{s}\int_0^1 b(t)\,\dd t . \qedhere
+\]
+\end{proof}
+
+The hierarchy coincides with Fr\"ob's recursion for extending a classical functional to a cocycle of the quantum BRST differential~\cite[eq.~(222)]{Froeb}, with his $\mathsf{s}$ our $s$, his $\mathsf{q}^{(\ell)}$ our $s_\ell$, and his $F^{(k)}$ our $\delta S_k$. The same staircase governs the finite counterterms of Section~\ref{sec:all-loop}: a finite counterterm chosen at order $\hbar^n$ fixes the lower terms of its own tower, and the pages decide whether the choice survives the next orders.
+
+\begin{corollary}[Extension of a finite counterterm]\label{supp:dfm-ct-extension}
+Let $S_{\mathrm{int}}$ be a quantization to all orders and $\hbar^n\delta S_n$ a finite counterterm with $s\,\delta S_n = 0$. For $1 \le r \le n - 1$, the quantization $S_{\mathrm{int}} + \hbar^n\delta S_n$ modulo $\hbar^{n+1}$ extends to a quantization modulo $\hbar^{n+r+1}$ of the form $S_{\mathrm{int}} + \hbar^n\delta S_n + \hbar^{n+1}\delta S_{n+1} + \cdots + \hbar^{n+r}\delta S_{n+r}$ precisely when $\delta S_n$ is an $(r+1)$-cycle. The obstruction at order $\hbar^{n+r}$ is $d_r[\delta S_n] \in E_r^1$.
+\end{corollary}
+
+\begin{proof}
+Write $Z = \delta S_n + \hbar\,\delta S_{n+1} + \cdots$. The interaction $S_{\mathrm{int}} + \hbar^nZ$ has effective interaction $S_{\mathrm{int}}[L] + \hbar^nZ_R[L] + \mathcal{O}(\hbar^{2n})$; the last term collects the graphs with two insertions of $\hbar^nZ$, and trees carry no further power of $\hbar$. As in Step~1 of the proof of Proposition~\ref{supp:dfm-hierarchy}, its master-equation defect is
+\[
+\hbar^n\big(\hat{s}Z\big)_R[L] + \mathcal{O}(\hbar^{2n}).
+\]
+Through order $\hbar^{n+r}$ with $r \le n - 1$ the quadratic terms are absent, and the condition is the hierarchy~\eqref{eq:dfm-hierarchy} for $Z$ through order $\hbar^r$. Theorem~\ref{thm:dfm-obstruction}(1) gives the statement.
+\end{proof}
+
+The loop-by-loop workflow of~\cite[Section~\IIref{sec:workflow}]{PaperII} chooses such finite counterterms order by order, and the corollary states when a choice made at order $\hbar^n$ survives the following $n - 1$ orders.
+
+\subsection{Evaluation at the constant ghost}\label{supp:dfm-xi}
+
+Let $M = \bigoplus_kM^k$ be a graded module over the polynomial ring $\C[\xi]$. Here $\xi$ has degree one; an example is the cohomology of $s_\xi$. Inverting $\xi$ gives the module $M[\xi^{-1}]$ of fractions $\xi^{-j}m$. Its part of degree zero is the direct limit of the chain $M^0 \xrightarrow{\ \xi\ } M^1 \xrightarrow{\ \xi\ } M^2 \to \cdots$, and the kernel of $M^0 \to M[\xi^{-1}]$ consists of the $\xi$-torsion elements, those killed by some power of $\xi$. Inverting a variable is exact: it commutes with kernels, images and cohomology~\cite{Weibel}. We write $\Oloc(\sE)[\xi]$ for the integrated operators of bounded ghost number with $\xi$ formal and differential $s_\xi$ of~\eqref{eq:dfm-Sxi}. At fixed arity the ghost number is bounded, as in the proof of Proposition~\ref{prop:rigid-ghost-restriction}. Evaluation at $\xi = 1$ is the passage to the fractions of degree zero, as the lemma makes precise.
+
+\begin{lemma}[Evaluation at the constant ghost]\label{supp:dfm-localization}
+\leavevmode
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item With $X^{(k)}$ the part of $X$ of ghost number $k$, the map
+  \[
+  X \longmapsto \sum_{\substack{k\\\mathrm{ghost\ numbers}}}\xi^{-k}X^{(k)}
+  \]
+  is an isomorphism of complexes from $(\Oloc(\sE), s)$ onto the part of ghost number zero of the complex $\Oloc(\sE)[\xi, \xi^{-1}]$ with the differential $\xi^{-1}s_\xi$.
+  \item Consequently $H(\Oloc(\sE), s)$ is the part of degree zero of $H(\Oloc(\sE)[\xi], s_\xi)[\xi^{-1}]$, and evaluation at $\xi = 1$ induces a map $H^0(\Oloc(\sE)[\xi], s_\xi) \to H(\Oloc(\sE), s)$ whose kernel is the $\xi$-torsion.
+  \item The same holds for the quantum differentials. If $\hat{s}_\xi$ is the quantum differential of a quantization with $\xi$ kept as a variable (Proposition~\ref{prop:rigid-ghost-restriction}), in which each power $\xi^k$ multiplies an operator of ghost number $1 - k$, the map of~(1) intertwines $\hat{s}_\xi|_{\xi=1}$ with $\xi^{-1}\hat{s}_\xi$. On every page, the page at $\xi = 1$ is the part of degree zero of the page with $\xi$ formal after inverting $\xi$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The differential $s_{\mathrm{BRST}}$ raises the ghost number by one and $Q_-$ preserves it. Write $X$ as the sum of its parts $X^{(k)}$ of ghost number $k$. The part of ghost number $k$ of $sX$ is $s_{\mathrm{BRST}}X^{(k-1)} + Q_-X^{(k)}$, so the map sends $sX$ to
+\[
+\begin{aligned}
+\sum_{\substack{k\\\mathrm{ghost\ numbers}}}\Big(\xi^{-k-1}s_{\mathrm{BRST}}X^{(k)} + \xi^{-k}Q_-X^{(k)}\Big)
+&= \xi^{-1}\sum_{\substack{k\\\mathrm{ghost\ numbers}}}\xi^{-k}\big(s_{\mathrm{BRST}} + \xi Q_-\big)X^{(k)}\\
+&= \xi^{-1}s_\xi\Big(\sum_{\substack{k\\\mathrm{ghost\ numbers}}}\xi^{-k}X^{(k)}\Big).
+\end{aligned}
+\]
+Every element of ghost number zero of $\Oloc(\sE)[\xi, \xi^{-1}]$ is a finite sum of terms $\xi^{-k}X^{(k)}$, so the map is bijective.
+
+(2) The kernel of $\xi^{-1}s_\xi$ in ghost number zero is the kernel of $s_\xi$ there, and its image is $\xi^{-1}s_\xi$ of the part of ghost number zero, which equals $s_\xi$ of the part of ghost number $-1$, because multiplication by the unit $\xi^{-1}$ lowers the ghost number by one and commutes with $s_\xi$. Hence $H(\Oloc(\sE), s)$ is the part of ghost number zero of $H(\Oloc(\sE)[\xi, \xi^{-1}], s_\xi)$. Inverting $\xi$ is exact, so this cohomology is $H(\Oloc(\sE)[\xi], s_\xi)[\xi^{-1}]$. A class of $H^0(\Oloc(\sE)[\xi], s_\xi)$ maps to zero there precisely when a power of $\xi$ kills it.
+
+(3) Each operator multiplying $\xi^k$ has ghost number $1 - k$, so $\hat{s}_\xi$ has total ghost number one and the computation of~(1) applies term by term. Inverting $\xi$ commutes with cohomology on every page, since $E_{r+1} = H(E_r, d_r)$.
+\end{proof}
+
+The lemma gives the precise meaning of ``$Q_-$-exact'': a deformation is invisible to the twist when its class is $\xi$-torsion. The twisted complex is graded by Grassmann parity; when the theory has a $\mathrm{U}(1)_R$ symmetry, the twisted degree $\mathrm{gh} - R$ of Section~\ref{subsec:main-equiv} refines this to an integer grading.
+
+\subsection{Proof of Theorem~\ref{thm:dfm-classical}}\label{supp:dfm-classical}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dfm-classical}]
+(1) \emph{Step 1: gauge invariance.} $\Psi_{K,F}$ depends on fields alone, so $s_\xi\Psi_{K,F} = (s_{\mathrm{BRST}} + \xi Q_-)\Psi_{K,F}$, evaluated with the off-shell transformations. The integrand is gauge invariant, because $K$ and $F$ are and the restriction to Wess--Zumino gauge commutes with gauge transformations of gauge-invariant superfields; hence $s_{\mathrm{BRST}}\Psi_{K,F} = 0$.
+
+\emph{Step 2: the half-superspace identities.} In Wess--Zumino gauge, $Q_-$ acts on gauge-invariant superfields as the superspace operator $\partial/\partial\theta^- - \ii\bar{\theta}^{\dot{b}}\partial_{-\dot{b}}$, since the compensating gauge transformation acts on them as zero. The identities~\eqref{eq:app-half-superspace} give
+\[
+Q_-\Psi_{K,F} = -\int_{\RR^4}\dd^4x\,\Big(\int\dd^4\theta\,K + \int\dd^2\theta\,F\Big) = -\delta S .
+\]
+Hence $s_\xi(-\Psi_{K,F}) = \xi\,\delta S$ and $\xi[\delta S] = 0$. At $\xi = 1$ the same identity shows that $\delta S$ is $s$-exact.
+
+(2) \emph{Step 3: antichiral terms are closed.} $\delta S$ is gauge invariant. By the superspace derivatives~\eqref{eq:app-superspace-derivs}, $Q_- = D_- - 2\ii\bar{\theta}^{\dot{b}}\partial_{-\dot{b}}$ on superfields, and $D_-P = 0$ for antichiral $P$. Hence $Q_-P = -2\ii\bar{\theta}^{\dot{b}}\partial_{-\dot{b}}P$, whose $\bar{\theta}^2$-component is a total $x$-derivative; so $Q_-\delta S = 0$ and $s_\xi\,\delta S = 0$.
+
+\emph{Step 4: the dictionary.} The lowest component of $P$ is $P(\bar{\phi}, \bar{\lambda})$. At order $\hbar^0$ the projection $\pi_\infty$ is multiplicative on products of letters (Figure~\ref{supp:twist-fig-pi-infty}(a)), and Proposition~\ref{prop:bps-letter-dict} gives
+\[
+\pi_\infty\bar{\phi}_I = \gamma^{(0)}_I,\qquad \pi_\infty\bar{\lambda}_{\dot{a}}{}^A = -\tfrac{1}{2}\partial_{+\dot{a}}\ghc^{(0)A},
+\]
+so the lowest component maps to $P(\gamma^{(0)}, -\frac{1}{2}\partial_+\ghc^{(0)})$. The higher components of $P$ follow from the lowest by the antichiral translations $\partial/\partial\bar{\theta}^{\dot{a}}$, which the twist turns into the form directions of the Dolbeault superfields. An antichiral superfield at $\theta = 0$, with $\bar{\theta}^{\dot{b}}$ replaced by a fixed multiple of $\dd x^{-\dot{b}}$, restricts to the superfield $\gamma$, and $\bar{\mathcal{W}}_{\dot{a}}$ restricts to the Dolbeault superfield of its lowest component~\cite[eqs.~(3.11), (3.19), (3.20)]{LLC}, modulo the contractible pairs of Table~\ref{tab:contractible-pairs}, on which every cocycle may be set to zero~\cite[eq.~(3.8)]{LLC}. The $\bar{\theta}^2$-component of $P$ is therefore the $(0,2)$-form part of $P(\gamma, -\frac{1}{2}\partial_+\ghc)$, with the normalization $-\frac{1}{8}\Omega\wedge\dd x^{-\dot{+}}\wedge\dd x^{-\dot{-}} = \dd^4x$ of Proposition~\ref{prop:classical-canonical-twist}. For $P = \Wb(\bar{\Phi})$ this is the computation that produces the term $-\int\Omega\wedge[\Wb(\gamma)]_{(0,2)}$ of~\eqref{eq:sum-Ihol} from the term $\int\dd^2\bar{\theta}\,\Wb(\bar{\Phi})$ of~\eqref{eq:Sphys-superspace}, which fixes the sign in~\eqref{eq:dfm-dictionary}.
+
+(3) \emph{Step 5: the supersymmetric case.} For semisimple $\fg$, Brandt shows that~\eqref{eq:dfm-brandt} exhausts the Lorentz-invariant $\mathcal{N}=1$ supersymmetric first-order deformations up to trivial ones~\cite[comment~m) of \S7]{Brandt}, also for general Lagrangians whose local functions are formal power series in the couplings~\cite[\S10]{Brandt}. With auxiliary fields, the operators $D^2$ and $\bar{D}^2$ of~\eqref{eq:dfm-brandt} become the chiral and antichiral superspace integrals~\cite[comment~f) of \S7]{Brandt}. The terms with $A_1$ and $B_1$ are then a chiral $F$-term and a $D$-term. The term with $\bar{B}_2$ is a $D$-term. By~(1) these terms are $\xi$-torsion. The remaining term, with $\bar{A}_2$, is an antichiral $F$-term, and~(2) gives its image. The restriction from the super-Poincar\'e ghosts to $\xi^-$ is the quotient map of Proposition~\ref{prop:rigid-ghost-restriction}, a chain map, so it maps classes to classes.
+\end{proof}
+
+Table~\ref{supp:dfm-dictionary} lists the consequences for the couplings of an effective theory. For a constant $\bar{\tau}_{AB}$ the antichiral gauge kinetic term equals the chiral one up to the topological density, as noted after~\eqref{eq:Sphys-superspace}, so it is $\xi$-torsion; its twisted image is the holomorphic total derivative $\frac{1}{4}\bar{\tau}_{AB}\partial_{+\dot{a}}\ghc^A\partial_+{}^{\dot{a}}\ghc^B = \frac{1}{4}\bar{\tau}_{AB}\partial_{+\dot{a}}(\ghc^A\partial_+{}^{\dot{a}}\ghc^B)$~\cite[eq.~(3.21)]{LLC}. The Abelian entries are Proposition~\ref{prop:dfm-fi}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{5.1cm}@{}}
+\toprule
+\textbf{Physical deformation} & \textbf{Class with $\xi$ formal} & \textbf{Image under the twist} \\
+\midrule
+K\"ahler potential $\int\dd^4\theta\,\delta K$, any $\delta K$ & $\xi$-torsion, $\xi\,\delta S = s_\xi(-\Psi_{\delta K,0})$ & $0$ \\
+higher-derivative $D$-terms & $\xi$-torsion & $0$ \\
+chiral superpotential $\int\dd^2\theta\,\delta W(\Phi)$, any degree & $\xi$-torsion & $0$ \\
+chiral gauge kinetic function $\int\dd^2\theta\,\tau_{AB}(\Phi)\mathcal{W}^A\mathcal{W}^B$ & $\xi$-torsion & $0$ \\
+Fayet--Iliopoulos term $\zeta_a\int\dd^4x\,D^a$ & $\xi$-torsion, $\xi\zeta_a\!\int D^a = s_\xi(-\zeta_a\!\int\lambda_+{}^a)$ & $0$ \\
+Abelian kinetic mixing $\chi_{ab}$ & $\xi$-torsion & $0$ \\
+antichiral superpotential $\int\dd^2\bar{\theta}\,\delta\Wb(\bar{\Phi})$, any degree & closed & $-\int\Omega\wedge[\delta\Wb(\gamma)]_{(0,2)}$ \\
+antichiral gauge kinetic function $\int\dd^2\bar{\theta}\,\bar{\tau}_{AB}(\bar{\Phi})\bar{\mathcal{W}}^A_{\dot{a}}\bar{\mathcal{W}}^{\dot{a}B}$ & closed; $\xi$-torsion for constant $\bar{\tau}$ & $-\frac{1}{4}\int\Omega\wedge[\bar{\tau}_{AB}(\gamma)\partial_{+\dot{a}}\ghc^A\partial_+{}^{\dot{a}}\ghc^B]_{(0,2)}$, zero for constant $\bar{\tau}$ \\
+antichiral potential $\int\dd^2\bar{\theta}\,P(\bar{\Phi}, \bar{\mathcal{W}}_{\dot{a}})$ & closed & $-\int\Omega\wedge[P(\gamma, -\frac{1}{2}\partial_+\ghc)]_{(0,2)}$ \\
+field and antifield redefinitions & $0$ & $0$ \\
+\bottomrule
+\end{tabularx}
+\caption{The deformations of a general $\mathcal{N}=1$ theory, Theorem~\ref{thm:dfm-classical}, eqs.~\eqref{eq:dfm-torsion} and~\eqref{eq:dfm-dictionary}. Middle column: the class with the constant ghost $\xi$ of $Q_-$ kept as a variable; right column: the class at $\xi = 1$ after the projection $\pi_\infty$. The Abelian rows refer to an Abelian factor of $\fg$ (Proposition~\ref{prop:dfm-fi}).}
+\label{supp:dfm-dictionary}
+\end{table}
+
+\subsection{Twisted non-renormalization of potentials}\label{supp:dfm-nonren-sec}
+
+Let $\Wb(\gamma, -\frac{1}{2}\partial_+\ghc)$ and $S_{\mathrm{hol}}[\Wb]$ be as in~\eqref{eq:dfm-Shol-general}, and $\hat{s}^{\mathrm{hol}}$ the quantum differential of its quantization without counterterms. Orient every holomorphic propagator and every heat kernel from its $(\ghb, \beta)$ end to its $(\ghc, \gamma)$ end, as in Figure~\ref{fig:hol-out-degree}. A potential vertex has legs $\gamma$ and $\partial_+\ghc$ alone, so its out-degree is zero, while the gauge and matter vertices have out-degree one; Figure~\ref{supp:fig-dfm-outdegree} shows the two consequences.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, scale=0.95, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries},
+  hv/.style={circle, fill=PineGreen!85!black, inner sep=1.3pt},
+  mv/.style={circle, fill=MidnightBlue!85!black, inner sep=1.5pt},
+  pv/.style={rectangle, fill=BrickRed!80!black, minimum size=2.2mm, inner sep=0pt},
+  hext/.style={line width=0.7pt, draw=PineGreen!85!black}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-1.7, 1.40) {(a)};
+    \node[pv] (p) at (0,0) {};
+    \node[hv] (u) at (-1.1, 0.9) {}; \node[hv] (v) at (1.1, 0.9) {}; \node[hv] (q) at (0, -1.1) {};
+    \draw[fhol] (u) -- (p); \draw[fhol] (v) -- (p); \draw[fhol] (q) -- (p);
+    \draw[hext] (u) -- (-1.70, 1.35); \draw[hext] (u) -- (-1.75, 0.55);
+    \draw[hext] (v) -- (1.70, 1.35); \draw[hext] (v) -- (1.75, 0.55);
+    \draw[hext] (q) -- (-0.55, -1.60); \draw[hext] (q) -- (0.55, -1.60);
+    \node[lbl, anchor=west] at (0.15, -0.25) {$-P(\gamma, -\tfrac{1}{2}\partial_+\ghc)$};
+    \node[lbl] at (0, -2.05) {out-degree $0$: trees alone};
+  \end{scope}
+  \begin{scope}[shift={(6.4,0)}]
+    \node[tag] at (-2.0, 1.40) {(b)};
+    \node[mv] (m) at (0, 0.85) {};
+    \node[hv] (a1) at (-1.05, -0.65) {}; \node[hv] (a2) at (1.05, -0.65) {};
+    \draw[fhol] (m) -- node[lbl, left=1pt] {$q$} (a1);
+    \draw[fhol] (a1) -- node[lbl, below=1pt] {$q + p_1$} (a2);
+    \draw[fhol] (a2) -- node[lbl, right=1pt] {$q + p_1 + p_2$} (m);
+    \draw[hext] (a1) -- (-1.70, -1.20) node[lbl, left] {$\ghc^A(p_1)$};
+    \draw[hext] (a2) -- (1.70, -1.20) node[lbl, right] {$\ghc^B(p_2)$};
+    \draw[hext] (m) -- (-0.55, 1.45); \draw[hext] (m) -- (0.55, 1.45);
+    \node[lbl, anchor=west] at (0.62, 1.45) {spectators, $p_0$};
+    \node[lbl, anchor=east] at (-0.15, 0.95) {$\partial^Ju_I$};
+    \node[lbl] at (0, -2.05) {one matter loop};
+  \end{scope}
+\end{tikzpicture}
+\caption{Out-degree in the twisted theory~\eqref{eq:dfm-Shol-general}. PineGreen arrowed lines are holomorphic propagators or cut heat kernels, oriented from the $(\ghb, \beta)$ end to the $(\ghc, \gamma)$ end; plain PineGreen lines are external letters; green dots are gauge and matter vertices, of out-degree one. (a) A potential vertex (crimson square) has out-degree zero, so every connected graph that contains it is a tree (Proposition~\ref{supp:dfm-nonren}). (b) The generator $\mathcal{M}(u)$ of~\eqref{eq:dfm-Mu} (navy dot, factor $\partial^Ju_I$ on the leg $\gamma_J$ that enters the loop) has out-degree one; its one-loop graphs are matter loops, here the triangle with external ghosts $\ghc^A(p_1), \ghc^B(p_2)$, loop momentum $q$ and spectators of total momentum $p_0 = -p_1 - p_2$ (Remark~\ref{supp:dfm-anomaly}).}
+\label{supp:fig-dfm-outdegree}
+\end{figure}
+
+The proposition below turns the out-degree count into statements about counterterms, loops and obstructions of the holomorphic theory with an arbitrary potential.
+
+\begin{proposition}[Twisted non-renormalization of potentials]\label{supp:dfm-nonren}
+Let $\fg$ be compact, the matter representation linear, and $\Wb$ as in~\eqref{eq:dfm-Shol-general}. In the gauge $\dbar^*$:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item every connected graph that contains a vertex of a potential $\int\Omega\wedge[P(\gamma, -\frac{1}{2}\partial_+\ghc)]_{(0,2)}$, in particular a vertex of $\Wb$, is a tree;
+  \item the effective interaction of $S_{\mathrm{hol}}[\Wb]$ needs no counterterms. Its one-loop part consists of graphs of gauge and matter vertices alone and is independent of $\Wb$, and its parts of two and more loops vanish. It is a quantization to all orders when $\kappa^{\cR}_{(ABC)} = 0$, and this condition is also necessary when every monomial of $\Wb$ has degree at least two in $\gamma$;
+  \item for every gauge-invariant potential $P$,
+  \[
+  \hat{s}^{\mathrm{hol}}\int_{\C^2}\Omega\wedge[P]_{(0,2)} = \shol\int_{\C^2}\Omega\wedge[P]_{(0,2)} = 0 :
+  \]
+  potential deformations are unobstructed, and $d_r = 0$ on their classes for every $r \ge 1$;
+  \item an integrated operator $M$ of out-degree one obeys $\hat{s}^{\mathrm{hol}}M = \shol M + \hbar\,s_1^{\mathrm{hol}}M$ exactly.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) In a connected graph with $E$ lines and $V$ vertices every line leaves exactly one vertex, so $E$ is the sum of the out-degrees. All out-degrees are at most one and one of them vanishes, hence
+\[
+E \le V - 1,\qquad b_1 = E - V + 1 \le 0 .
+\]
+
+(2) A graph with a loop has $E = V$ by~\eqref{eq:out-degree-bound}, so by~(1) it contains no potential vertex, and it has one loop. Its vertices are those of the renormalizable case, and Input~\ref{inp:williams} gives convergence without counterterms; trees converge. The obstruction is the one-loop wheel class of Theorem~\ref{thm:transfer}(2), independent of $\Wb$, and the higher obstructions vanish as the graphs with two loops do.
+
+For the necessity, suppose that the wheel class equals $\shol Y$. The differential of the theory without potential preserves the numbers of antichiral fields and of their conjugates, while the bracket with a potential whose monomials have degree at least two in $\gamma$ leaves at least one antichiral field. The part of $\shol Y$ free of matter fields is therefore the variation of the matter-free part of $Y$ in the theory without potential, and~\cite[\S4.2]{Williams} excludes such a primitive for a nonzero anomaly coefficient, as in Theorem~\ref{thm:transfer}(2).
+
+(3) The superfield integral is $\dbar$-closed (Step~1(a) of the proof in Section~\ref{supp:enum-proof}); the brackets with the gauge and matter vertices add up to the gauge variation of $P$, which vanishes; and the bracket with $\Wb$ vanishes, because neither $P$ nor $\Wb$ contains $\beta$ or $\ghb$. The deformed interaction $S_{\mathrm{hol}}[\Wb + JP]$ over $\C[J]/(J^2)$ is counterterm-free and obeys the quantum master equation by~(2), so its part linear in $J$, the renormalized insertion of $\int\Omega\wedge[P]_{(0,2)}$, is annihilated by $\hat{s}^{\mathrm{hol}}_L$. The Ward identity gives
+\[
+\hat{s}^{\mathrm{hol}}\int_{\C^2}\Omega\wedge[P]_{(0,2)} = 0,
+\]
+and the tower with $\delta S_0 = \int\Omega\wedge[P]_{(0,2)}$ and $\delta S_k = 0$ for $k \ge 1$ survives every page.
+
+(4) With one vertex of out-degree one besides those of the interaction, $E \le V$ and $b_1 \le 1$, so every graph of $\hat{s}^{\mathrm{hol}}M$ has at most one loop.
+\end{proof}
+
+\subsection{Supersymmetric deformations are unobstructed}\label{supp:dfm-unobstructed}
+
+For the supersymmetric deformations of a semisimple theory, Theorems~\ref{thm:dfm-classical}(3) and~\ref{thm:dfm-twist}(3) combine into an unobstructedness statement.
+
+\begin{corollary}[Supersymmetric deformations are unobstructed]\label{supp:dfm-cor-unobstructed}
+Let $\fg$ be semisimple and $S_{\mathrm{int}}$ as in Theorem~\ref{thm:dfm-twist}. Every Lorentz-invariant $\mathcal{N}=1$ supersymmetric first-order deformation~\eqref{eq:dfm-brandt}, restricted to $\xi^-$ and evaluated at $\xi = 1$, extends to a first-order deformation of $S_{\mathrm{int}}$ at every order in $\hbar$. Its twisted class is the class of $-\int_{\C^2}\Omega\wedge[\bar{A}_2(\gamma, -\frac{1}{2}\partial_+\ghc)]_{(0,2)}$; for the $D$-terms and the chiral $F$-terms it vanishes.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:dfm-classical}(3) the deformation is a sum of $\xi$-torsion terms, an antichiral $F$-term and a field redefinition $s\Psi$, which extends as $\hat{s}\Psi$. Theorem~\ref{thm:dfm-twist}(3) extends the first two, and Theorem~\ref{thm:dfm-classical}(1)--(2) gives the classes.
+\end{proof}
+
+\subsection{Derivative-free potentials and the Jacobian ring}\label{supp:dfm-jacobian}
+
+The twisted deformations are potentials modulo relations. The relations that come from the holomorphic field redefinitions $\gamma_I \mapsto \gamma_I + \epsilon\,u_I(\gamma)$ form the Jacobian ideal of $\Wb$, and an Euler--Lagrange test shows that there are no others for derivative-free potentials of a quasi-homogeneous $\Wb$. We write $\mathcal{J} \subset \C[[\gamma]]$ for the ideal generated by the derivatives $\partial^I\Wb(\gamma, 0)$ of the ghost-independent part of $\Wb$, and $\mathcal{J}^G$ for its gauge-invariant elements, which after averaging over the compact group are the sums $u_I\partial^I\Wb(\gamma, 0)$ with gauge-equivariant $u$; the redefinitions are generated by $\mathcal{M}(u)$ of~\eqref{eq:dfm-Mu}.
+
+\begin{proposition}[Derivative-free potentials and the Jacobian ring]\label{supp:dfm-prop-jacobian}
+Let $\Wb$ be as in~\eqref{eq:dfm-Shol-general} and $P(\gamma)$ a gauge-invariant formal power series in the undifferentiated $\gamma$, independent of the ghost.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item If $\int\Omega\wedge[P(\gamma)]_{(0,2)}$ is $\shol$-exact, there are formal power series $a_J(\gamma)$ such that every first derivative of $P - a_J\partial^J\Wb(\gamma, 0)$ lies in $\mathcal{J}$.
+  \item If $\Wb(\gamma, 0)$ is quasi-homogeneous with positive weights, the condition of~(1) is $P \in \mathcal{J}^G + \C$.
+  \item If $\Wb$ is independent of the ghost, every $P = u_I\partial^I\Wb \in \mathcal{J}^G$ is exact: $\int\Omega\wedge[P]_{(0,2)} = \shol(-\mathcal{M}(u))$.
+\end{enumerate}
+Hence, for a quasi-homogeneous $\Wb$ independent of the ghost, the classes of ghost-independent derivative-free potentials form the space
+\[
+\Big\{\Big[\int_{\C^2}\Omega\wedge\big[P(\gamma)\big]_{(0,2)}\Big]\Big\} \cong \big(\C[[\gamma]]/\mathcal{J}\big)^G\big/\C .
+\]
+\end{proposition}
+
+\begin{proof}
+(1) \emph{Step 1: restriction to $\ghc = \ghb = \beta = 0$.} Let $\int\Omega\wedge[P]_{(0,2)} = \shol Y$ as local functionals, and set $\ghc, \ghb$ and $\beta$ to zero on both sides. Every bracket with a gauge or matter vertex of~\eqref{eq:dfm-Shol-general} carries a factor $\ghc, \ghb$ or $\beta$ and drops out. The part of $\Wb$ that depends on $\partial_+\ghc$ is at least quadratic in it, because $\SU(2)_-$ invariance pairs the dotted indices, so its brackets keep a factor $\partial_+\ghc$ and drop out as well. The bracket with the ghost-independent part of the potential gives
+\[
+\Big\{-\int_{\C^2}\Omega\wedge\big[\Wb(\gamma, 0)\big]_{(0,2)},\, Y\Big\}\Big|_{\ghc = \ghb = \beta = 0} = \int_{\C^2}\Omega\wedge\big[\partial^I\Wb(\gamma, 0)\,V_I\big]_{(0,2)},
+\]
+where $V_I$ is the coefficient of $\beta^I$ in $Y$ at $\ghc = \ghb = \beta = 0$, with the sign fixed by the bracket, a local functional of $\gamma$. The free part gives the Dolbeault vector field $\int(\dbar\gamma_I)\,\delta Y/\delta\gamma_I$ applied to the $\beta$-free part of $Y$.
+
+\emph{Step 2: Euler--Lagrange derivative at constant fields.} Total derivatives have vanishing Euler--Lagrange derivatives~\cite[Theorem~4.1]{BBH}. Take the Euler--Lagrange derivative of both sides with respect to the top component $\gamma^{(2)}_I$ and evaluate on constant $\gamma^{(0)}$ with $\gamma^{(1)} = \gamma^{(2)} = 0$. The left side gives $\partial^IP(\gamma^{(0)})$. Every term of the Dolbeault part contains $\dbar\gamma$ or one of its derivatives and vanishes on constant configurations. In the $\Wb$-term, the derivative falls either on the $(0,2)$-component of $\partial^J\Wb(\gamma, 0)$, which is $\partial^I\partial^J\Wb(\gamma^{(0)}, 0)\,\gamma^{(2)}_I + \cdots$, or on $V_J$; terms in which total derivatives act on $\partial^J\Wb$ vanish at constant fields. Hence, with formal power series $a_J$ and $b_J{}^I$ in $\gamma^{(0)}$,
+\[
+\partial^IP = \partial^I\partial^J\Wb\,a_J + \partial^J\Wb\,b_J{}^I = \partial^I\big(a_J\partial^J\Wb\big) + \partial^J\Wb\,\big(b_J{}^I - \partial^Ia_J\big),
+\]
+all at $\ghc = 0$. Thus every first derivative of $P - a_J\partial^J\Wb(\gamma, 0)$ lies in $\mathcal{J}$.
+
+(2) Let $\Wb(\gamma, 0)$ have weights $q_I > 0$ with $\sum_{\substack{I\\\mathrm{chiral\ fields}}}q_I\gamma_I\partial^I\Wb = \Wb$. The ideal $\mathcal{J}$ is weighted homogeneous. A weighted-homogeneous $Q$ of weight $d > 0$ whose first derivatives lie in $\mathcal{J}$ obeys
+\[
+d\,Q = \sum_{\substack{I\\\mathrm{chiral\ fields}}}q_I\gamma_I\partial^IQ \in \mathcal{J},
+\]
+so every such $Q$ lies in $\mathcal{J} + \C$. Averaging over the compact group $G$, which preserves $\Wb$ and $P$, makes $a_J$ equivariant, so $P \in \mathcal{J}^G + \C$; the constant contributes the zero functional.
+
+(3) For $P = u_I\partial^I\Wb$ with $u$ equivariant, the bracket of $\mathcal{M}(u)$ with $-\int\Omega\wedge[\Wb]_{(0,2)}$ pairs $\beta^I$ with $\gamma_I$ and gives $-\int\Omega\wedge[u_I\partial^I\Wb]_{(0,2)}$, as in Step~3 of the proof in Section~\ref{supp:enum-proof}. The brackets with the gauge and matter vertices add up to the gauge variation of the equivariant vector field $u$, which vanishes, and the superfield integral is $\dbar$-closed. Hence $\shol\mathcal{M}(u) = -\int\Omega\wedge[P]_{(0,2)}$.
+\end{proof}
+
+Proposition~\ref{supp:dfm-prop-jacobian} identifies the twisted deformations of a Wess--Zumino model with the Jacobian ring of $\Wb$ modulo constants, the familiar deformation space of a Landau--Ginzburg superpotential. In the marginal sector, the potentials of $R$-charge two modulo the Jacobian ideal are $\Wmarg/(\ff\cdot\Wb)$, which recovers Theorem~\ref{thm:def}(1). The next benchmark evaluates the ring for several superpotentials.
+
+\begin{example}[Benchmark: twisted Wess--Zumino deformations]\label{supp:dfm-ex-jacobian}
+Take no gauge group, one chiral field and $\Wb = \frac{1}{k}\gamma^k$ with $k \ge 3$. The twisted theory is the $\beta\gamma$ system with this potential, quasi-homogeneous with weight $\frac{1}{k}$. By Proposition~\ref{supp:dfm-prop-jacobian}, the deformations $\int\dd^2\bar{\theta}\,\bar{\Phi}^j$ have the twisted classes $\gamma^j$ modulo $(\gamma^{k-1})$ and constants:
+\[
+\big(\C[[\gamma]]/(\gamma^{k-1})\big)\big/\C = \mathrm{span}\big\{\gamma, \gamma^2, \dots, \gamma^{k-2}\big\},
+\]
+while $\bar{\Phi}^{k-1}$ and $\bar{\Phi}^k$ are redefinitions, since $\gamma^{k-1} = \partial\Wb$ and $\gamma^k = \gamma\,\partial\Wb$ lie in $\mathcal{J}$. By Proposition~\ref{supp:dfm-nonren}(3) these deformations receive no loop corrections. With an $R$-symmetry of charge $r = \frac{2}{k}$, the deformations $\gamma^j$ with $j \le k - 2$ have $R$-charge $\frac{2j}{k} \neq 2$ and nonzero twisted degree, which is why the general twisted complex is graded by parity alone. Table~\ref{supp:tab-dfm-jacobian} lists the Milnor numbers $\mu = \dim\C[[\gamma]]/\mathcal{J}$ of this and of several two-field superpotentials (\ghkey{jacobian-ring}{repository computation}).
+\end{example}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$\Wb(\gamma)$ & $\mu$ & $\dim\C[[\gamma]]/(\Wb, \mathcal{J})$ & undecided directions & derivative-free classes \\
+\midrule
+$\gamma^3$ & $2$ & $2$ & $0$ & $1$: $\gamma$ \\
+$\gamma^4$ & $3$ & $3$ & $0$ & $2$: $\gamma, \gamma^2$ \\
+$\gamma^6$ & $5$ & $5$ & $0$ & $4$ \\
+$\gamma_1^3 + \gamma_2^3$ ($D_4$) & $4$ & $4$ & $0$ & $3$ \\
+$\gamma_1^2\gamma_2 + \gamma_2^4$ ($D_5$) & $5$ & $5$ & $0$ & $4$ \\
+$\gamma_1^3 + \gamma_2^4$ ($E_6$) & $6$ & $6$ & $0$ & $5$ \\
+$\gamma_1^5 + \gamma_2^5 + \gamma_1^2\gamma_2^2$ & $11$ & $10$ & $1$ & $9$ or $10$ \\
+\bottomrule
+\end{tabular}
+\caption{Jacobian data of twisted Wess--Zumino potentials without gauge group, Example~\ref{supp:dfm-ex-jacobian}, in the local ring $\C[[\gamma]]$, from linear algebra modulo $\mathfrak{m}^{14}$ and $\mathfrak{m}^{16}$ with identical results. The third column is the Tjurina number; the fourth counts the potentials whose first derivatives lie in $\mathcal{J}$, modulo $\mathcal{J} + \C$, which Proposition~\ref{supp:dfm-prop-jacobian}(1) leaves undecided. For quasi-homogeneous $\Wb$ it vanishes, the Tjurina number equals $\mu$, and there are $\mu - 1$ derivative-free classes. The last potential is not quasi-homogeneous; there the undecided direction is that of $\Wb$ itself.}
+\label{supp:tab-dfm-jacobian}
+\end{table}
+
+The part of a potential that depends on $\partial_+\ghc$ is where the antichiral gauge kinetic function enters. A constant $\bar{\tau}$ gives a holomorphic total derivative, while a field-dependent one survives. The same Euler--Lagrange test settles the Abelian case with neutral matter.
+
+\begin{proposition}[Field-dependent antichiral gauge kinetic function]\label{supp:dfm-prop-taubar}
+Let $\fg = \mathfrak{u}(1)$ with chiral multiplets of charge zero, $\Wb = \Wb(\gamma)$, and consider the deformation $\int\dd^4x\int\dd^2\bar{\theta}\,\bar{\tau}(\bar{\Phi})\bar{\mathcal{W}}_{\dot{a}}\bar{\mathcal{W}}^{\dot{a}}$. Its twisted image is
+\begin{equation}\label{supp:eq-dfm-taubar}
+-\frac{1}{4}\int_{\C^2}\Omega\wedge\big[\bar{\tau}(\gamma)\,\partial_{+\dot{a}}\ghc\,\partial_+{}^{\dot{a}}\ghc\big]_{(0,2)} = \frac{1}{4}\int_{\C^2}\Omega\wedge\big[\partial^I\bar{\tau}(\gamma)\,(\partial_{+\dot{a}}\gamma_I)\,\ghc\,\partial_+{}^{\dot{a}}\ghc\big]_{(0,2)},
+\end{equation}
+and it is $\shol$-exact precisely when there are formal power series $a_J$ such that every first derivative of $\bar{\tau} - a_J\partial^J\Wb$ lies in $\mathcal{J}$; for quasi-homogeneous $\Wb$, precisely when $\bar{\tau} \in \mathcal{J} + \C$. For $\Wb = 0$ the class vanishes precisely for constant $\bar{\tau}$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: integration by parts.} With $\varepsilon^{\dot{a}\dot{b}}\partial_{+\dot{a}}\partial_{+\dot{b}} = 0$,
+\[
+\bar{\tau}\,\partial_{+\dot{a}}\ghc\,\partial_+{}^{\dot{a}}\ghc = \partial_{+\dot{a}}\big(\bar{\tau}\,\ghc\,\partial_+{}^{\dot{a}}\ghc\big) - (\partial_{+\dot{a}}\bar{\tau})\,\ghc\,\partial_+{}^{\dot{a}}\ghc,
+\]
+which gives~\eqref{supp:eq-dfm-taubar} with~\eqref{eq:dfm-dictionary} and shows that a constant $\bar{\tau}$ gives a total derivative.
+
+\emph{Step 2: sufficiency.} The Abelian ghost and the neutral fields are free, so $\shol = \dbar + s_{\Wb}$. For $\bar{\tau} = a_J\partial^J\Wb$, the bracket with $\Wb$ of the superfield integral $-\frac{1}{4}\int\Omega\wedge[a_J(\gamma)\beta^J\,\partial_{+\dot{a}}\ghc\,\partial_+{}^{\dot{a}}\ghc]_{(0,2)}$ is the left side of~\eqref{supp:eq-dfm-taubar} up to sign. If instead every first derivative of $\bar{\tau}$ lies in $\mathcal{J}$, $\partial^I\bar{\tau} = h^I{}_J\,\partial^J\Wb$, the same bracket applied to $\frac{1}{4}\int\Omega\wedge[h^I{}_J(\gamma)\beta^J\,(\partial_{+\dot{a}}\gamma_I)\,\ghc\,\partial_+{}^{\dot{a}}\ghc]_{(0,2)}$ gives the right side of~\eqref{supp:eq-dfm-taubar} up to sign. The image is linear in $\bar{\tau}$, so it is exact when $\bar{\tau}$ is a sum of the two kinds of terms.
+
+\emph{Step 3: necessity.} Apply the Euler--Lagrange test of Proposition~\ref{supp:dfm-prop-jacobian} on configurations with $\ghb = \beta = 0$, constant $\gamma^{(0)}$, and a holomorphic ghost with odd constants $\eta_{\dot{a}}$, evaluated at $z = 0$:
+\[
+\ghc^{(0)} = \eta_{\dot{+}}z^{+\dot{+}} + \eta_{\dot{-}}z^{+\dot{-}},\qquad \ghc^{(0)}\big|_{z=0} = 0,\qquad \partial_{+\dot{a}}\ghc^{(0)} = \eta_{\dot{a}} .
+\]
+The Dolbeault terms vanish there because all fields are holomorphic. The left side of~\eqref{supp:eq-dfm-taubar} gives $-\frac{1}{4}\partial^I\bar{\tau}(\gamma^{(0)})$ times $\eta_{\dot{a}}\eta^{\dot{a}}$, a nonzero multiple of $\eta_{\dot{+}}\eta_{\dot{-}}$, while the right side lies in $\partial^I\partial^J\Wb\cdot(\ldots) + \partial^J\Wb\cdot(\ldots)$, with coefficients in the Grassmann algebra of $\eta_{\dot{+}}$ and $\eta_{\dot{-}}$. Comparing the coefficients of $\eta_{\dot{+}}\eta_{\dot{-}}$ and arguing as in Proposition~\ref{supp:dfm-prop-jacobian}(1)--(2) gives the condition.
+\end{proof}
+
+The proposition answers which part of a gauge kinetic function reaches the twist. The chiral $\tau(\Phi)$ never does, the constant part of $\bar{\tau}$ never does, and the field dependence of $\bar{\tau}(\bar{\Phi})$ does, modulo the chiral-ring relations $\partial^I\Wb = 0$. In the language of chiral rings~\cite{CDSW,BGKWWY}, the twisted theory sees the coupling of the antichiral glueball $\tr\bar{\mathcal{W}}_{\dot{a}}\bar{\mathcal{W}}^{\dot{a}}$ to $\bar{\tau}(\bar{\Phi})$ evaluated in the Jacobian ring, as the next benchmark shows.
+
+\begin{example}[Benchmark: a field-dependent antichiral gauge kinetic function]\label{supp:dfm-ex-taubar}
+For $\fg = \mathfrak{u}(1)$, one neutral chiral multiplet $\Phi_0$ and $\Wb = 0$, the coupling $\int\dd^2\bar{\theta}\,\bar{\Phi}_0\bar{\mathcal{W}}_{\dot{a}}\bar{\mathcal{W}}^{\dot{a}}$ has the nonzero twisted class $\frac{1}{4}\int\Omega\wedge[(\partial_{+\dot{a}}\gamma_0)\,\ghc\,\partial_+{}^{\dot{a}}\ghc]_{(0,2)}$ by Proposition~\ref{supp:dfm-prop-taubar}, while the constant coupling $\int\dd^2\bar{\theta}\,\bar{\mathcal{W}}_{\dot{a}}\bar{\mathcal{W}}^{\dot{a}}$ has zero class. Adding $\Wb = \frac{1}{3}\bar{\Phi}_0^3$ makes $\bar{\tau} = \bar{\Phi}_0^2$ trivial, since $\gamma_0^2 = \partial\Wb$, and leaves $\bar{\tau} = \bar{\Phi}_0$ nontrivial.
+\end{example}
+
+\subsection{Proof of Proposition~\ref{prop:dfm-redef}}\label{supp:dfm-redef}
+
+\begin{proof}[Proof of Proposition~\ref{prop:dfm-redef}]
+(1) The bracket of $\mathcal{M}(u)$ with $-\int\Omega\wedge[\Wb]_{(0,2)}$ pairs $\beta^I$ with $\gamma_I$, as in Proposition~\ref{supp:dfm-prop-jacobian}(3). That computation is valid for every $\Wb$ of~\eqref{eq:dfm-Shol-general}. The brackets with the gauge and matter vertices add up to the gauge variation of the equivariant $u$, which vanishes. $\mathcal{M}(u)$ has out-degree one, so Proposition~\ref{supp:dfm-nonren}(4) applies. A graph with one loop has out-degree one at every vertex, so it contains no potential vertex. The out-line $\beta^I$ of $\mathcal{M}(u)$ ends on the leg $\gamma$ of a matter vertex, whose out-line is again a $\beta$. A loop through $\mathcal{M}(u)$ therefore runs along matter lines and returns through a leg $\gamma_J$ of $u$. The vertex $\mathcal{M}(u)$ cannot hang on a loop as a tree, because the free legs of the loop vertices are ghost legs, which receive lines from $\ghb$ ends alone.
+
+(2) The tree brackets of $\mathcal{M}(m)$ with the potential vertices $-\hbar^n\int\Omega\wedge[\Wb_n]$ give the right side of~\eqref{eq:dfm-flavour-exact}, as in~(1), and the remaining one-loop term $\ell$ is independent of $\Wb(\hbar)$. For linear $u = m\gamma$ the vertex $\mathcal{M}(m)$ has no spectators, so every external leg of $\ell$ is a ghost leg of a matter vertex or of a gauge tree attached to it. The functional $\mathcal{M}(m)$ is admissible of degree $-1$, and the counterterm-free holomorphic quantization at a marginal coupling preserves the weights (Lemma~\ref{lem:rg-scale-shift}(3)) and the $\SU(2)_-$ symmetry; so $\ell$ is an admissible functional of degree $0$ built from ghosts alone. By the case $p_\ghb = p_\beta = 0$, $d_+ = 2$ in the proof of Lemma~\ref{supp:lem-enum} (Section~\ref{supp:enum-lemma}), such a functional is a multiple of
+\[
+\int_{\C^2}\Omega\wedge\big[\kappa''_{AB}\varepsilon^{\dot{a}\dot{b}}\partial_{+\dot{a}}\ghc^A\,\partial_{+\dot{b}}\ghc^B\big]_{(0,2)},
+\]
+which vanishes after one integration by parts. Hence $\ell = 0$. Since $\hat{s}^{\mathrm{hol}}(\epsilon\,\mathcal{M}(m))$ is the potential deformation by $\epsilon\,m\cdot\Wb(\hbar)$, that deformation is exact.
+\end{proof}
+
+Item~(2) is the statement behind the flavour rotations in the proof of Theorem~\ref{thm:def}(2): the rotation $\gamma \mapsto \ee^{\hbar m}\gamma$ maps the holomorphic quantization at $\Wb(\hbar)$ to a homotopic one at $\ee^{\hbar m}\cdot\Wb(\hbar)$. For nonlinear $u$ the matter loop survives, and the following remark records its form.
+
+\begin{remark}[The one-loop anomaly of nonlinear redefinitions]\label{supp:dfm-anomaly}
+At one loop with two external ghosts, the matter loop of Proposition~\ref{prop:dfm-redef}(1) is the triangle of Figure~\ref{supp:fig-dfm-outdegree}(b). It enters $\mathcal{M}(u)$ through one leg $\gamma_J$ of $u$ and leaves through $\beta^I$, and the other legs of $u$ are spectators, as in the derivation of the generalized Konishi anomaly in~\cite[\S3.1, eqs.~(3.13)--(3.14)]{CDSW}. Momentum conservation fixes the form of its local part: it is a polynomial of degree two in the holomorphic momenta $p_1, p_2$ of the ghosts and $p_0 = -p_1 - p_2$ of the spectators, contracted with $\varepsilon^{\dot{a}\dot{b}}$, and every such polynomial is a multiple of $\varepsilon^{\dot{a}\dot{b}}p_{1\dot{a}}p_{2\dot{b}}$. Hence, up to $\shol$-exact terms and to terms of higher order in $\ghc$ that complete gauge covariance,
+\begin{equation}\label{supp:eq-dfm-gen-konishi}
+s_1^{\mathrm{hol}}\mathcal{M}(u) = -\frac{g^2}{64\pi^2}\int_{\C^2}\Omega\wedge\Big[\partial^Ju_I(\gamma)\,(t_At_B)^I{}_J\,\partial_{+\dot{a}}\ghc^A\,\partial_+{}^{\dot{a}}\ghc^B\Big]_{(0,2)} + \cdots .
+\end{equation}
+The coefficient is the local Konishi bracket of Proposition~\ref{prop:konishi-norm}, $s_1[\gamma^{(0)}_I\beta^{(0)I}] = \frac{g^2}{64\pi^2}\tr_\cR(\partial_{+\dot{a}}\ghc\,\partial_+{}^{\dot{a}}\ghc)$, transported to the integrated operator. That transport, the identification of the integrated triangle with the $(0,2)$-form descendant of the local bracket through the odd translations of the Dolbeault superfields, is the step we give as a proof sketch; for linear $u$ the right side is a total derivative, in agreement with Proposition~\ref{prop:dfm-redef}(2). Granting it, the counterterm-free holomorphic quantizations at $\Wb$ and at
+\[
+\Wb + \epsilon\Big(u_I\partial^I\Wb + \hbar\,\frac{g^2}{64\pi^2}\,\partial^Ju_I\,(t_At_B)^I{}_J\,\partial_{+\dot{a}}\ghc^A\partial_+{}^{\dot{a}}\ghc^B\Big) + \mathcal{O}(\epsilon^2)
+\]
+are homotopic. The anomalous term is a field-dependent antichiral gauge kinetic function, the twisted form of the statement that a holomorphic gauge kinetic function changes under holomorphic reparametrizations of the matter fields through the one-loop anomaly of their Jacobian~\cite{CDSW}.
+\end{remark}
+
+The flavour rotation by the identity gives a benchmark, the twisted form of the Konishi anomaly.
+
+\begin{example}[Benchmark: the Konishi rescaling in the twist]\label{supp:dfm-konishi}
+The rescaling $\gamma \mapsto \ee^{\epsilon}\gamma$ of all antichiral letters is generated by $\mathcal{M}(\mathbf{1})$. For a cubic $\Wb$, Proposition~\ref{prop:dfm-redef}(2) gives
+\[
+\hat{s}^{\mathrm{hol}}\mathcal{M}(\mathbf{1}) = -\int_{\C^2}\Omega\wedge\big[\gamma_I\partial^I\Wb(\gamma)\big]_{(0,2)} = -3\int_{\C^2}\Omega\wedge\big[\Wb(\gamma)\big]_{(0,2)},
+\]
+so the overall scale of a cubic $\Wb$ is a field redefinition of the twisted theory at every loop order, in agreement with the quotient by $\ff\cdot\Wb \ni \Wb$ in~\eqref{eq:def-cohom}. The local operator $\bar{\phi}_I\hat{\psi}_+{}^I$ has the nonzero one-loop Konishi correction of Proposition~\ref{prop:konishi-norm}, which the twist maps to a multiple of $\tr_\cR(\partial_{+\dot{a}}\ghc\,\partial_+{}^{\dot{a}}\ghc)$; integrated over $\C^2$ this density is a holomorphic total derivative, which is why the integrated operator $\mathcal{M}(\mathbf{1})$ carries no anomaly. On the physical side the integrated Konishi relation connects the classes of $\int\dd^4\theta\,\bar{\Phi}\ee^{+2gV}\Phi$, $\int\dd^2\bar{\theta}\,\bar{\Phi}_I\partial^I\Wb$ and $\int\dd^2\bar{\theta}\,\tr\bar{\mathcal{W}}_{\dot{a}}\bar{\mathcal{W}}^{\dot{a}}$, all of which are $\xi$-torsion by Table~\ref{supp:dfm-dictionary}.
+\end{example}
+
+\subsection{Couplings that move by a homotopy}\label{supp:dfm-path-sec}
+
+The couplings of the $\xi$-torsion kind can also be changed by finite amounts. Since they are field redefinitions at $\xi = 1$, a finite change moves the quantization by a homotopy, and every page of the loop supercharge stays the same.
+
+\begin{proposition}[$Q_-$-exact couplings move by a homotopy]\label{supp:dfm-path}
+Let $S_{\mathrm{int}}$ be a quantization of $S(\xi_0)$ as in Theorem~\ref{thm:obs}, and let $X = \int\dd^4x\,(\int\dd^4\theta\,K + \int\dd^2\theta\,F)$ with $K$ and $F$ as in Theorem~\ref{thm:dfm-classical}(1) and without quadratic part. Write $S_t = S(\xi_0) + tX$ for $t \in [0,1]$.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item The family is a canonical transformation of $S(\xi_0)$, exactly:
+  \[
+  S_t = \exp\big(t\{\Psi_{K,F}, -\}\big)S(\xi_0) .
+  \]
+  \item $S_{\mathrm{int}}$ extends to a family $S_{\mathrm{int}}(t)$ of quantizations of $S_t$ over $\Omega^*([0,1])$ with $S_{\mathrm{int}}(0) = S_{\mathrm{int}}$.
+  \item There is a filtered isomorphism $T$ of local operator complexes with $\hat{s}(1)\,T = T\,\hat{s}(0)$, whose leading term is the classical canonical transformation of~(1); it induces isomorphisms of all pages $(\BPS_r, d_r)$.
+\end{enumerate}
+Hence the pages of the loop supercharge of the theory with action $S_1$ are those of $S_{\mathrm{int}}$, and by Theorem~\ref{thm:obs} those of the counterterm-free holomorphic theory at the matched coupling of $S_{\mathrm{int}}$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: the classical path.} The transformations in~\eqref{eq:dfm-Sxi} are independent of the Lagrangian, so $\{S_t, \Psi_{K,F}\} = s\Psi_{K,F} = -X$ for every $t$ by~\eqref{eq:dfm-torsion} at $\xi = 1$, and $\{\Psi_{K,F}, X\} = 0$ because both depend on fields alone. By the graded antisymmetry of the antibracket for the odd functional $\Psi_{K,F}$,
+\[
+\partial_tS_t = X = -\{S_t, \Psi_{K,F}\} = \{\Psi_{K,F}, S_t\},\qquad \{\Psi_{K,F}, \{\Psi_{K,F}, S_0\}\} = \{\Psi_{K,F}, X\} = 0,
+\]
+so the exponential series stops after its linear term.
+
+\emph{Step 2: lifting.} By Step~1 the family $S_t + \dd t\,\Psi_{K,F}$ obeys the classical master equation over $\Omega^*([0,1])$, and its quadratic part is constant, because $X$ and $\Psi_{K,F}$ have none. The obstruction theory of~\cite[Input~\IIref{inp:costello}(3)]{PaperII} over $\Omega^*([0,1])$ has the cohomology of the theory at $t = 0$, since $\Omega^*([0,1])$ is contractible, so restriction to $t = 0$ is a weak equivalence of spaces of quantizations~\cite[Ch.~5]{Costello}, as in Theorem~\ref{thm:path}. Hence $S_{\mathrm{int}}$ extends.
+
+\emph{Step 3: operators.} The proof of Lemma~\ref{lem:homotopy-operators} uses the family master equation alone, so it applies to $S_{\mathrm{int}}(t)$. Its generator is the $\dd t$-component of the family, whose part of order $\hbar^0$ is $\Psi_{K,F}$, and it produces a filtered map $T$ with
+\[
+\hat{s}(1)\,T = T\,\hat{s}(0),
+\]
+whose leading term is the canonical transformation of Step~1, an isomorphism of complexes. Card~(a) of Section~\ref{subsec:obs-comp} gives the isomorphisms of pages.
+\end{proof}
+
+The simplest application is a K\"ahler term of higher dimension, the typical first correction of an effective theory.
+
+\begin{example}[Benchmark: a non-renormalizable K\"ahler deformation]\label{supp:dfm-kahler}
+Take a theory of Section~\ref{sec:all-loop} with a chiral multiplet $\Phi$ and add the quartic K\"ahler term $\frac{1}{4M^2}\big(\bar{\Phi}\ee^{+2gV}\Phi\big)^2$ of mass dimension six, with a heavy mass scale $M$. By Theorem~\ref{thm:dfm-classical}(1) it is $\xi$-torsion, and by Proposition~\ref{supp:dfm-path} the quantizations at $\frac{1}{M^2}$ and at $0$ correspond one to one, with quantum differentials conjugate by a filtered isomorphism. Every page $(\BPS_r, d_r)$, and hence the physical $Q_n$ on $Q_-$-cohomology at every loop order, is independent of $M$, although graphs renormalize the quartic $D$-term at every order; its counterterms are carried along the homotopy.
+\end{example}
+
+A finite antichiral deformation leaves the class of theories of Section~\ref{sec:all-loop}, and its twist needs an extension of the twist map, which the next remark sketches.
+
+\begin{remark}[Non-renormalizable base theories]\label{supp:dfm-general-base}
+A finite antichiral deformation, such as a superpotential $\Wb$ of degree four or a field-dependent $\bar{\tau}(\bar{\Phi})$, produces a base theory outside the class of Section~\ref{sec:all-loop}. Its twist rests on two steps, which we state as a proof sketch. (a) The dressing~\eqref{eq:sum-agreement} holds for an arbitrary local interaction of the free theory with a finite local reparametrization of the couplings in place of the identity, and the transport of Theorem~\ref{thm:path} and the pushforward of Proposition~\ref{prop:push} use the free propagators and the obstruction theory alone; so the twist map exists. (b) The classical contraction $(\iota_\infty, \pi_\infty, P_{\mathrm{ac},\infty})$ exists in the filtration by field number and couplings, and $\pi_\infty$ of the classical interaction is homotopic to $S_{\mathrm{hol}}[\Wb]$ of~\eqref{eq:dfm-Shol-general}, with $\Wb$ the antichiral part of the action, because two transfers of one classical BV theory differ by a canonical transformation~\cite{Crainic}.
+
+Granting (a) and (b), the arguments of Theorem~\ref{thm:dfm-twist}, Proposition~\ref{prop:delta-s} and Theorem~\ref{thm:rg-wbar} give three statements. A general theory admits a quantization to all orders when $\kappa^\cR_{(ABC)} = 0$, by Proposition~\ref{supp:dfm-nonren}(2). The first difference of two quantizations reaches the matched holomorphic theory through its class in Table~\ref{supp:dfm-dictionary}. A change $\mu \mapsto \lambda\mu$ of the subtraction scale acts on the matched potential by the classical rescaling of its couplings followed by a holomorphic redefinition, so that, with Remark~\ref{supp:dfm-anomaly} and a generalized anomalous dimension $u^{\mathrm{rg}}_I(\gamma)$ of the antichiral fields,
+\[
+\mu\partial_\mu\Wb = \beta^{\mathrm{cl}}_{\Wb} + u^{\mathrm{rg}}_I\,\partial^I\Wb + \hbar\,\frac{g^2}{64\pi^2}\,\partial^Ju^{\mathrm{rg}}_I\,(t_At_B)^I{}_J\,\partial_{+\dot{a}}\ghc^A\partial_+{}^{\dot{a}}\ghc^B .
+\]
+In the marginal sector $\beta^{\mathrm{cl}}_{\Wb} = 0$, $u^{\mathrm{rg}}$ is linear, and this reduces to $\beta_{\Wb} = \gamma_{\bar{\Phi}}\cdot\Wb$ of Theorem~\ref{thm:rg-wbar}(3). It is the twisted form of the non-renormalization theorems~\cite{GRS,SeibergNR} for effective theories.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:dfm-reductive}}\label{supp:dfm-reductive}
+
+The theorem extends Theorem~\ref{thm:def}(1) to $\fg = \fg_{\mathrm{ss}}\oplus\mathfrak{a}$; the Abelian generators act on $\cR$ by commuting charge matrices $t_a = t(e_a) \in \ff$, diagonal in a weight basis, and $\mathfrak{a}_0 \subset \mathfrak{a}$ is the kernel of the charge map $t : \mathfrak{a} \to \ff$, the factors under which all matter is neutral. The computations are written out in~\ghkey{deformations-reductive}{the repository note on reductive gauge algebras}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:dfm-reductive}]
+\emph{Step 1: the enumeration.} By Lemma~\ref{supp:lem-enum}, which allows reductive $\fg$, the contents of degrees $-1$ and $0$ are those of the semisimple case, and degree $-2$ consists of the functionals $\int\Omega\wedge[v^a\ghb_a]$ of~\eqref{supp:enum-deg-2} with $v$ in the centre $\fg^\fg = \mathfrak{a}$. On the Abelian block $C^A{}_{aC} = 0$, so by~\eqref{eq:sum-Ihol} the variation of this functional is a nonzero multiple of a flavour cochain,
+\[
+\shol\int_{\C^2}\Omega\wedge\big[v^a\ghb_a\big]_{(0,2)} \in \C^\times\cdot\mathcal{M}\big(t(v)\big).
+\]
+Closedness in degree $-2$ is $t(v) = 0$, so $H^{-2} \cong \mathfrak{a}_0$, and $\mathcal{M}(t(v))$ is exact in degree $-1$ for every $v \in \mathfrak{a}$.
+
+\emph{Step 2: degree $-1$.} By Step~1(b) of the proof in Section~\ref{supp:enum-proof}, a closed element is $\mathcal{G}(\mu) + \mathcal{M}(m)$, with $\End_\fg(\fg) = \End_\fg(\fg_{\mathrm{ss}}) \oplus \End(\mathfrak{a})$. The pure-gauge part of $s_{\mathrm{gauge}}\mathcal{G}(\mu)$ is $\mu$ applied to $[\fg,\fg] = \fg_{\mathrm{ss}}$. It vanishes precisely when $\mu$ vanishes on $\fg_{\mathrm{ss}}$. The matter part $\ii g\,\ghc^A t(\mu e_A)\gamma\beta$ then vanishes precisely when $t\circ\mu = 0$. Hence $\mu \in \Hom(\mathfrak{a}, \mathfrak{a}_0)$. Likewise $m \in \Stab_\ff(\Wb)$. The exact terms are $\mathcal{M}(t(\mathfrak{a}))$, which lie in $\Stab_\ff(\Wb)$ because $\Wb$ is gauge invariant.
+
+\emph{Step 3: Lie algebra cohomology.} Write $\End(\cR)^R$ as a sum of eigenspaces of the commuting operators $[t_a, -]$. A summand with a nonzero eigenvalue carries no cohomology, since a central element acts on it invertibly, and on the neutral summand the cohomology of $\fg$ is that of $\mathfrak{a}$ times that of $\fg_{\mathrm{ss}}$. With Whitehead's lemmas~\cite[\S7.8]{Weibel} for $\fg_{\mathrm{ss}}$ and the same splitting for the adjoint module $\fg_{\mathrm{ss}} \oplus \mathfrak{a}$, this gives
+\[
+H^2(\fg, \fg) \cong \Hom(\Lambda^2\mathfrak{a}, \mathfrak{a}),\qquad H^1\big(\fg, \End(\cR)^R\big) \cong \Hom(\mathfrak{a}, \ff),
+\]
+with representatives that vanish on $\fg_{\mathrm{ss}}$ and take values in $\mathfrak{a}$ and in $\ff$.
+
+\emph{Step 4: degree $0$.} As in Step~3 of the proof in Section~\ref{supp:enum-proof}, a closed element is cohomologous to a cubic superfield integral with tensors $(\lambda, \tau, P)$. After subtracting $\shol\mathcal{G}(\mu)$ with $\mu \in \End_\fg(\fg_{\mathrm{ss}})$, Step~3 leaves $\lambda \in \Hom(\Lambda^2\mathfrak{a}, \mathfrak{a})$ and $\tau \in \Hom(\mathfrak{a}, \ff)$. The components of contents $(\ghc, \ghc, \gamma, \beta)$ on $\mathfrak{a}\times\mathfrak{a}$ and $(\ghc, \gamma, \gamma, \gamma)$ of the closedness condition are
+\[
+t\circ\lambda = 0,\qquad \tau(e_a)\cdot\Wb = 0,
+\]
+the first because $\tau(\mathfrak{a}) \subset \ff$ commutes with $t$; hence $\lambda \in \Hom(\Lambda^2\mathfrak{a}, \mathfrak{a}_0)$. The functionals $\mathcal{G}(\mu)$ with $\mu \in \End(\mathfrak{a})$ have no pure-gauge variation, because $\mu$ vanishes on $[\fg, \fg]$, and they shift $\tau$ by $t\circ\mu$. The potentials and the remaining exact terms $\shol\mathcal{M}(m)$ are those of Section~\ref{supp:enum-proof}.
+\end{proof}
+
+In the physical theory with all supersymmetry ghosts, the variation of $\int\lambda$ produces $\xi\int D$ and not $\int D$, so $\zeta_a$ and $\chi_{ab}$ remain genuine couplings there; the twist forgets them. The charge summand of~\eqref{eq:dfm-reductive} is the twisted image of the couplings of the Abelian gauge fields to the conserved flavour currents of $\ff$ in Brandt's classification~\cite[\S7]{Brandt}; Remark~\ref{rem:dfm-charges} computes its one-loop obstruction, and~\ghkey{abelian}{the repository note on Abelian factors} with~\ghkey{fi-check}{its Fayet--Iliopoulos computation} contains the details.
+
+\subsection{Further calculations}\label{supp:dfm-open}
+
+The statements of Section~\ref{sec:deformations} leave the following calculations, each of which settles a precise question.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item \emph{Potentials span the twisted deformations.} For semisimple $\fg$ and linear matter, show that the $\SU(2)_-$-invariant part of $H^0(\Oloc(\Ehol), \shol)$ is spanned by potentials in $\gamma$, $\partial_+\ghc$ and their holomorphic derivatives; Theorem~\ref{thm:def}(1) proves it in the marginal sector. With it, every quantization of a general theory is matched to a counterterm-free holomorphic theory at a potential $\Wb(\hbar)(\gamma, -\frac{1}{2}\partial_+\ghc)$, unique modulo the redefinitions of Proposition~\ref{prop:dfm-redef} and Remark~\ref{supp:dfm-anomaly}.
+  \item \emph{The twist of a non-renormalizable base theory.} Complete steps~(a) and~(b) of Remark~\ref{supp:dfm-general-base}: the finite reparametrization in the dressing at higher poles, and the homotopy between the classical transfer and $S_{\mathrm{hol}}[\Wb]$ for non-polynomial potentials. This would turn the three statements of that remark into theorems.
+  \item \emph{The open-index anomaly.} Compute the triangle of Figure~\ref{supp:fig-dfm-outdegree}(b) directly, with open indices and with $u$ depending on $\gamma$ and $\partial_+\ghc$; this would make~\eqref{supp:eq-dfm-gen-konishi} a proposition and test its coefficient,
+\[
+s_1^{\mathrm{hol}}\mathcal{M}(u) \ni -\frac{g^2}{64\pi^2}\int_{\C^2}\Omega\wedge\Big[\partial^Ju_I(\gamma)\,(t_At_B)^I{}_J\,\partial_{+\dot{a}}\ghc^A\,\partial_+{}^{\dot{a}}\ghc^B\Big]_{(0,2)},
+\]
+against~\cite[eq.~(3.14)]{CDSW}.
+  \item \emph{Non-quasi-homogeneous superpotentials.} Decide whether $\int\Omega\wedge[\Wb]_{(0,2)}$ is exact when $\Wb \notin \mathcal{J}$, the direction left undecided in the last row of Table~\ref{supp:tab-dfm-jacobian}; a refined Euler--Lagrange test on nonconstant holomorphic configurations is the natural tool.
+  \item \emph{Charged matter in the gauge kinetic test.} Extend Proposition~\ref{supp:dfm-prop-taubar} to non-Abelian $\fg$ with charged matter, where the linearized gauge action enters the Euler--Lagrange test.
+  \item \emph{Abelian factors beyond the admissible sector.} Determine the twisted images of the remaining Abelian couplings of~\cite[\S7]{Brandt} outside the marginal sector, and whether graph-generated counterterms produce charge deformations.
+  \item \emph{The integrated Konishi relation.} Pass from the lowest component of the superspace relation of Proposition~\ref{prop:konishi-norm} to its top component, which relates the integrated classes of Example~\ref{supp:dfm-konishi} in a scheme that preserves $Q_-$ alone.
+\end{enumerate}
+
+\section{Admissible weight enumeration: complete proofs}\label{supp:enumeration}
+
+This section proves Theorem~\ref{thm:def}(1),~\eqref{eq:def-cohom}, for semisimple $\fg$. A weight count (Lemma~\ref{supp:lem-enum}) leaves a short list of field contents, and three steps evaluate the cohomology on it. The extended chapter is~\ghkey{ext-enumeration}{the enumeration appendix of the extended article}. The admissible complex $\Oloc^{\mathrm{adm},k}(\Ehol)$ of Section~\ref{subsec:main-equiv} consists of the translation-, $G$- and $\mathrm{U}(2)_{\mathrm{tw}}$-invariant local functionals of twisted degree $\mathrm{tdeg} = \mathrm{gh} - R = k$ and density weight $4 + k$. They are written in the Dolbeault superfields $(\ghc^A, \ghb_A, \gamma_I, \beta^I)$ of~\eqref{eq:dolbeault-assembly}, and $[X]_q$ is the $(0,q)$-form part of $X$. The differential is $\shol = \dbar + s_{\mathrm{gauge}} + s_{\Wb}$. Here $s_{\mathrm{gauge}}$ and $s_{\Wb}$ are the brackets with the cubic gauge and gauge--matter vertices of~\eqref{eq:sum-Ihol} and with $-\int\Omega\wedge[\Wb(\gamma)]_{(0,2)}$. The flavour algebra is $\ff = \End_\fg(\cR)^R$.
+
+Passing from a $(0,0)$-form component to its $(0,1)$-form partner lowers $\mathrm{tdeg}$ by one and keeps the weight $\mathrm{wt} = \Delta_{\mathrm{can}} + \frac{1}{2}R + \mathrm{tdeg}$ (Table~\ref{tab:app-gradings}). On the lowest components, $(\mathrm{tdeg}, \mathrm{wt}, \nu)$ with $\nu := \mathrm{wt} - \mathrm{tdeg}$ are
+\begin{equation}\label{supp:enum-weights}
+\ghc^{(0)A} : (1,\,1,\,0),\qquad
+\ghb^{(0)}_A : (0,\,2,\,2),\qquad
+\gamma^{(0)}_I = \bar{\phi}_I : \big(r_I,\,1+\tfrac{1}{2}r_I,\,1-\tfrac{1}{2}r_I\big),\qquad
+\beta^{(0)I} : \big(1-r_I,\,2-\tfrac{1}{2}r_I,\,1+\tfrac{1}{2}r_I\big).
+\end{equation}
+A monomial of $\int_{\C^2}\Omega\wedge[\mathcal{P}]_{(0,2)}$ with $(p_\ghc, p_\ghb, p_\gamma, p_\beta)$ factors, $d_+$ derivatives $\partial_{+\dot{a}}$ and $d_{\dbar}$ explicit $\dbar$ then obeys, with sums over its factors,
+\begin{gather}
+\mathrm{tdeg}_{\mathrm{sum}} - (2 - d_{\dbar}) = k,\qquad
+\mathrm{wt}_{\mathrm{sum}} + d_+ + d_{\dbar} = 4 + k\qquad\implies\qquad
+\nu_{\mathrm{sum}} + d_+ = 2,\label{supp:enum-master-balance}\\
+\nu_{\mathrm{sum}} = 2\,p_\ghb + \sum_{\substack{a\in\{1,\dots,p_\gamma\}\\\gamma\text{-factors}}}\big(1 - \tfrac{1}{2}r_{I_a}\big) + \sum_{\substack{b\in\{1,\dots,p_\beta\}\\\beta\text{-factors}}}\big(1 + \tfrac{1}{2}r_{J_b}\big),\label{supp:enum-nu-sum}
+\end{gather}
+and for $r_I \in (0,2)$ every term is non-negative: a $\gamma$-factor contributes a number in $(0,1)$, a $\beta$-factor one in $(1,2)$, a $\ghb$-factor $2$. A superfield integral is a functional in which all form components of each superfield enter with one coefficient tensor.
+
+\begin{lemma}[Enumeration of admissible functionals in degrees $k \le 0$]\label{supp:lem-enum}
+Assume $\fg = \fg_{\mathrm{ss}}\oplus\mathfrak{a}$ is compact reductive, with centre $\fg^\fg = \mathfrak{a}$, and $r_I \in (0,2)$ on every irreducible summand of $\cR$. Modulo total derivatives, $\Oloc^{\mathrm{adm},k}(\Ehol) = 0$ for all $k \le -3$, the degree $-2$ consists of the functionals
+\begin{equation}\label{supp:enum-deg-2}
+\int_{\C^2}\Omega\wedge\big[v^a\ghb_a\big]_{(0,2)},\qquad v \in \mathfrak{a},
+\end{equation}
+which vanish for semisimple $\fg$, and no holomorphic derivative $\partial_{+\dot{a}}$ occurs in degrees $-1$ and $0$. Moreover:
+(1) every element of $\Oloc^{\mathrm{adm},-1}(\Ehol)$ is a sum of derivative-free bilinears of content $(\ghb, \ghc)$ or $(\gamma_J, \beta^I)$ with $r_J = r_I$, and the superfield integrals of these contents are
+\begin{equation}\label{supp:enum-GM}
+\mathcal{G}(\mu) := \int_{\C^2}\Omega\wedge\big[\mu^B{}_A\ghb_B\ghc^A\big]_{(0,2)}\quad(\mu \in \End_\fg(\fg)),\qquad
+\mathcal{M}(m) := -\int_{\C^2}\Omega\wedge\big[m^J{}_I\gamma_J\beta^I\big]_{(0,2)}\quad(m \in \ff);
+\end{equation}
+(2) every element of $\Oloc^{\mathrm{adm},0}(\Ehol)$ is a sum of monomials of the five contents
+\begin{equation}\label{supp:enum-contents}
+(\ghb, \dbar, \ghc),\quad (\dbar, \gamma_J, \beta^I),\quad (\ghb, \ghc, \ghc),\quad (\ghc, \gamma_J, \beta^I)\quad(r_J = r_I),\qquad (\gamma_{I_1}, \gamma_{I_2}, \gamma_{I_3})\quad(r_{I_1} + r_{I_2} + r_{I_3} = 2),
+\end{equation}
+and their superfield integrals are the $\dbar$-kinetic terms, the cubic gauge vertices, the cubic gauge--matter vertices and the marginal antichiral superpotentials,
+\begin{equation}\label{supp:enum-deg0}
+\begin{gathered}
+\int_{\C^2}\Omega\wedge\big[\kappa'_B{}^A\ghb_A\dbar\ghc^B + z^J{}_I(\dbar\gamma_J)\beta^I\big]_{(0,2)},\qquad \int_{\C^2}\Omega\wedge\big[\lambda^A{}_{BC}\ghb_A\ghc^B\ghc^C\big]_{(0,2)},\\
+\int_{\C^2}\Omega\wedge\big[\tau_{A,I}{}^J\ghc^A\gamma_J\beta^I\big]_{(0,2)},\qquad \int_{\C^2}\Omega\wedge\big[P(\gamma)\big]_{(0,2)},
+\end{gathered}
+\end{equation}
+with $\kappa' \in \End_\fg(\fg)$, $z \in \ff$, $\lambda \in \Hom_\fg(\Lambda^2\fg, \fg)$, $\tau \in \Hom_\fg(\fg\otimes\cR^*, \cR^*)^R$ and $P \in \Wmarg = \{P(\gamma) \in (\Sym^3\cR)^\fg : R(P) = 2\}$.
+\end{lemma}
+
+\subsection{Proof of Lemma~\ref{supp:lem-enum}}\label{supp:enum-lemma}
+
+\begin{proof}[Proof of Lemma~\ref{supp:lem-enum}]
+Since $\nu(\ghb) = 2$ and $\nu(\beta) > 1$, the balance $\nu_{\mathrm{sum}} + d_+ = 2$ of~\eqref{supp:enum-master-balance} forces $p_\ghb + p_\beta \le 1$. An odd number of holomorphic derivatives is excluded by $\SU(2)_-$ invariance: the form components pair their dotted indices into the invariant $(0,2)$-form, so the dotted indices of the $\partial_{+\dot{a}}$ contract among themselves through $\varepsilon^{\dot{a}\dot{b}}$. Hence $d_+ \in \{0, 2\}$ and $d_{\dbar} \in \{0,1,2\}$, and the cases below remain.
+
+\emph{Case $p_\ghb = 1$.} The balance gives $p_\beta = p_\gamma = d_+ = 0$, so the other factors are $p_\ghc$ ghosts and
+\[
+k = p_\ghc - 2 + d_{\dbar}.
+\]
+Degrees $k \le -3$ are empty. At $k = -2$ the functional is $\int\Omega\wedge[v^A\ghb_A]$ with an invariant $v \in \fg^\fg = \mathfrak{a}$, which is~\eqref{supp:enum-deg-2}. At $k = -1$, the choice $(p_\ghc, d_{\dbar}) = (1,0)$ is the content $(\ghb, \ghc)$, and $(0,1)$ is the linear functional $\int\Omega\wedge[v^a\dbar\ghb_a]$, a total derivative. At $k = 0$, $(2,0)$ gives $(\ghb, \ghc, \ghc)$, $(1,1)$ gives $(\ghb, \dbar, \ghc)$, and $(0,2)$ gives $\dbar^2 = 0$.
+
+\emph{Case $p_\beta = 1, p_\ghb = 0$.} The balance reads $\sum_{\substack{a\\\gamma\text{-factors}}}(1 - \frac{1}{2}r_{J_a}) + d_+ = 1 - \frac{1}{2}r_I < 1$, so $d_+ = 0$, and $p_\gamma = 0$ would force $r_I = 2$. For $p_\gamma \ge 1$ the balance and~\eqref{supp:enum-nu-sum} give
+\[
+\sum_{\substack{a\\\gamma\text{-factors}}}r_{J_a} = 2(p_\gamma - 1) + r_I,\qquad
+\mathrm{tdeg}_{\mathrm{sum}} = p_\ghc + (1 - r_I) + \sum_{\substack{a\\\gamma\text{-factors}}}r_{J_a} = p_\ghc + 2p_\gamma - 1,
+\]
+so that $k = p_\ghc + 2p_\gamma - 3 + d_{\dbar}$. For $p_\gamma \ge 2$ this is $k \ge 1$. Hence $p_\gamma = 1$ with $r_J = r_I$ and $k = p_\ghc - 1 + d_{\dbar} \ge -1$: the content is $(\gamma_J, \beta^I)$ at $k = -1$ and $(\ghc, \gamma_J, \beta^I)$ or $(\dbar, \gamma_J, \beta^I)$ at $k = 0$.
+
+\emph{Case $p_\ghb = p_\beta = 0$, $d_+ = 2$.} The balance gives $\nu_{\mathrm{sum}} = 0$, so $p_\gamma = 0$, the factors are ghosts, and $k = p_\ghc - 2 + d_{\dbar}$. At $k = -2$ no field remains, and at $k = -1$ the candidates are field-free or linear in $\ghc$, $\int\Omega\wedge[v_a\varepsilon^{\dot{a}\dot{b}}\partial_{+\dot{a}}\partial_{+\dot{b}}\ghc^a]$, which vanishes by the antisymmetry of $\varepsilon^{\dot{a}\dot{b}}$. At $k = 0$ the bilinear vanishes after one integration by parts,
+\[
+\int\Omega\wedge\big[\kappa''_{AB}\varepsilon^{\dot{a}\dot{b}}\partial_{+\dot{a}}\ghc^A\,\partial_{+\dot{b}}\ghc^B\big]_{(0,2)} = -\int\Omega\wedge\big[\kappa''_{AB}\varepsilon^{\dot{a}\dot{b}}\ghc^A\,\partial_{+\dot{a}}\partial_{+\dot{b}}\ghc^B\big]_{(0,2)} = 0,
+\]
+since $\varepsilon^{\dot{a}\dot{b}}$ is antisymmetric; the other choices are field-free or linear, and a linear functional with an explicit $\dbar$ is a total derivative.
+
+\emph{Case $p_\ghb = p_\beta = 0$, $d_+ = 0$.} The balance and~\eqref{supp:enum-nu-sum} give
+\[
+\sum_{\substack{a\\\gamma\text{-factors}}}\big(1 - \tfrac{1}{2}r_{I_a}\big) = 2,\qquad
+\sum_{\substack{a\\\gamma\text{-factors}}}r_{I_a} = 2p_\gamma - 4,\qquad
+k = p_\ghc + 2(p_\gamma - 3) + d_{\dbar}.
+\]
+Positivity of the $r_{I_a}$ forces $p_\gamma \ge 3$, so $k \ge 0$. At $k = 0$ this forces $p_\ghc = d_{\dbar} = 0$, $p_\gamma = 3$ and $r_{I_1} + r_{I_2} + r_{I_3} = 2$: the content of $P(\gamma)$ with $P \in \Wmarg$.
+
+In every surviving content $d_+ = 0$. The coefficient tensors are $\fg$-equivariant and $R$-preserving by $G$- and $\mathrm{U}(2)_{\mathrm{tw}}$-invariance, which gives the tensor spaces of~\eqref{supp:enum-GM} and~\eqref{supp:enum-deg0}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:def}(1): the three steps}\label{supp:enum-proof}
+
+The number of fields $N$ organizes the computation: $\dbar$ preserves $N$, while $s_{\mathrm{gauge}}$ and $s_{\Wb}$ raise it by one. By Lemma~\ref{supp:lem-enum}, degree $-1$ has $N = 2$ and degree $0$ has $N \in \{2,3\}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:def}(1)]
+\emph{Step 1: the free differential $\dbar$.} Three facts about $\dbar$ are needed.
+
+(a) \emph{Superfield integrals are closed.} For a polynomial $\mathcal{P}$ in the superfields and their holomorphic derivatives, $\dbar$ acts on the integrand as the Dolbeault operator, which commutes with $\partial_{+\dot{a}}$. Since $\Omega$ is closed and of type $(2,0)$, $\dd(\Omega\wedge\omega) = \Omega\wedge\dbar\omega$ for every $(0,1)$-form $\omega$, and
+\[
+\dbar\int_{\C^2}\Omega\wedge[\mathcal{P}]_{(0,2)} = \int_{\C^2}\Omega\wedge\dbar[\mathcal{P}]_{(0,1)} = \int_{\C^2}\dd\big(\Omega\wedge[\mathcal{P}]_{(0,1)}\big) = 0.
+\]
+
+(b) \emph{On derivative-free contents, closed functionals are superfield integrals.} A functional of derivative-free content $(X_1, \dots, X_m)$ distributes the two form degrees over its factors with independent constant equivariant tensors $T_q$; for identical factors the tensors carry the symmetry of the factors. Since $[\dbar X]_q = \dbar[X]_{q-1}$ and $\dbar$ is a derivation of degree one for the total degree, which is constant along each superfield,
+\[
+\begin{aligned}
+F &= \sum_{\substack{|q| = 2\\\mathrm{form\ degrees}}}\int_{\C^2}\Omega\wedge T_q\big([X_1]_{q_1}, \dots, [X_m]_{q_m}\big),\\
+\dbar F &= \sum_{\substack{|r| = 1\\\mathrm{form\ degrees}}}\sum_{\substack{i\in\{1,\dots,m\}\\\mathrm{factors}}}\epsilon_i\int_{\C^2}\Omega\wedge T_{r + e_i}\big([X_1]_{r_1}, \dots, \dbar[X_i]_{r_i}, \dots, [X_m]_{r_m}\big),
+\end{aligned}
+\]
+with $|q| := q_1 + \dots + q_m$, $e_i$ the $i$-th unit vector and $\epsilon_i$ the Koszul sign of moving $\dbar$ past the first $i-1$ factors. The right-hand side is linear in first antiholomorphic derivatives of derivative-free factors and contains no holomorphic derivative. It is therefore a total derivative exactly when it equals $\int\Omega\wedge\dbar J$ for a derivative-free $(0,1)$-form $J = \sum_{\substack{|r| = 1\\\mathrm{form\ degrees}}}U_r([X_1]_{r_1}, \dots, [X_m]_{r_m})$ of the same content. Expanding $\dbar J$ by the same Leibniz rule and comparing the coefficients of the independent jet monomials $[X_1]_{r_1}\cdots\dbar[X_i]_{r_i}\cdots[X_m]_{r_m}$ gives
+\[
+T_{r + e_i} = U_r\qquad\text{for every factor } i \text{ and every } |r| = 1,\qquad\text{hence}\qquad T_{r+e_i} = T_{r+e_j}.
+\]
+Any two distributions with $|q| = 2$ are joined by such moves of one form degree between factors, so all $T_q$ equal one tensor $T$, and $F = \int_{\C^2}\Omega\wedge[T(X_1,\dots,X_m)]_{(0,2)}$ is a superfield integral. The converse is~(a).
+
+(c) \emph{Kinetic contents are exact.} A bilinear of content $(\ghb, \ghc)$ in degree $-1$, and the kinetic content $(\ghb, \dbar, \ghc)$ in degree $0$ modulo the integrations by parts $\int\Omega\wedge\dbar(\kappa([\ghb]_r, [\ghc]_{1-r})) = 0$, are
+\[
+\begin{aligned}
+x &= \sum_{\substack{q\in\{0,1,2\}\\\mathrm{form\ degrees}}}\int\Omega\wedge\mu_q\big([\ghb]_{2-q}, [\ghc]_q\big), &\qquad (\mu_0,\mu_1,\mu_2) &\in \End_\fg(\fg)^{\oplus 3},\\
+y_{\mathrm{kin}} &= \sum_{\substack{r\in\{0,1\}\\\mathrm{form\ degrees}}}\int\Omega\wedge\kappa_r\big([\ghb]_r, \dbar[\ghc]_{1-r}\big), &\qquad (\kappa_0,\kappa_1) &\in \End_\fg(\fg)^{\oplus 2}.
+\end{aligned}
+\]
+The map $\dbar$ between them has kernel the superfield integrals $\mathcal{G}(\mu)$ by~(b), of dimension $\dim\End_\fg(\fg)$. Its image therefore has dimension $2\dim\End_\fg(\fg)$ and fills the kinetic content. The same count with $\ff$ in place of $\End_\fg(\fg)$ shows that $\dbar$ maps the content $(\gamma, \beta)$ onto $(\dbar, \gamma, \beta)$ with kernel $\{\mathcal{M}(m)\}$. Every element of the kinetic contents is therefore $\dbar$-exact.
+
+\emph{Step 2: gauge and representation cohomology ($s_{\mathrm{gauge}}$).} The superfield integrals $\mathcal{G}(\mu)$ and $\mathcal{M}(m)$ generate the canonical rotations $\ghc \mapsto \mu\ghc$, $\ghb \mapsto -\ghb\,\mu$ and $\gamma \mapsto m\gamma$, $\beta \mapsto -m^\vee\beta$, with $m^\vee$ the dual matrix acting on $\cR$. On the cubic gauge vertex an equivariant $\mu$, which obeys $\mu^A{}_E C^E{}_{BC} = C^A{}_{EC}\mu^E{}_B = C^A{}_{BE}\mu^E{}_C$, acts by $-\mu[\ghc,\ghc] + [\mu\ghc,\ghc] + [\ghc,\mu\ghc] = \mu[\ghc,\ghc]$. Up to an overall sign,
+\[
+s_{\mathrm{gauge}}\mathcal{G}(\mu) = \int_{\C^2}\Omega\wedge\Big[\tfrac{g}{2}\mu^A{}_E C^E{}_{BC}\ghb_A\ghc^B\ghc^C + \ii g\,\mu^E{}_A\ghc^A(t_E)^J{}_I\gamma_J\beta^I\Big]_{(0,2)},\qquad
+s_{\mathrm{gauge}}\mathcal{M}(m) = 0,
+\]
+the second because $m \in \End_\fg(\cR)$ commutes with every $t_A$. The pure-gauge part of $s_{\mathrm{gauge}}\mathcal{G}(\mu)$ is $\mu$ applied to the bracket, so it vanishes exactly when $\mu$ vanishes on $[\fg,\fg]$; for semisimple $\fg$, $[\fg,\fg] = \fg$ and this means $\mu = 0$.
+
+On cubic superfield integrals, the quartic components of $s_{\mathrm{gauge}}$ are the first-order deformation conditions of the Lie bracket and of the representation. The component of content $(\ghb,\ghc,\ghc,\ghc)$ of $s_{\mathrm{gauge}}\int\Omega\wedge[\lambda\,\ghb\ghc\ghc]$ is $\int\Omega\wedge[\ghb_A(d_{\mathrm{CE}}\lambda)^A(\ghc,\ghc,\ghc)]$, with $d_{\mathrm{CE}}$ the Chevalley--Eilenberg differential of $\fg$ with coefficients in the adjoint module. With the pure-gauge part removed, the component of content $(\ghc,\ghc,\gamma,\beta)$ of $s_{\mathrm{gauge}}\int\Omega\wedge[\tau\,\ghc\gamma\beta]$ is $\int\Omega\wedge[(d_{\mathrm{CE}}\tau)(\ghc,\ghc)\gamma\beta]$, where $\tau$ is read as a $1$-cochain on $\fg$ with values in the module $\End(\cR)^R$. For semisimple $\fg$, Whitehead's lemmas $H^2(\fg, \fg) = 0$ and $H^1(\fg, \End(\cR)^R) = 0$~\cite[\S7.8]{Weibel}, together with averaging over the compact form $G$, give
+\[
+\begin{aligned}
+d_{\mathrm{CE}}\lambda = 0\ &\Longrightarrow\ \lambda = d_{\mathrm{CE}}\nu,\quad (d_{\mathrm{CE}}\nu)(x,y) = \nu[x,y], &\qquad &\nu \in \End_\fg(\fg),\\
+d_{\mathrm{CE}}\tau = 0\ &\Longrightarrow\ \tau(x) = [t(x), m'] = 0, & &m' \in \ff.
+\end{aligned}
+\]
+In the first implication, averaging makes $\nu$ equivariant and then $(d_{\mathrm{CE}}\nu)(x,y) = [x,\nu y] - [y,\nu x] - \nu[x,y] = \nu[x,y]$. Every closed pure-gauge cubic vertex is thus the pure-gauge part of $s_{\mathrm{gauge}}\mathcal{G}(\mu)$ for an equivariant $\mu$: all pure-gauge coupling shifts are exact. In the second implication, averaging makes $m'$ equivariant, so it commutes with $t(x)$. Finally $s_{\mathrm{gauge}}\int\Omega\wedge[P(\gamma)] = 0$ for every $\fg$-invariant $P$.
+
+\emph{Step 3: superpotential differential ($s_{\Wb}$) and the two cohomology groups.} The bracket with $-\int\Omega\wedge[\Wb(\gamma)]_{(0,2)}$ annihilates $\mathcal{G}(\mu)$, $\int\Omega\wedge[P(\gamma)]$ and the gauge vertices without $\beta$. On $\mathcal{M}(m)$ it gives
+\[
+\shol\mathcal{M}(m) = -\int_{\C^2}\Omega\wedge\big[(m\cdot\Wb)(\gamma)\big]_{(0,2)},\qquad (m\cdot\Wb)(\gamma) := \partial^I\Wb(\gamma)\,m^J{}_I\gamma_J \in \Wmarg.
+\]
+
+\emph{Degree $-1$.} A closed $x \in \Oloc^{\mathrm{adm},-1}(\Ehol)$ has $N = 2$, so its $N = 2$ and $N = 3$ parts $\dbar x$ and $(s_{\mathrm{gauge}} + s_{\Wb})x$ vanish separately. By Step~1(b), $x = \mathcal{G}(\mu) + \mathcal{M}(m)$. By Step~2 and the formula above, $(s_{\mathrm{gauge}} + s_{\Wb})x = 0$ forces $\mu = 0$ and $m\cdot\Wb = 0$. Since $\Oloc^{\mathrm{adm},-2}(\Ehol) = 0$ for semisimple $\fg$,
+\[
+H^{-1}\big(\Oloc^{\mathrm{adm}}(\Ehol), \shol\big) \cong \{m \in \ff : m\cdot\Wb = 0\} = \Stab_{\ff}(\Wb).
+\]
+
+\emph{Degree $0$.} Write a closed $y = y_2 + y_3$ by field number. The parts with $N = 2, 3, 4$ of $\shol y = 0$ read
+\[
+\dbar y_2 = 0,\qquad \dbar y_3 + (s_{\mathrm{gauge}} + s_{\Wb})y_2 = 0,\qquad (s_{\mathrm{gauge}} + s_{\Wb})y_3 = 0.
+\]
+By Step~1(c), $y_2 = \dbar x'$ with $x' \in \Oloc^{\mathrm{adm},-1}(\Ehol)$, and $y' := y - \shol x'$ is a closed cubic functional. Its parts with $N = 3$ and $N = 4$ give $\dbar y' = 0$ and $(s_{\mathrm{gauge}} + s_{\Wb})y' = 0$, so by Step~1(b) $y'$ is the sum of the superfield integrals of~\eqref{supp:enum-deg0} with tensors $(\lambda, \tau, P)$. Step~2 shows that, after subtracting $\shol\mathcal{G}(\mu)$ for a suitable $\mu$, first $\lambda = 0$ and then $\tau = 0$, leaving $y' = \int\Omega\wedge[P(\gamma)]$ with arbitrary $P \in \Wmarg$. An exact cubic functional is $\shol x$ with $\dbar x = 0$, since a nonzero kinetic part of $\shol x$ has nothing to cancel against; thus $x = \mathcal{G}(\mu) + \mathcal{M}(m)$, and keeping $\lambda = \tau = 0$ requires $\mu = 0$. The remaining exact terms are $-\int\Omega\wedge[(m\cdot\Wb)(\gamma)]$ with $m \in \ff$, so
+\[
+H^{0}\big(\Oloc^{\mathrm{adm}}(\Ehol), \shol\big) \cong \Wmarg\big/(\ff\cdot\Wb).
+\]
+A compact flavour group $F \subset \mathrm{Aut}_\fg(\cR)^R$ preserving $\Wb$ acts on the whole complex and commutes with $\shol$. Averaging over $F$ is exact, so the $F$-invariant cohomology in degree $0$ is $(\Wmarg/\ff\cdot\Wb)^F$.
+\end{proof}
+
+With Abelian factors the same steps apply with
+\begin{equation}\label{supp:enum-reductive-changes}
+\begin{gathered}
+[\fg, \fg] = \fg_{\mathrm{ss}},\qquad
+\shol\int_{\C^2}\Omega\wedge\big[v^a\ghb_a\big]_{(0,2)} \in \C^\times\cdot\mathcal{M}\big(t(v)\big),\\
+H^2(\fg,\fg) \cong \Hom(\Lambda^2\mathfrak{a}, \mathfrak{a}),\qquad
+H^1\big(\fg, \End(\cR)^R\big) \cong \Hom(\mathfrak{a}, \ff),
+\end{gathered}
+\end{equation}
+which admit $\mathcal{G}(\mu)$, $\mu \in \End(\mathfrak{a})$, give $H^{-2} \cong \ker t$ with $\mathcal{M}(t(\mathfrak{a}))$ exact, and leave the charge deformations and Abelian brackets of Theorem~\ref{thm:dfm-reductive}.
+
+Steps~1 and~2 also show which directions of the classical action are trivial. The $\dbar$-kinetic normalizations are $\dbar$-exact, and the pure-gauge and gauge--matter coupling shifts are exact through $\mathcal{G}(\mu)$. The marginal antichiral couplings modulo flavour rotations, $\Wmarg/(\ff\cdot\Wb)$, are the sole degree-$0$ classes, and they are the directions along which the matched coupling $\Wb(\hbar)$ of Theorem~\ref{thm:def}(2) can move. With Abelian factors the same three steps apply with the changes~\eqref{supp:enum-reductive-changes}; Section~\ref{supp:dfm-reductive} carries them out.

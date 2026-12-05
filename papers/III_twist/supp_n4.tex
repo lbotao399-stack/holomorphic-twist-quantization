@@ -1,0 +1,205 @@
+% Supplementary Material, Paper III: setup, complete proofs and data for Section 9 (N=4 super Yang--Mills theory).
+% Source: article_rewrite/ch09_n4.tex. Every label starts with supp:.
+
+\section{\texorpdfstring{$\mathcal{N}=4$}{N=4} super Yang--Mills theory at one loop: setup, proofs and data}\label{supp:n4}
+
+This section contains the one-loop BV setup with all superconformal generators, the complete proofs of Propositions~\ref{prop:n4-structure} and~\ref{prop:n4-ward}, the tests of the radial form of $Q^\dagger = S$, and the computed one-loop data of Section~\ref{sec:n4}. The extended chapter is~\ghkey{ext-n4}{the $\mathcal{N}=4$ chapter of the extended article}, and the computations are summarized in~\ghkey{n4}{the repository notes}.
+
+\subsection{Superconformal algebra, BV structure and gauge fixing}\label{supp:n4-setup}
+
+We use the complexified superconformal algebra $\mathfrak{psl}(4|4)$, with real form $\mathfrak{psu}(2,2|4)$. Its even part is spanned by translations $P_b$ and special conformal transformations $K_b$ ($b\in\C^4$), rotations $M_\omega$, the scaling generator $\Delta$, normalized as the vector field $2x^\mu\partial_\mu$, and the $R$-symmetry $\mathfrak{sl}(4)_R$ with generators $R_r$. Its odd part is $\Sigma\oplus\Sigma^*$,
+\begin{equation}\label{supp:eq-n4-sigma}
+\Sigma = S_+\otimes W\;\oplus\;S_-\otimes W^*,\qquad \Sigma^* = S_+\otimes W^*\;\oplus\;S_-\otimes W,
+\end{equation}
+with $S_\pm$ the chiral and antichiral spinors (indices $a, \dot{a}$ of Appendix~\ref{app:conventions}) and $W\cong\C^4$ the fundamental of $\mathfrak{sl}(4)_R$. A parameter $\xi\in\Sigma$ labels a Poincar\'e supercharge $Q(\xi)$ (a $Q$ on $S_+\otimes W$, a $\bar{Q}$ on $S_-\otimes W^*$), and $\eta\in\Sigma^*$ a special supercharge $S(\eta)$ (an $S$ on $S_+\otimes W^*$, an $\bar{S}$ on $S_-\otimes W$). The brackets used are~\eqref{eq:n4-algebra}, with $(\xi,\eta)$ the invariant pairing of $\Sigma$ with $\Sigma^*$, $\Gamma(\cdot,\cdot)\in\C^4$ the vector bilinear of the Clifford algebra, and $M_{\xi\eta}, R_{\xi\eta}$ a rotation and an $R$-symmetry generator built from $\xi,\eta$; the bracket $[\xi,\eta]$ is $\{Q,S\} = D+M+R$. In radial quantization $Q(\xi)^\dagger = -S(\bar{\xi})$, with $\bar{\xi}\in\Sigma^*$ the conjugate parameter and $(\xi,\bar{\xi}) > 0$~\cite{ChangYin}, and~\eqref{eq:n4-norm} follows from the bracket $[\xi,\eta]$ on a superconformal primary. If the free-field operator saturates the bound, then at one loop $\|Q(\xi)\mathcal{O}\|^2 = \hbar(\xi,\bar{\xi})\gamma\|\mathcal{O}\|^2 + \mathcal{O}(\hbar^2)$; the state $Q(\xi)\mathcal{O}$ is produced by the interaction, classically by the cubic vertices and at one loop by $Q_1$, and unitarity requires $\gamma\ge 0$.
+
+The gauge algebra is $\fg = \mathfrak{su}(N)$. The fields are all adjoint: the gauge field $V_\mu{}^A$, six real scalars $\phi_m{}^A$ ($m\in\{1,\dots,6\}$, the vector of $\mathfrak{so}(6)\cong\mathfrak{sl}(4)_R$), four Weyl gauginos $\lambda_a{}^{iA}$ in $W$ with conjugates $\bar{\lambda}^{\dot{a}}{}_i{}^A$, and the ghost $\ghc^A$. The index $i\in\{1,\dots,4\}$ extends the flavour index of Corollary~\ref{cor:n4-full-existence}. The classical BV action $S$ (weight $\ee^{-S/\hbar}$) is the dimensional reduction of ten-dimensional super Yang--Mills theory~\cite{ESW}, with the antifields coupled to the BRST variations. For $\mathfrak{su}(N)$ the invariant coupling of Appendix~\ref{app:conventions} is the 't~Hooft coupling $g^2C_2(\fg) = g^2N$. Here $f^{acd}f^{bcd} = N\delta^{ab}$. Values are quoted in $g^2N$.
+
+Each generator $x$ of $\mathfrak{psl}(4|4)$ receives a constant ghost $c^x$ of opposite statistics (the commuting $\xi, \eta$ for the odd generators). They generate the Chevalley--Eilenberg algebra $\mathbb{A}_{\mathfrak{psl}}$ with differential $\dd_{\mathbb{A}}$, the superconformal analogue of~\eqref{eq:dA-explicit}, and the extended action $S_{\mathrm{ext}} = \SfreeBV + S_{\mathrm{int,ext}}$ obeys
+\begin{equation}\label{supp:eq-n4-sext}
+S_{\mathrm{ext}} = S + S^{(1)} + S^{(2)},\qquad (\QBV + \dd_{\mathbb{A}})S_{\mathrm{int,ext}} + \tfrac{1}{2}\{S_{\mathrm{int,ext}}, S_{\mathrm{int,ext}}\} = 0,
+\end{equation}
+with $S^{(k)}$ of degree $k$ in the constant ghosts. $S^{(1)}$ couples the classical superconformal transformations, realized by conformal Killing vectors and spinors $\epsilon(x) = \xi + x^\mu\Gamma_\mu\eta$, linearly to the antifields. The multiplet has no auxiliary fields, so two supersymmetries close on the gaugino up to its equation of motion; $S^{(2)}$ compensates this with a gaugino-antifield bilinear and the ghost-antifield term of the field-dependent gauge transformation, as the $\ghc^\ddagger$ term of Theorem~\ref{thm:physical-existence-full} does for $\mathcal{N}=1$. We write $s_{\mathrm{ext}} := \QBV + \dd_{\mathbb{A}} + \{S_{\mathrm{int,ext}},-\}$.
+
+Gauge fixing needs $\QGF$ obeying the axioms of~\cite[eq.~\IIref{eq:costello-qgf-axioms}]{PaperII} with $H = -\nabla^2$. On the minimal fields every covariant, scale-free first-order operator with $[\QBV,\QGF] = -\nabla^2$ has $(\QGF)^2\neq 0$. We add the antighost $\ghc'_A$ and its antifield, integrate out the Nakanishi--Lautrup field, and use the gauge fermion
+\begin{equation}\label{supp:eq-n4-gauge-fermion}
+\Psi = \int\dd^4x\;\ghc'_A\,\partial^\mu V_\mu{}^A.
+\end{equation}
+In the family of linear covariant gauges built on~\eqref{supp:eq-n4-gauge-fermion}, $\QGF$ is unique for each gauge parameter and $(\QGF)^2$ vanishes exactly at the Feynman value: Costello's axioms select Feynman gauge, and $P(\eps,L)$ consists of the Feynman-gauge propagators with cutoff factor $\ee^{-\eps k^2} - \ee^{-Lk^2}$. The gauge function $\partial^\mu V_\mu$ is invariant under $P, M, R$ and $\Delta$ (the antighost has dimension two) and varies under $Q, S, K$; these variations enter $S^{(1)}$ as a gaugino--antighost vertex along $Q(\xi), S(\eta)$ and a gauge-field--antighost vertex along $K_b$. This is the obstacle $\dsusy\Psi_{\mathrm{gf}}\neq 0$ of Section~\ref{sec:intro} for the full superconformal algebra, and the equivariant master equation absorbs it. The quantization is that of~\cite[Section~\IIref{sec:costello}]{PaperII} over the ghost algebra $\mathbb{A}_{\mathfrak{psl}}$, truncated at one loop.
+
+\begin{definition}[One-loop equivariant quantization]\label{supp:n4-quantization}
+A \emph{one-loop equivariant quantization} is a family of effective interactions with coefficients in $\mathbb{A}_{\mathfrak{psl}}$,
+\begin{equation}\label{supp:eq-n4-sint}
+S_{\mathrm{int}}[L] := \lim_{\eps\to 0^+}\Big(-\hbar\log\Big(\ee^{\hbar\dP{P(\eps,L)}}\,\ee^{-(S_{\mathrm{int,ext}} + S^{\mathrm{CT}}_{\mathrm{int}}(\eps) + \hbar F_1)/\hbar}\Big)\Big),\qquad L > 0,
+\end{equation}
+with the singular local counterterms $S^{\mathrm{CT}}_{\mathrm{int}}(\eps)$ of~\cite[Input~\IIref{inp:costello}(1)]{PaperII} and a finite local $\hbar F_1$ of degree zero and dimension four, such that for every Wilsonian scale $L > 0$
+\begin{equation}\label{supp:eq-n4-qme}
+(\QBV + \dd_{\mathbb{A}})S_{\mathrm{int}}[L] + \tfrac{1}{2}\{S_{\mathrm{int}}[L], S_{\mathrm{int}}[L]\}_L - \hbar\Delta_L S_{\mathrm{int}}[L] = \mathcal{O}(\hbar^2).
+\end{equation}
+\end{definition}
+
+By~\cite[Input~\IIref{inp:costello}(3)]{PaperII} the defect at $F_1 = 0$ is an $s_{\mathrm{ext}}$-closed local obstruction $O_1$, and~\eqref{supp:eq-n4-qme} requires $O_1 = s_{\mathrm{ext}}F_1$. Corollary~\ref{cor:n4-full-existence} provides this for the Poincar\'e supercharges to all orders; for the full algebra we solve $s_{\mathrm{ext}}F_1 = O_1$ explicitly on two-field functionals, along every generator and the pairs of generators used below. The operator Ward identity~\cite[Proposition~\IIref{prop:amwi_op}(1)]{PaperII} over the base $\mathbb{A}_{\mathfrak{psl}}$ then gives renormalized operators $\mathcal{O}_R[L]$ and a unique local differential $\hat{s} = s_{\mathrm{ext}} + \hbar s_1 + \mathcal{O}(\hbar^2)$ with
+\begin{equation}\label{supp:eq-n4-shat}
+\hat{s}_L\big(\mathcal{O}_R[L]\big) = \big(\hat{s}\,\mathcal{O}\big)_R[L],
+\end{equation}
+where $\hat{s}_L$ is the differential of that proposition with $\QBV$ replaced by $\QBV + \dd_{\mathbb{A}}$. Through the constant ghosts, $\hat{s}$ generates the quantum action of every superconformal generator on renormalized operators, and its expansion in the ghosts defines the components of Definition~\ref{def:n4-components}. Since $X_0(\Delta)\mathcal{O} = 2\Delta_{\mathrm{can}}(\mathcal{O})\mathcal{O}$ at the origin, $D_1 = 2\gamma$ on an operator whose one-loop anomalous dimension, the coefficient of $\hbar$ in $\gamma_{\mathcal{O}}(\hbar)$ of the Callan--Symanzik equation~\cite[eq.~\Iref{eq:callan-symanzik-bv}]{PaperI}, is $\gamma$.
+
+The cutoff and the gauge fixing preserve $P, M, R$. The freedom of $F_1$ along $\Delta, P, M, R$ multiplies the classical action. The arity-two part of~\eqref{supp:eq-n4-qme} fixes it along $\Delta, M, R$, and the renormalization condition $X_1(P_b) = 0$ fixes it along $P$. Hence $X_1(P_b) = X_1(M_\omega) = X_1(R_r) = 0$. In dimensional reduction, formulated as a BV theory in $d$ dimensions with the master equation restored by finite counterterms, these components vanish identically for covariantly continued operators, and $D_1$ is $-2$ times the residue of the composite counterterm, the Callan--Symanzik form. The other components depend on finite counterterms, field redefinitions, closed directions of $F_1$, and the regularization, including the \emph{cutoff profile}: replacing $\ee^{-v}$ in the cutoff factor by $\ee^{-v^k}$ with $k \ge 1$ gives further regularizations of the same class.
+
+Let $\mathbb{V} = \bigoplus_w\mathbb{V}_w$ be the cohomology of the classical BRST differential $s^{(0)}_{\mathrm{ext}}$ on local operators at the origin. This differential is the ghost-free part of $s_{\mathrm{ext}}$. Its cohomology consists of gauge-invariant operators modulo equations of motion, graded by classical dimension $w$. Each $\mathbb{V}_w$ is finite-dimensional. At order $\hbar$, $\hat{s}^2 = 0$ makes $s^{(0)}_1$ map BRST-closed operators of ghost number zero to BRST-closed operators of ghost number one; that cohomology vanishes for semisimple $\fg$~\cite{BBH}. So a finite counterterm removes $s^{(0)}_1$ on representatives. There $X_\hbar(x)$ induces the operators $\rho_\hbar(x) = -X_\hbar(x)$ on $\mathbb{V}\otimes\C[\hbar]/(\hbar^2)$. The differential $\hat{s}$ is local and $L$-independent. As the theory has no other scale, $\rho_\hbar(x)$ shifts $w$ like $\rho_0(x)$: by $1, \frac{1}{2}, 0, -\frac{1}{2}, -1$ for $P, Q, (M,\Delta,R), S, K$. Coupling rigidity is the superconformal analogue of Example~\ref{supp:allloop-n4-stabilizer}. There $\SU(3)$ invariance forces $\Wb(\hbar) = \Wb$.
+
+\subsection{Proof of Proposition~\ref{prop:n4-structure}}\label{supp:n4-structure}
+
+Let $\rho_0$ be a representation of a Lie superalgebra $\mathfrak{a}$ on a graded vector space $\mathbb{U}$. Then $\rho_0 + \hbar\rho_1$ is a representation modulo $\hbar^2$ exactly when $\rho_1$ is a $1$-cocycle, and conjugation by $1 + \hbar e$ adds a coboundary:
+\[
+\rho_1([x,y]) = [\rho_1(x),\rho_0(y)\} + [\rho_0(x),\rho_1(y)\},\qquad \rho_1(x) \mapsto \rho_1(x) + [\rho_0(x), e] .
+\]
+Deformations up to conjugation therefore form the first cohomology $H^1(\mathfrak{a};\End\mathbb{U})$. By Whitehead's first lemma, for a semisimple Lie algebra and a finite-dimensional module this cohomology vanishes. By the Poincar\'e--Birkhoff--Witt theorem, if $\mathfrak{a} = \mathfrak{a}_1\oplus\mathfrak{a}_2\oplus\mathfrak{a}_3$ with subalgebras $\mathfrak{a}_i$, multiplication $U(\mathfrak{a}_1)\otimes U(\mathfrak{a}_2)\otimes U(\mathfrak{a}_3)\to U(\mathfrak{a})$ of universal enveloping algebras is a linear isomorphism~\cite[Ch.~7]{Weibel}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:n4-structure}]
+\emph{(1).} Since $\hat{s}$ is defined over $(\mathbb{A}_{\mathfrak{psl}},\dd_{\mathbb{A}})$, $\hat{s}(c\,\mathcal{O}) = (\dd_{\mathbb{A}}c)\mathcal{O} + (-1)^{|c|}c\,\hat{s}\mathcal{O}$. Apply $\hat{s}$ to the expansion of Definition~\ref{def:n4-components} on a representative with $\hat{s}^{(0)}\mathcal{O} = 0$. At ghost arity one, $\hat{s}^2 = 0$ gives $\hat{s}^{(0)}X_\hbar(x) = \pm X_\hbar(x)\hat{s}^{(0)}$, so $X_\hbar(x)$ descends to $\mathbb{V}$. At arity two the terms are $(\dd_{\mathbb{A}}c^z)X_\hbar(z)\mathcal{O}$ (structure constants), $\pm c^xc^yX_\hbar(y)X_\hbar(x)\mathcal{O}$, and an $\hat{s}^{(0)}$-exact term. Hence on $\mathbb{V}$, $[X_\hbar(x),X_\hbar(y)\} = \sigma X_\hbar([x,y])$ with a convention-dependent sign $\sigma = \pm 1$. At tree level $X_0(\Delta) = 2w$ on $\mathbb{V}_w$ and $X_0(\xi)$ raises $w$ by $\frac{1}{2}$, so $[X_0(\Delta),X_0(\xi)] = X_0(\xi)$, while $[\Delta,\xi] = -\xi$: $\sigma = -1$, and $\rho_\hbar = -X_\hbar$ is a representation. Its order-$\hbar$ part is the cocycle identity
+\begin{equation}\label{supp:eq-n4-cocycle}
+\rho_1([x,y]) = [\rho_1(x),\rho_0(y)\} + [\rho_0(x),\rho_1(y)\},
+\end{equation}
+where the two sign flips on the right cancel when written in $X$. At $(\xi,\eta)$ the left side is $\frac{1}{2}(\xi,\eta)\rho_1(\Delta) = -\frac{1}{2}(\xi,\eta)D_1$ ($X_1(M_\omega) = X_1(R_r) = 0$); at $(\xi,\xi')$ it is $-X_1(P_{\Gamma(\xi,\xi')}) = 0$; at $(K_b,P_{b'})$ it is $(b,b')\rho_1(\Delta) = -(b,b')D_1$, and $X_1(P_{b'}) = 0$ removes $[K_0(b),X_1(P_{b'})]$. At $(\Delta,\xi)$ the left side is $-\rho_1(\xi)$, and homogeneity gives $[\rho_0(\Delta),\rho_1(\xi)] = (-2(w+\frac{1}{2})+2w)\rho_1(\xi) = -\rho_1(\xi)$, so $[D_1,Q_0(\xi)] = 0$; likewise at $(\Delta,\eta)$.
+
+\emph{(2).} By Proposition~\ref{prop:ren-canonical}(1),(2), finite counterterms and order-$\hbar$ field redefinitions act as~\eqref{eq:ren-conj-1},
+\[
+s_1\mathcal{O} \mapsto s_1\mathcal{O} + \{\delta S_1, \mathcal{O}\} + s_{\mathrm{ext}}\mathcal{O}_1 - (s_{\mathrm{ext}}\mathcal{O})_1,\qquad s_{\mathrm{ext}}\,\delta S_1 = 0,
+\]
+with the finite operator counterterm $\mathcal{O} \mapsto \mathcal{O}_1$ local and weight-preserving; a change of closed directions of $F_1$ is a shift $\delta S_1$. Two regularizations of the class are related the same way (Input~\ref{inp:main-thm}); at one loop this is explicit, since $D+1$ derivatives in the external momenta ($D$ the superficial degree) make each one-loop graph absolutely convergent and regulator independent, so renormalized graphs differ by polynomials of degree at most $D$, that is, by local functionals. By coupling rigidity
+\[
+\delta S_1 = s_{\mathrm{ext}}\varphi + a_g\big(S - S^{(2)}\big) + a\,G_B .
+\]
+The term $\{s_{\mathrm{ext}}\varphi,-\} = \pm[s_{\mathrm{ext}},\{\varphi,-\}]$ joins the operator counterterm; the coupling direction has no arity-one part and its arity-zero part, a multiple of $s^{(0)}_{\mathrm{ext}}$, induces zero on $\mathbb{V}$; the arity-one part of $G_B$ rescales the classical action of $x$ by its hypercharge, inducing $-a\,\rho_0(Bx)$. At ghost arity one the term $s_{\mathrm{ext}}\mathcal{O}_1 - (s_{\mathrm{ext}}\mathcal{O})_1$ consists of the commutator of $s^{(0)}_{\mathrm{ext}}$ with the arity-one part of the counterterm, zero on $\mathbb{V}$, and of $c^x$ times the commutator of $X_0(x)$ with its arity-zero part, which shifts $\rho_1(x)$ by $[\rho_0(x),e]$ with $e$ induced by that arity-zero part. At $x = \Delta$, $\rho_0(\Delta) = -2w$ is scalar on $\mathbb{V}_w$ and $B\Delta = 0$, so $D_1 = -\rho_1(\Delta)$ is unchanged.
+
+\emph{(3).} On $c_0$ the first relation of~\eqref{eq:n4-relations} reads $Q_1S_0c_0 + S_0Q_1c_0 + Q_0S_1c_0 + S_1Q_0c_0 = -\gamma(\xi,\eta)c_0$, and the first and third terms vanish. If $Q_0c_0 = 0$, then $S_0Q_1c_0 = -\gamma(\xi,\eta)c_0\neq 0$.
+
+\emph{(4).} On the semisimple Lie algebra $\mathfrak{l}_{\mathrm{ss}} = \mathfrak{so}(4)\oplus\mathfrak{sl}(4)_R$, which preserves each $\mathbb{M}_w$, $\rho_1^{\mathbb{M}}$ is a $1$-cocycle with values in $\End(\mathbb{M}_w)$; Whitehead's first lemma gives a weight-preserving $e_1$ with $\rho_1^{\mathbb{M}} = [\rho_0,e_1]$ on $\mathfrak{l}_{\mathrm{ss}}$. The cocycle $\delta = \rho_1^{\mathbb{M}} - [\rho_0,e_1]$ vanishes on the Levi subalgebra $\mathfrak{l} = \mathfrak{l}_{\mathrm{ss}}\oplus\C\Delta$ (as $\delta(\Delta) = -D_1|_{\mathbb{M}} = 0$), and~\eqref{supp:eq-n4-cocycle} at $(y,x)$, $y\in\mathfrak{l}$, makes it $\mathfrak{l}$-equivariant. Let $\mathfrak{n}_\uparrow = \mathrm{span}(P,Q,\bar{Q})$ and $\mathfrak{n}_\downarrow = \mathrm{span}(K,S,\bar{S})$, so the universal enveloping algebra factorizes as $U(\mathfrak{psl}(4|4)) = U(\mathfrak{n}_\uparrow)U(\mathfrak{l})U(\mathfrak{n}_\downarrow)$. As $\delta$ is a cocycle,
+\begin{equation}\label{supp:eq-n4-extension}
+\rho_E(x) = \begin{pmatrix}\rho_0(x) & \delta(x)\\ 0 & \rho_0(x)\end{pmatrix}\quad\text{on}\quad E = \mathbb{M}\oplus\mathbb{M}
+\end{equation}
+is a representation. With $\mathbb{M}_{\mathrm{top}}$ the lowest-dimension subspace, of dimension $w_0$, the subspace $0\oplus\mathbb{M}_{\mathrm{top}}$ is $\mathfrak{l}$-stable and killed by $\mathfrak{n}_\downarrow$, since $\rho_0(\mathfrak{n}_\downarrow)$ and $\delta(\mathfrak{n}_\downarrow)$ lower $w$ below $w_0$. Thus $E' := U(\mathfrak{n}_\uparrow)(0\oplus\mathbb{M}_{\mathrm{top}})$ is a submodule mapping onto $E/(\mathbb{M}\oplus 0)\cong\mathbb{M}$, with $E'_{w_0} = 0\oplus\mathbb{M}_{\mathrm{top}}\neq E_{w_0}$. So $E'\cap(\mathbb{M}\oplus 0)$ is a proper submodule of the simple $\mathbb{M}\oplus 0$, hence zero, and $E' = \{(fv,v)\}$ for a weight-preserving $f$. Invariance under $\rho_E(x)$ gives $\rho_0(x)f + \delta(x) = f\rho_0(x)$, that is, $\delta = -[\rho_0,f]$, and $e_{\mathbb{M}} = e_1 - f$.
+\end{proof}
+
+Item~(2) says which numbers carry physics. Coefficients of a fixed representative (one-body constants of $Q_1, S_1$, absolute norms) contain $\log\frac{3}{2}$ from triangle integrals, like the individual triangles of~\cite[Proposition~\IIref{prop:konishi}]{PaperII}; under the profile $\ee^{-v^k}$ the substitution $v\mapsto v^k$ divides every such logarithm by $k$, so a profile-independent quantity is a rational multiple of $g^2N/\pi^2$, as every result of Section~\ref{supp:n4-results} is.
+
+\subsection{Proof of Proposition~\ref{prop:n4-ward}}\label{supp:n4-ward}
+
+For local operators $\mathcal{O}_1$, $\mathcal{O}_2$ with disjoint supports, coupled to square-zero sources $J_1, J_2$, the flow gives
+\begin{equation}\label{supp:eq-n4-twopoint}
+S_{\mathrm{int}}[L;J] = S_{\mathrm{int}}[L] + J_1\mathcal{O}_{1,R}[L] + J_2\mathcal{O}_{2,R}[L] + J_1J_2\,\mathcal{C}_L(\mathcal{O}_1,\mathcal{O}_2),\qquad
+\langle\mathcal{O}_1,\mathcal{O}_2\rangle := \lim_{L\to\infty}\mathcal{C}_L(\mathcal{O}_1,\mathcal{O}_2)\big|_{\Phi=0},
+\end{equation}
+where the two-source coefficient $\mathcal{C}_L(\mathcal{O}_1,\mathcal{O}_2)$ is $-\hbar^{-1}$ times the connected correlator of the two insertions at separated points, up to the Koszul sign of the sources.
+
+\begin{proof}[Proof of Proposition~\ref{prop:n4-ward}]
+\emph{Step 1.} At cutoff $\eps$ the source-coupled interaction $\mathcal{V}(J) = S_{\mathrm{int,ext}} + S^{\mathrm{CT}}_{\mathrm{int}}(\eps) + \hbar F_1 + J_1\mathcal{O}_1(\eps) + J_2\mathcal{O}_2(\eps)$ has defect $(\QBV + \dd_{\mathbb{A}})\mathcal{V} + \frac{1}{2}\{\mathcal{V},\mathcal{V}\}_\eps - \hbar\Delta_\eps\mathcal{V}$ whose $J_1J_2$ term $\pm J_1J_2\{\mathcal{O}_1(\eps),\mathcal{O}_2(\eps)\}_\eps$ contracts the two operators through $K_\eps$; for supports at distance $d$ it is $\mathcal{O}(\ee^{-d^2/(8\eps)})$ and vanishes as $\eps\to 0^+$.
+
+\emph{Step 2.} The intertwining identity of the master equation under the flow~\cite[eq.~\IIref{eq:primer-qme-intertwine}]{PaperII}, with $\QBV\to\QBV + \dd_{\mathbb{A}}$ (constant ghosts carry no propagator), carries the defect to Wilsonian scale $L$. Its order-$J_a$ parts are~\eqref{supp:eq-n4-shat} with~\eqref{supp:eq-n4-qme}; by Step~1 its order-$J_1J_2$ part is
+\begin{equation}\label{supp:eq-n4-ward-flow}
+\hat{s}_L\,\mathcal{C}_L(\mathcal{O}_1,\mathcal{O}_2) \pm \big\{\mathcal{O}_{1,R}[L],\mathcal{O}_{2,R}[L]\big\}_L = \mathcal{C}_L(\hat{s}\mathcal{O}_1,\mathcal{O}_2) + (-1)^{|\mathcal{O}_1|}\mathcal{C}_L(\mathcal{O}_1,\hat{s}\mathcal{O}_2).
+\end{equation}
+
+\emph{Step 3.} Take~\eqref{supp:eq-n4-ward-flow} at $\Phi = 0$, ghost arity one along $Y$, $L\to\infty$. $\QBV\mathcal{C}_L|_{\Phi=0} = 0$, since $\QBV$ is linear in the fields. The arity-one part of $\dd_{\mathbb{A}}\mathcal{C}_L$ is $\dd_{\mathbb{A}}$ of the ghost-free part, zero. $\{S_{\mathrm{int}}[L],\mathcal{C}_L\}_L|_{\Phi=0}$ needs a part of $S_{\mathrm{int}}[L]$ linear in the fields; constant colour rotations are a symmetry of action, gauge fixing and cutoff, all fields are adjoint, and the adjoint of $\mathfrak{su}(N)$ has no invariant vector, so there is none. $\hbar\Delta_L\mathcal{C}_L|_{\Phi=0}$ and $\{\mathcal{O}_{1,R}[L],\mathcal{O}_{2,R}[L]\}_L|_{\Phi=0}$ carry $K_L\to 0$ in every convergent component. The left side tends to zero.
+
+\emph{Step 4.} The arity-one part of $\mathcal{C}_L(\hat{s}\mathcal{O}_1,\mathcal{O}_2)$ along $Y$ is $\mathcal{C}^{(0)}_L(X_\hbar(Y)\mathcal{O}_1,\mathcal{O}_2) + \mathcal{C}^{(1)}_L(Y)(\hat{s}^{(0)}\mathcal{O}_1,\mathcal{O}_2)$, with the Koszul sign of moving $c^Y$ past $\mathcal{O}_1$; the second term is $\mathcal{O}(\hbar^2)$, likewise for $\mathcal{O}_2$. The remaining terms at $L\to\infty$ are the left side of~\eqref{eq:n4-ward}.
+\end{proof}
+
+The convergence holds along $P_b, M_\omega, R_r, \Delta, Q(\xi)$ and $S(\eta)$. Along $K_b$ the gauge-field--antighost vertex joins two massless lines without derivatives, the components grow like $\log L$, and the identity keeps the two terms of Step~3 that carry $K_L$; this is the direction the radial conjugation needs beyond the reflection pairing.
+
+\subsection{The inner product and the radial form of \texorpdfstring{$Q^\dagger = S$}{Q-dagger = S}}\label{supp:n4-inner}
+
+The reflection $\Theta_n$ in a unit vector $n$, composed with complex conjugation, leaves the cutoff and propagators invariant; in a \emph{$\Theta_n$-compatible} scheme the counterterms are invariant too, and $\langle a,b\rangle_n := \langle a^{\Theta_n},b\rangle$ is the reflection pairing. In a $\Theta_n$-compatible scheme Proposition~\ref{prop:n4-ward} gives the reflection form $\langle X_\hbar(Y)a,b\rangle_n = \pm\langle a,X_\hbar(Y^{\dagger_n})b\rangle_n$, with $Y^{\dagger_n}$ the reflected generator, for every generator other than $K_b$. The inversion is no symmetry of the cutoff, so the radial conjugation is the reflection conjugated by $\exp\big(\frac{\pi}{4}(\rho_\hbar(P_n) - \rho_\hbar(K_n))\big)$, which maps the reflection hyperplane to the unit sphere. In the radial pairing, $Q(\xi)^\dagger = -S(\bar{\xi})$, $P_b^\dagger = -K_{\bar{b}}$, $\Delta^\dagger = \Delta$. On a family closed under the generators considered, with $\langle a,b\rangle_{\mathrm{rad}} = \bar{a}_j(\mathrm{Gram}_0 + \hbar\,\mathrm{Gram}_1)_{jk}b_k$ and $(Y^{\mathrm{adj}})_{jk} := (\mathrm{Gram}_0^{-1})_{jl}\,\overline{Y_{ml}}\,(\mathrm{Gram}_0)_{mk}$, $Q^\dagger = S$ at one loop reads
+\begin{equation}\label{supp:eq-n4-gram}
+S_1 = -Q_1^{\mathrm{adj}} + \big[S_0,\,\mathrm{Gram}_0^{-1}\mathrm{Gram}_1\big],\qquad
+D_1 = D_1^{\mathrm{adj}} + \big[D_0,\,\mathrm{Gram}_0^{-1}\mathrm{Gram}_1\big],
+\end{equation}
+and $(\bar{Q},\bar{S})$ obey the first identity with the opposite sign of the adjoint.
+
+The radial form~\eqref{supp:eq-n4-gram} was tested on twist-two families. With the derivative $n\cdot\partial = n^\mu\partial_\mu$ along a complex null vector $n$, the scalar family is
+\[
+Z = \phi_5 + \ii\phi_6,\qquad \mathrm{Tw}^{ZZ}_S = \mathrm{span}\big\{\kappa_{AB}\,(n\cdot\partial)^kZ^A\,(n\cdot\partial)^{S-k}Z^B : 0\le k\le S\big\},
+\]
+and $\mathrm{Tw}^{Z\psi}_S$ is spanned by the same with one $Z$ replaced by its superpartner $\psi$, a fixed gaugino component. At tree level the free radial norms reproduce the ratio of the classical actions of $Q_0$ and $S_0$, so $-\langle Q_0a,b\rangle_{\mathrm{rad}} = \langle a,S_0b\rangle_{\mathrm{rad}}$ holds exactly, normalization included, on letters and two-letter traces with at most $7$ derivatives. At one loop, $D_0$ is scalar at fixed dimension, so the second identity of~\eqref{supp:eq-n4-gram} is Hermiticity of $\mathrm{Gram}_0D_1$, which holds on $\mathrm{Tw}^{ZZ}_S$ ($S\le 3$) and $\mathrm{Tw}^{Z\psi}_S$ ($S\le 2$). At $S = 0$ the first identity fixes the difference of the one-loop norms of $\kappa_{AB}Z^AZ^B$ and $\kappa_{AB}Z^A\psi^B$; the one-loop two-point graphs, each reduced to a local constant times its tree graph by comparison with dimensional reduction (where Poincar\'e supersymmetry equates the two norms), reproduce it exactly. This uses a $\Theta_n$-compatible scheme and takes the $K$-terms of the radial conjugation to vanish on $\kappa_{AB}Z^A\psi^B$ as on $\kappa_{AB}Z^AZ^B$, where $K_1 = -(b,x_O)D_1 = 0$. The adjointness $Q^\dagger = S$ thus rests on Proposition~\ref{prop:n4-ward}, proved for every generator other than $K_b$, and its radial form is tested as described; the $K_b$ direction at finite Wilsonian scale, the radial form on longer operators, and two loops are the next steps.
+
+\subsection{Computed one-loop data}\label{supp:n4-results}
+
+We report the data independent of the representative: the Konishi and $\mathbf{20}'$ classes of $Q_1$, the spectra of $D_1$, and the relations~\eqref{eq:n4-relations}. The simplest test is the scalar bilinears
+\begin{equation}\label{supp:eq-n4-konishi-ops}
+\mathcal{K} = \kappa_{AB}\,\phi_m{}^A\phi_m{}^B,\qquad \mathcal{O}_Y = Y^{mn}\kappa_{AB}\,\phi_m{}^A\phi_n{}^B\quad(Y\ \text{symmetric traceless}),
+\end{equation}
+the Konishi operator and the half-BPS $\mathbf{20}'$, with $D_1\mathcal{O}_Y = 0$ and $D_1\mathcal{K} = \frac{3g^2N}{2\pi^2}\mathcal{K}$, that is, $\gamma_{\mathcal{K}} = \frac{3g^2N}{4\pi^2}$~\cite{BKRS2000,Beisert2004}. Take two supercharges of the same chirality and $R$-symmetry weight, $\xi = u_+\otimes w$, $\xi' = u_-\otimes w$, with $(u_+,u_-)$ a basis of $S_+$ and $w$ a weight vector of $W$. Then $Q(\xi), Q(\xi')$ anticommute without a field-dependent gauge transformation, and the two-letter part of $Q_0(\xi)Q_0(\xi')\mathcal{K}$ vanishes, the free-field shortening of the Konishi multiplet. With the gauge-field bilinear $X_V = \kappa_{AB}V_\mu{}^A\,Q_0(\xi')V^{\mu B}$, the one-loop graphs give the classes~\eqref{eq:n4-konishi-class}, with $[\cdot]$ the class modulo terms exact for $s^{(0)}_{\mathrm{ext}} + Q_0(\xi)$ and modulo the coboundaries of Proposition~\ref{prop:n4-structure}(2); $B_V$, the two-gaugino part of $Q_0(\xi)X_V$, is the gaugino bilinear built from the supersymmetry variations of the gauge field.
+
+The mechanism is that of~\cite[eq.~\IIref{eq:konishi-brst-shift}]{PaperII}. In the ghost sector the graphs produce a multiple of the BRST variation of $X_V$; since the classical differential maps $X_V$ to its BRST variation plus $Q_0(\xi)X_V$, this term is cohomologous to the opposite multiple of $Q_0(\xi)X_V$, whose two-gaugino part is $B_V$, and the coefficient is $\gamma_{\mathcal{K}}/2$. The $\log\frac{3}{2}$ of the individual triangles cancel. The two-letter projection suffices, because the classical differential never lowers the number of letters and the two-letter coefficient is unique. Figure~\ref{supp:fig-n4-konishi} shows the picture.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small, scale=0.95,
+  op/.style={inner sep=2pt},
+  treear/.style={-{Stealth[length=2.2mm,width=1.6mm]}, line width=0.65pt, draw=black!85},
+  looparr/.style={-{Stealth[length=2.5mm,width=1.9mm]}, line width=1.15pt, draw=Plum!85!black},
+  sarr/.style={-{Stealth[length=2.2mm,width=1.6mm]}, line width=0.65pt, densely dashed, draw=black!70}]
+  \foreach \dx/\lab/\Op/\Cop/\Bout/\Dlab in {0/{(a) Konishi}/{\mathcal{K}}/{Q_0(\xi')\mathcal{K}}/{\tfrac{\gamma_{\mathcal{K}}}{2}B_V}/{2\gamma_{\mathcal{K}}}, 7.4/{(b) $\mathbf{20}'$}/{\mathcal{O}_Y}/{Q_0(\xi')\mathcal{O}_Y}/{[\,0\,]}/{0}} {
+    \begin{scope}[xshift=\dx cm]
+      \draw[black!55, -{Stealth[length=1.8mm,width=1.4mm]}] (0,-0.95) -- (0,3.2) node[above, black] {$\Delta_{\mathrm{can}}$};
+      \foreach \y/\l in {0/2, 1.3/\tfrac{5}{2}, 2.6/3} {
+        \draw[black!55] (-0.08,\y) -- (0.08,\y);
+        \node[left, black!80] at (-0.1,\y) {$\l$};
+      }
+      \node[op] (K) at (1.45,0) {$\Op$};
+      \node[op] (C) at (3.05,1.3) {$\Cop$};
+      \node[op] (Z) at (1.55,2.6) {$0$};
+      \node[op] (B) at (4.75,2.6) {$\Bout$};
+      \draw[treear] (K) -- node[above left=-1.5pt] {$Q_0(\xi')$} (C);
+      \draw[sarr] (C.south) to[bend left=32] node[below right=-1.5pt] {$S_0(\eta)$} (K.east);
+      \draw[treear] (C) -- node[left=1.5pt] {$Q_0(\xi)$} (Z);
+      \draw[looparr] (C) -- node[right=2pt] {$\hbar Q_1(\xi)$} (B);
+      \draw[looparr] (K.south east) .. controls +(0.75,-0.95) and +(-0.75,-0.95) .. (K.south west);
+      \node[Plum!85!black] at (1.45,-1.2) {$\hbar D_1\!:\ \Dlab$};
+      \node[black] at (2.6,-1.75) {\lab};
+    \end{scope}
+  }
+\end{tikzpicture}
+\caption{One-loop lifting of the Konishi multiplet~(a) and protection of the $\mathbf{20}'$~(b), against the classical dimension $\Delta_{\mathrm{can}}$. Solid black arrows: tree-level components; dashed: tree-level $S_0(\eta)$; thick violet: one-loop components; $0$: the vanishing two-letter part. In~(a) the free-field part of $Q_0(\xi)$ annihilates $Q_0(\xi')\mathcal{K}$, $\hbar Q_1(\xi)$ maps it to $\frac{\gamma_{\mathcal{K}}}{2}B_V$ of~\eqref{eq:n4-konishi-class}, and $\hbar D_1$ multiplies $\mathcal{K}$ by $2\gamma_{\mathcal{K}}$; the lifting identity of Proposition~\ref{prop:n4-structure}(3) ties the supercharge components of a multiplet to its $\gamma$. In~(b) the one-loop arrow is a coboundary and $D_1 = 0$, as Proposition~\ref{prop:n4-structure}(4) requires.}
+\label{supp:fig-n4-konishi}
+\end{figure}
+
+This is the $\mathcal{N}=4$ form of~\cite[Proposition~\IIref{prop:konishi}]{PaperII}, where the colour trace $I = J$ of the ghost--gaugino term of the Konishi amplitudes is traded for $\tr_\cR(\bar{\lambda}_{\dot{a}}\bar{\lambda}^{\dot{a}})$, the Konishi anomaly of Proposition~\ref{prop:konishi-norm}. In $\mathcal{N}=4$ the gaugino bilinear $B_V$ appears with coefficient $\gamma_{\mathcal{K}}/2$: the anomalous term of the supercharge and the anomalous dimension of the multiplet are one number, in line with the lifting identity. On the $\mathbf{20}'$ the class vanishes, as Proposition~\ref{prop:n4-structure}(4) predicts for a simple multiplet with $D_1 = 0$.
+
+The spectra test $D_1$ on families. With the harmonic number $h(j) = \sum_{\substack{k\in\{1,\dots,j\}\\\mathrm{harmonic\ sum}}}k^{-1}$, the eigenvalues on $\mathrm{Tw}^{ZZ}_S$ ($S\le 4$) are $\frac{g^2N}{\pi^2}h(j)$ for the even $j\le S$, the new one at spin $S$ being $h(S)$; the two-gaugino and two-field-strength twist-two families give the same form with $j$ the even superconformal spin. This is the universal twist-two anomalous dimension $\gamma(j) = \frac{g^2N}{2\pi^2}h(j)$~\cite{KotikovLipatov2003,Beisert2004}, and $j = 2$ returns $\gamma_{\mathcal{K}}$. On single-trace scalar words,
+\begin{equation}\label{supp:eq-n4-density}
+D_1 = \frac{g^2N}{4\pi^2}\sum_{\substack{\ell\\\mathrm{adjacent\ sites}}}\Big(1 - P_{\ell,\ell+1} + \tfrac{1}{2}K_{\ell,\ell+1}\Big),
+\end{equation}
+with $P$ the permutation and $K$ the trace of adjacent $\mathfrak{so}(6)$ indices, the Hamiltonian of Minahan and Zarembo~\cite{MZ2003}. On words in $Z$ and the second complex scalar $\phi_3 + \ii\phi_4$ the trace term vanishes and the cyclic spectra are those of the Heisenberg chain; on words in $Z$ and $\psi$, the $\mathfrak{su}(1|1)$ sector, the graded cyclic spectra are those of $\frac{g^2N}{4\pi^2}\sum_{\substack{\ell\\\mathrm{adjacent\ sites}}}(1-\Pi_{\ell,\ell+1})$, $\Pi$ the graded permutation, the restriction of the harmonic action~\cite{Beisert2004}. One-loop graphs meet an operator in at most two letters, so each spectrum tests a two-site kernel channel by channel.
+
+The relations~\eqref{eq:n4-relations} hold in every consistent scheme by Proposition~\ref{prop:n4-structure}(1), so computing both sides tests the whole construction: the master equation at ghost arity two, the gauge-fixing vertices, and the graphs on operators. In the $\{Q,S\}$ and $\{Q,\bar{Q}\}$ relations the free finite parts of $F_1$ along the generators involved enter, and the relations hold exactly with the combination that the arity-two part of~\eqref{supp:eq-n4-qme} imposes. The component $K_1 = -(b,x_O)D_1$ on scalar bilinears at $x_O$ is the scaling part of the conformal Killing vector of $K_b$ at $x_O$. Table~\ref{supp:tab-n4-results} collects the results. The twist-two, scalar and $\mathfrak{su}(1|1)$ spectra reproduce the known one-loop spectra~\cite{MZ2003,Beisert2004,KotikovLipatov2003,BKRS2000}, and the value on the $\mathbf{20}'$ agrees with the composite counterterm of dimensional reduction.
+
+\begin{table}[H]
+\centering
+\caption{One-loop superconformal data of $\mathcal{N}=4$ super Yang--Mills theory with $\fg = \mathfrak{su}(N)$: operators~\eqref{supp:eq-n4-konishi-ops}, class~\eqref{eq:n4-konishi-class}, density~\eqref{supp:eq-n4-density}, relations~\eqref{eq:n4-relations}.}
+\label{supp:tab-n4-results}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Quantity & One-loop value\\
+\midrule
+$D_1$ on the $\mathbf{20}'$, $\mathcal{O}_Y$ & $0$\\
+$D_1$ on Konishi $\mathcal{K}$ & $\frac{3g^2N}{2\pi^2} = 2\gamma_{\mathcal{K}}$\\
+$D_1$ on twist two: $\mathrm{Tw}^{ZZ}_S$ ($S\le 4$), two gauginos ($\le 3$ derivatives), two field strengths ($\le 1$) & $\frac{g^2N}{\pi^2}h(j)$, $j$ the even superconformal spin\\
+$D_1$ on scalar words & \eqref{supp:eq-n4-density}; $\mathfrak{su}(2)$ spectra to length $8$: Heisenberg\\
+$D_1$ on $\mathfrak{su}(1|1)$ words & graded spectra to length $6$: $\frac{g^2N}{4\pi^2}\sum_{\substack{\ell\\\mathrm{adjacent\ sites}}}(1 - \Pi_{\ell,\ell+1})$\\
+Konishi class of $Q_1$ & $\frac{\gamma_{\mathcal{K}}}{2}[B_V]$, rational, scheme-parameter free\\
+$\mathbf{20}'$ class of $Q_1$ & $0$ (coboundary)\\
+$K_1$ on scalar bilinears at $x_O$ & $-(b,x_O)\,D_1$\\
+$[K,P] = D$ on first descendants & $K_1(\partial_{b'}\mathcal{O})(0) = -(b,b')D_1\mathcal{O}$, $\mathcal{O}\in\{\mathcal{K},\mathcal{O}_Y\}$\\
+$\{Q,S\} = D + M + R$ at order $\hbar$ & on $\mathrm{Tw}^{ZZ}_S$, $S\le 3$; all $\mathfrak{su}(1|1)$ states to length $6$\\
+$\{Q,\bar{Q}\} = P$ at order $\hbar, X_1(P_b) = 0$ & on $\mathrm{Tw}^{ZZ}_S$, $S\le 2$\\
+$[D_1,Q_0] = [D_1,S_0] = 0$ & on $\mathrm{Tw}^{Z\psi}_S$, $S\le 2$ (eigenvalues $0$, $2\gamma_{\mathcal{K}}$); $\mathfrak{su}(1|1)$ to length $5$\\
+Tree-level closure with gauge fixing & \eqref{supp:eq-n4-sext} along $(\xi,\eta)$: $\Delta + M + R$; along $(\eta,\eta')$: $K$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+All statements concern $\mathcal{N}=4$ super Yang--Mills theory with gauge algebra $\mathfrak{su}(N)$ and adjoint fields on flat $\RR^4$, at one loop, with all superconformal generators carried by constant ghosts and the algebra closing on shell through $S^{(2)}$. The values were computed with the square-zero Feynman-gauge fixing and the heat-kernel cutoff; being scheme independent (Proposition~\ref{prop:n4-structure}, under coupling rigidity), they hold in every consistent scheme, dimensional reduction included, for the families and lengths of Table~\ref{supp:tab-n4-results}. Restricting the constant ghosts to one square-zero $\xi\in S_+\otimes W$, as in Proposition~\ref{prop:rigid-ghost-restriction}, turns $\hat{s}$ into the quantum differential of the holomorphic twist. The choices of Proposition~\ref{prop:n4-structure}(2) act on its one-loop part by commutators with the tree-level twisted differential and by multiples of it, both inducing zero on its cohomology, so the page differential $d_1$ is independent of them; on the chiral bilinears it reproduces the one-loop holomorphic supercharge of~\cite{BK} in every two-letter channel, up to one constant set by the normalization of $\hbar$ in the twisted theory. Finally, the Konishi class~\eqref{eq:n4-konishi-class} carries the $\mathcal{N}=1$ Konishi anomaly of~\cite[Section~\IIref{sec:one-loop}]{PaperII} and Section~\ref{sec:foundations} over to $\mathcal{N}=4$, where the size of the lift of a classical BPS operator and its anomalous dimension are two readings of one superconformal datum.

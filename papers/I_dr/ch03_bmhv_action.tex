@@ -1,0 +1,174 @@
+\section{Restored supersymmetry: the BMHV action of pure \texorpdfstring{$\mathcal{N}=1$}{N=1} SYM at one loop}\label{sec:bmhv-action}\label{sec:dr}
+
+We now carry out the program of Section~\ref{sec:symmetry} for supersymmetry in BMHV dimensional regularization~\cite{BM1977,BIKMS2021,BIKMSW2023}, in Lorenz--Feynman gauge, so that every step is an ordinary Feynman-diagram computation. We write the BMHV BV action of pure $\mathcal{N}=1$ super Yang--Mills theory (SYM) with all antifields, compute its master-equation breaking, test the one-loop Ward identities diagram by diagram, and fix the finite counterterm that restores the renormalized supersymmetry master equation.
+
+\subsection{The BMHV BV action and its master-equation breaking}\label{subsec:bmhv-sym-example}
+
+In the BMHV scheme every $d$-dimensional index splits into a four-dimensional barred part and an evanescent hat part, $g^{MN} = \bar{g}^{\mu\nu}\oplus\hat{g}^{mn}$ with $\hat{g}^m{}_m = d - 4$~\eqref{eq:regime-bmhv-split}. A loop momentum splits as $\ell^M = \bar{\ell}^\mu + \hat{\ell}^m$ with $\ell^2 = \bar{\ell}^2 + \hat{\ell}^2$, while external momenta and external field indices stay four-dimensional. We continue the four-component action $S_d$ (weight $\ee^{-S_d/\hbar}$, $d$-dimensional antibracket $\{-,-\}_d$) to $d = 4 - 2\eps$ in the spinor continuation~\eqref{eq:bmhv-gamma-cd}; its four-dimensional restriction $S = S_d|_{d=4}$ is the classical BV action, with classical differential $s_0 = \{S, -\}$. The computations use
+\begin{equation}\label{eq:bmhv-clifford}
+\begin{gathered}
+\gamma^M = \big(\bar{\gamma}^\mu\otimes\mathbf{1},\; \gamma_5\otimes\Gamma^m\big),\qquad
+\Gamma^m\Gamma^n + \Gamma^n\Gamma^m = 2\hat{g}^{mn}\mathbf{1},\\
+\hat{C}^{\hat{\alpha}\hat{\beta}} = \hat{C}^{\hat{\beta}\hat{\alpha}},\qquad
+\hat{C}^{\hat{\alpha}\hat{\gamma}}(\Gamma^m)_{\hat{\gamma}}{}^{\hat{\beta}} = -\hat{C}^{\hat{\beta}\hat{\gamma}}(\Gamma^m)_{\hat{\gamma}}{}^{\hat{\alpha}},\qquad
+\tr_{\widehat{\mathcal{S}}}\mathbf{1} = 1.
+\end{gathered}
+\end{equation}
+The hat generators are $\hat{\gamma}^m = \gamma_5\otimes\Gamma^m$, and the Majorana conjugate is $\bar{\lambda}^{\mathcal{A}A} = \lambda_{\mathcal{B}}{}^AC_d^{\mathcal{B}\mathcal{A}}$.
+
+Two constant ghosts encode the super-Poincar\'e algebra. The constant odd translation ghost $a^M$ ($\mathrm{gh}(a^M) = +1$) comes with a paired constant antifield $a^\ddagger_M$ ($\mathrm{gh}(a^\ddagger_M) = -2$, $\{a^\ddagger_M, a^N\}_d = \delta_M{}^N$). The constant commuting supersymmetry ghost is $\xi_{\mathcal{A}} = \xi_\alpha\otimes s_{0,\hat{\alpha}}$, with a fixed unit vector $s_{0,\hat{\alpha}}\hat{C}^{\hat{\alpha}\hat{\beta}}s_{0,\hat{\beta}} = 1$ and $\bar{\xi}^{\mathcal{A}} = \xi_{\mathcal{B}}C_d^{\mathcal{B}\mathcal{A}}$. Shifting antifields via $\Psi_{\mathrm{LF}} = -\int\dd^dx\,\ghc'_A(\partial^M V_M{}^A + \frac{1}{2}B'^A)$ and eliminating $B'^A = -\partial^M V_M{}^A + \ghc'^{\ddagger A}$, we write $\widehat{V}^{M\ddagger}{}_A := V^{M\ddagger}{}_A + \partial^M\ghc'_A$ for the shifted gluon antifield (the wide hat marks this gauge-fixing shift, not an evanescent component). With the minus-sign gauge and BRST convention of Appendix~\ref{app:conventions}, the result is the complete off-shell super-Poincar\'e BMHV action:
+\begin{equation}\label{eq:bmhv-full-action}
+\begin{aligned}
+S_d = \int\dd^dx\,\Big\{
+  &\tfrac{1}{4}F^A_{MN}F^{A,MN} + \tfrac{1}{2}(\partial^M V_M{}^A)^2 + \tfrac{1}{2}\bar{\lambda}^{\mathcal{A}A}(\gamma^M)_{\mathcal{A}}{}^{\mathcal{B}}(\nabla_M\lambda_{\mathcal{B}})^A - \tfrac{1}{2}D^A D^A + \tfrac{1}{2}(\ghc'^{\ddagger A})^2\\
+  &+ \big(\!-(\nabla_M\ghc)^A - \ii\bar{\xi}^{\mathcal{A}}(\gamma_M)_{\mathcal{A}}{}^{\mathcal{B}}\lambda_{\mathcal{B}}{}^A\big)\widehat{V}^{M\ddagger}{}_A + a^N(\partial_N V_M{}^A)V^{M\ddagger}{}_A\\
+  &+ \big(\!-\partial^M V_M{}^A + a^N\partial_N\ghc'_A\big)\ghc'^{\ddagger A}
++ \big(\tfrac{g}{2}C^A{}_{BC}\ghc^B\ghc^C + (\bar{\xi}^{\mathcal{A}}(\gamma^N)_{\mathcal{A}}{}^{\mathcal{B}}\xi_{\mathcal{B}})V_N{}^A + a^N\partial_N\ghc^A\big)\ghc^\ddagger_A\\
+  &+ \big(\!-(S^{MN})_{\mathcal{A}}{}^{\mathcal{B}}\xi_{\mathcal{B}}\,F^A_{MN} + (\gamma_5)_{\mathcal{A}}{}^{\mathcal{B}}\xi_{\mathcal{B}}\,D^A + g C^A{}_{BC}\ghc^B\lambda_{\mathcal{A}}{}^C + a^N\partial_N\lambda_{\mathcal{A}}{}^A\big)\lambda^{\ddagger\mathcal{A}}{}_A\\
+  &+ \big(\bar{\xi}^{\mathcal{A}}(\gamma_5)_{\mathcal{A}}{}^{\mathcal{C}}(\gamma^M)_{\mathcal{C}}{}^{\mathcal{B}}(\nabla_M\lambda_{\mathcal{B}})^A + g C^A{}_{BC}\ghc^B D^C + a^N\partial_N D^A\big)D^\ddagger_A\Big\}\\
+  &+ \big(\bar{\xi}^{\mathcal{A}}(\gamma^M)_{\mathcal{A}}{}^{\mathcal{B}}\xi_{\mathcal{B}}\big)\,a^\ddagger_M.
+\end{aligned}
+\end{equation}
+Here $+(\bar{\xi}\gamma^M\xi)a^\ddagger_M$ generates the super-Poincar\'e closure $\{S_d, a^M\}_d = \bar{\xi}\gamma^M\xi$; the constant $a^M, a^\ddagger_M$ carry no propagators. In strict $d = 4$, Fierz completeness makes $\{S, S\} = 0$ hold identically across all fields and antifields.
+
+In $d = 4 - 2\eps$ dimensions, gauge BRST remains exact ($\{S_d, S_d\}_d|_{\xi=0} = 0$),\footnote{Here $\{S_d, S_d\}_d|_{\xi=0} = 0$ holds because the gaugino $\lambda_{\mathcal{A}}{}^A$ transforms in the real (vectorlike) adjoint representation, where left- and right-handed Weyl components share the same gauge generator without $\gamma_5$ projectors. In a general chiral representation $\cR$, by contrast, $\{S_d, S_d\}_d|_{\xi=0}$ is nonzero and supported in the $(d-4)$ hat subspace, because $[\gamma_5, \hat{\gamma}^m] = 0$ breaks $(d-4)$-dimensional gauge invariance. This matches chiral gauge theories such as the electroweak Standard Model in BMHV regularization~\cite{BIMS2020,BIKMSW2023,KSW2026,Weisswange2026}; Section~\ref{subsec:bmhv-general} analyzes it for arbitrary $\cR$.} and the $V^{M\ddagger}{}_A, \ghc^\ddagger_A, \ghc'^{\ddagger A}, a^\ddagger_M$ components of $\{S_d, S_d\}_d$ vanish identically in every $d$.
+
+This leaves as the complete master-equation breaking, including all antifield terms, the Grassmann-odd Fierz-evanescent functional
+\begin{equation}\label{eq:bmhv-cme-defect}
+\begin{aligned}
+\Delta_0 := \tfrac{1}{2}\{S_d, S_d\}_d = \int\dd^dx\,\Big\{
+  &-\tfrac{\ii g}{2}C_{ABC}\big(\bar{\lambda}^{\mathcal{A}A}(\gamma^M)_{\mathcal{A}}{}^{\mathcal{B}}\lambda_{\mathcal{B}}{}^C\big)\big(\bar{\xi}^{\mathcal{C}}(\gamma_M)_{\mathcal{C}}{}^{\mathcal{E}}\lambda_{\mathcal{E}}{}^B\big)\\
+  &+ \Big[\big(\slashed{\nabla}\gamma^N\xi\big)_{\mathcal{A}}\big(\bar{\xi}\gamma_N\lambda\big) - \xi_{\mathcal{A}}\big(\bar{\xi}\slashed{\nabla}\lambda\big)\\
+  &\quad\;\; + (\gamma_5\xi)_{\mathcal{A}}\big(\bar{\xi}\gamma_5\slashed{\nabla}\lambda\big) + (\bar{\xi}\gamma^N\xi)\nabla_N\lambda_{\mathcal{A}}\Big]^A\lambda^{\ddagger\mathcal{A}}{}_A\\
+  &- \ii g C^A{}_{BC}\big(\bar{\xi}\gamma_5\gamma^M\lambda^C\big)\big(\bar{\xi}\gamma_M\lambda^B\big)\,D^\ddagger_A\Big\}.
+\end{aligned}
+\end{equation}
+Its first line is the cubic gaugino term whose four-dimensional Fierz cancellation fails at $d \neq 4$; the second and third lines are the corresponding failures on the $\lambda^\ddagger$ and $D^\ddagger$ antifield vertices. Every term vanishes at $d = 4$ by a Fierz identity. Inserted into a UV-divergent loop, however, an evanescent numerator meets a $1/\eps$ pole and leaves a finite local remainder; the one-loop Ward identities below measure exactly this remainder.
+
+\subsection{One-loop self-energies, BRST transversality and the minimal counterterm}\label{subsec:bmhv-selfenergies}
+
+We use $d$-dimensional propagators with the loop factors $\mathcal{N}_{\mathrm{loop}} := \frac{\Gamma(2-d/2)}{(4\pi)^{d/2}}$, $\Delta_x := x(1-x)p^2$ and $I_0(p^2) := \int_0^1\dd x\,\Delta_x^{\frac{d}{2}-2}$:
+\begin{equation}\label{eq:bmhv-propagators}
+\begin{gathered}
+\langle V_M{}^A(p)\,V_N{}^B(-p)\rangle_{0,d} = \frac{\hbar\delta^{AB}g_{MN}}{p^2},\qquad
+\langle\ghc^A(p)\,\ghc'_B(-p)\rangle_{0,d} = \frac{\hbar\delta^A{}_B}{p^2},\\
+\langle\lambda_{\mathcal{A}}{}^A(p)\,\lambda_{\mathcal{B}}{}^B(-p)\rangle_{0,d} = -\frac{\ii\hbar\delta^{AB}\slashed{p}_{\mathcal{A}}{}^{\mathcal{C}}C_{d,\mathcal{C}\mathcal{B}}}{p^2}.
+\end{gathered}
+\end{equation}
+The one-loop diagrams of the gauge and gaugino two- and three-point functions are drawn in Figure~\ref{fig:sym-selfenergies}. The four amputated gluon self-energy bubbles (a1)--(a4), the gluon, ghost and gaugino loops and the tadpole, have the poles $\delta^{AB}\frac{g^2C_2(\fg)}{16\pi^2\eps}$ times $\frac{19}{12}p^2g^{\mu\nu} - \frac{11}{6}p^\mu p^\nu$, $\frac{1}{12}p^2g^{\mu\nu} + \frac{1}{6}p^\mu p^\nu$, $-\frac{2}{3}p^2g^{\mu\nu} + \frac{2}{3}p^\mu p^\nu$ and $0$ (\ghkey{dr-engine-selfenergy}{evaluation}), and they sum to the transverse vacuum polarization
+\[
+\Pi^{AB,\mu\nu}_{VV,\mathrm{1\text{-}loop}}(p) = g^2 C_2(\fg)\delta^{AB}\mathcal{N}_{\mathrm{loop}}\tfrac{d+2}{2(d-1)}(p^2 g^{\mu\nu}-p^\mu p^\nu)I_0(p^2).
+\]
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.8\linewidth]{fig_sym_selfenergies.pdf}
+\caption{Complete one-loop self-energies and vertex renormalization of pure $\mathcal{N}=1$ SYM in Feynman gauge. Line styles: wavy, gluon; solid, gaugino; dotted arrowed, Faddeev--Popov ghost; $\otimes$, counterterm insertion. (a1)--(a4) The four amputated gluon self-energy bubbles ($Z_V = 1 + \hat{\eps}$); (b1)--(b3) the gaugino self-energy ($Z_\lambda = 1 - \hat{\eps}$), ghost self-energy ($Z_{\ghc}Z_{\ghc'} = 1 + \frac{1}{2}\hat{\eps}$), and gluon--gaugino vertex ($Z_g = 1 - \frac{3}{2}\hat{\eps}$); (b4) the subtracting $\overline{\mathrm{MS}}$ counterterms~\eqref{eq:bmhv-sct-msbar}.}
+\label{fig:sym-selfenergies}
+\end{figure}
+
+The $1/\eps$ pole of the gluon self-energy, together with the gaugino self-energy pole$/\text{tree} = +1$, the ghost self-energy pole$/\text{tree} = -\frac{1}{2}$, and the vertex pole of Figure~\ref{fig:sym-selfenergies}(b1)--(b3), is subtracted inside the renormalized correlation functions of $S_d + \hbar S_{\mathrm{ct}}^{\overline{\mathrm{MS}}}$. In the local shorthand $\hat{\eps} := \frac{g^2 C_2(\fg)}{16\pi^2}(\frac{1}{\eps}-\gamma_{\mathrm{EM}}+\ln 4\pi)$, with $Z_V = 1+\hat{\eps}$, $Z_\lambda = 1-\hat{\eps}$, $Z_{\ghc}Z_{\ghc'} = 1+\frac{1}{2}\hat{\eps}$ and $Z_g = 1-\frac{3}{2}\hat{\eps}$, the counterterm reads
+\begin{equation}\label{eq:bmhv-sct-msbar}
+\begin{aligned}
+S_{\mathrm{ct}}^{\overline{\mathrm{MS}}} = \hat{\eps}\int\dd^4x\,\Big[
+  &\tfrac{1}{4}(\partial_\mu V_\nu{}^A - \partial_\nu V_\mu{}^A)^2 - \tfrac{g^2}{4}C^A{}_{BC}C^A{}_{EG}V_\mu{}^B V_\nu{}^C V^{\mu E}V^{\nu G}\\
+  &- \tfrac{1}{2}\bar{\lambda}^{\alpha A}(\bar{\gamma}^\mu)_\alpha{}^\beta\big(\partial_\mu\lambda_\beta{}^A + 2g C^A{}_{BC}V_\mu{}^B\lambda_\beta{}^C\big) + \tfrac{1}{2}(\partial^\mu\ghc'_A)\big(\partial_\mu\ghc^A - g C^A{}_{BC}V_\mu{}^B\ghc^C\big)\Big].
+\end{aligned}
+\end{equation}
+At this divergent level $S_{\mathrm{ct}}^{\overline{\mathrm{MS}}}$ is still supersymmetric: gauge and gaugino interactions share the coupling renormalization $\delta Z_g = -\frac{3}{2}\hat{\eps}$ modulo canonical field rescalings. Finite counterterms that break classical supersymmetry are needed in addition, as we now show.
+
+The gauge sector is tested by the pure BRST identity at order $\xi^0$, on the BRST variation $\delta\langle V_\mu{}^A\ghc'_B\rangle = \langle\{S_d,V_\mu{}^A\}_d(p)\,\ghc'_B(-p)\rangle + \langle V_\mu{}^A(p)\,\{S_d,\ghc'_B\}_d(-p)\rangle$ of the gluon--antighost two-point function. The two trees (a1)--(a2) cancel, $\big(-\frac{\ii}{p^2} + \frac{\ii}{p^2}\big)\hbar\delta^A{}_B p_\mu = 0$, and the five bare one-loop classes (a3)--(b3) sum to zero in every dimension $d$:
+\begin{equation}\label{eq:bmhv-vcb-five}
+\begin{aligned}
+\delta\big\langle V_\mu{}^A(p)\,\ghc'_B(-p)\big\rangle_{\mathrm{1\text{-}loop}} &= \hbar\delta^A{}_B p_\mu\,\frac{\ii g^2 C_2(\fg)\mathcal{N}_{\mathrm{loop}}}{p^2}\int_0^1\dd x\,\Delta_x^{\frac{d}{2}-2}\\
+  &\quad\times\Big[\underbrace{+\tfrac{1}{2}}_{\text{(a3) }\langle(-\partial_\mu\ghc)\ghc'\rangle} + \underbrace{(-x)}_{\text{(a4) }\langle(-gCV_\mu\ghc)\ghc'\rangle} + \underbrace{-\tfrac{1}{4}}_{\text{(b1) ghost }\langle V_\mu(-\partial\cdot V)\rangle}\\
+  &\qquad + \underbrace{-\tfrac{(2d-3)(d-1)x^2-(d^2-d-1)x}{d-2}}_{\text{(b2) gluon }\langle V_\mu(-\partial\cdot V)\rangle} + \underbrace{0}_{\text{(b3) gaugino}}\Big] \equiv 0.
+\end{aligned}
+\end{equation}
+Furthermore, a finite gluon counterterm (b4) preserves $\delta\langle V_\mu\ghc'\rangle = 0$ precisely when its quadratic two-gluon vertex is transverse along $p^\nu$, i.e.\ when it is a multiple $+\frac{a}{4}F^A_{\mu\nu}F^{A\mu\nu}$.
+
+
+\subsection{The supersymmetry Ward identity and the restoring counterterm}\label{subsec:bmhv-susy-ward}
+
+The supersymmetry identity is tested on the gluon--gaugino two-point function at order $\xi^1$, using all diagrams of Figure~\ref{fig:sym-susy-ward-12}. Expand
+\begin{equation}\label{eq:bmhv-vlam-def}
+\Big[\big\langle\{S_d,V_\mu{}^A\}_d(p)\,\lambda_\sigma{}^B(-p)\big\rangle + \big\langle V_\mu{}^A(p)\,\{S_d,\lambda_\sigma{}^B\}_d(-p)\big\rangle\Big]_{\xi^1} = \hbar\delta^{AB}\big[K_1\,p_\mu\xi_\sigma - K_2\,(\bar{\gamma}_\mu\slashed{p})_\sigma{}^\delta\xi_\delta\big],
+\end{equation}
+where the combination $p_\mu\delta_\sigma{}^\delta - (\bar{\gamma}_\mu\slashed{p})_\sigma{}^\delta$ is transverse, $p^\mu[p_\mu\delta_\sigma{}^\delta - (\bar{\gamma}_\mu\slashed{p})_\sigma{}^\delta] = (p^2 - \slashed{p}^2)\delta_\sigma{}^\delta = 0$. The trees~\eqref{eq:tree-feynman-failure}--\eqref{eq:tree-brst-rescue} cancel. The nonvanishing one-loop classes, drawn individually in Figure~\ref{fig:sym-susy-ward-12}(T1)--(G3b) with their external supersymmetry-ghost legs, split into the pure-$Q_\xi$ classes (T1)--(T3) ($\mathcal{T}_1 + \mathcal{T}_2^{\mathrm{lin}} + \mathcal{T}_2^{\mathrm{quad}}$, pole residues $+\frac{3}{2}, +\frac{3}{2}$ in $K_1, K_2$) and the BRST--$S_{\lambda\ghc'}$ ghost-mixing classes (G1a)--(G3b) ($\mathcal{G}_1^{\mathrm{lin}} + \mathcal{G}_1^{\mathrm{quad}} + \mathcal{G}_2$, opposite residues $-\frac{3}{2}, -\frac{3}{2}$), where $S_{\lambda\ghc'}$ is the gaugino--antighost vertex~\eqref{eq:tree-mixing-vertex}. Their $d$-dimensional sum is UV-finite, yet retains a nonzero $d \to 4$ limit:
+\begin{equation}\label{eq:bmhv-vlam-sum}
+\begin{aligned}
+K_1^{(1)}(d) &= +K_2^{(1)}(d) = \frac{g^2 C_2(\fg)\mathcal{N}_{\mathrm{loop}}}{p^2}\int_0^1\dd x\,\Big[\frac{2(4d-7)}{d-2}x^2 - \frac{15d-28}{d-2}x + \frac{d+6}{2}\Big]\Delta_x^{\frac{d}{2}-2}\\
+&= \frac{g^2 C_2(\fg)\mathcal{N}_{\mathrm{loop}}}{p^2}\,\frac{(d-2)(d-4)}{2(d-1)}\,I_0(p^2) \;\xrightarrow{d=4-2\eps\to 4}\; -\frac{g^2 C_2(\fg)}{24\pi^2 p^2} \neq 0.
+\end{aligned}
+\end{equation}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.8\linewidth]{fig_sym_susy_ward_12.pdf}
+\caption{Complete diagram atlas of the one-loop supersymmetry Ward identity $\delta\langle V_\mu{}^A(p)\,\lambda_\sigma{}^B(-p)\rangle|_{\xi^1}$. Line styles as in Figure~\ref{fig:sym-selfenergies}; purple dashed external leg, the constant supersymmetry ghost $\xi$; open red circle $S_{\lambda\ghc'}$, the gaugino--antighost vertex~\eqref{eq:tree-mixing-vertex}; crimson double-rail slashed edge, the Dirac-delta BV cut $\Delta_0$. (T1)--(T3) The pure-$Q_\xi$ classes (pole $+\frac{3}{2}$); (G1a)--(G3b) the BRST--$S_{\lambda\ghc'}$ ghost-mixing classes (pole $-\frac{3}{2}$); (R1)--(R2) their UV-finite evanescent sum $\frac{1}{\hbar}\langle V_\mu\lambda_\sigma\Delta_0\rangle_{\mathrm{1\text{-}loop}} \mapsto -\frac{g^2 C_2(\fg)}{24\pi^2 p^2}$~\eqref{eq:bmhv-vlam-sum}, canceled by $\delta S_{\mathrm{recover\ susy}}$~\eqref{eq:bmhv-s-recover} ($a - b = \frac{g^2 C_2(\fg)}{24\pi^2}$).}
+\label{fig:sym-susy-ward-12}
+\end{figure}
+
+
+In the BV Ward-identity language of Section~\ref{subsec:ward-schwinger}, this finite remainder equals the QME defect correlator $+\frac{1}{\hbar}\langle V_\mu{}^A(p)\,\lambda_\sigma{}^B(-p)\,\Delta_0\rangle_{\mathrm{1\text{-}loop}}$. Contracting two gauginos of the $\mathcal{O}(\xi^1)$ cubic vertex in $\Delta_0$~\eqref{eq:bmhv-cme-defect} with the bulk $g\bar{\lambda}\gamma^N V_N\lambda$ vertex forms a UV-divergent gaugino bubble (Figure~\ref{fig:sym-susy-ward-12}(R1)). There $(d-4)\times\frac{1}{\eps} \to -2$ leaves the finite local QME defect $-\frac{g^2 C_2(\fg)}{24\pi^2}\int\dd^4x\,(\nabla^\mu F^A_{\mu\nu})(\ii\bar{\xi}^\alpha(\bar{\gamma}^\nu)_\alpha{}^\beta\lambda_\beta{}^A)$.
+
+Restrict first to the pure-field sector ($\Phi^\ddagger = \ghc' = D = 0$). With $S_V := \frac{1}{4}\int\dd^4x\,F^A_{\mu\nu}F^{A\mu\nu}$ and $S_\lambda := \frac{1}{2}\int\dd^4x\,\bar{\lambda}^{\alpha A}(\bar{\gamma}^\mu)_\alpha{}^\beta(\nabla_\mu\lambda_\beta)^A$, the gauge-invariant finite counterterm family (Figure~\ref{fig:sym-susy-ward-12}(R2))
+\begin{equation}\label{eq:bmhv-s-recover}
+\delta S_{\mathrm{recover\ susy}} = \hbar\big(a\,S_V + b\,S_\lambda\big),\qquad
+a - b = \frac{g^2 C_2(\fg)}{24\pi^2},
+\end{equation}
+for instance $a = +\frac{g^2C_2(\fg)}{24\pi^2}$, $b = 0$, preserves $\delta\langle V_\mu\ghc'\rangle = 0$ and contributes $+\hbar\delta^{AB}\frac{a-b}{p^2}(p_\mu\xi_\sigma - (\bar{\gamma}_\mu\slashed{p})_\sigma{}^\delta\xi_\delta)$, which cancels~\eqref{eq:bmhv-vlam-sum} at all $p_\mu$; $a \neq b$ breaks classical supersymmetry to compensate the Fierz breaking of the regulator (\ghkey{dr-engine-restore}{evaluation}). In contrast with the scale example, no non-exact term arises in $H^1(\Oloc, s_0)$, and supersymmetry is recovered at one loop, and in fact at every loop order~\cite{MPW,Brandt} (Paper~III~\cite{PaperIII}, Section~\IIIref{sec:all-loop}).
+
+\subsection{All one-loop subgraphs of the master equation, fields and antifields included}\label{subsec:bmhv-frontal-qme}
+
+All these checks follow at once from the one-loop bridgeless subgraphs of $\frac{1}{2}\{S_{\mathrm{tot}}, S_{\mathrm{tot}}\}_d$ inserted into renormalized correlators~\eqref{eq:ren-qme-criterion}, with $S_{\mathrm{tot}} = S_d + \hbar S_{\mathrm{ct}}^{\overline{\mathrm{MS}},\mathrm{full}} + \hbar\,\delta S_1 + \mathcal{O}(\hbar^2)$ and the counterterms of Section~\ref{subsec:bmhv-antifield-ct}. On four-dimensional states the tree-level counterterm bracket vanishes, because $S_{\mathrm{ct}}^{\overline{\mathrm{MS}},\mathrm{full}}$ is $s_0$-closed, and so does the tree-level $\Delta_0$. The renormalized master equation therefore reduces to $\lim_{\eps\to 0}\Delta_0|_{\mathrm{1\text{-}loop,irr}} + \hbar\{S, \delta S_1\} = 0$, where in each UV-divergent bridgeless subgraph $(d-4)\times\frac{1}{\eps} \to -2$ leaves a local operator of dimension at most four and ghost number $+1$.
+
+At $\mathcal{O}(\xi^0)$ no subgraph exists. At $\mathcal{O}(\xi^1)$ the $V\lambda$ bubble (Figure~\ref{fig:sym-susy-ward-12}(R1)), the $VV\lambda$ triangle and the $VVV\lambda$ box sum to $-\hbar\frac{g^2C_2(\fg)}{24\pi^2}\{S, S_V\}$, which reproduces~\eqref{eq:bmhv-vlam-sum} with its non-abelian completions and fixes $a - b$ in~\eqref{eq:bmhv-s-recover}; the $\lambda^3$ triangle vanishes because $\Sym^3((\tfrac{1}{2},0)\oplus(0,\tfrac{1}{2}))$ has no $\Spin(4)$-invariant pairing with $\xi$, and with antifields every $\mathcal{O}(\xi^1)$ subgraph is reducible or UV-convergent.
+
+At $\mathcal{O}(\xi^{\ge 2})$ the $D^\ddagger V^n$ loops vanish by $\{\bar{\gamma}^\mu, \gamma_5\} = 0$, the hat-gluon exchanges on the $\lambda^\ddagger$ line cancel within~\eqref{eq:bmhv-cme-defect}, and the $(\gamma_5\xi)(\bar{\xi}\gamma_5\hat{\gamma}^m\nabla_m\lambda)$ term leaves
+  \begin{equation}\label{eq:bmhv-xi2-antifield-defect}
+  \lim_{\eps\to 0}\Delta_0\Big|_{\mathrm{1\text{-}loop},\,\Phi^\ddagger\neq 0}
+  = -\hbar\,\frac{g^2 C_2(\fg)}{16\pi^2}\int\dd^4x\,\big((\gamma_5\xi)_\alpha\lambda^{\ddagger\alpha}{}_A\big)\Big(\bar{\xi}\gamma_5\slashed{\nabla}\lambda^A - (\bar{\xi}\bar{\gamma}^\mu\xi)\nabla_\mu D^\ddagger_A\Big),
+  \end{equation}
+which equals $-\{S,\, \hbar\frac{g^2C_2(\fg)}{32\pi^2}\int\dd^4x\,((\gamma_5\xi)_\alpha\lambda^{\ddagger\alpha}{}_A)^2\}$ and is cancelled by that single quadratic-antifield counterterm. The subgraphs are evaluated one by one in the extended article (\ghkey{ext-dr}{Section~3.1.6}).
+
+\subsection{The full one-loop counterterm space}\label{subsec:bmhv-antifield-ct}
+
+For four-dimensional external states at one loop the evanescent gauge components $\hat{V}_m{}^A$ propagate inside loops alone, so their separate counterterms, which enter at higher loops~\cite{BIMS2020,BIKMS2021}, are set aside. The $O(4)$-, parity- and colour-invariant renormalizable counterterms at fixed Feynman gauge span the pure-field monomials, the BRST antifield monomials at $\mathcal{O}(\xi^0)$, the supersymmetry antifield monomials at $\mathcal{O}(\xi^1)$, and two monomials at $\mathcal{O}(\xi^2)$. They are organized by the canonical BV generators of ghost number $-1$~\cite{MPW}, including the gauge-fixing generator with $\{S, \mathcal{F}_{\mathrm{gf}}\} = -\frac{1}{2}\int\dd^4x\,(\partial^\mu V_\mu{}^A - \ghc'^{\ddagger A})^2$:
+\begin{equation}\label{eq:bmhv-bv-generators}
+\begin{aligned}
+\widehat{\mathcal{N}}_V &:= \!\int\!\dd^4x\,V_\mu{}^A\widehat{V}^{\mu\ddagger}{}_A, &
+\mathcal{N}_\lambda &:= \!\int\!\dd^4x\,\lambda_\alpha{}^A\lambda^{\ddagger\alpha}{}_A, &
+\mathcal{N}_D &:= \!\int\!\dd^4x\,D^A D^\ddagger_A,\\
+\mathcal{N}_{\ghc} &:= \!\int\!\dd^4x\,\ghc^A\ghc^\ddagger_A, &
+\mathcal{F}_{D^\ddagger\lambda^\ddagger} &:= \!\int\!\dd^4x\,\big((\gamma_5\xi)_\alpha\lambda^{\ddagger\alpha}{}_A\big)\,D^\ddagger_A, &
+\mathcal{F}_{\mathrm{gf}} &:= \tfrac{1}{2}\!\int\!\dd^4x\,\ghc'_A\big(\partial^\mu V_\mu{}^A - \ghc'^{\ddagger A}\big).
+\end{aligned}
+\end{equation}
+All $1/\eps$ poles of fields and antifields are absorbed by the $s_0$-invariant counterterm
+\begin{equation}\label{eq:bmhv-sct-full}
+S_{\mathrm{ct}}^{\overline{\mathrm{MS}},\mathrm{full}} = -\tfrac{3}{2}\hat{\eps}\,g\frac{\partial S}{\partial g} + \Big\{S,\; -\tfrac{1}{2}\hat{\eps}\widehat{\mathcal{N}}_V + \tfrac{1}{2}\hat{\eps}\mathcal{N}_\lambda - \hat{\eps}\mathcal{N}_{\ghc} - \tfrac{1}{2}\hat{\eps}\mathcal{F}_{D^\ddagger\lambda^\ddagger}\Big\}.
+\end{equation}
+where the last generator keeps the $D\lambda^\ddagger$ counterterm zero while matching the kinetic pole on $D^\ddagger\slashed{\partial}\lambda$. At the finite level, requiring the one-loop master equation of Section~\ref{subsec:bmhv-frontal-qme} to hold leaves, together with the gauge-parameter direction $\hbar z_{\mathrm{gf}}\{S, \mathcal{F}_{\mathrm{gf}}\}$, a six-parameter affine family of finite one-loop counterterms at fixed gauge:
+\begin{equation}\label{eq:bmhv-full-finite-ct}
+\hbar\,\delta S_1
+= \delta S_{\mathrm{recover\ susy}}^{\mathrm{part}}
++ \hbar\,z_g\,g\frac{\partial S}{\partial g}
++ \hbar\Big\{S,\; z_V\widehat{\mathcal{N}}_V + z_\lambda\mathcal{N}_\lambda + z_D\mathcal{N}_D + z_{\ghc}\mathcal{N}_{\ghc} + z_{D^\ddagger\lambda^\ddagger}\mathcal{F}_{D^\ddagger\lambda^\ddagger} + z_{\mathrm{gf}}\mathcal{F}_{\mathrm{gf}}\Big\}.
+\end{equation}
+Here
+\[
+\delta S_{\mathrm{recover\ susy}}^{\mathrm{part}} = \hbar\frac{g^2 C_2(\fg)}{24\pi^2}S_V + \hbar\frac{g^2 C_2(\fg)}{32\pi^2}\int\dd^4x\,\big((\gamma_5\xi)_\alpha\lambda^{\ddagger\alpha}{}_A\big)^2
+\]
+is the fixed particular restoring counterterm, read off directly from the one-loop subgraphs of $\Delta_0$ in Section~\ref{subsec:bmhv-frontal-qme}.
+The parameter $z_g$ is the \emph{finite coupling redefinition} $g \mapsto (1 + \hbar z_g)g$, spanning $H^0(\Oloc, s_0)$; the others are canonical field and antifield rescalings, the shift $D^A \mapsto D^A + \hbar z_{D^\ddagger\lambda^\ddagger}(\gamma_5\xi)_\alpha\lambda^{\ddagger\alpha}{}_A$, and a rescaling of the Lorenz gauge parameter. Including antifields lets the component kinetic coefficients vary,
+\begin{equation}\label{eq:bmhv-ab-general}
+a = -2z_V + \frac{g^2 C_2(\fg)}{24\pi^2},\qquad
+b = -2z_\lambda\qquad
+\Big(\text{collapsing at }z_V = z_\lambda = z_g\text{ to }a + b = -4z_g + \frac{g^2 C_2(\fg)}{24\pi^2}\Big).
+\end{equation}
+while every term $\{S, \mathcal{F}_{\mathrm{fin}}\}$ stays $s_0$-exact and leaves observables and cohomology classes unchanged.
+
+The apparent independence of $(z_V, z_\lambda, z_D)$ comes from the antifield sector: $\{S, z_\Phi\mathcal{N}_\Phi\}$ rescales $\Phi \mapsto (1 - \hbar z_\Phi)\Phi$ and $\Phi^\ddagger \mapsto (1 + \hbar z_\Phi)\Phi^\ddagger$ at once, which compensates unequal kinetic normalizations through the supersymmetry transformations carried by the antifields.\footnote{With $\{\mathcal{N}_\Phi, \Phi\} = +\Phi$ and $\{\mathcal{N}_\Phi, \Phi^\ddagger\} = -\Phi^\ddagger$, one has $\{S, z_\Phi\mathcal{N}_\Phi\} = -z_\Phi(\Phi\,\partial_\Phi - \Phi^\ddagger\partial_{\Phi^\ddagger})S$; for the gluon, $z_V = -\frac{1}{2}\hat{\eps}$ in~\eqref{eq:bmhv-sct-full} rescales $V_\mu \mapsto (1 + \frac{1}{2}\hat{\eps})V_\mu$ and gives $Z_V = 1 + \hat{\eps}$ on the kinetic term, and a finite $z_V$ shifts the coefficient of $S_V$ by $-2z_V$, as in~\eqref{eq:bmhv-ab-general}.} Modulo these infinitesimal canonical transformations the single physical deformation is $g\frac{\partial S}{\partial g} \in H^0(\Oloc, s_0)$, which rescales the three components $(gV_\mu, g\lambda_\alpha, gD)$ of the vector multiplet by the common factor $Z_g^{-2}$.
+
+Two lessons follow. A finite regulator defect of the master equation either lies in the image of $s_0$ and is removed by a finite counterterm, as for supersymmetry, or it is a genuine anomaly, a nonzero class in $H^1(\Oloc, s_0)$, as for scale and chiral symmetry. And once the bulk master equation holds, $\hat{s}$ squares to zero, so renormalized observables are $\hat{s}$-closed operators modulo $\hat{s}$-exact ones; the next section makes this precise on composite operators.

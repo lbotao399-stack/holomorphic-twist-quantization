@@ -1,0 +1,72 @@
+\section{Conventions}\label{app:conventions}
+
+We work on flat Euclidean $\RR^4$ with metric $\delta_{\mu\nu}$, so that $p^2 \ge 0$; spinors and supersymmetry follow~\cite[Ch.~26]{Weinberg}, and the bispinor coordinates and the holomorphic twist follow~\cite[\S\S2--3, App.~A]{LLC}. They agree with~\cite[Appendix~\Iref{app:conventions}]{PaperI} and~\cite[Appendix~\IIref{app:conventions}]{PaperII}.
+
+\subsection{Gauge and BRST signs}\label{app:conv-gauge}
+
+The gauge algebra $\fg$ carries the invariant form $\kappa_{AB}$ and Hermitian generators with $[t_B, t_C] = \ii C^A{}_{BC}t_A$; chiral matter lives in a finite-dimensional representation $\cR$ with generators $(t_A)^I{}_J$. The covariant derivative is $\nabla_\mu = \partial_\mu - \ii gV_\mu$, so that $(\nabla_\mu\phi)^I = \partial_\mu\phi^I - \ii gV_\mu{}^A(t_A)^I{}_J\phi^J$, $(\nabla_\mu\ghc)^A = \partial_\mu\ghc^A + gC^A{}_{BC}V_\mu{}^B\ghc^C$ and $f_{\mu\nu}{}^A = \partial_\mu V_\nu{}^A - \partial_\nu V_\mu{}^A + gC^A{}_{BC}V_\mu{}^BV_\nu{}^C$. With the ghost $\ghc^A$ of ghost number one, the BRST and gauge transformations are
+\begin{equation}\label{eq:app-brst-sign}
+s_{\mathrm{BRST}}V_\mu{}^A = -(\nabla_\mu\ghc)^A,\qquad
+s_{\mathrm{BRST}}\ghc^A = +\tfrac{g}{2}C^A{}_{BC}\ghc^B\ghc^C,\qquad
+\delta_{\mathrm{gauge}}\phi^I = -\ii g\ghc^A(t_A)^I{}_J\phi^J .
+\end{equation}
+The opposite convention $\nabla_\mu = \partial_\mu + \ii gV_\mu$ follows by $g \mapsto -g$; terms even in $g$, such as every coefficient of order $g^2$ or $g^2\Wb$ in the loop corrections, agree in both conventions.
+
+\subsection{Spinors, bispinor coordinates and the twisting supercharge}\label{app:conv-bispinor}
+
+Chiral spinor indices are $a, b \in \{+,-\}$ and antichiral ones $\dot{a}, \dot{b} \in \{\dot{+},\dot{-}\}$, with $\varepsilon^{+-} = \varepsilon^{\dot{+}\dot{-}} = +1 = -\varepsilon_{+-}$. The intertwiners are $(\sigma^\mu)_{a\dot{b}} = (-\ii\mathbf{1}_2, \sigma_1, \sigma_2, \sigma_3)_{a\dot{b}}$, the chiral blocks of the spin generator $S^{\mu\nu} = -\frac{\ii}{4}[\gamma^\mu, \gamma^\nu]_-$ are $(S_L^{\mu\nu})_a{}^b$ and $(S_R^{\mu\nu})^{\dot{a}}{}_{\dot{b}}$, and $(\sigma^\mu)_{a\dot{a}}(\sigma_\mu)_{b\dot{b}} = -2\varepsilon_{ab}\varepsilon_{\dot{a}\dot{b}}$. The super-Poincar\'e algebra has $\{Q_a, \bar{Q}_{\dot{b}}\} = 2(\sigma^\mu)_{a\dot{b}}P_\mu$ and $\{Q_a, Q_b\} = 0$, and the spinor $\xi_0{}^a := \delta^a{}_-$ selects the twisting supercharge $Q_- := \xi_0{}^aQ_a$, with $Q_-^2 = 0$. The bispinor coordinates $x^{a\dot{a}} := x^\mu(\bar{\sigma}_\mu)^{\dot{a}a}$ give the holomorphic coordinates $z^{\dot{a}} := x^{+\dot{a}}$ and the derivatives $\partial_{a\dot{a}} := (\sigma^\mu)_{a\dot{a}}\partial_\mu$:
+\begin{equation}\label{eq:z-coords}
+\begin{aligned}
+x^{+\dot{+}} &= -(x^3 + \ii x^0), & x^{+\dot{-}} &= -(x^1 + \ii x^2), &
+x^{-\dot{+}} &= -(x^1 - \ii x^2), & x^{-\dot{-}} &= x^3 - \ii x^0,\\
+\partial_{+\dot{+}} &= \partial_3 - \ii\partial_0, & \partial_{+\dot{-}} &= \partial_1 - \ii\partial_2, &
+\partial_{-\dot{+}} &= \partial_1 + \ii\partial_2, & \partial_{-\dot{-}} &= -\partial_3 - \ii\partial_0 .
+\end{aligned}
+\end{equation}
+The holomorphic volume form is $\Omega := 2\,\dd x^{+\dot{+}}\wedge\dd x^{+\dot{-}}$ and the Dolbeault operator is $\dbar = \dd x^{-\dot{a}}\frac{\partial}{\partial x^{-\dot{a}}}$. Two consequences enter the construction of the twist.
+
+\begin{proposition}[Bispinor Laplacian, volume form, and gaugino--ghost soldering~{\cite[Table~8, Eq.~(3.15)]{LLC}}]\label{prop:spinor-soldering}\leavevmode
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item The flat Laplacian is $-\nabla^2 := -\delta^{\mu\nu}\partial_\mu\partial_\nu = \partial_{+\dot{a}}\partial_-{}^{\dot{a}}$, and $\Omega\wedge\dd x^{-\dot{+}}\wedge\dd x^{-\dot{-}} = -8\,\dd^4x$.
+  \item Under $s_{\mathrm{BRST}}V_\mu{}^A = -(\nabla_\mu\ghc)^A$ and $Q_\xi V_\mu{}^A = -\xi^b(\sigma_\mu)_{b\dot{c}}\bar{\lambda}^{\dot{c}A}$, the specialization $\xi_0{}^b = \delta^b{}_-$ gives $(s_{\mathrm{BRST}} + Q_-)V_{+\dot{a}}{}^A = -(\nabla_{+\dot{a}}\ghc)^A - 2\bar{\lambda}_{\dot{a}}{}^A$ and $Q_-V_{-\dot{a}}{}^A = 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+Both items are direct computations from~\eqref{eq:z-coords} and, for~(2), the Fierz relation above at $\xi_{0,+} = -1$, $\xi_{0,-} = 0$. Full computation: Supplementary Section~\Sref{supp:twist-soldering}.
+\end{proof}
+
+\subsection{Superspace and gradings}\label{app:conv-superspace}
+
+Flat superspace has coordinates $(x^\mu, \theta^a, \bar{\theta}^{\dot{a}})$, with $\int\dd^2\theta\,(\theta^a\theta_a) = 1$, $\int\dd^2\bar{\theta}\,(\bar{\theta}_{\dot{a}}\bar{\theta}^{\dot{a}}) = 1$, $\int\dd^4\theta := -\int\dd^2\theta\,\dd^2\bar{\theta}$ and the half-chiral integral $\int\dd\theta^+\,F := \frac{1}{2}\partial F/\partial\theta^+|_{\theta = 0}$. The supercovariant derivatives and supercharges act by
+\begin{equation}\label{eq:app-superspace-derivs}
+D_a = \frac{\partial}{\partial\theta^a} + \ii(\sigma^\mu)_{a\dot{b}}\bar{\theta}^{\dot{b}}\partial_\mu,\qquad
+Q_a := \frac{\partial}{\partial\theta^a} - \ii(\sigma^\mu)_{a\dot{b}}\bar{\theta}^{\dot{b}}\partial_\mu,\qquad
+\{Q_a, \bar{Q}_{\dot{b}}\} = +2\ii\partial_{a\dot{b}},
+\end{equation}
+and $\bar{D}_{\dot{a}}$, $\bar{Q}_{\dot{a}}$ are their conjugates. Since $Q_- = \partial/\partial\theta^- - \ii\bar{\theta}^{\dot{b}}\partial_{-\dot{b}}$ anticommutes with $\partial/\partial\theta^+$, a chiral or a full superspace integral is a $Q_-$-variation of a half-superspace integral:
+\begin{equation}\label{eq:app-half-superspace}
+Q_-\!\int_{\RR^4}\!\dd^4x\int\dd\theta^+\,M = -\int_{\RR^4}\!\dd^4x\int\dd^2\theta\,M,\qquad
+Q_-\!\int_{\RR^4}\!\dd^4x\int\dd\theta^+\dd^2\bar{\theta}\,M = -\int_{\RR^4}\!\dd^4x\int\dd^4\theta\,M .
+\end{equation}
+The antichiral integral $\int\dd^2\bar{\theta}\,\Wb(\bar{\Phi})$ carries no $\theta$-integral and is the one coupling that survives the twist. Each antifield has $\mathrm{gh}(\varphi^\ddagger) = -1 - \mathrm{gh}(\varphi)$, $R(\varphi^\ddagger) = -R(\varphi)$ and $\Delta_{\mathrm{can}}(\varphi^\ddagger) = 4 - \Delta_{\mathrm{can}}(\varphi)$; Table~\ref{tab:app-gradings} lists the gradings of the fields, with the twisted degree $\mathrm{tdeg} := \mathrm{gh} - R$ and the weight $\mathrm{wt} := \Delta_{\mathrm{can}} + \frac{1}{2}R + \mathrm{tdeg}$.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lccccccccccccc@{}}
+\toprule
+ & $V_\mu$ & $\lambda_a$ & $\bar{\lambda}_{\dot{a}}$ & $D$ & $\ghc$ & $\ghc'$ & $B'$ & $\phi$ & $\psi_a$ & $F$ & $\bar{\phi}$ & $\bar{\psi}_{\dot{a}}$ & $\bar{F}$ \\
+\midrule
+$\Delta_{\mathrm{can}}$ & $1$ & $\frac{3}{2}$ & $\frac{3}{2}$ & $2$ & $0$ & $2$ & $2$ & $1$ & $\frac{3}{2}$ & $2$ & $1$ & $\frac{3}{2}$ & $2$ \\
+$\mathrm{gh}$ & $0$ & $0$ & $0$ & $0$ & $1$ & $-1$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+$R$ & $0$ & $1$ & $-1$ & $0$ & $0$ & $0$ & $0$ & $r$ & $r-1$ & $r-2$ & $-r$ & $1-r$ & $2-r$ \\
+$\mathrm{tdeg}$ & $0$ & $-1$ & $1$ & $0$ & $1$ & $-1$ & $0$ & $-r$ & $1-r$ & $2-r$ & $r$ & $r-1$ & $r-2$ \\
+$\mathrm{wt}$ & $1$ & $1$ & $2$ & $2$ & $1$ & $1$ & $2$ & $1-\frac{r}{2}$ & $2-\frac{r}{2}$ & $3-\frac{r}{2}$ & $1+\frac{r}{2}$ & $1+\frac{r}{2}$ & $1+\frac{r}{2}$ \\
+\bottomrule
+\end{tabular}
+\caption{Gradings of the fields; $r = r_I$ is the $R$-charge of the chiral multiplet. The components $(\bar{\phi}, \bar{\psi}_{\dot{a}}, \bar{F})$ of the holomorphic superfield $\gamma$ share the weight $1 + \frac{r}{2}$, and $(\ghc, V_{-\dot{a}}, \lambda_-)$ share the weight $1$.}
+\label{tab:app-gradings}
+\end{table}

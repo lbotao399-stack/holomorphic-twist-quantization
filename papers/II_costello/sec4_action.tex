@@ -1,0 +1,395 @@
+\section{The action, the path of gauges and the complete Feynman rules}\label{sec:action}\label{sec:action-gauges}\label{sec:twist-map}
+
+The theory is the general $\mathcal{N}=1$ gauge theory $(\fg, \cR, W, \Wb)$: a vector multiplet on a compact reductive Lie algebra $\fg$ with invariant form $\kappa_{AB}$, coupled to chiral matter in a finite-dimensional unitary representation $\cR$ with generators $(t_A)^I{}_J$ and renormalizable superpotentials. We use $\nabla_\mu = \partial_\mu - \ii gV_\mu$, $\delta_{\mathrm{gauge}}V_\mu{}^A = -(\nabla_\mu\ghc)^A$ and $\delta_{\mathrm{gauge}}\phi^I = -\ii g\ghc^A(t_A)^I{}_J\phi^J$, the bispinor coordinates $x^{a\dot{a}}$ with holomorphic derivatives $\partial_{+\dot{a}} = (\sigma^\mu)_{+\dot{a}}\partial_\mu$ and the conventions of Appendix~\ref{app:conventions}. This section writes the off-shell BV action, identifies the BPS letters, and constructs the path of gauge-fixing operators along which every diagram of Sections~\ref{sec:konishi}--\ref{sec:twoloop} is followed, with all propagators and vertices at every point.
+
+The path is a homotopy of gauge-fixing operators governed by parameters $\sigma, t, t' \in [0,1]$, each entering every propagator affinely, with no piecewise functions:
+\[
+\QLF\ \xrightarrow{\ \sigma\ }\ \text{standard gauge}\ \xrightarrow{\ t\ }\ \text{intermediate gauge}\ \xrightarrow{\ t'\ }\ \text{split gauge}.
+\]
+The parameter $\sigma$ deforms the Lorenz--Feynman gauge $\QLF$ ($\sigma = 0$) into the standard gauge ($\sigma = 1$), which commutes with the twisting supercharge $Q_-$; $t$ deforms the standard gauge into a block-diagonal intermediate gauge in which no propagator mixes BPS with non-BPS fields; and $t'$ deforms that into the split gauge, in which every non-BPS field stops propagating. Figure~\ref{fig:sec3-gauge-path} draws the path. A fourth parameter $t''$ integrates out the non-propagating sector and reaches the holomorphic twist on $\C^2$; that last stage is the subject of Paper~III~\cite{PaperIII}, and we draw it as the destination of the path.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=0.93cm, y=1.02cm,
+  mnode/.style={circle, draw=MidnightBlue!85!black, fill=white, inner sep=1.9pt, line width=0.85pt},
+  hnode/.style={circle, draw=PineGreen!85!black, fill=PineGreen!12, inner sep=2.1pt, line width=0.95pt},
+  tar/.style={-{Stealth[length=2.1mm,width=1.45mm]}, line width=0.75pt, draw=MidnightBlue!85!black},
+  xkill/.style={line width=1.0pt, draw=BrickRed!85!black},
+  lbl/.style={font=\scriptsize}
+]
+  % Vertical guide lines
+  \foreach \xx in {2.5, 5.7, 8.9, 12.1, 15.1} {
+    \draw[densely dashed, black!18, line width=0.5pt] (\xx, 0.48) -- (\xx, 3.38);
+  }
+  % Top path arrows & nodes
+  \draw[tar] (2.68, 3.48) -- node[above=1pt, lbl] {$\sigma\in[0,1]$} (5.52, 3.48);
+  \draw[tar] (5.88, 3.48) -- node[above=1pt, lbl, pos=0.46] {$t\in[0,1]$} (8.72, 3.48);
+  \draw[tar] (9.08, 3.48) -- node[above=1pt, lbl, pos=0.56] {$t'\in[0,1]$} (11.92, 3.48);
+  \draw[tar, draw=PineGreen!85!black] (12.28, 3.48) -- node[above=1pt, lbl, pos=0.40] {$t''\in[0,1]$} (14.92, 3.48);
+  \node[mnode, label={[yshift=1pt]above:{\scriptsize$\QLF$}}] at (2.5, 3.48) {};
+  \node[mnode, label={[yshift=1pt]above:{\scriptsize standard}}] at (5.7, 3.48) {};
+  \node[mnode, label={[yshift=1pt]above:{\scriptsize intermediate}}] at (8.9, 3.48) {};
+  \node[mnode, label={[yshift=1pt]above:{\scriptsize split}}] at (12.1, 3.48) {};
+  \node[hnode, label={[yshift=1pt, text=PineGreen!85!black]above:{\scriptsize holomorphic}}] at (15.1, 3.48) {};
+
+  % Track 1: <VV>, <c c'>
+  \node[lbl, anchor=east] at (2.28, 2.78) {$\langle V_\mu V_\nu\rangle,\;\langle\ghc\ghc'\rangle$};
+  \draw[fglu] (2.5, 2.87) -- (8.72, 2.87);
+  \draw[fghoa] (8.72, 2.68) -- (2.5, 2.68);
+  \draw[xkill] (8.80, 2.68) -- (9.00, 2.88) (8.80, 2.88) -- (9.00, 2.68);
+  \node[lbl, text=BrickRed!85!black, anchor=west] at (9.05, 2.78) {$=0$};
+
+  % Track 2: mixed <V_mu D>_sigma, one line: wavy V_mu half, midpoint dot, dashed D half
+  \node[lbl, anchor=east] at (2.28, 2.18) {mixed $\langle V_\mu D\rangle_\sigma$};
+  \draw[xkill] (2.40, 2.08) -- (2.60, 2.28) (2.40, 2.28) -- (2.60, 2.08);
+  \draw[fglu] (2.68, 2.18) -- (7.30, 2.18);
+  \fill[black!85] (7.30, 2.18) circle (1.2pt);
+  \draw[faux] (7.30, 2.18) -- (11.92, 2.18);
+  \draw[xkill] (12.00, 2.08) -- (12.20, 2.28) (12.00, 2.28) -- (12.20, 2.08);
+  \node[lbl] at (4.95, 2.44) {$V_\mu$ end (wavy)};
+  \node[lbl] at (9.65, 2.44) {$D$ end (dashed), $Q_-$-covariant};
+
+  % Track 3: <\lambda_+ \bar{\lambda}> (vanishes in the split gauge), <\phi \bar{\phi}> (vanishes in the intermediate gauge)
+  \node[lbl, anchor=east] at (2.28, 1.56) {$\langle\lambda_+\bar{\lambda}\rangle,\;\langle\phi\bar{\phi}\rangle$};
+  \draw[ffer] (11.92, 1.65) -- (2.5, 1.65);
+  \draw[fbos] (8.72, 1.47) -- (2.5, 1.47);
+  \draw[xkill] (8.80, 1.37) -- (9.00, 1.57) (8.80, 1.57) -- (9.00, 1.37);
+  \draw[xkill] (12.00, 1.55) -- (12.20, 1.75) (12.00, 1.75) -- (12.20, 1.55);
+  \node[lbl, text=BrickRed!85!black, anchor=west] at (12.25, 1.65) {$=0$};
+
+  % Track 4: pole-free contact lines
+  \node[lbl, text=RoyalBlue!85!black, anchor=east] at (2.28, 1.00) {pole-free contact};
+  \draw[fcon, line width=0.75pt] (5.7, 1.00) -- (12.1, 1.00);
+  \node[lbl, text=RoyalBlue!85!black] at (10.50, 1.22) {$\ee^{-\eps k^2}\!-\!\ee^{-L k^2}$};
+  \draw[fcon, -{Stealth[length=1.7mm,width=1.2mm]}, line width=0.75pt] (12.1, 1.00) -- (14.98, 1.00);
+  \fill[RoyalBlue!85!black] (15.1, 1.00) circle (1.4pt);
+  \node[lbl, text=RoyalBlue!85!black, anchor=west] at (15.18, 1.00) {$\delta^{(4)}(x\!-\!y)$};
+
+  % Track 5: Dolbeault lines
+  \node[lbl, text=PineGreen!85!black, anchor=east] at (2.28, 0.56) {Dolbeault (holomorphic)};
+  \draw[PineGreen!85!black, fill=white, line width=0.7pt] (5.7, 0.56) circle (1.3pt);
+  \draw[fhol] (12.1, 0.56) -- (5.82, 0.56);
+  \draw[fhol] (15.1, 0.56) -- (12.1, 0.56);
+  \fill[PineGreen!85!black] (15.1, 0.56) circle (1.4pt);
+
+  % Legend bar
+  \draw[black!22, line width=0.45pt] (-1.10, 0.30) -- (16.55, 0.30);
+  \draw[fglu] (-1.05, 0.08) -- (-0.50, 0.08); \node[lbl, anchor=west] at (-0.45, 0.08) {gluon};
+  \draw[fghoa] (1.20, 0.08) -- (0.65, 0.08); \node[lbl, text=MidnightBlue!85!black, anchor=west] at (1.25, 0.08) {ghost};
+  \draw[ffer] (2.90, 0.08) -- (2.35, 0.08); \node[lbl, anchor=west] at (2.95, 0.08) {spinor};
+  \draw[fbos] (4.65, 0.08) -- (4.10, 0.08); \node[lbl, anchor=west] at (4.70, 0.08) {scalar};
+  \draw[faux] (5.80, 0.08) -- (6.35, 0.08); \node[lbl, anchor=west] at (6.40, 0.08) {aux.\ $D,B'$};
+  \draw[fcon] (8.05, 0.08) -- (8.60, 0.08); \node[lbl, text=RoyalBlue!85!black, anchor=west] at (8.65, 0.08) {antifield/contact};
+  \draw[fhol] (11.80, 0.08) -- (11.25, 0.08); \node[lbl, text=PineGreen!85!black, anchor=west] at (11.85, 0.08) {Dolbeault (holomorphic)};
+  \draw[xkill] (15.72, 0.00) -- (15.89, 0.16) (15.72, 0.16) -- (15.89, 0.00); \node[lbl, text=BrickRed!85!black, anchor=west] at (15.94, 0.08) {zero};
+\end{tikzpicture}
+\caption{Gauge path from the Lorenz--Feynman gauge $\QLF$ to the holomorphic theory on $\C^2$, affine in each parameter: $\sigma$ reaches the standard gauge (Section~\ref{subsec:split-free}), $t$ the intermediate and $t'$ the split gauge (Section~\ref{subsec:split-homotopy}); $t''$, treated in Paper~III~\cite{PaperIII}, integrates out the contractible sector. Gluon and ghost propagators vanish from the intermediate gauge on; the mixed propagator $\langle V_\mu(-k)D(k)\rangle_\sigma = -\sigma\kappa^{AB}k_\mu\mathcal{D}_{\eps,L}(k)$ (wavy and dashed halves meeting at a dot) vanishes at $\sigma = 0$ and from $t' = 1$ on. Line styles: wavy, $V_\mu$; navy dotted, ghosts; solid and dashed arrowed, Weyl spinors and scalars; dashed, auxiliary fields; RoyalBlue dashed, antifield legs and contact propagators $\ee^{-\eps k^2} - \ee^{-Lk^2}$; PineGreen, Dolbeault propagators; red cross, a vanishing propagator.}
+\label{fig:sec3-gauge-path}
+\end{figure}
+
+\subsection{Off-shell BV action and the BPS letters}\label{subsec:rev-n1}
+
+The BV field space $\sE$ is spanned by the letters $V_\mu{}^A, \lambda_a{}^A, \bar{\lambda}_{\dot{a}}{}^A, D^A, \ghc^A, \ghc'_A, B'_A$; $\phi^I, \psi_a{}^I, F^I, \bar{\phi}_I, \bar{\psi}_{\dot{a}I}, \bar{F}_I$ and their antifields $\varphi^\ddagger_\Lambda$; local functionals $\Oloc(\sE)$ are integrals of polynomials in finitely many derivatives of them. Since the twist mixes fields with antifields, we display every antifield term.
+
+\begin{definition}[Off-shell $4\mathrm{D}$ $\mathcal{N}=1$ BV master action~{\cite[Chs.~26--27]{Weinberg}, \cite[\S3.1]{LLC}}]\label{def:n1-bv-action}
+On $\sE$ with the covariant derivatives of Appendix~\ref{app:conventions}, structure constants $C_{ABC} := \kappa_{AE}C^E{}_{BC}$, and rigid chiral spinor $\xi^a \in \mathbb{S}_+$, the BV master action $S(\xi) = \int_{\RR^4}\dd^4x\,(\mathcal{L}_{\mathrm{vec}} + \mathcal{L}_{\mathrm{mat}} + \mathcal{L}_{\mathrm{pot}} + \mathcal{L}_{\mathrm{BV}}(\xi))$ (Boltzmann weight $\ee^{-S(\xi)/\hbar}$, $s_\xi\mathcal{O} := \{S(\xi), \mathcal{O}\}$) solving $\{S(\xi), S(\xi)\} = 0$ has densities
+\begin{align}
+\mathcal{L}_{\mathrm{vec}} &= \tfrac{1}{4}\kappa_{AB}f_{\mu\nu}{}^A f^{\mu\nu B} - \ii\kappa_{AB}\bar{\lambda}_{\dot{a}}{}^A(\bar{\sigma}^\mu)^{\dot{a}b}(\nabla_\mu\lambda_b)^B - \tfrac{1}{2}\kappa_{AB}D^A D^B,\label{eq:L-vec}\\
+\mathcal{L}_{\mathrm{mat}} &= \delta^{\mu\nu}(\nabla_\mu\bar{\phi})_I(\nabla_\nu\phi)^I - \ii\bar{\psi}_{\dot{a}I}(\bar{\sigma}^\mu)^{\dot{a}b}(\nabla_\mu\psi_b)^I - \bar{F}_I F^I \nonumber\\
+&\quad + \ii\sqrt{2}\,g\,\bar{\phi}_J(t_A)^J{}_I\lambda^{aA}\psi_a{}^I - \ii\sqrt{2}\,g\,\bar{\psi}_{\dot{a}J}(t_A)^J{}_I\bar{\lambda}^{\dot{a}A}\phi^I + g\,D^A\bar{\phi}_J(t_A)^J{}_I\phi^I,\label{eq:L-mat}\\
+\mathcal{L}_{\mathrm{pot}} &= -F^I\partial_I W(\phi) + \tfrac{1}{2}\partial_I\partial_J W(\phi)\,\psi^{aI}\psi_a{}^J - \bar{F}_I\partial^I\Wb(\bar{\phi}) + \tfrac{1}{2}\partial^I\partial^J\Wb(\bar{\phi})\,\bar{\psi}_{\dot{a}I}\bar{\psi}^{\dot{a}}{}_J,\label{eq:L-pot}\\
+\mathcal{L}_{\mathrm{BV}}(\xi) &= \big(\!-(\nabla_\mu\ghc)^A - \xi^a(\sigma_\mu)_{a\dot{c}}\bar{\lambda}^{\dot{c}A}\big)V^{\mu\ddagger}{}_A + \big(\!-(S_L^{\mu\nu})_a{}^c\xi_c\,f_{\mu\nu}{}^A + \xi_a D^A + g C^A{}_{BC}\ghc^B\lambda_a{}^C\big)\lambda^{\ddagger a}{}_A \nonumber\\
+&\quad + g C^A{}_{BC}\ghc^B\bar{\lambda}_{\dot{a}}{}^C\bar{\lambda}^{\ddagger\dot{a}}{}_A + \big(-\ii\xi^a(\sigma^\mu)_{a\dot{c}}(\nabla_\mu\bar{\lambda}^{\dot{c}})^A + g C^A{}_{BC}\ghc^B D^C\big)D^\ddagger_A + \tfrac{g}{2}C^A{}_{BC}\ghc^B\ghc^C\ghc^\ddagger_A + B'_A\ghc'^{\ddagger A} \nonumber\\
+&\quad + \big(-\ii\sqrt{2}\,\xi^a\psi_a{}^I - \ii g\ghc^A(t_A)^I{}_J\phi^J\big)\phi^\ddagger_I + \big(-\ii\sqrt{2}\,\xi_a F^I - \ii g\ghc^A(t_A)^I{}_J\psi_a{}^J\big)\psi^{\ddagger a}{}_I \nonumber\\
+&\quad - \ii g\ghc^A(t_A)^I{}_J F^J F^\ddagger_I + \ii g\ghc^A\bar{\phi}_J(t_A)^J{}_I\bar{\phi}^{\ddagger I} + \big(\sqrt{2}\,\xi^b(\sigma^\mu)_{b\dot{a}}(\nabla_\mu\bar{\phi})_I + \ii g\ghc^A\bar{\psi}_{\dot{a}J}(t_A)^J{}_I\big)\bar{\psi}^{\ddagger\dot{a}I} \nonumber\\
+&\quad + \big(-\sqrt{2}\,\xi^b(\sigma^\mu)_{b\dot{a}}(\nabla_\mu\bar{\psi}^{\dot{a}})_I + 2g\,\xi^a\lambda_a{}^A\bar{\phi}_J(t_A)^J{}_I + \ii g\ghc^A\bar{F}_J(t_A)^J{}_I\big)\bar{F}^{\ddagger I}, \label{eq:L-bv-xi}
+\end{align}
+for $W(\phi) \in (\Sym^{\le 3}\cR^*)^\fg$ and $\Wb(\bar{\phi}) \in (\Sym^{\le 3}\cR)^\fg$; write $\mathcal{L}_{\mathrm{pot}} = \mathcal{L}_W + \mathcal{L}_{\Wb}$ for its $W$- and $\Wb$-dependent parts. Keeping $\mathcal{L}_{\mathrm{pot}}$ inside the interaction at $\xi_0{}^a = \delta^a{}_-$ splits $S(\varphi,\varphi^\ddagger; \xi_0)$ canonically, with no reference to a gauge fixing, into
+\begin{equation}\label{eq:I2-decomp}
+S(\varphi,\varphi^\ddagger; \xi_0) = \SfreeBV(\varphi,\varphi^\ddagger) + \SsusyBV(\varphi,\varphi^\ddagger) + S_{\mathrm{int}}(\varphi,\varphi^\ddagger),\qquad
+\QBV := \{\SfreeBV, -\},\qquad
+\dsusy := \{\SsusyBV, -\},
+\end{equation}
+where $\SfreeBV = S(0)|_{g=W=\Wb=0}$ and $\SsusyBV = S(\xi_0)|_{g=W=\Wb=0} - \SfreeBV$ obey $\QBV^2 = \QBV\dsusy + \dsusy\QBV = \dsusy^2 = 0$. For cubic $W, \Wb$ of $R$-charges $\pm 2$, $S(\xi_0)$ has twisted degree $\mathrm{tdeg} := \mathrm{gh} - R = 0$ and weight $\mathrm{wt} := \Delta_{\mathrm{can}} + \frac{1}{2}R + \mathrm{tdeg} = 4$.
+\end{definition}
+
+On fields, $s_{\xi_0}$ acts as $s_{\mathrm{BRST}} + Q_-$, where $s_{\mathrm{BRST}} := s_\xi|_{\xi=0}$ is the BRST differential and $Q_-$ is the off-shell twisting supercharge; $\QBV$ and $\dsusy$ are the free parts of these two variations. The quadratic functional $\SsusyBV$ collects the $\xi_0$-dependent terms of the action at $g = W = \Wb = 0$, each the product of one field and one antifield; it generates the free twisting supercharge $\dsusy$.
+
+\subsubsection{Review of the classical twist}
+
+The BPS letters are the antifield-completed fields
+\begin{equation}\label{eq:letters-as-hol}
+\hat{\psi}_+{}^I := \psi_+{}^I - \ii\sqrt{2}\,\bar{F}^{\ddagger I},\qquad
+\fhat{}^A := \fpp{}^A + 2\ii\kappa^{AB}\lambda^{\ddagger -}{}_B,\qquad
+\fpp{}^A := \partial_{+\dot{a}}V_+{}^{\dot{a}A} + \tfrac{g}{2}C^A{}_{BC}V_{+\dot{a}}{}^BV_+{}^{\dot{a}C},
+\end{equation}
+together with $\ghc^A$, $\bar{\phi}_I$, the antichiral gaugino $\bar{\lambda}_{\dot{a}}{}^A$ and their holomorphic covariant derivatives; we write $\fhat{}_A := \kappa_{AB}\fhat{}^B$. The antifield terms remove the quotient by the equations of motion from the evaluation of $Q_-$: on the bare fields $Q_-\psi_+{}^I = \ii\sqrt{2}F^I$ and $Q_-f_{++}{}^A = -2(\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}})^A$, and the antifield terms cancel both off shell, leaving
+\begin{equation}\label{eq:bv-completed-q-action}
+\begin{aligned}
+(s_{\mathrm{BRST}} + Q_-)\hat{\psi}_+{}^I &= -\ii g\ghc^A(t_A)^I{}_J\hat{\psi}_+{}^J - \ii\sqrt{2}\,\partial^I\Wb(\bar{\phi}),\\
+(s_{\mathrm{BRST}} + Q_-)\fhat{}^A &= +g C^A{}_{BC}\ghc^B\fhat{}^C - 2\sqrt{2}\,g\,\kappa^{AB}\bar{\phi}_J(t_B)^J{}_I\hat{\psi}_+{}^I,
+\end{aligned}
+\end{equation}
+with $s_0\bar{\phi}_I = \ii g\ghc^A\bar{\phi}_K(t_A)^K{}_I$ and $s_0\ghc^A = \frac{g}{2}C^A{}_{BC}\ghc^B\ghc^C$. The holomorphic gauge field is soldered to the antichiral gaugino:
+\begin{equation}\label{eq:Vplus-soldering}
+(s_{\mathrm{BRST}} + Q_-)V_{+\dot{a}}{}^A = -(\nabla_{+\dot{a}}\ghc)^A - 2\,\bar{\lambda}_{\dot{a}}{}^A,\qquad
+Q_- V_{-\dot{a}}{}^A = 0,
+\end{equation}
+so $\bar{\lambda}_{\dot{a}}{}^A$ is cohomologous to $-\frac{1}{2}(\nabla_{+\dot{a}}\ghc)^A$. The remaining fields form contractible pairs, each base field mapped by the classical differential to its partner: $(V_{+\dot{a}}, \bar{\lambda}_{\dot{a}} + \frac{1}{2}\nabla_{+\dot{a}}\ghc)$, $(\lambda_+, D - \ii f_{+-} + \cdots)$, $(\phi, \psi_- + \cdots)$, $(\psi_+, F + \cdots)$ and $(\ghc', B')$~\cite[Table~1]{LLC}. The antiholomorphic covariant derivatives are $Q_-$-exact on shell, so BPS operators are words in the letters $\ghc^A, \bar{\phi}_I, \hat{\psi}_+{}^I, \fhat{}_A$ with holomorphic derivatives, $\bar{\lambda}$ read through the soldering.
+
+\subsection{From the Feynman gauge to the \texorpdfstring{$Q_-$}{Q-}-preserving standard gauge}\label{subsec:split-free}
+
+The first obstacle is removed by deforming the gauge fermion before any matter or gluon propagator is touched, so as to restore $[\dsusy, \QGF] = 0$. Introduce the quadratic gauge-fermion family, $\sigma \in [0,1]$,\footnote{The idea of this subsection is to let the auxiliary partner $D^A$ of the vector multiplet, which enters $Q_-\lambda_+{}^A = -D^A + \cdots$, replace the Nakanishi--Lautrup field $B'_A$ inside the gauge-fixing condition. At $\sigma = 1$ the propagators then commute with the action of $Q_-$, and the valence-$2$ insertions $(1-\sigma)\int\dd^4x\,(\partial_{-\dot{c}}\bar{\lambda}^{\dot{c}A})\ghc'_A$ of $\SsusyBV|_{\mathcal{L}_{\Psi_\sigma}}$ drop out of the Feynman rules. This is the loop-level form of obstacle~(i) of Section~
+ef{sec:intro}: the free Feynman-gauge two-point function $\langle V_\mu{}^A(p)\,\lambda_\sigma{}^B(-p)\rangle_0$ already violates the naive supersymmetry Ward identity.}
+\begin{equation}\label{eq:Psi-t-def}
+\Psi_\sigma(\varphi) := -\int_{\RR^4}\dd^4x\,\ghc'_A\Big(\partial^\mu V_\mu{}^A + \ii\sigma\,D^A + \tfrac{1}{2}(1-\sigma^2)\kappa^{AB}B'_B\Big),
+\end{equation}
+which interpolates from the Lorenz--Feynman gauge fermion $\Psi_{\mathrm{LF}} = \Psi_0$ at $\sigma = 0$ to the $Q_-$-preserving gauge fermion $\Psi_1 = -\int\dd^4x\,\ghc'_A(\partial^\mu V_\mu{}^A + \ii D^A)$ at $\sigma = 1$. In path-integral language, $\Psi_\sigma$ selects the Lagrangian submanifold $\mathcal{L}_{\Psi_\sigma} := \{\varphi^\ddagger_\Lambda = \delta_l\Psi_\sigma/\delta\varphi^\Lambda\} \subset \sE$, on which all antifields vanish except four in the vector sector:
+\begin{equation}\label{eq:Psi-t-shifts}
+\ghc'^{\ddagger A} = -\big(\partial^\mu V_\mu{}^A + \ii\sigma\,D^A + \tfrac{1}{2}(1-\sigma^2)\kappa^{AB}B'_B\big),\quad
+V^{\mu\ddagger}{}_A = \partial^\mu\ghc'_A,\quad
+D^\ddagger_A = -\ii\sigma\,\ghc'_A,\quad
+B'^{\ddagger A} = -\tfrac{1}{2}(1-\sigma^2)\kappa^{AB}\ghc'_B .
+\end{equation}
+Restricting $S(\varphi,\varphi^\ddagger; \xi_0)$ of~\eqref{eq:L-vec}--\eqref{eq:L-bv-xi} to $\mathcal{L}_{\Psi_\sigma}$ at general coupling $g$ gives $S\big|_{\mathcal{L}_{\Psi_\sigma}} = S_{\mathrm{phys}} + S_{\mathrm{gf},\sigma}$ with the exact gauge-fixing action
+\begin{equation}\label{eq:S-gf-sigma}
+S_{\mathrm{gf},\sigma}(\varphi) := \int_{\RR^4}\dd^4x\,\Big[
+\begin{aligned}[t]
+  &-B'_A\big(\partial^\mu V_\mu{}^A + \ii\sigma\,D^A + \tfrac{1}{2}(1-\sigma^2)\kappa^{AB}B'_B\big)
+  + (\partial^\mu\ghc'_A)(\nabla_\mu\ghc)^A\\
+  &+ (1 - \sigma)\big(\partial_{-\dot{c}}\bar{\lambda}^{\dot{c}A}\big)\ghc'_A
+  - \sigma g\,C^A{}_{BC}\big(V_{-\dot{c}}{}^B\bar{\lambda}^{\dot{c}C} + \ii\,\ghc^B D^C\big)\ghc'_A\Big].
+\end{aligned}
+\end{equation}
+
+The second line of~\eqref{eq:S-gf-sigma} is the mechanism: $V^{\mu\ddagger}{}_A = \partial^\mu\ghc'_A$ gives the ordinary derivative $(\partial_{-\dot{c}}\bar{\lambda}^{\dot{c}A})\ghc'_A$ and $D^\ddagger_A = -\ii\sigma\ghc'_A$ the covariant one with $-\ii\sigma g C^A{}_{BC}\ghc^BD^C\ghc'_A$. At free level, restricting $\SsusyBV$ to $\mathcal{L}_{\Psi_\sigma}$ produces the quadratic gaugino--antighost mixing
+\begin{equation}\label{eq:gf-twist-crossterm}
+\SsusyBV\big|_{\mathcal{L}_{\Psi_\sigma}} = \int_{\RR^4}\dd^4x\,\Big[+\big(\partial_{-\dot{c}}\bar{\lambda}^{\dot{c}A}\big)\ghc'_A - \ii\big(\partial_{-\dot{c}}\bar{\lambda}^{\dot{c}A}\big)(-\ii\sigma\,\ghc'_A)\Big] = (1 - \sigma)\int_{\RR^4}\dd^4x\,\big(\partial_{-\dot{c}}\bar{\lambda}^{\dot{c}A}\big)\ghc'_A .
+\end{equation}
+It breaks $[\dsusy, \QLF] = 0$ in the Lorenz--Feynman gauge $\sigma = 0$ and vanishes identically at $\sigma = 1$, because $\partial^\mu V_\mu{}^A + \ii D^A$ is $Q_-$-closed at free level. At $g \neq 0$ the cubic remainder $-\sigma g\,C^A{}_{BC}(V_{-\dot{c}}{}^B\bar{\lambda}^{\dot{c}C} + \ii\ghc^B D^C)\ghc'_A$ of~\eqref{eq:S-gf-sigma} is the restriction of the $D^\ddagger_A$ interaction vertices of~\eqref{eq:L-bv-xi}.
+
+We keep the canonical unshifted BV coordinates of Definition~\ref{def:n1-bv-action}, in which $\QBV$, $\dsusy$ and $S_{\mathrm{int}}(\xi_0)$ are independent of $\sigma$ and the whole $\sigma$-dependence sits in the gauge-fixing operator. On the coordinates, $\QBV$ is the linearized gauge variation on fields and the free equation of motion on antifields, e.g.\ $\QBV V_\mu{}^A = -\partial_\mu\ghc^A,\ \QBV\ghc'_A = B'_A,\ \QBV D^\ddagger_A = \kappa_{AB}D^B$, and $\dsusy$ is the free $Q_-$, e.g.\ $\dsusy V_{+\dot{a}}{}^A = -2\bar{\lambda}_{\dot{a}}{}^A,\ \dsusy\lambda_+{}^A = -D^A + \ii f^{(1)}_{+-}{}^A,\ \dsusy\phi^I = -\ii\sqrt{2}\psi_-{}^I,\ \dsusy\psi_+{}^I = \ii\sqrt{2}F^I$; the complete lists are in the repository chapter \ghkey{ch-gauges}{on the gauge path}.
+
+The covariant gauge-fixing operator $\QGF_{\mathrm{cov}}(\sigma)$ is determined by $\Psi_\sigma$ through~\eqref{eq:qgf-from-psi}, and its image on nonzero momentum modes is $\im\QGF_{\mathrm{cov}}(\sigma) = \mathcal{L}_{\Psi_\sigma}$. It interpolates from $\QLF = \QGF_{\mathrm{cov}}(0)$ to the $Q_-$-preserving standard gauge $\Qstd := \QGF_{\mathrm{cov}}(1)$.
+
+The construction needs two properties of this family: the defining relation $[\QBV, \QGF] = -\nabla^2$ at every $\sigma$, so that each $\QGF_{\mathrm{cov}}(\sigma)$ defines a propagator, and commutation with $\dsusy$ at $\sigma = 1$. The next proposition gives the action on every coordinate and establishes both.
+
+\begin{proposition}[The gauge-fixing operator $\QGF_{\mathrm{cov}}(\sigma)$ and {$[\dsusy, \QGF_{\mathrm{cov}}(\sigma)]$}]\label{prop:gauge}
+For every $\sigma \in [0,1]$ the operator $\QGF_{\mathrm{cov}}(\sigma)$ vanishes on $(\lambda^{\ddagger a}{}_A, \bar{\lambda}^{\ddagger\dot{a}}{}_A, \ghc^\ddagger_A)$ and on all matter antifields, acts on the vector multiplet by
+\begin{equation}\label{eq:QGF-t-explicit}
+\begin{gathered}
+\QGF_{\mathrm{cov}}(\sigma)\,V_\mu{}^A = \kappa^{AB}\big(-\delta_{\mu\nu}V^{\nu\ddagger}{}_B + \ii\sigma\,\partial_\mu D^\ddagger_B + \tfrac{1}{2}(1-\sigma^2)\partial_\mu\ghc'_B\big) - \partial_\mu B'^{\ddagger A},\\
+\QGF_{\mathrm{cov}}(\sigma)\,\ghc^A = \partial^\mu V_\mu{}^A + \ii\sigma\,D^A + \tfrac{1}{2}(1-\sigma^2)\kappa^{AB}B'_B + \ghc'^{\ddagger A},
+\end{gathered}
+\end{equation}
+and on matter by $\QGF\phi^I = -\bar{\phi}^{\ddagger I}$, $\QGF F^I = (-\nabla^2)\bar{F}^{\ddagger I}$, $\QGF\psi_a{}^I = \ii(\sigma^\mu)_{a\dot{b}}\partial_\mu\bar{\psi}^{\ddagger\dot{b}I}$ and their conjugates, reducing to $\QLF$ at $\sigma = 0$, with $(\QGF_{\mathrm{cov}}(\sigma))^2 = 0$ and $[\QBV, \QGF_{\mathrm{cov}}(\sigma)] = (-\nabla^2)\,\mathbf{1}_{\sE}$ for all $\sigma \in [0,1]$. The commutator $[\dsusy, \QGF_{\mathrm{cov}}(\sigma)]$ is nonzero exclusively on four species,
+\begin{equation}\label{eq:dsusy-QGF-sigma}
+\begin{aligned}
+[\dsusy, \QGF_{\mathrm{cov}}(\sigma)]V_\mu{}^A &= \ii(\sigma - 1)\kappa^{AB}\partial_\mu\lambda^{\ddagger +}{}_B,&\;
+[\dsusy, \QGF_{\mathrm{cov}}(\sigma)]\lambda_+{}^A &= \ii(\sigma - 1)\kappa^{AB}\partial_\mu V^{\mu\ddagger}{}_B,\\
+[\dsusy, \QGF_{\mathrm{cov}}(\sigma)]\ghc^A &= (\sigma - 1)\partial_{-\dot{c}}\bar{\lambda}^{\dot{c}A},&\;
+[\dsusy, \QGF_{\mathrm{cov}}(\sigma)]\bar{\lambda}^{\ddagger\dot{a}}{}_A &= (\sigma - 1)\partial_-{}^{\dot{a}}\ghc^\ddagger_A,
+\end{aligned}
+\end{equation}
+so the standard gauge $\Qstd = \QGF_{\mathrm{cov}}(1)$ obeys
+\begin{equation}\label{eq:A2}
+(\Qstd)^2 = 0,\qquad [\QBV, \Qstd] = (-\nabla^2)\,\mathbf{1}_{\sE},\qquad [\dsusy, \Qstd] = 0,\qquad (\dsusy\Qstd)^2 = 0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By~\eqref{eq:qgf-from-psi}, $\QGF_{\mathrm{cov}}(\sigma)$ is the conjugate of the kinetic cofactor inverse by $E_\sigma = \id + G_\sigma$, $G_\sigma^2 = 0$, since $\Psi_\sigma$ is quadratic; conjugation gives~\eqref{eq:QGF-t-explicit} and preserves $(\QGF_{\mathrm{cov}}(\sigma))^2 = 0$ and $[\QBV, \QGF_{\mathrm{cov}}(\sigma)] = (-\nabla^2)\mathbf{1}_{\sE}$.
+
+On $V_\mu{}^A$, for instance, $\QBV\QGF_{\mathrm{cov}}(\sigma)V_\mu{}^A + \QGF_{\mathrm{cov}}(\sigma)\QBV V_\mu{}^A = (-\nabla^2)V_\mu{}^A$, the longitudinal, $D$, $B'$ and $\ghc'^\ddagger$ terms cancelling pairwise. Evaluating $\dsusy\QGF_{\mathrm{cov}}(\sigma) + \QGF_{\mathrm{cov}}(\sigma)\dsusy$ coordinate by coordinate gives~\eqref{eq:dsusy-QGF-sigma}; every entry carries $\sigma - 1$, the factor of the cross term~\eqref{eq:gf-twist-crossterm}. Finally $(\dsusy\Qstd)^2 = -\dsusy^2(\Qstd)^2 = 0$.
+\end{proof}
+
+The propagator of each gauge is $P_\sigma(\eps, L)(x,y) = \int_\eps^L\QGF_{\mathrm{cov}}(\sigma)_x K_\tau(x,y)\,\dd\tau$~\eqref{eq:primer-P-def}, and the vertices come from expanding $-\frac{1}{\hbar}S_{\mathrm{int}}(\xi_0)$ in momentum space.
+
+Textbook Faddeev--Popov treatments assign no propagators to antifields: in coordinates shifted by the slice~\eqref{eq:Psi-t-shifts}, $V^{\mu\ddagger}{}_B - \partial^\mu\ghc'_B$ and $D^\ddagger_B + \ii\sigma\,\ghc'_B$ in place of $V^{\mu\ddagger}{}_B$ and $D^\ddagger_B$, setting the shifted antifields to zero removes all antifield propagators, at the price of $\sigma$-dependent antighost vertices in the action. The unshifted coordinates instead leave every interaction vertex the same in all gauges and carry the content $\partial^\mu\ghc'_B$ of $V^{\mu\ddagger}{}_B|_{\mathcal{L}_{\Psi_\sigma}}$ in the field--antifield propagators
+\[
+\big\langle\ghc^A(-k)\,V^{\mu\ddagger}{}_B(k)\big\rangle_\sigma = \big\langle\ghc^A(-k)\,\ii k^\mu\ghc'_B(k)\big\rangle_\sigma = +\ii\,\delta^A{}_B k^\mu\,\mathcal{D}_{\eps,L}(k),\qquad
+\big\langle\ghc^A(-k)\,D^\ddagger_B(k)\big\rangle_\sigma = \hchg{-\ii\sigma}\,\delta^A{}_B\,\mathcal{D}_{\eps,L}(k).
+\]
+Contracting the first with the BRST vertex $+g\,C^B{}_{EC}V_\nu{}^E\ghc^C V^{\nu\ddagger}{}_B$ reproduces the standard Faddeev--Popov ghost loops.
+
+
+
+Table~\ref{tab:sigma-propagators} records all propagators, with every $\sigma$-dependent factor printed in \hchg{red}; here, and in all Feynman-rule tables of this section, \hchg{red} marks the factors that vary along the gauge path. The vertex tensors are normalized by
+\begin{equation}\label{eq:vertex-normalization}
+-\tfrac{1}{\hbar}S_{\mathrm{int}}(\xi_0) = \sum_{\substack{n=3,4\\\mathrm{valences}}}\frac{1}{\hbar\,n!}\int V_{\Lambda_1\cdots\Lambda_n}\Phi^{\Lambda_1}\cdots\Phi^{\Lambda_n},
+\end{equation}
+with all momenta incoming, $\sum_{\substack{r\\\mathrm{legs}}} p_r = 0$, and $\partial_\mu \mapsto \ii p_\mu$; the factors $n!$ for identical species are included. The stripped vertex tensors are read off from~\eqref{eq:L-vec}--\eqref{eq:L-bv-xi}; the gaugino--gluon vertex is $+\ii g\,C_{ABC}(\bar{\sigma}^\mu)^{\dot{a}b}$, the scalar--gluon vertex $+g(t_A)^J{}_I(p_\phi - p_{\bar{\phi}})_\mu$, the Yukawa vertices $+\ii\sqrt{2}\,g(t_A)^J{}_I\varepsilon^{ab}$ and $+\ii\sqrt{2}\,g(t_A)^J{}_I\varepsilon^{\dot{a}\dot{b}}$, and the BRST antifield vertex $V(V_\nu{}^B, \ghc^C, V^{\mu\ddagger}{}_A) = +g\,C^A{}_{BC}\delta_\nu{}^\mu$; the complete table of all vertices is in the repository chapter \ghkey{ch-gauges}{on the gauge path}. Graphs of $S_{\mathrm{int},\eps}[L]$ and of renormalized composite operators use these lines and vertices; the cut kernel that enters the variations of operators is the subtracted kernel~\eqref{eq:check-Keps-def}. The quadratic functional $\SsusyBV$ stays in the interaction. Its two-point vertices, $-\frac{1}{\hbar}(\dsusy\varphi^\Lambda)\varphi^\ddagger_\Lambda$, join one field leg to one antifield leg, and in the standard gauge they act as shifts of external legs~\cite{PaperIII}.
+
+\begin{table}[!htbp]
+\centering
+\caption{All nonzero propagators $P_\sigma(\eps,L)(k) = \langle\Phi_1(-k)\,\Phi_2(k)\rangle_\sigma$ of the covariant $\sigma$-gauge family, with $k_{a\dot{b}} = \ii(\sigma^\mu)_{a\dot{b}}k_\mu$, $\mathcal{D}_{\eps,L}$ of~\eqref{eq:schwinger-scalar-prop} and $\Delta_{\eps,L}(k) := k^2\mathcal{D}_{\eps,L}(k) = \ee^{-\eps k^2} - \ee^{-Lk^2}$. The reversed order obeys $\langle\Phi_2(-k)\,\Phi_1(k)\rangle_\sigma = (-1)^{|\Phi_1||\Phi_2|}\langle\Phi_1(k)\,\Phi_2(-k)\rangle_\sigma$; $\sigma = 0$ is $\QLF$ and $\sigma = 1$ is $\Qstd$. \hchg{Red} highlights every entry modified by $\sigma$.}
+\label{tab:sigma-propagators}
+\renewcommand{\arraystretch}{1.1}
+\setlength{\tabcolsep}{3.6pt}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}c l X@{}}
+\toprule
+\textbf{Line} & \textbf{Pair $(-k, k)$} & \textbf{Stripped propagator, $\sigma \in [0,1]$} \\
+\midrule
+\tikz[fpict]{\draw[fglu] (0,0)--(1.15,0); \node[left] at (0,0) {$V_\mu^A$}; \node[right] at (1.15,0) {$V_\nu^B$};} & $\big\langle V_\mu{}^A(-k)\,V_\nu{}^B(k)\big\rangle_\sigma$ & $= \kappa^{AB}\delta_{\mu\nu}\,\mathcal{D}_{\eps,L}(k)\;\;\Big(\big\langle V_{+\dot{a}}{}^A(-k)\,V_-{}^{B\dot{b}}(k)\big\rangle_\sigma = -2\kappa^{AB}\delta_{\dot{a}}{}^{\dot{b}}\mathcal{D}_{\eps,L}(k)\Big)$ \\
+\tikz[fpict]{\draw[fglu] (0,0)--(0.58,0); \draw[faux] (0.58,0)--(1.15,0); \node[left] at (0,0) {$V_\mu^A$}; \node[right] at (1.15,0) {$D^B$};} & $\big\langle V_\mu{}^A(-k)\,D^B(k)\big\rangle_\sigma$ & $= \hchg{-\sigma}\,\kappa^{AB}k_\mu\,\mathcal{D}_{\eps,L}(k)\;\;\Big(\big\langle V_{a\dot{a}}{}^A(-k)\,D^B(k)\big\rangle_\sigma = \hchg{+\ii\sigma}\,\kappa^{AB}k_{a\dot{a}}\,\mathcal{D}_{\eps,L}(k)\Big)$ \\
+\tikz[fpict]{\draw[fglu] (0,0)--(0.58,0); \draw[faux] (0.58,0)--(1.15,0); \node[left] at (0,0) {$V_\mu^A$}; \node[right] at (1.15,0) {$B'_B$};} & $\big\langle V_\mu{}^A(-k)\,B'_B(k)\big\rangle_\sigma$ & $= -\ii\,\delta^A{}_B k_\mu\,\mathcal{D}_{\eps,L}(k)\;\;\Big(\big\langle V_{a\dot{a}}{}^A(-k)\,B'_B(k)\big\rangle_\sigma = -\delta^A{}_B k_{a\dot{a}}\,\mathcal{D}_{\eps,L}(k)\Big)$ \\
+\tikz[fpict]{\draw[fcon] (0,0)--(1.15,0); \node[left] at (0,0) {$D^A$}; \node[right] at (1.15,0) {$D^B$};} & $\big\langle D^A(-k)\,D^B(k)\big\rangle_\sigma$ & $= -\kappa^{AB}\,\Delta_{\eps,L}(k)\quad\text{(pole-free Gaussian contact)}$ \\
+\tikz[fpict]{\draw[fghoa] (1.15,0)--(0,0); \node[left] at (0,0) {$\ghc^A$}; \node[right] at (1.15,0) {$\ghc'_B$};} & $\big\langle\ghc^A(-k)\,\ghc'_B(k)\big\rangle_\sigma$ & $= +\delta^A{}_B\,\mathcal{D}_{\eps,L}(k) = -\big\langle\ghc'_B(-k)\,\ghc^A(k)\big\rangle_\sigma$ \\
+\tikz[fpict]{\draw[fghoa] (0.58,0)--(0,0); \draw[fcon] (0.58,0)--(1.15,0); \node[left] at (0,0) {$\ghc^A$}; \node[right] at (1.15,0) {$V^{\mu\ddagger}_B$};} & $\big\langle\ghc^A(-k)\,V^{\mu\ddagger}{}_B(k)\big\rangle_\sigma$ & $= +\ii\,\delta^A{}_B k^\mu\,\mathcal{D}_{\eps,L}(k)\quad\big(\text{from }V^{\mu\ddagger}{}_B = \partial^\mu\ghc'_B\text{ on }\mathcal{L}_{\Psi_\sigma}\text{; Faddeev--Popov loops}\big)$ \\
+\tikz[fpict]{\draw[fghoa] (0.58,0)--(0,0); \draw[fcon] (0.58,0)--(1.15,0); \node[left] at (0,0) {$\ghc^A$}; \node[right] at (1.15,0) {$D^\ddagger_B$};} & $\big\langle\ghc^A(-k)\,D^\ddagger_B(k)\big\rangle_\sigma$ & $= \hchg{-\ii\sigma}\,\delta^A{}_B\,\mathcal{D}_{\eps,L}(k)\quad\big(\text{from }D^\ddagger_B = -\ii\sigma\,\ghc'_B\text{ on }\mathcal{L}_{\Psi_\sigma}\big)$ \\
+\tikz[fpict]{\draw[fghoa] (0.58,0)--(0,0); \draw[fcon] (0.58,0)--(1.15,0); \node[left] at (0,0) {$\ghc^A$}; \node[right] at (1.15,0) {$B'^{\ddagger B}$};} & $\big\langle\ghc^A(-k)\,B'^{\ddagger B}(k)\big\rangle_\sigma$ & $= \hchg{-\tfrac{1}{2}(1-\sigma^2)}\,\kappa^{AB}\,\mathcal{D}_{\eps,L}(k)\quad(\to 0\text{ at }\sigma = 1)$ \\
+\tikz[fpict]{\draw[fglu] (0,0)--(0.58,0); \draw[fcon] (0.58,0)--(1.15,0); \node[left] at (0,0) {$V_\mu^A$}; \node[right] at (1.15,0) {$\ghc'^{\ddagger B}$};} & $\big\langle V_\mu{}^A(-k)\,\ghc'^{\ddagger B}(k)\big\rangle_\sigma$ & $= \hchg{-\tfrac{\ii}{2}(1-\sigma^2)}\,\kappa^{AB}k_\mu\,\mathcal{D}_{\eps,L}(k)\quad(\to 0\text{ at }\sigma = 1)$ \\
+\tikz[fpict]{\draw[faux] (0,0)--(0.58,0); \draw[fcon] (0.58,0)--(1.15,0); \node[left] at (0,0) {$B'_A$}; \node[right] at (1.15,0) {$\ghc'^{\ddagger B}$};} & $\big\langle B'_A(-k)\,\ghc'^{\ddagger B}(k)\big\rangle_\sigma$ & $= +\delta_A{}^B\,\Delta_{\eps,L}(k)\quad\text{(pole-free Gaussian contact)}$ \\
+\tikz[fpict]{\draw[ffer] (1.15,0)--(0,0); \node[left] at (0,0) {$\lambda_a^A$}; \node[right] at (1.15,0) {$\bar{\lambda}_{\dot{b}}^B$};} & $\big\langle\lambda_a{}^A(-k)\,\bar{\lambda}_{\dot{b}}{}^B(k)\big\rangle_\sigma$ & $= \kappa^{AB}(\sigma^\mu)_{a\dot{b}}k_\mu\,\mathcal{D}_{\eps,L}(k) = -\ii\kappa^{AB}k_{a\dot{b}}\,\mathcal{D}_{\eps,L}(k)$ \\
+\tikz[fpict]{\draw[fbos] (1.15,0)--(0,0); \node[left] at (0,0) {$\phi^I$}; \node[right] at (1.15,0) {$\bar{\phi}_J$};} & $\big\langle\phi^I(-k)\,\bar{\phi}_J(k)\big\rangle_\sigma$ & $= +\delta^I{}_J\,\mathcal{D}_{\eps,L}(k)$ \\
+\tikz[fpict]{\draw[ffer] (1.15,0)--(0,0); \node[left] at (0,0) {$\psi_a^I$}; \node[right] at (1.15,0) {$\bar{\psi}_{\dot{b}J}$};} & $\big\langle\psi_a{}^I(-k)\,\bar{\psi}_{\dot{b}J}(k)\big\rangle_\sigma$ & $= \delta^I{}_J(\sigma^\mu)_{a\dot{b}}k_\mu\,\mathcal{D}_{\eps,L}(k) = -\ii\delta^I{}_J k_{a\dot{b}}\,\mathcal{D}_{\eps,L}(k)$ \\
+\tikz[fpict]{\draw[fcon] (0,0)--(1.15,0); \node[left] at (0,0) {$F^I$}; \node[right] at (1.15,0) {$\bar{F}_J$};} & $\big\langle F^I(-k)\,\bar{F}_J(k)\big\rangle_\sigma$ & $= -\delta^I{}_J\,\Delta_{\eps,L}(k)\quad\text{(pole-free Gaussian contact)}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The standard gauge commutes with $\dsusy$, but the non-BPS fields of the contractible pairs of Section~\ref{subsec:rev-n1}, such as $V_{+\dot{a}}{}^A$, $\phi^I$ and $\psi_-{}^I$, remain joined to the BPS letters $V_{-\dot{a}}{}^A$, $\bar{\phi}_I$ and $\bar{\psi}_{\dot{a}I}$ by massless propagators between separated points $x \neq y$,
+\[
+\big\langle V_{+\dot{a}}{}^A(-k)\,V_-{}^{B\dot{b}}(k)\big\rangle_{\mathrm{std}} = -2\kappa^{AB}\delta_{\dot{a}}{}^{\dot{b}}\,\mathcal{D}_{\eps,L}(k),\qquad
+\big\langle\phi^I(-k)\,\bar{\phi}_J(k)\big\rangle_{\mathrm{std}} = \delta^I{}_J\,\mathcal{D}_{\eps,L}(k),\qquad
+\mathcal{D}_{\eps,L}(k) \to \frac{1}{k^2} .
+\]
+Because of this mixing, the contractible sector cannot yet be integrated out: the integration would produce nonlocal vertices carrying $(-\nabla^2)^{-1}$. The second step of the path therefore decouples the non-BPS propagators from the BPS letters and removes their massless propagation altogether; its endpoint is the split gauge.
+
+\subsection{The homotopy to the split gauge}\label{subsec:split-homotopy}\label{subsec:contact-retraction}
+
+For an auxiliary field such as $D^A$, the numerator $k^2$ of $\Qstd D^A \ni (-\nabla^2)D^\ddagger_A$ cancels the pole into the pole-free contact kernel $\Delta_{\eps,L}(k) = \ee^{-\eps k^2} - \ee^{-Lk^2} \to \delta^{(4)}(x-y)$: $D^A$ never propagates. The same cancellation on the whole non-BPS sector needs a constant matrix $\PacZ$, free of derivatives and of $1/k^2$, that inverts the derivative-free part of $\QBV + \dsusy$ on the contractible pairs; with the gauge-fixing operator $(-\nabla^2)\PacZ$ on that sector the propagator is $\Delta_{\eps,L}(k)\PacZ$. Paper~III~\cite{PaperIII}, \IIIref{thm:split}{in its contraction theorem}, constructs this contact matrix together with an embedding $\iota : \Ehol \hookrightarrow \sE$ of the Dolbeault fields and a projection $\pi$, with $\pi\iota = \id$, $(\QBV+\dsusy)\PacZ + \PacZ(\QBV+\dsusy) = \id_{\sE} - \iota\pi$ and $\PacZ^2 = \PacZ\iota = \pi\PacZ = 0$, at every momentum. The contact matrix is nonzero exclusively on
+\begin{align}
+\PacZ\psi_-{}^I &= \tfrac{\ii}{\sqrt{2}}\phi^I,\quad
+\PacZ\phi^\ddagger_I = \tfrac{\ii}{\sqrt{2}}\psi^{\ddagger -}{}_I,\quad
+\PacZ F^I = \tfrac{1}{3}\bar{F}^{\ddagger I} - \tfrac{\ii\sqrt{2}}{3}\psi_+{}^I,\nonumber\\
+\PacZ\bar{F}_I &= \tfrac{1}{3}F^\ddagger_I,\quad
+\PacZ\psi^{\ddagger +}{}_I = \tfrac{\ii\sqrt{2}}{3}F^\ddagger_I,\label{eq:h0-chiral}\\
+\PacZ\bar{\lambda}_{\dot{a}}{}^A &= -\tfrac{1}{2}V_{+\dot{a}}{}^A,\quad
+\PacZ V^{\ddagger +\dot{a}}{}_A = -\tfrac{1}{2}\bar{\lambda}^{\ddagger\dot{a}}{}_A,\quad
+\PacZ D^A = -\lambda_+{}^A,\quad
+\PacZ B'_A = \ghc'_A,\nonumber\\
+\PacZ\lambda^{\ddagger +}{}_A &= \kappa_{AB}\lambda_+{}^B + D^\ddagger_A,\quad
+\PacZ\ghc'^{\ddagger A} = -\kappa^{AB}B'^\ddagger_B,\label{eq:h0-vector}
+\end{align}
+and on the letters the projection reads $\pi(\ghc^A) = \ghc^{(0)A}$, $\pi(\bar{\phi}_I) = \gamma^{(0)}_I$, $\pi(\bar{\lambda}_{\dot{a}}{}^A) = -\frac{1}{2}\partial_{+\dot{a}}\ghc^{(0)A}$, $\pi(F^I) = \pi(V_{+\dot{a}}{}^A) = \pi(\phi^I) = 0$: a bilinear in the letters is mapped to its class, with every gaugino read as $-\frac{1}{2}\partial_{+\dot{a}}\ghc$. The split gauge and the block-diagonal intermediate gauge are
+\begin{equation}\label{eq:Qsplit-def}
+\Qsplit := \iota\dbar^*\pi + (-\nabla^2)\PacZ,\qquad
+\Qmid := \iota\pi\Qstd\iota\pi + (\id_{\sE}-\iota\pi)\Qstd(\id_{\sE}-\iota\pi),
+\end{equation}
+with $\dbar^*$ the Dolbeault gauge-fixing operator, $[\dbar,\dbar^*] = -\nabla^2$. A straight segment between two square-zero operators squares to $u(1-u)$ times their commutator, and $[\Qstd, \Qsplit] \neq 0$ on the vector sector, so the path passes through $\Qmid$, which commutes with both ends.
+
+\begin{lemma}[Block decomposition and the affine homotopies]\label{lem:gauges}
+Decompose $\Qstd$ along $\sE = \iota(\Ehol) \oplus \ker\pi$ into its holomorphic block $\Qholb = \iota\dbar^*\pi$, its mixing blocks $\Qinb$, $\Qoutb$ between the two sectors, and write $\Qacb$ for its acyclic block,
+\begin{equation}\label{eq:ABCE-def}
+\Qstd = \Qholb + \Qinb + \Qoutb + \Qacb,\qquad \Qmid = \Qholb + \Qacb,\qquad \Qsplit = \Qholb + (-\nabla^2)\PacZ .
+\end{equation}
+On matter, $\Qacb = (-\nabla^2)\PacZ$, so $\Qmid = \Qsplit$ there. One has $(\Qmid)^2 = [\Qstd, \Qmid] = [\Qmid, \Qsplit] = 0$, so the two affine families
+\begin{align}
+\QGF_{t,0} &:= (1 - t)\,\Qstd + t\,\Qmid = \Qholb + (1 - t)\big(\Qinb + \Qoutb\big) + \Qacb,\qquad t \in [0,1],\label{eq:s1-s2-schedule}\\
+\QGF_{1,t'} &:= (1 - t')\,\Qmid + t'\,\Qsplit = \Qholb + (1 - t')\,\Qacb + t'\,(-\nabla^2)\PacZ,\qquad t' \in [0,1],\label{eq:QGF-vec-t}
+\end{align}
+square to zero, commute with their derivatives, and obey $[\QBV+\dsusy, \QGF_{t,0}] = [\QBV+\dsusy, \QGF_{1,t'}] = (-\nabla^2)\mathbf{1}_{\sE}$. At $(t, t') = (1,1)$ the propagator consists of the Dolbeault propagators, which we denote $\Phol(\eps,L) = \int_\eps^L(\dbar^*\otimes\id)\Khol_\tau\dd\tau$ plus pole-free contact lines,
+\begin{equation}\label{eq:Psplit}
+P^{\mathrm{split}}(\eps, L) = (\iota\otimes\iota)\,\Phol(\eps, L) + \Delta_{\eps,L}\,\PacZ.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The images of $\iota$ on the antiholomorphic components are mapped by $\Qstd$ into themselves, which gives $\Qoutb\Qinb = 0$; the four blocks of $(\Qstd)^2 = 0$ then give $(\Qacb)^2 = 0$, $(\Qholb)^2 = \iota(\dbar^*)^2\pi = 0$ and $[\Qinb + \Qoutb, \Qmid] = 0$, hence $(\Qmid)^2 = [\Qstd, \Qmid] = 0$.
+
+The inclusion $\Qstd(\im\PacZ) \subset \ker\PacZ$ gives $[\Qacb, \PacZ] = 0$ and $[\Qmid, \Qsplit] = 0$. Each family is a segment between commuting square-zero ends. Since $\QBV + \dsusy$ commutes with $\iota\pi$, $[\QBV+\dsusy, \Qholb] = (-\nabla^2)\iota\pi$, $[\QBV+\dsusy, \Qacb] = [\QBV+\dsusy, (-\nabla^2)\PacZ] = (-\nabla^2)(\id - \iota\pi)$ and $[\QBV+\dsusy, \Qinb + \Qoutb] = 0$, which gives the last relation. The explicit blocks on every coordinate are written out in the repository chapter \ghkey{ch-gauges}{on the gauge path}.
+\end{proof}
+
+
+
+The vertices are the same in every gauge, so the Feynman rules along the path differ from those of Section~\ref{subsec:split-free} by the propagators alone, $P_t(\eps,L) = \int_\eps^L\QGF_{t,0}K_\tau\,\dd\tau$ along $t$ and $P_{1,t'}(\eps,L) = \int_\eps^L\QGF_{1,t'}K_\tau\,\dd\tau$ along $t'$. Tables~\ref{tab:t-matter-propagators} and~\ref{tab:t-vector-propagators} list the propagators along $t$, from $\Qstd$ at $t = 0$ to $\Qmid$ at $t = 1$; every entry is affine in $t$, and the factors that vary with $t$ and $t'$ are printed in \hchg{red}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Chiral matter propagators $P_t(\eps,L)(k) = \langle\varphi_1(-k),\,\varphi_2(k)\rangle_t$ along $t \in [0,1]$, from $\Qstd$ ($t = 0$) to $\Qmid$ ($t = 1$). Since $\Qmid = \Qsplit$ on matter, this family already carries the matter sector to the split gauge; the reversed order is related by $(-1)^{|\varphi_1||\varphi_2|}$ and $k \mapsto -k$. \hchg{Red} marks the $t$-varying terms; the last column records the behaviour from $t = 0$ to $t = 1$.}
+\label{tab:t-matter-propagators}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{3.6pt}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}c l l X@{}}
+\toprule
+\textbf{Line} & \textbf{Pair $(-k, k)$} & \textbf{Propagator $P_t(\eps,L)(k)$} & \textbf{Behaviour, $t : 0 \to 1$} \\
+\midrule
+\tikz[fpict]{\draw[fbos] (0.95,0)--(0,0);} & $\langle\phi^I,\,\bar{\phi}_J\rangle_t$ & $\hchg{(1 - t)}\,\delta^I{}_J\,\mathcal{D}_{\eps,L}(k)$ & massless $1/k^2$ scalar mixing $\to \mathbf{0}$ \\
+\tikz[fpict]{\draw[ffer] (0.95,0)--(0,0);} & $\langle\psi_-{}^I,\,\bar{\psi}_{\dot{a}J}\rangle_t$ & $-\ii\hchg{(1 - t)}\,\delta^I{}_J\,k_{-\dot{a}}\,\mathcal{D}_{\eps,L}(k)$ & massless $1/k^2$ mixing of $\psi_-$ $\to \mathbf{0}$ \\
+\tikz[fpict]{\draw[ffer] (0.95,0)--(0,0);} & $\langle\psi_+{}^I,\,\bar{\psi}_{\dot{a}J}\rangle_t$ & $-\ii\hchg{\big(1 - \tfrac{2}{3}t\big)}\,\delta^I{}_J\,k_{+\dot{a}}\,\mathcal{D}_{\eps,L}(k)$ & $1 \to \tfrac{1}{3}$ (the $\hat{\psi}_+$ sum stays $1$) \\
+\tikz[fpict]{\draw[fhol] (0.95,0)--(0,0);} & $\langle\bar{F}^{\ddagger I},\,\bar{\psi}_{\dot{a}J}\rangle_t$ & $\hchg{+\tfrac{\sqrt{2}}{3}t}\,\delta^I{}_J\,k_{+\dot{a}}\,\mathcal{D}_{\eps,L}(k)$ & turns on, $0 \to +\tfrac{\sqrt{2}}{3}$ \\
+\tikz[fpict]{\draw[fhol] (0.95,0)--(0,0);} & $\langle\bar{\phi}_I,\,\bar{\psi}^{\ddagger\dot{a}J}\rangle_t$ & $\hchg{+\tfrac{t}{\sqrt{2}}}\,\delta_I{}^J\,k_+{}^{\dot{a}}\,\mathcal{D}_{\eps,L}(k)$ & Dolbeault $\gamma^{(0)}\text{--}\beta^{(1)}$ line, $0 \to +\tfrac{1}{\sqrt{2}}$ \\
+\tikz[fpict]{\draw[fcon] (0.95,0)--(0,0);} & $\langle F^I,\,\bar{F}_J\rangle_t$ & $-\hchg{\big(1 - \tfrac{2}{3}t\big)}\,\delta^I{}_J\,\Delta_{\eps,L}(k)$ & auxiliary contact, $-1 \to -\tfrac{1}{3}$ \\
+\tikz[fpict]{\draw[fcon] (0.95,0)--(0,0);} & $\langle F^I,\,\psi^{\ddagger +}{}_J\rangle_t$ & $\hchg{-\tfrac{\ii\sqrt{2}}{3}t}\,\delta^I{}_J\,\Delta_{\eps,L}(k)$ & contact turns on, $0 \to -\tfrac{\ii\sqrt{2}}{3}$ \\
+\tikz[fpict]{\draw[fcon] (0.95,0)--(0,0);} & $\langle\psi_-{}^I,\,\phi^\ddagger_J\rangle_t$ & $\hchg{-\tfrac{\ii}{\sqrt{2}}t}\,\delta^I{}_J\,\Delta_{\eps,L}(k)$ & $\PacZ$ contact turns on, $0 \to -\tfrac{\ii}{\sqrt{2}}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\pagebreak[3]
+\begin{table}[!htbp]
+\centering
+\caption{Vector, gaugino, ghost and auxiliary propagators $P_t(\eps,L)(k)$ along $t \in [0,1]$, from $\Qstd$ ($t = 0$) to $\Qmid$ ($t = 1$), in unshifted coordinates. Every pair absent from the table vanishes identically, including $\langle V_+, V_+\rangle_t = \langle V_-, V_-\rangle_t = 0$. \hchg{Red} marks the $t$-varying terms; the last column records the behaviour from $t = 0$ to $t = 1$.}
+\label{tab:t-vector-propagators}
+\renewcommand{\arraystretch}{1.06}
+\setlength{\tabcolsep}{3.4pt}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}c l l X@{}}
+\toprule
+\textbf{Line} & \textbf{Pair $(-k, k)$} & \textbf{Propagator $P_t(\eps,L)(k)$} & \textbf{Behaviour, $t : 0 \to 1$} \\
+\midrule
+\tikz[fpict]{\draw[fglu] (0.85,0)--(0,0);} & $\langle V_\mu{}^A,\,V_\nu{}^B\rangle_t$ & $\hchg{(1 - t)}\,\kappa^{AB}\delta_{\mu\nu}\,\mathcal{D}_{\eps,L}(k)$ & gluon line in $\Qinb\!+\!\Qoutb$: $1 \to \mathbf{0}$ \\
+\tikz[fpict]{\draw[fglu] (0.85,0)--(0,0);} & $\;\Leftrightarrow\langle V_{+\dot{a}}{}^A,\,V_-{}^{B\dot{b}}\rangle_t$ & $-2\hchg{(1 - t)}\,\kappa^{AB}\delta_{\dot{a}}{}^{\dot{b}}\,\mathcal{D}_{\eps,L}(k)$ & $V_+$--$V_-$ mixing $\to \mathbf{0}$ at $t = 1$ \\
+\tikz[fpict]{\draw[ffer] (0.85,0)--(0,0);} & $\langle\lambda_-{}^A,\,\bar{\lambda}_{\dot{b}}{}^B\rangle_t$ & $-\ii\hchg{(1 - t)}\,\kappa^{AB}k_{-\dot{b}}\,\mathcal{D}_{\eps,L}(k)$ & Dirac line in $\Qinb\!+\!\Qoutb$: $1 \to \mathbf{0}$ \\
+\tikz[fpict]{\draw[ffer] (0.85,0)--(0,0);} & $\langle\lambda_+{}^A,\,\bar{\lambda}_{\dot{b}}{}^B\rangle_t$ & $-\ii\kappa^{AB}k_{+\dot{b}}\,\mathcal{D}_{\eps,L}(k)$ & unchanged in $\Qacb$: $1 \to 1$ \\
+\tikz[fpict]{\draw[fghoa] (0.85,0)--(0,0);} & $\langle\ghc^A,\,\ghc'_B\rangle_t;\; \langle\ghc^A,\,D^\ddagger_B\rangle_t$ & $\hchg{(1 - t)}\,\delta^A{}_B\big[1;\; -\ii\big]\mathcal{D}_{\eps,L}(k)$ & covariant ghost: $1 \to \mathbf{0}$ \\
+\tikz[fpict]{\draw[fghoa] (0.85,0)--(0,0);} & $\langle\bar{\lambda}_{\dot{a}}{}^A,\,\ghc'_B\rangle_t;\; \langle\bar{\lambda}_{\dot{a}}{}^A,\,D^\ddagger_B\rangle_t$ & $\hchg{\tfrac{t}{2}}\,\delta^A{}_B\big[-1;\; +\ii\big]k_{+\dot{a}}\,\mathcal{D}_{\eps,L}(k)$ & turns on in $\Qmid$: $0 \to \mp\tfrac{1}{2}$ \\
+\tikz[fpict]{\draw[fhol] (0.85,0)--(0,0);} & $\langle\ghc^A,\,V^{\ddagger -\dot{a}}{}_B\rangle_t;\; \langle\ghc^A,\,V^{\ddagger +\dot{a}}{}_B\rangle_t$ & $+\tfrac{1}{2}\delta^A{}_B\big[\hchg{(1\!+\!t)}k_+{}^{\dot{a}};\,\hchg{(1\!-\!t)}k_-{}^{\dot{a}}\big]\mathcal{D}_{\eps,L}$ & $\ghc^{(0)}\text{--}\ghb^{(1)}$ line: $+\tfrac{1}{2} \to +1$;\; $V^{\ddagger +}$ line $\to \mathbf{0}$ \\
+\tikz[fpict]{\draw[fhol] (0.85,0)--(0,0);} & $\langle V_-{}^{A\dot{a}},\,\lambda^{\ddagger -}{}_B\rangle_t$ & $\hchg{-\ii t}\,\delta^A{}_B\,k_+{}^{\dot{a}}\,\mathcal{D}_{\eps,L}(k)$ & $\ghc^{(1)}\text{--}\ghb^{(0)}$ $BF$ line: $0 \to -\ii$ \\
+\tikz[fpict]{\draw[fhol] (0.85,0)--(0,0);} & $\langle\bar{\lambda}_{\dot{a}}{}^A,\,V^{\ddagger -\dot{b}}{}_B\rangle_t$ & $\hchg{+\tfrac{t}{4}}\,\delta^A{}_B\,k_{+\dot{a}}k_+{}^{\dot{b}}\,\mathcal{D}_{\eps,L}(k)$ & turns on, $0 \to +\tfrac{1}{4}$ \\
+\tikz[fpict]{\draw[faux] (0.85,0)--(0,0);} & $\langle V_{+\dot{a}}{}^A, D^B\rangle_t$;\; $\langle V_-{}^{A\dot{a}}, D^B\rangle_t$ & $+\ii\kappa^{AB}\big[\hchg{(1\!+\!t)}k_{+\dot{a}};\,\hchg{(1\!-\!t)}k_-{}^{\dot{a}}\big]\mathcal{D}_{\eps,L}$ & $V_+D$: $+\ii \to +2\ii$;\; $V_-D \to \mathbf{0}$ \\
+\tikz[fpict]{\draw[faux] (0.85,0)--(0,0);} & $\langle V_{+\dot{a}}{}^A, B'_B\rangle_t$;\; $\langle V_-{}^{A\dot{a}}, B'_B\rangle_t$ & $-\delta^A{}_B\big[k_{+\dot{a}};\,\hchg{(1\!-\!t)}k_-{}^{\dot{a}}\big]\mathcal{D}_{\eps,L}(k)$ & $V_+B'$ stays $-1$;\; $V_-B' \to \mathbf{0}$ \\
+\tikz[fpict]{\draw[faux] (0.85,0)--(0,0);} & $\langle V_{+\dot{a}}{}^A,\,\lambda^{\ddagger +}{}_B\rangle_t$ & $\hchg{-\ii t}\,\delta^A{}_B\,k_{+\dot{a}}\,\mathcal{D}_{\eps,L}(k)$ & turns on in $\Qmid$: $0 \to -\ii$ \\
+\tikz[fpict]{\draw[fcon] (0.85,0)--(0,0);} & $\langle\bar{\lambda}_{\dot{a}}{}^A,\,V^{\ddagger +\dot{b}}{}_B\rangle_t$ & $\delta^A{}_B\big[\hchg{\tfrac{t}{2}}\delta_{\dot{a}}{}^{\dot{b}}\Delta_{\eps,L}\!-\!\hchg{\tfrac{t}{4}}k_{+\dot{a}}k_-{}^{\dot{b}}\mathcal{D}_{\eps,L}\big]$ & soldering contact turns on \\
+\tikz[fpict]{\draw[fcon] (0.85,0)--(0,0);} & $\langle D^A, D^B\rangle_t$;\; $\langle D^A, \lambda^{\ddagger +}{}_B\rangle_t$ & $\big[-\hchg{(1\!+\!t)}\kappa^{AB};\;\hchg{+\tfrac{t}{2}}\delta^A{}_B\big]\Delta_{\eps,L}(k)$ & $-1 \to -2$;\; $0 \to +\tfrac{1}{2}$ \\
+\tikz[fpict]{\draw[fcon] (0.85,0)--(0,0);} & $\langle B'_A,\,\ghc'^{\ddagger B}\rangle_t$ & $+\delta_A{}^B\,\Delta_{\eps,L}(k)$ & unchanged contact $+1$ \\
+\tikz[fpict]{\draw[fcon] (0.85,0)--(0,0);} & $\langle D^A, B'_B\rangle_t = -\langle B'_B, \lambda^{\ddagger +}{}_A\rangle_t$ & $\hchg{-\tfrac{\ii t}{2}}\,\delta^A{}_B\,\Delta_{\eps,L}(k)$ & turns on in $\Qmid$: $0 \to -\tfrac{\ii}{2}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Along $t$ every vertex stays unchanged. In the intermediate gauge the internal lines
+\[
+\langle\phi\bar{\phi}\rangle_1 = \langle\psi_-\bar{\psi}\rangle_1 = \langle V_\mu V_\nu\rangle_1 = \langle\ghc\ghc'\rangle_1 = 0
+\]
+vanish, so every propagator with an end on $\phi^I$ vanishes and the loops that carry $\phi$ decouple already at $t = 1$. Along $t'$ the matter propagators keep their values at $t = 1$ in Table~\ref{tab:t-matter-propagators}, the bare vertices again stay unchanged, and Table~\ref{tab:tp1-vector-propagators} lists the vector, gaugino, ghost and auxiliary propagators from $\Qmid$ at $t' = 0$ to $\Qsplit$ at $t' = 1$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Vector, gaugino, ghost and auxiliary propagators $P_{1,t'}(\eps,L)(k)$ along $t' \in [0,1]$, from $\Qmid$ ($t' = 0$) to $\Qsplit$ ($t' = 1$). Every pair absent from the table vanishes identically along $t'$, in particular every pair that vanishes at $t = 1$ in Table~\ref{tab:t-vector-propagators}. \hchg{Red} marks the $t'$-varying terms; the last column records the behaviour from $t' = 0$ to $t' = 1$.}
+\label{tab:tp1-vector-propagators}
+\renewcommand{\arraystretch}{1.06}
+\setlength{\tabcolsep}{3.2pt}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}c l l X@{}}
+\toprule
+\textbf{Line} & \textbf{Pair $(-k, k)$} & \textbf{Propagator $P_{1,t'}(\eps,L)(k)$} & \textbf{Behaviour, $t' : 0 \to 1$} \\
+\midrule
+\tikz[fpict]{\draw[ffer] (0.85,0)--(0,0);} & $\langle\lambda_+{}^A,\,\bar{\lambda}_{\dot{b}}{}^B\rangle_{1,t'}$ & $-\ii\hchg{(1 - t')}\,\kappa^{AB}k_{+\dot{b}}\,\mathcal{D}_{\eps,L}(k)$ & acyclic $1/k^2$ Dirac line: $1 \to \mathbf{0}$ \\
+\tikz[fpict]{\draw[fghoa] (0.85,0)--(0,0);} & $\langle\bar{\lambda}_{\dot{a}}{}^A,\,\ghc'_B\rangle_{1,t'};\; \langle\bar{\lambda}_{\dot{a}}{}^A,\,D^\ddagger_B\rangle_{1,t'}$ & $\tfrac{\hchg{1 - t'}}{2}\,\delta^A{}_B\big[-1;\; +\ii\big]k_{+\dot{a}}\,\mathcal{D}_{\eps,L}(k)$ & $\Qmid$ transient: $\mp\tfrac{1}{2} \to \mathbf{0}$ \\
+\tikz[fpict]{\draw[fhol] (0.85,0)--(0,0);} & $\langle\ghc^A,\,V^{\ddagger -\dot{a}}{}_B\rangle_{1,t'}$ & $+\delta^A{}_B\,k_+{}^{\dot{a}}\,\mathcal{D}_{\eps,L}(k)$ & $\ghc^{(0)}\text{--}\ghb^{(1)}$ $BF$ line: $+1$, fixed \\
+\tikz[fpict]{\draw[fhol] (0.85,0)--(0,0);} & $\langle V_-{}^{A\dot{a}},\,\lambda^{\ddagger -}{}_B\rangle_{1,t'}$ & $-\ii\,\delta^A{}_B\,k_+{}^{\dot{a}}\,\mathcal{D}_{\eps,L}(k)$ & $\ghc^{(1)}\text{--}\ghb^{(0)}$ $BF$ line: $-\ii$, fixed \\
+\tikz[fpict]{\draw[fhol] (0.85,0)--(0,0);} & $\langle\bar{\lambda}_{\dot{a}}{}^A,\,V^{\ddagger -\dot{b}}{}_B\rangle_{1,t'}$ & $\hchg{+\tfrac{1 + t'}{4}}\,\delta^A{}_B\,k_{+\dot{a}}k_+{}^{\dot{b}}\,\mathcal{D}_{\eps,L}(k)$ & $+\tfrac{1}{4} \to +\tfrac{1}{2}$, as $\pi(\bar{\lambda}) = -\tfrac{1}{2}\partial_+\ghc$ \\
+\tikz[fpict]{\draw[faux] (0.85,0)--(0,0);} & $\langle V_{+\dot{a}}{}^A,\,D^B\rangle_{1,t'};\; \langle V_{+\dot{a}}{}^A,\,B'_B\rangle_{1,t'}$ & $\hchg{(1 - t')}\big[+2\ii\kappa^{AB};\;-\delta^A{}_B\big]k_{+\dot{a}}\,\mathcal{D}_{\eps,L}(k)$ & $1/k^2$ lines of $V_+$ $\to \mathbf{0}$ \\
+\tikz[fpict]{\draw[faux] (0.85,0)--(0,0);} & $\langle V_{+\dot{a}}{}^A,\,\lambda^{\ddagger +}{}_B\rangle_{1,t'}$ & $-\ii\hchg{(1 - t')}\,\delta^A{}_B\,k_{+\dot{a}}\,\mathcal{D}_{\eps,L}(k)$ & $\Qmid$ transient: $-\ii \to \mathbf{0}$ \\
+\tikz[fpict]{\draw[fcon] (0.85,0)--(0,0);} & $\langle\bar{\lambda}_{\dot{a}}{}^A,\,V^{\ddagger +\dot{b}}{}_B\rangle_{1,t'}$ & $\delta^A{}_B\big[+\tfrac{1}{2}\delta_{\dot{a}}{}^{\dot{b}}\Delta_{\eps,L}\!-\!\tfrac{\hchg{1-t'}}{4}k_{+\dot{a}}k_-{}^{\dot{b}}\mathcal{D}_{\eps,L}\big]$ & pure contact $+\tfrac{1}{2}\Delta_{\eps,L}$ at $t' = 1$ \\
+\tikz[fpict]{\draw[fcon] (0.85,0)--(0,0);} & $\langle D^A, D^B\rangle_{1,t'}$;\; $\langle D^A, \lambda^{\ddagger +}{}_B\rangle_{1,t'}$ & $\big[-2\hchg{(1\!-\!t')}\kappa^{AB};\;\hchg{+\tfrac{1-3t'}{2}}\delta^A{}_B\big]\Delta_{\eps,L}(k)$ & $\langle DD\rangle \to \mathbf{0}$;\; $+\tfrac{1}{2} \to -1$, the contact $\PacZ D$ \\
+\tikz[fpict]{\draw[fcon] (0.85,0)--(0,0);} & $\langle B'_A, \ghc'^{\ddagger B}\rangle_{1,t'}$;\; $\langle\lambda^{\ddagger +}{}_A, \lambda^{\ddagger +}{}_B\rangle_{1,t'}$ & $\big[+\delta_A{}^B;\; \hchg{+t'}\,\kappa_{AB}\big]\Delta_{\eps,L}(k)$ & $\PacZ$ contacts of $B'$, $\lambda^{\ddagger +}$ at $t' = 1$ \\
+\tikz[fpict]{\draw[fcon] (0.85,0)--(0,0);} & $\langle D^A, B'_B\rangle_{1,t'} = -\langle B'_B, \lambda^{\ddagger +}{}_A\rangle_{1,t'}$ & $-\tfrac{\ii\hchg{(1 - t')}}{2}\,\delta^A{}_B\,\Delta_{\eps,L}(k)$ & $\Qmid$ contact transient $\to \mathbf{0}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+At $(t, t') = (1, 1)$ every propagator with an end on $V_{+\dot{a}}{}^A$ or $\phi^I$ vanishes; writing $P^{\mathrm{split}}_{X\bullet}$ for a split-gauge propagator with one end on the letter $X$, this reads $\hchg{P^{\mathrm{split}}_{V_+\bullet} = P^{\mathrm{split}}_{\phi\bullet} = 0}$. The non-BPS sector is then decoupled from the BPS letters, and what remains are the Dolbeault propagators $(\iota\otimes\iota)\Phol(\eps,L)$ and the pole-free contact lines $\Pac(\eps,L)$ of~\eqref{eq:h0-chiral}--\eqref{eq:h0-vector}, as~\eqref{eq:Psplit} states.

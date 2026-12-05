@@ -1,0 +1,73 @@
+\vspace{0.4em}
+\noindent\rule{\textwidth}{0.45pt}
+\section{Introduction}\label{sec:intro}
+
+In a four-dimensional supersymmetric gauge theory, the local operators annihilated by a nilpotent supercharge, taken modulo those it produces, form the protected chiral and semi-chiral sectors~\cite{CDSW,BGKWWY}. In superconformal theories such as $\mathcal{N}=4$ super Yang--Mills theory, the same cohomology counts the $\frac{1}{16}$-BPS states that account for supersymmetric black-hole microstates~\cite{ChangYin,ChangLin}. At tree level the supercharge acts on composite operators by the classical supersymmetry transformation. Loops correct it into a series in the loop-counting parameter, the quantum supercharge
+\begin{equation}\label{eq:intro-qhbar}
+Q_\hbar = Q_0 + \hbar Q_1 + \hbar^2 Q_2 + \cdots,
+\end{equation}
+and the corrections can lift some classical BPS operators that are not protected; the Konishi anomaly is the oldest example~\cite{Konishi,KonishiShizuya}. On all local operators, gauge-variant ones included, the classical BRST and supersymmetry transformations combine into one differential $s_0$, and the quantum loop corrections $s_1, s_2, \dots$ of $s_0$ are the local operator variations that the renormalized Ward identities require; on gauge-invariant operators, taken modulo equations of motion, they reduce to $Q_1, Q_2, \dots$.
+
+Much of what is known about $Q_1, Q_2, \dots$ comes from the holomorphic twist, in which the quantum supercharge reduces to integrals over configuration spaces~\cite{BGKWY,GKW,BK,LLC}. This paper computes the same corrections with no twist at all: in the physical theory, from its ordinary Feynman diagrams, in the standard regulator of chiral gauge theories, dimensional regularization in the Breitenlohner--Maison--'t~Hooft--Veltman (BMHV) scheme~\cite{BM1977,BIKMS2021,BIKMSW2023}. It is the first of three companion papers. Paper~II~\cite{PaperII} computes the one- and two-loop supercharge in Costello's heat-kernel formalism, and Paper~III~\cite{PaperIII} proves to all loops that renormalization and the holomorphic twist commute; the present computation is an independent examination of their one- and two-loop content, and it reads on its own.
+
+We work with Euclidean signature on $\RR^4$, Boltzmann weight $\ee^{-S/\hbar}$ and $S = -\ii S_{\mathrm{Lor}}$; all conventions are collected in Appendix~\ref{app:conventions}.
+
+\subsection{Obstacles in the physical theory}\label{subsec:intro-obstacles}
+
+Dimensional regularization of a supersymmetric gauge theory meets the following obstacles, each familiar from ordinary quantum field theory.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item \emph{Gauge fixing breaks supersymmetry.} Lorenz--Feynman gauge $\partial^\mu V_\mu = 0$ of the gauge potential $V_\mu$ is implemented by a gauge-fixing fermion $\Psi_{\mathrm{gf}}$, and with the supersymmetry variation $\delta_{\mathrm{susy}}$, $\delta_{\mathrm{susy}}\Psi_{\mathrm{gf}} \neq 0$: the naive supersymmetry Ward identities fail already at tree level.
+  \item \emph{The regulator breaks supersymmetry.} In $d = 4 - 2\eps$ dimensions the Fierz identities of four-dimensional spinors fail and $\gamma_5$ anticommutes with the four-dimensional Dirac matrices alone, so the regularized action carries an evanescent breaking (one that vanishes at $d = 4$), which meets the $1/\eps$ poles of divergent loops and leaves finite terms.
+  \item \emph{Composite operators need their own counterterms.} A composite operator acquires divergences of its own and mixes with gauge-variant and equation-of-motion operators.
+  \item \emph{Physical operators carry covariant derivatives.} Along the two complex planes of $\RR^4 \cong \C^2$, indexed by $\dot{a} \in \{\dot{+}, \dot{-}\}$, gauge-invariant operators contain the holomorphic covariant derivatives $\nabla_{+\dot{a}} := \partial_{+\dot{a}} - \ii g[V_{+\dot{a}}, -]$, built from the holomorphic components $V_{+\dot{a}}$ of the gauge field.
+  \item \emph{Chiral matter has no $d$-dimensional gauge symmetry.} For a complex matter representation the evanescent components of the gauge field cannot couple gauge invariantly to a chiral fermion, so BRST symmetry is broken as well.
+  \item \emph{Counterterms are not unique.} Every regularization leaves finite counterterms to be chosen, subject to the renormalized Ward identities.
+\end{enumerate}
+
+\subsection{Results}\label{subsec:intro-results}
+
+The results hold for any compact gauge algebra with Hermitian generators $t_A$, any finite-dimensional unitary matter representation whose cubic gauge anomaly cancels, $\tr(t_A\{t_B, t_C\}) = 0$, and renormalizable superpotentials $W$ and $\Wb := W^\dagger$. Every value stated below is derived in the text; the diagram-by-diagram evaluations behind the tables are linked to the files of the repository \href{https://github.com/lbotao399-stack/holomorphic-twist-quantization}{\nolinkurl{github.com/lbotao399-stack/holomorphic-twist-quantization}} that hold them.
+
+\begin{summaryblock}{Overview of the principal results}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Ward identities and the quantum master equation (Section~\ref{sec:symmetry}).} The Batalin--Vilkovisky quantum master equation packages every Ward identity on separated-point correlation functions and defines the loop-corrected variation of any composite operator at every loop order; scale invariance, the chiral $R$-symmetry and supersymmetry show the three fates of an evanescent breaking.
+  \item \textbf{Restored supersymmetry at one loop (Section~\ref{sec:bmhv-action}).} For pure $\mathcal{N}=1$ super Yang--Mills theory we compute the master-equation breaking of the BMHV action with all antifields (the sources of the BRST and supersymmetry variations), the one-loop Ward identities diagram by diagram, the finite restoring counterterm, and the one-loop counterterm space: one coupling shift and canonical field redefinitions.
+  \item \textbf{Composite operators (Section~\ref{sec:composite}).} The supercharge is defined in any scheme through sourced Ward identities, with cohomology pages as its scheme-independent content; in dimensional regularization the singular counterterms cancel identically, displayed counterterm by counterterm on the glueball.
+  \item \textbf{Pure super Yang--Mills theory (Section~\ref{sec:pure-sym}).} We compute the one-loop supercharge on every letter to all orders in the coupling, every derivative pattern through the Feynman parameters of a two-simplex, the gauge-leg diagrams that assemble covariant derivatives, and the vanishing on non-BPS letters.
+  \item \textbf{General $\mathcal{N}=1$ gauge theories (Section~\ref{sec:general}).} With a single Majorana spinor and a chiral-$\gamma_5$ gauge coupling per chiral multiplet, the evanescent supersymmetry and BRST breakings cancel every non-covariant contraction diagram by diagram, and the one-loop supercharge on every pair of letters follows for every renormalizable theory; the chiral superpotential, masses and linear terms drop out.
+  \item \textbf{$\mathcal{N}=4$ SYM (Section~\ref{sec:n4}).} In dimensional reduction with one constant ghost for each generator of $\mathfrak{psl}(4|4)$, the one-loop scaling generator is $0$ on the $\mathbf{20}'$ and $2\gamma_{\mathcal{K}}$ on the Konishi operator, $\gamma_{\mathcal{K}} = \frac{3g^2N}{4\pi^2}$, the one-loop supercharge lifts the Konishi multiplet by $\frac{\gamma_{\mathcal{K}}}{2}$ times a gaugino bilinear, and $\{Q,S\} = D + M + R$ and $\{Q,\bar{Q}\} = P$ hold at one loop, as in the heat-kernel computation of Paper~II.
+  \item \textbf{Two loops (Appendix~\ref{app:dr-higherloop}).} On the cubic glueball the two-loop graphs and their one-loop subtractions give the letter-lowering class of the two-loop supercharge, equal to the holomorphic two-loop value.
+\end{itemize}
+\end{summaryblock}
+
+Figure~\ref{fig:overview} shows how the results depend on one another. The one-loop supercharge obtained here agrees, pair by pair and at every derivative order, with the heat-kernel computation of Paper~II and with the holomorphic twist; the two derivations share no regulator, gauge or symmetry-breaking mechanism.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=black!70, rounded corners=2.5pt, fill=gray!4, align=center, font=\scriptsize, inner sep=4pt, text width=3.25cm},
+  key/.style={box, fill=Emerald!6, draw=PineGreen!80!black},
+  arr/.style={-{Stealth[length=2.1mm,width=1.5mm]}, line width=0.7pt, draw=MidnightBlue!85!black},
+  eq/.style={line width=0.7pt, draw=BrickRed!80!black, dashed, {Stealth[length=2.0mm]}-{Stealth[length=2.0mm]}}
+]
+  \node[box] (ward) at (0,2.3) {\textbf{Ward identities}\\master equation, three fates\\(Sec.~\ref{sec:symmetry})};
+  \node[box] (act) at (4.4,2.3) {\textbf{Restored supersymmetry}\\BMHV action, counterterms\\(Sec.~\ref{sec:bmhv-action})};
+  \node[box] (comp) at (8.8,2.3) {\textbf{Composite operators}\\supercharge, pages\\(Sec.~\ref{sec:composite})};
+  \node[key] (sym) at (13.0,2.3) {\textbf{Pure SYM letters}\\all orders in the coupling\\(Sec.~\ref{sec:pure-sym})};
+  \node[key] (gen) at (8.8,0.0) {\textbf{General theories}\\one Majorana per multiplet\\(Sec.~\ref{sec:general})};
+  \node[key] (two) at (13.0,0.0) {\textbf{Two loops}\\cubic glueball\\(App.~\ref{app:dr-higherloop})};
+  \node[box] (comp2) at (3.0,0.0) {\textbf{Heat kernel and twist}\\Papers II and III};
+  \draw[arr] (ward) -- (act);
+  \draw[arr] (act) -- (comp);
+  \draw[arr] (comp) -- (sym);
+  \draw[arr] (sym) -- (gen);
+  \draw[arr] (sym) -- (two);
+  \draw[eq] (gen.west) -- node[above, font=\scriptsize] {same supercharge} (comp2.east);
+\end{tikzpicture}
+\caption{Logical structure of the paper. Solid arrows indicate that a section uses the results of another. The dashed double arrow marks the agreement of the one-loop supercharge obtained here with the heat-kernel and holomorphic computations of the companion papers.}
+\label{fig:overview}
+\end{figure}
+
+\subsection{How to read this paper}\label{subsec:intro-roadmap}
+
+The paper is self-contained for field theorists who know Feynman diagrams and dimensional regularization. In Section~\ref{sec:symmetry} we define the loop corrections of a symmetry on composite operators through Ward identities and the quantum master equation, with scale invariance and the chiral anomaly as familiar examples; in Section~\ref{sec:bmhv-action} we restore supersymmetry at one loop with finite counterterms; in Section~\ref{sec:composite} we define the quantum supercharge on composite operators in a general scheme and prove the cancellation of singular counterterms; in Sections~\ref{sec:pure-sym}--\ref{sec:n4} we compute it in pure super Yang--Mills theory, for every renormalizable $\mathcal{N}=1$ gauge theory and for $\mathcal{N}=4$, and in Appendix~\ref{app:dr-higherloop} at two loops. Three examples are computed in full: the glueball with its counterterm insertions, a pair of letters with holomorphic derivatives and an external gauge leg, and the Konishi pair of matter letters; for every other diagram we draw the graph, state its value, and link the evaluation in the repository. We close with a step-by-step recipe (Section~\ref{sec:conclusion}); the conventions are collected in Appendix~\ref{app:conventions}.

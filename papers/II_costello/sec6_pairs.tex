@@ -1,0 +1,248 @@
+\section{One loop on every pair of letters, second core example, and covariant completion}\label{sec:pairs}\label{sec:one-loop}\label{subsec:sixteen}
+
+In the split gauge the numerator of a triangle is the determinant~\eqref{eq:wedge-tau-cancel}, which turns the loop integral into an integral over the simplex of Feynman parameters $x_i = \tau_i/\tau_{\mathrm{tot}}$. This section evaluates $s_1$ on every pair of the letters $\ghc^A, \bar{\phi}_I, \hat{\psi}_+{}^I, \fhat{}_A$, in both orders and with arbitrary holomorphic derivatives, works out the gluon--ghost pair $(\ghc, \fhat)$ in full as the second core example, gives the remaining pairs graph by graph in a compact table, and shows how the gauge-field diagrams complete $\partial_{+\dot{a}}$ into $\nabla_{+\dot{a}}$.
+
+\subsection{The simplex and arbitrary holomorphic derivatives}
+
+All derivative orders are packaged at once in the separated product $\mathcal{X}(x')\,\mathcal{Y}(x'')$, whose Taylor coefficients in $(x' - x, x'' - x)$ are the words $(\partial_{+\dot{c}_1}\cdots\mathcal{X})(\partial_{+\dot{d}_1}\cdots\mathcal{Y})$. The three cut placements of a triangle cover the simplex of Feynman parameters, each placement the sector in which its cut line spends the least proper time.
+
+\begin{lemma}[Simplex tiling and arbitrary holomorphic derivatives]\label{lem:simplex-sectors}
+Let $\Delta_2 = \{x \in \RR_{\ge 0}^3 : x_1 + x_2 + x_3 = 1\}$, parametrized by $R_1 := \{(r_1, r_2) \in \RR_{\ge 0}^2 : r_1 + r_2 \le 1\}$ through $(x_1, x_2, x_3) = (r_1, r_2, 1 - r_1 - r_2)$.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item For a cut line $m$ with uncut lines $a < b$, the map $\tau_m = \eps$, $(\tau_a, \tau_b) = (\eps u, \eps v)$, $x_i = \tau_i/\tau_{\mathrm{tot}}$, is a bijection from $[1,\infty)^2$ onto the sector $\Sigma_m = \{x_m \le x_a, x_m \le x_b\}$, with $\dd^2x = \frac{\dd u\,\dd v}{(1+u+v)^3}$; the three sectors tile $\Delta_2$, and for every bounded continuous $f$
+  \begin{equation}\label{eq:simplex-tiling}
+  \sum_{\substack{m\in\{1,2,3\}\\\mathrm{cut\ lines}}}\int_{[1,\infty)^2}f\big(x(u,v)\big)\frac{\dd u\,\dd v}{(1+u+v)^3} = \int_{\Delta_2}f(x)\,\dd^2x .
+  \end{equation}
+  \item In a triangle whose lines all carry holomorphic numerators $k_{+\dot{b}}$, as every split-gauge triangle without a contact line, the Gaussian loop integral sets $q'_{+\dot{f}} \mapsto 0$ in every numerator, since $\delta^{\mu\nu}(\sigma_\mu)_{+\dot{f}_1}(\sigma_\nu)_{+\dot{f}_2} = -2\varepsilon_{++}\varepsilon_{\dot{f}_1\dot{f}_2} = 0$; no divergence arises at any derivative order, and the letters sit at the points
+  \begin{equation}\label{eq:segment-points}
+  \begin{gathered}x_1 = x' + r_1(x'' - x'),\qquad x_2 = x' + (r_1 + r_2)(x'' - x'),\\
+  \int_{R_1}\dd r_1\,\dd r_2\; r_1^a\, r_2^b\, (1 - r_1 - r_2)^c = \frac{a!\,b!\,c!}{(a + b + c + 2)!}.\end{gathered}
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The map reads $x_m = \frac{1}{1+u+v}$, $x_a = \frac{u}{1+u+v}$, $x_b = \frac{v}{1+u+v}$, so $u, v \ge 1$ exactly when $x_m$ is smallest, and its Jacobian is $\frac{(1+u)(1+v) - uv}{(1+u+v)^4} = \frac{1}{(1+u+v)^3}$; each sector has area $\frac{1}{6}$, as in~\eqref{eq:three-master-uv-ints}. Under the shift~\eqref{eq:shifted-k-star} every Wick pair of $q'$ contracts two holomorphic indices through $\delta^{\mu\nu}$ and vanishes, so the momenta of the letters are evaluated at $k_1^* = (1 - r_1)p_1 + (1 - r_1 - r_2)p_2$ and $-k_3^* = r_1p_1 + (r_1 + r_2)p_2$, which are the translations~\eqref{eq:segment-points}; the moments are Euler beta integrals.
+\end{proof}
+
+In the standard gauge the lines $\langle V_+V_-\rangle$, $\langle\lambda_-\bar{\lambda}\rangle$, $\langle\psi_-\bar{\psi}\rangle$ carry antiholomorphic components, so the contractions $q'_{-\dot{b}}q'_+{}^{\dot{b}}$ survive once the letters carry derivatives. By Lemma~\ref{lem:cut-scaling} they produce power poles graph by graph, never a logarithm, and these poles cancel in the sum over the Lorentz components of each line; the standard-gauge logarithms of derivative towers live in the three counterterms and obey~\eqref{eq:three-ct-two-leg} (Example~\ref{ex:konishi-deriv} below).
+
+\subsection{The one-loop supercharge on all pairs}
+
+Each graph contributes to one colour structure of the result, with a class weight $w_\Gamma$ obtained by reading every output gaugino through $\bar{\lambda}_{\dot{a}} \mapsto -\frac{1}{2}\partial_{+\dot{a}}\ghc$. Within one structure every graph carries the same colour tensor, since each cubic vertex carries $(t_A)^I{}_J$ or $C^A{}_{BC}$ and the representations of the lines are fixed by the letters, so the weights are the same for every $(\fg, \cR, W, \Wb)$.
+
+\begin{proposition}[The one-loop supercharge on all pairs of letters]\label{prop:allentries}\label{prop:all-pairs-graphs}
+Let $\fg$ be compact, $\cR$ finite-dimensional unitary and $(W, \Wb)$ renormalizable. In $\Qstd$ and in $\Qsplit$, at fixed $L$ and $\eps \to 0^+$, the class of $s_1$ on the separated pairs vanishes on $(\ghc,\ghc)$, $(\ghc,\bar{\phi})$, $(\bar{\phi},\ghc)$, $(\ghc,\hat{\psi}_+)$, $(\hat{\psi}_+,\ghc)$, $(\bar{\phi},\bar{\phi})$, and on the other pairs it is the simplex integral
+{\allowdisplaybreaks
+\begin{align}
+s_1\big[\bar{\phi}_I(x')\,\hat{\psi}_+{}^J(x'')\big] &= \frac{1}{32\pi^2}\int_{R_1}\dd r_1\,\dd r_2\,\Big(\ii\sqrt{2}\,g^2(t_C)^K{}_I(t_E)^J{}_K\,(\partial_{+\dot{a}}\ghc^C|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2})\Big),\nonumber\\
+s_1\big[\hat{\psi}_+{}^I(x')\,\bar{\phi}_J(x'')\big] &= \frac{1}{32\pi^2}\int_{R_1}\dd r_1\,\dd r_2\,\Big(\ii\sqrt{2}\,g^2(t_C)^I{}_K(t_E)^K{}_J\,(\partial_{+\dot{a}}\ghc^C|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2})\Big),\nonumber\\
+s_1\big[\ghc^A(x')\,\fhat{}_B(x'')\big] &= \frac{1}{32\pi^2}\int_{R_1}\dd r_1\,\dd r_2\,\Big(-4g^2\,C^A{}_{FC}C^F{}_{BE}\,(\partial_{+\dot{a}}\ghc^C|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2})\Big),\nonumber\\
+s_1\big[\fhat{}_A(x')\,\ghc^B(x'')\big] &= \frac{1}{32\pi^2}\int_{R_1}\dd r_1\,\dd r_2\,\Big(-4g^2\,C^F{}_{AC}C^B{}_{FE}\,(\partial_{+\dot{a}}\ghc^C|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2})\Big),\nonumber\\
+s_1\big[\bar{\phi}_I(x')\,\fhat{}_B(x'')\big] &= \frac{1}{32\pi^2}\int_{R_1}\dd r_1\,\dd r_2\,\Big(-4g^2(t_E)^L{}_I(t_B)^K{}_L\,(\partial_{+\dot{a}}\ghc^E|_{x_1})(\partial_+{}^{\dot{a}}\bar{\phi}_K|_{x_2})\nonumber\\
+&\quad + 4\ii g^2(t_F)^K{}_I C^F{}_{BE}\,(\partial_{+\dot{a}}\bar{\phi}_K|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2})\Big),\nonumber\\
+s_1\big[\fhat{}_A(x')\,\bar{\phi}_J(x'')\big] &= \frac{1}{32\pi^2}\int_{R_1}\dd r_1\,\dd r_2\,\Big(-4\ii g^2 C^F{}_{AE}(t_F)^K{}_J\,(\partial_{+\dot{a}}\ghc^E|_{x_1})(\partial_+{}^{\dot{a}}\bar{\phi}_K|_{x_2})\nonumber\\
+&\quad + 4g^2(t_A)^K{}_L(t_E)^L{}_J\,(\partial_{+\dot{a}}\bar{\phi}_K|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2})\Big),\label{eq:all-16-general}\\
+s_1\big[\hat{\psi}_+{}^I(x')\,\fhat{}_B(x'')\big] &= \frac{1}{32\pi^2}\int_{R_1}\dd r_1\,\dd r_2\,\Big(-4g^2(t_E)^I{}_L(t_B)^L{}_K\,(\partial_{+\dot{a}}\ghc^E|_{x_1})(\partial_+{}^{\dot{a}}\hat{\psi}_+{}^K|_{x_2})\nonumber\\
+&\quad + 4\ii g^2(t_F)^I{}_K C^F{}_{BE}\,(\partial_{+\dot{a}}\hat{\psi}_+{}^K|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2})\nonumber\\
+&\quad + 4\sqrt{2}\,g\,\Wb^{IKM}(t_B)^L{}_M\,(\partial_{+\dot{a}}\bar{\phi}_K|_{x_1})(\partial_+{}^{\dot{a}}\bar{\phi}_L|_{x_2})\Big),\nonumber\\
+s_1\big[\fhat{}_A(x')\,\hat{\psi}_+{}^J(x'')\big] &= \frac{1}{32\pi^2}\int_{R_1}\dd r_1\,\dd r_2\,\Big(4\ii g^2 C^F{}_{AE}(t_F)^J{}_K\,(\partial_{+\dot{a}}\ghc^E|_{x_1})(\partial_+{}^{\dot{a}}\hat{\psi}_+{}^K|_{x_2})\nonumber\\
+&\quad - 4g^2(t_A)^L{}_K(t_E)^J{}_L\,(\partial_{+\dot{a}}\hat{\psi}_+{}^K|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2})\nonumber\\
+&\quad - 4\sqrt{2}\,g\,(t_A)^K{}_M\Wb^{MJL}\,(\partial_{+\dot{a}}\bar{\phi}_K|_{x_1})(\partial_+{}^{\dot{a}}\bar{\phi}_L|_{x_2})\Big),\nonumber\\
+s_1\big[\hat{\psi}_+{}^I(x')\,\hat{\psi}_+{}^J(x'')\big] &= \frac{1}{32\pi^2}\int_{R_1}\dd r_1\,\dd r_2\,\Big(-2\ii g\,(t_E)^I{}_M\Wb^{MJK}\,(\partial_{+\dot{a}}\ghc^E|_{x_1})(\partial_+{}^{\dot{a}}\bar{\phi}_K|_{x_2})\nonumber\\
+&\quad - 2\ii g\,\Wb^{IKM}(t_E)^J{}_M\,(\partial_{+\dot{a}}\bar{\phi}_K|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2})\Big),\nonumber\\
+s_1\big[\fhat{}_A(x')\,\fhat{}_B(x'')\big] &= \frac{1}{32\pi^2}\int_{R_1}\dd r_1\,\dd r_2\,\Big(4g^2 C^E{}_{AF}C^F{}_{BG}\,(\partial_{+\dot{a}}\fhat{}_E|_{x_1})(\partial_+{}^{\dot{a}}\ghc^G|_{x_2})\nonumber\\
+&\quad - 4g^2 C^F{}_{AE}C^G{}_{BF}\,(\partial_{+\dot{a}}\ghc^E|_{x_1})(\partial_+{}^{\dot{a}}\fhat{}_G|_{x_2})\nonumber\\
+&\quad - 8\sqrt{2}\,\ii g^2(t_A)^M{}_K(t_B)^L{}_M\,(\partial_{+\dot{a}}\hat{\psi}_+{}^K|_{x_1})(\partial_+{}^{\dot{a}}\bar{\phi}_L|_{x_2})\nonumber\\
+&\quad + 8\sqrt{2}\,\ii g^2(t_A)^K{}_M(t_B)^M{}_L\,(\partial_{+\dot{a}}\bar{\phi}_K|_{x_1})(\partial_+{}^{\dot{a}}\hat{\psi}_+{}^L|_{x_2})\Big).\nonumber
+\end{align}}
+the same in both gauges and at every point of the families~\eqref{eq:s1-s2-schedule}--\eqref{eq:QGF-vec-t}. Graph by graph: every graph is free of $1/\eps$ and of $\log(L/\eps)$; on every colour structure the weights add up to $\sum_{\substack{\Gamma\\\mathrm{graphs}}} w_\Gamma = 1$ in each gauge (Table~\ref{tab:pairs-summary}); the split weights are rational, and the $\log\frac{3}{2}$ of the standard weights cancels in the sum; the raw outputs of the two gauges differ by $(\QBV + \dsusy)U_{\mathcal{X}\mathcal{Y}}$ with a local $U_{\mathcal{X}\mathcal{Y}}$ that carries every $\log\frac{3}{2}$; $W$, mass and linear terms drop out; and every bubble of the quadratic part of $f_{++}$ vanishes before integration. Every gaugino pair follows through $\bar{\lambda}_{\dot{a}}{}^A = -\frac{1}{2}\partial_{+\dot{a}}\ghc^A - \frac{1}{2}(\QBV+\dsusy)V_{+\dot{a}}{}^A$.
+\end{proposition}
+
+\begin{proof}
+In $\Qsplit$ each triangle is the determinant~\eqref{eq:wedge-tau-cancel} times the normalizations $1, \frac{1}{3}, \frac{2}{3}$ of its lines (Tables~\ref{tab:t-matter-propagators} and~\ref{tab:tp1-vector-propagators}), so by Lemma~\ref{lem:simplex-sectors} its value is the area $\frac{1}{6}$ of its sector times a rational weight, and the cut placements of one colour structure tile $R_1$. Contracting the two classical variations~\eqref{eq:bv-completed-q-action} of the letters with the one-loop pairing of the cut line, $\ghc$ with $\fhat$ and $\bar{\phi}$ with $\hat{\psi}_+$, produces each colour tensor of~\eqref{eq:all-16-general}, with the sign fixed by the component action; pairs whose variations contain no conjugate letters vanish. In $\Qstd$ the integrals~\eqref{eq:three-master-uv-ints} give the weights $\frac{1}{6}$, $\frac{1}{12} \mp \frac{1}{2}\log\frac{3}{2}$ on the two output momenta, as in Step~4 of the proof of Proposition~\ref{prop:konishi}, and the projection $\pi$ maps the raw output to the same class. The graph-by-graph values in both gauges, with the open colour indices, the gaugino pairs and the derivative patterns, are recorded in the repository \ghkey{pairs}{table of every pair} and \ghkey{pairs-std}{standard-gauge record}, and the complete written derivation in \ghkey{ch-oneloop}{the one-loop chapter}.
+\end{proof}
+
+The kernel~\eqref{eq:all-16-general} is the one found in dimensional regularization in Paper~I~\cite{PaperI}, \Iref{thm:bmhv-general}{in its theorem on the general theory}, entry by entry and colour structure by colour structure: two regulators with different breaking mechanisms give the same two-site bracket. Its coincident glueball contraction, after the covariant completion of Subsection~\ref{subsec:three-leg-dressing}, is
+\begin{equation}\label{eq:glueball-q1}
+Q_1\big(\kappa_{AB}f_{++}{}^A f_{++}{}^B\big) = \frac{g^2 C_2(\fg)}{4\pi^2}\,\kappa_{AB}\big(\nabla_{+\dot{a}}f_{++}{}^A\big)\bar{\lambda}^{\dot{a}B} - \frac{\ii\sqrt{2}\,g^2 C_2(\cR)}{4\pi^2}\,\big(\nabla_{+\dot{a}}\psi_+{}^I\big)\big(\nabla_+{}^{\dot{a}}\bar{\phi}_I\big),
+\end{equation}
+with $C_2(\cR) = \kappa^{AB}t_At_B$ on each irreducible summand.
+
+Table~\ref{tab:pairs-summary} lists every graph of every pair by its class weight, in the two gauges; the second and third core examples below and the repository record give the graphs themselves.
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+pair & outputs $I_1\,|\,I_2$ & class weights $w_\Gamma$ of the graphs of $\Qstd$ & class weights of the graphs of $\Qsplit$ \\
+\midrule
+$(\bar{\phi},\hat{\psi}_+)$ & $\partial\ghc\,|\,\partial\ghc$ & $\tfrac{1}{3}$, $\tfrac{1}{6}+\log\tfrac{3}{2}$, $\tfrac{1}{6}-\log\tfrac{3}{2}$, $\tfrac{1}{3}$ & $\tfrac{1}{3}$, $\tfrac{1}{3}$, $\tfrac{2}{9}$, $\tfrac{1}{9}$ \\
+ & zero class ($W\Wb$) & $0$ & -- \\
+$(\hat{\psi}_+,\bar{\phi})$ & zero class ($W\Wb$) & $0$ & -- \\
+ & $\partial\ghc\,|\,\partial\ghc$ & $\tfrac{1}{3}$, $\tfrac{1}{6}+\log\tfrac{3}{2}$, $\tfrac{1}{6}-\log\tfrac{3}{2}$, $\tfrac{1}{3}$ & $\tfrac{2}{9}$, $\tfrac{1}{9}$, $\tfrac{1}{3}$, $\tfrac{1}{3}$ \\
+$(\ghc,\fhat)$ & $\partial\ghc\,|\,\partial\ghc$ & $\tfrac{1}{3}$, $\tfrac{1}{12}+\tfrac{1}{2}\log\tfrac{3}{2}$, $\tfrac{1}{4}-\tfrac{1}{2}\log\tfrac{3}{2}$, $\tfrac{1}{12}+\tfrac{1}{2}\log\tfrac{3}{2}$, $-\tfrac{1}{12}-\tfrac{1}{2}\log\tfrac{3}{2}$, $\tfrac{1}{4}+\tfrac{3}{2}\log\tfrac{3}{2}$, $\tfrac{1}{12}-\tfrac{3}{2}\log\tfrac{3}{2}$ & $\tfrac{1}{3}$, $\tfrac{1}{3}$, $\tfrac{1}{3}$ \\
+$(\fhat,\ghc)$ & $\partial\ghc\,|\,\partial\ghc$ & $\tfrac{1}{12}+\tfrac{1}{2}\log\tfrac{3}{2}$, $\tfrac{1}{4}+\tfrac{3}{2}\log\tfrac{3}{2}$, $-\tfrac{1}{12}-\tfrac{1}{2}\log\tfrac{3}{2}$, $\tfrac{1}{12}-\tfrac{3}{2}\log\tfrac{3}{2}$, $\tfrac{1}{12}+\tfrac{1}{2}\log\tfrac{3}{2}$, $\tfrac{1}{4}-\tfrac{1}{2}\log\tfrac{3}{2}$, $\tfrac{1}{3}$ & $\tfrac{1}{3}$, $\tfrac{1}{3}$, $\tfrac{1}{3}$ \\
+$(\bar{\phi},\fhat)$ & $\partial\ghc\,|\,\partial\bar{\phi}$ & $\tfrac{1}{3}$, $\tfrac{1}{6}+\log\tfrac{3}{2}$, $\tfrac{1}{6}-\log\tfrac{3}{2}$, $\tfrac{1}{3}$ & $\tfrac{1}{3}$, $\tfrac{1}{3}$, $\tfrac{2}{9}$, $\tfrac{1}{9}$ \\
+ & $\partial\bar{\phi}\,|\,\partial\ghc$ & $\tfrac{1}{3}$, $\tfrac{1}{12}+\tfrac{1}{2}\log\tfrac{3}{2}$, $\tfrac{1}{4}-\tfrac{1}{2}\log\tfrac{3}{2}$, $\tfrac{1}{12}+\tfrac{1}{2}\log\tfrac{3}{2}$, $-\tfrac{1}{12}-\tfrac{1}{2}\log\tfrac{3}{2}$, $\tfrac{1}{4}+\tfrac{3}{2}\log\tfrac{3}{2}$, $\tfrac{1}{12}-\tfrac{3}{2}\log\tfrac{3}{2}$ & $\tfrac{1}{3}$, $\tfrac{1}{3}$, $\tfrac{1}{3}$ \\
+ & zero class ($gW$) & $0$ & -- \\
+$(\fhat,\bar{\phi})$ & $\partial\ghc\,|\,\partial\bar{\phi}$ & $\tfrac{1}{12}+\tfrac{1}{2}\log\tfrac{3}{2}$, $\tfrac{1}{4}+\tfrac{3}{2}\log\tfrac{3}{2}$, $-\tfrac{1}{12}-\tfrac{1}{2}\log\tfrac{3}{2}$, $\tfrac{1}{12}-\tfrac{3}{2}\log\tfrac{3}{2}$, $\tfrac{1}{12}+\tfrac{1}{2}\log\tfrac{3}{2}$, $\tfrac{1}{4}-\tfrac{1}{2}\log\tfrac{3}{2}$, $\tfrac{1}{3}$ & $\tfrac{1}{3}$, $\tfrac{1}{3}$, $\tfrac{1}{3}$ \\
+ & zero class ($gW$) & $0$ & -- \\
+ & $\partial\bar{\phi}\,|\,\partial\ghc$ & $\tfrac{1}{3}$, $\tfrac{1}{6}+\log\tfrac{3}{2}$, $\tfrac{1}{6}-\log\tfrac{3}{2}$, $\tfrac{1}{3}$ & $\tfrac{2}{9}$, $\tfrac{1}{9}$, $\tfrac{1}{3}$, $\tfrac{1}{3}$ \\
+$(\hat{\psi}_+,\fhat)$ & $\partial\bar{\phi}\,|\,\partial\bar{\phi}$ & $\tfrac{1}{3}$, $\tfrac{1}{3}$, $\tfrac{1}{3}$ & $\tfrac{1}{3}$, $\tfrac{1}{3}$, $\tfrac{2}{9}$, $\tfrac{1}{9}$ \\
+ & $\partial\hat{\psi}_+\,|\,\partial\ghc$ & $\tfrac{2}{9}$, $\tfrac{1}{9}$, $\tfrac{1}{3}$, $\tfrac{1}{6}+\log\tfrac{3}{2}$, $\tfrac{1}{6}-\log\tfrac{3}{2}$ & $\tfrac{2}{9}$, $\tfrac{1}{9}$, $\tfrac{1}{3}$, $\tfrac{1}{3}$ \\
+ & $\partial\ghc\,|\,\partial\hat{\psi}_+$ & $\tfrac{1}{3}$, $\tfrac{1}{3}$, $\tfrac{1}{3}$ & $\tfrac{2}{9}$, $\tfrac{1}{9}$, $\tfrac{1}{3}$, $\tfrac{1}{3}$ \\
+$(\fhat,\hat{\psi}_+)$ & $\partial\ghc\,|\,\partial\hat{\psi}_+$ & $\tfrac{1}{6}+\log\tfrac{3}{2}$, $\tfrac{1}{6}-\log\tfrac{3}{2}$, $\tfrac{1}{3}$, $\tfrac{2}{9}$, $\tfrac{1}{9}$ & $\tfrac{1}{3}$, $\tfrac{1}{3}$, $\tfrac{2}{9}$, $\tfrac{1}{9}$ \\
+ & $\partial\hat{\psi}_+\,|\,\partial\ghc$ & $\tfrac{1}{3}$, $\tfrac{1}{3}$, $\tfrac{1}{3}$ & $\tfrac{1}{3}$, $\tfrac{1}{3}$, $\tfrac{2}{9}$, $\tfrac{1}{9}$ \\
+ & $\partial\bar{\phi}\,|\,\partial\bar{\phi}$ & $\tfrac{1}{3}$, $\tfrac{1}{3}$, $\tfrac{1}{3}$ & $\tfrac{2}{9}$, $\tfrac{1}{9}$, $\tfrac{1}{3}$, $\tfrac{1}{3}$ \\
+$(\hat{\psi}_+,\hat{\psi}_+)$ & $\partial\bar{\phi}\,|\,\partial\ghc$ & $\tfrac{1}{3}$, $\tfrac{1}{3}$, $\tfrac{1}{3}$ & $\tfrac{1}{3}$, $\tfrac{1}{3}$, $\tfrac{2}{9}$, $\tfrac{1}{9}$ \\
+ & $\partial\ghc\,|\,\partial\bar{\phi}$ & $\tfrac{1}{3}$, $\tfrac{1}{3}$, $\tfrac{1}{3}$ & $\tfrac{2}{9}$, $\tfrac{1}{9}$, $\tfrac{1}{3}$, $\tfrac{1}{3}$ \\
+$(\bar{\phi},\bar{\phi})$ & zero class ($gW$) & $0$, $0$, $0$, $0$ & -- \\
+$(\fhat,\fhat)$ & $\partial\ghc\,|\,\partial\fhat$ & $\tfrac{1}{6}+\log\tfrac{3}{2}$, $\tfrac{1}{6}-\log\tfrac{3}{2}$, $\tfrac{1}{3}$, $\tfrac{1}{3}$ & $\tfrac{1}{3}$, $\tfrac{1}{3}$, $\tfrac{1}{3}$ \\
+ & zero class ($g^2$) & $0$, $0$, $0$, $0$, $0$, $0$ & $0$, $0$, $0$, $0$, $0$, $0$ \\
+ & $\partial\hat{\psi}_+\,|\,\partial\bar{\phi}$ & $\tfrac{1}{3}$, $\tfrac{1}{3}$, $\tfrac{1}{3}$ & $\tfrac{1}{3}$, $\tfrac{1}{3}$, $\tfrac{2}{9}$, $\tfrac{1}{9}$ \\
+ & $\partial\fhat\,|\,\partial\ghc$ & $\tfrac{1}{3}$, $\tfrac{1}{3}$, $\tfrac{1}{6}+\log\tfrac{3}{2}$, $\tfrac{1}{6}-\log\tfrac{3}{2}$ & $\tfrac{1}{3}$, $\tfrac{1}{3}$, $\tfrac{1}{3}$ \\
+ & $\partial\bar{\phi}\,|\,\partial\hat{\psi}_+$ & $\tfrac{1}{3}$, $\tfrac{1}{3}$, $\tfrac{1}{3}$ & $\tfrac{2}{9}$, $\tfrac{1}{9}$, $\tfrac{1}{3}$, $\tfrac{1}{3}$ \\
+\bottomrule
+\end{tabularx}
+\caption{Every graph of every pair of letters by its class weight $w_\Gamma$, the multiple of the corresponding line of~\eqref{eq:all-16-general} that the graph produces after $\bar{\lambda}_{\dot{a}} \mapsto -\frac{1}{2}\partial_{+\dot{a}}\ghc$ on its outputs; on each line the weights of each gauge add up to $1$. ``Zero class'': graphs of order $W\Wb$ or $gW$ with outputs on $F$, which are $(\QBV+\dsusy)$-exact, and on $(\fhat,\fhat)$ graphs whose outputs carry no class. The fields on the three lines of every graph, the raw outputs and the transport primitives are recorded in the repository \ghkey{pairs}{table of every pair}.}
+\label{tab:pairs-summary}
+\end{table}
+
+\subsection{Second core example: the gluon--ghost pair \texorpdfstring{$(\ghc, \fhat)$}{(c, fhat)}}\label{subsec:pair-cf}
+
+Figure~\ref{fig:pairs-cf} draws the graphs on $(\ghc^A, \fhat{}_B)$ in both gauges. In $\Qstd$ the line $I_1I_2$ is a ghost line and the cut sits on the ghost, on the auxiliary line $DD^\ddagger$, on the gluon line, or on one of the two components $V$, $\lambda^{\ddagger -}$ of the letter $\fhat$; the gluon line and the mixed line $\langle V_\mu D\rangle$ each appear twice. In $\Qsplit$ the three graphs are the three Dolbeault cuts, of weight $\frac{1}{3}$ each.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, olbl/.style={font=\fontsize{5.4}{6.2}\selectfont}, glbl/.style={font=\fontsize{6.6}{7.4}\selectfont}, blbl/.style={font=\scriptsize\bfseries, anchor=west}]
+\node[blbl] at (-0.05,0.55) {$\Qstd$: $(\ghc^A, \fhat{}_B)$};
+\begin{scope}[shift={(0.00,-1.45)}] \node[fins] (O) at (0.30,0.62) {}; \node[fvtx] (I1) at (1.30,1.12) {}; \node[fvtx] (I2) at (1.30,0.12) {}; \draw[fcut] (O) -- (I1); \draw[fgho] (I1) -- (I2); \draw[fglu] (I2) -- (O); \draw[fgho] (I1) -- (1.85,1.30) node[right=-1pt, olbl] {$\ghc$}; \draw[fgho] (I2) -- (1.85,-0.06) node[right=-1pt, olbl] {$\ghc,\bar{\lambda}$}; \node[glbl] at (0.95,-0.55) {$\Gamma^{\mathrm{std}}_{\mathcal{O},\ghc}$}; \end{scope}
+\begin{scope}[shift={(2.70,-1.45)}] \node[fins] (O) at (0.30,0.62) {}; \node[fvtx] (I1) at (1.30,1.12) {}; \node[fvtx] (I2) at (1.30,0.12) {}; \draw[fgho] (O) -- (I1); \draw[fcut] (I1) -- (I2); \draw[fglu] (I2) -- (O); \draw[fgho] (I1) -- (1.85,1.30) node[right=-1pt, olbl] {$\ghc$}; \draw[ffer] (I2) -- (1.85,-0.06) node[right=-1pt, olbl] {$\bar{\lambda}$}; \fxi{I2}{210}{0.26cm} \node[glbl] at (0.95,-0.55) {$\Gamma^{\mathrm{std}}_{\mathrm{QME},D\,D^\ddagger}$}; \end{scope}
+\begin{scope}[shift={(5.40,-1.45)}] \node[fins] (O) at (0.30,0.62) {}; \node[fvtx] (I1) at (1.30,1.12) {}; \node[fvtx] (I2) at (1.30,0.12) {}; \draw[fgho] (O) -- (I1); \draw[fcut] (I1) -- (I2); \draw[fglu] (I2) -- (O); \draw[fgho] (I1) -- (1.85,1.30) node[right=-1pt, olbl] {$\ghc,\bar{\lambda}$}; \draw[fgho] (I2) -- (1.85,-0.06) node[right=-1pt, olbl] {$\ghc$}; \node[glbl] at (0.95,-0.55) {$\Gamma^{\mathrm{std}}_{\mathrm{QME},V\,V^\ddagger}$}; \end{scope}
+\begin{scope}[shift={(8.10,-1.45)}] \node[fins] (O) at (0.30,0.62) {}; \node[fvtx] (I1) at (1.30,1.12) {}; \node[fvtx] (I2) at (1.30,0.12) {}; \draw[fgho] (O) -- (I1); \draw[fglu] (I1) -- ($(I1)!0.5!(I2)$); \draw[faux] ($(I1)!0.5!(I2)$) -- (I2); \fill ($(I1)!0.5!(I2)$) circle (0.9pt); \draw[fcut] (I2) -- (O); \draw[fgho] (I1) -- (1.85,1.30) node[right=-1pt, olbl] {$\ghc$}; \draw[fgho] (I2) -- (1.85,-0.06) node[right=-1pt, olbl] {$\ghc$}; \node[glbl] at (0.95,-0.55) {$\Gamma^{\mathrm{std}}_{\mathcal{O},V;D\,V}$}; \end{scope}
+\begin{scope}[shift={(10.80,-1.45)}] \node[fins] (O) at (0.30,0.62) {}; \node[fvtx] (I1) at (1.30,1.12) {}; \node[fvtx] (I2) at (1.30,0.12) {}; \draw[fgho] (O) -- (I1); \draw[fglu] (I1) -- ($(I1)!0.5!(I2)$); \draw[faux] ($(I1)!0.5!(I2)$) -- (I2); \fill ($(I1)!0.5!(I2)$) circle (0.9pt); \draw[fcut] (I2) -- (O); \draw[fgho] (I1) -- (1.85,1.30) node[right=-1pt, olbl] {$\ghc$}; \draw[ffer] (I2) -- (1.85,-0.06) node[right=-1pt, olbl] {$\bar{\lambda}$}; \fxi{O}{180}{0.30cm} \node[glbl] at (0.95,-0.55) {$\Gamma^{\mathrm{std}}_{\mathcal{O},\lambda_-;D\,V}$}; \end{scope}
+\begin{scope}[shift={(13.50,-1.45)}] \node[fins] (O) at (0.30,0.62) {}; \node[fvtx] (I1) at (1.30,1.12) {}; \node[fvtx] (I2) at (1.30,0.12) {}; \draw[fgho] (O) -- (I1); \draw[fglu] (I1) -- (I2); \draw[fcut] (I2) -- (O); \draw[fgho] (I1) -- (1.85,1.30) node[right=-1pt, olbl] {$\ghc,\bar{\lambda}$}; \draw[fgho] (I2) -- (1.85,-0.06) node[right=-1pt, olbl] {$\ghc$}; \node[glbl] at (0.95,-0.55) {$\Gamma^{\mathrm{std}}_{\mathcal{O},V;V\,V}$}; \end{scope}
+\begin{scope}[shift={(0.00,-3.50)}] \node[fins] (O) at (0.30,0.62) {}; \node[fvtx] (I1) at (1.30,1.12) {}; \node[fvtx] (I2) at (1.30,0.12) {}; \draw[fgho] (O) -- (I1); \draw[fglu] (I1) -- (I2); \draw[fcut] (I2) -- (O); \draw[fgho] (I1) -- (1.85,1.30) node[right=-1pt, olbl] {$\ghc,\bar{\lambda}$}; \draw[ffer] (I2) -- (1.85,-0.06) node[right=-1pt, olbl] {$\bar{\lambda}$}; \fxi{O}{180}{0.30cm} \node[glbl] at (0.95,-0.55) {$\Gamma^{\mathrm{std}}_{\mathcal{O},\lambda_-;V\,V}$}; \end{scope}
+\node[blbl] at (-0.05,-4.80) {$\Qsplit$: $(\ghc^A, \fhat{}_B)$};
+\begin{scope}[shift={(0.00,-6.80)}] \node[fins] (O) at (0.30,0.62) {}; \node[fvtx] (I1) at (1.30,1.12) {}; \node[fvtx] (I2) at (1.30,0.12) {}; \draw[fcut] (O) -- (I1); \draw[fhol] (I1) -- (I2); \draw[fglu] (I2) -- (O); \draw[fgho] (I1) -- (1.85,1.30) node[right=-1pt, olbl] {$\ghc$}; \draw[fgho] (I2) -- (1.85,-0.06) node[right=-1pt, olbl] {$\ghc$}; \fxi{O}{180}{0.30cm} \node[glbl] at (0.95,-0.55) {$\Gamma^{\mathrm{split}}_{\mathcal{O},\ghc}$}; \end{scope}
+\begin{scope}[shift={(2.70,-6.80)}] \node[fins] (O) at (0.30,0.62) {}; \node[fvtx] (I1) at (1.30,1.12) {}; \node[fvtx] (I2) at (1.30,0.12) {}; \draw[fhol] (O) -- (I1); \draw[fcut] (I1) -- (I2); \draw[fglu] (I2) -- (O); \draw[fgho] (I1) -- (1.85,1.30) node[right=-1pt, olbl] {$\ghc$}; \draw[fgho] (I2) -- (1.85,-0.06) node[right=-1pt, olbl] {$\ghc$}; \fxi{O}{180}{0.30cm} \node[glbl] at (0.95,-0.55) {$\Gamma^{\mathrm{split}}_{\mathrm{QME},V\,V^\ddagger}$}; \end{scope}
+\begin{scope}[shift={(5.40,-6.80)}] \node[fins] (O) at (0.30,0.62) {}; \node[fvtx] (I1) at (1.30,1.12) {}; \node[fvtx] (I2) at (1.30,0.12) {}; \draw[fhol] (O) -- (I1); \draw[fhol] (I1) -- (I2); \draw[fcut] (I2) -- (O); \draw[fgho] (I1) -- (1.85,1.30) node[right=-1pt, olbl] {$\ghc$}; \draw[fgho] (I2) -- (1.85,-0.06) node[right=-1pt, olbl] {$\ghc$}; \fxi{O}{180}{0.30cm} \node[glbl] at (0.95,-0.55) {$\Gamma^{\mathrm{split}}_{\mathcal{O},\lambda_-}$}; \end{scope}
+\end{tikzpicture}
+\caption{The one-loop graphs on $\ghc^A(x')\,\fhat{}_B(x'')$. First block: the graphs of $\Qstd$; second block: the graphs of $\Qsplit$. Lines: crimson double rail, the cut $\check{K}_\eps$; wavy, $V_\mu$; dotted, ghosts; half wavy and half dashed with a dot, the gluon--auxiliary line $\langle V_\mu D\rangle$ of Table~\ref{tab:sigma-propagators}; RoyalBlue dashed, pole-free contact lines; PineGreen, Dolbeault (holomorphic) lines; violet dashed with a dot, the external supersymmetry ghost $\xi$. Output fields are printed at the end of the two output legs; the weights are in Table~\ref{tab:pairs-cf}.}
+\label{fig:pairs-cf}
+\end{figure}
+
+Table~\ref{tab:pairs-cf} lists the graphs with their weights.
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{@{}l l c c c c@{}}
+\toprule
+graph & lines $\mathcal{O}I_1\,|\,I_1I_2\,|\,I_2\mathcal{O}$ & order & outputs $I_1\,|\,I_2$ & term & weight \\
+\midrule
+\multicolumn{6}{@{}l}{$\Qstd$ ($t = t' = 0$)} \\
+$\Gamma^{\mathrm{std}}_{\mathcal{O},\ghc}$ & $\ghc\,\ghc^\ddagger\,|\,\ghc\,\ghc'\,|\,V\,\fhat$ & $g^2$ & $\ghc\,|\,\ghc,\bar{\lambda}$ & $\partial\ghc\,|\,\partial\ghc$ & $\tfrac{1}{3}$ \\
+$\Gamma^{\mathrm{std}}_{\mathrm{QME},D\,D^\ddagger}$ & $\ghc\,\ghc'\,|\,D\,D^\ddagger\,|\,V\,\fhat$ & $g^2$ & $\ghc\,|\,\bar{\lambda}$ & $\partial\ghc\,|\,\partial\ghc$ & $\tfrac{1}{12}+\tfrac{1}{2}\log\tfrac{3}{2}$ \\
+$\Gamma^{\mathrm{std}}_{\mathrm{QME},V\,V^\ddagger}$ & $\ghc\,\ghc'\,|\,V\,V^\ddagger\,|\,V\,\fhat$ & $g^2$ & $\ghc,\bar{\lambda}\,|\,\ghc$ & $\partial\ghc\,|\,\partial\ghc$ & $\tfrac{1}{4}-\tfrac{1}{2}\log\tfrac{3}{2}$ \\
+$\Gamma^{\mathrm{std}}_{\mathcal{O},V;D\,V}$ & $\ghc\,\ghc'\,|\,D\,V\,|\,V^\ddagger\,V$ & $g^2$ & $\ghc\,|\,\ghc$ & $\partial\ghc\,|\,\partial\ghc$ & $\tfrac{1}{12}+\tfrac{1}{2}\log\tfrac{3}{2}$ \\
+$\Gamma^{\mathrm{std}}_{\mathcal{O},\lambda_-;D\,V}$ & $\ghc\,\ghc'\,|\,D\,V\,|\,\lambda_-\,\lambda_-^\ddagger$ & $g^2$ & $\ghc\,|\,\bar{\lambda}$ & $\partial\ghc\,|\,\partial\ghc$ & $-\tfrac{1}{12}-\tfrac{1}{2}\log\tfrac{3}{2}$ \\
+$\Gamma^{\mathrm{std}}_{\mathcal{O},V;V\,V}$ & $\ghc\,\ghc'\,|\,V\,V\,|\,V^\ddagger\,V$ & $g^2$ & $\ghc,\bar{\lambda}\,|\,\ghc$ & $\partial\ghc\,|\,\partial\ghc$ & $\tfrac{1}{4}+\tfrac{3}{2}\log\tfrac{3}{2}$ \\
+$\Gamma^{\mathrm{std}}_{\mathcal{O},\lambda_-;V\,V}$ & $\ghc\,\ghc'\,|\,V\,V\,|\,\lambda_-\,\lambda_-^\ddagger$ & $g^2$ & $\ghc,\bar{\lambda}\,|\,\bar{\lambda}$ & $\partial\ghc\,|\,\partial\ghc$ & $\tfrac{1}{12}-\tfrac{3}{2}\log\tfrac{3}{2}$ \\
+\multicolumn{4}{@{}r}{sum} & $\partial\ghc\,|\,\partial\ghc$ & $1$ \\
+\midrule
+\multicolumn{6}{@{}l}{$\Qsplit$ ($t = t' = 1$, $t'' = 0$)} \\
+$\Gamma^{\mathrm{split}}_{\mathcal{O},\ghc}$ & $\ghc\,\ghc^\ddagger\,|\,\ghc\,V^\ddagger\,|\,V\,\fhat$ & $g^2$ & $\ghc\,|\,\ghc$ & $\partial\ghc\,|\,\partial\ghc$ & $\tfrac{1}{3}$ \\
+$\Gamma^{\mathrm{split}}_{\mathrm{QME},V\,V^\ddagger}$ & $\ghc\,V^\ddagger\,|\,V\,V^\ddagger\,|\,V\,\fhat$ & $g^2$ & $\ghc\,|\,\ghc$ & $\partial\ghc\,|\,\partial\ghc$ & $\tfrac{1}{3}$ \\
+$\Gamma^{\mathrm{split}}_{\mathcal{O},\lambda_-}$ & $\ghc\,V^\ddagger\,|\,V\,\lambda_-^\ddagger\,|\,\lambda_-\,\lambda_-^\ddagger$ & $g^2$ & $\ghc\,|\,\ghc$ & $\partial\ghc\,|\,\partial\ghc$ & $\tfrac{1}{3}$ \\
+\multicolumn{4}{@{}r}{sum} & $\partial\ghc\,|\,\partial\ghc$ & $1$ \\
+\bottomrule
+\end{tabular}
+\caption{The gluon--ghost pairs graph by graph. $(\ghc^A, \fhat{}_B)$, with $\mathcal{K}_{\ghc\fhat} = -\frac{g^2}{16\pi^2}C^A{}_{FC}C^F{}_{BE}(\partial_{+\dot{a}}\ghc^C)(\partial_+{}^{\dot{a}}\ghc^E)$.}
+\label{tab:pairs-cf}
+\end{table}
+
+The raw standard-gauge values carry gaugino legs. With the first factor at $x_1$, the second at $x_2$, every gaugino in the combination $-2\bar{\lambda}_{\dot{a}}$, whose class is $\partial_{+\dot{a}}\ghc$, and in units of $\frac{1}{2}\cdot\frac{1}{32\pi^2}(-4g^2)C^A{}_{FC}C^F{}_{BE}$, the standard graphs are
+\begin{equation}\label{eq:cf-std-raw}
+\begin{aligned}
+\mathcal{A}(\Gamma^{\mathrm{std}}_{\mathcal{O},\ghc}) &= \tfrac{1}{6}\,(\partial_{+\dot{a}}\ghc)(\partial_+{}^{\dot{a}}\ghc) + \tfrac{1}{6}\,(\partial_{+\dot{a}}\ghc)(-2\bar{\lambda}^{\dot{a}}) + \big(\tfrac{1}{12}-\tfrac{1}{2}\log\tfrac{3}{2}\big)\,\ghc\,(-2\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}}),\\
+\mathcal{A}(\Gamma^{\mathrm{std}}_{\mathrm{QME},D\,D^\ddagger}) &= \big(\tfrac{1}{12}+\tfrac{1}{2}\log\tfrac{3}{2}\big)\,(\partial_{+\dot{a}}\ghc)(-2\bar{\lambda}^{\dot{a}}) + \big(-\tfrac{1}{12}+\tfrac{1}{2}\log\tfrac{3}{2}\big)\,\ghc\,(-2\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}}),\\
+\mathcal{A}(\Gamma^{\mathrm{std}}_{\mathrm{QME},V\,V^\ddagger}) &= \tfrac{1}{6}\,(\partial_{+\dot{a}}\ghc)(\partial_+{}^{\dot{a}}\ghc) + \big(\tfrac{1}{12}-\tfrac{1}{2}\log\tfrac{3}{2}\big)\,(-2\bar{\lambda}_{\dot{a}})(\partial_+{}^{\dot{a}}\ghc) + \big(-\tfrac{1}{12}-\tfrac{1}{2}\log\tfrac{3}{2}\big)\,(2\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}})\,\ghc,\\
+\mathcal{A}(\Gamma^{\mathrm{std}}_{\mathcal{O},V;D\,V}) &= \big(\tfrac{1}{12}+\tfrac{1}{2}\log\tfrac{3}{2}\big)\,(\partial_{+\dot{a}}\ghc)(\partial_+{}^{\dot{a}}\ghc),\\
+\mathcal{A}(\Gamma^{\mathrm{std}}_{\mathcal{O},\lambda_-;D\,V}) &= \big(-\tfrac{1}{12}-\tfrac{1}{2}\log\tfrac{3}{2}\big)\,(\partial_{+\dot{a}}\ghc)(-2\bar{\lambda}^{\dot{a}}) - \tfrac{1}{6}\,\ghc\,(-2\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}}),\\
+\mathcal{A}(\Gamma^{\mathrm{std}}_{\mathcal{O},V;V\,V}) &= \big(\tfrac{1}{12}+\tfrac{1}{2}\log\tfrac{3}{2}\big)\,(\partial_{+\dot{a}}\ghc)(\partial_+{}^{\dot{a}}\ghc) + \big(\tfrac{1}{6}+\log\tfrac{3}{2}\big)\,(-2\bar{\lambda}_{\dot{a}})(\partial_+{}^{\dot{a}}\ghc) + \big(\tfrac{1}{12}+\tfrac{1}{2}\log\tfrac{3}{2}\big)\,(2\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}})\,\ghc,\\
+\mathcal{A}(\Gamma^{\mathrm{std}}_{\mathcal{O},\lambda_-;V\,V}) &= \big(\tfrac{1}{12}-\tfrac{1}{2}\log\tfrac{3}{2}\big)\,(\partial_{+\dot{a}}\ghc)(-2\bar{\lambda}^{\dot{a}}) + \tfrac{1}{6}\,\ghc\,(-2\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}}) - \log\tfrac{3}{2}\,(-2\bar{\lambda}_{\dot{a}})(-2\bar{\lambda}^{\dot{a}}).
+\end{aligned}
+\end{equation}
+In each line the coefficients of the bilinears without a derivative on a gaugino add up to the weight of Table~\ref{tab:pairs-cf}; summed over the graphs they give $1$, and every $\log\frac{3}{2}$ and every bilinear with a differentiated gaugino, which differs from a class-carrying bilinear by a total derivative, cancels in the class. The raw output is not its class: the difference is exact, with an explicit local primitive. Along the family $\QGF_{t,0}$, with the first factor of each bilinear at $I_1$ and the second at $I_2$, the cut bilinear $\Theta_{t,0}(\ghc^A, \fhat{}_B)$ differs from its class by $(\QBV + \dsusy)$ of
+\begin{equation}\label{eq:path-h-cf}
+\begin{aligned}
+U_{\ghc\fhat}(t) &= g^2C^A{}_{FC}C^F{}_{BE}\Big[-\tfrac{1}{4}\hchg{(1-t)}\big(4\log\tfrac{3}{2} - 1 + 2\hchg{t}\log\tfrac{3}{2}\big)(\partial_{+\dot{a}}\ghc^C)V_+{}^{\dot{a}E}\\
+&\qquad + \tfrac{1}{4}\hchg{(1-t)}\big(1 - 2\hchg{t}\log\tfrac{3}{2}\big)V_+{}^{\dot{a}C}(\partial_{+\dot{a}}\ghc^E)\\
+&\qquad + \hchg{(1-t)^2}\log\tfrac{3}{2}\big(\bar{\lambda}_{\dot{a}}{}^C V_+{}^{\dot{a}E} - V_{+\dot{a}}{}^C\bar{\lambda}^{\dot{a}E}\big)\Big],
+\end{aligned}
+\end{equation}
+in units of $\frac{1}{16\pi^2}$, and along $\QGF_{1,t'}$ the primitive vanishes. Every term contains one image $V_+ = -2\PacZ\bar{\lambda}$ of the contact matrix, the constant $\log\frac{3}{2}$ sits in the primitive alone, and at $t = 1$ the raw output equals its class: $s_1(\ghc^A\fhat{}_B)$ is the simplex integral of~\eqref{eq:all-16-general} in every gauge of the path, and its standard-gauge form is that class plus an exact term. The mirror pair $(\fhat, \ghc)$ has the reflected graphs and the weights of Table~\ref{tab:pairs-summary}.
+
+At order $g^3$ the pair acquires one external gauge field: boxes with three cubic vertices, triangles with the quartic vertex, and the triangle of the quadratic part $f^{(2)A}_{++} = \frac{g}{2}C^A{}_{BC}V_{+\dot{a}}{}^BV_+{}^{\dot{a}C}$ of the letter. In $\Qsplit$ every such graph vanishes, since no line ends on $V_{+\dot{a}}$ and the quartic vertex drops out. In $\Qstd$, on $(\ghc, \fhat)$ and $(\fhat, \ghc)$, every graph type vanishes after the sum over its cut placements, in each of the three positions of the gauge field along the loop; the $V_-$ components vanish and no graph carries a pole after the sum over the components of its lines. On the closed word $\tr(\ghc\,\fhat)$ the difference of the gauges at order $g^3$ is the nonlinear variation $\delta_1U^{(2)} := \{S^{(3)}, U^{(2)}\}_0$ of the order-$g^2$ primitive plus a multiple of the covariant completion,
+\begin{equation}\label{eq:g3-closed-words}
+\begin{gathered}
+\sum_{\substack{\mathrm{gaps}\\\mathrm{of\ the\ word}}}\Big(R^{(3)}_{\mathrm{std}} - R^{(3)}_{\mathrm{split}}\Big)\Big|_{\pi} = \sum_{\substack{\mathrm{gaps}\\\mathrm{of\ the\ word}}}\delta_1U^{(2)}\Big|_{\pi} + \kappa\,\mathrm{Cov}^{(3)},\\
+\kappa = \tfrac{1}{4} - \log\tfrac{3}{2}\ \ \text{on}\ \tr(\ghc\,\fhat),\quad \kappa = \tfrac{1}{2}\ \ \text{on}\ \tr(\bar{\phi}\hat{\psi}_+),
+\end{gathered}
+\end{equation}
+where $\mathrm{Cov}^{(3)}$ is the order-$g^3$ projection of the exact term $s_0\mathcal{K}(V_+, J)$ of~\eqref{eq:rosetta-K} below. Records: \ghkey{cutscaling}{order-$g^3$ graphs}.
+
+\subsection{Covariant completion and the physical supercharge on pairs}\label{subsec:three-leg-dressing}
+
+The kernel carries $\partial_{+\dot{a}}$, the physical supercharge $\nabla_{+\dot{a}}$. For a letter $X$ in a representation $\mathcal{V}$ with generators $t_A^{\mathcal{V}}$, the rule is
+\begin{equation}\label{eq:covariantization-rule}
+\begin{gathered}
+\partial_{+(\dot{a}_1}\cdots\partial_{+\dot{a}_k)}X \;\longmapsto\; \nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_k)}X,\quad
+\nabla_{+\dot{a}}X := \partial_{+\dot{a}}X - \ii g\,V_{+\dot{a}}{}^A\,t_A^{\mathcal{V}}X,\\
+\partial_{+\dot{a}_1}\cdots\partial_{+\dot{a}_k}\ghc^A \;\longmapsto\; -2\,\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_{k-1}}\bar{\lambda}_{\dot{a}_k)}{}^A .
+\end{gathered}
+\end{equation}
+The strings are symmetrized because the antisymmetric part of two holomorphic covariant derivatives is a further letter,
+\begin{equation}\label{eq:nabla-commutator}
+\big[\nabla_{+\dot{a}}, \nabla_{+\dot{b}}\big]X = +\ii g\,\varepsilon_{\dot{a}\dot{b}}\,f_{++}{}^A\,t^{\mathcal{V}}_AX,
+\end{equation}
+so the symmetrized string is the covariant completion of $\partial_{+(\dot{a}_1}\cdots\partial_{+\dot{a}_k)}X$ that adds no letter. The diagrams realize the first step of the rule through a half-covariant primitive: for a composite $J_A$ in the coadjoint representation, $s_0J_A = gC^B{}_{AE}\ghc^EJ_B$,
+\begin{equation}\label{eq:rosetta-K}
+\mathcal{K}(V_+, J) := V_{+\dot{a}}{}^A\Big(\partial_+{}^{\dot{a}}J_A + \tfrac{g}{2}C^B{}_{AE}V_+{}^{\dot{a}E}J_B\Big),\qquad
+s_0\,\mathcal{K}(V_+, J) = -\big(\partial_{+\dot{a}}\ghc^A\big)\big(\partial_+{}^{\dot{a}}J_A\big) - 2\,\bar{\lambda}_{\dot{a}}{}^A\big(\nabla_+{}^{\dot{a}}J\big)_A
+\end{equation}
+pointwise at every order in $g$. In $\Qsplit$ the three-leg diagrams vanish identically, so adding $\hbar\,\mathcal{K}(V_+, J)$ removes the ghost and dresses $\partial_+J$ into $\nabla_+J$ at once; line by line, with the colour tensors of~\eqref{eq:all-16-general} unchanged,
+\begin{equation}\label{eq:pairs-covariant-lines}
+(\partial_{+\dot{a}}\ghc^C)(\partial_+{}^{\dot{a}}\ghc^E) \mapsto 4\,\bar{\lambda}_{\dot{a}}{}^C\bar{\lambda}^{\dot{a}E},\quad
+(\partial_{+\dot{a}}\ghc^E)(\partial_+{}^{\dot{a}}Z) \mapsto -2\,\bar{\lambda}_{\dot{a}}{}^E(\nabla_+{}^{\dot{a}}Z),\quad
+(\partial_{+\dot{a}}Z)(\partial_+{}^{\dot{a}}Z') \mapsto (\nabla_{+\dot{a}}Z)(\nabla_+{}^{\dot{a}}Z'),
+\end{equation}
+for $Z, Z' \in \{\bar{\phi}_K, \hat{\psi}_+{}^K, \fhat{}_K\}$, and with $\ghc = \varphi^\ddagger = 0$ this is $Q_1$ on every pair of physical letters. On the Konishi pair the order-$g^3$ boxes of $\Qstd$, $\pm\frac{\ii\sqrt{2}g^3}{64\pi^2}(\log\frac{4}{3})V_+{}^{\dot{a}E}\bar{\lambda}_{\dot{a}}{}^B\ghc^A$, cancel between adjacent cut placements, and the physical result needs no gauge field.
+
+
+
+\subsection{Derivative towers, gaugino letters and the decoupling of \texorpdfstring{$W$}{W}}
+
+A holomorphic derivative on a letter multiplies the numerator by the shifted momentum of Lemma~\ref{lem:simplex-sectors}; every split graph on a derivative tower is its weight times the sector average of the shifted density, the totals are the $R_1$ averages of~\eqref{eq:segment-points}, and the standard graphs add multiples of $\log\frac{3}{2}$ that cancel.
+
+\begin{example}[The derivative tower of the Konishi current]\label{ex:konishi-deriv}
+For $\tr(\bar{\phi}\,\partial_{+\dot{c}}\hat{\psi}_+)$ in the adjoint benchmark at $W = \Wb = 0$, no cut graph of $\Qstd$ carries a pole, the class equals the split class, which is the simplex moment of~\eqref{eq:segment-points} times the class at zero derivative order, and the operator counterterm, with $\varepsilon^{\dot{+}\dot{-}} = +1$, is
+\begin{equation}\label{eq:konishi-deriv-AO}
+A_{\mathcal{O}} = 2\sqrt{2}\,\ii\,g^2\,\tr\!\Big(V_{+\dot{c}}\big(\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}}\big) + \bar{\lambda}_{\dot{c}}\,f^{(1)}_{++}\Big);
+\end{equation}
+$\QBV A_{\mathcal{O}}$ reproduces $A_P + \{A_S, \mathcal{O}\}_0$ on $\ghc\,\bar{\lambda}$, which is~\eqref{eq:three-ct-two-leg} with $A_1 = 0$. The plain derivative of the Konishi current mixes with the partner whose free variation gives the terms $\ghc\,\bar{\lambda}$, the counterterm side of the covariant completion, and the class of $s_1$ is untouched.
+\end{example}
+
+The chiral superpotential enters $\Qstd$ through exact terms alone. In units of $\frac{1}{16\pi^2}$ the part of $s_1$ of order $W\Wb$ on $(\bar{\phi}_J, \hat{\psi}_+{}^I)$ and its primitive are
+\begin{equation}\label{eq:pairs-w-terms}
+\Delta_y = +\ii\sqrt{2}\log\tfrac{3}{2}\;\Wb^{IKL}W_{JML}\,F^M\bar{\phi}_K = (\QBV + \dsusy)U_y,\qquad
+U_y = \ii\sqrt{2}\log\tfrac{3}{2}\;\Wb^{IKL}W_{JML}\,\PacZ(F^M)\,\bar{\phi}_K,
+\end{equation}
+and on $(\bar{\phi}_I, \fhat{}_B)$ the part of order $gW$ is $2\sqrt{2}\,g\log\frac{3}{2}\,W_{ILM}(t_B)^M{}_N\,F^L\hat{\psi}_+{}^N$, exact in the same way. In $\Qsplit$ neither occurs, since $P^{\mathrm{split}}_{\phi\bullet} = 0$ removes every vertex of $W$: the transport between the gauges removes every dependence of $s_1$ on $W = (\Wb)^\dagger$. Paper~III~\cite{PaperIII}, \IIIref{thm:bridge-bare}{in its split-gauge reduction theorem}, extends the decoupling of $W$ to every loop order.

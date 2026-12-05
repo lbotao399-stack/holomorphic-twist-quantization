@@ -1,0 +1,87 @@
+\section{Ward identities, the quantum differential and its freedom}\label{sec:bv}\label{sec:symmetry}
+
+This section states, in standard field-theory terms and for any regularization, how the loop corrections $s_n$ of a symmetry are defined, which finite choices change them, and what they leave invariant. Sections~\ref{sec:costello}--\ref{sec:twoloop} then compute them with one particular regulator. We work on flat $\RR^4$ in Euclidean signature, with metric $\delta_{\mu\nu}$ and Boltzmann weight $\ee^{-S/\hbar}$ (Appendix~\ref{app:conventions}).
+
+\subsection{The master equation as the generating Ward identity}
+
+Shifting the integration variables $\Phi^\Lambda \mapsto \Phi^\Lambda + \epsilon R^\Lambda[\Phi]$ in a formal path integral $\int\mathcal{D}\Phi\,\ee^{-S_{\mathrm{phys}}/\hbar}$ gives the generalized Schwinger--Dyson identity: the integral of a total functional derivative vanishes, and its three terms are the variation of the insertions, the variation of the action and the Jacobian of the measure~\cite{Fujikawa}. The BV formalism packages all such identities into one~\cite{BBH,FR2}. To each field $\Phi^\Lambda$ one adjoins an antifield $\Phi^\ddagger_\Lambda$ of opposite statistics and ghost number $-1 - \mathrm{gh}(\Phi^\Lambda)$, a source for the variation of its field, and extends the action to $S = S_{\mathrm{phys}} + \int\dd^4x\,R^\Lambda[\Phi]\Phi^\ddagger_\Lambda + \cdots$. The antibracket and the BV Laplacian are
+\begin{equation}\label{eq:primer-bv-ops}
+\{F, G\} := \sum_{\substack{\Lambda\\\mathrm{fields}}}\int\dd^4x\,\Big(\frac{\delta_r F}{\delta\Phi^\ddagger_\Lambda}\frac{\delta_l G}{\delta\Phi^\Lambda} - \frac{\delta_r F}{\delta\Phi^\Lambda}\frac{\delta_l G}{\delta\Phi^\ddagger_\Lambda}\Big),\qquad
+\Delta_{\mathrm{BV}} := \sum_{\substack{\Lambda\\\mathrm{fields}}}(-1)^{|\Phi^\Lambda|+1}\int\dd^4x\,\frac{\delta_l}{\delta\Phi^\Lambda(x)}\frac{\delta_l}{\delta\Phi^\ddagger_\Lambda(x)},
+\end{equation}
+so that $\{\Phi^\ddagger_\Lambda(x), \Phi^\Sigma(y)\} = \delta_\Lambda{}^\Sigma\delta^{(4)}(x-y)$. The classical BV differential $s_0\mathcal{O} := \{S, \mathcal{O}\}$ carries the symmetry on fields and the equations of motion on antifields; integer subscripts on $s_n$ count loops throughout. The BV Laplacian of the Boltzmann weight collects the action variation and the measure Jacobian,
+\begin{equation}\label{eq:primer-qme}
+-\hbar\Delta_{\mathrm{BV}}\,\ee^{-S/\hbar} = -\frac{1}{\hbar}\Big(\tfrac{1}{2}\{S, S\} - \hbar\Delta_{\mathrm{BV}}S\Big)\ee^{-S/\hbar},
+\end{equation}
+and the quantum master equation (QME) is the statement $\frac{1}{2}\{S, S\} - \hbar\Delta_{\mathrm{BV}}S = 0$. With an ultraviolet regulator $\eps$, regularized brackets $\{-,-\}_\eps$, $\Delta_\eps$ and local counterterms $S_{\mathrm{tot}}(\eps) = S_{\mathrm{reg}}(\eps) + \sum_{\substack{\ell\ge 1\\\mathrm{loop\ orders}}}\hbar^\ell S^{\mathrm{CT}}_\ell(\eps)$, a scheme preserves the symmetry when the renormalized master equation holds inside all elementary-field correlation functions,
+\begin{equation}\label{eq:ren-qme-criterion}
+\lim_{\eps\to 0}\Big\langle \Phi_1(x_1)\cdots\Phi_m(x_m)\,\Big(\tfrac{1}{2}\{S_{\mathrm{tot}}, S_{\mathrm{tot}}\}_\eps - \hbar\Delta_\eps S_{\mathrm{tot}}\Big)\Big\rangle = 0,
+\end{equation}
+which in gauge theories is the Slavnov--Taylor identity of the renormalized theory.
+
+\subsection{Loop corrections on composite operators}
+
+To renormalize every composite operator at once, couple a basis $\{\mathcal{O}_I(x)\}$ of local operators to sources $J^I(x)$ of opposite ghost number. Two kinds of counterterms enter: those of the action, $S^{\mathrm{CT}}_n$, which make the correlators of elementary fields finite, and those of the operators, $\mathcal{O}^{\mathrm{CT}}_{I,n}$, which cancel the divergences arising when fields approach the insertion point. To first order in the sources
+\begin{equation}\label{eq:working-source}
+S_J := S + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n S^{\mathrm{CT}}_n + \sum_{\substack{I\\\mathrm{local\ basis}}}\int\dd^4x\,[\mathcal{O}_I](x)\,J^I(x),\qquad
+[\mathcal{O}_I] := \mathcal{O}_I + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n\mathcal{O}_{I,n}^{\mathrm{CT}} .
+\end{equation}
+At order $J^0$ the renormalized master equation is~\eqref{eq:ren-qme-criterion}; at order $J^1$ it fails by a local insertion, which defines the quantum variation of every operator: for elementary fields at points outside the support of $J$, keeping all external fields and external antifields nonzero,
+\begin{equation}\label{eq:working-source-qme}
+\lim_{\eps\to 0}\Big\langle\Phi_1\cdots\Phi_m\Big(\tfrac{1}{2}\{S_J, S_J\}_\eps - \hbar\Delta_\eps S_J\Big)\Big\rangle_J
+= \sum_{\substack{I\\\mathrm{local\ basis}}}\int\dd^4x\,\Big\langle\Phi_1\cdots\Phi_m\,[\hat{s}\mathcal{O}_I](x)\Big\rangle\,J^I(x) + \mathcal{O}(J^2).
+\end{equation}
+
+
+
+\begin{definition}[Quantum BV differential and quantum supercharge]\label{def:working-shat}
+Fix a regularization and all counterterms in~\eqref{eq:working-source} so that the renormalized master equation holds at order $J^0$. The quantum BV differential $\hat{s} = s_0 + \hbar s_1 + \hbar^2 s_2 + \cdots$ is the linear local map defined across the basis by~\eqref{eq:working-source-qme}; $s_n$ is its $n$-loop correction and $\hat{s}^2 = 0$. Writing $\hat{s}|_{\xi^k}$ for its part of order $k$ in the constant supersymmetry ghost $\xi$, the quantum supercharge $Q_\hbar = Q_0 + \hbar Q_1 + \hbar^2Q_2 + \cdots$ is the action of $\hat{s}|_{\xi^1}$ on the ghost-number-zero cohomology of the quantum BRST differential $\hat{s}|_{\xi^0}$, that is, on gauge-invariant local operators modulo equations of motion.
+\end{definition}
+
+For the BPS problem we fix one nilpotent supercharge. Up to $\SU(2)_+\times\C^\times_R$ any nonzero chiral spinor is equivalent to $\xi_0{}^a = \delta^a{}_-$, which selects $Q_- := \xi_0{}^aQ_a$; for chiral $\xi$ the closure terms of the algebra vanish and
+\begin{equation}\label{eq:working-s4}
+s_0 = s_{\mathrm{BRST}} + Q_-,\qquad s_{\mathrm{BRST}}^2 = s_{\mathrm{BRST}}Q_- + Q_-s_{\mathrm{BRST}} = Q_-^2 = 0 .
+\end{equation}
+From now on $\xi = \xi_0$.
+
+\subsection{Field redefinitions, coupling shifts and operator redefinitions}
+
+Finiteness and the master equation fix the counterterms up to finite local shifts at every loop order,
+\begin{equation}\label{eq:working-freedom}
+S \;\longmapsto\; S + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n\,\delta S_n,\quad s_0\,\delta S_n = 0,\qquad\qquad
+[\mathcal{O}] \;\longmapsto\; \Big[\mathcal{O} + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n\,\mathcal{O}_n\Big],
+\end{equation}
+where $\mathcal{O} \mapsto \mathcal{O}_n$ is a finite local linear map preserving quantum numbers, written $(A)_n$ on a general operator $A$. The closed action shifts are of two physically distinct kinds. \emph{Exact field and antifield redefinitions}, $\delta S_n = \{S, F_n\} = s_0F_n$, are pure coordinate reparametrizations and leave observables and cohomology classes unchanged. \emph{Non-exact coupling shifts}, $[\delta S_n] \neq 0$ in the cohomology $H^0(\Oloc, s_0)$ of the local functionals $\Oloc$, integrals of local polynomials in the fields and antifields, are genuine changes of the couplings $g, W, \Wb$. An operator redefinition conjugates $\hat{s}$: evaluating the variation of $[\mathcal{O}]'$ in the two prescriptions gives
+\begin{equation}\label{eq:working-intertwine}
+\hat{s}'\mathcal{O} + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n\big(\hat{s}'\mathcal{O}\big)_n = \hat{s}\Big(\mathcal{O} + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n\mathcal{O}_n\Big),
+\end{equation}
+and order by order in $\hbar$
+\begin{equation}\label{eq:working-ambiguity}
+\begin{aligned}
+s_1'\mathcal{O} &= s_1\mathcal{O} + s_0\mathcal{O}_1 - (s_0\mathcal{O})_1,\\
+s_2'\mathcal{O} &= s_2\mathcal{O} + s_0\mathcal{O}_2 - (s_0\mathcal{O})_2 + s_1\mathcal{O}_1 - (s_1'\mathcal{O})_1 .
+\end{aligned}
+\end{equation}
+If two prescriptions first differ at order $\hbar^n$, the finite action counterterm acts through its antibracket,
+\begin{equation}\label{eq:working-action-ambiguity}
+\big(\hat{s}' - \hat{s}\big)\mathcal{O} = \hbar^n\Big(\{\delta S_n,\, \mathcal{O}\} + s_0\mathcal{O}_n - (s_0\mathcal{O})_n\Big) + \mathcal{O}(\hbar^{n+1}),
+\end{equation}
+and for a field redefinition $\{\delta S_n, \mathcal{O}\} = s_0\{F_n, \mathcal{O}\} - \{F_n, s_0\mathcal{O}\}$ is again a commutator with $s_0$.
+
+\subsection{The invariant content: BPS pages}
+
+Let $\mathcal{F}$ be the algebra of local operators at a point. Its $s_0$-cohomology $\BPS_1 := H^\bullet(\mathcal{F}, s_0)$ is the classical BPS sector; at ghost number zero it consists of the gauge-invariant $Q_-$-closed operators modulo $Q_-$-exact ones and equations of motion, the semi-chiral ring of~\cite{CDSW,BGKWWY}. The loop corrections act on it through the spectral sequence of the $\hbar$-adic filtration of $(\mathcal{F}[[\hbar]], \hat{s})$~\cite[\S5.4]{Weibel}.
+
+\begin{definition}[BPS pages]\label{def:bps-pages}
+For $r \ge 1$, $\mathcal{O} \in \mathcal{F}$ is an \emph{$r$-cycle} if $\hat{s}(\mathcal{O} + \hbar\mathcal{O}_1 + \cdots + \hbar^{r-1}\mathcal{O}_{r-1}) \in \hbar^r\mathcal{F}[[\hbar]]$ for some $\mathcal{O}_k \in \mathcal{F}$, and $\mathcal{B}$ is an \emph{$r$-boundary} if $\hat{s}\mathcal{W} \in \hbar^k\mathcal{B} + \hbar^{k+1}\mathcal{F}[[\hbar]]$ for some $\mathcal{W}$ and some $k < r$. The $r$-th BPS page and its differential $(\BPS_r, d_r)$ are
+\begin{equation}\label{eq:bps-pages}
+\BPS_r := \frac{\{r\text{-cycles}\}}{\{r\text{-boundaries}\}},\qquad
+d_r[\mathcal{O}] := \big[s_r\mathcal{O} + s_{r-1}\mathcal{O}_1 + \cdots + s_1\mathcal{O}_{r-1}\big],\qquad \BPS_{r+1} = H(\BPS_r, d_r).
+\end{equation}
+\end{definition}
+
+A nonzero $d_r[\mathcal{O}] = [\mathcal{B}]$ removes the pair $([\mathcal{O}], [\mathcal{B}])$ from the protected spectrum at $r$ loops, and the classes surviving every page are the quantum BPS operators. The pages are the invariant content of $\hat{s}$: by~\eqref{eq:working-ambiguity} a finite operator counterterm changes $s_1\mathcal{O}$ by $s_0\mathcal{O}_1 - (s_0\mathcal{O})_1$, which is $s_0$-exact on $s_0$-closed operators, so
+\begin{equation}\label{eq:d1-invariant}
+d_1'[\mathcal{O}] = \big[s_1\mathcal{O} + s_0\mathcal{O}_1 - (s_0\mathcal{O})_1\big] = d_1[\mathcal{O}],\qquad [\mathcal{O}] \in \BPS_1,
+\end{equation}
+and more generally the filtered redefinition~\eqref{eq:working-intertwine} identifies every page $\BPS_r$, although the raw coefficients $s_2, s_3, \dots$ move. A field redefinition acts the same way, and a coupling shift first appearing at order $\hbar^n$ evaluates $d_n$ at the shifted coupling.

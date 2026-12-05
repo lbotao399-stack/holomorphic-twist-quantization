@@ -1,0 +1,143 @@
+% ======================================================================
+% Section 5 of Paper III. The twist map on all local operators: the central definition and theorem.
+% Sources: article_rewrite ch05 (summary block, thm:path, prop:push), ch07 (thm:transfer, thm:def,
+% thm:obs, prop:connection, thm:physical-shortcut, thm:ct-independence, thm:rg-wbar, eq:operator-push),
+% ch07c (thm:dfm-twist), ch08b (thm:ring-twist). Derivations: supp_twist_all_operators.tex.
+% ======================================================================
+\section{The twist map on all local operators}\label{sec:twist-map-all}\label{sec:twist-all-operators}
+
+We now state the quantum twist map in its final form, on quantizations and on every local operator, and collect the maps it induces. The operators are arbitrary: polynomials in all letters of $\sE$, BPS and non-BPS, fields, antifields and ghosts, with any derivatives, at every loop order. We write $\mathcal{F}$ for the algebra of local point operators and $\Oloc(\sE)$ for their integrals (Section~\ref{subsec:rev-paqft}), $\mathcal{F}[[\hbar]]$ and $\Oloc(\sE)[[\hbar]]$ for their formal power series in $\hbar$, and $\mathcal{F}_{\mathrm{hol}}$, $\Oloc(\Ehol)$ for the holomorphic ones. A point operator $A \in \mathcal{F}$ at $x$ is inserted through the source $J\,\delta^{(4)}(y-x)$, $J^2 = 0$, as the renormalized insertion $A_R(x)[L]$ of~\eqref{eq:sum-bogoliubov}; a constant source gives the integrated operators.
+
+\begin{definition}[The regularized quantum twist map on quantizations and on all local operators]\label{def:twist-map-all}
+Let $S_{\mathrm{int}}$ be a quantization in the gauge $\Qstd$ (Section~\ref{subsec:split-free}), defined from bare cutoffs $\eps$ at every scale $L > 0$.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item \emph{On quantizations.} The twist map $\Ttwist : \sT^{(n)}_{\Qstd}(\sE, \SsusyBV + S_{\mathrm{int}}) \to \sT^{(n)}_{\dbar^*}(\Ehol, \Ihol)$, between the spaces of quantizations modulo $\hbar^{n+1}$ of Input~\ref{inp:costello}(3), is the composite of the dressing by $\Xi_L$ of~\eqref{eq:XiL-def}, which absorbs $\SsusyBV$ by~\eqref{eq:sum-agreement}; the transport $S_{\mathrm{int}}[L] \mapsto S_{\mathrm{split}}[L]$ along $\Qstd \xrightarrow{t} \Qmid \xrightarrow{t'} \Qsplit$ of Theorem~\ref{thm:path}(2); and the Gaussian pushforward of Proposition~\ref{prop:push}:
+  \begin{equation}\label{eq:sum-push}
+  \Ttwist(S_{\mathrm{int}})[L] := -\hbar\log\Bigl(\pi\,\ee^{\hbar\dP{\Pac(L,\infty)}}\ee^{-S_{\mathrm{split}}[L]/\hbar}\Bigr)
+  = -\hbar\log\Bigl(\lim_{\eps\to 0^+}\ee^{\hbar\dP{\Phol(\eps,L)}}\pi\bigl(\ee^{\hbar\dP{\Pac(\eps,\infty)}}\ee^{-S_{\mathrm{split}}^B(\eps)/\hbar}\bigr)\Bigr).
+  \end{equation}
+  \item \emph{On local operators.} For $\mathcal{O} \in \mathcal{F}[[\hbar]]$ or $\Oloc(\sE)[[\hbar]]$, the twist $\mathcal{T}_{\mathrm{twist},\hbar}\mathcal{O}$ is the holomorphic operator whose renormalized insertion is the source-linear part of the twisted source-deformed quantization, for every $L > 0$:
+  \begin{equation}\label{eq:twist-op-def}
+  \Ttwist\big(S_{\mathrm{int}} + J\,\mathcal{O}\big)[L] = \Ttwist(S_{\mathrm{int}})[L] + J\,\big(\mathcal{T}_{\mathrm{twist},\hbar}\mathcal{O}\big)^{\mathrm{hol}}_R[L]\qquad \text{modulo } J^2 .
+  \end{equation}
+  It factors through the three steps (Supplementary Section~\Sref{supp:twall-factorization}),
+  \begin{equation}\label{eq:twist-factorization}
+  \mathcal{T}_{\mathrm{twist},\hbar} = \mathcal{T}_{\mathrm{push},\hbar}\circ\mathcal{T}_{\mathrm{path}}\circ Z_{\mathrm{dress}},\qquad
+  \big(\mathcal{T}_{\mathrm{push},\hbar}\mathcal{O}\big)_R[L]\,\ee^{-S_{\mathrm{push}}[L]/\hbar} = \pi\,\ee^{\hbar\dP{\Pac(L,\infty)}}\big(\mathcal{O}_R[L]\,\ee^{-S_{\mathrm{split}}[L]/\hbar}\big),
+  \end{equation}
+  with $S_{\mathrm{push}} := \Ttwist(S_{\mathrm{int}})$.
+
+  The three factors are sums of graphs. The dressing shifts the external field legs of $\mathcal{O}$ by antifield legs and tends to the identity as $\eps \to 0^+$, so that $Z_{\mathrm{dress}}$ is the identity in minimal subtraction and the finite reparametrization $Z_{\mathrm{scheme}}$ otherwise (Proposition~\ref{prop:dressing}). The transport is the ordered exponential~\eqref{eq:path-Tpath} over both segments, whose generator $u_t$ sums the graphs joining $\mathcal{O}$ to the vertices with one $P'_t$-marked line or one cut $-R_t(\eps)$, together with the bracket with $J^{\mathrm{loc}}_t$. The pushforward sums the graphs joining the legs of $\mathcal{O}$ and the vertices of $S_{\mathrm{split}}[L]$ by contact lines $K_L\PacZ$, with the leaves projected by $\pi$.
+
+  \item \emph{Quantum contraction data.} The section $\iota_{\infty,\hbar}$ and homotopy $P_{\mathrm{ac},\infty,\hbar}$ of~\eqref{eq:matched-qsection}, the perturbations of $\iota_\infty$, $P_{\mathrm{ac},\infty}$ of~\eqref{eq:pi-infty-def} by $\hat{s}^{\mathrm{phys}} - s$ normalized against $\mathcal{T}_{\mathrm{twist},\hbar}$, complete the twist to the data $(\iota_{\infty,\hbar}, \mathcal{T}_{\mathrm{twist},\hbar}, P_{\mathrm{ac},\infty,\hbar})$.
+\end{enumerate}
+\end{definition}
+
+The map starts in the standard gauge, where Section~\ref{sec:all-loop} constructs the quantizations; the segment $\sigma$ from $\QLF$ is a family of gauge-fixing operators for $\QBV$ alone, outside Theorem~\ref{thm:path}, and its transport of operators is computed at one loop on two-letter operators in~\cite[Theorem~\IIref{thm:gf-transport}]{PaperII}.
+
+\begin{example}[The twist of the Konishi composite]\label{ex:twist-konishi}
+Figure~\ref{fig:twist-three-stages} draws the three factors of~\eqref{eq:twist-factorization} on the composite $\mathcal{O} = \bar{\phi}_I\hat{\psi}_+{}^I$, whose letter $\hat{\psi}_+{}^I = \psi_+{}^I - \ii\sqrt{2}\bar{F}^{\ddagger I}$ carries an antifield leg; at order $\hbar^0$ the twist is the tree projection, and by Proposition~\ref{prop:bps-letter-dict} and multiplicativity
+\begin{equation}\label{eq:twist-example}
+\mathcal{T}_{\mathrm{twist},\hbar}\big(\bar{\phi}_I\hat{\psi}_+{}^I\big) = \pi_\infty\big(\bar{\phi}_I\hat{\psi}_+{}^I\big) + \mathcal{O}(\hbar) = \ii\sqrt{2}\,\gamma^{(0)}_I\beta^{(0)I} + \mathcal{O}(\hbar).
+\end{equation}
+\end{example}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.9cm, y=0.9cm, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.2, 1.75) {(a)};
+    \node[fins] (o) at (0.9, 0.85) {};
+    \draw[fbos] (0.05, 1.35) -- (o);
+    \node[lbl, anchor=east] at (0.05, 1.35) {$\bar{\phi}$};
+    \draw[ffer] (o) -- (1.85, 0.85);
+    \node[fvtx] (d) at (1.85, 0.85) {};
+    \fxi{d}{90}{0.42cm}
+    \draw[fcon, line width=0.75pt] (d) -- (2.85, 0.85);
+    \node[lbl, anchor=west] at (2.88, 0.85) {$\bar{F}^\ddagger$};
+    \node[lbl] at (1.40, 0.62) {$\psi_+$};
+    \node[lbl] at (1.6, 0.05) {dressing $\Xi_\eps$};
+  \end{scope}
+  \begin{scope}[shift={(4.4,0)}]
+    \node[tag] at (-0.2, 1.75) {(b)};
+    \node[fins] (o) at (0.9, 0.85) {};
+    \node[fvtx] (v) at (2.2, 0.85) {};
+    \draw[line width=1.0pt, draw=BrickRed!85!black] (o) -- node[above=1pt, lbl, text=BrickRed!85!black] {$P'_t$} (v);
+    \draw[black!85, line width=0.65pt] (v) -- (2.95, 1.35);
+    \draw[black!85, line width=0.65pt] (v) -- (2.95, 0.35);
+    \draw[black!85, line width=0.65pt] (0.05, 1.35) -- (o);
+    \node[lbl] at (1.6, 0.05) {transport $u_t$};
+  \end{scope}
+  \begin{scope}[shift={(8.8,0)}]
+    \node[tag] at (-0.2, 1.75) {(c)};
+    \node[fins] (o) at (0.9, 0.85) {};
+    \node[fvtx] (v) at (2.2, 0.85) {};
+    \draw[fcon, line width=0.75pt] (o) -- node[above=1pt, lbl, text=RoyalBlue!85!black] {$K_L\PacZ$} (v);
+    \draw[fhol] (v) -- (2.95, 1.35);
+    \draw[fhol] (v) -- (2.95, 0.35);
+    \draw[fhol] (o) -- (0.05, 1.35);
+    \node[lbl, anchor=west, text=PineGreen!85!black] at (3.0, 0.85) {$\pi$};
+    \node[lbl] at (1.6, 0.05) {pushforward};
+  \end{scope}
+\end{tikzpicture}
+\caption{The three factors of $\mathcal{T}_{\mathrm{twist},\hbar} = \mathcal{T}_{\mathrm{push},\hbar}\mathcal{T}_{\mathrm{path}}Z_{\mathrm{dress}}$ on $\mathcal{O} = \bar{\phi}_I\hat{\psi}_+{}^I$ (crossed circle). (a) The dressing shifts the leg $\psi_+$ through the two-point vertex of $\SsusyBV$, which carries the supersymmetry ghost (violet), into the antifield leg $\bar{F}^\ddagger$; it tends to the identity as $\eps \to 0^+$. (b) A transport graph with one marked line $P'_t$ (red). (c) A pushforward graph: contact line $K_L\PacZ$ (blue dashed) and leaves projected by $\pi$ onto Dolbeault fields (green).}
+\label{fig:twist-three-stages}
+\end{figure}
+
+The central theorem collects what the map induces. Its hypotheses are those of Theorem~\ref{thm:def}: $\fg$ compact reductive, $R$-charges $r_I \in (0,2)$, $\kappa^{\cR}_{(ABC)} = 0$, an $F$-equivariant quantization $S_{\mathrm{int}}$, and its matched coupling $\Wb(\hbar) = \Wb + \hbar\Wb_1 + \cdots$, $\Wb_n \in \Wmarg^F$, so that $\hat{s}^{\mathrm{hol}} := \hat{s}^{\mathrm{hol}}(\Wb(\hbar))$.
+
+\begin{theorem}[The twist on all local operators: induced maps]\label{thm:twist-map-all}
+\leavevmode
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+
+  \item \emph{Quantizations.} For $1 \le n \le \infty$, $\Ttwist$ is a weak equivalence $\sT^{(n)}_{\Qstd} \to \sT^{(n)}_{\dbar^*}$ that maps the anomaly class $[O_{n+1}]$ by $\pi_\infty$, and $\Ttwist(S_{\mathrm{int}})$ matches the counterterm-free $\Ihol(\Wb(\hbar))$, $\ee^{-\Ttwist(S_{\mathrm{int}})[L]/\hbar} - \ee^{-\Ihol(\Wb(\hbar))[L]/\hbar} \in \im(\dbar - \hbar\Dhol_L)$, with $\Wb(\hbar)$ unique up to $\exp(\hbar\ff^F[[\hbar]])$ and BV homotopy (for Abelian factors together with the charge and bracket data of Theorem~\ref{thm:def}(2)).
+
+  \item \emph{Operators and cohomology.} On $\mathcal{F}[[\hbar]] \to \mathcal{F}_{\mathrm{hol}}[[\hbar]]$ and on $\Oloc(\sE)[[\hbar]] \to \Oloc(\Ehol)[[\hbar]]$, the map $\mathcal{T}_{\mathrm{twist},\hbar} = \pi_\infty + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n\mathcal{T}^{(n)}_{\mathrm{twist}}$ is a filtered quasi-isomorphism with
+  \begin{equation}\label{eq:twist-sdr-quantum}
+  \begin{gathered}
+  \mathcal{T}_{\mathrm{twist},\hbar}\hat{s}^{\mathrm{phys}} = \hat{s}^{\mathrm{hol}}\mathcal{T}_{\mathrm{twist},\hbar},\qquad
+  \hat{s}^{\mathrm{phys}}\iota_{\infty,\hbar} = \iota_{\infty,\hbar}\hat{s}^{\mathrm{hol}},\qquad
+  \mathcal{T}_{\mathrm{twist},\hbar}\iota_{\infty,\hbar} = \id,\\
+  \mathcal{T}_{\mathrm{twist},\hbar}P_{\mathrm{ac},\infty,\hbar} = 0,\qquad
+  \hat{s}^{\mathrm{phys}}P_{\mathrm{ac},\infty,\hbar} + P_{\mathrm{ac},\infty,\hbar}\hat{s}^{\mathrm{phys}} = \id - \iota_{\infty,\hbar}\mathcal{T}_{\mathrm{twist},\hbar} .
+  \end{gathered}
+  \end{equation}
+
+  \item \emph{Pages.} On every page, $r \ge 1$, it induces the isomorphism given on leading representatives by $\pi_\infty$,
+  \begin{equation}\label{eq:twist-pages}
+  \big(\BPS_r^{\mathrm{phys}}, d_r^{\mathrm{phys}}\big) \xrightarrow{\ \cong\ } \big(\BPS_r^{\mathrm{hol}}(\Wb(\hbar)), d_r^{\mathrm{hol}}(\Wb(\hbar))\big),\qquad [x_0] \mapsto [\pi_\infty x_0] .
+  \end{equation}
+
+  \item \emph{Independence.} The page maps of~(3) are given by $\pi_\infty$ on representatives for every operator prescription, every transport homotopy and all finite counterterms. The pages depend on the quantization through $\Wb(\hbar)$ modulo $\exp(\hbar\ff^F[[\hbar]])$ and field and antifield redefinitions; finite antichiral counterterms set $\Wb(\hbar) = \Wb$; and the pages at the scales $\mu$ and $\lambda\mu$ are isomorphic. A change $Z$ of operator renormalization and the source precomposition $dZ_{S_{\mathrm{int}}}$ of Proposition~\ref{prop:connection}(2) act by
+  \[
+  \mathcal{T}_{\mathrm{twist},\hbar} \mapsto \mathcal{T}_{\mathrm{twist},\hbar}Z,\qquad
+  \mathcal{T}_{\mathrm{twist},\hbar}\,dZ_{S_{\mathrm{int}}} = \pi_\infty .
+  \]
+
+  \item \emph{Ring.} It induces isomorphisms of graded-commutative algebras on the cohomology, $H^\bullet(\mathcal{F}[[\hbar]], \hat{s}^{\mathrm{phys}}) \cong H^\bullet(\mathcal{F}_{\mathrm{hol}}[[\hbar]], \hat{s}^{\mathrm{hol}})$, and on every page, $(\BPS_r, \cdot) \cong (\BPS^{\mathrm{hol}}_r(\Wb(\hbar)), \cdot)$ intertwining $d_r$, onto the quantum BPS ring of~\cite[Theorem~6.4]{LLC} at the matched coupling.
+
+  \item \emph{Deformations.} On integrated operators it identifies the first-order deformations (degree $0$), symmetries (degree $-1$) and obstructions (degree $1$) of the two quantizations; for semisimple $\fg$ the admissible twisted cohomology in degrees $-1$ and $0$ is $\Stab_\ff(\Wb)$ and $\Wmarg/(\ff\cdot\Wb)$ (eq.~\eqref{eq:def-cohom}). With the supersymmetry ghost formal and evaluation at $\xi = 1$, its kernel on first-order deformations is, modulo every power of $\hbar$, the $\xi$-torsion.
+
+  \item \emph{Physical supercharge.} On gauge-invariant operators without bare ghosts, under the hypotheses of Theorem~\ref{thm:physical-shortcut}, the Noether supercharge obeys $Q_\hbar\,\Pi_{\mathrm{comp},\hbar} = \Pi_{\mathrm{comp},\hbar}\,\hat{s}^{\mathrm{hol}}$ with $\Pi_{\mathrm{comp},\hbar} = \pi_{\mathrm{BRST},\infty}\iota_{\infty,\hbar}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Each item assembles cited theorems. (1) is Theorem~\ref{thm:transfer}(1) with Theorem~\ref{thm:def}(2). (2): the chain-map property, the leading term $\pi_\infty$ and the quasi-isomorphism are Theorem~\ref{thm:obs}(1), on point operators by the translation-invariant form~\eqref{eq:ring-lift-identities} and on integrated operators by Theorem~\ref{thm:dfm-twist}(1); the identities for $\iota_{\infty,\hbar}$ and $P_{\mathrm{ac},\infty,\hbar}$ are~\eqref{eq:ring-lift-identities}. (3): Theorem~\ref{thm:obs}(1) gives the page isomorphisms, and a filtered chain map acts on the pages through its leading coefficient, $\mathcal{T}_{\mathrm{twist},\hbar}(x_0 + \hbar x_1 + \cdots) = \pi_\infty x_0 + \mathcal{O}(\hbar)$ (Supplementary Section~\Sref{supp:twall-pages}). (4): the page maps are those of $\pi_\infty$ by~(3), and $\pi_\infty$ involves no loop-level datum; Theorem~\ref{thm:ct-independence}(1)--(3) gives the dependence on $\Wb(\hbar)$ and its removal, Theorem~\ref{thm:rg-wbar}(2) the scale independence, \eqref{eq:prescription-conj} the change of operator renormalization, and Proposition~\ref{prop:connection}(2) the precomposition. (5) is Theorem~\ref{thm:ring-twist}, with auxiliary pairs by Supplementary Lemma~\Sref{supp:ring-twist-aux}. (6) is Theorem~\ref{thm:dfm-twist}(1)--(2) with Theorem~\ref{thm:def}(1). (7) is~\eqref{eq:physical-shortcut-22} of Theorem~\ref{thm:physical-shortcut}(2).
+\end{proof}
+
+\emph{The first two orders.} At order $\hbar^0$ every step consists of trees (proof of Theorem~\ref{thm:obs}), and on letters the leading term is the dictionary~\eqref{eq:sum-letter-proj}, extended by Proposition~\ref{prop:connection}(1):
+\begin{equation}\label{eq:twist-order-zero}
+\mathcal{T}^{(0)}_{\mathrm{twist}} = \pi_\infty,\qquad
+\pi_\infty\big(\nabla_{+\dot{a}_1}\cdots\nabla_{+\dot{a}_k}X\big) = \partial_{+\dot{a}_1}\cdots\partial_{+\dot{a}_k}\big(\pi_\infty X\big),\qquad
+\pi_\infty\fpp{}^A = 0 .
+\end{equation} The non-BPS letters and antifields
+\begin{equation}\label{eq:twist-nonbps-zero}
+\pi_\infty(\Phi) = 0\qquad\text{for}\qquad \Phi \in \big\{\phi^I,\, \psi_-{}^I,\, V_{+\dot{a}}{}^A,\, \lambda_+{}^A,\, \ghc'_A;\; \psi^{\ddagger -}{}_I,\, F^\ddagger_I,\, \bar{\lambda}^{\ddagger\dot{a}}{}_A,\, D^\ddagger_A,\, B'^{\ddagger A}\big\}
+\end{equation}
+map to zero: $\pi$ kills them and, except for $\psi_-$, $\PacZ$ vanishes on them, so the recursion~\eqref{eq:pi-infty-letter-rec} stops (Supplementary Section~\Sref{supp:twall-nonbps}). Multiplicativity sends every monomial containing one of them to zero at order $\hbar^0$, and in the prescription of Proposition~\ref{prop:connection}(2) at every order. Cohomologically, an $s$-closed $x_0$ with $[\pi_\infty x_0] = 0$, for instance one built from these letters, has a quantum-exact completion $\hat{s}^{\mathrm{phys}}F_0$ (Theorem~\ref{thm:obs}(2)). At order $\hbar$,~\eqref{eq:twist-factorization} and~\eqref{eq:path-Tpath} give
+\begin{equation}\label{eq:twist-one-loop}
+\mathcal{T}^{(1)}_{\mathrm{twist}} = \mathcal{T}^{(1)}_{\mathrm{push}} - \pi_\infty\big(U_1^{(t)} + U_1^{(t')}\big) + \pi_\infty Z^{(1)}_{\mathrm{dress}},\qquad
+\pi_\infty s_1^{\mathrm{phys}} - s_1^{\mathrm{hol}}\pi_\infty = \shol\mathcal{T}^{(1)}_{\mathrm{twist}} - \mathcal{T}^{(1)}_{\mathrm{twist}}s ,
+\end{equation}
+with $U_1^{(t)} = \int_0^1u_{1,t}\,\dd t$ over each segment, $\mathcal{T}^{(1)}_{\mathrm{push}}$ the one-loop contact graphs of~\eqref{eq:twist-factorization}, and $Z^{(1)}_{\mathrm{dress}} = 0$ in minimal subtraction; the second relation is Theorem~\ref{thm:obs}(2). In the prescription of Proposition~\ref{prop:connection}(2), $\mathcal{T}^{(1)}_{\mathrm{twist}} = 0$ and $Z_1 = -\iota_\infty\mathcal{T}^{(1)}_{\mathrm{twist}}$ in the original one. In minimal subtraction, the explicit value of $\mathcal{T}^{(1)}_{\mathrm{twist}}$ on letters follows from two calculations, the local action $J^{\mathrm{loc}}_{1,t}$ of Remark~\ref{rem:path-jloc} and the one-loop contact graphs of $\mathcal{T}_{\mathrm{push},\hbar}$, which remain open; by~(3) it enters no page map, and on the full cohomology the order-$\hbar$ coefficient of the image of a cocycle $x_0 + \hbar x_1 + \cdots$ is $\pi_\infty x_1 + \mathcal{T}^{(1)}_{\mathrm{twist}}x_0$ (Supplementary Section~\Sref{supp:twall-one-loop}).

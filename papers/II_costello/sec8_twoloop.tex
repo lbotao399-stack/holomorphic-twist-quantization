@@ -1,0 +1,168 @@
+\section{The recursion to every loop order and the two-loop supercharge}\label{sec:twoloop}\label{sec:workflow}\label{sec:q2}
+
+The one-loop computation is one pass of a recursion. This section states the recursion in the form used at every loop order and carries out its two-loop pass in the standard gauge, where the three-letter part of $s_2$ comes from a single fan diagram.
+
+\subsection{The master identity with one source and the recursion}
+
+Every contribution to $s_n$ comes from the intertwining identity applied to the interaction with one source. For a local operator $A$ write $\mathrm{Fl}_{\eps,L}(A) := \ee^{S_\eps[L]/\hbar}\,\ee^{\hbar\dP{P(\eps,L)}}(A\,\ee^{-S^B_\eps/\hbar})$ for its flow through the scale window and $\mathrm{Fl}^{\mathrm{c}}_{\eps,L}(A;B)$ for the graphs in which a line joins $A$ and $B$.
+
+\begin{proposition}[One-source master identity]\label{prop:wf-master}
+With $D_\tau(F) = QF + \frac{1}{2}\{F,F\}_\tau - \hbar\Delta_\tau F$ and $\check{K}_\eps = K_\eps - K_0$,
+\begin{equation}\label{eq:wf-master}
+\hat{s}_{L,\eps}\,\mathcal{O}_\eps[L] = \mathrm{Fl}_{\eps,L}\big(Q\mathcal{O}^B + \{S^B, \mathcal{O}^B\}_\eps - \hbar\Delta_\eps\mathcal{O}^B\big) - \mathrm{Fl}^{\mathrm{c}}_{\eps,L}\big(D_\eps(S^B);\,\mathcal{O}^B\big),
+\end{equation}
+and the arguments split into five insertions,
+\begin{equation}\label{eq:wf-five-insertions}
+\begin{aligned}
+Q\mathcal{O}^B + \{S^B, \mathcal{O}^B\}_\eps - \hbar\Delta_\eps\mathcal{O}^B
+&= \underbrace{s_0\mathcal{O}}_{\text{classical}}
++ \underbrace{\{S^B, \mathcal{O}^B\}_{\check{K}_\eps}}_{\text{(I) cut at }\mathcal{O}}
+\;\underbrace{-\,\hbar\Delta_\eps\mathcal{O}^B}_{\text{(II) cut inside }\mathcal{O}}
++ \underbrace{s_0\big(\mathcal{O}^B - \mathcal{O}\big) + \{S^B - S_{\mathrm{cl}}, \mathcal{O}^B\}_0}_{\text{(V) counterterm vertices}},\\
+D_\eps(S^B) &= \underbrace{\tfrac{1}{2}\{S^B, S^B\}_{\check{K}_\eps}}_{\text{(III) cut between vertices}}
+\;\underbrace{-\,\hbar\Delta_\eps S^B}_{\text{(IV) bulk tadpole}}
++ \underbrace{s_0\big(S^B - S_{\mathrm{cl}}\big) + \tfrac{1}{2}\big\{S^B - S_{\mathrm{cl}}, S^B - S_{\mathrm{cl}}\big\}_0}_{\text{(V) counterterm vertices}} .
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+This is Lemma~\ref{lem:one-source} with the connected graphs written as the two flows, and~\eqref{eq:Meps-allorders-split} sorted by the origin of each term.
+\end{proof}
+
+At one loop the five classes reproduce~\eqref{eq:s1-master-workflow}; the identity holds at every loop order without change. The recursion subtracts the lower orders with their own counterterms and removes the tree dressing $T_L$, the classical field map at scale $L$.
+
+
+
+\begin{theorem}[Recursion for the loop corrections]\label{thm:wf-recursion}
+If the counterterms of the action are chosen through order $\hbar^n$ so that the quantum master equation holds at scale $L$ modulo $\hbar^{n+1}$, and $s_0, \dots, s_{n-1}$ are known with the counterterms of $s_m\mathcal{O}$ through order $\hbar^{n-m}$, then
+\begin{equation}\label{eq:wf-recursion}
+T_L(s_n\mathcal{O}) = \lim_{\eps\to0^+}\Big[\hat{s}_{L,\eps}\mathcal{O}_\eps[L] - \sum_{\substack{m\in\{0,\dots,n-1\}\\\mathrm{lower\ loops}}}\hbar^m(s_m\mathcal{O})_\eps[L]\Big]_{\hbar^n}
+\end{equation}
+exists, and $s_n\mathcal{O}$ is a local operator independent of $L$. Moreover $s_n$ is a differential operator of order at most $n+1$ on the algebra $\mathcal{F}$ of local operators: its Koszul brackets $[\cdots[[s_n, a_1], a_2], \dots, a_k](1)$ vanish for $k > n+1$, so $s_n$ is determined by its kernels on at most $n+1$ letters.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:amwi_op} the bracket tends to $(\hat{s}\mathcal{O})_R[L] - \sum_{\substack{m<n\\\mathrm{lower\ orders}}}\hbar^m(s_m\mathcal{O})_R[L] = \hbar^n(s_n\mathcal{O})_R[L] + \mathcal{O}(\hbar^{n+1})$, whose order-$\hbar^n$ part is the tree dressing of $s_n\mathcal{O}$. A graph of~\eqref{eq:wf-master} carries one insertion of class (I)--(V); removing the vertex $\mathcal{O}$ splits it into the component of the insertion, which absorbs $k$ letters with $k \le n+1$ by the loop count, and flow graphs of spectator letters, which are the flows of the lower $s_m\mathcal{O}$ removed by the subtraction.
+\end{proof}
+
+Each loop order is therefore one pass: renormalize the action and absorb its defect when $[O_n] = 0 \in H^1(\Oloc, s_0)$, with the freedom $\delta S_n \in s_0(\Oloc^{-1}) \oplus H^0(\Oloc, s_0)$; renormalize $\mathcal{O}, s_0\mathcal{O}, \dots, s_{n-1}\mathcal{O}$; evaluate the cut graphs; read off the kernels of $s_n$ on at most $n+1$ letters; check $\sum_{\substack{k\in\{0,\dots,n\}\\\mathrm{loop\ orders}}} s_ks_{n-k} = 0$; and pass to the page $\BPS_{n+1}$.
+
+\subsection{The two-loop supercharge from the standard gauge}
+
+In the standard gauge three classes of two-loop graphs absorb three letters: the fan, the bubbles in which two letters meet one cubic vertex, and the graphs with a quartic vertex (Figure~\ref{fig:q2-topologies}); every line of each graph can carry the cut.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}, ln/.style={line width=0.65pt, black!85},
+  q4/.style={circle, fill=black, minimum size=2.2mm, inner sep=0pt}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-1.4,1.95) {(a)};
+    \node[fins] (O) at (0,0) {}; \fxi{O}{200}{0.40cm} \node[fvtx] (a) at (-0.95,1.3) {}; \node[fvtx] (b) at (0,1.45) {}; \node[fvtx] (c) at (0.95,1.3) {};
+    \draw[ln] (O)--(a); \draw[ln] (O)--(b); \draw[ln] (O)--(c); \draw[ln] (a)--(b); \draw[ln] (b)--(c);
+    \draw[ln] (a)--(-1.45,1.75); \draw[ln] (c)--(1.45,1.75);
+    \node[lbl] at (0,-0.5) {fan};
+  \end{scope}
+  \begin{scope}[shift={(4.0,0)}]
+    \node[tag] at (-1.4,1.95) {(b)};
+    \node[fins] (O) at (0,0) {}; \fxi{O}{200}{0.40cm} \node[fvtx] (a) at (-0.6,1.2) {}; \node[fvtx] (c) at (0.85,1.3) {};
+    \draw[ln] (O) to[bend left=22] (a); \draw[ln] (O) to[bend right=22] (a);
+    \draw[ln] (O)--(c); \draw[ln] (a)--(c);
+    \draw[ln] (a)--(-1.1,1.75); \draw[ln] (c)--(1.35,1.75);
+    \node[lbl] at (0,-0.5) {bubble: $t_e\bar{q}_e = t_{e'}\bar{q}_{e'}$};
+  \end{scope}
+  \begin{scope}[shift={(8.0,0)}]
+    \node[tag] at (-1.4,1.95) {(c)};
+    \node[fins] (O) at (0,0) {}; \fxi{O}{200}{0.40cm} \node[q4] (a) at (0,1.25) {};
+    \draw[ln] (O) to[bend left=30] (a); \draw[ln] (O) to[bend right=30] (a); \draw[ln] (O) -- (a);
+    \draw[ln] (a)--(-0.6,1.8); \draw[ln] (a)--(0.6,1.8);
+    \node[lbl] at (0,-0.5) {quartic vertex};
+  \end{scope}
+\end{tikzpicture}
+\caption{The two-loop topologies of $\Qstd$ that absorb three letters of the operator ($\otimes$; dots: cubic vertices; large dot: quartic vertex; purple dashed line ending in a dot: the supersymmetry ghost $\xi$ of the $\xi$-linear part of $s_2\mathcal{O}$; one line of each graph carries the cut). (a) The fan gives the kernel~\eqref{eq:q2-general} through the tiling~\eqref{eq:q2-tiling}. (b) In a bubble the two parallel lines carry parallel currents~\eqref{eq:q2-bubble}, and the graph vanishes. (c) Quartic-vertex graphs have too few powers of momentum~\eqref{eq:q2-quartic-count} and vanish on the holomorphic plane.}
+\label{fig:q2-topologies}
+\end{figure}
+
+For a cut on line $c$ of the fan, the numerator at the Kirchhoff saddle of the loop momenta is the monomial $U^{-2}N_c|_{\mathrm{saddle}} = (p_{1,+\dot{a}}p_{2,+}{}^{\dot{a}})^2\,t_ct_{k_0}t_{k_1}t_{k_2}/U^4$, with $U$ the Kirchhoff polynomial and $p_1, p_2$ the momenta of the outputs. The factor $t_c$ removes the contact part $-K_0$ of the cut, and the slice $t_c = \eps$ is the flat measure on the chamber of
+\begin{equation}\label{eq:q2-general-chain}
+R_2 = \Big\{(\alpha,\beta)\in\Delta^2\times\Delta^2:\ \tfrac{\alpha_0}{\beta_0}\ge\tfrac{\alpha_1}{\beta_1}\ge\tfrac{\alpha_2}{\beta_2}\Big\},\qquad \vol R_2 = \tfrac{1}{24},
+\end{equation}
+in which line $c$ has the smallest proper time; the five chambers tile $R_2$,
+\begin{equation}\label{eq:q2-tiling}
+\sum_{\substack{c\in\{k_0,k_1,k_2,r_1,r_2\}\\\mathrm{cut\ positions}}} I_c[f] = \int_{R_2}f\,\dd^2\alpha\,\dd^2\beta ,
+\end{equation}
+for every bounded function $f$ of the spoke currents, the derivative factors of every order included. Each chamber alone carries logarithms (Table~\ref{tab:q2-cuts}), which cancel in the sum as the $\log\frac{3}{2}$ of the one-loop triangle cancel between its cut placements. In a bubble the two lines $e, e'$ join the same two vertices, so the Kirchhoff currents obey
+\begin{equation}\label{eq:q2-bubble}
+t_e\,\bar{q}_e = t_{e'}\,\bar{q}_{e'},\qquad q_{e,+\dot{a}}\,q_{e',+}{}^{\dot{a}} = 0
+\end{equation}
+at the saddle, and every computed bubble numerator in $\Qstd$ carries this factor. In a graph with a quartic vertex, ghost number fixes the power of $\xi$ and the scaling weights give the numerator degree
+\begin{equation}\label{eq:q2-quartic-count}
+\deg N = 2 + d < 4 + d,
+\end{equation}
+with $d$ the derivative order of the input and $4 + d$ the degree of the three-letter structure. The subtraction terms of~\eqref{eq:wf-recursion} leave the three-letter kernel unchanged: a graph of $-\hbar(s_1\mathcal{O})_\eps[L]$ is the part of a two-loop graph in which the cut loop shrinks, and the remaining lines form a bubble or a self-loop without current.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+cut line & $k_0$, $k_2$ & $k_1$ & $r_1$, $r_2$ \\
+\midrule
+$I_c[1]$ & $\frac{1}{72}(27\log3 - 41\log2 - 1)$ & $\frac{1}{72}(24\log3 - 36\log2 - 1)$ & $\frac{1}{72}(3 + 59\log2 - 39\log3)$ \\
+\bottomrule
+\end{tabular}
+\caption{The five chambers of~\eqref{eq:q2-tiling} for $f = 1$: spokes $k_0, k_1, k_2$ and rails $r_1, r_2$ of Figure~\ref{fig:q2-fan}. The sum is $\frac{1}{24} = \vol R_2$.}
+\label{tab:q2-cuts}
+\end{table}
+
+\begin{theorem}[Two-loop supercharge of a general $\mathcal{N}=1$ theory]\label{thm:q2-general}\label{prop:q2-standard}
+Let $\fg$ be compact, $\cR$ unitary with vanishing cubic anomaly, and $\Wb = \frac{1}{6}\Wb^{IJK}\bar{\phi}_I\bar{\phi}_J\bar{\phi}_K + (\text{mass and linear terms})$. In $\Qstd$ with the heat-kernel regulator and minimal subtraction, the three-letter kernel of $s_2$ is the fan of Figure~\ref{fig:q2-fan} at every derivative order, with the couplings $g^3$ and $g^2\Wb$ and full colour: on every word $\mathcal{O} = X_1(x_1)\cdots X_m(x_m)$ in the letters $\ghc^A, \fhat{}_A, \bar{\phi}_I, \hat{\psi}_+{}^I$,
+\begin{equation}\label{eq:q2-general}
+\begin{aligned}Q_2\,\mathcal{O}\big|_{3\to2} = \frac{1}{2(32\pi^2)^2}\sum_{\substack{(r_0,r_1,r_2)\\\mathrm{distinct\ positions}}}\epsilon_{\mathrm{K}}(r)&\sum_{\substack{E,E'\\\mathrm{outputs}}}B_2(X_{r_0},X_{r_1},X_{r_2})_{EE'}\\
+&\times\int_{R_2}\dd^2\alpha\,\dd^2\beta\;\big(\nabla_{+\dot{a}}\nabla_{+\dot{b}}E\big)\big(x(\alpha)\big)\,\big(\nabla_+{}^{\dot{a}}\nabla_+{}^{\dot{b}}E'\big)\big(x(\beta)\big)\;\mathcal{O}_{\widehat{r}},\end{aligned}
+\end{equation}
+where $\epsilon_{\mathrm{K}}(r)$ is the Koszul sign of moving the three letters to the front, $\mathcal{O}_{\widehat{r}}$ the word without them, $x(\alpha) = \sum_{\substack{k\\\mathrm{letters}}}\alpha_kx_{r_k}$ and $x(\beta) = \sum_{\substack{k\\\mathrm{letters}}}\beta_kx_{r_k}$ the current-weighted points, $B_2(X,Y,Z) = S_XMS_YMS_Z$ with $(S_X)_{EU} = \partial_E\partial_U(s_0X)$, and the pairing $M_{\ghc^A\fhat{}_B} = -M_{\fhat{}_B\ghc^A} = 4\,\delta^A{}_B$, $M_{\bar{\phi}_I\hat{\psi}_+^J} = -M_{\hat{\psi}_+^J\bar{\phi}_I} = -\ii\sqrt{2}\,\delta_I{}^J$. The chiral superpotential $W$ and the mass and linear terms of $\Wb$ drop out.
+\end{theorem}
+
+\begin{proof}
+By the tiling~\eqref{eq:q2-tiling} the fan graphs of $\Qstd$, with every field on every line, sum to the chamber integral over $R_2$ with the classical tensors $S_X$ at the vertices and the one-loop pairing on the two rails; the bubbles vanish by~\eqref{eq:q2-bubble}, the quartic graphs by~\eqref{eq:q2-quartic-count}, and the subtraction terms leave the three-letter kernel unchanged. The equality of the $\Qstd$ numerators with the holomorphic ones on the holomorphic plane is established by exact evaluation, in closed form for two cut positions and for the bubbles and at generic rational points for the remaining cuts. The complete table of the tensors $B_2$ and the evaluations of the standard-gauge sum on words with each coupling structure, at derivative orders $0$--$2$, are recorded in the repository \ghkey{q2general}{table of the two-loop tensors} and \ghkey{twoloop}{two-loop graphs}.
+\end{proof}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, lbl/.style={font=\scriptsize}, ln/.style={line width=0.65pt, black!85}]
+  \node[fins] (O) at (0,0) {};
+  \node[lbl, anchor=north] at (0,-0.22) {$X_{r_0}X_{r_1}X_{r_2}$};
+  \node[fvtx] (v0) at (-1.6,1.55) {}; \node[fvtx] (v1) at (0,1.75) {}; \node[fvtx] (v2) at (1.6,1.55) {};
+  \draw[ln] (O) -- node[left=1pt, lbl] {$k_0$} (v0);
+  \draw[ln] (O) -- node[right=-1pt, lbl, pos=0.55] {$k_1$} (v1);
+  \draw[ln] (O) -- node[right=1pt, lbl] {$k_2$} (v2);
+  \draw[ln] (v0) -- node[above, lbl] {$r_1$} (v1); \draw[ln] (v1) -- node[above, lbl] {$r_2$} (v2);
+  \draw[ln] (v0) -- (-2.45,2.25); \draw[ln] (v2) -- (2.45,2.25);
+  \node[lbl, anchor=south east] at (-2.45,2.25) {$E(x(\alpha))$};
+  \node[lbl, anchor=south west] at (2.45,2.25) {$E'(x(\beta))$};
+  \node[lbl] at (0,2.25) {$S_Y$};
+  \node[lbl] at (-1.95,1.2) {$S_X$}; \node[lbl] at (1.95,1.2) {$S_Z$};
+\end{tikzpicture}
+\caption{The two-loop fan of~\eqref{eq:q2-general}. Three letters of the operator ($\otimes$) enter through the spokes $k_0, k_1, k_2$; the vertices carry the tree-level tensors $S_X, S_Y, S_Z$, the rails $r_1, r_2$ carry the one-loop pairing $M$, and the outputs $E, E'$ sit at the current-weighted points $x(\alpha), x(\beta)$ for $(\alpha, \beta)$ in the cell $R_2$.}
+\label{fig:q2-fan}
+\end{figure}
+
+The simplest word is a product of three self-dual field strengths, on which the fan is the whole two-loop correction.
+
+\begin{example}[Three field strengths]\label{ex:q2-fff}
+For a symmetric invariant tensor $h$ of $\fg$, with $D^{(2)}[E,E'] = (\nabla_{+(\dot{a}}\nabla_{+\dot{b})}E)(\nabla_+{}^{(\dot{a}}\nabla_+{}^{\dot{b})}E')$ and units $(32\pi^2)^{-2}$, \[Q_2[h^{ABC}\fhat{}_A\fhat{}_B\fhat{}_C] = +8\sqrt{2}\,g^3\,(h^{ABC}t_At_Bt_C)^L{}_M\,D^{(2)}[\bar{\phi}_L, \hat{\psi}_+{}^M]:\] the gauge outputs cancel on this closed word and the matter output is the cubic Casimir of $\cR$. On a longer planar trace, at derivative order zero, the fan gives on each face of $\tr(\cdots\fhat\,\fhat\,\fhat\cdots)$ the value \[\Big(\frac{N}{16\pi^2}\Big)^2\frac{g^3}{6}\Big[(\partial_{+\dot{a}}\partial_{+\dot{b}}\ghc)(\partial_+{}^{\dot{a}}\partial_+{}^{\dot{b}}\fhat) - (\partial_{+\dot{a}}\partial_{+\dot{b}}\fhat)(\partial_+{}^{\dot{a}}\partial_+{}^{\dot{b}}\ghc)\Big],\] the two-loop value found in dimensional regularization in Paper~I~\cite{PaperI}.
+\end{example}
+
+\subsection{The gauge path, the scheme and the consistency at two loops}
+
+Along a segment of Lemma~\ref{lem:gauges} the transport $u_t$ of composite operators obeys $\partial_ts_{1,t} = [s_0, u_{1,t}]$ and $\partial_ts_{2,t} = [s_{1,t}, u_{1,t}] + [s_0, u_{2,t}]$, and $u_t$ is a sum of graphs in which one uncut line carries the derivative $P'_t$ of the propagator or the cut line carries the boundary kernel. On three-letter words without a $\Wb$ vertex, with outputs projected onto the holomorphic letters: along $\QGF_{1,t'}$ every such graph vanishes; along $\QGF_{t,0}$ every bubble vanishes, the quartic graphs have no projected part, and on the fan eight numerators survive, each linear in the antiholomorphic components of the loop momenta, which drop out of the three-letter class.
+
+The projected numerator of every two-loop graph of $s_{2,t}$ on $\tr(\fhat\fhat\fhat)$, $\tr(\ghc\fhat\fhat)$ and $\tr(\bar{\phi}\fhat\hat{\psi}_+)$ is independent of $t$ and $t'$ on the holomorphic plane: \emph{the three-letter class of $s_2$ is the same at every point of the gauge path}, and the fan is reached in the split gauge with no transport term. The single-pairing fan integrals and the two-letter transport $u_2$, which enter neither the class nor the kernel, remain open. Records: \ghkey{transport2}{two-loop transport}.
+
+In any other scheme, with finite operator counterterms $\hbar\mathcal{O}_1 + \hbar^2\mathcal{O}_2$ and a coupling $\Wb(\hbar) = \Wb + \hbar\Wb_1 + \hbar^2\Wb_2$, the intertwining relation~\eqref{eq:working-intertwine} gives
+\begin{equation}\label{eq:q2-other-schemes}
+Q_2'\mathcal{O} = Q_2\mathcal{O} + (\partial_{\Wb}Q_1\cdot\Wb_1)\mathcal{O} + (\partial_{\Wb}Q_0\cdot\Wb_2)\mathcal{O} + Q_0\mathcal{O}_2 - (Q_0\mathcal{O})_2 + \big(Q_1 + \partial_{\Wb}Q_0\cdot\Wb_1\big)\mathcal{O}_1 - (Q_1'\mathcal{O})_1 .
+\end{equation}
+No local operator counterterm lowers the number of separated letters, $Q_0$ raises it and $Q_1$ preserves it on pairs, so the three-letter kernel is the same in every scheme; the other terms are redefinitions and the reparametrization of the coupling, whose invariant content is carried by the pages. The order-$\hbar^2$ part of $\hat{s}^2 = 0$, $Q_0Q_2 + Q_2Q_0 + Q_1Q_1 = 0$, holds with $Q_1$ the kernel~\eqref{eq:all-16-general} and $Q_2$ the fan alone, on every triple of letters and on four-letter words with spectators; for an anomalous matter content it fails already at order $\hbar$, as the master equation does.

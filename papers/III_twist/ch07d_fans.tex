@@ -1,0 +1,144 @@
+% Section 6 of Paper III: loop corrections as resistor fans, and the one- and two-loop values.
+% Sources: article_rewrite/ch08_foundations.tex, Subsections 8.4--8.5, and article_rewrite/ch07b_two_loop.tex.
+% The Feynman-integral lemmas and the letter-grading proposition are stated and proved in supp_fans.tex;
+% the one- and two-loop values are imported from the companion papers.
+\section{Loop corrections as resistor fans, and the one- and two-loop values}\label{sec:fans}
+
+The loop corrections $s_n\mathcal{O}$ of Section~\ref{sec:foundations} are sums of graphs with one cut line, and their values have one origin: a Schwinger parametrization at fixed total proper time is a Feynman parametrization, and the proper-time cutoff of the cut restricts it to the chamber of the Feynman simplex where the cut line is the shortest. At one loop the chamber volumes give the rational values $\frac{1}{6}$ and $\frac{1}{24}$ of triangles and boxes, and the logarithms $\log\frac{m+1}{m}$ come from the contact part of the cut alone (Supplementary Section~\Sref{supp:fans-integrals}); at $n$ loops the graphs are resistor fans.
+
+\subsection{All-loop resistor fans}\label{subsec:fan-reconstruct}
+
+The holomorphic differential $s_n^{\mathrm{hol}}$ acts on the zero-form letters $X \in \{\ghc^A, \ghb_A, \gamma_I, \beta^I\}$ of Section~\ref{sec:twist-map}, with brackets $\{\ghb_A, \ghc^B\} = \delta_A{}^B$, $\{\beta^I, \gamma_J\} = \delta^I{}_J$ and tree-level differential $\shol X = \{S_{\mathrm{hol}}, X\}$. At $n$ loops form-degree neutrality fixes $n + 1$ cubic vertices and $2n + 1$ edges, and the Laman bound $|\Gamma_1[S]| \le 2|S| - 3$~\cite{Mathews,BGKWY,Wang,LLC}, read as Ohm's law, excludes cycles among them: they form a chain $v_0 - \cdots - v_n$ joined to the operator by $n + 1$ spokes, a resistor fan with spoke and chain resistances (Schwinger parameters) $t_r$, $u_r$, whose currents parametrize
+\begin{equation}\label{eq:sum-Rn}
+R_n := \Big\{(\alpha, \beta) \in \Delta^n \times \Delta^n : \frac{\alpha_0}{\beta_0} \ge \cdots \ge \frac{\alpha_n}{\beta_n}\Big\},\qquad
+\vol(R_n) = \frac{1}{(n!)^2(n+1)!}.
+\end{equation}
+
+\begin{proposition}[Inverse Kirchhoff map onto $R_n$ and fan formula~{\cite[Theorem~5.1]{LLC}}]\label{prop:sn-fan}
+With external momenta $k, k'$ at $v_0, v_n$, spoke currents $q_r = \alpha_rk + \beta_rk'$ and chain currents $-a_rk + b_rk'$ ($\alpha, \beta \in \Delta^n$), let $a_r := \sum_{\substack{j\in\{r,\dots,n\}\\\mathrm{spokes}}}\alpha_j$, $b_r := \sum_{\substack{j\in\{0,\dots,r-1\}\\\mathrm{spokes}}}\beta_j$, $\mu_r := \alpha_{r-1}\beta_r - \alpha_r\beta_{r-1}$ ($1 \le r \le n$) and $\nu_r := a_rb_{r+1} - b_ra_{r+1}$ ($0 \le r \le n$). Then $(t_r, u_r) \in \RR_{>0}^{2n+1}$ iff $\mu_r > 0$ for all $r$, inverted onto $R_n$ by
+\begin{equation}\label{eq:kirchhoff-inv}
+t_r = \frac{\tau}{\nu_r},\qquad
+u_r = \frac{\tau\,\mu_r}{\nu_{r-1}\,\nu_r},\qquad \tau > 0,
+\end{equation}
+whose spanning-tree polynomial $U(t,u) = \tau^n/\prod_{r}\nu_r$ cancels the Jacobian $|\det\partial(t,u)/\partial(\tau,\alpha,\beta)| = \tau^{2n}/\prod_{r}\nu_r^3$ and leaves the flat measure $\dd^n\alpha\,\dd^n\beta$ on $R_n$.
+\end{proposition}
+
+\begin{proof}
+Kirchhoff's loop law $t_{r-1}q_{r-1} + u_r(-a_rk + b_rk') - t_rq_r = 0$ reads $(t_{r-1} + t_r + u_r)(a_r, b_r) = t_{r-1}(a_{r-1}, b_{r-1}) + t_r(a_{r+1}, b_{r+1})$. Its determinant with $(a_r, b_r)$ shows that $t_r\nu_r$ takes one positive value $\tau$ for all $r$, and with $(a_{r-1}, b_{r-1})$ it gives $u_r = \tau\mu_r/(\nu_{r-1}\nu_r)$, so positivity is $\mu_r > 0$, the inequality of $R_n$. Diagonal permutations of the indices preserve the measure and tile $\Delta^n\times\Delta^n$, of volume $(n!)^{-2}$, by $(n+1)!$ equal chambers.
+\end{proof}
+
+Spoke $r$ carries the fractions $\alpha_r$ of $k$ and $\beta_r$ of $k'$, so the letters $E_\gamma, E'_\gamma$ left at $v_0, v_n$ by a contraction pattern $\gamma$ of the chain sit at the current-weighted points of Figure~\ref{fig:fan-circuit},
+\begin{equation}\label{eq:fan-output-points}
+x(\alpha) = \sum_{\substack{r\in\{0,\dots,n\}\\\mathrm{spokes}}}\alpha_rx_r,\qquad x(\beta) = \sum_{\substack{r\in\{0,\dots,n\}\\\mathrm{spokes}}}\beta_rx_r .
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.66,
+  res/.style={rectangle, draw=black!85, fill=white, minimum width=4.6mm, minimum height=1.6mm, inner sep=0pt, line width=0.55pt},
+  vtx/.style={circle, fill=black, inner sep=1.35pt},
+  ins/.style={circle, draw=black!85, fill=white, minimum size=3.4mm, inner sep=0pt, line width=0.65pt, path picture={\draw[black!85, line width=0.55pt] (path picture bounding box.south west) -- (path picture bounding box.north east) (path picture bounding box.north west) -- (path picture bounding box.south east);}},
+  sub/.style={font=\scriptsize}]
+  \begin{scope}[shift={(-2.3, 0)}]
+    \node[ins, label=below:{\scriptsize$\mathcal{O}$}] (O) at (0.45, -0.15) {};
+    \node[vtx, label=above:{\scriptsize$v_0$}] (v0) at (-2.4, 1.45) {};
+    \node[vtx, label=above:{\scriptsize$v_1$}] (v1) at (-0.75, 1.45) {};
+    \node[font=\footnotesize] (dots) at (0.75, 1.45) {$\cdots$};
+    \node[vtx, label=above:{\scriptsize$v_{n-1}$}] (vn1) at (2.25, 1.45) {};
+    \node[vtx, label=above:{\scriptsize$v_n$}] (vn) at (3.9, 1.45) {};
+    \draw[line width=0.58pt] (v0) -- node[res] {} node[above=2pt, sub] {$u_1$} (v1);
+    \draw[line width=0.58pt] (v1) -- (0.3, 1.45);
+    \draw[line width=0.58pt] (1.2, 1.45) -- (vn1);
+    \draw[line width=0.58pt] (vn1) -- node[res] {} node[above=2pt, sub] {$u_n$} (vn);
+    \draw[line width=0.58pt] (O) -- node[res, sloped] {} node[pos=0.70, below left=0.5pt, sub] {$t_0$} (v0);
+    \draw[line width=0.58pt] (O) -- node[res, sloped] {} node[pos=0.72, left=1.5pt, sub] {$t_1$} (v1);
+    \draw[line width=0.58pt] (O) -- node[res, sloped] {} node[pos=0.62, left=2pt, sub] {$t_{n-1}$} (vn1);
+    \draw[line width=0.58pt] (O) -- node[res, sloped] {} node[pos=0.70, below right=0.5pt, sub] {$t_n$} (vn);
+    \draw[-{Stealth[length=1.7mm,width=1.2mm]}, teal!65!black, line width=0.65pt] (v0) -- ++(-0.65, 0.48) node[left, sub] {$E_\gamma(x(\alpha))$};
+    \draw[-{Stealth[length=1.7mm,width=1.2mm]}, teal!65!black, line width=0.65pt] (vn) -- ++(0.65, 0.48) node[right, sub] {$E'_\gamma(x(\beta))$};
+    \node[sub] at (0.75, -1.45) {(a) $(n+1)$-spoke circuit};
+  \end{scope}
+  \begin{scope}[shift={(4.9, -0.15)}]
+    \fill[Emerald!12] (0,0) -- (1.85,0) -- (1.85,1.85) -- cycle;
+    \draw[line width=0.6pt, draw=black!75] (0,0) rectangle (1.85,1.85);
+    \draw[line width=0.7pt, draw=PineGreen!85!black] (0,0) -- (1.85,1.85);
+    \draw[-{Stealth[length=1.4mm,width=1.0mm]}, black!80] (0,0) -- (2.18,0) node[right, sub] {$\alpha_0$};
+    \draw[-{Stealth[length=1.4mm,width=1.0mm]}, black!80] (0,0) -- (0,2.15) node[above, sub] {$\beta_0$};
+    \node[sub, text=PineGreen!85!black] at (1.28, 0.55) {$R_1$};
+    \node[sub] at (1.85, -0.22) {$1$};
+    \node[sub] at (-0.18, 1.85) {$1$};
+    \node[sub] at (0.95, -1.30) {(b) chamber $R_1 \subset [0,1]^2$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The fan of $s_n^{\mathrm{hol}}$ (Proposition~\ref{prop:sn-fan}). (a) The resistor circuit, $t_r = \tau/\nu_r$ and $u_r = \tau\mu_r/(\nu_{r-1}\nu_r)$ by~\eqref{eq:kirchhoff-inv}, with the outputs at the points~\eqref{eq:fan-output-points}; at $n = 2$ it is the two-loop fan of Theorem~\ref{thm:q2-general}. (b) The chamber $R_1$ of~\eqref{eq:sum-Rn}, $\vol R_1 = \frac{1}{2}$.}
+\label{fig:fan-circuit}
+\end{figure}
+
+At $n = 1$ the fan is the two-site triangle; summing over chain contractions and reconstructing physical letters gives the all-loop formula.
+
+\begin{corollary}[All-loop fan formula and physical jet reconstruction~{\cite[Theorem~5.1]{LLC}}]\label{cor:physn}
+For arbitrary gauge Lie algebra $\fg$ and matter representation $\cR$, under $(\Wmarg/\ff\cdot\Wb)^F = 0$, with $\Wmarg$ the marginal antichiral cubics and $\ff$ the flavour Lie algebra, or in the twist-adapted scheme, on every word $\mathcal{O} = X_1(x_1)\cdots X_m(x_m)$ of the letters $\ghc^A, \fhat{}_A, \bar{\phi}_I, \hat{\psi}_+{}^I$ and every $n \ge 1$, with the tensors $S_X$ and the pairing $M$ of Theorem~\ref{thm:q2-general},
+\begin{equation}\label{eq:qn-matrix-chain}
+\begin{aligned}
+Q_n\,\mathcal{O} = \frac{1}{2(32\pi^2)^n}\sum_{\substack{(r_0,\dots,r_n)\\\mathrm{distinct\ positions}}}\epsilon_{\mathrm{K}}(r)\sum_{\substack{E,E'\\\mathrm{outputs}}}&\big(S_{X_{r_0}}M\cdots MS_{X_{r_n}}\big)_{EE'}\\
+&\times\int_{R_n}\dd^n\alpha\,\dd^n\beta\,\big(\nabla_{+\dot{a}}\otimes\nabla_+{}^{\dot{a}}\big)^nE\big(x(\alpha)\big)\,E'\big(x(\beta)\big)\;\mathcal{O}_{\widehat{r}},
+\end{aligned}
+\end{equation}
+with $x(\alpha) = \sum_{\substack{k\in\{0,\dots,n\}\\\mathrm{spokes}}}\alpha_kx_{r_k}$ and $x(\beta)$ likewise, $\epsilon_{\mathrm{K}}(r)$ the Koszul sign of moving the letters at $r$ to the front, $\mathcal{O}_{\widehat{r}}$ the remaining word, and outputs $\partial_{+\dot{a}_1}\cdots\partial_{+\dot{a}_k}\ghc^A$ read as $-2\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_{k-1}}\bar{\lambda}_{\dot{a}_k)}{}^A$. At $n = 1$ this is the one-loop kernel of Subsection~\ref{subsec:fans-imported}, at $n = 2$ Theorem~\ref{thm:q2-general}; in an arbitrary scheme it gives, at separated points, the minimal-letter component of $Q_n$, which changes the number of letters by $1 - n$.
+\end{corollary}
+
+\begin{proof}[Proof sketch]
+Every graph of $s_n^{\mathrm{hol}}$ is a fan, an integral over $R_n$ by Proposition~\ref{prop:sn-fan}, and holomorphic letters reconstruct physical ones with $\partial_{+\dot{a}} \to \nabla_{+\dot{a}}$ (Supplementary Lemma~\Sref{supp:lem-hol-fan}); letter rescalings cancel along the chain, and the reversal symmetry of $R_n$ gives $\frac{1}{2}$. Full proof: Supplementary Section~\Sref{supp:fans-physn}.
+\end{proof}
+
+The last statement rests on a grading: with $\tau_{\mathrm{BPS}} := \Delta_{\mathrm{can}} - J_L - J_{\dot{a}}$, where $J_L(Q_-) = -\frac{1}{2}$ and $J_{\dot{a}}$ is the dotted spin, non-exact single letters have $\tau_{\mathrm{BPS}} = 1$ and composites of $m$ letters $\tau_{\mathrm{BPS}} \ge m$, so local mixing never relates a single letter to a composite and the separated-point fan kernels are scheme-independent (Supplementary Proposition~\Sref{supp:prop-letter-grading}). This grading claim is open: $\Delta_{\mathrm{can}} + J_L = 1$ fails on $\bar{\lambda}_{\dot{a}}$ and $\partial_{+\dot{a}}\ghc$, the choice of grading awaits confirmation, and the scheme independence of the minimal-letter component is conditional on it.
+
+\subsection{The two-loop supercharge}\label{subsec:q2-answer}
+
+With the finite operator renormalization of Proposition~\ref{prop:connection}(2) and the antichiral counterterms that set $\Wb(\hbar) = \Wb$ (Theorem~\ref{thm:ct-independence}), the physical $s_2$ equals the holomorphic one on letters; we call this the \emph{twist-adapted scheme}, where every two-loop graph is the fan of Figure~\ref{fig:fan-circuit} at $n = 2$~\cite{LLC}.
+
+\begin{theorem}[Two-loop supercharge of a general $\mathcal{N}=1$ theory]\label{thm:q2-general}
+Let $\fg$ be compact with structure constants $C^A{}_{BC}$, $\cR$ unitary with generators $t_A$ and vanishing cubic anomaly, and $\Wb = \frac{1}{6}\Wb^{IJK}\bar{\phi}_I\bar{\phi}_J\bar{\phi}_K + (\text{mass and linear terms})$. In the twist-adapted scheme, on every word $\mathcal{O}$ in the letters $\ghc^A, \fhat{}_A, \bar{\phi}_I, \hat{\psi}_+{}^I$ with symmetrized $\nabla_{+\dot{a}}$-strings ($\bar{\lambda}_{\dot{a}}{}^A$ read as $-\frac{1}{2}\partial_{+\dot{a}}\ghc^A$), in the notation of~\eqref{eq:qn-matrix-chain} and with $\vol R_2 = \frac{1}{24}$,
+\begin{equation}\label{eq:q2-general}
+\begin{aligned}
+Q_2\,\mathcal{O} = \frac{1}{2(32\pi^2)^2}\sum_{\substack{(r_0,r_1,r_2)\\\mathrm{distinct\ positions}}}\epsilon_{\mathrm{K}}(r)\sum_{\substack{E,E'\\\mathrm{outputs}}}&B_2(X_{r_0},X_{r_1},X_{r_2})_{EE'}\\
+&\times\int_{R_2}\dd^2\alpha\,\dd^2\beta\,\big(\nabla_{+\dot{a}}\nabla_{+\dot{b}}E\big)\big(x(\alpha)\big)\big(\nabla_+{}^{\dot{a}}\nabla_+{}^{\dot{b}}E'\big)\big(x(\beta)\big)\,\mathcal{O}_{\widehat{r}},
+\end{aligned}
+\end{equation}
+\begin{equation}\label{eq:q2-pairing}
+B_2(X,Y,Z) = S_XMS_YMS_Z,\qquad
+M_{\ghc^A\fhat{}_B} = -M_{\fhat{}_B\ghc^A} = 4\,\delta^A{}_B,\qquad M_{\bar{\phi}_I\hat{\psi}_+^J} = -M_{\hat{\psi}_+^J\bar{\phi}_I} = -\ii\sqrt{2}\,\delta_I{}^J,
+\end{equation}
+where $(S_X)_{EU} = \partial_E\partial_U(s_0X)$ and $M$ is normalized by the one-loop kernel. A derivative $\nabla_{+\dot{a}}$ on the input at chain position $k$ becomes $\alpha_k\nabla_{+\dot{a}}$ on $E$ plus $\beta_k\nabla_{+\dot{a}}$ on $E'$, and an output $\partial_{+(\dot{a}_1}\cdots\partial_{+\dot{a}_k)}\ghc$ reads $-2\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_{k-1}}\bar{\lambda}_{\dot{a}_k)}$; Supplementary Table~\Sref{supp:tab-q2-general} lists the nonzero $B_2$. The couplings are $g^3$ and $g^2\Wb$ with exactly one $\Wb$; $W$ and the mass and linear terms of $\Wb$ drop out.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Here $\pi_\infty\widetilde{s}_2 = s_2^{\mathrm{hol}}\pi_\infty$ (Proposition~\ref{prop:connection}(2)); each two-loop holomorphic graph is a fan~\cite[Corollary~4.8]{LLC}, the chain $S_XMS_YMS_Z$ times the kernel of Proposition~\ref{prop:sn-fan} at $n = 2$; the one-loop kernel fixes $M$, and a charge count allows one $\Wb$. Full proof: Supplementary Section~\Sref{supp:fans-q2-proof}.
+\end{proof}
+
+In the standard gauge $\Qstd$ the physical fan graphs give the same kernel, their cut placements tiling $R_2$~\cite[Proposition~\IIref{prop:q2-standard}]{PaperII}; dimensional regularization agrees on $\tr(\fhat\fhat\fhat)$~\cite[Proposition~\Iref{prop:bmhv-s2}]{PaperI}, and other schemes add terms on one and two letters~\cite[eq.~\IIref{eq:q2-other-schemes}]{PaperII}.
+
+\subsection{One- and two-loop values imported from the companion papers}\label{subsec:fans-imported}
+
+At $n = 1$ the fan formula is the two-site kernel of Paper~I on every pair of letters and derivative order, for instance~\cite[eq.~\Iref{eq:all-16-general}]{PaperI}
+\begin{equation}\label{eq:fans-one-loop-kernel}
+s_1\big[\bar{\phi}_I(x')\,\hat{\psi}_+{}^J(x'')\big] = \frac{1}{32\pi^2}\int_{R_1}\dd r_1\,\dd r_2\,\ii\sqrt{2}\,g^2(t_C)^K{}_I(t_E)^J{}_K\,(\partial_{+\dot{a}}\ghc^C|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2}),
+\end{equation}
+with $\partial_{+\dot{a}} \to \nabla_{+\dot{a}}$ and $\partial_{+\dot{a}}\ghc \to -2\bar{\lambda}_{\dot{a}}$ for $Q_1$. Paper~I derives it in dimensional regularization (BMHV), and Paper~II reproduces every entry with the heat kernel, graph by graph~\cite[Proposition~\IIref{prop:allentries}]{PaperII}; Theorem~\ref{thm:ren-bracket} explains this DR/HK agreement. The colour-open Konishi operator $\mathcal{O}_{\mathrm{Kon},I}{}^J := \bar{\phi}_I(\psi_+{}^J - \ii\sqrt{2}\,\bar{F}^{\ddagger J})$ of Paper~II varies in $\Qstd$ through the four Yukawa--BRST triangles of Figure~\ref{fig:fans-konishi} and the scalar triangle $\Gamma^{\mathrm{std}}_{\mathcal{O},W\Wb}$; with $\mathcal{C}_{I,CE}{}^J := +J\frac{\ii\sqrt{2}\,g^2}{16\pi^2}(t_C)^K{}_I(t_E)^J{}_K$, two of them are~\cite[eqs.~\IIref{eq:amp-S4}, \IIref{eq:amp-S5-WWb}]{PaperII}
+\begin{equation}\label{eq:fans-konishi-imported}
+\begin{aligned}
+\mathcal{A}(\Gamma^{\mathrm{std}}_{\mathcal{O},\psi_+}) &= -\mathcal{C}_{I,CE}{}^J\Big[\big(\tfrac{1}{12} + \tfrac{1}{2}\log\tfrac{3}{2}\big)(\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}C})\ghc^E + \tfrac{1}{6}\bar{\lambda}^{\dot{a}C}(\partial_{+\dot{a}}\ghc^E)\Big],\\
+\mathcal{A}(\Gamma^{\mathrm{std}}_{\mathcal{O},W\Wb}) &= -J\,\frac{\ii\sqrt{2}}{16\pi^2}\big(\log\tfrac{3}{2}\big)\,W_{ILM}\Wb^{JMN}\,F^L\bar{\phi}_N .
+\end{aligned}
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_konishi_std.pdf}
+\caption{The Yukawa--BRST cut triangles of $\mathcal{O}_{\mathrm{Kon},I}{}^J$ in $\Qstd$~\cite[Proposition~\IIref{prop:konishi}]{PaperII} (crimson: the cut; outputs $\ghc^A$, $\bar{\lambda}^{\dot{a}B}$); the panels cut the $\psi_+$ leg, $\Gamma^{\mathrm{std}}_{\mathcal{O},\psi_+}$ of~\eqref{eq:fans-konishi-imported}, the $\bar{\phi}$ leg, and the $\bar{\psi}$ and $\phi$ lines between the vertices.}
+\label{fig:fans-konishi}
+\end{figure}
+
+Here $\frac{1}{6}$ is a chamber volume and $\frac{1}{12} + \frac{1}{2}\log\frac{3}{2}$ a subtracted cut integral over the window $[1, L/\eps]^2$, which becomes $[1,\infty)^2$ as $\eps \to 0^+$; the logarithms cancel on the trace. The five triangles differ from the split-gauge value~\cite[eq.~\IIref{eq:Theta-defs}]{PaperII} by a $(\QBV+\dsusy)$-exact term~\cite[eq.~\IIref{eq:H-Kon}]{PaperII}, the $s$-commutator of Theorem~\ref{thm:ren-bracket}; in the holomorphic theory each of the three cut placements carries the unsubtracted kernel $+\Khol_\eps$, the Dolbeault heat kernel with no contact part, and contributes one third of the split value.
+
+The singular parts of the operator counterterm, of the action counterterm and of $(s_0\mathcal{O})_1^{\mathrm{CT}}$, the counterterm of the insertion of $s_0\mathcal{O}$, cancel the divergence of the cut graphs~\cite[Lemma~\IIref{lem:composite-ct-trio}, Figure~\IIref{fig:ct-trio-locking}]{PaperII}, and their finite parts are the redefinitions~\eqref{eq:found-prescription-conj}. At two loops the recursion for $s_n\mathcal{O}$ subtracts the one-loop graphs on $s_1\mathcal{O}$ together with $(s_1\mathcal{O})_1^{\mathrm{CT}}$~\cite[eq.~\IIref{eq:s2-explicit}]{PaperII}.

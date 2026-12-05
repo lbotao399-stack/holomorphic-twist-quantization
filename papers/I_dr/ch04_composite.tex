@@ -1,0 +1,319 @@
+\section{The quantum supercharge on composite operators}\label{sec:composite}\label{subsec:bmhv-composite}
+
+Section~\ref{subsec:quantum-differential} defined the loop corrections $s_n$ through the renormalized Ward identity~\eqref{eq:quantum-differential}. We restate the definition in the form every regularization uses, separate the finite counterterms that change the physics from those that change coordinates, and isolate the part of $s_n$ that this freedom cannot change (Section~\ref{subsec:working-def}). We then identify the BPS letters and prove that the singular counterterms cancel in the BMHV supercharge at every loop order (Sections~\ref{subsec:bmhv-letters}--\ref{subsec:bmhv-singular}). The first worked example, the glueball with all its counterterm insertions, closes the section.
+
+\subsection{Definition in a general scheme, freedoms, and the BPS pages}\label{subsec:working-def}
+
+To define the renormalization and the quantum variation of all composite operators at once, couple each operator $\mathcal{O}_I$ of a formal basis to a source $J^I(x)$ of opposite ghost number. Two kinds of counterterms enter: counterterms $S^{\mathrm{CT}}_n$ of the action, which make the correlators of elementary fields finite, and counterterms $\mathcal{O}^{\mathrm{CT}}_{I,n}$ of the operators, which cancel the additional short-distance divergences that arise when fields approach the insertion point. To first order in the sources the renormalized sourced action is
+\begin{equation}\label{eq:working-source}
+\begin{gathered}
+S_J := S + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n S^{\mathrm{CT}}_n + \sum_{\substack{I\\\mathrm{local\ basis}}}\int\dd^4x\,[\mathcal{O}_I](x)\,J^I(x) + \mathcal{O}(J^2),\\[3pt]
+[\mathcal{O}_I](x) := \mathcal{O}_I(x) + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n\mathcal{O}_{I,n}^{\mathrm{CT}}(x),
+\end{gathered}
+\end{equation}
+where $S$ is the regularized action, here~\eqref{eq:bmhv-full-action}. At order $J^0$ the renormalized master equation is the bulk condition~\eqref{eq:ren-qme-criterion}, which fixes the $S^{\mathrm{CT}}_n$ up to finite closed terms as in Section~\ref{sec:bmhv-action}. At order $J^1$ it fails by a local insertion on the support of the sources, which defines $\hat{s}$ on every local operator:
+\begin{equation}\label{eq:working-source-qme}
+\begin{aligned}
+&\lim_{\eps\to 0}\Big\langle\Phi_1(x_1)\cdots\Phi_m(x_m)\Big(\tfrac{1}{2}\{S_J, S_J\}_\eps - \hbar\Delta_\eps S_J\Big)\Big\rangle_J\\
+&\qquad = \sum_{\substack{I\\\mathrm{local\ basis}}}\int\dd^4x\,\Big\langle\Phi_1(x_1)\cdots\Phi_m(x_m)\,[\hat{s}\mathcal{O}_I](x)\Big\rangle\,J^I(x) + \mathcal{O}(J^2),
+\end{aligned}
+\end{equation}
+With the $\Phi_i$ at separated points this is~\eqref{eq:quantum-differential} with a single composite insertion.
+
+\begin{definition}[Quantum BV differential and quantum supercharge on local operators]\label{def:working-shat}
+Fix a regularization and all counterterms in~\eqref{eq:working-source} so that the renormalized master equation holds at order $J^0$. The \emph{quantum BV differential} $\hat{s} = s_0 + \hbar s_1 + \hbar^2 s_2 + \cdots$ ($s_0 := s$, $\hat{s}^2 = 0$) is the linear local map on local operators defined across the basis by~\eqref{eq:working-source-qme}; $s_n$ is its $n$-loop correction. Write $\hat{s}|_{\xi^k}$ for the part of $\hat{s}$ of order $k$ in the constant supersymmetry ghost $\xi$. The \emph{quantum supercharge}
+\begin{equation}\label{eq:working-qhbar}
+Q_\hbar = Q_0 + \hbar Q_1 + \hbar^2 Q_2 + \cdots
+\end{equation}
+is the action induced by $\hat{s}|_{\xi^1}$ on the ghost-number-zero cohomology of the quantum BRST differential $\hat{s}|_{\xi^0}$, that is, on gauge-invariant local operators modulo equations of motion; $Q_0 = Q_\xi$ is the classical Wess--Zumino-gauge variation~\eqref{eq:tree-susy-variations}, and $Q_n$ is the $n$-loop correction.
+\end{definition}
+
+The action~\eqref{eq:bmhv-full-action} depends on $\xi$ linearly through the Wess--Zumino-gauge variations and quadratically through the closure terms, so $s_0 = s_{\mathrm{BRST}} + Q_\xi + s_0|_{\xi^2}$ and $\hat{s}$ splits the same way; $\hat{s}^2 = 0$ at order $\xi^0$ makes $\hat{s}|_{\xi^0}$ a differential, and at order $\xi^1$ it makes $\hat{s}|_{\xi^1}$ act on its cohomology, which is $Q_\hbar$.
+
+\emph{Freedoms.} Finiteness and the bulk master equation fix the counterterms up to finite local shifts of the action and of the operators,
+\begin{equation}\label{eq:working-freedom}
+\begin{aligned}
+&\text{action:} && S \;\longmapsto\; S + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n\,\delta S_n,\qquad s_0\,\delta S_n = 0,\\
+&\text{operator:} && [\mathcal{O}] \;\longmapsto\; \Big[\mathcal{O} + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n\,\mathcal{O}_n\Big].
+\end{aligned}
+\end{equation}
+with $(A)_n$ the finite operator redefinition applied to an operator $A$. A closed action shift $\delta S_n$ is of two physically distinct kinds. \emph{Exact field and antifield redefinitions}, $\delta S_n = \{S, F_n\}$, such as the rescalings in~\eqref{eq:bmhv-full-finite-ct}, are coordinate reparametrizations and leave observables and cohomology classes unchanged. \emph{Non-exact coupling shifts}, $[\delta S_n] \neq 0$ in $H^0(\Oloc, s_0)$, such as $z_g\,g\partial_gS$ or a shift of $W, \Wb$, move the theory to a physically different point unless absorbed into the normalization conditions of the couplings. An operator redefinition conjugates $\hat{s}$: inserting $[\mathcal{O} + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n\mathcal{O}_n]$ into~\eqref{eq:working-source-qme} in both prescriptions and expanding in $\hbar$ gives
+\begin{equation}\label{eq:working-ambiguity}
+\begin{aligned}
+s_1'\mathcal{O} &= s_1\mathcal{O} + s_0\mathcal{O}_1 - (s_0\mathcal{O})_1,\\
+s_2'\mathcal{O} &= s_2\mathcal{O} + s_0\mathcal{O}_2 - (s_0\mathcal{O})_2 + s_1\mathcal{O}_1 - (s_1'\mathcal{O})_1,\\
+s_n'\mathcal{O} &= s_n\mathcal{O} + s_0\mathcal{O}_n - (s_0\mathcal{O})_n + \big(\text{terms built from } s_1, \dots, s_{n-1} \text{ and the maps } \mathcal{O} \mapsto \mathcal{O}_1, \dots, \mathcal{O}_{n-1}\big).
+\end{aligned}
+\end{equation}
+So $s_n$ is defined modulo the commutator $\mathcal{O} \mapsto s_0\mathcal{O}_n - (s_0\mathcal{O})_n$ with $s_0$ and terms fixed by lower orders. If two prescriptions first differ at order $\hbar^n$, the finite action counterterm acts through its antibracket,
+\begin{equation}\label{eq:working-action-ambiguity}
+\big(\hat{s}' - \hat{s}\big)\mathcal{O} = \hbar^n\Big(\{\delta S_n,\, \mathcal{O}\} + s_0\mathcal{O}_n - (s_0\mathcal{O})_n\Big) + \mathcal{O}(\hbar^{n+1}),
+\end{equation}
+where $\mathcal{O}_n$ includes the accompanying change of the operator counterterms. For a field redefinition the Jacobi identity gives $\{\{S, F_n\}, \mathcal{O}\} = s_0\{F_n, \mathcal{O}\} - \{F_n, s_0\mathcal{O}\}$, again a commutator with $s_0$; a coupling shift instead deforms $s_n$ by the change of the classical differential.
+
+\emph{The invariant content.} The BPS problem uses one nilpotent supercharge. Any nonzero chiral spinor is equivalent to $\xi_0{}^a = \delta^a{}_-$, with four-component form $\xi_\alpha = (-1, 0, 0, 0)_\alpha$, which selects $Q_- := \xi_0{}^aQ_a$ (Appendix~\ref{app:conventions}); from now on $\xi = \xi_0$, with $s_{0,\hat{\alpha}}$ attached in BMHV. Since $\bar{\xi}\gamma^\mu\xi = 0$ for chiral $\xi$, the closure terms vanish and $s_0 = s_{\mathrm{BRST}} + Q_-$ with $s_{\mathrm{BRST}}^2 = s_{\mathrm{BRST}}Q_- + Q_-s_{\mathrm{BRST}} = Q_-^2 = 0$; the cohomology of $s_0$ on the algebra $\mathcal{F}$ of local operators at a point (polynomials in fields, antifields, ghosts and their derivatives),
+\begin{equation}\label{eq:working-bps1}
+\BPS_1 := H^\bullet(\mathcal{F}, s_0)
+\end{equation}
+is the classical BPS sector: at ghost number zero, gauge-invariant $Q_-$-closed operators modulo $Q_-$-exact ones and equations of motion, the semi-chiral ring of~\cite{CDSW,BGKWWY}. Loop corrections act on it and on its successors through the pages of the spectral sequence of the $\hbar$-adic filtration of $(\mathcal{F}[[\hbar]], \hat{s})$~\cite[\S5.4]{Weibel}:
+
+\begin{definition}[BPS pages and their differentials]\label{def:bps-pages}
+For $r \ge 1$, call $\mathcal{O} \in \mathcal{F}$ an \emph{$r$-cycle} if there are $\mathcal{O}_1, \dots, \mathcal{O}_{r-1} \in \mathcal{F}$ with
+\begin{equation}\label{eq:bps-cycle}
+\hat{s}\big(\mathcal{O} + \hbar\mathcal{O}_1 + \cdots + \hbar^{r-1}\mathcal{O}_{r-1}\big) \in \hbar^r\mathcal{F}[[\hbar]],
+\end{equation}
+and call $\mathcal{B} \in \mathcal{F}$ an \emph{$r$-boundary} if $\hat{s}\mathcal{W} \in \hbar^k\mathcal{B} + \hbar^{k+1}\mathcal{F}[[\hbar]]$ for some $\mathcal{W} \in \mathcal{F}[[\hbar]]$ and some $k \in \{0, \dots, r-1\}$. The \emph{$r$-th BPS page} and its differential, the pair $(\BPS_r, d_r)$, are
+\begin{equation}\label{eq:bps-pages}
+\BPS_r := \frac{\{r\text{-cycles}\}}{\{r\text{-boundaries}\}},\qquad
+d_r[\mathcal{O}] := \big[s_r\mathcal{O} + s_{r-1}\mathcal{O}_1 + \cdots + s_1\mathcal{O}_{r-1}\big] \in \BPS_r.
+\end{equation}
+\end{definition}
+These are the pages of the spectral sequence in filtration degree at least $r-1$, where multiplication by $\hbar$ identifies the pages of all such degrees; hence $\BPS_1$ agrees with~\eqref{eq:working-bps1}, and
+\begin{equation}\label{eq:bps-recursion}
+d_1 = [s_1],\qquad d_r^2 = 0,\qquad \BPS_{r+1} = H(\BPS_r, d_r).
+\end{equation}
+$\BPS_r$ contains the classical BPS operators that can be corrected through order $\hbar^{r-1}$ so as to stay $\hat{s}$-closed, modulo those that become exact, and a nonzero $d_r[\mathcal{O}] = [\mathcal{B}]$ removes the pair $([\mathcal{O}], [\mathcal{B}])$ at $r$ loops. The pages are the invariant content of $\hat{s}$: by~\eqref{eq:working-ambiguity} a finite operator counterterm changes $s_1\mathcal{O}$ by $s_0\mathcal{O}_1 - (s_0\mathcal{O})_1$, which is $s_0$-exact on $s_0$-closed operators, so $d_1$ is unchanged on every class of $\BPS_1$.
+
+More generally, an operator redefinition intertwines $\hat{s}'$ with $\hat{s}$ and identifies every page $(\BPS_r, d_r)$, although the raw coefficients $s_2, s_3, \dots$ move. A coupling shift first appearing at order $\hbar^n$ leaves $d_r$ unchanged for $r < n$ and evaluates $d_n$ at the shifted coupling. The prescription independence of the pages is proved in Paper~III (Proposition~\IIIref{prop:spg-covariance}).
+
+\subsection{The BPS letters of pure SYM}\label{subsec:bmhv-letters}\label{subsec:bmhv-pure-sym}
+
+Let $\fg$ be any compact Lie algebra with invariant form $\kappa_{AB}$, structure constants $C_{ABC} := \kappa_{AE}C^E{}_{BC}$ and quadratic Casimir $C_2(\fg)\kappa_{AB} = C_{ACE}\kappa^{CF}\kappa^{EG}C_{BFG}$. The bispinor coordinates of Appendix~\ref{app:conventions}, eq.~\eqref{eq:z-coords}, split $\RR^4 \cong \C^2$ into holomorphic coordinates $z^{\dot{a}} = x^{+\dot{a}}$, with derivatives $\partial_{+\dot{a}} = (\sigma^\mu)_{+\dot{a}}\partial_\mu$, gauge-field components $V_{+\dot{a}}{}^A = (\sigma^\mu)_{+\dot{a}}V_\mu{}^A$ and covariant derivatives $\nabla_{+\dot{a}} = \partial_{+\dot{a}} - \ii g[V_{+\dot{a}}, -]$. The self-dual curvature is
+\begin{equation}\label{eq:bmhv-fpp-def}
+\fpp{}^A := +\ii(S_L^{\mu\nu})_+{}^-f_{\mu\nu}{}^A = \partial_{+\dot{a}}V_+{}^{\dot{a}A} + \tfrac{g}{2}C^A{}_{BC}V_{+\dot{a}}{}^B V_+{}^{\dot{a}C}.
+\end{equation}
+On the vector multiplet $Q_-\lambda_+{}^A = -D^A + \ii f_{+-}{}^A$, $Q_-\lambda_-{}^A = +\ii f_{--}{}^A$, $Q_-V_{-\dot{a}}{}^A = 0$, $Q_-\bar{\lambda}_{\dot{a}}{}^A = 0$ and $Q_-\fpp{}^A = -2(\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}})^A$.
+The antiholomorphic covariant derivatives $\nabla_{-\dot{a}} = \frac{\ii}{2}\{Q_-, \bar{Q}_{\dot{a}}\}$ are $Q_-$-exact on shell, and the doublets $(\lambda_+{}^A, -D^A + \ii f_{+-}{}^A)$ and $(\lambda_-{}^A, \ii f_{--}{}^A)$ are contractible. At ghost number zero every classical semi-chiral operator of pure $\mathcal{N}=1$ SYM is a gauge-invariant word in $\nabla_{+\dot{a}}$ acting on $\bar{\lambda}_{\dot{a}}{}^A$ and on $\fpp{}^A$, closed on the $\lambda_-$ equation of motion $(\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}})^A = 0$. Off-shell $s_0$-cohomology brings in the Faddeev--Popov ghost and the antifield-completed curvature.
+
+With $\lambda^{\ddagger a}{}_A$ the antifield of $\lambda_a{}^A$, the off-shell $s_0$-covariant letters are
+\begin{equation}\label{eq:bmhv-letters}
+\begin{gathered}
+\fhat{}^A := \fpp{}^A + 2\ii\kappa^{AB}\lambda^{\ddagger -}{}_B,\qquad
+s_0\fhat{}^A = +g C^A{}_{BC}\ghc^B\fhat{}^C,\qquad
+s_0\fhat{}_A = +g C^C{}_{AB}\ghc^B\fhat{}_C,\\[2pt]
+s_0 V_{+\dot{a}}{}^A = -(\nabla_{+\dot{a}}\ghc)^A - 2\bar{\lambda}_{\dot{a}}{}^A,
+\end{gathered}
+\end{equation}
+with $\fhat{}_A := \kappa_{AB}\fhat{}^B$: the antifield term cancels the bare variation $Q_-\fpp{}^A = -2(\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}})^A$ off shell, so $\fhat{}^A$ rotates covariantly without quotienting by equations of motion. The loop evaluation keeps $(\ghc^A, \fhat{}_A)$ and $\bar{\lambda}_{\dot{a}}{}^A$ separate, with raw field and antifield outputs; their relation, implied by the last equation of~\eqref{eq:bmhv-letters}, is proved in Section~\ref{subsec:bmhv-gaugino-equiv}.
+
+\subsection{Spinor projection, the uniform definition of \texorpdfstring{$[\hat{s}\mathcal{O}]$}{[sO]}, and singular-counterterm cancellation}\label{subsec:bmhv-singular}
+
+Chiral spinor components such as $\bar{\lambda}_{\dot{a}}{}^A$ and $\fpp{}^A$ must be defined in $d$ dimensions, where loop spinors live on $\C^4\otimes\widehat{\mathcal{S}}$. Projecting external spinors along a fixed unit vector $s_{0,\hat{\alpha}} \in \widehat{\mathcal{S}}$ makes every local operator unambiguous and fixes the $d$-dimensional bracket on each letter.
+
+\begin{lemma}[Taking ``$++$'' spinor components in BMHV]\label{lem:bmhv-pp}
+Fix the commuting unit vector $s_{0,\hat{\alpha}} \in \widehat{\mathcal{S}}$ with $s_{0,\hat{\alpha}}\hat{C}^{\hat{\alpha}\hat{\beta}}s_{0,\hat{\beta}} = 1$, and project spinor components with constant spinors $\zeta_{\mathcal{A}} = \zeta_{4,\alpha}\,s_{0,\hat{\alpha}}$ and $\zeta'_{\mathcal{A}} = \zeta'_{4,\alpha}\,s_{0,\hat{\alpha}}$ ($\bar{\zeta}^{\mathcal{A}} = \zeta_{\mathcal{B}}C_d^{\mathcal{B}\mathcal{A}}$). Then $\bar{\zeta}^{\mathcal{A}}(\hat{\gamma}^m)_{\mathcal{A}}{}^{\mathcal{B}}\zeta'_{\mathcal{B}} = 0$ and $\bar{\zeta}^{\mathcal{A}}(\hat{\gamma}^{[m}\hat{\gamma}^{n]})_{\mathcal{A}}{}^{\mathcal{B}}\zeta'_{\mathcal{B}} = 0$. Consequently:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+  \item the projection $\bar{\zeta}^{\mathcal{A}}(S^{MN})_{\mathcal{A}}{}^{\mathcal{B}}\zeta'_{\mathcal{B}} F^A_{MN}$ of the $d$-dimensional curvature contains no hat component; for the $++$ projection it is the strictly four-dimensional barred curvature $\bar{f}_{++}{}^A$ ($\mu, \nu \le 3$);
+  \item the projected gaugino components $\bar{\zeta}_{\dot{a}}{}^{\mathcal{A}}\lambda_{\mathcal{A}}{}^A$ and $\zeta_a{}^{\mathcal{A}}\lambda_{\mathcal{A}}{}^A$ obey $\{S_d, \bar{\lambda}_{\dot{a}}{}^A\}_d = s_0\bar{\lambda}_{\dot{a}}{}^A$ and $\{S_d, \lambda_a{}^A\}_d = s_0\lambda_a{}^A$ identically, and likewise $\{S_d, \ghc^A\}_d = s_0\ghc^A$, $\{S_d, V_{-\dot{a}}{}^A\}_d = s_0V_{-\dot{a}}{}^A$ and $\{S_d, D^A\}_d = s_0D^A$;
+  \item on $\fhat{}_A = \kappa_{AB}\bar{f}_{++}{}^B + 2\ii\lambda^{\ddagger -}{}_A$, the bracket $\{S_d, \fhat{}_A\}_d$ equals $s_0\fhat{}_A$ plus the $(d-4)$ hat part of the $\lambda_-$ equation of motion,
+  \begin{equation}\label{eq:bmhv-Ef}
+  \big\{S_d,\, \fhat{}_A\big\}_d = +g C^C{}_{AB}\ghc^B\fhat{}_C - 2\ii\,\Gamma^m\big(\hat{\nabla}_m\lambda_+\big)_A = s_0\fhat{}_A - 2\ii\,\Gamma^m\big(\hat{\nabla}_m\lambda_+\big)_A.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Applying the antisymmetry $\hat{C}^{\hat{\alpha}\hat{\gamma}}(\Gamma^m)_{\hat{\gamma}}{}^{\hat{\delta}} = -\hat{C}^{\hat{\delta}\hat{\gamma}}(\Gamma^m)_{\hat{\gamma}}{}^{\hat{\alpha}}$ twice with the symmetry of $\hat{C}$ shows that $\hat{C}\Gamma^m$ and $\hat{C}\Gamma^{[m}\Gamma^{n]}$ are antisymmetric arrays; contracting them with the commuting vector $s_{0,\hat{\alpha}}$ in both slots gives zero. Since $\hat{\gamma}^m = \gamma_5\otimes\Gamma^m$ and $\hat{\gamma}^{[m}\hat{\gamma}^{n]} = \mathbf{1}\otimes\Gamma^{[m}\Gamma^{n]}$, the mixed part $S^{\mu m} = -\frac{\ii}{2}\bar{\gamma}^\mu\gamma_5\otimes\Gamma^m$ and the hat part $S^{mn} = -\frac{\ii}{2}\mathbf{1}\otimes\Gamma^{[m}\Gamma^{n]}$ of $S^{MN}F_{MN}$ are killed, which gives~(a); the supersymmetry ghost $\xi_{\mathcal{A}} = \xi_\alpha\otimes s_{0,\hat{\alpha}}$ has the same product form, which gives~(b).
+
+In~(c) the barred kinetic part of the $\lambda_-$-derivative of the gaugino kinetic term cancels $-2(\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}})_A$ as in four dimensions, and its hat part, projected along $s_{0,\hat{\alpha}}$ with $C^{\alpha\beta}(\gamma_5)_\beta{}^\delta|_{\alpha=-} = -\delta_+{}^\delta$, is the remainder of~\eqref{eq:bmhv-Ef}.
+\end{proof}
+
+With the spinor projections fixed, every local operator built from four-dimensional fields, antifields and derivatives is defined directly in $d = 4 - 2\eps$ dimensions. Specializing~\eqref{eq:working-source}--\eqref{eq:working-source-qme} to dimensional regularization, where $\Delta^{(d)} \equiv 0$ on local functionals, and keeping all external fields and antifields ($\Phi^\ddagger \neq 0$) throughout, defines $\hat{s}\mathcal{O}$ uniformly at every loop order.
+
+\begin{definition}[All-loop composite renormalization and $\hat{s}\mathcal{O}$ in BMHV]\label{def:bmhv-composite}
+Let $S_{\mathrm{tot}} = S_d + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n(S_{n,\mathrm{sing}}^{\mathrm{CT}} + \delta S_n)$ be the renormalized BMHV BV action satisfying the bulk master equation $\lim_{\eps\to 0}\langle\Phi_1(x_1)\cdots\Phi_m(x_m)\,\frac{1}{2}\{S_{\mathrm{tot}}, S_{\mathrm{tot}}\}_d\rangle = 0$ across all elementary fields and nonzero external antifields. In pure $\mathcal{N}=1$ SYM at $n = 1$, $S_{1,\mathrm{sing}}^{\mathrm{CT}} = S_{\mathrm{ct}}^{\overline{\mathrm{MS}},\mathrm{full}}$~\eqref{eq:bmhv-sct-full} and $\hbar\,\delta S_1$ is~\eqref{eq:bmhv-full-finite-ct}.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+  \item Each local operator $\mathcal{O}$ is renormalized at all loop orders by local counterterms,
+  \[
+  [\mathcal{O}](x) := \mathcal{O}(x) + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n\Big(\mathcal{O}_{n,\mathrm{sing}}^{\mathrm{CT}}(x) + \mathcal{O}_n(x)\Big),
+  \]
+  where $\mathcal{O}_{n,\mathrm{sing}}^{\mathrm{CT}}$ is the four-dimensional $\overline{\mathrm{MS}}$ pole counterterm (a multiple of $\hat{\eps}$ at $n = 1$) that renders the separated-point correlators $\langle\Phi_1(x_1)\cdots\Phi_m(x_m)\,[\mathcal{O}](x)\rangle$ ($x_i \neq x$, $\Phi^\ddagger \neq 0$) finite as $\eps \to 0$, and $\mathcal{O}_n$ is any finite local operator with the quantum numbers of $\mathcal{O}$, as in~\eqref{eq:working-freedom}.
+  \item Expanding~\eqref{eq:working-source-qme} at order $J^1$ defines $[\hat{s}\mathcal{O}](x) = \sum_{\substack{n\ge 0\\\mathrm{loop\ orders}}}\hbar^n[s_n\mathcal{O}](x)$ uniformly at every loop order through the separated-point BV correlator identity ($x_i \neq x$, $\Phi^\ddagger \neq 0$)
+  \begin{equation}\label{eq:bmhv-allloop-shat}
+  \begin{aligned}
+  &\Big\langle\Phi_1(x_1)\cdots\Phi_m(x_m)\,[\hat{s}\mathcal{O}](x)\Big\rangle_{\mathrm{ren}}\\
+  &\quad = \lim_{\eps\to 0}\Big\langle\Phi_1(x_1)\cdots\Phi_m(x_m)\,\Big(\big\{S_{\mathrm{tot}},\, [\mathcal{O}](x)\big\}_d - \frac{1}{\hbar}\big(\tfrac{1}{2}\{S_{\mathrm{tot}},\, S_{\mathrm{tot}}\}_d\big)\,[\mathcal{O}](x)\Big)\Big\rangle.
+  \end{aligned}
+  \end{equation}
+\end{enumerate}
+\end{definition}
+
+Extracting the order-$\hbar^n$ part of~\eqref{eq:bmhv-allloop-shat} isolates two Dirac-delta BV cuts: the operator cut $\{S_d, \mathcal{O}(x)\}_d - s_0\mathcal{O}(x)$ at $x$, with the hat remainder~\eqref{eq:bmhv-Ef} on each letter $\fhat$, and the bulk defect cut $\Delta_0$~\eqref{eq:bmhv-cme-defect}, which joins a supersymmetry antifield vertex to a bulk interaction vertex. Each cut is the kernel $\delta^{(d)}(x-y)$, drawn as in Figure~\ref{fig:bv-cuts} as a crimson double-rail slashed edge \tikz[fpict]{\draw[fcut] (0,0) -- (0.7,0);}; across either cut the hat Clifford algebra generates the evanescent numerator that pairs with $1/\eps$ poles. The next theorem shows that all singular counterterms then cancel.
+
+\begin{theorem}[All-loop extraction of $s_n\mathcal{O}$, singular-part cancellation, and one-loop $s_1\mathcal{O}$ in BMHV]\label{thm:bmhv-s1}
+Let $\Delta_0 = \frac{1}{2}\{S_d, S_d\}_d$ be the full BMHV master-equation defect~\eqref{eq:bmhv-cme-defect} across all fields and antifields, and keep arbitrary separated four-dimensional external fields and external antifields ($\Phi^\ddagger \neq 0$) at $x_1, \dots, x_m \neq x$.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item \emph{All-loop recursion ($n \ge 1$).} Once $s_0\mathcal{O}, \dots, s_{n-1}\mathcal{O}$ are determined, $\hbar^n s_n\mathcal{O}$ is fixed by the order-$\hbar^n$ correlator identity
+  \begin{equation}\label{eq:bmhv-sn-allloop}
+  \begin{aligned}
+  &\hbar^n\Big\langle\Phi_1\cdots\Phi_m\,(s_n\mathcal{O})(x)\Big\rangle_{\mathrm{tree}}\\
+  &\quad = \lim_{\eps\to 0}\Big\langle\Phi_1\cdots\Phi_m\,\Big(\big\{S_{\mathrm{tot}},\, [\mathcal{O}](x)\big\}_d - \frac{1}{\hbar}\big(\tfrac{1}{2}\{S_{\mathrm{tot}}, S_{\mathrm{tot}}\}_d\big)\,[\mathcal{O}](x) - \sum_{\substack{k=0\\\mathrm{lower\ loops}}}^{n-1}\hbar^k\,[s_k\mathcal{O}](x)\Big)\Big\rangle\Big|_{\hbar^n}.
+  \end{aligned}
+  \end{equation}
+  \item \emph{Cancellation of the singular counterterms at $n = 1$.} Under uniform four-dimensional $\overline{\mathrm{MS}}$ subtraction, $S_{1,\mathrm{sing}}^{\mathrm{CT}} = \hat{\eps}\,\mathfrak{s}_1$, $\mathcal{O}_{1,\mathrm{sing}}^{\mathrm{CT}} = \hat{\eps}\,\mathfrak{o}_1$ and $(s_0\mathcal{O})_{1,\mathrm{sing}}^{\mathrm{CT}} = \hat{\eps}\,\mathfrak{p}_1$ with $\eps$-independent four-dimensional local operators $\mathfrak{s}_1, \mathfrak{o}_1, \mathfrak{p}_1$, the singular counterterm bracket vanishes across all four-dimensional external fields and antifields:
+  \begin{equation}\label{eq:bmhv-sing-cancel}
+  \Big\langle\Phi_1\cdots\Phi_m\,\Big(\big\{S_{1,\mathrm{sing}}^{\mathrm{CT}},\, \mathcal{O}\big\}_d + \big\{S_d,\, \mathcal{O}_{1,\mathrm{sing}}^{\mathrm{CT}}\big\}_d - \big(s_0\mathcal{O}\big)_{1,\mathrm{sing}}^{\mathrm{CT}}\Big)(x)\Big\rangle_{\mathrm{tree}} = 0,
+  \end{equation}
+  which on $s_0\mathcal{O} = 0$ reduces to $\{S_{1,\mathrm{sing}}^{\mathrm{CT}}, \mathcal{O}\} + s_0\mathcal{O}_{1,\mathrm{sing}}^{\mathrm{CT}} = 0$.
+  \item \emph{Explicit one-loop formula.} All uncut one-loop graphs of $s_0\mathcal{O}$ cancel against $[s_0\mathcal{O}](x)$ in~\eqref{eq:bmhv-sn-allloop}, and across all external fields and antifields
+  \begin{equation}\label{eq:bmhv-s1}
+  \begin{aligned}
+  \hbar\Big\langle\Phi_1\cdots\Phi_m\,(s_1\mathcal{O})(x)\Big\rangle_{\mathrm{tree}}
+  &= \lim_{\eps\to 0}\Big\langle\Phi_1\cdots\Phi_m\,\Big(\big\{S_d,\, \mathcal{O}(x)\big\}_d - s_0\mathcal{O}(x) - \frac{1}{\hbar}\,\Delta_0\,\mathcal{O}(x)\Big)\Big\rangle_{\mathrm{1\text{-}loop,local\ }x}\\
+  &\quad + \hbar\Big\langle\Phi_1\cdots\Phi_m\,\Big(\{\delta S_1, \mathcal{O}\} + s_0\mathcal{O}_1 - (s_0\mathcal{O})_1\Big)(x)\Big\rangle_{\mathrm{tree}},
+  \end{aligned}
+  \end{equation}
+  where $\langle\cdots\rangle_{\mathrm{1\text{-}loop,local\ }x}$ sums the bridgeless one-loop subgraphs around $x$. Setting $\Phi^\ddagger = \ghc = 0$ at the very end projects $\hat{s}$ onto the physical supercharge $Q_1$ on gauge-invariant operators.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\Delta^{(d)} \equiv 0$, substituting~\eqref{eq:working-source} into~\eqref{eq:working-source-qme} expands the sourced master-equation integrand to first order in $J$ into the bulk term $\frac{1}{2}\{S_{\mathrm{tot}}, S_{\mathrm{tot}}\}_d\,\ee^{-S_{\mathrm{tot}}/\hbar}$ and $\sum_{\substack{I\\\mathrm{local\ basis}}}\int\dd^dx\,(\{S_{\mathrm{tot}}, [\mathcal{O}_I]\}_d - \frac{1}{\hbar}(\frac{1}{2}\{S_{\mathrm{tot}}, S_{\mathrm{tot}}\}_d)[\mathcal{O}_I])(x)J^I(x)\,\ee^{-S_{\mathrm{tot}}/\hbar}$, the second piece coming from the source in the weight. Stripping $J^I(x)$, with the vacuum factors removed by the bulk master equation, gives~\eqref{eq:bmhv-allloop-shat} and its order-$\hbar^n$ part~\eqref{eq:bmhv-sn-allloop}. At $n = 1$ substitute the expansions of $S_{\mathrm{tot}}$, $[\mathcal{O}]$ and $[s_0\mathcal{O}]$ and split $\{S_d, \mathcal{O}\}_d = s_0\mathcal{O} + (\{S_d, \mathcal{O}\}_d - s_0\mathcal{O})$.
+
+The bare one-loop correlator of $s_0\mathcal{O}$ with its leg counterterms cancels against that of $-[s_0\mathcal{O}]$, the bracket $\hbar\{S_d, S_{1,\mathrm{sing}}^{\mathrm{CT}}\}_d$ vanishes on four-dimensional states (Section~\ref{subsec:bmhv-frontal-qme}), and bridges from a bulk $\Delta_0$ subgraph to $\mathcal{O}$ cancel against $\hbar\{S, \delta S_1\}$. Every vertex of $\{S_d, \mathcal{O}\}_d - s_0\mathcal{O} - \frac{1}{\hbar}\Delta_0\,\mathcal{O}$ carries a hat contraction $\hat{g}^m{}_m = -2\eps$ inside a subgraph diverging at most as $1/\eps$, so its limit is finite; this is the first line of~\eqref{eq:bmhv-s1}. What remains is the tree-level correlator of $\{S_{1,\mathrm{sing}}^{\mathrm{CT}}, \mathcal{O}\}_d + \{S_d, \mathcal{O}_{1,\mathrm{sing}}^{\mathrm{CT}}\}_d - (s_0\mathcal{O})_{1,\mathrm{sing}}^{\mathrm{CT}} + \{\delta S_1, \mathcal{O}\} + s_0\mathcal{O}_1 - (s_0\mathcal{O})_1$.
+
+On four-dimensional external states Lemma~\ref{lem:bmhv-pp} turns the $d$-dimensional brackets into four-dimensional ones, even when $\mathcal{O}_{1,\mathrm{sing}}^{\mathrm{CT}}$ contains $\lambda^{\ddagger -}$, and the singular part becomes $\hat{\eps}\,\langle\Phi_1\cdots\Phi_m(\{\mathfrak{s}_1, \mathcal{O}\} + s_0\mathfrak{o}_1 - \mathfrak{p}_1)(x)\rangle_{\mathrm{tree}}$. Finiteness as $\eps \to 0$ forces the $\eps$-independent operator $\{\mathfrak{s}_1, \mathcal{O}\} + s_0\mathfrak{o}_1 - \mathfrak{p}_1$ to vanish identically, which proves~\eqref{eq:bmhv-sing-cancel} with zero finite remainder and leaves~\eqref{eq:bmhv-s1}.
+\end{proof}
+
+The exact vanishing~\eqref{eq:bmhv-sing-cancel} rests on a uniform subtraction across bulk and composite counterterms. If the singular parts are defined with distinct $\mathcal{O}(\eps^0)$ constants, $S_{1,\mathrm{sing}}^{\mathrm{CT}} = (\frac{1}{\eps} + c_S)\tilde{\mathfrak{s}}_1$, $\mathcal{O}_{1,\mathrm{sing}}^{\mathrm{CT}} = (\frac{1}{\eps} + c_{\mathcal{O}})\tilde{\mathfrak{o}}_1$ and $(s_0\mathcal{O})_{1,\mathrm{sing}}^{\mathrm{CT}} = (\frac{1}{\eps} + c_{s_0\mathcal{O}})\tilde{\mathfrak{p}}_1$, the left side of~\eqref{eq:bmhv-sing-cancel} leaves the finite local operator $(c_S - c_{s_0\mathcal{O}})\{\tilde{\mathfrak{s}}_1, \mathcal{O}\} + (c_{\mathcal{O}} - c_{s_0\mathcal{O}})\,s_0\tilde{\mathfrak{o}}_1$, of the scheme-change type~\eqref{eq:working-action-ambiguity}, which leaves $(\BPS_r, d_r)$ invariant whenever $\tilde{\mathfrak{s}}_1$ is $s_0$-exact. At two loops the hat piece of $\{S_d, \hbar\mathcal{O}_{1,\mathrm{sing}}^{\mathrm{CT}}\}_d$ meets a $1/\eps$ loop pole inside a one-loop subgraph and is subtracted graph by graph (Appendix~\ref{app:dr-higherloop}).
+
+\subsection{Worked example 1: the glueball and its counterterm insertions}\label{subsec:bmhv-ct-diagrams}
+
+The proof of Theorem~\ref{thm:bmhv-s1}(2) obtains the cancellation~\eqref{eq:bmhv-sing-cancel} as an identity between local operators. We now display it vertex by vertex on the operator of the first worked example.
+
+\begin{example}[The glueball $\mathcal{O} = \kappa^{AB}\fhat{}_A\fhat{}_B$]\label{ex:glueball-ct}
+Since $s_0\mathcal{O} = 0$, the third counterterm $(s_0\mathcal{O})^{\mathrm{CT}}_{1,\mathrm{sing}}$ vanishes and~\eqref{eq:bmhv-sing-cancel} reduces to $\{S_{1,\mathrm{sing}}^{\mathrm{CT}}, \mathcal{O}\} + s_0\mathcal{O}^{\mathrm{CT}}_{1,\mathrm{sing}} = 0$. The curvature letter $\fhat{}^A = \partial_{+\dot{a}}V_+{}^{\dot{a}A} + \frac{g}{2}C^A{}_{BC}V_{+\dot{a}}{}^BV_+{}^{\dot{a}C} + 2\ii\kappa^{AB}\lambda^{\ddagger -}{}_B$ depends on the coupling through its nonlinear part alone, $g\partial_g\fhat{}^A = \frac{g}{2}C^A{}_{BC}V_{+\dot{a}}{}^BV_+{}^{\dot{a}C}$. Figure~\ref{fig:bmhv-ct-insertions} draws every counterterm vertex that meets $\mathcal{O}$ at one loop (\ghkey{dr-ct-poles}{pole evaluation}, \ghkey{dr-ct-glue}{counterterm graphs}).
+\end{example}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[scale=0.82,
+  glu/.style={line width=0.6pt, draw=black!85, decorate, decoration={coil, aspect=0.38, segment length=2.9pt, amplitude=1.15pt}},
+  fer/.style={line width=0.65pt, draw=black!85},
+  vtx/.style={circle, fill=black, inner sep=1.1pt},
+  ctv/.style={circle, draw=RoyalBlue!85!black, fill=RoyalBlue!10, inner sep=1.8pt, line width=0.65pt, path picture={\draw[RoyalBlue!85!black, line width=0.55pt] (path picture bounding box.south west) -- (path picture bounding box.north east) (path picture bounding box.north west) -- (path picture bounding box.south east);}},
+  lab/.style={font=\scriptsize},
+  val/.style={font=\scriptsize, text=MidnightBlue!85!black},
+  tag/.style={font=\scriptsize\bfseries}]
+  % (a) letter bubble from f^(2)
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.65, 1.3) {(a)};
+    \node[fins] (O) at (0,0) {};
+    \node[lab, anchor=north] at (0,-0.22) {$\mathcal{O}$};
+    \node[vtx] (v) at (1.45, 0.62) {};
+    \draw[glu] (O) to[bend left=38] (v);
+    \draw[glu] (O) to[bend right=38] (v);
+    \draw[glu] (v) -- (2.2, 0.95) node[right, lab] {$V_+$};
+    \draw[glu] (O) -- (2.2, -0.75) node[right, lab] {$V_+$};
+    \node[lab] at (0.5, 0.82) {$g\partial_g\fhat$};
+    \node[val] at (1.0, -1.45) {$-\tfrac{3}{2}$ per letter};
+  \end{scope}
+  % (b) two-site gluon triangle
+  \begin{scope}[shift={(3.75,0)}]
+    \node[tag] at (-0.65, 1.3) {(b)};
+    \node[fins] (O) at (0,0) {};
+    \node[lab, anchor=north] at (0,-0.22) {$\mathcal{O}$};
+    \node[vtx] (v1) at (1.35, 0.8) {};
+    \node[vtx] (v2) at (1.35, -0.8) {};
+    \draw[glu] (O) -- (v1);
+    \draw[glu] (O) -- (v2);
+    \draw[glu] (v1) -- (v2);
+    \draw[glu] (v1) -- (2.15, 1.15) node[right, lab] {$V_+$};
+    \draw[glu] (v2) -- (2.15, -1.15) node[right, lab] {$V_+$};
+    \node[val] at (1.0, -1.45) {sum $-1$};
+  \end{scope}
+  % (c) operator counterterm
+  \begin{scope}[shift={(7.55,0)}]
+    \node[tag] at (-0.65, 1.3) {(c)};
+    \node[ctv] (O) at (0,0) {};
+    \node[lab, anchor=north] at (0,-0.22) {$\hbar\,\mathcal{O}^{\mathrm{CT}}_{1,\mathrm{sing}}$};
+    \draw[glu] (O) -- (1.6, 0.8) node[right, lab] {$V_+$};
+    \draw[glu] (O) -- (1.6, -0.8) node[right, lab] {$V_+$};
+    \node[val] at (0.7, -1.45) {$+4\hat{\eps}\,\kappa\fhat\fhat$};
+  \end{scope}
+  % (d) bracket with the singular action counterterm
+  \begin{scope}[shift={(10.6,0)}]
+    \node[tag] at (-0.65, 1.3) {(d)};
+    \node[fins] (O) at (0,0) {};
+    \node[ctv] (c1) at (0.95, 0.62) {};
+    \draw[fcut] (O) -- (c1);
+    \draw[glu] (c1) -- (2.0, 1.0) node[right, lab] {$V_+$};
+    \draw[glu] (O) -- (2.0, -0.8) node[right, lab] {$V_+$};
+    \node[lab, anchor=south] at (0.95, 0.8) {$S^{\mathrm{CT}}_{1,\mathrm{sing}}$};
+    \node[val] at (1.0, -1.45) {$2\hat{\eps}\,s_0(\kappa\fhat\,g\partial_g\fhat)$};
+  \end{scope}
+  % (e) bracket with the finite restoring counterterm
+  \begin{scope}[shift={(14.0,0)}]
+    \node[tag] at (-0.65, 1.3) {(e)};
+    \node[fins] (O) at (0,0) {};
+    \node[ctv] (c1) at (0.95, 0.62) {};
+    \fxi{c1}{125}{0.5}
+    \fxi{c1}{70}{0.5}
+    \draw[fcut] (O) -- (c1);
+    \draw[fer, densely dashed] (c1) -- (2.0, 1.0) node[right, lab] {$\lambda^{\ddagger +}$};
+    \draw[glu] (O) -- (2.0, -0.8) node[right, lab] {$V_+$};
+    \node[val] at (1.0, -1.45) {$0$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Counterterm vertices on the glueball $\mathcal{O} = \kappa^{AB}\fhat{}_A\fhat{}_B$, evaluated in~\eqref{eq:bmhv-ct-glueball}--\eqref{eq:bmhv-ct-glueball-poles}. Line styles: wavy, gluon; dashed, antifield leg; black $\otimes$, the operator; blue $\otimes$, a counterterm vertex; crimson double rail, the antibracket (BV cut) between a counterterm and the operator; purple dashed legs, the supersymmetry ghost $\xi$. (a) The letter bubble, in which the nonlinear part $g\partial_g\fhat$ of one curvature letter closes on a cubic gluon vertex, with pole $-\frac{3}{2}\hat{\eps}$ per letter on two-gluon states; (b) the two-site graphs (the gluon triangle shown, together with the quartic seagull and the bubbles of one linear and one nonlinear gluon), with total pole $-\hat{\eps}$; (c) the operator counterterm, which removes the total pole $-4\hat{\eps}$; (d) the bracket with the singular action counterterm~\eqref{eq:bmhv-sct-full}; (e) the bracket with the quadratic-antifield part of the finite restoring counterterm, which vanishes on every pure-SYM BPS word, as does the bracket with $S_V$.}
+\label{fig:bmhv-ct-insertions}
+\end{figure}
+
+Each vertex of $S_{1,\mathrm{sing}}^{\mathrm{CT}}$~\eqref{eq:bmhv-sct-full} contributes a tree-level bracket with $\mathcal{O}$. The coupling term follows from differentiating $\{S, \mathcal{O}\} = 0$ in $g$, which gives $\{g\partial_g S, \mathcal{O}\} = -s_0(g\partial_g\mathcal{O})$. For the canonical terms, the graded Jacobi identity with $s_0\mathcal{O} = 0$ gives $\{\{S, \mathcal{F}\}, \mathcal{O}\} = s_0\{\mathcal{F}, \mathcal{O}\}$, and $\{\mathcal{N}_\Phi, -\}$ rescales $\Phi$ by $+1$ and $\Phi^\ddagger$ by $-1$, the normalization for which $\{S, -\frac{1}{2}\hat{\eps}\widehat{\mathcal{N}}_V + \frac{1}{2}\hat{\eps}\mathcal{N}_\lambda\}$ reproduces the kinetic poles of~\eqref{eq:bmhv-sct-msbar}.
+
+On $\fhat{}^A$ this rescaling acts as $\fhat{}^A \mapsto \partial_{+\dot{a}}V_+{}^{\dot{a}A} + 2g\partial_g\fhat{}^A$ for $\widehat{\mathcal{N}}_V$ and $\fhat{}^A \mapsto -2\ii\lambda^{\ddagger -A}$ for $\mathcal{N}_\lambda$, while $\mathcal{N}_{\ghc}$ and $\mathcal{F}_{D^\ddagger\lambda^\ddagger}$ find no matching field or antifield in $\mathcal{O}$. Vertex by vertex,
+\begin{equation}\label{eq:bmhv-ct-glueball}
+\begin{aligned}
+\big\{\!-\tfrac{3}{2}\hat{\eps}\,g\partial_g S,\; \mathcal{O}\big\} &= s_0\big(3\hat{\eps}\,\kappa_{AB}\fhat{}^A g\partial_g\fhat{}^B\big),\\
+\big\{\{S, -\tfrac{1}{2}\hat{\eps}\widehat{\mathcal{N}}_V\},\; \mathcal{O}\big\} &= s_0\big(\!-\hat{\eps}\,\kappa_{AB}\fhat{}^A\fhat{}^B - \hat{\eps}\,\kappa_{AB}\fhat{}^A g\partial_g\fhat{}^B + 2\ii\hat{\eps}\,\fhat{}^A\lambda^{\ddagger -}{}_A\big),\\
+\big\{\{S, +\tfrac{1}{2}\hat{\eps}\mathcal{N}_\lambda\},\; \mathcal{O}\big\} &= s_0\big(\!-2\ii\hat{\eps}\,\fhat{}^A\lambda^{\ddagger -}{}_A\big),\qquad
+\big\{\{S, -\hat{\eps}\mathcal{N}_{\ghc} - \tfrac{1}{2}\hat{\eps}\mathcal{F}_{D^\ddagger\lambda^\ddagger}\},\; \mathcal{O}\big\} = 0,
+\end{aligned}
+\end{equation}
+which sum to $\{S_{1,\mathrm{sing}}^{\mathrm{CT}}, \mathcal{O}\} = 2\hat{\eps}\,s_0(\kappa_{AB}\fhat{}^A g\partial_g\fhat{}^B)$, because $\kappa_{AB}\fhat{}^A\fhat{}^B$ is closed. The singular identity therefore fixes the operator counterterm up to closed operators,
+\begin{equation}\label{eq:bmhv-ct-glueball-op}
+\mathcal{O}^{\mathrm{CT}}_{1,\mathrm{sing}} = -2\hat{\eps}\,\kappa_{AB}\fhat{}^A g\partial_g\fhat{}^B + (\text{closed}),
+\end{equation}
+where the closed operators include the BRST-exact and equation-of-motion operators that the Feynman gauge mixes into the operator. The coefficient $-2$ is the content of~\eqref{eq:bmhv-sing-cancel} on this operator: the nonlinear part of the curvature letter must be renormalized differently from its linear part, by exactly the amount that the coupling counterterm $-\frac{3}{2}\hat{\eps}\,g\partial_g S$ and the field rescalings require.
+
+The closed part is fixed by the one-loop graphs of Figure~\ref{fig:bmhv-ct-insertions}(a), (b). On two-gluon states, where every equation-of-motion and BRST-exact operator vanishes, the letter bubble of each curvature letter is gauge invariant and gives $-\frac{3}{2}\hat{\eps}$ times the tree-level matrix element of $\mathcal{O}$. The two-site graphs (the bubbles with one linear and one nonlinear gluon, the quartic seagull and the gluon triangle) are separately gauge variant on these states; their gauge-variant parts cancel in the sum, which is $-\hat{\eps}$ times the tree-level matrix element of $\mathcal{O}$. On three-gluon states the graphs with one more cubic or quartic gluon vertex give $-3\hat{\eps}$ times the order-$g$ part of the tree-level matrix element. The operator counterterm removes these poles,\footnote{The poles were evaluated at general off-shell four-dimensional momenta, with all four components of every external gluon kept. They contain no $V_{-\dot{a}}$ and no $p_{-\dot{a}}$, so no equation-of-motion operator is needed on these states. The overall sign refers to the normalization $C_{ACE}\kappa^{CF}\kappa^{EG}C_{BFG} = +C_2(\fg)\kappa_{AB}$ with real structure constants, $C_2(\fg) > 0$, of Section~\ref{subsec:bmhv-pure-sym}.}
+\begin{equation}\label{eq:bmhv-ct-glueball-poles}
+\begin{gathered}
+\Big\langle V_+V_+\,\mathcal{O}\Big\rangle_{\mathrm{1\text{-}loop}}\Big|_{\mathrm{pole}} = \big(\!-\tfrac{3}{2} - \tfrac{3}{2} - 1\big)\hat{\eps}\,\Big\langle V_+V_+\,\mathcal{O}\Big\rangle_{\mathrm{tree}},\qquad
+\Big\langle V_+V_+V_+\,\mathcal{O}\Big\rangle_{\mathrm{1\text{-}loop}}\Big|_{\mathrm{pole}} = -3\hat{\eps}\,\Big\langle V_+V_+V_+\,\mathcal{O}\Big\rangle_{\mathrm{tree}},\\
+\mathcal{O}^{\mathrm{CT}}_{1,\mathrm{sing}} = -2\hat{\eps}\,\kappa_{AB}\fhat{}^A g\partial_g\fhat{}^B + 4\hat{\eps}\,\kappa_{AB}\fhat{}^A\fhat{}^B + \cdots
+= -\tfrac{3}{2}\hat{\eps}\,g\partial_g\mathcal{O} + \tfrac{1}{2}\hat{\eps}\,V\partial_V\mathcal{O} + \frac{b_0}{C_2(\fg)}\,\hat{\eps}\,\mathcal{O} + \cdots,
+\end{gathered}
+\end{equation}
+where the dots stand for operators that vanish on gluon states and $b_0 = 3C_2(\fg)$ is the one-loop coefficient of the $\mathcal{N}=1$ SYM beta function.
+
+The three-gluon pole is a test of the singular identity. On three gluons $\kappa_{AB}\fhat{}^A g\partial_g\fhat{}^B$ is one half of the order-$g$ part of $\mathcal{O}$, and $\kappa_{AB}\fhat{}^A\fhat{}^B$ contributes its full order-$g$ part, so~\eqref{eq:bmhv-ct-glueball-poles} predicts
+\[
+\Big\langle V_+V_+V_+\,\mathcal{O}\Big\rangle_{\mathrm{1\text{-}loop}}\Big|_{\mathrm{pole}} = -\big(-2\cdot\tfrac{1}{2} + 4\big)\hat{\eps}\,\Big\langle V_+V_+V_+\,\mathcal{O}\Big\rangle_{\mathrm{tree}} = -3\hat{\eps}\,\Big\langle V_+V_+V_+\,\mathcal{O}\Big\rangle_{\mathrm{tree}},
+\]
+the value of the graphs. The difference $+1$ of the three-gluon and two-gluon poles is minus one half of the coefficient $-2$ of~\eqref{eq:bmhv-ct-glueball-op}, which the graphs thus confirm independently. In the second form, the coupling counterterm $-\frac{3}{2}\hat{\eps}$ and the gluon rescaling $Z_V^{1/2}$ act on $\mathcal{O}$ as on the action, and the remaining closed counterterm $\frac{b_0}{C_2(\fg)}\hat{\eps}\,\kappa_{AB}\fhat{}^A\fhat{}^B$ is the one-loop running of the glueball.
+
+The finite restoring counterterm meets $\mathcal{O}$ through Figure~\ref{fig:bmhv-ct-insertions}(e) alone: $S_V$ has no antifield and $\big((\gamma_5\xi)_\alpha\lambda^{\ddagger\alpha}{}_A\big)^2$ no field, while $\mathcal{O}$ contains the fields $V_{+\dot{a}}$ and the antifield $\lambda^{\ddagger -}$, which pair with neither, so $\{\hbar\,\delta S_1, \mathcal{O}\} = 0$, in agreement with Section~\ref{subsec:bmhv-fullg-pure}. Table~\ref{tab:bmhv-ct-glueball} collects the cancellation~\eqref{eq:bmhv-sing-cancel} vertex by vertex.
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Counterterm vertex} & \textbf{Figure~\ref{fig:bmhv-ct-insertions}} & \textbf{Contribution to~\eqref{eq:bmhv-sing-cancel} on $\mathcal{O} = \kappa^{AB}\fhat{}_A\fhat{}_B$} \\
+\midrule
+$-\frac{3}{2}\hat{\eps}\,g\partial_g S$ & (d) & $s_0\big(3\hat{\eps}\,\kappa_{AB}\fhat{}^A g\partial_g\fhat{}^B\big)$ \\
+$\{S, -\frac{1}{2}\hat{\eps}\widehat{\mathcal{N}}_V\}$ & (d) & $s_0\big(\!-\hat{\eps}\,\kappa_{AB}\fhat{}^A g\partial_g\fhat{}^B + 2\ii\hat{\eps}\,\fhat{}^A\lambda^{\ddagger -}{}_A\big)$, plus the closed $-\hat{\eps}\,s_0(\kappa_{AB}\fhat{}^A\fhat{}^B) = 0$ \\
+$\{S, +\frac{1}{2}\hat{\eps}\mathcal{N}_\lambda\}$ & (d) & $s_0\big(\!-2\ii\hat{\eps}\,\fhat{}^A\lambda^{\ddagger -}{}_A\big)$ \\
+$\{S, -\hat{\eps}\mathcal{N}_{\ghc} - \frac{1}{2}\hat{\eps}\mathcal{F}_{D^\ddagger\lambda^\ddagger}\}$ & (d) & $0$ \\
+$\hbar\,\delta S_1$ ($S_V$ and the quadratic-antifield term) & (e) & $0$ \\
+$\mathcal{O}^{\mathrm{CT}}_{1,\mathrm{sing}}$ & (c) & $s_0\big(\!-2\hat{\eps}\,\kappa_{AB}\fhat{}^A g\partial_g\fhat{}^B\big)$ \\
+$(s_0\mathcal{O})^{\mathrm{CT}}_{1,\mathrm{sing}}$ & none & $0$, since $s_0\mathcal{O} = 0$ \\
+\midrule
+\textbf{Sum} & & $s_0\big((3 - 1 - 2)\,\hat{\eps}\,\kappa_{AB}\fhat{}^A g\partial_g\fhat{}^B + (2\ii - 2\ii)\,\hat{\eps}\,\fhat{}^A\lambda^{\ddagger -}{}_A\big) = 0$ \\
+\bottomrule
+\end{tabularx}
+\caption{The singular-counterterm cancellation~\eqref{eq:bmhv-sing-cancel} on the glueball, vertex by vertex, from~\eqref{eq:bmhv-ct-glueball}--\eqref{eq:bmhv-ct-glueball-poles}. The multiple $+4\hat{\eps}\,\kappa_{AB}\fhat{}^A\fhat{}^B$ of $\mathcal{O}^{\mathrm{CT}}_{1,\mathrm{sing}}$ in~\eqref{eq:bmhv-ct-glueball-poles} is closed and drops out; the nonlinear part of the curvature letter balances the coupling counterterm against the gluon and gaugino rescalings.}
+\label{tab:bmhv-ct-glueball}
+\end{table}
+The general counterterm combination $(s_0\mathcal{O})_1^{\mathrm{CT}}$ enters the same way on operators that are not closed, where it subtracts the pole of the variation $s_0\mathcal{O}$ itself; on the glueball it is absent, and the counterterm trio reduces to the two brackets of the table.

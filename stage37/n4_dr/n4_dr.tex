@@ -1,0 +1,165 @@
+% Paper I: the one-loop superconformal BV structure of N=4 SYM in dimensional reduction.
+% Drop-in section (article macros of papers/I_dr/main.tex: \fxi, \ghlink, tikz styles fpict, fvtx, fins, fglu, ffer, fbos).
+% Every number is computed in stage37/n4_dr (README.md there); units a := g^2 N/(16 pi^2) = -2u.
+% BIBITEM: \bibitem{Siegel1979} W.~Siegel, \emph{Supersymmetric dimensional regularization via dimensional reduction}, Phys.\ Lett.\ B \textbf{84} (1979), 193--196.
+% BIBITEM: \bibitem{MZ2003} J.~A.~Minahan and K.~Zarembo, \emph{The Bethe-ansatz for $\mathcal{N}=4$ super Yang--Mills}, JHEP \textbf{03} (2003), 013, arXiv:hep-th/0212208.
+% BIBITEM: \bibitem{Beisert2004} N.~Beisert, \emph{The complete one-loop dilatation operator of $\mathcal{N}=4$ super Yang--Mills theory}, Nucl.\ Phys.\ B \textbf{676} (2004), 3--42, arXiv:hep-th/0307015.
+% BIBITEM: \bibitem{DuganGrinstein} M.~J.~Dugan and B.~Grinstein, \emph{On the vanishing of evanescent operators}, Phys.\ Lett.\ B \textbf{256} (1991), 239--244.
+\section{The one-loop superconformal structure of \texorpdfstring{$\mathcal{N}=4$}{N=4} super Yang--Mills theory in dimensional reduction}\label{sec:n4-dr}
+
+The $\mathcal{N}=4$ theory carries the whole superconformal algebra $\mathfrak{psl}(4|4)$, and its one-loop BV structure with one constant ghost for each of the $62$ generators has been computed in the heat-kernel formalism (\cite{PaperIII}, \ghlink{n4/README.md}{the $\mathcal{N}=4$ programme}). This section computes the same structure in dimensional reduction~\cite{Siegel1979,Stockinger2005}, from diagrams and independently of the heat-kernel numbers. We find the same scheme-independent data: the spectra of the one-loop dilatation $D_1$ on the $\mathbf{20}'$, on the Konishi operator, on scalar twist two and on scalar words; the Konishi class of the one-loop supercharge $Q_1$, equal to $\gamma_{\mathcal{K}}/2$ times the gaugino bilinear $B_V$, and the vanishing class on the $\mathbf{20}'$; and the relations $\{Q,S\} = D + M + R$, $\{Q,\bar{Q}\} = P$ with $P_1 = 0$, $[D_1, Q_0] = [D_1, S_0] = 0$ and $K_1 = -(b, x_{\mathcal{O}})D_1$ (Table~\ref{tab:n4dr-results}). The Konishi operator is the worked example; every other diagram is tabulated and linked to its script.
+
+\subsection{Dimensional reduction with all superconformal ghosts}\label{subsec:n4dr-scheme}
+
+\emph{Fields and action.} The theory is ten-dimensional super Yang--Mills theory reduced to $d = 4 - 2\eps$ dimensions. The bosons $A^A_M$ have $M$ in a formal ten-dimensional space: the $d$-dimensional gauge field $V^A_\mu$, $4-d$ $\eps$-scalars and the six scalars $\phi^A_m$; the gaugino $\lambda^A_\alpha$ is one chiral ten-dimensional spinor with $16$ components. With symmetric $16\times16$ blocks obeying $\sigma^M\bar{\sigma}^N + \sigma^N\bar{\sigma}^M = 2\delta^{MN}$ and weight $\ee^{-S/\hbar}$,
+\begin{equation}\label{eq:n4dr-action}
+S_d = \int\dd^dx\,\Big(\tfrac{1}{4}F^A_{MN}F^A_{MN} + \tfrac{1}{2}\lambda^{A}\bar{\sigma}^M(\nabla_M\lambda)^A\Big) + S_{\mathrm{gf}},\qquad (\nabla_M\lambda)^A = \partial_M\lambda^A + gC^A{}_{BC}A^B_M\lambda^C,
+\end{equation}
+with $\partial_M = 0$ off the $d$ spacetime directions and $S_{\mathrm{gf}}$ the Feynman-gauge fixing with its ghosts. Every one-loop pole comes from loop momenta in $d$ dimensions; the ten-dimensional index sums keep their formal value $10$, and the only $d$-dependence of a residue is the $d$-dimensional sandwich
+\begin{equation}\label{eq:n4dr-sandwich}
+\sum_{\substack{\rho\\ d\ \mathrm{dims}}}\bar{\sigma}^\rho\,\sigma^M\,\bar{\sigma}_\rho = (2-d)\,\bar{\sigma}^M\ \ (M\ \text{along}\ d\ \text{dims}),\qquad -d\,\bar{\sigma}^M\ \ (\text{otherwise}).
+\end{equation}
+
+\emph{Constant ghosts.} A commuting spinor $\xi$ (sixteen components: the $Q$ on $S_+\otimes W$ and the $\bar{Q}$ on $S_-\otimes W^*$) and $\eta$ (the $S$ and $\bar{S}$) enter through the conformal Killing spinor $\epsilon(x) = \xi + x^\mu\sigma_\mu\eta$, the even generators through their conformal Killing vectors. The classical variations are
+\begin{equation}\label{eq:n4dr-susy}
+\delta A^A_M = \epsilon^{\mathsf{T}}\bar{\sigma}_M\lambda^A,\qquad \delta\lambda^A = -\tfrac{1}{2}F^A_{MN}\Sigma_+^{MN}\epsilon + 2\phi^A_m\sigma^m\eta,\qquad \Sigma_\pm^{MN} = \tfrac{1}{2}\big(\sigma^M\bar{\sigma}^N - \sigma^N\bar{\sigma}^M\big)\ \text{and its mirror},
+\end{equation}
+the coefficient $2$ being fixed by superconformal invariance at $d = 4$ (\ghlink{stage37/n4_dr/s1_qs.py}{check}). In $d$ dimensions the master equation fails at ghost arity one by three local vertices:
+\begin{equation}\label{eq:n4dr-breaking}
+\begin{aligned}
+\mathcal{F}(\xi) &= \tfrac{1}{2}g\,C_{ABC}\int\dd^dx\,\big(\lambda^A\bar{\sigma}^M\lambda^C\big)\big(\xi^{\mathsf{T}}\bar{\sigma}_M\lambda^B\big) &&\text{along } \xi,\\
+2(4-d)\,S_d\big|_{\mathrm{inv}} &&&\text{along } \Delta,\\
+(4-d)\,\mathcal{N}(\eta) + \textstyle\sum_\mu\int x^\mu\mathcal{F}_x(\sigma_\mu\eta),\quad \mathcal{N}(\eta) &= -\tfrac{1}{2}\int\dd^dx\,F^A_{MN}\,\lambda^{A}\Sigma_-^{MN}\eta &&\text{along } \eta,
+\end{aligned}
+\end{equation}
+and by $-2(4-d)\int(b,x)\,\mathscr{L}$ along $K_b$. The vertex $\mathcal{F}(\xi)$ vanishes in ten dimensions by the Fierz identity $\bar{\sigma}^M_{(\alpha\beta}\bar{\sigma}_{M\,\gamma)\delta} = 0$; the others are proportional to $4-d$, because the coupling has mass dimension $\frac{4-d}{2}$ and $\sum_\rho\bar{\sigma}^\rho\Sigma_+^{MN}\sigma_\rho = (c_{MN} + d - 4)\Sigma_-^{MN}$ with $c_{MN} = 0, 2, 4$ cancelled by the $\phi\,\sigma\eta$ term. Translations, rotations and the $R$-symmetry are unbroken.
+
+\emph{One-loop components.} The quantum differential is defined as in Definition~\ref{def:bmhv-composite}, by the separated-point identity~\eqref{eq:bmhv-allloop-shat} with $S_{\mathrm{tot}}$ the action~\eqref{eq:n4dr-action} with all constant ghosts. Continue each operator by its four-dimensional expression (letters built from $V_\mu$, the six $\phi_m$ and $\lambda$) and subtract minimally. The $d$-dimensional Ward identity of~\eqref{eq:n4dr-breaking} is exact, so its pole part fixes the mismatch of the counterterms of $\mathcal{O}$ and of its variation, and the finite remainder is local:
+\begin{equation}\label{eq:n4dr-components}
+D_1\mathcal{O} = -2\,R[\mathcal{O}],\qquad Q_1(\xi)\,\mathcal{O} = \partial_d\,R\big[\mathcal{F}(\xi)\cdot\mathcal{O}\big]\Big|_{d=4},\qquad S_1(\eta)\,\mathcal{O} = -R\big[\mathcal{N}(\eta)\cdot\mathcal{O}\big]\Big|_{d=4},
+\end{equation}
+where $R[X]$ is the coefficient of $(4-d)^{-1}$ of the bridgeless one-loop graphs with one vertex $X$, taken in the four-dimensional limit, each letter's self-energy counting $\frac{1}{2}$ in $D_1$. The middle formula is the rule for a vertex that vanishes in four and ten dimensions: its graphs have a residue whose four-dimensional value vanishes, so minimal subtraction leaves $-\frac{1}{4-d}\big(R(d) - R(4)\big) \to \partial_dR(4)$, and $\partial_d$ only acts on~\eqref{eq:n4dr-sandwich}. On the elementary gaugino--boson function the Fierz graphs cancel at $d = 4$ and in their $d$-derivative, so no restoring counterterm is needed along $\xi$ (\ghlink{stage37/n4_dr/ob_xi.py}{check}).
+
+\subsection{Worked example: the Konishi operator}\label{subsec:n4dr-konishi}
+
+Write $\mathcal{K} = \phi^A_m\phi^A_m$, $\mathcal{O}_Y = Y_{mn}\phi^A_m\phi^A_n$ ($Y$ symmetric traceless) and $a := \frac{g^2N}{16\pi^2} = -2u$.
+
+\emph{The dilatation.} Three graph classes contribute (Figure~\ref{fig:n4dr-konishi}(a)--(c)); their poles, in units of $a/\eps$ times the tree, are in~\eqref{eq:n4dr-d1-values}. The gluon exchange is the identity times the gauge parameter $\xi_{\mathrm{gf}}$, the quartic bubble acts on the pair as $-1 + 2P - K$ (permutation $P$, trace $K$), and the self-energy of a scalar is $-(1+\xi_{\mathrm{gf}})$, the sum of the gauge loop $(3-\xi_{\mathrm{gf}})$ and the gaugino loop $-4$:
+\begin{equation}\label{eq:n4dr-d1-values}
+\begin{array}{lcccc}
+ & \text{(a) gluon exchange} & \text{(b) quartic bubble} & \text{(c) self-energies, }\tfrac{1}{2}\text{ per leg} & \text{total}\\
+\mathcal{K} & \xi_{\mathrm{gf}} & -5 & -1-\xi_{\mathrm{gf}} & -6\\
+\mathcal{O}_Y & \xi_{\mathrm{gf}} & +1 & -1-\xi_{\mathrm{gf}} & 0
+\end{array}
+\end{equation}
+so that $D_1 = -4\times\text{total}$ gives
+\begin{equation}\label{eq:n4dr-d1}
+D_1\mathcal{K} = 24a\,\mathcal{K} = 2\gamma_{\mathcal{K}}\,\mathcal{K},\qquad D_1\mathcal{O}_Y = 0,
+\end{equation}
+with $\gamma_{\mathcal{K}} = \frac{3g^2N}{4\pi^2}$, independently of $\xi_{\mathrm{gf}}$ (checked at $\xi_{\mathrm{gf}} = 0, 1, 3$).
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[scale=0.92,
+  sca/.style={line width=0.65pt, densely dashed, draw=black!85},
+  fer/.style={line width=0.65pt, draw=black!85},
+  glu/.style={line width=0.6pt, draw=black!85, decorate, decoration={coil, aspect=0.38, segment length=2.9pt, amplitude=1.15pt}},
+  vtx/.style={circle, fill=black, inner sep=1.1pt},
+  fz/.style={rectangle, draw=BrickRed!85!black, fill=BrickRed!12, inner sep=2.1pt, line width=0.65pt},
+  lab/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.5,1.15) {(a)};
+    \node[fins] (O) at (0,0) {};
+    \node[vtx] (u) at (1.35,0.8) {}; \node[vtx] (d) at (1.35,-0.8) {};
+    \draw[sca] (O) -- (u); \draw[sca] (O) -- (d); \draw[glu] (u) -- (d);
+    \draw[sca] (u) -- (2.0,1.15); \draw[sca] (d) -- (2.0,-1.15);
+    \node[lab] at (0.95,-1.5) {$\xi_{\mathrm{gf}}$};
+  \end{scope}
+  \begin{scope}[shift={(3.3,0)}]
+    \node[tag] at (-0.5,1.15) {(b)};
+    \node[fins] (O) at (0,0) {};
+    \node[vtx] (q) at (1.4,0) {};
+    \draw[sca] (O) to[bend left=40] (q); \draw[sca] (O) to[bend right=40] (q);
+    \draw[sca] (q) -- (2.05,0.7); \draw[sca] (q) -- (2.05,-0.7);
+    \node[lab] at (0.9,-1.5) {$-1 + 2P - K$};
+  \end{scope}
+  \begin{scope}[shift={(6.6,0)}]
+    \node[tag] at (-0.5,1.15) {(c)};
+    \node[fins] (O) at (0,0) {};
+    \node[vtx] (s1) at (0.75,0.45) {}; \node[vtx] (s2) at (1.55,0.93) {};
+    \draw[sca] (O) -- (s1); \draw[sca] (s2) -- (2.1,1.25); \draw[sca] (O) -- (2.1,-1.25);
+    \draw[glu] (s1) to[bend left=55] (s2); \draw[sca] (s1) to[bend right=35] (s2);
+    \node[vtx] (t1) at (0.75,-0.45) {}; \node[vtx] (t2) at (1.55,-0.93) {};
+    \draw[fer] (t1) to[bend left=50] (t2); \draw[fer] (t1) to[bend right=50] (t2);
+    \node[lab] at (1.0,-1.5) {$\tfrac{3-\xi_{\mathrm{gf}}}{2} - 2$ per leg};
+  \end{scope}
+  \begin{scope}[shift={(10.6,0)}]
+    \node[tag] at (-0.45,1.15) {(d)};
+    \node[fins] (O) at (0,0) {};
+    \fxi{O}{150}{0.42}
+    \node[vtx] (y) at (1.45,0.8) {};
+    \node[fz] (f) at (1.45,-0.8) {};
+    \fxi{f}{-30}{0.42}
+    \draw[sca] (O) -- node[above left=-2pt, lab] {$\phi_m$} (y);
+    \draw[fer] (O) -- node[below left=-2pt, lab] {$\lambda$} (f);
+    \draw[fer] (y) -- (f);
+    \draw[fer] (y) -- (2.15,1.15) node[right, lab] {$\lambda$};
+    \draw[fer] (f) -- (2.25,-0.55) node[right, lab] {$\lambda$};
+    \node[lab] at (0.95,-1.55) {$\partial_d$: $+6\,B_V$};
+  \end{scope}
+\end{tikzpicture}
+\caption{One-loop graphs of the Konishi worked example in dimensional reduction. Dashed, scalar; solid, gaugino; wavy, gluon; $\otimes$, the operator; red box, the Fierz vertex $\mathcal{F}(\xi)$; purple dashed legs, the supersymmetry ghosts. (a)--(c) $D_1$ on $\mathcal{K}$ and $\mathcal{O}_Y$, poles of~\eqref{eq:n4dr-d1-values}; (c) shows the gauge and gaugino loops of the scalar self-energy, counted $\frac{1}{2}$ per leg. (d) $Q_1(\xi)$ on $Q_0(\xi')\mathcal{K}$: the Fierz triangle, the only graph with a two-gaugino output, with the ghost $\xi'$ on the operator and $\xi$ on $\mathcal{F}(\xi)$; its three placements of the external gaugino on $\mathcal{F}$ are~\eqref{eq:n4dr-fierz-cases}.}
+\label{fig:n4dr-konishi}
+\end{figure}
+
+\emph{The supercharge.} Take $\xi = u_+\otimes w$, $\xi' = u_-\otimes w$ with $(u_+, u_-)$ a basis of $S_+$ and $w$ a weight vector of $W$, so that $\xi^{\mathsf{T}}\bar{\sigma}^M\xi' = 0$ for all $M$. The descendant $Q_0(\xi')\mathcal{K} = 2\phi^A_m\,(\xi'^{\mathsf{T}}\bar{\sigma}_m\lambda^A)$ has a two-gaugino one-loop output only through the triangle of Figure~\ref{fig:n4dr-konishi}(d): the scalar letter reaches a Yukawa vertex, the gaugino letter reaches $\mathcal{F}(\xi)$, and one gaugino leaves each vertex. The three placements of the external leg on $\mathcal{F}$ give, with the loop momentum contracted by $\sum_\rho\sigma^\rho\otimes\sigma_\rho$ and in units of $\frac{1}{2}aT_{mn}$ ($T_{mn} = \delta_{mn}$ for $\mathcal{K}$),
+\begin{equation}\label{eq:n4dr-fierz-cases}
+\begin{aligned}
+\text{(i)}\ & \big[\xi'^{\mathsf{T}}\bar{\sigma}_n\,\sigma^\rho\bar{\sigma}^M\sigma_\rho\,\bar{\sigma}_m\lambda\big]\big[\xi^{\mathsf{T}}\bar{\sigma}_M\lambda\big],\qquad
+\text{(ii)}\ \big[\xi'^{\mathsf{T}}\bar{\sigma}_n\sigma^\rho\bar{\sigma}^M\lambda\big]\big[\xi^{\mathsf{T}}\bar{\sigma}_M\sigma_\rho\bar{\sigma}_m\lambda\big],\\
+\text{(iii)}\ & \big[\xi'^{\mathsf{T}}\bar{\sigma}_n\sigma^\rho\bar{\sigma}_M\xi\big]\big[\lambda^{\mathsf{T}}\bar{\sigma}^M\sigma_\rho\bar{\sigma}_m\lambda\big].
+\end{aligned}
+\end{equation}
+At $d = 4$ the sum of (i)--(iii) vanishes: (i) and (ii) cancel by the ten-dimensional Fierz identity and (iii) is zero. The $d$-derivative of~\eqref{eq:n4dr-sandwich} is $-\bar{\sigma}^M$ for every $M$, and that of the cross-chain contraction $\sum_{\rho, M}(\sigma^\rho\bar{\sigma}^M)\otimes(\bar{\sigma}_M\sigma_\rho) = d\,\mathbf{1}\otimes\mathbf{1} + (\text{antisymmetric part})$ is $\mathbf{1}\otimes\mathbf{1}$. With~\eqref{eq:n4dr-components},
+\begin{equation}\label{eq:n4dr-q1}
+Q_1(\xi)\,Q_0(\xi')\mathcal{K} = a\Big[6\sum_\mu(\xi^{\mathsf{T}}\bar{\sigma}_\mu\lambda^A)(\xi'^{\mathsf{T}}\bar{\sigma}_\mu\lambda^A) + 3\sum_m(\xi^{\mathsf{T}}\bar{\sigma}_m\lambda^A)(\xi'^{\mathsf{T}}\bar{\sigma}_m\lambda^A)\Big] = 6a\,B_V = \frac{\gamma_{\mathcal{K}}}{2}\,B_V,
+\end{equation}
+where the scalar sum vanishes for this pair, as the two-gaugino part of $Q_0(\xi)Q_0(\xi')\mathcal{K}$ does, and $B_V = Q_0(\xi)V^A_\mu\,Q_0(\xi')V^A_\mu$. The bilinear $B_V$ is not in the image of $Q_0(\xi)$ on the gauge-invariant operators $\phi^A_m\lambda^A_\beta$; the residual of~\eqref{eq:n4dr-q1} after $B_V$ and that image is zero to machine precision. On $\mathcal{O}_Y$ the $B_V$ term carries $\operatorname{tr}Y = 0$ and the rest lies in the image: the class vanishes. In units of $u$ the coefficient is $-12$, the heat-kernel value, and it equals $D_1(\mathcal{K})/4 = \gamma_{\mathcal{K}}/2$, the lifting relation of the Konishi multiplet. Both $d$-derivatives were evaluated twice, by the sandwich identities above and by a realization of the formal Clifford algebra in which each $d$-dimensional or $\eps$-scalar direction carries the ten-dimensional chirality; the four-dimensional residues of (i)--(iii) were checked against an automatic Wick contraction with explicit $\mathfrak{su}(2)$ colour (\ghlink{stage37/n4_dr/q1_fierz.py}{\texttt{q1\_fierz.py}}).
+
+The coefficient of $B_V$ depends on how the operator is continued to $d$ dimensions.\footnote{Including the $\eps$-scalars in $\mathcal{K}$, $\mathcal{K}_E = \sum_{M\in E}A^A_MA^A_M$ with $E$ the six scalars and the $\eps$-scalars, gives $5a\,B_V$. The two continuations differ by evanescent operators; the descendant of $\mathcal{K}_E$ contains $2\sum_\eps(\xi^{\mathsf{T}}\bar{\sigma}_\eps\lambda)(\xi'^{\mathsf{T}}\bar{\sigma}_\eps\lambda)$, whose minimally subtracted one-loop matrix element is the finite physical operator $a\,B_V$, and this accounts for the difference exactly (\ghlink{stage37/n4_dr/lift_check.py}{\texttt{lift\_check.py}}). Renormalizing evanescent operators to zero~\cite{DuganGrinstein} restores $6a$.} With the four-dimensional continuation, or with evanescent operators renormalized to zero, it is $\gamma_{\mathcal{K}}/2$. A finite operator counterterm that maps $Q_0(\xi)Q_0(\xi')\mathcal{K}$ into $B_V$ moves it; the scheme-independent statement is the lifting identity of the next subsection, which ties the classical and one-loop supercharges to $\gamma_{\mathcal{K}}$.
+
+\subsection{All components and relations}\label{subsec:n4dr-results}
+
+\emph{Weight $\frac{5}{2}$ and the relation $[D_1, Q_0] = 0$.} On the $96$ operators $\phi^A_m\lambda^A_\beta$ the gluon exchange, the two Yukawa triangles and the self-energies give a $D_1$ matrix with spectrum $24a$ ($16$ times) and $0$ ($80$ times); $Q_0(\xi)\mathcal{K}$ and $Q_0(\xi)\mathcal{O}_Y$ are eigenvectors with eigenvalues $24a$ and $0$ for $Q$- and $\bar{Q}$-type $\xi$, and $S_0(\eta)$ maps the two eigenspaces into $\mathbb{C}\mathcal{K}$ and the $\mathbf{20}'$.
+
+\emph{The relation $\{Q, S\} = D + M + R$.} On $\mathcal{K}$ and $\mathcal{O}_Y$ at the origin, $Q_1\mathcal{O} = 0$ (no Fierz triangle reaches weight $\frac{5}{2}$), $S_0\mathcal{O} = S_1\mathcal{O} = 0$, and $M_1 = R_1 = 0$. The relation reduces to $S_1(\eta)Q_0(\xi)\mathcal{O} = \frac{1}{2}(\xi,\eta)D_1\mathcal{O}$, the lifting identity. The graphs of $\mathcal{N}(\eta)$ through the pair $(\phi_m, \lambda)$ (triangles with $\lambda[\phi,\phi]\eta$ and a Yukawa or gauge vertex, the quartic triangle and three boxes with the derivative part $\lambda\,\partial\phi\,\eta$) give $S_1(\eta)Q_0(\xi)\mathcal{K} = \frac{1}{2}(\xi,\eta)\cdot 24a\,\mathcal{K}$ and $S_1(\eta)Q_0(\xi)\mathcal{O}_Y = 0$, with the complete $D_1$, self-energies included (\ghlink{stage37/n4_dr/s1_qs.py}{\texttt{s1\_qs.py}}). The relation thus holds at the level of the graphs through the pair. The residue of $\mathcal{N}(\eta)$ on the elementary gaugino--boson function, the superconformal partner of the elementary anomalous dimensions, is not zero in Feynman gauge. The part of its restoring counterterm that reaches scalar bilinears acts on the gaugino letter as a multiple of $S_0(\eta)$, so it would shift both ratios $S_1Q_0\mathcal{O}/S_0Q_0\mathcal{O}$ on $\mathcal{K}$ and $\mathcal{O}_Y$ by the same constant; the two values found, $24a$ and $0$, leave no room for it on these operators. Its construction from the arity-two equation along $(\xi,\eta)$ is not done here.
+
+\emph{The relation $\{Q, \bar{Q}\} = P$, $P_1 = 0$.} Translations are unbroken, so $P_1 = 0$ identically. On $\mathcal{K}$ and $\mathcal{O}_Y$ the relation reads $Q_1(\xi)Q_0(\xi')\mathcal{O} + Q_1(\xi')Q_0(\xi)\mathcal{O} = 0$ for every pair; the Fierz triangle is antisymmetric under $\xi\leftrightarrow\xi'$, and the sum vanishes exactly for $(Q,\bar{Q})$, $(Q,Q)$ and $(\bar{Q},\bar{Q})$ pairs.
+
+\emph{Special conformal transformations.} The breaking along $K_b$ is $-2(4-d)\int(b,x)\mathscr{L}$. For an operator at $x_{\mathcal{O}}$, $(b,x) = (b,x_{\mathcal{O}}) + (b,y)$: the first part reproduces the dilatation graphs with the factor $-(b,x_{\mathcal{O}})$ ($\sigma_K = -2(b,x)$, $\sigma_\Delta = 2$), and the $y$-moment is $b\cdot\partial_q$ of residues that do not depend on the momenta for a scalar bilinear. Hence $K_1(\mathcal{O}_{x_{\mathcal{O}}}) = -(b,x_{\mathcal{O}})D_1\mathcal{O}$, and by linearity in the test function $K_1(\partial_{b'}\mathcal{O})(0) = -(b,b')D_1\mathcal{O}$: $-24a(b,b')$ on $\mathcal{K}$, $0$ on $\mathcal{O}_Y$.
+
+\begin{table}[!htbp]
+\centering
+\caption{One-loop superconformal data of $\mathcal{N}=4$ super Yang--Mills theory in dimensional reduction (Feynman gauge unless stated), against the heat-kernel values (\ghlink{n4/README.md}{\texttt{n4}}); $a = g^2N/16\pi^2 = -2u$. Each value comes from two independent evaluations or from computed values by an exact identity; scripts and outputs in \ghlink{stage37/n4_dr/README.md}{\texttt{stage37/n4\_dr}}.}
+\label{tab:n4dr-results}
+\footnotesize
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.5cm}@{}}
+\toprule
+Quantity & Dimensional reduction & Heat kernel\\
+\midrule
+$D_1$ on $\mathcal{O}_Y$, $\mathcal{K}$ & $0$, $24a = 2\gamma_{\mathcal{K}}$; independent of $\xi_{\mathrm{gf}} \in \{0,1,3\}$ (\ghlink{stage37/n4_dr/d1_scalar.py}{script}) & $0$, $-48u$\\
+$D_1$ on scalar twist two, $S \le 4$ & $16a\,h(j)$, $j$ even $\le S$, with the Wilson-line graphs of $\nabla_+$; two-site spectrum $16a\,h(j)$, $j\le 6$ (\ghlink{stage37/n4_dr/twist2_cov.py}{script}) & $-32u\,h(S)$\\
+Two-site density on scalar words & $4a\,(1 - P + \frac{1}{2}K)$~\cite{MZ2003,Beisert2004}; on $\mathfrak{su}(2)$ words $4a(1-P)$, Heisenberg spectra to length $8$ (\ghlink{stage37/n4_dr/su2_density.py}{script}) & $-8u(1-P+\frac{1}{2}K)$\\
+Konishi class of $Q_1$ & $6a\,B_V = \frac{\gamma_{\mathcal{K}}}{2}B_V$, i.e.\ $\beta = -12$ in units $u$ (\ghlink{stage37/n4_dr/q1_fierz.py}{script}) & $\beta = -12$\\
+$\mathbf{20}'$ class of $Q_1$ & $0$ (image of $Q_0$) & $0$\\
+$D_1$ at weight $\frac{5}{2}$; $[D_1,Q_0] = [D_1,S_0] = 0$ & spectrum $24a$ ($\times16$), $0$ ($\times80$) (\ghlink{stage37/n4_dr/d1_weight52.py}{script}) & twist-two families\\
+$\{Q,S\} = D+M+R$ & $S_1Q_0\mathcal{O} = \frac{1}{2}(\xi,\eta)D_1\mathcal{O}$ on $\mathcal{K}$, $\mathcal{O}_Y$ (\ghlink{stage37/n4_dr/s1_qs.py}{script}) & twist two, $\mathfrak{su}(1|1)$\\
+$\{Q,\bar{Q}\} = P$, $P_1 = 0$ & exact on $\mathcal{K}$, $\mathcal{O}_Y$ & twist two\\
+$K_1$ on scalar bilinears & $-(b,x_{\mathcal{O}})D_1$; $K_1(\partial_{b'}\mathcal{O})(0) = -(b,b')D_1\mathcal{O}$ & the same\\
+$P_1$, $M_1$, $R_1$ & $0$ identically & $0$ (renormalization condition for $P_1$)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\emph{What is scheme independent.} The spectra of $D_1$, the classes of $Q_1$ modulo the image of $Q_0$ and the finite parts that respect the letter content of the descendants, and the relations agree with the heat-kernel values. The individual residues do not: the gluon exchange and the self-energies depend on $\xi_{\mathrm{gf}}$, the finite parts of single graphs depend on the continuation of the letters, and the elementary-field residue of $\mathcal{N}(\eta)$ on the gaugino--boson function is non-zero in Feynman gauge (the superconformal partner of the field anomalous dimensions). The heat-kernel representatives with $\log\frac{3}{2}$ have no counterpart here: every residue in dimensional reduction is rational. In the $\mathcal{N}=1$ language with the BMHV scheme, the Konishi-pair class~\eqref{eq:bmhv-covariant-census} carries $(t_C)^K{}_I(t_E)^J{}_K$; for the three adjoint chiral multiplets of $\mathcal{N}=4$ this is $\delta^J{}_I$ times a colour factor, so only the flavour trace, the Konishi part, is lifted and the flavour-traceless part of the $\mathbf{20}'$ is not, as found here.
