@@ -86,7 +86,8 @@ def run():
     col,_=md.lifted(E.DATA,'M',['p2'])
     mid=TARGET[1][:-4]
     m=col[md.gen(mid,'p2')][md.gen('bar_lambda_dot-','p2')].sym()
-    assert m=={'V1':-1,'V2':-sp.I}[mid]
+    assert m=={'V1':-1,'V2':-sp.I,'lambda_-^ddagger':sp.I*C[0]-C[3],
+                 'lambda_+^ddagger':C[1]+sp.I*C[2],'D':C[1]+sp.I*C[2]}[mid]
     out={'input_fields':TARGET,'topology_coefficients':pieces,'input_log_sum':s,
          'free_BV_variation_from_this_precursor':m*s,
          'scope':f'Only predecessor {mid}(p2) -> bar_lambda_dot-(p2), not full input renormalization.'}
@@ -96,4 +97,7 @@ def run():
 if __name__=='__main__':
     if '--rotated' in sys.argv:
         TARGET=('V1(p1)','V2(p2)','V0(p3)')
+    for a in sys.argv[1:]:
+        if a.startswith('--middle='):
+            TARGET=('V1(p1)',a.split('=',1)[1]+'(p2)','V0(p3)')
     run()
