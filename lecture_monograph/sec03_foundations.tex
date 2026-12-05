@@ -1,0 +1,256 @@
+% ============================================================================
+\section{Universal Foundations: BV Master Equation, Composite Ward Identities, and Proper-Time Cuts}
+\label{sec:foundations}
+% ============================================================================
+
+\subsection{Graded BV field space, Darboux antibracket, and the quantum master equation}
+\label{subsec:found-bv}
+
+Why do we formulate our four-dimensional gauge theory in the Batalin--Vilkovisky (BV) formalism rather than ordinary Faddeev--Popov BRST quantization? In Sections~\ref{sec:action-twist} and~\ref{sec:diagrams}, two simultaneous algebra defects appear: (i) the chiral supercharge $Q_-$ closes solely modulo equations of motion and gauge transformations, and (ii) deforming the gauge from covariant standard gauge $\Qstd$ to split gauge $\Qsplit$ modifies propagators of physical and auxiliary fields simultaneously. The BV formalism packages classical equations of motion, BRST gauge invariance, global $Q_-$ supersymmetry, and gauge-fixing homotopies into a single square-zero differential whose path-integral Ward identity is controlled by one master equation.
+
+To make infinite-dimensional polynomial and formal-power-series functionals precise, let $V = \bigoplus_{k \in \ZZ} V^k$ be a $\ZZ$-graded vector space with even/odd parity $|v| \in \ZZ/2\ZZ$ reducing cohomological ghost number $\mathrm{gh}(v) = k \pmod 2$ (plus intrinsic fermion parity when half-integer spinors enter). Its $r$-th graded-symmetric tensor power is $\Sym^r(V) \cong \bigoplus_{\substack{p+q=r\\\mathrm{even/odd\ split}}} S^p(V_{\mathrm{even}})\otimes\Lambda^q(V_{\mathrm{odd}})$, forming the polynomial coalgebra $\Sym(V) := \bigoplus_{\substack{r \ge 0\\\mathrm{arity}}} \Sym^r(V)$ and the completed formal-power-series algebra $\widehat{\Sym}(V^*) := \prod_{\substack{r \ge 0\\\mathrm{arity}}} \Sym^r(V^*)$; completion via $\prod_{r \ge 0}$ is required so nonlinear interaction series and exponential Boltzmann weights $\ee^{-S/\hbar}$ converge arity by arity. Shifting degrees by $[1]$ sets $(\mathfrak{L}[1])^k := \mathfrak{L}^{k+1}$ and dualizes via $((\mathfrak{L}[1])^*)^m \cong (\mathfrak{L}^{1-m})^*$.
+
+\begin{definition}[BV field--antifield space, odd antibracket, and BV Laplacian]\label{def:bv-space}
+Let $E \to \RR^4$ be a graded vector bundle of fields $\Phi^i(x)$ with ghost number $|i| := \mathrm{gh}(\Phi^i) \in \ZZ$ and Grassmann parity $\epsilon(\Phi^i) \in \ZZ/2\ZZ$ (equal to $|i| \pmod 2$ plus $1 \pmod 2$ on physical spinors). Its shifted cotangent bundle $\sE := E \oplus E^![-1]$ ($E^! := E^* \otimes \mathrm{Dens}(\RR^4)$) pairs each field coordinate $\Phi^i(x)$ with an antifield density $\Phi^\ddagger_i(x)$ of ghost number $\mathrm{gh}(\Phi^\ddagger_i) = -1 - |i|$ and Grassmann parity $\epsilon(\Phi^\ddagger_i) = \epsilon(\Phi^i) + 1 \pmod 2$. Writing $\Phi^\Lambda = (\Phi^i, \Phi^\ddagger_i)$ collectively, the degree-$(+1)$ odd BV antibracket and formal BV Laplacian on smooth functionals $F, G \in \mathcal{O}(\sE) = \widehat{\Sym}(\sE^*)$ are fixed by the Darboux normalization
+\begin{equation}\label{eq:bv-darboux}
+\begin{aligned}
+\big\{\Phi^\ddagger_i(x),\, \Phi^j(y)\big\}_{\mathrm{BV}} &= \delta^j{}_i\,\delta^{(4)}(x - y),\\
+\big\{F,\, G\big\}_{\mathrm{BV}} &:= \int_{\RR^4}\dd^4x\left(\frac{\delta_r F}{\delta\Phi^\ddagger_i(x)}\frac{\delta_l G}{\delta\Phi^i(x)} - \frac{\delta_r F}{\delta\Phi^i(x)}\frac{\delta_l G}{\delta\Phi^\ddagger_i(x)}\right),\\
+\Delta_{\mathrm{BV}} F &:= \int_{\RR^4}\dd^4x\,(-1)^{\epsilon(\Phi^i)+1}\,\frac{\delta_l}{\delta\Phi^i(x)}\frac{\delta_l F}{\delta\Phi^\ddagger_i(x)},
+\end{aligned}
+\end{equation}
+where $\delta_l$ and $\delta_r$ denote left and right functional derivatives ($\delta_r F / \delta\Phi^\Lambda = (-1)^{\epsilon(\Phi^\Lambda)(\epsilon(F)+1)}\delta_l F / \delta\Phi^\Lambda$).
+\end{definition}
+
+Direct differentiation of~\eqref{eq:bv-darboux} yields the graded Poisson--Gerstenhaber identities ($\epsilon_F := \epsilon(F)$):
+\begin{equation}\label{eq:bv-identities}
+\begin{aligned}
+\{F, G\}_{\mathrm{BV}} &= -(-1)^{(\epsilon_F+1)(\epsilon_G+1)}\{G, F\}_{\mathrm{BV}},\\
+\Delta_{\mathrm{BV}}(F G) &= (\Delta_{\mathrm{BV}}F)\,G + (-1)^{\epsilon_F}F\,(\Delta_{\mathrm{BV}}G) + (-1)^{\epsilon_F}\{F, G\}_{\mathrm{BV}}.
+\end{aligned}
+\end{equation}
+In Euclidean signature with path-integral Boltzmann weight $\ee^{-S/\hbar}$ for an even action $S \in \Oloc^0(\sE)$ ($\epsilon(S) = 0$, never introducing sign-flipped actions $-S$), applying~\eqref{eq:bv-identities} inductively to powers of $-S/\hbar$ gives
+\begin{equation}\label{eq:classical-quantum-qme}
+\Delta_{\mathrm{BV}}\big(\ee^{-S/\hbar}\big) = \frac{1}{\hbar^2}\left(\frac{1}{2}\{S, S\}_{\mathrm{BV}} - \hbar\Delta_{\mathrm{BV}}S\right)\ee^{-S/\hbar} = 0
+\;\Longleftrightarrow\;
+\frac{1}{2}\{S, S\}_{\mathrm{BV}} - \hbar\Delta_{\mathrm{BV}}S = 0,
+\end{equation}
+whose $\hbar \to 0$ limit is the \emph{classical master equation} (CME) $\{S, S\}_{\mathrm{BV}} = 0$, implying that the classical BV differential $s_0 := \{S, -\}_{\mathrm{BV}}$ satisfies $s_0^2 = \frac{1}{2}\{\{S, S\}_{\mathrm{BV}}, -\}_{\mathrm{BV}} = 0$ identically off shell.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.45cm} c c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{BV Sector} & $\mathrm{gh}(\Phi^\Lambda)$ & $L_\infty$ Slot $\mathfrak{L}[1]$ & \textbf{4D Yang--Mills + Matter Representatives} & \textbf{Classical BV Differential $s_0\Phi^\Lambda = \{S, \Phi^\Lambda\}_{\mathrm{BV}}$} \\
+\midrule
+Ghosts & $+1$ & $\mathfrak{L}^0$ & $\ghc^A$ & $+\frac{g}{2}C^A{}_{BC}\ghc^B\ghc^C$ (Lie algebra Chevalley cocycle) \\
+Physical / Aux.\ Fields & $0$ & $\mathfrak{L}^1$ & $V_\mu{}^A, \lambda_a{}^A, \bar{\lambda}_{\dot{a}}{}^A, D^A;\; \phi^I, \psi_a{}^I, F^I;\; B_A$ & Gauge + $\xi_0$-SUSY transformation ($-\nabla_\mu\ghc^A + \dots$) \\
+Field Antifields & $-1$ & $\mathfrak{L}^2$ & $V^{\mu\ddagger}{}_A, \lambda^{\ddagger a}{}_A, D^\ddagger_A;\; \phi^\ddagger_I, \psi^{\ddagger a}{}_I, F^\ddagger_I;\; \ghc'_A$ & Classical Euler--Lagrange EOM $\delta S_{\mathrm{phys}}/\delta\Phi^i + \text{coadjoint}$ \\
+Ghost Antifields & $-2$ & $\mathfrak{L}^3$ & $\ghc^\ddagger_A,\; B'^\ddagger{}^A$ & Noether gauge identity $\nabla_\mu V^{\mu\ddagger}{}_A + \dots$ \\
+\bottomrule
+\end{tabularx}
+\caption{Dictionary between BV ghost number $\mathrm{gh}$, shifted $L_\infty$ algebra slots $\sE = \mathfrak{L}[1]$, four-dimensional gauge/matter fields and antifields, and the action of $s_0 = \{S, -\}_{\mathrm{BV}}$.}
+\label{tab:bv-grading}
+\end{table}
+
+\begin{example}[{Unpacking $\mathfrak{L}[1]$ and $s_0^2 = 0$ on 4D Yang--Mills vs.\ holomorphic Chern--Simons}]\label{ex:bv-benchmark}
+On four-dimensional pure Yang--Mills with $S_{\mathrm{YM,BV}} = \int_{\RR^4}\dd^4x\big[\frac{1}{4}\kappa_{AB}f_{\mu\nu}{}^A f^{\mu\nu B} + V^{\mu\ddagger}{}_A\nabla_\mu\ghc^A + \frac{g}{4}\ghc^\ddagger_A C^A{}_{BC}\ghc^B\ghc^C\big]$ ($\nabla_\mu\ghc^A = \partial_\mu\ghc^A + g C^A{}_{BC}V_\mu{}^B\ghc^C$), Darboux differentiation~\eqref{eq:bv-darboux} gives $s_0\ghc^A = +\frac{g}{2}C^A{}_{BC}\ghc^B\ghc^C$, $s_0 V_\mu{}^A = -\nabla_\mu\ghc^A$, and $s_0 V^{\mu\ddagger}{}_A = -\kappa_{AB}\nabla_\nu f^{\nu\mu B} + g C^B{}_{AC}\ghc^C V^{\mu\ddagger}{}_B$: so $H^0(\Oloc(\sE), s_0)$ precisely computes gauge-invariant local operators modulo the Yang--Mills equations of motion $\nabla_\nu f^{\nu\mu} = 0$! On $\C^2$ with holomorphic volume form $\Omega = \dd z^{\dot{+}}\wedge\dd z^{\dot{-}}$, holomorphic $BF$ theory has $\Ehol = \Omega^{0,\bullet}(\C^2, \fg[1] \oplus \fg^*[-1])$ with $\mathcal{A} = \ghc^{(0)} + \ghc^{(1)} + \ghc^{(2)}$ and $\mathcal{B} = \ghb^{(0)} + \ghb^{(1)} + \ghb^{(2)}$, action $S_{\mathrm{hol}} = \int_{\C^2}\Omega\wedge\big(\ghb_A\dbar\ghc^A + \frac{g}{2}C^A{}_{BC}\ghb_A\ghc^B\ghc^C\big)$, linear differential $\ell_1 = \dbar$, and binary bracket $\ell_2 = g[\cdot, \cdot]$.
+\end{example}
+
+\subsection{Composite-operator Ward identities, coordinate shifts vs.\ coupling shifts, and BV fiber integration}
+\label{subsec:found-ward}
+
+To define how the quantum BV differential $\hat{s} = s_0 + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n s_n$ acts on composite local operators $\mathcal{O} \in \Oloc(\sE)$ and why its cohomology is independent of gauge-fixing slices, recall first how gauge fixing works as homological fiber integration~\cite{Costello}. Split the classical master action as $S = \SfreeBV + S_{\mathrm{int}}$, where $\SfreeBV(\Phi) = \frac{1}{2}\omega_{\mathrm{BV}}(\Phi, \QBV\Phi)$ is quadratic with $\QBV^2 = 0$. Choosing a degree-$(-1)$ gauge-fixing operator $\QGF : \sE \to \sE$ satisfying $(\QGF)^2 = 0$ so that $H := [\QBV, \QGF]$ is a generalized elliptic Laplacian ($\Delta_{\RR^4} = -\partial_\mu\partial^\mu$ on flat $\RR^4$) selects the gauge-fixed Lagrangian subspace $\mathcal{L} := \im\QGF \subset \sE$.
+
+\begin{lemma}[Homological BV fiber integration and gauge invariance of $\hat{s}$-closed insertions]\label{lem:bv-fiber}
+Assume $\QBV = 0$ on the harmonic kernel $\ker H = \ker\QBV \cap \ker\QGF$ (on flat $\RR^4$ with decaying boundary conditions, $\ker H = 0$), and decompose $\sE = \ker H \oplus \im\QGF \oplus \im\QBV$.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+  \item Integrating $\ee^{-S/\hbar}\mathcal{O}$ over the fluctuating slice $\Phi_{\mathcal{L}} \in \mathcal{L} = \im\QGF$ at background $\Phi_0 \in \ker H$ pushes $\Delta_{\mathrm{BV}}$ forward to the residual BV Laplacian $\Delta_{\ker H}$ on $\ker H$; when $\ker H = 0$, every renormalized insertion satisfying $\hat{s}\mathcal{O} = 0$ defines a well-defined expectation value, every $\hat{s}$-exact insertion $\hat{s}\mathcal{B}$ integrates to zero, and deforming $\mathcal{L}_t$ via a degree-$(-1)$ local gauge-fermion generator $\Psi_t$ changes the integral of a $\hat{s}$-closed $\mathcal{O}$ by the vanishing integral of $(-1)^{\epsilon(\mathcal{O})}\hbar^{-1}\hat{s}(\Psi_t\mathcal{O})$.
+  \item For the field-number functional $\mathcal{N}_\Phi := \int_{\RR^4}\dd^4x\,\Phi^i(x)\Phi^\ddagger_i(x)$ ($\epsilon(\mathcal{N}_\Phi) = -1$, $\mathrm{gh}(\mathcal{N}_\Phi) = -1$), adding the $s_0$-exact counterterm $\hbar z_\Phi\{S, \mathcal{N}_\Phi\}_{\mathrm{BV}}$ generates the canonical field/antifield rescaling
+  \begin{equation}\label{eq:nphi-rescaling}
+  \Phi^i \longmapsto (1 - \hbar z_\Phi)\Phi^i + \mathcal{O}(\hbar^2),\qquad
+  \Phi^\ddagger_i \longmapsto (1 + \hbar z_\Phi)\Phi^\ddagger_i + \mathcal{O}(\hbar^2),
+  \end{equation}
+  preserving $\{-, -\}_{\mathrm{BV}}$ and conjugating $\hat{s}$ without altering its cohomology pages, whereas $s_0$-closed non-exact action shifts $\hbar\,\delta S_1 \in H^0(\Oloc(\sE), s_0)$ deform physical couplings via $s_1 \mapsto s_1 + \{\delta S_1, -\}_{\mathrm{BV}}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We establish the two parts in order.
+\begin{proofpart}{Proof of (i): BV Stokes theorem and gauge-slice deformation}
+By Batalin--Vilkovisky Stokes integration on the Lagrangian submanifold $\mathcal{L} \subset \im\QGF \oplus \im\QBV$, fiber integration intertwines the formal BV Laplacian with $\Delta_{\ker H}$: $\int_{\mathcal{L}} \Delta_{\mathrm{BV}}(\ee^{-S/\hbar}\mathcal{B}) = \Delta_{\ker H}\int_{\mathcal{L}}\ee^{-S/\hbar}\mathcal{B}$ (regulated rigorously via proper time below). Coupling a local operator $\mathcal{O}$ to a background source $J(x)$ via $S_J := S + \int J\mathcal{O}$, expanding the sourced QME $\Delta_{\mathrm{BV}}(\ee^{-S_J/\hbar}) = 0$ to first order in $J$ defines the renormalized quantum BV differential $\hat{s}\mathcal{O}$ so that $(\hat{s}\mathcal{O})\ee^{-S/\hbar}$ represents $-\hbar\Delta_{\mathrm{BV}}(\mathcal{O}\ee^{-S/\hbar})$ when $S$ obeys the QME. When $\ker H = 0$, $\Delta_{\ker H} = 0$ kills the integral of every $\hat{s}\mathcal{B}$; under an infinitesimal canonical flow $\delta\Phi = \{\Psi_t, \Phi\}_{\mathrm{BV}}$ shifting $\mathcal{L}_t$, the integrand changes by $\Delta_{\mathrm{BV}}(\Psi_t\mathcal{O}\ee^{-S/\hbar})$, which equals $(-1)^{\epsilon(\mathcal{O})}\hbar^{-1}\hat{s}(\Psi_t\mathcal{O})\ee^{-S/\hbar}$ whenever $\hat{s}\mathcal{O} = 0$.
+\end{proofpart}
+\begin{proofpart}{Proof of (ii): Canonical field-number rescaling vs.\ closed coupling shifts}
+Using~\eqref{eq:bv-darboux}, $\{\mathcal{N}_\Phi, \Phi^j(y)\}_{\mathrm{BV}} = -\Phi^j(y)$ and $\{\mathcal{N}_\Phi, \Phi^\ddagger_j(y)\}_{\mathrm{BV}} = +\Phi^\ddagger_j(y)$. Hence $\{S, z_\Phi\mathcal{N}_\Phi\}_{\mathrm{BV}} = -z_\Phi\{\mathcal{N}_\Phi, S\}_{\mathrm{BV}}$ equals differentiating $S\big((1 - \hbar z_\Phi)\Phi^i, (1 + \hbar z_\Phi)\Phi^\ddagger_i\big)$ at $\mathcal{O}(\hbar)$, proving~\eqref{eq:nphi-rescaling}. Conversely, if $S' = S + \hbar\,\delta S_1$ obeys the order-$\hbar$ QME, then $s_0(\delta S_1) = 0$ and the linear antibracket $\{S', -\}_{\mathrm{BV}}$ shifts $s_1$ by the derivation $\{\delta S_1, -\}_{\mathrm{BV}}$.\qedhere
+\end{proofpart}
+\end{proof}
+
+\subsection{Costello's proper-time renormalization, the subtracted cut \texorpdfstring{$\check{K}_\eps$}{K-check}, and UV counterterm locking}
+\label{subsec:found-costello}
+
+To turn Lemma~\ref{lem:bv-fiber} into an exact, UV-finite Feynman-diagram machine at every loop order, we follow Costello~\cite{Costello}. Let $K_\tau = \ee^{-\tau H}\mathbf{1}_{\mathrm{BV}}$ ($\tau > 0$) be the heat kernel of $H = [\QBV, \QGF]$ paired with the odd symplectic inverse so that $\{F, G\}_{K_\tau}$ sews two functional derivatives through $K_\tau$, with zero-separation classical limit $K_0(k) = 1\cdot\delta^\Lambda{}_\Sigma$ reproducing $\{F, G\}_0 := \{F, G\}_{\mathrm{BV}}$, and scale-$L$ BV Laplacian $\Delta_L F := \frac{1}{2}\int K_L^{\Lambda\Sigma}\frac{\delta_l}{\delta\Phi^\Sigma}\frac{\delta_l F}{\delta\Phi^\Lambda}$. Over the Schwinger proper-time window $[\eps, L]$ ($0 < \eps < L < \infty$), define the regularized propagator and Wick contraction operators:
+\begin{equation}\label{eq:proper-time-wick}
+\begin{aligned}
+P(\eps, L) &:= \int_\eps^L \big(\QGF\ee^{-\tau H}\big)\,\dd\tau,\qquad
+\big[\QBV,\, P(\eps, L)\big] = K_\eps - K_L,\\
+\dP{P} F &:= \frac{1}{2}\int P^{\Lambda\Sigma}(x, y)\,\frac{\delta_l}{\delta\Phi^\Sigma(y)}\frac{\delta_l F}{\delta\Phi^\Lambda(x)},\qquad
+\dP{P}^{\mathrm{tree}}(F, G) := \int P^{\Lambda\Sigma}(x, y)\,\frac{\delta_r F}{\delta\Phi^\Lambda(x)}\frac{\delta_l G}{\delta\Phi^\Sigma(y)},
+\end{aligned}
+\end{equation}
+where omitting any sign factor $(-1)^{|\Phi^\Lambda|}$ in $\dP{P}$ ensures that $\dP{P}(\Phi^\Lambda\Phi^\Sigma) = +P^{\Lambda\Sigma} = \dP{P}^{\mathrm{tree}}(\Phi^\Lambda, \Phi^\Sigma)$ for both bosonic and fermionic graded-symmetric $P^{\Lambda\Sigma} = (-1)^{\epsilon_\Lambda\epsilon_\Sigma}P^{\Sigma\Lambda}$, and $\dP{P}(FG) = (\dP{P}F)G + F(\dP{P}G) + \dP{P}^{\mathrm{tree}}(F, G)$ generates connected Feynman graphs in $W(P(\eps, L), I) := -\hbar\log\big(\ee^{\hbar\dP{P(\eps, L)}}\ee^{-I/\hbar}\big)$.
+
+Renormalizing the bare interaction $S_{\mathrm{int},\eps}^B := S_{\mathrm{int}} + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n S_{\mathrm{int},n}^{\mathrm{CT}}(\eps)$ sends $\eps \to 0^+$ at fixed physical scale $L > 0$: $S_{\mathrm{int}}[L] := \lim_{\eps\to 0^+} W(P(\eps, L), S_{\mathrm{int},\eps}^B)$, obeying the scale-$L$ QME $\mathcal{E}_L(S_{\mathrm{int}}[L]) := \QBV S_{\mathrm{int}}[L] + \frac{1}{2}\{S_{\mathrm{int}}[L], S_{\mathrm{int}}[L]\}_L - \hbar\Delta_L S_{\mathrm{int}}[L] = 0$ with scale-$L$ differential $\hat{s}_L := \QBV + \{S_{\mathrm{int}}[L], -\}_L - \hbar\Delta_L$ ($\hat{s}_L^2 = 0$). Likewise, a bare composite operator $\mathcal{O}_\eps^B := \mathcal{O} + \sum_{\substack{n\ge 1\\\mathrm{loop\ orders}}}\hbar^n\mathcal{O}_n^{\mathrm{CT}}(\eps)$ flows to scale $L$ by sewing connected $P(\eps, L)$ graphs onto one insertion of $\mathcal{O}_\eps^B$:
+\begin{equation}\label{eq:scale-L-operator}
+\mathcal{O}_\eps[L] := \ee^{+S_{\mathrm{int},\eps}[L]/\hbar}\,\ee^{\hbar\dP{P(\eps, L)}}\Big(\mathcal{O}_\eps^B\,\ee^{-S_{\mathrm{int},\eps}^B/\hbar}\Big),\qquad
+\mathcal{O}_R[L] := \lim_{\eps\to 0^+}\mathcal{O}_\eps[L],\qquad
+\big(\hat{s}\mathcal{O}\big)_R[L] := \hat{s}_L\big(\mathcal{O}_R[L]\big).
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.25, 1.95) {(a)};
+    \node[fins] (O1) at (0.35, 0.95) {};
+    \node[fvtx] (V1) at (1.85, 0.95) {};
+    \draw[line width=0.7pt, NavyBlue!85!black] (O1) to[bend left=42] node[above=1pt, lbl] {$P(\eps,L)$} (V1);
+    \draw[fcut] (O1) to[bend right=42] node[below=2pt, lbl, text=BrickRed!88!black] {$K_\eps - K_L$} (V1);
+    \node[lbl] at (1.10, -0.15) {$[\QBV, P(\eps,L)] = K_\eps - K_L$};
+  \end{scope}
+  \begin{scope}[shift={(4.9,0)}]
+    \node[tag] at (-0.25, 1.95) {(b)};
+    \node[fins] (O2) at (0.35, 0.95) {};
+    \node[fvtx] (A2) at (1.65, 1.60) {};
+    \node[fvtx] (B2) at (1.65, 0.30) {};
+    \draw[line width=0.7pt, NavyBlue!85!black] (O2) -- (A2) (A2) -- (B2);
+    \draw[fcut] (B2) -- node[below left=-2pt, lbl, text=BrickRed!88!black] {$\check{K}_\eps = K_\eps - K_0$} (O2);
+    \draw[fgho] (A2) -- (2.45, 1.80) (B2) -- (2.45, 0.10);
+    \node[lbl] at (1.35, -0.15) {bridgeless loop: UV shell $k^2 \gtrsim 1/\eps$};
+  \end{scope}
+  \begin{scope}[shift={(10.0,0)}]
+    \node[tag] at (-0.25, 1.95) {(c)};
+    \node[fins] (O3) at (0.30, 0.95) {};
+    \node[fvtx] (A3) at (1.35, 0.95) {};
+    \node[fvtx] (B3) at (2.55, 0.95) {};
+    \draw[fcut] (O3) -- node[above=2pt, lbl, text=BrickRed!88!black] {$\check{K}_\eps(p)$} (A3);
+    \draw[line width=0.7pt, NavyBlue!85!black] (A3) to[bend left=45] (B3);
+    \draw[line width=0.7pt, NavyBlue!85!black] (A3) to[bend right=45] (B3);
+    \node[lbl] at (1.45, -0.15) {bridge: $\ee^{-\eps p^2} - 1 = \mathcal{O}(\eps p^2) \to 0$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Origin and localization of the subtracted UV cut kernel $\check{K}_\eps(k) = (\ee^{-\eps k^2} - 1)\delta^\Lambda{}_\Sigma$ (Proposition~\ref{prop:s1-master}): (a) commuting $\QBV$ past $\ee^{\hbar\dP{P(\eps,L)}}$ cancels every $-K_L$ cut against $\{S_{\mathrm{int}}[L], -\}_L - \hbar\Delta_L$ and leaves $+K_\eps$; (b) subtracting $(s_0\mathcal{O})_\eps[L]$ combines $+K_\eps$ with $-K_0 = -1$ on the same internal loop edge; (c) on any one-particle-reducible bridge of fixed external momentum $p$, $\check{K}_\eps(p) \to 0$ as $\eps \to 0^+$.}
+\label{fig:check-Keps}
+\end{figure}
+
+\begin{proposition}[Subtracted UV cut $\check{K}_\eps$ and exact one-loop / $n$-loop master formulas]\label{prop:s1-master}
+Define the subtracted short-distance cut kernel and its paired antibracket by
+\begin{equation}\label{eq:check-Keps-def}
+\check{K}_\eps(k)\,\delta^\Lambda{}_\Sigma := \big(K_\eps(k) - K_0(k)\big)\,\delta^\Lambda{}_\Sigma = \big(\ee^{-\eps k^2} - 1\big)\,\delta^\Lambda{}_\Sigma,\qquad
+\{A, B\}_{\check{K}_\eps} := \{A, B\}_{K_\eps} - \{A, B\}_0.
+\end{equation}
+Assume $S_{\mathrm{int}}$ satisfies the CME $\{S, S\}_0 = 0$ and $\Delta_\eps\mathcal{O} = \Delta_\eps S_{\mathrm{int}} = 0$ on classical local functionals, and denote by $[\cdots]_{\hbar^n,\mathrm{irr}}$ the $\hbar^n$ one-particle-irreducible (bridgeless, external-tree-amputated) coefficient:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+  \item \emph{Exact finite-$\eps$ identity:} At finite $(\eps, L)$, subtracting the bulk QME defect term $\hbar^{-1}\mathcal{E}_L(S_{\mathrm{int},\eps}[L])\,\mathcal{O}_\eps[L]$ (which vanishes as $\eps \to 0^+$) expresses $\hat{s}_{L,\eps}\mathcal{O}_\eps[L]$ through
+  \begin{equation}\label{eq:Meps-identity}
+  \begin{aligned}
+  \hat{s}_{L,\eps}\mathcal{O}_\eps[L] - \frac{1}{\hbar}\mathcal{E}_L(S_{\mathrm{int},\eps}[L])\mathcal{O}_\eps[L]
+  &= \ee^{+S_{\mathrm{int},\eps}[L]/\hbar}\,\ee^{\hbar\dP{P(\eps,L)}}\left[\mathcal{M}_\eps^B\,\ee^{-S_{\mathrm{int},\eps}^B/\hbar}\right],\\
+  \mathcal{M}_\eps^B &:= s_0\mathcal{O} + \big\{S_{\mathrm{int},\eps}^B,\, \mathcal{O}_\eps^B\big\}_{\check{K}_\eps} - \hbar\Delta_\eps\mathcal{O}_\eps^{\mathrm{CT}} + s_0\mathcal{O}_\eps^{\mathrm{CT}}\\
+  &\quad + \big\{S_{\mathrm{int},\eps}^{\mathrm{CT}},\, \mathcal{O}_\eps^B\big\}_0 - \frac{1}{\hbar}\mathcal{E}_{\mathrm{bulk},\eps}\,\mathcal{O}_\eps^B,
+  \end{aligned}
+  \end{equation}
+  where $\mathcal{E}_{\mathrm{bulk},\eps} := \frac{1}{2}\{S_{\mathrm{int},\eps}^B, S_{\mathrm{int},\eps}^B\}_{\check{K}_\eps} - \hbar\Delta_\eps S_{\mathrm{int},\eps}^B + s_0 S_{\mathrm{int},\eps}^{\mathrm{CT}} + \frac{1}{2}\{S_{\mathrm{int},\eps}^{\mathrm{CT}}, S_{\mathrm{int},\eps}^{\mathrm{CT}}\}_0$.
+  \item \emph{One-loop and $n$-loop master formulas:} Subtracting $(s_0\mathcal{O})_\eps[L]$ and extracting the $\hbar^1$ bridgeless part yields the UV-finite, $L$-independent one-loop operator\footnote{In contrast to four-dimensional physical gauge theories, in the holomorphic $BF$--$\beta\gamma$ twist on $\C^2$ constructed in Section~\ref{sec:action-twist}, internal loop cuts carry the unsubtracted Dolbeault heat kernel $\ee^{-\eps k^2}\dd^2\bar{z}$ with zero $-1$ ($-K_0$) subtraction. Indeed, $-K_0$ enters~\eqref{eq:Meps-identity}--\eqref{eq:s1-master} via $\QBV S_{\mathrm{int}} = -\frac{1}{2}\{S_{\mathrm{int}}, S_{\mathrm{int}}\}_0$ on bulk cuts and $\QBV\mathcal{O} - s_0\mathcal{O} = -\{S_{\mathrm{int}}, \mathcal{O}\}_0$ on operator cuts. On $\C^2$, the Dolbeault kinetic BV differential raises antiholomorphic form degree $(0, q) \mapsto (0, q+1)$; it therefore annihilates both the derivative-free $(0,2)$-form holomorphic interaction ($\QBV S_{\mathrm{int}} = 0$ and $\{S_{\mathrm{int}}, S_{\mathrm{int}}\}_0 = 0$ separately, eliminating $-K_0$ from every bulk cut) and every $(0,0)$-form local operator ($\QBV\mathcal{O}^{(0)} = 0$ as a BV variation, even though the exterior Dolbeault derivative $\dbar\mathcal{O}^{(0)} \in \Omega^{0,1}$ is nonzero). Whenever $s_0\mathcal{O}^{(0)} = \{S_{\mathrm{int}}, \mathcal{O}^{(0)}\}_0 = 0$, zero $-K_0$ term enters operator cuts either; and when $s_0\mathcal{O}^{(0)} \neq 0$, on $(0,0)$-form outputs antiholomorphic form-degree saturation ($V + 1 = 2V \implies V = 1$) restricts any one-loop Dolbeault graph on $-s_0\mathcal{O}^{(0)}$ to a two-edge bubble carrying a single external momentum $P$, whose numerator $\varepsilon^{\dot{a}\dot{b}}(q' + \alpha P)_{+\dot{a}}(q' + (\alpha - 1)P)_{+\dot{b}}$ vanishes identically at every $(\eps, L)$ by antisymmetry and $(\sigma^\mu)_{+\dot{c}}(\sigma_\mu)_{+\dot{d}} = 0$.}
+  \begin{equation}\label{eq:s1-master}
+  s_1\mathcal{O} = \lim_{\eps\to 0^+}\left[\sum_{\substack{\Gamma \in \mathcal{G}_{1\text{-loop}}^{\mathrm{irr}}(\mathcal{O}),\, c\\\mathrm{cut\ graphs}}} \mathcal{I}_{\Gamma, c}\big(\check{K}_\eps;\, P(\eps, L)\big) + s_0\big(\mathcal{O}_1^{\mathrm{CT}}(\eps)\big) + \big\{S_{\mathrm{int},1}^{\mathrm{CT}}(\eps),\, \mathcal{O}\big\}_0 - \big(s_0\mathcal{O}\big)_1^{\mathrm{CT}}(\eps)\right],
+  \end{equation}
+  summed over one-loop bridgeless rings $\Gamma$ with one internal edge cut by $\check{K}_\eps$ (either adjacent to $\mathcal{O}$ from $+\{S_{\mathrm{int}}, \mathcal{O}\}_{\check{K}_\eps}$ or between two $S_{\mathrm{int}}$ vertices from $-\frac{1}{2}\{S_{\mathrm{int}}, S_{\mathrm{int}}\}_{\check{K}_\eps}$) and all remaining edges carrying $P(\eps, L)$; recursively for $n \ge 2$, $s_n\mathcal{O} = \lim_{\eps\to 0^+}\big[\ee^{+S_{\mathrm{int},\eps}[L]/\hbar}\ee^{\hbar\dP{P(\eps,L)}}\big\{(\mathcal{M}_\eps^B - \sum_{\substack{m\in\{0,\dots,n-1\}\\\mathrm{lower\ loops}}}\hbar^m(s_m\mathcal{O})_\eps^B)\ee^{-S_{\mathrm{int},\eps}^B/\hbar}\big\}\big]_{\hbar^n,\mathrm{irr}}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We prove both parts via the heat-kernel intertwining identity~\cite[Ch.~5]{Costello}.
+\begin{proofpart}{Proof of (i): Intertwining $\QBV - \hbar\Delta_L$ across $\ee^{\hbar\dP{P(\eps,L)}}$}
+Because $[\QBV, P(\eps, L)] = K_\eps - K_L$, differentiating $\ee^{\hbar\dP{P(\eps, L)}}$ gives $(\QBV - \hbar\Delta_L)\ee^{\hbar\dP{P(\eps, L)}} = \ee^{\hbar\dP{P(\eps, L)}}(\QBV - \hbar\Delta_\eps)$. Evaluating this identity on $\ee^{-(S_{\mathrm{int},\eps}^B + J\mathcal{O}_\eps^B)/\hbar}$, extracting the linear coefficient in $J$ (with $\mathcal{E}_{\mathrm{bulk},\eps}$ ordered to the left of $\mathcal{O}_\eps^B$), and rewriting $\QBV S_{\mathrm{int}} = -\frac{1}{2}\{S_{\mathrm{int}}, S_{\mathrm{int}}\}_0$ and $\QBV\mathcal{O} = s_0\mathcal{O} - \{S_{\mathrm{int}}, \mathcal{O}\}_0$ combines $+K_\eps$ and $-K_0$ into $\check{K}_\eps$ in~\eqref{eq:Meps-identity}.
+\end{proofpart}
+\begin{proofpart}{Proof of (ii): Bridge dropout and extraction of $s_1\mathcal{O}$ and $s_n\mathcal{O}$}
+Subtracting $\sum_{\substack{m\in\{0,\dots,n-1\}\\\mathrm{lower\ loops}}}\hbar^m(s_m\mathcal{O})_\eps[L]$ under the common Wick operator $\ee^{\hbar\dP{P(\eps,L)}}$ cancels the leading $s_0\mathcal{O}$ term in $\mathcal{M}_\eps^B$ and supplies $-(s_0\mathcal{O})_1^{\mathrm{CT}}(\eps)$ at order $\hbar^1$. Whenever $\check{K}_\eps(p)$ sits on a reducible bridge of fixed external momentum $p$ (Figure~\ref{fig:check-Keps}(c)), $\ee^{-\eps p^2} - 1 = -\eps p^2 + \mathcal{O}(\eps^2) \to 0$ once subdivergences are canceled; thus surviving contributions localize onto bridgeless loops carrying a single $\check{K}_\eps$ cut (Figure~\ref{fig:check-Keps}(b)), yielding~\eqref{eq:s1-master} and its $n$-loop recursion.\qedhere
+\end{proofpart}
+\end{proof}
+
+Two structural lemmas explain how UV poles cancel inside~\eqref{eq:s1-master} and why $\check{K}_\eps$-cut integrals never generate $\log\eps$ divergences on their own.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.20, 1.70) {(a)};
+    \node[fins] (O) at (0.30, 0.80) {};
+    \node[fvtx] (I1) at (1.45, 1.38) {};
+    \node[fvtx] (I2) at (1.45, 0.22) {};
+    \draw[fcut] (O) -- node[above left=-2pt, font=\fontsize{5.8}{6.5}\selectfont, text=BrickRed!88!black] {$\check{K}_\eps$} (I1);
+    \draw[line width=0.65pt] (I1) -- (I2) (I2) -- (O);
+    \draw[fgho] (I1) -- (2.15, 1.55) (I2) -- (2.15, 0.05);
+    \node[lbl, text=BrickRed!85!black] at (1.20, -0.22) {$\operatorname{div}_{\eps\to 0^+}\sum\mathcal{I}_{\Gamma,c}$};
+  \end{scope}
+  \node[font=\footnotesize\bfseries] at (2.82, 0.80) {$+$};
+  \begin{scope}[shift={(3.25,0)}]
+    \node[tag] at (-0.15, 1.70) {(b)};
+    \draw[densely dashed, fill=gray!12] (0.65, 0.80) circle (0.38cm);
+    \node[font=\fontsize{5.8}{6.5}\selectfont] at (0.65, 0.80) {$\mathcal{O}_{1,\mathrm{div}}^{\mathrm{CT}}$};
+    \draw[line width=0.65pt] (1.03, 0.80) -- (1.75, 1.25) (1.03, 0.80) -- (1.75, 0.35);
+    \node[lbl, text=NavyBlue!85!black] at (1.05, -0.22) {$+s_0(\mathcal{O}_{1,\mathrm{div}}^{\mathrm{CT}})$};
+  \end{scope}
+  \node[font=\footnotesize\bfseries] at (5.60, 0.80) {$+$};
+  \begin{scope}[shift={(6.05,0)}]
+    \node[tag] at (-0.15, 1.70) {(c)};
+    \node[fins] (Oc) at (0.30, 0.80) {};
+    \draw[line width=0.65pt] (Oc) -- node[above=1pt, font=\fontsize{5.8}{6.5}\selectfont] {$K_0$} (1.05, 0.80);
+    \draw[densely dashed, fill=gray!12] (1.45, 0.80) circle (0.40cm);
+    \node[font=\fontsize{5.6}{6.4}\selectfont] at (1.45, 0.80) {$S_{\mathrm{int},1,\mathrm{div}}^{\mathrm{CT}}$};
+    \draw[line width=0.65pt] (1.85, 0.95) -- (2.35, 1.30) (1.85, 0.65) -- (2.35, 0.30);
+    \node[lbl, text=NavyBlue!85!black] at (1.30, -0.22) {$+\{S_{\mathrm{int},1,\mathrm{div}}^{\mathrm{CT}}, \mathcal{O}\}_0$};
+  \end{scope}
+  \node[font=\footnotesize\bfseries] at (9.05, 0.80) {$-$};
+  \begin{scope}[shift={(9.50,0)}]
+    \node[tag] at (-0.15, 1.70) {(d)};
+    \draw[densely dashed, fill=gray!12] (0.85, 0.80) ellipse (0.62 and 0.42);
+    \node[font=\fontsize{5.6}{6.4}\selectfont] at (0.85, 0.80) {$(s_0\mathcal{O})_{1,\mathrm{div}}^{\mathrm{CT}}$};
+    \draw[line width=0.65pt] (1.47, 0.95) -- (2.05, 1.30) (1.47, 0.65) -- (2.05, 0.30);
+    \node[lbl, text=PineGreen!85!black] at (1.05, -0.22) {$(s_0\mathcal{O})_{1,\mathrm{div}}^{\mathrm{CT}}$};
+  \end{scope}
+  \node[font=\footnotesize\bfseries] at (12.25, 0.80) {$= 0$};
+\end{tikzpicture}
+\caption{Diagrammatic mechanism of the three-counterterm UV locking identity~\eqref{eq:ct-trio-lock} (Lemma~\ref{lem:ct-trio}): the singular UV divergence of $(s_0\mathcal{O})_{1,\mathrm{div}}^{\mathrm{CT}}(\eps)$ in~(d) equals the sum of the hard UV shell of $\check{K}_\eps$-cut loops~(a), classical $s_0$ acting outside $\mathcal{O}_{1,\mathrm{div}}^{\mathrm{CT}}(\eps)$~(b), and sewing $S_{\mathrm{int},1,\mathrm{div}}^{\mathrm{CT}}(\eps)$ locally to $\mathcal{O}$ via $K_0$~(c).}
+\label{fig:ct-trio}
+\end{figure}
+
+\begin{lemma}[Three-counterterm UV locking and absence of $\log\eps$ in $\check{K}_\eps$-cut graphs]\label{lem:ct-trio}\label{lem:cut-scaling}
+Decompose the one-loop bare counterterms at subtraction scale $\mu$ into singular ($\eps$-divergent as $\eps \to 0^+$) and finite ($\eps$-independent) local functionals: $\mathcal{O}_1^{\mathrm{CT}}(\eps) = \mathcal{O}_{1,\mathrm{div}}^{\mathrm{CT}}(\eps) + \mathcal{O}_{1,\mathrm{fin}}$, $S_{\mathrm{int},1}^{\mathrm{CT}}(\eps) = S_{\mathrm{int},1,\mathrm{div}}^{\mathrm{CT}}(\eps) + S_{\mathrm{int},1,\mathrm{fin}}$, and $(s_0\mathcal{O})_1^{\mathrm{CT}}(\eps) = (s_0\mathcal{O})_{1,\mathrm{div}}^{\mathrm{CT}}(\eps) + (s_0\mathcal{O})_{1,\mathrm{fin}}$.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+  \item \emph{Exact UV locking identity:} The singular counterterms cancel the UV divergence of the $\check{K}_\eps$-cut sum identically:
+  \begin{equation}\label{eq:ct-trio-lock}
+  \big(s_0\mathcal{O}\big)_{1,\mathrm{div}}^{\mathrm{CT}}(\eps) - s_0\big(\mathcal{O}_{1,\mathrm{div}}^{\mathrm{CT}}(\eps)\big) - \big\{S_{\mathrm{int},1,\mathrm{div}}^{\mathrm{CT}}(\eps),\, \mathcal{O}\big\}_0
+  = \operatorname{div}_{\eps\to 0^+}\!\sum_{\substack{\Gamma \in \mathcal{G}_{1\text{-loop}}^{\mathrm{irr}}(\mathcal{O}),\, c\\\mathrm{cut\ graphs}}} \mathcal{I}_{\Gamma, c}\big(\check{K}_\eps;\, P(\eps, L)\big),
+  \end{equation}
+  leaving $s_1\mathcal{O} = \operatorname{fin}_{\eps\to 0^+}\sum_{\substack{\Gamma, c\\\mathrm{cut\ graphs}}}\mathcal{I}_{\Gamma, c}(\check{K}_\eps; P(\eps, L)) + s_0\mathcal{O}_{1,\mathrm{fin}} + \{S_{\mathrm{int},1,\mathrm{fin}}, \mathcal{O}\}_0 - (s_0\mathcal{O})_{1,\mathrm{fin}}$.
+  \item \emph{Absence of $\log\eps$ poles in individual $\check{K}_\eps$-cut graphs:} In any translation-invariant proper-time gauge on $\RR^4$ and at every external derivative order, no individual one-loop $\check{K}_\eps$-cut graph carries a $\log\eps$ divergence: its $\eps \to 0^+$ expansion consists purely of power poles $\eps^{-k}$ ($k \ge 1$) plus an $\mathcal{O}(\eps^0)$ constant plus $\mathcal{O}(\eps\log\eps)$ terms that vanish at $\eps = 0$. Consequently, the $\log\eps$ coefficient on the right-hand side of~\eqref{eq:ct-trio-lock} vanishes identically, locking logarithmic counterterms directly via $(s_0\mathcal{O})_{1,\log}^{\mathrm{CT}} = s_0(\mathcal{O}_{1,\log}^{\mathrm{CT}}) + \{S_{\mathrm{int},1,\log}^{\mathrm{CT}}, \mathcal{O}\}_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We establish~(i) and~(ii) separately.
+\begin{proofpart}{Proof of (i): Smoothness of $\hat{s}_L\mathcal{O}_R[L] - (s_0\mathcal{O})_R[L]$ at scale $L > 0$}
+At fixed $L > 0$, the renormalized functionals $\mathcal{O}_R[L], S_{\mathrm{int}}[L], (s_0\mathcal{O})_R[L]$ are $\eps$-independent and smooth, and $K_L(k) = \ee^{-L k^2}$ decays exponentially in the UV, so $\hat{s}_L\mathcal{O}_R[L] - (s_0\mathcal{O})_R[L]$ is finite. In~\eqref{eq:s1-master}, separating $\eps$-divergent terms ($1/\eps^k, \log\eps$) from $\mathcal{O}(\eps^0)$ terms as $\eps \to 0^+$ forces the singular bracket to vanish identically, proving~\eqref{eq:ct-trio-lock}.
+\end{proofpart}
+\begin{proofpart}{Proof of (ii): Proper-time scaling of $\ee^{-\eps k_m^2} - 1$ on $[1, L/\eps]^{E-1}$}
+Consider a one-loop ring with $E \ge 2$ edges, one cut edge $\check{K}_\eps(k_m) = \big[\ee^{-\tau_m k_m^2}\big]_{\tau_m=0}^{\tau_m=\eps}$, and $E - 1$ uncut edges $\int_\eps^L \dd\tau_e\,\ee^{-\tau_e k_e^2}$. Completing the Gaussian square in loop momentum $q$ and expanding $\ee^{-\Delta_\tau(p)}$ in external momenta produces a sum of homogeneous rational functions $f(\tau_m, \tau_e)$ of degree $-d_f$ in $(\tau_m, \tau_e)$. Rescaling $\tau_e = \eps u_e$ maps $[\eps, L]^{E-1} \to [1, L/\eps]^{E-1}$ and pulls out $\eps^{E - 1 - d_f} = \eps^{-k}$ multiplying
+\[
+\int_{[1, L/\eps]^{E-1}} \Big[f(1, u) - f(0, u)\Big]\,\dd^{E-1}u.
+\]
+Along every ray $u = R\hat{u}$ ($R \to \infty$), homogeneity gives $f(1, R\hat{u}) - f(0, R\hat{u}) = R^{-d_f}\big(f(R^{-1}, \hat{u}) - f(0, \hat{u})\big) = \mathcal{O}(R^{-d_f - 1})$. Since the spherical shell volume grows as $R^{E - 2}\,\dd R$, the radial integrand behaves as $R^{(E - 2) - d_f - 1}\,\dd R = R^{-k - 2}\,\dd R$: for $k \ge 0$, $\int_1^\infty R^{-k-2}\,\dd R < \infty$ converges absolutely as $L/\eps \to \infty$, yielding a pure finite coefficient times $\eps^{-k}$ with zero $\log(L/\eps)$; for $k \le -1$, even if the upper limit contributes $\log(L/\eps)$ at $k = -1$, the prefactor $\eps^{-k} = \eps^{|k|}$ suppresses $\eps\log\eps \to 0$ as $\eps \to 0^+$.\qedhere
+\end{proofpart}
+\end{proof}

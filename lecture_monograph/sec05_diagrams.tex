@@ -1,0 +1,526 @@
+% ============================================================================
+\section{One-Loop Feynman-Diagram Contraction: Colour-Open Konishi, All 16 BPS Pairs, and Split-Gauge Dropout}
+\label{sec:diagrams}
+% ============================================================================
+
+\subsection{Worked benchmark: colour-open Konishi triangles across \texorpdfstring{$(\Qstd, \Qsplit, \Ehol)$}{(Qstd, Qsplit, Ehol)}}
+\label{subsec:konishi-open}
+
+With the proper-time master formula~\eqref{eq:s1-master} and linear gauge-deformation rules~\eqref{eq:Pt-matter}--\eqref{eq:Psplit-decomp} in hand, we first follow the colour-open Konishi bilinear
+\begin{equation}\label{eq:konishi-open-def}
+\mathcal{O}_{\mathrm{Kon},I}{}^J(x) := \bar{\phi}_I(x)\,\hat{\psi}_+{}^J(x) = \bar{\phi}_I(x)\Big(\psi_+{}^J(x) - \ii\sqrt{2}\,\bar{F}^{\ddagger J}(x)\Big)\qquad\big(I, J \in \{1,\dots,\dim\cR\}\big)
+\end{equation}
+at general $(\fg, \cR, W, \Wb)$ across $(\sigma, t, t', t'') \in [0,1]^4$. Keeping the matter indices $(I, J)$ open and the superpotentials $(W, \Wb)$ nonzero reveals three mechanisms that remain hidden when $I = J$ is traced at $\Wb = 0$:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item Every oriented matter path from $\bar{\phi}_I$ to $\hat{\psi}_+{}^J$ carries a single ordered generator product $(t_C)^K{}_I(t_E)^J{}_K = (t_E t_C)^J{}_I$ rather than the symmetric trace $\tr_{\cR}(t_C t_E)$, so the commutator $[t_E, t_C]^J{}_I \neq 0$ probes antisymmetric colour channels.
+  \item In standard gauge $\Qstd$ ($t = 0$), the transcendental proper-time constant $\log\frac{3}{2}$ survives in the raw sum of open-index diagrams---multipplied by $[t_E, t_C]^J{}_I$ in the gauge sector and by $W_{ILM}\Wb^{JMN}$ ($W_{ILM} := \partial_I\partial_L\partial_M W$, $\Wb^{JMN} := \partial^J\partial^M\partial^N\Wb$) in the superpotential sector---and cancels in cohomology through an explicit $(\QBV + \dsusy)$-homotopy primitive $\mathcal{H}_{\mathrm{Kon},I}{}^J(t)$.
+  \item At $(W, \Wb) \neq 0$, all three UV counterterms of Lemma~\ref{lem:ct-trio}~\eqref{eq:ct-trio-lock} become nonzero:
+  \begin{equation}\label{eq:s0-konishi-open}
+  s_0\big(\mathcal{O}_{\mathrm{Kon},I}{}^J\big) = \ii g\,\ghc^A\Big(\bar{\phi}_K(t_A)^K{}_I\hat{\psi}_+{}^J - \bar{\phi}_I(t_A)^J{}_K\hat{\psi}_+{}^K\Big) - \ii\sqrt{2}\,\bar{\phi}_I\,\partial^J\Wb(\bar{\phi}).
+  \end{equation}
+\end{enumerate}
+
+Let us check the UV counterterm locking identity~\eqref{eq:ct-trio-lock} explicitly before evaluating the cut triangles. Using $q_{+\dot{a}}q_-{}^{\dot{a}} = +q^2 = -q_{-\dot{a}}q_+{}^{\dot{a}}$ from~\eqref{eq:bispinor-identities}, $\langle\bar{\psi}^{\dot{a}}(-q)\hat{\psi}_+(q)\rangle_t = -\ii q_+{}^{\dot{a}}\mathcal{D}_{\eps,L}(q)$ from~\eqref{eq:Pt-matter}, and $\int\frac{\dd^4q}{(2\pi)^4}q^2\mathcal{D}_{\eps,L}(q)^3 = -\frac{1}{16\pi^2}\log(\eps\mu^2) + \mathcal{O}(1)$, evaluating the uncut $V$--$D$ exchange triangles across $\sigma \in [0,1]$ at $t = 0$ and the uncut $W\Wb$ Yukawa triangles along $t \in [0,1]$ yields the minimal singular one-loop counterterms:
+\begin{equation}\label{eq:konishi-uv-cts}
+\begin{aligned}
+\mathcal{O}_{\mathrm{Kon},I,1,\mathrm{div}}^{\mathrm{CT},\sigma,t}{}^J(\eps) &= +(1 - \sigma)\frac{g^2\kappa^{AB}(t_A)^N{}_I(t_B)^J{}_L}{16\pi^2}\log(\eps\mu^2)\,\bar{\phi}_N\hat{\psi}_+{}^L\\
+&\quad - \frac{(1 - t)^2}{16\pi^2}\log(\eps\mu^2)\,W_{ILM}\Wb^{JMN}\,\bar{\phi}_N\psi_+{}^L,\\
+S_{\mathrm{int},1,\mathrm{div}}^{\mathrm{CT}}(\eps)\Big|_{F\bar{F}} &= -\frac{(1 - t)^2}{32\pi^2}\log(\eps\mu^2)\,W_{LMN}\Wb^{KMN}\!\int_{\RR^4}\dd^4x\,F^L\bar{F}_K,\\
+\big(s_0\mathcal{O}_{\mathrm{Kon},I}{}^J\big)_{1,\mathrm{div}}^{\mathrm{CT}}(\eps)\Big|_{W\Wb} &= -\frac{\ii\sqrt{2}(1 - t)^2}{16\pi^2}\log(\eps\mu^2)\Big(W_{ILM}\Wb^{JMN}\,\bar{\phi}_N F^L + \tfrac{1}{2}W_{LMN}\Wb^{JMN}\,\bar{\phi}_I F^L\Big).
+\end{aligned}
+\end{equation}
+Notice two clean features of~\eqref{eq:konishi-uv-cts}: first, the $(1 - \sigma)$ gauge divergence multiplies the full completed letter $\hat{\psi}_+{}^L$, so $(\QBV + \dsusy)(\delta_\sigma\mathcal{O}^{\mathrm{CT}}) = 0$ on two-field outputs and vanishes identically at $\sigma = 1$ ($\Qstd$); second, at $\sigma = 1$ and $(W, \Wb) \neq 0$, acting with $(\QBV + \dsusy)\psi_+{}^L = +\ii\sqrt{2}\,F^L$ and $\{\bar{F}_K, \bar{F}^{\ddagger J}\}_0 = -\delta_K{}^J$ gives
+\[
+s_0\Big(\mathcal{O}_{\mathrm{Kon},I,1,\mathrm{div}}^{\mathrm{CT},1,t}{}^J\Big)\Big|_{W\Wb} + \Big\{S_{\mathrm{int},1,\mathrm{div}}^{\mathrm{CT}}\Big|_{F\bar{F}},\, -\ii\sqrt{2}\,\bar{\phi}_I\bar{F}^{\ddagger J}\Big\}_0 - \big(s_0\mathcal{O}_{\mathrm{Kon},I}{}^J\big)_{1,\mathrm{div}}^{\mathrm{CT}}\Big|_{W\Wb} = 0,
+\]
+confirming Lemma~\ref{lem:cut-scaling}: every $\check{K}_\eps$-cut Konishi triangle below is strictly UV-finite!
+
+Now couple an odd source $J\,\mathcal{O}_{\mathrm{Kon},I}{}^J$ ($\epsilon(J) = 1$) into $\ee^{-(S_{\mathrm{int}} + J\mathcal{O}_{\mathrm{Kon},I}{}^J)/\hbar}$ and route loop momenta along the oriented matter path $\bar{\phi}_I \xrightarrow{k_1 = q} I_1(p_1) \xrightarrow{k_2 = q - p_1} I_2(p_2) \xrightarrow{k_3 = q - p_1 - p_2} \hat{\psi}_+{}^J$, with incoming external momentum $p_1$ at $I_1$ and $p_2$ at $I_2$. Exhaustive Wick enumeration confirms zero two-vertex cut bubbles and zero internal-gluon or quartic-scalar cut triangles on $\mathcal{O}_{\mathrm{Kon},I}{}^J$, while $\Qmid = \Qsplit$ on chiral matter keeps all amplitudes independent of $t' \in [0,1]$. Setting
+\begin{equation}\label{eq:Theta-split-def}
+\Theta_{\mathrm{split},I}{}^J := -J\,\frac{\ii\sqrt{2}\,g^2}{64\pi^2}\,(t_C)^K{}_I(t_E)^J{}_K\,\big(\partial_{+\dot{a}}\ghc^C\big)\big(\partial_+{}^{\dot{a}}\ghc^E\big),
+\end{equation}
+Figure~\ref{fig:konishi-three-tier} displays the complete three-tier $(t, t'')$-contraction from $\Qstd$ through $\Qsplit$ onto $(\Ehol, \dbar^*)$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  x=0.98cm, y=0.96cm,
+  plbl/.style={font=\fontsize{6.4}{7.2}\selectfont\bfseries},
+  elbl/.style={font=\fontsize{5.5}{6.3}\selectfont},
+  slbl/.style={font=\fontsize{6.2}{7.0}\selectfont},
+  xkill/.style={line width=0.8pt, draw=BrickRed!85!black}
+]
+  % TIER (a): Standard gauge Q^GF_std (t = 0)
+  \node[font=\footnotesize\bfseries, text=NavyBlue!90!black, anchor=west] at (0.00, 14.70) {(a) Standard gauge $\Qstd$ ($t=0$): $\mathcal{O}_{\mathrm{Kon},I}{}^J$ Yukawa--BRST and $W\Wb$ cut triangles};
+  \draw[decorate, decoration={brace, amplitude=2.6pt}, BrickRed!80!black, line width=0.55pt] (0.08, 13.72) -- node[above=2pt, slbl, text=BrickRed!85!black] {$k_1, k_2\text{ cuts}: \ghc^C(p_1)\bar{\lambda}^{\dot{a}E}(p_2)$} (6.15, 13.72);
+  \draw[decorate, decoration={brace, amplitude=2.6pt}, RoyalBlue!85!black, line width=0.55pt] (6.45, 13.72) -- node[above=2pt, slbl, text=RoyalBlue!85!black] {$k_2, k_3\text{ cuts}: \bar{\lambda}^{\dot{a}C}(p_1)\ghc^E(p_2)$} (12.55, 13.72);
+  \draw[decorate, decoration={brace, amplitude=2.6pt}, Violet!85!black, line width=0.55pt] (12.85, 13.72) -- node[above=2pt, slbl, text=Violet!85!black] {$W\Wb\text{ cut}$} (15.85, 13.72);
+
+  \begin{scope}[shift={(0.00, 11.35)}]
+    \node[plbl, anchor=west] at (-0.04, 2.12) {$\Gamma^{\mathrm{std}}_{\mathcal{O},\bar{\phi}}$};
+    \node[fins, label=left:{\fontsize{5.6}{6.4}\selectfont$\mathcal{O}_I{}^J$}] (O) at (0.48, 1.08) {};
+    \node[fvtx, label=above:{\fontsize{5.6}{6.4}\selectfont$I_1$}] (I1) at (1.56, 1.78) {};
+    \node[fvtx, label=below:{\fontsize{5.6}{6.4}\selectfont$I_2$}] (I2) at (1.56, 0.38) {};
+    \draw[fcut] (O) -- node[above left=-2pt, elbl, text=BrickRed!85!black] {$\bar{\phi}\bar{\phi}^\ddagger$} (I1);
+    \draw[fbos] (I1) -- node[right=1pt, elbl] {$\bar{\phi}\phi$} (I2);
+    \draw[ffer] (I2) -- node[below left=-2pt, elbl] {$\bar{\psi}\psi_+$} (O);
+    \draw[fgho] (I1) -- (2.32, 1.92) node[right=0.3pt, elbl] {$\ghc^C$};
+    \draw[ffer] (I2) -- (2.32, 0.24) node[right=0.3pt, elbl] {$\bar{\lambda}^{\dot{a}E}$};
+  \end{scope}
+
+  \begin{scope}[shift={(3.18, 11.35)}]
+    \node[plbl, anchor=west] at (-0.04, 2.12) {$\Gamma^{\mathrm{std}}_{\mathrm{QME},\phi}$};
+    \node[fins, label=left:{\fontsize{5.6}{6.4}\selectfont$\mathcal{O}_I{}^J$}] (O) at (0.48, 1.08) {};
+    \node[fvtx, label=above:{\fontsize{5.6}{6.4}\selectfont$I_1$}] (I1) at (1.56, 1.78) {};
+    \node[fvtx, label=below:{\fontsize{5.6}{6.4}\selectfont$I_2$}] (I2) at (1.56, 0.38) {};
+    \draw[fbos] (O) -- node[above left=-2pt, elbl] {$\bar{\phi}\phi$} (I1);
+    \draw[fcut] (I1) -- node[right=1pt, elbl, text=BrickRed!85!black] {$\phi^\ddagger\phi$} (I2);
+    \draw[ffer] (I2) -- node[below left=-2pt, elbl] {$\bar{\psi}\psi_+$} (O);
+    \draw[fgho] (I1) -- (2.32, 1.92) node[right=0.3pt, elbl] {$\ghc^C$};
+    \draw[ffer] (I2) -- (2.32, 0.24) node[right=0.3pt, elbl] {$\bar{\lambda}^{\dot{a}E}$};
+  \end{scope}
+
+  \begin{scope}[shift={(6.36, 11.35)}]
+    \node[plbl, anchor=west] at (-0.04, 2.12) {$\Gamma^{\mathrm{std}}_{\mathrm{QME},\bar{\psi}}$};
+    \node[fins, label=left:{\fontsize{5.6}{6.4}\selectfont$\mathcal{O}_I{}^J$}] (O) at (0.48, 1.08) {};
+    \node[fvtx, label=above:{\fontsize{5.6}{6.4}\selectfont$I_1$}] (I1) at (1.56, 1.78) {};
+    \node[fvtx, label=below:{\fontsize{5.6}{6.4}\selectfont$I_2$}] (I2) at (1.56, 0.38) {};
+    \draw[fbos] (O) -- node[above left=-2pt, elbl] {$\bar{\phi}\phi$} (I1);
+    \draw[fcut] (I1) -- node[right=1pt, elbl, text=BrickRed!85!black] {$\bar{\psi}\bar{\psi}^\ddagger$} (I2);
+    \draw[ffer] (I2) -- node[below left=-2pt, elbl] {$\bar{\psi}\psi_+$} (O);
+    \draw[ffer] (I1) -- (2.32, 1.92) node[right=0.3pt, elbl] {$\bar{\lambda}^{\dot{a}C}$};
+    \draw[fgho] (I2) -- (2.32, 0.24) node[right=0.3pt, elbl] {$\ghc^E$};
+  \end{scope}
+
+  \begin{scope}[shift={(9.54, 11.35)}]
+    \node[plbl, anchor=west] at (-0.04, 2.12) {$\Gamma^{\mathrm{std}}_{\mathcal{O},\psi_+}$};
+    \node[fins, label=left:{\fontsize{5.6}{6.4}\selectfont$\mathcal{O}_I{}^J$}] (O) at (0.48, 1.08) {};
+    \node[fvtx, label=above:{\fontsize{5.6}{6.4}\selectfont$I_1$}] (I1) at (1.56, 1.78) {};
+    \node[fvtx, label=below:{\fontsize{5.6}{6.4}\selectfont$I_2$}] (I2) at (1.56, 0.38) {};
+    \draw[fbos] (O) -- node[above left=-2pt, elbl] {$\bar{\phi}\phi$} (I1);
+    \draw[ffer] (I1) -- node[right=1pt, elbl] {$\bar{\psi}\psi_+$} (I2);
+    \draw[fcut] (I2) -- node[below left=-2pt, elbl, text=BrickRed!85!black] {$\psi^{\ddagger +}\psi_+$} (O);
+    \draw[ffer] (I1) -- (2.32, 1.92) node[right=0.3pt, elbl] {$\bar{\lambda}^{\dot{a}C}$};
+    \draw[fgho] (I2) -- (2.32, 0.24) node[right=0.3pt, elbl] {$\ghc^E$};
+  \end{scope}
+
+  \begin{scope}[shift={(12.75, 11.35)}]
+    \node[plbl, text=Violet!85!black, anchor=west] at (-0.04, 2.12) {$\Gamma^{\mathrm{std}}_{\mathcal{O},W\Wb}$};
+    \node[fins, label=left:{\fontsize{5.6}{6.4}\selectfont$\mathcal{O}_I{}^J$}] (O) at (0.48, 1.08) {};
+    \fxi{O}{118}{0.34cm}
+    \node[fvtx, label=above:{\fontsize{5.6}{6.4}\selectfont$W$}] (I1) at (1.56, 1.78) {};
+    \node[fvtx, label=below:{\fontsize{5.6}{6.4}\selectfont$\Wb$}] (I2) at (1.56, 0.38) {};
+    \draw[fbos] (O) -- node[above left=-2pt, elbl] {$\bar{\phi}\phi$} (I1);
+    \draw[fbos] (I1) -- node[right=1pt, elbl] {$\phi\bar{\phi}$} (I2);
+    \draw[fcut] (I2) -- node[below left=-2pt, elbl, text=BrickRed!85!black] {$\bar{F}\bar{F}^\ddagger$} (O);
+    \draw[faux] (I1) -- (2.32, 1.92) node[right=0.3pt, elbl] {$F^L$};
+    \draw[fbos] (I2) -- (2.32, 0.24) node[right=0.3pt, elbl] {$\bar{\phi}_N$};
+  \end{scope}
+
+  % HOMOTOPY BAND 1
+  \draw[black!18, line width=0.4pt] (0.0, 10.90) -- (15.85, 10.90);
+  \node[elbl, text=BrickRed!85!black, anchor=east] at (4.24, 10.15) {$P_t(\phi,\bar{\phi}) = (1-t)\mathcal{D} \to 0$};
+  \draw[-{Stealth[length=1.7mm,width=1.2mm]}, PineGreen!85!black, line width=0.7pt] (4.40, 10.78) -- (4.40, 9.52);
+  \draw[-{Stealth[length=1.7mm,width=1.2mm]}, densely dashed, BrickRed!85!black, line width=0.7pt] (4.75, 10.78) -- (4.75, 9.52);
+  \node[elbl, text=BrickRed!85!black, anchor=west] at (4.92, 10.38) {$(1-t)\Gamma^{\mathrm{std}}_\bullet \to 0,\; (1-t)^2\Gamma^{\mathrm{std}}_{\mathcal{O},W\Wb} \to 0$};
+  \node[elbl, text=PineGreen!85!black, anchor=west] at (4.92, 9.90) {$t\,\Theta_{\mathrm{split},I}{}^J$ turns on ($t'$-invariant)};
+  \draw[black!18, line width=0.4pt] (0.0, 9.38) -- (15.85, 9.38);
+
+  % TIER (b): Split gauge Q^GF_split
+  \node[font=\footnotesize\bfseries, text=RoyalBlue!85!black, anchor=west] at (0.00, 9.02) {(b) Split gauge $\Qsplit$ ($t=t'=1, t''=0$): $\mathcal{O}_{\mathrm{Kon},I}{}^J \to (t_C)^K{}_I(t_E)^J{}_K\,\ghc^C(p_1)\ghc^E(p_2)$};
+  \draw[decorate, decoration={brace, amplitude=2.6pt}, BrickRed!80!black, line width=0.55pt] (0.12, 8.12) -- node[above=2pt, slbl, text=BrickRed!85!black] {$k_3\text{ cuts}: (\frac{1}{9}+\frac{2}{9})\Theta_{\mathrm{split},I}{}^J$} (7.68, 8.12);
+  \draw[decorate, decoration={brace, amplitude=2.6pt}, RoyalBlue!85!black, line width=0.55pt] (8.28, 8.12) -- node[above=2pt, slbl, text=RoyalBlue!85!black] {$k_2\text{ QME cut}: \frac{1}{3}\Theta_{\mathrm{split},I}{}^J$} (11.75, 8.12);
+  \draw[decorate, decoration={brace, amplitude=2.6pt}, BrickRed!80!black, line width=0.55pt] (12.35, 8.12) -- node[above=2pt, slbl, text=BrickRed!85!black] {$k_1\text{ cut}: \frac{1}{3}\Theta_{\mathrm{split},I}{}^J$} (15.82, 8.12);
+
+  \begin{scope}[shift={(0.00, 5.70)}]
+    \node[plbl, anchor=west] at (-0.05, 2.15) {$\Gamma^{\mathrm{split}}_{\mathcal{O},\psi_+}$};
+    \node[fins, label=left:{\fontsize{5.6}{6.4}\selectfont$\mathcal{O}_I{}^J$}] (O) at (0.52, 1.12) {};
+    \fxi{O}{120}{0.35cm}
+    \node[fvtx, label=above:{\fontsize{5.8}{6.6}\selectfont$I_1$}] (I1) at (1.80, 1.84) {};
+    \node[fvtx, label={[xshift=5pt,yshift=1pt]below:{\fontsize{5.8}{6.6}\selectfont$I_2$}}] (I2) at (1.80, 0.40) {};
+    \draw[fhol] (O) -- node[above left=-2pt, elbl, text=PineGreen!85!black] {$\bar{\phi}\bar{\psi}^\ddagger\!:\tfrac{1}{\sqrt{2}}k_{1+}\mathcal{D}$} (I1);
+    \draw[ffer] (I1) -- node[right=1pt, elbl] {$\bar{\psi}\psi_+\!:-\tfrac{\ii}{3}k_{2+}\mathcal{D}$} (I2);
+    \draw[fcut] (I2) -- node[below left=-2pt, elbl, text=BrickRed!85!black] {$\psi^{\ddagger +}\psi_+\!:\check{K}_\eps$} (O);
+    \draw[fgho] (I1) -- (2.72, 2.00) node[right=0.4pt, elbl] {$\ghc^C$};
+    \draw[fgho] (I2) -- (2.72, 0.24) node[right=0.4pt, elbl] {$\ghc^E$};
+    \node[slbl] at (1.66, -0.24) {$\mathcal{A} = \tfrac{1}{9}\Theta_{\mathrm{split},I}{}^J$};
+  \end{scope}
+
+  \begin{scope}[shift={(4.06, 5.70)}]
+    \node[plbl, anchor=west] at (-0.05, 2.15) {$\Gamma^{\mathrm{split}}_{\mathcal{O},\bar{F}^\ddagger}$};
+    \node[fins, label=left:{\fontsize{5.6}{6.4}\selectfont$\mathcal{O}_I{}^J$}] (O) at (0.52, 1.12) {};
+    \fxi{O}{120}{0.35cm}
+    \node[fvtx, label=above:{\fontsize{5.8}{6.6}\selectfont$I_1$}] (I1) at (1.80, 1.84) {};
+    \node[fvtx, label={[xshift=5pt,yshift=1pt]below:{\fontsize{5.8}{6.6}\selectfont$I_2$}}] (I2) at (1.80, 0.40) {};
+    \draw[fhol] (O) -- node[above left=-2pt, elbl, text=PineGreen!85!black] {$\bar{\phi}\bar{\psi}^\ddagger\!:\tfrac{1}{\sqrt{2}}k_{1+}\mathcal{D}$} (I1);
+    \draw[fhol] (I1) -- node[right=1pt, elbl, text=PineGreen!85!black] {$\bar{\psi}\bar{F}^\ddagger\!:\tfrac{\sqrt{2}}{3}k_{2+}\mathcal{D}$} (I2);
+    \draw[fcut] (I2) -- node[below left=-2pt, elbl, text=BrickRed!85!black] {$\bar{F}\bar{F}^\ddagger\!:\check{K}_\eps$} (O);
+    \draw[fgho] (I1) -- (2.72, 2.00) node[right=0.4pt, elbl] {$\ghc^C$};
+    \draw[fgho] (I2) -- (2.72, 0.24) node[right=0.4pt, elbl] {$\ghc^E$};
+    \node[slbl] at (1.66, -0.24) {$\mathcal{A} = \tfrac{2}{9}\Theta_{\mathrm{split},I}{}^J$};
+  \end{scope}
+
+  \begin{scope}[shift={(8.14, 5.70)}]
+    \node[plbl, anchor=west] at (-0.05, 2.15) {$\Gamma^{\mathrm{split}}_{\mathrm{QME},\bar{\psi}}$};
+    \node[fins, label=left:{\fontsize{5.6}{6.4}\selectfont$\mathcal{O}_I{}^J$}] (O) at (0.52, 1.12) {};
+    \fxi{O}{120}{0.35cm}
+    \node[fvtx, label=above:{\fontsize{5.8}{6.6}\selectfont$I_1$}] (I1) at (1.80, 1.84) {};
+    \node[fvtx, label={[xshift=5pt,yshift=1pt]below:{\fontsize{5.8}{6.6}\selectfont$I_2$}}] (I2) at (1.80, 0.40) {};
+    \draw[fhol] (O) -- node[above left=-2pt, elbl, text=PineGreen!85!black] {$\bar{\phi}\bar{\psi}^\ddagger\!:\tfrac{1}{\sqrt{2}}k_{1+}\mathcal{D}$} (I1);
+    \draw[fcut] (I1) -- node[right=1pt, elbl, text=BrickRed!85!black] {$\bar{\psi}\bar{\psi}^\ddagger\!:\check{K}_\eps$} (I2);
+    \draw[fhol] (I2) -- node[below left=-2pt, elbl, text=PineGreen!85!black] {$\bar{\psi}\hat{\psi}_+\!:-\ii k_{3+}\mathcal{D}$} (O);
+    \draw[fgho] (I1) -- (2.72, 2.00) node[right=0.4pt, elbl] {$\ghc^C$};
+    \draw[fgho] (I2) -- (2.72, 0.24) node[right=0.4pt, elbl] {$\ghc^E$};
+    \node[slbl] at (1.66, -0.24) {$\mathcal{A} = \tfrac{1}{3}\Theta_{\mathrm{split},I}{}^J$};
+  \end{scope}
+
+  \begin{scope}[shift={(12.22, 5.70)}]
+    \node[plbl, anchor=west] at (-0.05, 2.15) {$\Gamma^{\mathrm{split}}_{\mathcal{O},\bar{\phi}}$};
+    \node[fins, label=left:{\fontsize{5.6}{6.4}\selectfont$\mathcal{O}_I{}^J$}] (O) at (0.52, 1.12) {};
+    \fxi{O}{120}{0.35cm}
+    \node[fvtx, label=above:{\fontsize{5.8}{6.6}\selectfont$I_1$}] (I1) at (1.80, 1.84) {};
+    \node[fvtx, label={[xshift=5pt,yshift=1pt]below:{\fontsize{5.8}{6.6}\selectfont$I_2$}}] (I2) at (1.80, 0.40) {};
+    \draw[fcut] (O) -- node[above left=-2pt, elbl, text=BrickRed!85!black] {$\bar{\phi}\bar{\phi}^\ddagger\!:\check{K}_\eps$} (I1);
+    \draw[fhol] (I1) -- node[right=1pt, elbl, text=PineGreen!85!black] {$\bar{\phi}\bar{\psi}^\ddagger\!:\tfrac{1}{\sqrt{2}}k_{2+}\mathcal{D}$} (I2);
+    \draw[fhol] (I2) -- node[below left=-2pt, elbl, text=PineGreen!85!black] {$\bar{\psi}\hat{\psi}_+\!:-\ii k_{3+}\mathcal{D}$} (O);
+    \draw[fgho] (I1) -- (2.72, 2.00) node[right=0.4pt, elbl] {$\ghc^C$};
+    \draw[fgho] (I2) -- (2.72, 0.24) node[right=0.4pt, elbl] {$\ghc^E$};
+    \node[slbl] at (1.66, -0.24) {$\mathcal{A} = \tfrac{1}{3}\Theta_{\mathrm{split},I}{}^J$};
+  \end{scope}
+
+  % HOMOTOPY BAND 2
+  \draw[black!18, line width=0.4pt] (0.0, 5.15) -- (15.85, 5.15);
+  \draw[-{Stealth[length=1.7mm,width=1.2mm]}, densely dashed, BrickRed!85!black, line width=0.7pt] (1.66, 5.05) -- node[right=2pt, elbl, text=BrickRed!85!black] {$\tfrac{1-t''}{9}\Theta_{\mathrm{split},I}{}^J \to 0$} (1.66, 3.86);
+  \draw[-{Stealth[length=1.7mm,width=1.2mm]}, PineGreen!85!black, line width=0.7pt] (5.72, 5.05) -- node[right=2pt, elbl, text=PineGreen!85!black] {$\tfrac{2+t''}{9}\Theta_{\mathrm{split},I}{}^J \to \tfrac{1}{3}\Theta_{\mathrm{split},I}{}^J$} (5.72, 3.86);
+  \draw[-{Stealth[length=1.7mm,width=1.2mm]}, PineGreen!85!black, line width=0.7pt] (9.80, 5.05) -- node[right=2pt, elbl, text=PineGreen!85!black] {$\tfrac{1}{3}\Theta_{\mathrm{split},I}{}^J \to \tfrac{1}{3}\Theta_{\mathrm{split},I}{}^J$} (9.80, 3.86);
+  \draw[-{Stealth[length=1.7mm,width=1.2mm]}, PineGreen!85!black, line width=0.7pt] (13.88, 5.05) -- node[right=2pt, elbl, text=PineGreen!85!black] {$\tfrac{1}{3}\Theta_{\mathrm{split},I}{}^J \to \tfrac{1}{3}\Theta_{\mathrm{split},I}{}^J$} (13.88, 3.86);
+  \draw[black!18, line width=0.4pt] (0.0, 3.74) -- (15.85, 3.74);
+
+  % TIER (c): Holomorphic twist (E_hol, dbar^*)
+  \node[font=\footnotesize\bfseries, text=PineGreen!85!black, anchor=west] at (0.00, 3.38) {(c) Holomorphic twist $(\Ehol, \dbar^*)$ ($t=t'=t''=1$): $\ii\sqrt{2}\gamma_I\beta^J \to (t_C)^K{}_I(t_E)^J{}_K\,\ghc^C(p_1)\ghc^E(p_2)$};
+  \draw[decorate, decoration={brace, amplitude=2.6pt}, BrickRed!80!black, line width=0.55pt] (4.18, 2.44) -- node[above=2pt, slbl, text=BrickRed!85!black] {$k_3\text{ cut}: +\Khol_\eps$} (7.68, 2.44);
+  \draw[decorate, decoration={brace, amplitude=2.6pt}, RoyalBlue!85!black, line width=0.55pt] (8.28, 2.44) -- node[above=2pt, slbl, text=RoyalBlue!85!black] {$k_2\text{ QME cut}: +\Khol_\eps$} (11.75, 2.44);
+  \draw[decorate, decoration={brace, amplitude=2.6pt}, BrickRed!80!black, line width=0.55pt] (12.35, 2.44) -- node[above=2pt, slbl, text=BrickRed!85!black] {$k_1\text{ cut}: +\Khol_\eps$} (15.82, 2.44);
+
+  \begin{scope}[shift={(0.00, -0.05)}]
+    \draw[xkill] (1.54, 1.60) -- (1.78, 1.84) (1.54, 1.84) -- (1.78, 1.60);
+    \node[slbl, text=BrickRed!85!black] at (1.66, 1.28) {$\Gamma^{\mathrm{split}}_{\mathcal{O},\psi_+}(t''\!=\!1) = 0$};
+    \node[elbl] at (1.66, 0.88) {($\psi_+$ decoupled)};
+    \draw[fcon, line width=0.7pt] (0.52, 0.40) -- (1.50, 0.40);
+    \draw[-{Stealth[length=1.3mm,width=0.95mm]}, RoyalBlue!85!black, line width=0.55pt] (1.64, 0.40) -- (2.10, 0.40);
+    \fill[RoyalBlue!85!black] (2.26, 0.40) circle (1.3pt);
+    \node[elbl, text=RoyalBlue!85!black] at (1.66, -0.04) {$P^{\mathrm{ac},(t'')}\!\to\!\delta^{(4)}P^{\mathrm{ac},(1)}_0$};
+  \end{scope}
+
+  \begin{scope}[shift={(4.10, -0.05)}]
+    \node[plbl, text=PineGreen!85!black, anchor=west] at (-0.08, 2.18) {$\Gamma^{\mathrm{hol}}_{\mathcal{O},\beta^{(0)}}$};
+    \node[fins, label=left:{\fontsize{5.5}{6.3}\selectfont$\gamma_I\beta^J$}] (O) at (0.48, 1.12) {};
+    \node[fvtx, fill=PineGreen!85!black, label=above:{\fontsize{5.8}{6.6}\selectfont$I_1$}] (I1) at (1.66, 1.84) {};
+    \node[fvtx, fill=PineGreen!85!black, label={[xshift=5pt,yshift=1pt]below:{\fontsize{5.8}{6.6}\selectfont$I_2$}}] (I2) at (1.66, 0.40) {};
+    \draw[fhol] (O) -- node[above left=-2pt, elbl, text=PineGreen!85!black] {$\gamma^{(0)}\beta^{(1)}\!:-\tfrac{1}{4}k_{1+}\mathcal{D}$} (I1);
+    \draw[fhol] (I1) -- node[right=1pt, elbl, text=PineGreen!85!black] {$\gamma^{(1)}\beta^{(0)}\!:-\tfrac{1}{4}k_{2+}\mathcal{D}$} (I2);
+    \draw[fcut] (I2) -- node[below left=-2pt, elbl, text=BrickRed!85!black] {$\gamma^{(2)}\beta^{(0)}\!:\Khol_\eps$} (O);
+    \draw[fgho] (I1) -- (2.64, 2.00) node[right=0.4pt, elbl] {$\ghc^C$};
+    \draw[fgho] (I2) -- (2.64, 0.24) node[right=0.4pt, elbl] {$\ghc^E$};
+    \node[slbl, text=PineGreen!85!black] at (1.60, -0.24) {$\mathcal{A} = \tfrac{1}{3}\Theta_{\mathrm{split},I}{}^J$};
+  \end{scope}
+  \node[plbl, text=PineGreen!85!black] at (7.84, 1.08) {$+$};
+
+  \begin{scope}[shift={(8.18, -0.05)}]
+    \node[plbl, text=PineGreen!85!black, anchor=west] at (-0.08, 2.18) {$\Gamma^{\mathrm{hol}}_{\mathrm{QME},\beta^{(1)}}$};
+    \node[fins, label=left:{\fontsize{5.5}{6.3}\selectfont$\gamma_I\beta^J$}] (O) at (0.48, 1.12) {};
+    \node[fvtx, fill=PineGreen!85!black, label=above:{\fontsize{5.8}{6.6}\selectfont$I_1$}] (I1) at (1.66, 1.84) {};
+    \node[fvtx, fill=PineGreen!85!black, label={[xshift=5pt,yshift=1pt]below:{\fontsize{5.8}{6.6}\selectfont$I_2$}}] (I2) at (1.66, 0.40) {};
+    \draw[fhol] (O) -- node[above left=-2pt, elbl, text=PineGreen!85!black] {$\gamma^{(0)}\beta^{(1)}\!:-\tfrac{1}{4}k_{1+}\mathcal{D}$} (I1);
+    \draw[fcut] (I1) -- node[right=1pt, elbl, text=BrickRed!85!black] {$\gamma^{(1)}\beta^{(1)}\!:\Khol_\eps$} (I2);
+    \draw[fhol] (I2) -- node[below left=-2pt, elbl, text=PineGreen!85!black] {$\gamma^{(1)}\beta^{(0)}\!:-\tfrac{1}{4}k_{3+}\mathcal{D}$} (O);
+    \draw[fgho] (I1) -- (2.64, 2.00) node[right=0.4pt, elbl] {$\ghc^C$};
+    \draw[fgho] (I2) -- (2.64, 0.24) node[right=0.4pt, elbl] {$\ghc^E$};
+    \node[slbl, text=PineGreen!85!black] at (1.60, -0.24) {$\mathcal{A} = \tfrac{1}{3}\Theta_{\mathrm{split},I}{}^J$};
+  \end{scope}
+  \node[plbl, text=PineGreen!85!black] at (11.92, 1.08) {$+$};
+
+  \begin{scope}[shift={(12.26, -0.05)}]
+    \node[plbl, text=PineGreen!85!black, anchor=west] at (-0.08, 2.18) {$\Gamma^{\mathrm{hol}}_{\mathcal{O},\gamma^{(0)}}$};
+    \node[fins, label=left:{\fontsize{5.5}{6.3}\selectfont$\gamma_I\beta^J$}] (O) at (0.48, 1.12) {};
+    \node[fvtx, fill=PineGreen!85!black, label=above:{\fontsize{5.8}{6.6}\selectfont$I_1$}] (I1) at (1.66, 1.84) {};
+    \node[fvtx, fill=PineGreen!85!black, label={[xshift=5pt,yshift=1pt]below:{\fontsize{5.8}{6.6}\selectfont$I_2$}}] (I2) at (1.66, 0.40) {};
+    \draw[fcut] (O) -- node[above left=-2pt, elbl, text=BrickRed!85!black] {$\gamma^{(0)}\beta^{(2)}\!:\Khol_\eps$} (I1);
+    \draw[fhol] (I1) -- node[right=1pt, elbl, text=PineGreen!85!black] {$\gamma^{(0)}\beta^{(1)}\!:-\tfrac{1}{4}k_{2+}\mathcal{D}$} (I2);
+    \draw[fhol] (I2) -- node[below left=-2pt, elbl, text=PineGreen!85!black] {$\gamma^{(1)}\beta^{(0)}\!:-\tfrac{1}{4}k_{3+}\mathcal{D}$} (O);
+    \draw[fgho] (I1) -- (2.64, 2.00) node[right=0.4pt, elbl] {$\ghc^C$};
+    \draw[fgho] (I2) -- (2.64, 0.24) node[right=0.4pt, elbl] {$\ghc^E$};
+    \node[slbl, text=PineGreen!85!black] at (1.60, -0.24) {$\mathcal{A} = \tfrac{1}{3}\Theta_{\mathrm{split},I}{}^J$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Three-tier $(t, t'')$-contraction of the colour-open Konishi triangles on $\mathcal{O}_{\mathrm{Kon},I}{}^J = \bar{\phi}_I(\psi_+{}^J - \ii\sqrt{2}\bar{F}^{\ddagger J})$ at general $(\fg, \cR, W, \Wb)$, routed along $\bar{\phi}_I \xrightarrow{k_1} I_1(p_1) \xrightarrow{k_2} I_2(p_2) \xrightarrow{k_3} \hat{\psi}_+{}^J$ with uniform propagator orientation $\langle\Phi_1(-k)\Phi_2(k)\rangle$ and a single crimson cut per diagram.}
+\label{fig:konishi-three-tier}
+\end{figure}
+
+\begin{proposition}[Colour-open Konishi amplitudes across $(\Qstd, \Qsplit, \Ehol)$ at general $(\fg, \cR, W, \Wb)$]\label{prop:konishi-open}
+Couple $J\,\mathcal{O}_{\mathrm{Kon},I}{}^J$ ($\epsilon(J) = 1$) to~\eqref{eq:L-vec}--\eqref{eq:L-bv-xi} at general $(\fg, \cR, W, \Wb)$ and fixed $L > 0$. As $\eps \to 0^+$, every cut triangle in Figure~\ref{fig:konishi-three-tier} is UV-finite and independent of $L$ (and $\Theta_{\mathrm{cov},\sigma,I}{}^J = \Theta_{\mathrm{std},I}{}^J$ across all $\sigma \in [0,1]$):
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+  \item \emph{Standard gauge $\Qstd$ ($t = 0$) and odd-$J$ Koszul homotopy $\mathcal{H}_{\mathrm{Kon},I}{}^J(t)$:} Writing $\mathcal{C}_{I,CE}{}^J := +J\,\frac{\ii\sqrt{2}\,g^2}{16\pi^2}(t_C)^K{}_I(t_E)^J{}_K$, the amplitudes $\mathcal{A}(\Gamma) := \lim_{\eps\to 0^+}\mathcal{I}_\eps(\Gamma; L)$ of Figure~\ref{fig:konishi-three-tier}(a) evaluate to
+  \begin{align}
+  \mathcal{A}(\Gamma^{\mathrm{std}}_{\mathcal{O},\bar{\phi}}) &= +\mathcal{C}_{I,CE}{}^J\Big[\tfrac{1}{6}(\partial_{+\dot{a}}\ghc^C)\bar{\lambda}^{\dot{a}E} + \big(\tfrac{1}{12} - \tfrac{1}{2}\log\tfrac{3}{2}\big)\ghc^C(\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}E})\Big],\label{eq:kon-S1}\\
+  \mathcal{A}(\Gamma^{\mathrm{std}}_{\mathrm{QME},\phi}) &= +\mathcal{C}_{I,CE}{}^J\Big[\big(\tfrac{1}{12} + \tfrac{1}{2}\log\tfrac{3}{2}\big)(\partial_{+\dot{a}}\ghc^C)\bar{\lambda}^{\dot{a}E} + \big(\!-\tfrac{1}{12} + \tfrac{1}{2}\log\tfrac{3}{2}\big)\ghc^C(\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}E})\Big],\label{eq:kon-S2}\\
+  \mathcal{A}(\Gamma^{\mathrm{std}}_{\mathrm{QME},\bar{\psi}}) &= -\mathcal{C}_{I,CE}{}^J\Big[\big(\!-\tfrac{1}{12} - \tfrac{1}{2}\log\tfrac{3}{2}\big)(\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}C})\ghc^E + \big(\tfrac{1}{12} - \tfrac{1}{2}\log\tfrac{3}{2}\big)\bar{\lambda}^{\dot{a}C}(\partial_{+\dot{a}}\ghc^E)\Big],\label{eq:kon-S3}\\
+  \mathcal{A}(\Gamma^{\mathrm{std}}_{\mathcal{O},\psi_+}) &= -\mathcal{C}_{I,CE}{}^J\Big[\big(\tfrac{1}{12} + \tfrac{1}{2}\log\tfrac{3}{2}\big)(\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}C})\ghc^E + \tfrac{1}{6}\bar{\lambda}^{\dot{a}C}(\partial_{+\dot{a}}\ghc^E)\Big],\label{eq:kon-S4}\\
+  \mathcal{A}(\Gamma^{\mathrm{std}}_{\mathcal{O},W\Wb}) &= -J\,\frac{\ii\sqrt{2}}{16\pi^2}\big(\!\log\tfrac{3}{2}\big)\,W_{ILM}\Wb^{JMN}\,F^L\bar{\phi}_N,\label{eq:kon-S5}\\
+  \Theta_{\mathrm{std},I}{}^J &= \mathcal{C}_{I,CE}{}^J\Big[\big(\tfrac{1}{4} + \tfrac{1}{2}\log\tfrac{3}{2}\big)(\partial_{+\dot{a}}\ghc^C)\bar{\lambda}^{\dot{a}E} - \big(\tfrac{1}{4} - \tfrac{1}{2}\log\tfrac{3}{2}\big)\bar{\lambda}^{\dot{a}C}(\partial_{+\dot{a}}\ghc^E)\Big]\notag\\
+  &\quad - J\,\frac{\ii\sqrt{2}}{16\pi^2}\big(\!\log\tfrac{3}{2}\big)\,W_{ILM}\Wb^{JMN}\,F^L\bar{\phi}_N.\label{eq:kon-S-sum}
+  \end{align}
+  Defining $\mathcal{H}_{\mathrm{Kon},I}{}^J(t) := J\,h_{\mathrm{Kon},I}{}^J(t)$ for $t \in [0,1]$ by
+  \begin{equation}\label{eq:H-kon-corrected}
+  \begin{aligned}
+  h_{\mathrm{Kon},I}{}^J(t) &:= -\frac{\ii\sqrt{2}\,g^2}{64\pi^2}(1 - t)(t_C)^K{}_I(t_E)^J{}_K\Big[\big(\tfrac{1}{2} + \log\tfrac{3}{2}\big)(\partial_{+\dot{a}}\ghc^C)V_+{}^{\dot{a}E} - \big(\tfrac{1}{2} - \log\tfrac{3}{2}\big)V_{+\dot{a}}{}^C(\partial_+{}^{\dot{a}}\ghc^E)\Big]\\
+  &\quad + \frac{\ii\sqrt{2}}{16\pi^2}(1 - t)^2\big(\!\log\tfrac{3}{2}\big)\,W_{ILM}\Wb^{JMN}\,\PacZ(F^L)\,\bar{\phi}_N,
+  \end{aligned}
+  \end{equation}
+  the odd Koszul sign $(\QBV + \dsusy)(J\,h_{\mathrm{Kon},I}{}^J(t)) = -J\,(\QBV + \dsusy)h_{\mathrm{Kon},I}{}^J(t)$ yields $\Theta_{t,I}{}^J = \Theta_{\mathrm{split},I}{}^J + (\QBV + \dsusy)\mathcal{H}_{\mathrm{Kon},I}{}^J(t)$ across all $t \in [0,1]$.
+  \item \emph{Split gauge $\Qsplit$, $t''$-contraction onto $(\Ehol, \dbar^*)$, and trace $I = J$:} At $(t, t', t'') = (1, 1, 0)$ (Figure~\ref{fig:konishi-three-tier}(b)), $P^{\mathrm{split}}_{\phi\bar{\phi}} = 0$ extinguishes all five diagrams of Tier~(a) and leaves
+  \begin{equation}\label{eq:kon-split-four}
+  \begin{aligned}
+  \mathcal{A}_{t''}(\Gamma^{\mathrm{split}}_{\mathcal{O},\psi_+}) &= \frac{1 - t''}{9}\Theta_{\mathrm{split},I}{}^J,\qquad
+  \mathcal{A}_{t''}(\Gamma^{\mathrm{split}}_{\mathcal{O},\bar{F}^\ddagger}) = \frac{2 + t''}{9}\Theta_{\mathrm{split},I}{}^J,\\
+  \mathcal{A}_{t''}(\Gamma^{\mathrm{split}}_{\mathrm{QME},\bar{\psi}}) &= \mathcal{A}_{t''}(\Gamma^{\mathrm{split}}_{\mathcal{O},\bar{\phi}}) = \frac{1}{3}\Theta_{\mathrm{split},I}{}^J,
+  \end{aligned}
+  \end{equation}
+  summing to $\Theta_{\mathrm{split},I}{}^J = -J\,s_1^{\mathrm{split}}(\mathcal{O}_{\mathrm{Kon},I}{}^J)$ across all $t'' \in [0,1]$ and deforming at $t'' = 1$ onto $(\frac{1}{3}, \frac{1}{3}, \frac{1}{3})\Theta_{\mathrm{split},I}{}^J$ in $(\Ehol, \dbar^*)$. Tracing $I = J$ kills the gauge $\log\frac{3}{2}$ terms by $\tr_{\cR}(t_C t_E) = \tr_{\cR}(t_E t_C)$ and yields $(Q_0 + \hbar Q_1)(\bar{\phi}_I\psi_+{}^I) = -\ii\sqrt{2}\,\bar{\phi}_I\partial^I\Wb(\bar{\phi}) + \hbar\,\frac{\ii\sqrt{2}\,g^2}{16\pi^2}\,\tr_{\cR}(\bar{\lambda}_{\dot{a}}\bar{\lambda}^{\dot{a}})$ modulo equations of motion.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Write $\tau_{\mathrm{tot}} := \tau_1 + \tau_2 + \tau_3$; completing the square in $\tau_1 q^2 + \tau_2(q - p_1)^2 + \tau_3(q - p_1 - p_2)^2 = \tau_{\mathrm{tot}}(q')^2 + \Delta_\tau(p_1, p_2)$ evaluates $(k_1, k_2, k_3)$ at $q' = 0$ to
+\begin{equation}\label{eq:kstar-konishi}
+k_1^* = \frac{(\tau_2 + \tau_3)p_1 + \tau_3 p_2}{\tau_{\mathrm{tot}}},\qquad
+k_2^* = \frac{-\tau_1 p_1 + \tau_3 p_2}{\tau_{\mathrm{tot}}},\qquad
+k_3^* = \frac{-\tau_1 p_1 - (\tau_1 + \tau_2)p_2}{\tau_{\mathrm{tot}}}.
+\end{equation}
+\begin{proofpart}{Proof of (i): Proper-time master integrals and odd-$J$ Koszul primitive}
+Under the uniform $-S_{\mathrm{int}}/\hbar$ vertex rule (so $+\frac{1}{2}W_{ILM}F^L\phi^I\phi^M$ sits at $I_1$ and $+\frac{1}{2}\Wb^{JMN}\bar{F}_J\bar{\phi}_M\bar{\phi}_N$ sits at $I_2$ in $\Gamma^{\mathrm{std}}_{\mathcal{O},W\Wb}$, paired via $\{\bar{F}_J, -\ii\sqrt{2}\bar{F}^{\ddagger J}\}_{\check{K}_\eps} = +\ii\sqrt{2}\check{K}_\eps$), $\mathcal{I}_{\eps,t}(\Gamma^{\mathrm{std}}_{\mathcal{O},W\Wb}; L) = +(1 - t)^2 J\,\ii\sqrt{2}\,W_{ILM}\Wb^{JMN}F^L(p_1)\bar{\phi}_N(p_2)\int\frac{\dd^4q}{(2\pi)^4}\mathcal{D}_{\eps,L}(k_1)\mathcal{D}_{\eps,L}(k_2)\check{K}_\eps(k_3)$. Integrating out $q'$ gives $\frac{1}{16\pi^2\tau_{\mathrm{tot}}^2}$, and rescaling $(\tau_a, \tau_b) = (\eps u, \eps v)$ on $[1, \infty)^2$ reduces all five Tier~(a) triangles to three convergent integrals:
+\begin{equation}\label{eq:master-uv-ints}
+\begin{aligned}
+\int_1^\infty\!\dd u\int_1^\infty\!\frac{\dd v}{(1+u+v)^3} &= \frac{1}{6},\\
+\int_1^\infty\!\dd u\int_1^\infty\!\left[\frac{1}{(1+u+v)^2} - \frac{1}{(u+v)^2}\right]\dd v &= -\log\frac{3}{2},\\
+\int_1^\infty\!\dd u\int_1^\infty\!\left[\frac{v}{(1+u+v)^3} - \frac{v}{(u+v)^3}\right]\dd v &= -\frac{1}{2}\log\frac{3}{2} - \frac{1}{12},
+\end{aligned}
+\end{equation}
+producing~\eqref{eq:kon-S1}--\eqref{eq:kon-S-sum} (scaled by $(1 - t)$ on Yukawa--BRST triangles and $(1 - t)^2$ on $\Gamma^{\mathrm{std}}_{\mathcal{O},W\Wb}$). Applying $(\QBV + \dsusy)[(\partial_{+\dot{a}}\ghc^C)V_+{}^{\dot{a}E}] = +(\partial_{+\dot{a}}\ghc^C)(\partial_+{}^{\dot{a}}\ghc^E) + 2(\partial_{+\dot{a}}\ghc^C)\bar{\lambda}^{\dot{a}E}$, $(\QBV + \dsusy)[V_{+\dot{a}}{}^C(\partial_+{}^{\dot{a}}\ghc^E)] = -(\partial_{+\dot{a}}\ghc^C)(\partial_+{}^{\dot{a}}\ghc^E) + 2\bar{\lambda}^{\dot{a}C}(\partial_{+\dot{a}}\ghc^E)$, and $(\QBV + \dsusy)\PacZ(F^L) = F^L$ inside $-J(\QBV + \dsusy)h_{\mathrm{Kon},I}{}^J(t)$ reproduces $(1 - t)(\Theta_{\mathrm{std},I}{}^J|_{g^2} - \Theta_{\mathrm{split},I}{}^J) + (1 - t)^2\mathcal{A}(\Gamma^{\mathrm{std}}_{\mathcal{O},W\Wb})$ term for term.
+\end{proofpart}
+\begin{proofpart}{Proof of (ii): Skew determinant cancellation of $\tau_{\mathrm{tot}}$ in split gauge}
+In Tier~(b), every internal propagator carries $k_{a,+\dot{b}}$, so $q'_{+\dot{b}}q'_+{}^{\dot{b}} = 0$ kills the $(q')^2$ contraction and~\eqref{eq:kstar-konishi} cancels one power of $\tau_{\mathrm{tot}}$ to isolate the cut proper time $\tau_m$:
+\begin{equation}\label{eq:skew-tau}
+k_{2,+\dot{b}}^* k_{3,+}^{*\dot{b}} = +\frac{\tau_1}{\tau_{\mathrm{tot}}}\,p_{1,+\dot{b}}p_{2,+}{}^{\dot{b}},\quad
+k_{1,+\dot{b}}^* k_{3,+}^{*\dot{b}} = -\frac{\tau_2}{\tau_{\mathrm{tot}}}\,p_{1,+\dot{b}}p_{2,+}{}^{\dot{b}},\quad
+k_{1,+\dot{b}}^* k_{2,+}^{*\dot{b}} = +\frac{\tau_3}{\tau_{\mathrm{tot}}}\,p_{1,+\dot{b}}p_{2,+}{}^{\dot{b}}.
+\end{equation}
+Thus $\tau_m = 0$ ($-K_0$) vanishes identically, while $\tau_m = \eps$ gives $\frac{1}{16\pi^2}\int_{[1,\infty)^2}\frac{\dd u\,\dd v}{(1+u+v)^3} = \frac{1}{96\pi^2}$, yielding $\mathcal{A}_t(\Gamma^{\mathrm{split}}_{\mathcal{O},\psi_+}) = \frac{t(3-2t)}{9}\Theta_{\mathrm{split},I}{}^J$, $\mathcal{A}_t(\Gamma^{\mathrm{split}}_{\mathcal{O},\bar{F}^\ddagger}) = \frac{2t^2}{9}\Theta_{\mathrm{split},I}{}^J$ (whose $\mp\frac{2t^2}{9}$ pieces cancel!), and $\frac{t}{3}\Theta_{\mathrm{split},I}{}^J$ on the remaining two cuts, rotating along $t'' \in [0,1]$ via~\eqref{eq:kon-split-four}.\qedhere
+\end{proofpart}
+\end{proof}
+
+\subsection{Simplex median tiling, arbitrary holomorphic derivative towers, and all 16 BPS pairs}
+\label{subsec:all-16-pairs}
+
+To extend Proposition~\ref{prop:konishi-open} across every pair of $\frac{1}{16}$-BPS letters $\mathcal{X}, \mathcal{Y} \in \{\ghc^A, \bar{\phi}_I, \hat{\psi}_+{}^I, \fhat{}_A\}$ and arbitrary holomorphic derivative towers $\big(\partial_{+\dot{c}_1}\cdots\partial_{+\dot{c}_{m_1}}\mathcal{X}\big)(x)\big(\partial_{+\dot{d}_1}\cdots\partial_{+\dot{d}_{m_2}}\mathcal{Y}\big)(x)$ ($m_1, m_2 \ge 0$), package all derivative orders into the shifted two-point product $\mathcal{X}(x')\,\mathcal{Y}(x'') = (\ee^{\theta_1^{\dot{c}}\partial_{+\dot{c}}}\mathcal{X})(x)(\ee^{\theta_2^{\dot{d}}\partial_{+\dot{d}}}\mathcal{Y})(x)$. Normalizing $x_i := \tau_i / \tau_{\mathrm{tot}}$ maps the three proper-time cuts onto the three median sectors of the $2$-simplex $\Delta_2 = \{x_1 + x_2 + x_3 = 1\}$ (Figure~\ref{fig:simplex-and-atlas}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.96cm, y=0.96cm, lbl/.style={font=\fontsize{6.2}{7.0}\selectfont}, plbl/.style={font=\scriptsize\bfseries, text=PineGreen!85!black}]
+  % Panel (a): Median simplex tiling
+  \begin{scope}[shift={(0, 0.10)}]
+    \node[plbl, text=NavyBlue!85!black, anchor=west] at (-0.10, 2.68) {(a) Median sectors of $\Delta_2$};
+    \coordinate (E1) at (1.50, 2.25);
+    \coordinate (E2) at (0.10, 0.15);
+    \coordinate (E3) at (2.90, 0.15);
+    \coordinate (G) at (1.50, 0.85);
+    \fill[BrickRed!14] (E2) -- (E3) -- (G) -- cycle;
+    \fill[PineGreen!14] (E1) -- (E3) -- (G) -- cycle;
+    \fill[RoyalBlue!14] (E1) -- (E2) -- (G) -- cycle;
+    \draw[line width=0.7pt] (E1) -- (E2) -- (E3) -- cycle;
+    \draw[black!55, densely dashed, line width=0.5pt] (E1) -- (G) (E2) -- (G) (E3) -- (G);
+    \fill (G) circle (1.2pt);
+    \node[lbl, anchor=south] at (E1) {$x_1=1$};
+    \node[lbl, anchor=north east] at (E2) {$x_2=1$};
+    \node[lbl, anchor=north west] at (E3) {$x_3=1$};
+    \node[lbl] at (1.50, 0.42) {$\Sigma_1$};
+    \node[lbl] at (2.05, 1.15) {$\Sigma_2$};
+    \node[lbl] at (0.95, 1.15) {$\Sigma_3$};
+  \end{scope}
+
+  % Panel (b): Pure-gauge BF loop
+  \begin{scope}[shift={(4.15, 0.00)}]
+    \node[plbl, anchor=west] at (-0.05, 2.78) {(b) Pure-gauge $BF$ loop};
+    \node[fins, label=left:{\fontsize{6}{6.8}\selectfont$\ghc^A\fhat{}_B$}] (O) at (0.65, 1.15) {};
+    \node[fvtx, fill=PineGreen!85!black, label=above:{\fontsize{5.8}{6.6}\selectfont$C\ghb\ghc^2$}] (I1) at (1.98, 1.88) {};
+    \node[fvtx, fill=PineGreen!85!black, label=below:{\fontsize{5.8}{6.6}\selectfont$C\ghb\ghc^2$}] (I2) at (1.98, 0.42) {};
+    \draw[fhol] (O) -- (I1);
+    \draw[fcut] (I1) -- (I2);
+    \draw[fhol] (I2) -- (O);
+    \draw[fgho] (I1) -- (2.92, 2.04) node[right=0.4pt, lbl] {$\ghc^C$};
+    \draw[fgho] (I2) -- (2.92, 0.26) node[right=0.4pt, lbl] {$\ghc^E$};
+    \node[lbl] at (1.80, -0.42) {$\{\ghc^M, \fhat{}_N\}_{\mathrm{hol}} = +4\delta^M{}_N$};
+  \end{scope}
+
+  % Panel (c): Mixed BF--betagamma loop
+  \begin{scope}[shift={(8.25, 0.00)}]
+    \node[plbl, anchor=west] at (-0.05, 2.78) {(c) Mixed $BF$--$\beta\gamma$ loop};
+    \node[fins, label=left:{\fontsize{6}{6.8}\selectfont$\bar{\phi}_I\fhat{}_B$}] (O) at (0.65, 1.15) {};
+    \node[fvtx, fill=PineGreen!85!black, label=above:{\fontsize{5.8}{6.6}\selectfont$\ghc t\gamma\beta$}] (I1) at (1.98, 1.88) {};
+    \node[fvtx, fill=PineGreen!85!black, label=below:{\fontsize{5.8}{6.6}\selectfont$C\ghb\ghc^2,\ghc t\gamma\beta$}] (I2) at (1.98, 0.42) {};
+    \draw[fhol] (O) -- (I1);
+    \draw[fcut] (I1) -- (I2);
+    \draw[fhol] (I2) -- (O);
+    \draw[fbos] (I1) -- (2.92, 2.04) node[right=0.4pt, lbl] {$\bar{\phi}_K$};
+    \draw[fgho] (I2) -- (2.92, 0.26) node[right=0.4pt, lbl] {$\ghc^E$};
+    \node[lbl] at (1.80, -0.42) {$t\text{--}C$ and $t\text{--}t$ channels};
+  \end{scope}
+
+  % Panel (d): Superpotential \Wb(\gamma) loop
+  \begin{scope}[shift={(12.35, 0.00)}]
+    \node[plbl, anchor=west] at (-0.05, 2.78) {(d) Superpotential $\Wb(\gamma)$};
+    \node[fins, label=left:{\fontsize{6}{6.8}\selectfont$\hat{\psi}_+{}^I\hat{\psi}_+{}^J$}] (O) at (0.70, 1.15) {};
+    \node[fvtx, fill=PineGreen!85!black, label=above:{\fontsize{5.8}{6.6}\selectfont$\ghc t\gamma\beta$}] (I1) at (2.02, 1.88) {};
+    \node[fvtx, fill=PineGreen!85!black, label=below:{\fontsize{5.8}{6.6}\selectfont$\Wb(\gamma)$}] (I2) at (2.02, 0.42) {};
+    \draw[fhol] (O) -- (I1);
+    \draw[fcut] (I1) -- (I2);
+    \draw[fhol] (I2) -- (O);
+    \draw[fgho] (I1) -- (2.95, 2.04) node[right=0.4pt, lbl] {$\ghc^E$};
+    \draw[fbos] (I2) -- (2.95, 0.26) node[right=0.4pt, lbl] {$\bar{\phi}_K$};
+    \node[lbl] at (1.85, -0.42) {$\iota^{(t'')}(8\gamma^{(2)}_M) \to \bar{F}_M$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Simplex tiling and microscopic holomorphic triangle families (Proposition~\ref{prop:all-16-pairs}): (a) the three cuts $m \in \{1,2,3\}$ map $[1,\infty)^2$ bijectively onto the median sectors $\Sigma_1, \Sigma_2, \Sigma_3$ tiling $R_1 \cong \Delta_2$; (b)--(d) pure-gauge $BF$, mixed $BF$--$\beta\gamma$, and superpotential $\Wb(\gamma)$ triangles generating Table~\ref{tab:all-16-pairs}.}
+\label{fig:simplex-and-atlas}
+\end{figure}
+
+\begin{proposition}[All-derivative Gaussian nullity, all 16 BPS pairs, and $(t, t')$-homotopy]\label{prop:all-16-pairs}
+Let $R_1 := \{(r_1, r_2) \in \RR_{\ge 0}^2 : r_1 + r_2 \le 1\}$ parameterize $\Delta_2$ via $(x_1, x_2, x_3) = (r_1, r_2, 1 - r_1 - r_2)$, and define the two-site homotopy $h_{\mathrm{ac},0}^{(2)} := \frac{1}{2}\big(\PacZ\otimes\id + \id\otimes\PacZ + (\iota\pi)\otimes\PacZ + \PacZ\otimes(\iota\pi)\big)$ on $\sE_{x_1}\otimes\sE_{x_2}$ ($[\QBV+\dsusy, h_{\mathrm{ac},0}^{(2)}] = \id\otimes\id - (\iota\pi)\otimes(\iota\pi)$):
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+  \item \emph{Median tiling and all-derivative Gaussian nullity:} For each cut $m \in \{1,2,3\}$ with uncut lines $a < b$, setting $\tau_m = \eps$ and $(\tau_a, \tau_b) = (\eps u, \eps v)$ maps $[1,\infty)^2$ bijectively onto $\Sigma_m = \{x \in \Delta_2 : x_m \le x_a, x_b\}$ with $\dd r_1\,\dd r_2 = \frac{\dd u\,\dd v}{(1+u+v)^3}$ ($\vol\Sigma_m = \frac{1}{6}$), tiling $R_1$ upon summing $m \in \{1,2,3\}$. In any triangle with purely holomorphic internal numerators $k_{+\dot{b}}$, inserting $(m_1, m_2) \ge 0$ holomorphic derivatives produces zero UV divergences and sets $q'_{+\dot{f}} \mapsto 0$ inside the $\dd^4q'$ Gaussian integral via $\delta^{\mu\nu}(\sigma_\mu)_{+\dot{f}_1}(\sigma_\nu)_{+\dot{f}_2} = -2\varepsilon_{++}\varepsilon_{\dot{f}_1\dot{f}_2} = 0$, evaluating external outputs at $x_1 = x' + r_1(x'' - x')$, $x_2 = x' + (r_1 + r_2)(x'' - x')$ with rational moments $\int_{R_1}\dd r_1\,\dd r_2\,r_1^a r_2^b(1 - r_1 - r_2)^c = \frac{a!\,b!\,c!}{(a + b + c + 2)!}$.
+  \item \emph{Universal odd-Poisson simplex kernel and all 16 BPS pairs:} At $(t, t', t'') = (1, 1, 1)$, summing the three $(0,q)$-form cuts on any pair $\mathcal{X}, \mathcal{Y} \in \{\ghc^A, \bar{\phi}_I, \hat{\psi}_+{}^I, \fhat{}_A\}$ gives
+  \begin{equation}\label{eq:odd-poisson-simplex}
+  s_1^{\mathrm{hol}}\big[\mathcal{X}(x')\,\mathcal{Y}(x'')\big] = \frac{1}{32\pi^2}\int_{R_1}\dd r_1\,\dd r_2\,\Big\{\partial_{+\dot{a}}\big(s_0\mathcal{X}\big)\big|_{x_1},\; \partial_+{}^{\dot{a}}\big(s_0\mathcal{Y}\big)\big|_{x_2}\Big\}_{\mathrm{hol}},
+  \end{equation}
+  with elementary pairings $\{\ghc^M, \fhat{}_N\}_{\mathrm{hol}} = +4\,\delta^M{}_N = -\{\fhat{}_N, \ghc^M\}_{\mathrm{hol}}$ and $\{\hat{\psi}_+{}^M, \bar{\phi}_N\}_{\mathrm{hol}} = +\ii\sqrt{2}\,\delta^M{}_N = -\{\bar{\phi}_N, \hat{\psi}_+{}^M\}_{\mathrm{hol}}$ (right derivative on slot $1$, left derivative on slot $2$), yielding every entry of Table~\ref{tab:all-16-pairs}.
+  \item \emph{Two-site $(t, t')$-homotopy across $\Qstd \to \Qmid \to \Qsplit$:} At $(m_1, m_2) = (0, 0)$, the cut amplitude $\Theta_{t,t'}(\mathcal{X}, \mathcal{Y})$ is pole-free once line components are summed, quadratic in $t$, constant in $t'$ on all 15 pairs other than $(\fhat, \fhat)$ (and affine in $t'$ on $(\fhat, \fhat)$), and obeys
+  \begin{equation}\label{eq:two-leg-homotopy}
+  \Theta_{t,t'}(\mathcal{X}, \mathcal{Y}) = \big(\iota\pi\otimes\iota\pi\big)\Theta_{t,t'}(\mathcal{X}, \mathcal{Y}) + (\QBV + \dsusy)\,h_{\mathrm{ac},0}^{(2)}\big(\Theta_{t,t'}(\mathcal{X}, \mathcal{Y})\big),
+  \end{equation}
+  where $(\iota\pi\otimes\iota\pi)\Theta_{t,t'}(\mathcal{X}, \mathcal{Y}) = \Theta_{\mathrm{hol}}(\mathcal{X}, \mathcal{Y})$ is $(t, t')$-independent and free of $\log\frac{3}{2}$ (on $(\fhat, \fhat)$, the raw split amplitude at $(t, t') = (1, 1)$ retains a nonzero $(\QBV + \dsusy)h_{\mathrm{ac},0}^{(2)}\Theta_{1,1}$ coboundary from $k^2\PacZ$ contact lines, while on all other 15 pairs $h_{\mathrm{ac},0}^{(2)}\Theta_{1,1} = 0$). In $\Qstd$ at $(m_1, m_2) \ge 1$, non-holomorphic internal lines generate non-covariant logarithmic operator counterterms locked by Lemma~\ref{lem:cut-scaling}, leaving the identical $(R_1, \Theta_{\mathrm{hol}})$ cohomology class.
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.8pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}l l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{BPS Pair $(\mathcal{X}, \mathcal{Y})$} & \textbf{$\Qstd$ Channels} & \textbf{$\Qsplit \to \Ehol$} & \textbf{Exact Integrand $\mathcal{K}_{\mathrm{hol}}(\mathcal{X}, \mathcal{Y})$ of $32\pi^2\,s_1^{\mathrm{hol}}\big[\mathcal{X}(x')\,\mathcal{Y}(x'')\big]$} \\
+\midrule
+$\bar{\phi}_I\,\hat{\psi}_+{}^J,\; \hat{\psi}_+{}^I\,\bar{\phi}_J$ & Yukawa $+$ $W\Wb$ & $\beta\gamma$--$BF$ cuts & $+\ii\sqrt{2}\,g^2\big[(t_C)^K{}_I(t_E)^J{}_K;\; (t_C)^I{}_K(t_E)^K{}_J\big](\partial_{+\dot{a}}\ghc^C|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2})$ \\
+$\ghc^A\,\fhat{}_B,\; \fhat{}_A\,\ghc^B$ & gluon--ghost & $BF$ cuts & $-4g^2\big[C^A{}_{FC}C^F{}_{BE};\; C^F{}_{AC}C^B{}_{FE}\big](\partial_{+\dot{a}}\ghc^C|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2})$ \\
+$\bar{\phi}_I\,\fhat{}_B,\; \fhat{}_A\,\bar{\phi}_J$ & scalar--gluon & $\beta\gamma$--$BF$ cuts & $-4g^2(t_E)^L{}_I(t_B)^K{}_L(\partial_{+\dot{a}}\ghc^E|_{x_1})(\partial_+{}^{\dot{a}}\bar{\phi}_K|_{x_2}) + 4\ii g^2(t_F)^K{}_I C^F{}_{BE}(\partial_{+\dot{a}}\bar{\phi}_K|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2})$ \emph{(opposite signs on $\fhat{}_A\bar{\phi}_J$)} \\
+$\hat{\psi}_+{}^I\,\fhat{}_B,\; \fhat{}_A\,\hat{\psi}_+{}^J$ & fermion--gluon $+$ $\Wb$ & $BF + \gamma^{(2)}$ cuts & $-4g^2(t_E)^I{}_L(t_B)^L{}_K(\partial_{+\dot{a}}\ghc^E|_{x_1})(\partial_+{}^{\dot{a}}\hat{\psi}_+{}^K|_{x_2}) + 4\ii g^2(t_F)^I{}_K C^F{}_{BE}(\partial_{+\dot{a}}\hat{\psi}_+{}^K|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2}) + 4\sqrt{2}\,g\Wb^{IKM}(t_B)^L{}_M(\partial_{+\dot{a}}\bar{\phi}_K|_{x_1})(\partial_+{}^{\dot{a}}\bar{\phi}_L|_{x_2})$ \\
+$\hat{\psi}_+{}^I\,\hat{\psi}_+{}^J$ & Yukawa--$\Wb$ & $\gamma^3$ cuts & $-2\ii g\big[(t_E)^I{}_M\Wb^{MJK}(\partial_{+\dot{a}}\ghc^E|_{x_1})(\partial_+{}^{\dot{a}}\bar{\phi}_K|_{x_2}) + \Wb^{IKM}(t_E)^J{}_M(\partial_{+\dot{a}}\bar{\phi}_K|_{x_1})(\partial_+{}^{\dot{a}}\ghc^E|_{x_2})\big]$ \\
+$\fhat{}_A\,\fhat{}_B$ & gauge $+$ matter & $BF + \beta\gamma$ $+$ $\PacZ$ & $+4g^2\big[C^E{}_{AF}C^F{}_{BG}(\partial_{+\dot{a}}\fhat{}_E|_{x_1})(\partial_+{}^{\dot{a}}\ghc^G|_{x_2}) - C^F{}_{AE}C^H{}_{BF}(\partial_{+\dot{a}}\ghc^E|_{x_1})(\partial_+{}^{\dot{a}}\fhat{}_H|_{x_2})\big] - 8\sqrt{2}\,\ii g^2\big[(t_A)^N{}_M(t_B)^L{}_N(\partial_{+\dot{a}}\hat{\psi}_+{}^M|_{x_1})(\partial_+{}^{\dot{a}}\bar{\phi}_L|_{x_2}) - (t_A)^K{}_M(t_B)^M{}_N(\partial_{+\dot{a}}\bar{\phi}_K|_{x_1})(\partial_+{}^{\dot{a}}\hat{\psi}_+{}^N|_{x_2})\big]$ \\
+Remaining 6 pairs & $0$ (sum to $0$ on $\bar{\phi}\bar{\phi}$) & $0$ ($(\ghb,\beta)=0$) & $0\quad\big(\ghc\ghc,\; \ghc\bar{\phi},\; \bar{\phi}\ghc,\; \ghc\hat{\psi}_+,\; \hat{\psi}_+\ghc,\; \bar{\phi}\bar{\phi}\big)$ \\
+\bottomrule
+\end{tabularx}
+\caption{Complete one-loop supercharge integrands across all 16 ordered BPS pairs for general $(\fg, \cR, W, \Wb)$ and arbitrary holomorphic derivative towers $(m_1, m_2) \ge 0$ via $x_1 = x' + r_1(x'' - x')$ and $x_2 = x' + (r_1 + r_2)(x'' - x')$.}
+\label{tab:all-16-pairs}
+\end{table}
+
+\begin{proof}
+We establish~(i)--(iii) in sequence.
+\begin{proofpart}{Proof of (i): Jacobian on $\Sigma_m$ and $\varepsilon_{++} = 0$ Wick nullity}
+For $m = 1$ ($\tau_1 = \eps, \tau_2 = \eps u, \tau_3 = \eps v$), $(r_1, r_2) = (\frac{1}{1+u+v}, \frac{u}{1+u+v})$ has Jacobian $|\det\partial(r_1, r_2)/\partial(u, v)| = (1 + u + v)^{-3}$ onto $\Sigma_1 = \{r_1 \le r_2, 2r_1 + r_2 \le 1\}$, and cyclic permutation covers $\Sigma_2, \Sigma_3$. Under $q = q' + k_1^*$, $\SO(4)$-invariant Gaussian Wick contractions pair $q'_\mu q'_\nu \mapsto \delta_{\mu\nu}/(2\tau_{\mathrm{tot}})$, which vanishes against $(\sigma^\mu)_{+\dot{f}_1}(\sigma^\nu)_{+\dot{f}_2} = 0$, evaluating $(-k_1, +k_3)$ at $(-k_1^*, +k_3^*)$~\eqref{eq:kstar-konishi} and producing the $(x_1, x_2)$ simplex shift.
+\end{proofpart}
+\begin{proofpart}{Proof of (ii): Dolbeault propagators and graded Leibniz evaluation}
+In $(\Ehol, \dbar^*)$, combining $(\pm\frac{1}{4})^2 k_{a,+\dot{b}}k_{b,+}{}^{\dot{b}}$ from~\eqref{eq:Phol-rules} with the vertex volume factor $-\Omega\wedge\dd x^{-\dot{+}}\wedge\dd x^{-\dot{-}} = 8\,\dd^4x$ and dictionary~\eqref{eq:hol-action-dict} ($\ghb^{(0)}_M = -\frac{1}{4}\fhat{}_M$, $\beta^{(0)M} = -\frac{\ii}{\sqrt{2}}\hat{\psi}_+{}^M$) produces $\{\ghc^M, \fhat{}_N\}_{\mathrm{hol}} = +4\delta^M{}_N$ and $\{\hat{\psi}_+{}^M, \bar{\phi}_N\}_{\mathrm{hol}} = +\ii\sqrt{2}\delta^M{}_N$, while~\eqref{eq:skew-tau} and~(i) tile $R_1$ to give~\eqref{eq:odd-poisson-simplex}. Applying right differentiation on $s_0\mathcal{X}$ and left differentiation on $s_0\mathcal{Y}$ across~\eqref{eq:s0-bps-letters} yields every row of Table~\ref{tab:all-16-pairs}.
+\end{proofpart}
+\begin{proofpart}{Proof of (iii): $(\QBV + \dsusy)$-closure and $f_{++}^{(2)}$ bubble nullity}
+On two-letter cuts at $(m_1, m_2) = (0, 0)$, $(\QBV + \dsusy)\Theta_{t,t'} = 0$ holds because $s_0\mathcal{X}$ and $s_0\mathcal{Y}$ carry two letters with zero bulk loop left over; applying $[\QBV + \dsusy, h_{\mathrm{ac},0}^{(2)}] = \id\otimes\id - (\iota\pi)\otimes(\iota\pi)$ gives~\eqref{eq:two-leg-homotopy}, while every $f_{++}^{(2)A} = +\frac{g}{2}C^A{}_{BC}V_{+\dot{a}}{}^B V_+{}^{\dot{a}C}$ two-vertex bubble vanishes before integration by $(\sigma^\mu)_{+\dot{a}}(\sigma_\mu)_{+\dot{b}} = 0$.\qedhere
+\end{proofpart}
+\end{proof}
+
+\subsection{Covariantization \texorpdfstring{$\partial_{+\dot{a}} \mapsto \nabla_{+\dot{a}}$}{partial -> nabla} and all-loop split-gauge dropout}
+\label{subsec:dropout}
+
+Why do physical gauge-invariant outputs carry symmetrized gauge-covariant derivatives $\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_k)}$ even though Table~\ref{tab:all-16-pairs} displays ordinary partial derivatives $\partial_{+\dot{a}}$, and why do quartic vertices, $m \ge 2$ contact cycles, and $W(\phi)$ drop out in $\Qsplit$ to all loop orders?
+
+\begin{theorem}[Symmetrized covariantization and all-loop split-gauge dropout]\label{thm:split-dropout}
+Work in Definition~\ref{def:n1-bv-action} for compact semisimple $\fg$ and finite-dimensional $\cR$:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+  \item \emph{All-loop symmetrized covariantization and half-covariant BRST primitive:} On any representation $(\mathcal{V}, \rho_{\mathcal{V}})$ of $\fg$, $[\nabla_{+\dot{a}}, \nabla_{+\dot{b}}]X = +\ii g\,\varepsilon_{\dot{a}\dot{b}}\,f_{++}{}^A\rho_{\mathcal{V}}(t_A)X$ and $\pi_\infty\big(\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_k)}X\big) = \partial_{+(\dot{a}_1}\cdots\partial_{+\dot{a}_k)}(\pi_\infty X)$ (since $\PacZ V_\mu = 0 \implies \pi_\infty V_{+\dot{a}} = 0$). For any coadjoint composite $J_A \in \fg^*$ ($s_0 J_A = +g C^B{}_{AE}\ghc^E J_B$), the half-covariant local primitive
+  \begin{equation}\label{eq:half-cov-K}
+  \mathcal{K}(V_+, J) := V_{+\dot{a}}{}^A\Big(\partial_+{}^{\dot{a}}J_A + \tfrac{g}{2}C^B{}_{AE}V_+{}^{\dot{a}E}J_B\Big),\qquad
+  s_0\,\mathcal{K}(V_+, J) = -\big(\partial_{+\dot{a}}\ghc^A\big)\big(\partial_+{}^{\dot{a}}J_A\big) - 2\,\bar{\lambda}_{\dot{a}}{}^A\big(\nabla_+{}^{\dot{a}}J\big)_A
+  \end{equation}
+  holds pointwise to all orders in $g$: in $\Qsplit$, all order-$g^3$ external-$V_\mu$ loop diagrams vanish identically graph by graph, so adding $\hbar\,\mathcal{K}(V_+, J)$ simultaneously eliminates $\ghc^A$ and completes $\partial_+ \mapsto \nabla_+$ (whereas in $\Qstd$, order-$g^3$ boxes and $f_{++}^{(2)}$ triangles reproduce $\partial_+ \mapsto \nabla_+$ at cohomology class level via $\delta_1 U^{(2)} + \kappa\cdot s_0\mathcal{K}(V_+, J)$).
+  \item \emph{Quartic dropout, 11-letter $\Supp(\PacZ)$ contact matching, and $(\ghb, \beta)$ counting:} In $\Qsplit$, every monomial of $S^{(4)}$ carries two legs in $\{V_+, \phi\}$ ($\PacZ = \pi = 0$), so a single $K_L$ cut absorbs at most one leg and kills $S^{(4)}$ pointwise. By Theorem~\ref{thm:gauges-sdr}(ii), every cubic monomial of $S^{(3)}$ carries at most one letter of $\Supp(\PacZ)$~\eqref{eq:pac-support}, so $\Pac$-edges form a vertex-disjoint matching and \emph{every} pure-contact cycle $(K_L, \Pac, \dots, \Pac)$ of $m \ge 3$ cubic vertices vanishes before integration, while $m = 2$ bubbles cancel by boson--fermion supersymmetry pairing and connected holomorphic subgraphs $C$ obey $0 \le 1 - b_1(C) - V_{\Wb}(C) - E_{\mathrm{out}}(C)$ ($E_{\mathrm{out}}(C) \ge 1 \implies b_1(C) = 0$).
+  \item \emph{All-loop chiral-charge decoupling of $W(\phi) = (\Wb(\bar{\phi}))^\dagger$:} Under the chiral matter charge
+  \begin{equation}\label{eq:chi-charge}
+  \chi := \sum_{\substack{I\in\{1,\dots,\dim\cR\}\\\mathrm{matter\ components}}}\big(\#\phi^I + \#\psi_-{}^I - \#\phi^\ddagger_I - \#\psi^{\ddagger -}{}_I\big),
+  \end{equation}
+  $\chi(P^{\mathrm{split}}) = \chi(K_L) = 0$, $\chi(v) \ge 0$ on all vertices of $S_{\mathrm{int}}$, $\chi(\mathcal{L}_W) \ge +1$, and $\chi = 0$ on $\iota(\Ehol)$, so $\sum_{\substack{v\in V(\Gamma)\\\mathrm{vertices}}}\chi(v) = \chi_{\mathrm{ext}} = 0$ excludes every $W(\phi)$-vertex from bare $\Qsplit$ graphs at all loop orders and confines all $W$-dependent counterterms inside the $(\QBV + \dsusy)$-contractible ideal $F^1 := \{\chi \ge 1\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}, xkill/.style={line width=0.85pt, draw=BrickRed!85!black}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.15, 2.25) {(a)};
+    \node[fvtx] (v) at (1.30, 1.05) {};
+    \draw[fglu] (v) -- (0.38, 1.80) (v) -- (0.38, 0.30) (v) -- (2.22, 1.80);
+    \draw[fcut] (v) -- (2.35, 0.38);
+    \node[lbl, anchor=east] at (0.36, 1.82) {$V_{+\dot{a}}$};
+    \node[lbl, anchor=east] at (0.36, 0.28) {$V_-$};
+    \node[lbl, anchor=west] at (2.24, 1.82) {$V_{+\dot{b}}$};
+    \draw[xkill] (0.18, 1.62) -- (0.56, 2.00) (0.18, 2.00) -- (0.56, 1.62);
+    \node[lbl, text=BrickRed!85!black] at (1.35, -0.18) {quartic $S^{(4)}$ dropout};
+  \end{scope}
+  \begin{scope}[shift={(5.1,0)}]
+    \node[tag] at (-0.15, 2.25) {(b)};
+    \node[fvtx] (c1) at (0.75, 1.72) {};
+    \node[fvtx] (c2) at (2.15, 1.72) {};
+    \node[fvtx] (c3) at (1.45, 0.42) {};
+    \draw[fcon] (c1) -- node[above=1pt, lbl, text=RoyalBlue!85!black] {$\PacZ$} (c2);
+    \draw[fcon] (c2) -- node[right=2pt, lbl, text=RoyalBlue!85!black] {$\PacZ$} (c3);
+    \draw[fcut] (c3) -- node[left=2pt, lbl, text=BrickRed!85!black] {$K_L$} (c1);
+    \draw[xkill] (1.97, 1.54) -- (2.33, 1.90) (1.97, 1.90) -- (2.33, 1.54);
+    \node[lbl, text=BrickRed!85!black] at (1.45, -0.18) {$\le 1$ $\Supp(\PacZ)$ leg per $S^{(3)}$};
+  \end{scope}
+  \begin{scope}[shift={(10.2,0)}]
+    \node[tag] at (-0.15, 2.25) {(c)};
+    \node[fvtx] (w) at (1.30, 1.05) {};
+    \draw[fbos] (0.30, 1.78) -- (w);
+    \draw[ffer] (0.30, 0.32) -- (w);
+    \draw[ffer] (w) -- (2.30, 1.05);
+    \node[lbl, anchor=east] at (0.28, 1.80) {$\phi$};
+    \node[lbl, anchor=east] at (0.28, 0.30) {$\psi_+$};
+    \node[lbl, anchor=west] at (2.32, 1.05) {$\psi_-$};
+    \node[lbl] at (1.30, 1.55) {$\chi \ge +1$};
+    \draw[xkill] (1.10, 0.85) -- (1.50, 1.25) (1.10, 1.25) -- (1.50, 0.85);
+    \node[lbl, text=BrickRed!85!black] at (1.30, -0.18) {$\chi(P^{\mathrm{split}}) = \chi_{\mathrm{ext}} = 0$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Three all-loop split-gauge dropout mechanisms (Theorem~\ref{thm:split-dropout}): (a) quartic $S^{(4)}$ vertices carry two $\{V_+, \phi\}$ legs annihilated by $\pi$ and $P^{\mathrm{split}}$; (b) 11-letter $\Supp(\PacZ)$ matching kills every $m \ge 3$ contact cycle at the shared vertex; (c) chiral charge $\chi$ excludes $W(\phi)$ vertices at all loops.}
+\label{fig:split-dropout}
+\end{figure}
+
+\begin{proof}
+We verify all three parts directly.
+\begin{proofpart}{Proof of (i): Pointwise BRST algebra of $\mathcal{K}(V_+, J)$}
+Differentiating~\eqref{eq:half-cov-K} via~\eqref{eq:soldering} gives $s_0(V_{+\dot{a}}{}^A\partial_+{}^{\dot{a}}J_A) = -(\partial_{+\dot{a}}\ghc^A)(\partial_+{}^{\dot{a}}J_A) - 2\bar{\lambda}_{\dot{a}}{}^A(\partial_+{}^{\dot{a}}J_A) - g C^B{}_{EA}(\partial_{+\dot{a}}\ghc^E)V_+{}^{\dot{a}A}J_B$, while $s_0(\frac{g}{2}C^B{}_{AE}V_{+\dot{a}}{}^A V_+{}^{\dot{a}E}J_B)$ cancels $-g C^B{}_{EA}(\partial_{+\dot{a}}\ghc^E)V_+{}^{\dot{a}A}J_B$, adds $-2g C^B{}_{AE}\bar{\lambda}_{\dot{a}}{}^A V_+{}^{\dot{a}E}J_B$, and kills all $g^2\ghc V_+ V_+ J$ terms by the Jacobi identity.
+\end{proofpart}
+\begin{proofpart}{Proof of (ii): Vertex-disjoint matching of $\PacZ$ and $(\ghb, \beta)$ Euler relation}
+In any $m \ge 3$ cycle $(K_L, \Pac, \dots, \Pac)$, at least two $\Pac$ edges meet at a single cubic vertex $v$ of $S^{(3)}$, requiring $v$ to supply two distinct letters in $\Supp(\PacZ)$~\eqref{eq:pac-support}, which is empty by Theorem~\ref{thm:gauges-sdr}(ii) (Figure~\ref{fig:split-dropout}(b)). On any holomorphic component $C$, each gauge/matter vertex supplies $+1$ $(\ghb,\beta)$ leg and each $\Wb$ vertex supplies $0$, while $E_{\mathrm{int}}(C) + E_{\mathrm{out}}(C)$ edges consume $(\ghb,\beta)$ legs, leaving $(V(C) - V_{\Wb}(C)) - E_{\mathrm{int}}(C) - E_{\mathrm{out}}(C) = 1 - b_1(C) - V_{\Wb}(C) - E_{\mathrm{out}}(C) \ge 0$.
+\end{proofpart}
+\begin{proofpart}{Proof of (iii): Conservation of $\chi$ and Euler contraction of $F^1$}
+Solely $\langle\psi_-{}^I, \phi^\ddagger_J\rangle$ inside $P^{\mathrm{split}}$ touches $(\phi, \psi_-, \phi^\ddagger, \psi^{\ddagger -})$, with net charge $\chi = +1 - 1 = 0$, and $K_L$ pairs fields with their own antifields ($\chi = 0$). Since $\chi(v) \ge 0$ on all $S_{\mathrm{int}}$ vertices and $\chi(\mathcal{L}_W) \ge +1$ while $\chi(\iota\Ehol) = 0$, $\sum_{\substack{v\in V(\Gamma)\\\mathrm{vertices}}} \chi(v) = 0$ forces $\#(W) = 0$, and $h_\chi := \int_0^1\frac{\dd s}{s}\sum_{\substack{I\in\{1,\dots,\dim\cR\}\\\mathrm{matter\ components}}}\frac{\ii}{\sqrt{2}}(\phi^I\partial_{\psi_-{}^I} - \psi^{\ddagger -}{}_I\partial_{\phi^\ddagger_I})$ satisfies $[\QBV + \dsusy, h_\chi] = \id_{F^1}$.\qedhere
+\end{proofpart}
+\end{proof}

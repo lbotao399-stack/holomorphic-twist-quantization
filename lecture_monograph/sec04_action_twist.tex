@@ -1,0 +1,261 @@
+% ============================================================================
+\section{Four-Dimensional \texorpdfstring{$\mathcal{N}=1$}{N=1} BV Action, SUSY-Preserving \& Split Gauges, and the Classical Twist}
+\label{sec:action-twist}
+% ============================================================================
+
+%Wait: let us check sec03_foundations.tex line 209 right after writing sec04! (In sec03 we left a draft sentence "Wait---let us ensure..." — we will clean that immediately!)
+
+\subsection{Component BV master action and antifield-completed \texorpdfstring{$\frac{1}{16}$}{1/16}-BPS letters}
+\label{subsec:action-bv}
+
+Having established the universal proper-time BV engine in Section~\ref{sec:foundations}, we now write down the concrete four-dimensional $\mathcal{N}=1$ supersymmetric gauge theory $(\fg, \cR, W, \Wb)$ on $\RR^4 \cong \C^2$ whose one-loop and all-loop supercharge we want to compute. Before writing the Lagrangian, we record the exact Euclidean $\Spin(4) \cong \SU(2)_+ \times \SU(2)_-$ and holomorphic coordinate dictionary on $\C^2$ right where it enters the component fields.
+
+\begin{zkmodule}{$\Spin(4) \cong \SU(2)_+ \times \SU(2)_-$, Holomorphic Coordinates on $\C^2$, and Bispinor Calculus}{spin4-hol-coords}
+Choose the complex structure on $\RR^4 \cong \C^2 \ni (z^{\dot{+}}, z^{\dot{-}})$ adapted to the scalar twisting supercharge $Q_- = Q_{a=-}$, so that $\{Q_-, \bar{Q}_{\dot{a}}\} = -2\ii\,\partial_{-\dot{a}}$ identifies $\partial_{-\dot{a}} := (\sigma^\mu)_{-\dot{a}}\partial_\mu = 2\,\partial/\partial\bar{z}^{\dot{a}}$ with the antiholomorphic Cauchy--Riemann operators ($\dbar = \dd\bar{z}^{\dot{a}}\,\partial/\partial\bar{z}^{\dot{a}} = \frac{1}{2}\dd x^{-\dot{a}}\partial_{-\dot{a}}$) and $\partial_{+\dot{a}} := (\sigma^\mu)_{+\dot{a}}\partial_\mu = -2\varepsilon_{\dot{a}\dot{b}}\,\partial/\partial z^{\dot{b}}$ with the two commuting holomorphic derivatives along $\C^2$. For any four-vector $V_\mu$, bispinor components $V_{a\dot{b}} := (\sigma^\mu)_{a\dot{b}}V_\mu$ satisfy
+\begin{equation}\label{eq:bispinor-identities}
+\begin{aligned}
+\delta^{\mu\nu}V_\mu W_\nu &= -\frac{1}{2}\,V^{a\dot{b}}W_{a\dot{b}} = -\frac{1}{2}\Big(V_{+\dot{b}}W_-{}^{\dot{b}} + V_{-\dot{b}}W_+{}^{\dot{b}}\Big),\\
+\partial_{+\dot{a}}\partial_-{}^{\dot{a}} &= -\delta^{\mu\nu}\partial_\mu\partial_\nu = -\Box,\qquad
+\big(\sigma^\mu\big)_{+\dot{a}}\big(\sigma_\mu\big)_{+\dot{b}} = -2\,\varepsilon_{++}\,\varepsilon_{\dot{a}\dot{b}} = 0.
+\end{aligned}
+\end{equation}
+On two-forms, the self-dual chiral field strength of $f_{\mu\nu}{}^A := \partial_\mu V_\nu{}^A - \partial_\nu V_\mu{}^A + g C^A{}_{BC}V_\mu{}^B V_\nu{}^C$ is $f_{ab}{}^A := (S_L^{\mu\nu})_a{}^c\varepsilon_{bc}\,f_{\mu\nu}{}^A$, whose highest-weight $(+,+)$ component reads explicitly
+\begin{equation}\label{eq:fpp-def}
+\fpp{}^A = \frac{1}{2}\Big(\partial_{+\dot{a}}V_-{}^{\dot{a}A} - \partial_{-\dot{a}}V_+{}^{\dot{a}A} + g C^A{}_{BC}V_{+\dot{a}}{}^B V_-{}^{\dot{a}C}\Big) + f_{++}^{(2)A},\qquad
+f_{++}^{(2)A} := +\frac{g}{2}C^A{}_{BC}V_{+\dot{a}}{}^B V_+{}^{\dot{a}C}.
+\end{equation}
+The holomorphic two-form $\Omega := \dd z^{\dot{+}}\wedge\dd z^{\dot{-}}$ satisfies $-\Omega\wedge\dd x^{-\dot{+}}\wedge\dd x^{-\dot{-}} = 8\,\dd^4x$.
+\end{zkmodule}
+
+\begin{definition}[Extended $\mathcal{N}=1$ Euclidean BV action $S(\xi_0)$]\label{def:n1-bv-action}
+Let $\fg$ be a compact Lie algebra with invariant metric $\kappa_{AB}$, $\cR$ a finite-dimensional unitary representation with Hermitian generators $(t_A)^I{}_J$, $\nabla_\mu\phi^I := \partial_\mu\phi^I - \ii g V_\mu{}^A(t_A)^I{}_J\phi^J$, $\nabla_\mu\bar{\phi}_I := \partial_\mu\bar{\phi}_I + \ii g V_\mu{}^A\bar{\phi}_J(t_A)^J{}_I$, chiral superpotential $W(\phi) = \frac{1}{2}m_{IJ}\phi^I\phi^J + \frac{1}{6}W_{IJK}\phi^I\phi^J\phi^K \in (\Sym^{\le 3}\cR^*)^\fg$, and antichiral superpotential $\Wb(\bar{\phi}) = \frac{1}{2}\bar{m}^{IJ}\bar{\phi}_I\bar{\phi}_J + \frac{1}{6}\Wb^{IJK}\bar{\phi}_I\bar{\phi}_J\bar{\phi}_K \in (\Sym^{\le 3}\cR)^\fg$. At fixed commuting chiral spinor $\xi_0{}^a = \delta^a{}_-$ ($\epsilon(\xi_0) = 0$, $\mathrm{gh}(\xi_0) = +1$), the off-shell extended BV master action $S(\xi_0) = \int_{\RR^4}\dd^4x\,\big(\mathcal{L}_{\mathrm{vec}} + \mathcal{L}_{\mathrm{mat}} + \mathcal{L}_{\mathrm{BV},\xi}\big)$ (prior to adding the gauge-fixing trivial pair $(\ghc'_A, B_A)$) is
+\begin{align}
+\mathcal{L}_{\mathrm{vec}} &= \kappa_{AB}\left(\frac{1}{4}f_{\mu\nu}{}^A f^{\mu\nu B} + \ii\,\bar{\lambda}_{\dot{a}}{}^A(\bar{\sigma}^\mu)^{\dot{a}b}\nabla_\mu\lambda_b{}^B - \frac{1}{2}D^A D^B\right),\label{eq:L-vec}\\
+\mathcal{L}_{\mathrm{mat}} &= \delta^{\mu\nu}\nabla_\mu\bar{\phi}_I\nabla_\nu\phi^I + \ii\,\bar{\psi}_{\dot{a}I}(\bar{\sigma}^\mu)^{\dot{a}b}\nabla_\mu\psi_b{}^I - \bar{F}_I F^I\notag\\
+&\quad + \ii\sqrt{2}\,g\Big(\bar{\phi}_I(t_A)^I{}_J\lambda^{aA}\psi_a{}^J - \bar{\psi}_{\dot{a}I}(t_A)^I{}_J\bar{\lambda}^{\dot{a}A}\phi^J\Big)\notag\\
+&\quad - g\,\bar{\phi}_I(t_A)^I{}_J\phi^J D^A - F^I\partial_I W(\phi) - \bar{F}_I\partial^I\Wb(\bar{\phi})\notag\\
+&\quad + \frac{1}{2}\partial_I\partial_J W(\phi)\,\psi^{aI}\psi_a{}^J + \frac{1}{2}\partial^I\partial^J\Wb(\bar{\phi})\,\bar{\psi}_{\dot{a}I}\bar{\psi}^{\dot{a}}{}_J,\label{eq:L-mat}\\
+\mathcal{L}_{\mathrm{BV},\xi} &= V^{\mu\ddagger}{}_A\Big(\nabla_\mu\ghc^A + \ii\,\xi_0{}^a(\sigma_\mu)_{a\dot{b}}\bar{\lambda}^{\dot{b}A}\Big)
++ \lambda^{\ddagger a}{}_A\Big(-g C^A{}_{BC}\ghc^B\lambda_a{}^C - (S_L^{\mu\nu})_a{}^b f_{\mu\nu}{}^A\xi_{0b} + \ii D^A\xi_{0a}\Big)\notag\\
+&\quad + \bar{\lambda}^\ddagger_{\dot{a}A}\Big(-g C^A{}_{BC}\ghc^B\bar{\lambda}^{\dot{a}C}\Big)
++ D^\ddagger_A\Big(-g C^A{}_{BC}\ghc^B D^C - \xi_0{}^a(\sigma^\mu)_{a\dot{b}}\nabla_\mu\bar{\lambda}^{\dot{b}A}\Big)\notag\\
+&\quad + \phi^\ddagger_I\Big(\ii g\ghc^A(t_A)^I{}_J\phi^J - \sqrt{2}\,\xi_0{}^a\psi_a{}^I\Big)
++ \bar{\phi}^{\ddagger I}\Big(-\ii g\ghc^A\bar{\phi}_J(t_A)^J{}_I\Big)\notag\\
+&\quad + \psi^{\ddagger a}{}_I\Big(\ii g\ghc^A(t_A)^I{}_J\psi_a{}^J - \ii\sqrt{2}\,F^I\xi_{0a}\Big)
++ \bar{\psi}^\ddagger_{\dot{a}}{}^I\Big(-\ii g\ghc^A\bar{\psi}^{\dot{a}}{}_J(t_A)^J{}_I + \ii\sqrt{2}\,(\bar{\sigma}^\mu)^{\dot{a}b}\xi_{0b}\nabla_\mu\bar{\phi}_I\Big)\notag\\
+&\quad + F^\ddagger_I\Big(\ii g\ghc^A(t_A)^I{}_J F^J\Big)
++ \bar{F}^{\ddagger I}\Big(-\ii g\ghc^A\bar{F}_J(t_A)^J{}_I - \sqrt{2}\,\xi_0{}^a(\sigma^\mu)_{a\dot{b}}\nabla_\mu\bar{\psi}^{\dot{b}}{}_I - 2 g\,\xi_0{}^a\lambda_a{}^A\bar{\phi}_J(t_A)^J{}_I\Big)\notag\\
+&\quad + \ghc^\ddagger_A\Big(\frac{g}{2}C^A{}_{BC}\ghc^B\ghc^C\Big).\label{eq:L-bv-xi}
+\end{align}
+\end{definition}
+
+Wait---why is there zero $\xi_0^2$ term in $\ghc^\ddagger_A$ at a \emph{single} chiral spinor $\xi_0{}^a = \delta^a{}_-$? Because $(Q_-)^2 = \frac{1}{2}\{Q_-, Q_-\} = 0$ in the $\mathcal{N}=1$ super-Poincar\'e algebra ($\{Q_a, Q_b\} = 0$)! Consequently, $\{S(\xi_0), S(\xi_0)\}_{\mathrm{BV}} = 0$ holds \emph{identically off shell} without needing any $\xi_0^2 V_\mu$ gauge-ghost term! Decomposing $S(\xi_0) = \SfreeBV + \SsusyBV + S_{\mathrm{int}}$ separates the quadratic kinetic action $\SfreeBV$, the quadratic $\xi_0$-supersymmetry action $\SsusyBV$ (defining $\dsusy := \{\SsusyBV, -\}_{\mathrm{BV}}$ so $(\QBV + \dsusy)^2 = 0$), and the cubic+quartic interaction $S_{\mathrm{int}} = S^{(3)} + S^{(4)}$.
+
+Now look at what $s_0 = \{S(\xi_0), -\}_{\mathrm{BV}}$ does to the physical positive-chirality matter spinor $\psi_+{}^I$ and self-dual curvature $\fpp{}^A$: because $\bar{F}_I$ and $\lambda_-{}^A$ obey equations of motion $\delta S/\delta\bar{F}_I = -F^I - \partial^I\Wb(\bar{\phi})$ and $\delta S/\delta\lambda_-{}^A = -\ii\kappa_{AB}(\bar{\sigma}^\mu)^{\dot{a}-}\nabla_\mu\bar{\lambda}_{\dot{a}}{}^B + \dots$, $\psi_+{}^I$ and $\fpp{}^A$ fail to close off shell unless dressed by linear antifield tails!
+
+\begin{proposition}[Antifield-completed BPS letters and gaugino--ghost soldering]\label{prop:bps-letters}
+At $\xi_0{}^a = \delta^a{}_-$ ($\xi_{0+} = \varepsilon_{+-}\xi_0{}^- = -1$, $\xi_{0-} = 0$), define the antifield-completed $\frac{1}{16}$-BPS letters
+\begin{equation}\label{eq:completed-letters}
+\hat{\psi}_+{}^I := \psi_+{}^I - \ii\sqrt{2}\,\bar{F}^{\ddagger I},\qquad
+\fhat{}^A := \fpp{}^A + 2\ii\,\kappa^{AB}\lambda^{\ddagger -}{}_B,\qquad
+\fhat{}_A := \kappa_{AB}\fhat{}^B = \kappa_{AB}\fpp{}^B + 2\ii\,\lambda^{\ddagger -}{}_A.
+\end{equation}
+Then:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+  \item \emph{Purely algebraic off-shell $s_0$-closure:} Both $(\QBV + \dsusy)$ and the full nonlinear $s_0 = \QBV + \dsusy + \{S_{\mathrm{int}}, -\}_0$ close on $\{\ghc^A, \bar{\phi}_I, \hat{\psi}_+{}^I, \fhat{}_A\}$ without spacetime derivatives:
+  \begin{equation}\label{eq:s0-bps-letters}
+  \begin{aligned}
+  s_0\ghc^A &= +\frac{g}{2}C^A{}_{BC}\ghc^B\ghc^C, &
+  s_0\bar{\phi}_I &= +\ii g\,\ghc^A\bar{\phi}_K(t_A)^K{}_I,\\
+  s_0\hat{\psi}_+{}^I &= -\ii g\,\ghc^A(t_A)^I{}_K\hat{\psi}_+{}^K - \ii\sqrt{2}\,\partial^I\Wb(\bar{\phi}), &
+  s_0\fhat{}_A &= +g\,C^E{}_{AB}\ghc^B\fhat{}_E - 2\sqrt{2}\,g\,\bar{\phi}_K(t_A)^K{}_M\hat{\psi}_+{}^M.
+  \end{aligned}
+  \end{equation}
+  \item \emph{Holomorphic soldering of $\bar{\lambda}_{\dot{a}}{}^A$ to $\partial_{+\dot{a}}\ghc^A$:} On the holomorphic connection component $V_{+\dot{a}}{}^A$,
+  \begin{equation}\label{eq:soldering}
+  (\QBV + \dsusy)V_{+\dot{a}}{}^A = -\partial_{+\dot{a}}\ghc^A - 2\,\bar{\lambda}_{\dot{a}}{}^A,\qquad
+  s_0 V_{+\dot{a}}{}^A = -\nabla_{+\dot{a}}\ghc^A - 2\,\bar{\lambda}_{\dot{a}}{}^A,
+  \end{equation}
+  identifying $\bar{\lambda}_{\dot{a}}{}^A \equiv -\frac{1}{2}\partial_{+\dot{a}}\ghc^A$ in $(\QBV + \dsusy)$-cohomology and $-\frac{1}{2}\nabla_{+\dot{a}}\ghc^A$ in $s_0$-cohomology.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We verify~(i) and~(ii) directly from~\eqref{eq:L-vec}--\eqref{eq:L-bv-xi}.
+\begin{proofpart}{Proof of (i): Cancellation of $\bar{F}_I$ and $\nabla\bar{\lambda}$ equations of motion}
+In $\mathcal{L}_{\mathrm{BV},\xi}$ at $\xi_0{}^a = \delta^a{}_-$ ($\xi_{0-} = 0$, $\xi_{0+} = -1$), $\dsusy\psi_+{}^I = +\ii\sqrt{2}\,F^I$ cancels against $\QBV(-\ii\sqrt{2}\,\bar{F}^{\ddagger I}) = -\ii\sqrt{2}\,(-F^I) - \ii\sqrt{2}\,\partial^I\Wb(\bar{\phi})|_{\mathrm{int}}$, while the $\nabla_\mu\bar{\psi}$ kinetic variation of $\bar{F}^{\ddagger I}$ cancels the Dirac equation of $\psi_+{}^I$, leaving~\eqref{eq:s0-bps-letters}. Likewise, $\QBV(2\ii\,\lambda^{\ddagger -}{}_A)$ cancels the $\nabla\bar{\lambda}$ variation of $\kappa_{AB}\fpp{}^B$ and picks up the Yukawa current $-2\sqrt{2}\,g\,\bar{\phi}_K(t_A)^K{}_M(\psi_+{}^M - \ii\sqrt{2}\,\bar{F}^{\ddagger M})$.
+\end{proofpart}
+\begin{proofpart}{Proof of (ii): Variation of $V_{+\dot{a}}{}^A$}
+Contracting $s_0 V_\mu{}^A = -\nabla_\mu\ghc^A - \ii\,\xi_0{}^b(\sigma_\mu)_{b\dot{c}}\bar{\lambda}^{\dot{c}A}$ with $(\sigma^\mu)_{+\dot{a}}$ via $(\sigma^\mu)_{+\dot{a}}(\sigma_\mu)_{-\dot{c}} = -2\varepsilon_{+-}\varepsilon_{\dot{a}\dot{c}} = +2\varepsilon_{\dot{a}\dot{c}}$ and $\varepsilon_{\dot{a}\dot{c}}\bar{\lambda}^{\dot{c}A} = -\bar{\lambda}_{\dot{a}}{}^A$ yields~\eqref{eq:soldering}.\qedhere
+\end{proofpart}
+\end{proof}
+
+\subsection{From Feynman gauge to SUSY-preserving standard gauge \texorpdfstring{$\Qstd$}{Qstd} and split gauge \texorpdfstring{$\Qsplit$}{Qsplit}}
+\label{subsec:gauges}
+
+Why not quantize $S(\xi_0)$ in ordinary Feynman gauge $\Psi_{\mathrm{Feyn}} = \int \ghc'_A(\partial^\mu V_\mu{}^A - \frac{1}{2}\kappa^{AB}B_B)$? There is nothing mysterious here: in ordinary Feynman gauge, $B_A$ is BRST-exact ($s_0\ghc'_A = B_A$) while $Q_-$ transforms $\partial^\mu V_\mu{}^A$ into $\ii\xi_0{}^a(\sigma^\mu)_{a\dot{b}}\partial_\mu\bar{\lambda}^{\dot{b}A} = \ii\partial_{-\dot{b}}\bar{\lambda}^{\dot{b}A} \neq 0$, which forces a quadratic ghost--gaugino mixing term $\SsusyBV \supset -\ii\ghc'_A\partial_{-\dot{b}}\bar{\lambda}^{\dot{b}A}$ into the action and creates arbitrarily many two-point insertions along ghost--gluon loops, alongside long-range $1/k^2$ propagators for $(V_{+\dot{a}}, \phi)$ (Figure~\ref{fig:two-obstacles}). Replacing $B_A$ by its $Q_-$-invariant partner combination $B'_A$ with the auxiliary scalar $D^A$ removes $\dsusy$ from the propagators completely!
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}]
+  % Panel (a): Feynman-gauge quadratic c' \partial_- \bar{\lambda} insertion chain
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.25, 2.25) {(a)};
+    \node[fins] (O) at (0.35, 1.05) {};
+    \node[fvtx] (V1) at (1.65, 1.85) {};
+    \node[fvtx] (V2) at (3.25, 1.05) {};
+    \node[fvtx] (V3) at (1.65, 0.25) {};
+    \draw[fglu] (O) -- node[above left=-2pt, lbl] {$V_\mu$} (V1);
+    \draw[fgho] (V1) -- node[pos=0.52, below left=-2pt, lbl] {$\langle\ghc\ghc'\rangle$} (2.45, 1.45);
+    \fill[Violet!85!black] (2.45, 1.45) circle (1.5pt);
+    \node[lbl, text=Violet!85!black, anchor=south west] at (2.50, 1.48) {$\ghc'\partial_-\bar{\lambda}$};
+    \draw[ffer] (2.45, 1.45) -- node[right=2pt, lbl] {$\langle\lambda\bar{\lambda}\rangle$} (V2);
+    \draw[fglu] (V2) -- (V3);
+    \draw[ffer] (V3) -- (O);
+    \node[lbl, text=BrickRed!85!black] at (1.85, -0.45) {$\QGF_{\mathrm{Feyn}}$: $\ghc'\partial_-\bar{\lambda}$ two-point insertions};
+  \end{scope}
+
+  % Panel (b): Covariant 1/k^2 V_+ and \phi loops (gluon + W\Wb Yukawa)
+  \begin{scope}[shift={(6.6,0)}]
+    \node[tag] at (-0.25, 2.25) {(b)};
+    \node[fins] (Ob) at (0.35, 1.05) {};
+    \node[fvtx, label=above:{\scriptsize$W$}] (W1) at (1.65, 1.82) {};
+    \node[fvtx, label=below:{\scriptsize$\Wb$}] (W2) at (1.65, 0.28) {};
+    \draw[fbos] (Ob) -- node[above left=-2pt, lbl] {$\langle\bar{\phi}\phi\rangle$} (W1);
+    \draw[ffer] (W1) -- node[right=2pt, lbl] {$\langle\psi_-\bar{\psi}\rangle$} (W2);
+    \draw[ffer] (W2) -- node[below left=-2pt, lbl] {$\langle\bar{\psi}\hat{\psi}_+\rangle$} (Ob);
+    \draw[fbos] (W1) -- (2.45, 1.98);
+    \draw[ffer] (W2) -- (2.45, 0.12);
+    % Quartic V^4 / V^2 \phi\bar{\phi}
+    \node[fvtx] (Q) at (4.20, 1.05) {};
+    \draw[fglu] (Q) .. controls (3.65, 1.95) and (4.75, 1.95) .. (Q);
+    \draw[fbos] (3.45, 0.35) -- (Q) -- (4.95, 0.35);
+    \node[lbl] at (4.20, 1.98) {$\langle V_\mu V_\nu\rangle$};
+    \node[lbl, text=BrickRed!85!black] at (2.55, -0.45) {$\Qstd$: $1/k^2$ scalar $W\Wb$ and gluon loops};
+  \end{scope}
+\end{tikzpicture}
+\caption{Two loop obstacles removed sequentially along $\QGF_{\mathrm{Feyn}} \xrightarrow{\sigma\in[0,1]} \Qstd \xrightarrow{(t,t')\in[0,1]^2} \Qsplit$: (a) in $\QGF_{\mathrm{Feyn}}$ ($\sigma = 0$), ghost--gluon vertices connect through $\langle\ghc\ghc'\rangle$ to quadratic $\ghc'\partial_-\bar{\lambda}$ insertions into $\langle\lambda\bar{\lambda}\rangle$ gaugino lines, eliminated at $\sigma = 1$ ($\Qstd$); (b) in $\Qstd$, $1/k^2$ propagators $\langle\phi\bar{\phi}\rangle$ and $\langle V_\mu V_\nu\rangle$ drive $W\Wb$ Yukawa triangles and gluon/quartic loops, extinguished linearly along $(t, t') \in [0,1]^2$.}
+\label{fig:two-obstacles}
+\end{figure}
+
+Concretely, introduce the antighost--Nakanishi--Lautrup trivial pair $(\ghc'_A, B'_A)$ with $(\QBV + \dsusy)\ghc'_A = B'_A$ and $(\QBV + \dsusy)B'_A = 0$. Across $\sigma \in [0,1]$, interpolating between Feynman gauge ($\sigma = 0$) and SUSY-preserving standard gauge $\Qstd$ ($\sigma = 1$) replaces $B_A$ by $B'_A - \sigma\,\kappa_{AB}D^B$ (equivalently endowing $\langle V_\mu{}^A, D^B\rangle_\sigma$ with a $\sigma$-proportional mixed propagator so $[\Qstd, \QBV + \dsusy] = -\Box\,\mathbf{1}_{\mathrm{BV}}$ commutes strictly with $\QBV + \dsusy$!). Next, starting from $\Qstd$ ($\sigma = 1$), we deform the gauge-fixing operator linearly in two stages $(t, t') \in [0,1]^2$:
+\begin{enumerate}[label=\textbf{Segment~\arabic*.},leftmargin=*]
+  \item \textbf{Chiral matter + partial vector interpolation $\Qstd \xrightarrow{t \in [0,1]} \Qmid$ ($t' = 0$):} Replace the standard chiral gauge fermion by $(1 - t)\Qstd|_{\mathrm{mat}} + t\Qsplit|_{\mathrm{mat}}$ (and scale the self-dual vector gauge-fixing block simultaneously), which scales the scalar propagator cleanly by
+  \begin{equation}\label{eq:Pt-matter}
+  \begin{aligned}
+  \langle\phi^I(-k)\bar{\phi}_J(k)\rangle_t &= (1 - t)\,\delta^I{}_J\mathcal{D}_{\eps,L}, &
+  \langle\psi_-{}^I(-k)\bar{\psi}^{\dot{a}}{}_J(k)\rangle_t &= -\ii(1 - t)\,\delta^I{}_J k_-{}^{\dot{a}}\mathcal{D}_{\eps,L},\\
+  \langle\bar{\phi}_I(-k)\bar{\psi}^{\ddagger\dot{a}J}(k)\rangle_t &= +\frac{t}{\sqrt{2}}\,\delta_I{}^J k_+{}^{\dot{a}}\mathcal{D}_{\eps,L}, &
+  \langle\bar{\psi}^{\dot{a}}{}_I(-k)\hat{\psi}_+{}^J(k)\rangle_t &= -\ii\,\delta_I{}^J k_+{}^{\dot{a}}\mathcal{D}_{\eps,L},\\
+  \langle\bar{F}^{\ddagger I}(-k)\bar{\psi}_{\dot{a}J}(k)\rangle_t &= +\frac{\sqrt{2}}{3}t\,\delta^I{}_J k_{+\dot{a}}\mathcal{D}_{\eps,L}, &
+  \langle\psi_+{}^I(-k)\bar{\psi}_{\dot{a}J}(k)\rangle_t &= -\ii\big(1 - \tfrac{2}{3}t\big)\delta^I{}_J k_{+\dot{a}}\mathcal{D}_{\eps,L},
+  \end{aligned}
+  \end{equation}
+  where $\mathcal{D}_{\eps,L}(k) := \int_\eps^L \ee^{-\tau k^2}\,\dd\tau = \frac{\ee^{-\eps k^2} - \ee^{-L k^2}}{k^2}$. Notice that $\langle\phi\bar{\phi}\rangle_t$ vanishes already at the intermediate gauge $\Qmid$ ($t = 1, t' = 0$), while the completed combination $\hat{\psi}_+{}^J = \psi_+{}^J - \ii\sqrt{2}\,\bar{F}^{\ddagger J}$ has a strictly $t$-independent propagator $-\ii(1 - \frac{2}{3}t) - \ii\sqrt{2}(+\frac{\sqrt{2}}{3}t) = -\ii$ against $\bar{\psi}_{\dot{a}}$!
+  \item \textbf{Vector-multiplet completion $\Qmid \xrightarrow{t' \in [0,1]} \Qsplit$ ($t = 1$):} Along $t' \in [0,1]$, chiral matter propagators remain frozen at their split values while the remaining $\langle\lambda_+\bar{\lambda}\rangle_{1,t'} = (1 - t')\cdots$ gaugino propagator scales linearly to zero, leaving at $(t, t') = (1, 1)$ zero $\langle V_\mu V_\nu\rangle$, zero $\langle\ghc\ghc'\rangle$, zero $\langle\phi\bar{\phi}\rangle$, and zero $\langle\lambda_+\bar{\lambda}\rangle$ long-range $1/k^2$ poles (Figure~\ref{fig:gauge-path}).
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm,
+  nd/.style={draw=NavyBlue!80!black, fill=NavyBlue!4, rounded corners=2.5pt, inner sep=4.5pt, font=\scriptsize\bfseries, align=center},
+  hnd/.style={draw=PineGreen!85!black, fill=PineGreen!6, rounded corners=2.5pt, inner sep=4.5pt, font=\scriptsize\bfseries, align=center},
+  tr/.style={line width=1.1pt},
+  lbl/.style={font=\fontsize{6.3}{7.2}\selectfont}]
+  \node[nd] (F) at (0, 2.30) {$\QGF_{\mathrm{Feyn}}$\\$(\sigma=0)$};
+  \node[nd] (S) at (3.40, 2.30) {$\Qstd$\\$(\sigma=1, t=0)$};
+  \node[nd] (M) at (7.10, 2.30) {$\Qmid$\\$(t=1, t'=0)$};
+  \node[nd] (Sp) at (10.80, 2.30) {$\Qsplit$\\$(t=t'=1)$};
+  \node[hnd] (H) at (14.40, 2.30) {$(\Ehol, \dbar^*)$\\$(t''=1)$};
+
+  \draw[-{Stealth[length=2mm,width=1.4mm]}, line width=0.7pt] (F) -- node[above, lbl] {$\sigma\in[0,1]$} (S);
+  \draw[-{Stealth[length=2mm,width=1.4mm]}, line width=0.7pt] (S) -- node[above, lbl] {$t\in[0,1]$} (M);
+  \draw[-{Stealth[length=2mm,width=1.4mm]}, line width=0.7pt] (M) -- node[above, lbl] {$t'\in[0,1]$} (Sp);
+  \draw[-{Stealth[length=2mm,width=1.4mm]}, line width=0.7pt, PineGreen!85!black] (Sp) -- node[above, lbl, text=PineGreen!85!black] {$t''\in[0,1]$} (H);
+
+  % Propagator life-span tracks below:
+  \draw[tr, Violet!80!black] (0, 1.35) -- (3.40, 1.35);
+  \fill[Violet!80!black] (3.40, 1.35) circle (1.5pt);
+  \node[lbl, anchor=west, text=Violet!85!black] at (3.55, 1.35) {$\ghc'\partial_-\bar{\lambda}$ vertex \& $(1-\sigma)\langle V_\mu D\rangle = 0$ at $\Qstd$};
+
+  \draw[tr, BrickRed!80!black] (0, 0.90) -- (7.10, 0.90);
+  \fill[BrickRed!80!black] (7.10, 0.90) circle (1.5pt);
+  \node[lbl, anchor=west, text=BrickRed!85!black] at (7.25, 0.90) {$\langle\phi\bar{\phi}\rangle_t, \langle V_\mu V_\nu\rangle_t, \langle\ghc\ghc'\rangle_t \to 0$ at $\Qmid$};
+
+  \draw[tr, Orange!85!black] (0, 0.45) -- (10.80, 0.45);
+  \fill[Orange!85!black] (10.80, 0.45) circle (1.5pt);
+  \node[lbl, anchor=west, text=Orange!85!black] at (10.95, 0.45) {$\langle\lambda_+\bar{\lambda}\rangle_{1,t'} \to 0$ at $\Qsplit$};
+
+  \draw[tr, RoyalBlue!85!black, densely dashed] (3.40, 0.00) -- (10.80, 0.00) -- (14.40, 0.00);
+  \node[lbl, anchor=north, text=RoyalBlue!85!black] at (8.90, -0.06) {Algebraic contact $\Pac = (K_\eps - K_L)\PacZ \xrightarrow{L\to\infty} \delta^{(4)}(x-y)\PacZ$};
+
+  \draw[tr, PineGreen!85!black] (3.40, -0.74) -- (14.40, -0.74);
+  \node[lbl, anchor=north, text=PineGreen!85!black] at (8.90, -0.80) {Dolbeault (holomorphic) $k_{+\dot{a}}\mathcal{D}_{\eps,L}(k)$ propagators survive onto $(\Ehol, \dbar^*)$};
+\end{tikzpicture}
+\caption{Propagator life-spans across the four-stage homotopy $(\sigma, t, t', t'') \in [0,1]^4$: $\sigma \to 1$ removes $\ghc'\partial_-\bar{\lambda}$ mixing; $t \to 1$ extinguishes $\langle\phi\bar{\phi}\rangle, \langle V_\mu V_\nu\rangle, \langle\ghc\ghc'\rangle$ at $\Qmid$; $t' \to 1$ extinguishes $\langle\lambda_+\bar{\lambda}\rangle$ at $\Qsplit$, leaving solely Dolbeault (holomorphic) propagators plus local $(K_\eps - K_L)\PacZ$ contact lines; and $t'' \to 1$ decouples the contractible pairs $(\Eac, \PacZ)$.}
+\label{fig:gauge-path}
+\end{figure}
+
+\subsection{Strong deformation retraction onto holomorphic \texorpdfstring{$BF$--$\beta\gamma$}{BF-betagamma} theory on \texorpdfstring{$\C^2$}{C\^2}}
+\label{subsec:sdr-twist}
+
+At $(t, t') = (1, 1)$, why does the physical split-gauge propagator decompose into a holomorphic Dolbeault propagator plus a zero-derivative contact term? Because on the free complex $(\sE, \QBV + \dsusy)$, all non-BPS physical and antifield components pair up into algebraic zero-derivative doublets $\Eac = \ker\pi$, leaving the Dolbeault complex $\Ehol$ as the exact cohomology retract!
+
+\begin{zkmodule}{Homological Perturbation Lemma and the Dolbeault $(0,q)$-Form Twist Dictionary}{hpl-dolbeault-twist}
+A \emph{strong deformation retraction} (SDR) from a cochain complex $(\sE, d)$ onto $(\Ehol, \dbar)$ consists of chain maps $\pi : (\sE, d) \to (\Ehol, \dbar)$ and $\iota : (\Ehol, \dbar) \to (\sE, d)$ together with a degree-$(-1)$ homotopy $h : \sE \to \sE$ satisfying the side conditions
+\begin{equation}\label{eq:sdr-axioms}
+\pi\circ\iota = \id_{\Ehol},\qquad
+d\,h + h\,d = \id_{\sE} - \iota\circ\pi,\qquad
+h^2 = 0,\quad \pi\circ h = 0,\quad h\circ\iota = 0.
+\end{equation}
+Given a perturbation $\delta = \{S_{\mathrm{int}}, -\}_0$ of $d = \QBV + \dsusy$ such that $(1 - \delta h)$ is pronilpotently invertible on $\widehat{\Sym}(\sE^*)$, the \emph{Homological Perturbation Lemma} (HPL)~\cite{Crainic} transfers $(d + \delta)$ onto $\shol := \dbar + \{I_{\mathrm{hol}}, -\}_{\mathrm{hol}}$ via the nonlinear tree-summation maps
+\begin{equation}\label{eq:hpl-nonlinear}
+\begin{aligned}
+\pi_\infty\big(S_{\mathrm{int}}\big) &= \text{sum of }\PacZ\text{-trees of }S_{\mathrm{int}}\text{ with }\iota\text{-leaves},\\
+\iota_\infty &= (\id - h\delta)^{-1}\iota,\qquad
+P_{\mathrm{ac},\infty} = h(\id - \delta h)^{-1}.
+\end{aligned}
+\end{equation}
+On $\C^2$, the holomorphic $BF$--$\beta\gamma$ complex is $\Ehol := \Omega^{0,\bullet}\big(\C^2,\, \fg[1] \oplus \fg^*[-1] \oplus \cR^* \oplus \cR[-1]\big)$ with $(0,q)$-form fields $\mathcal{A}^A = \ghc^{(0)A} + \ghc^{(1)A} + \ghc^{(2)A}$, $\mathcal{B}_A = \ghb^{(0)}_A + \ghb^{(1)}_A + \ghb^{(2)}_A$, $\gamma_I = \gamma^{(0)}_I + \gamma^{(1)}_I + \gamma^{(2)}_I$, and $\beta^I = \beta^{(0)I} + \beta^{(1)I} + \beta^{(2)I}$. Its classical action and $(0,0)$-form BPS-letter dictionary are
+\begin{equation}\label{eq:hol-action-dict}
+\begin{aligned}
+S_{\mathrm{hol}}(\Wb) &= \int_{\C^2}\Omega\wedge\Big[\ghb_A\Big(\dbar\mathcal{A}^A + \frac{g}{2}C^A{}_{BC}\mathcal{A}^B\wedge\mathcal{A}^C\Big)\\
+&\qquad\qquad + \beta^I\Big(\dbar\gamma_I + \ii g\,\mathcal{A}^A\wedge\gamma_J(t_A)^J{}_I\Big) - \Wb(\gamma)\Big]_{(0,2)},\\
+\pi\big(\ghc^A,\, \bar{\phi}_I,\, \hat{\psi}_+{}^I,\, \fhat{}_A\big) &= \big(\ghc^{(0)A},\; \gamma^{(0)}_I,\; \ii\sqrt{2}\,\beta^{(0)I},\; -4\,\ghb^{(0)}_A\big).
+\end{aligned}
+\end{equation}
+In Dolbeault gauge $\dbar^*$, the holomorphic propagator $\Phol(\eps, L)$ carries solely holomorphic momentum $k_+{}^{\dot{a}}\mathcal{D}_{\eps,L}(k)$:
+\begin{equation}\label{eq:Phol-rules}
+\begin{aligned}
+\big\langle\ghc^{(0)M}(-k)\,\ghb^{(1)\dot{a}}_N(k)\big\rangle_{\mathrm{hol}} &= +\frac{1}{4}\delta^M{}_N k_+{}^{\dot{a}}\mathcal{D}_{\eps,L}(k),\qquad
+\big\langle\ghc^{(1)M\dot{a}}(-k)\,\ghb^{(0)}_N(k)\big\rangle_{\mathrm{hol}} = -\frac{1}{4}\delta^M{}_N k_+{}^{\dot{a}}\mathcal{D}_{\eps,L}(k),\\
+\big\langle\gamma^{(0)}_M(-k)\,\beta^{(1)\dot{a}N}(k)\big\rangle_{\mathrm{hol}} &= -\frac{1}{4}\delta_M{}^N k_+{}^{\dot{a}}\mathcal{D}_{\eps,L}(k),\qquad
+\big\langle\gamma^{(1)\dot{a}}_M(-k)\,\beta^{(0)N}(k)\big\rangle_{\mathrm{hol}} = -\frac{1}{4}\delta_M{}^N k_+{}^{\dot{a}}\mathcal{D}_{\eps,L}(k).
+\end{aligned}
+\end{equation}
+\end{zkmodule}
+
+\begin{theorem}[Split-gauge propagator decomposition, $t''$-family, and 11-letter contact support]\label{thm:gauges-sdr}
+Along the gauge family $(\sigma, t, t') \in [0,1]^3$, $[\QBV + \dsusy, \QGF_{t,t'}] = -\Box\,\mathbf{1}_{\mathrm{BV}}$ holds identically at $\sigma = 1$, and at $(t, t') = (1, 1)$ ($\Qsplit$):
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+  \item \emph{Zero-derivative acyclic SDR and split propagator:} There is a symplectic SDR $(\iota^{(t'')}, \pi^{(t'')}, P^{\mathrm{ac},(t'')}_0)$ for $t'' \in [0,1]$ between $(\sE, \QBV + \dsusy)$ and $(\Ehol, \dbar)$ (rotating the $(0,2)$-form embedding $\iota^{(t'')}(8\gamma^{(2)}_M) = \frac{2+t''}{3}\bar{F}_M + \frac{\ii\sqrt{2}(1-t'')}{3}\psi^{\ddagger +}{}_M \to \bar{F}_M$ while keeping $\pi^{(t'')}\circ\iota^{(t'')} = \id_{\Ehol}$) such that
+  \begin{equation}\label{eq:Psplit-decomp}
+  P^{\mathrm{split}}(\eps, L) = \big(\iota^{(0)}\otimes\iota^{(0)}\big)\Phol(\eps, L) + \big(K_\eps - K_L\big)P^{\mathrm{ac},(0)}_0.
+  \end{equation}
+  \item \emph{Support of $\PacZ$ and classical tree projection:} The algebraic zero-derivative contact kernel $\PacZ$ pairs solely 11 non-BPS field/antifield letters across 7 local channels:
+  \begin{equation}\label{eq:pac-support}
+  \Supp(\PacZ) = \big\{\psi_-{}^I,\, \phi^\ddagger_I,\, F^I,\, \bar{F}_I,\, \psi^{\ddagger +}{}_I,\, \bar{\lambda}_{\dot{a}}{}^A,\, V^{\ddagger +\dot{a}}{}_A,\, D^A,\, \lambda^{\ddagger +}{}_A,\, B'_A,\, \ghc'^\ddagger{}^A\big\},
+  \end{equation}
+  namely $\langle\psi_-, \phi^\ddagger\rangle$, $\langle F, \bar{F}\rangle$, $\langle F, \psi^{\ddagger +}\rangle$, $\langle\bar{\lambda}_{\dot{a}}, V^{\ddagger +\dot{b}}\rangle$, $\langle D, \lambda^{\ddagger +}\rangle$, $\langle\lambda^{\ddagger +}, \lambda^{\ddagger +}\rangle$, and $\langle B', \ghc'^\ddagger\rangle$. Every quartic monomial of $S^{(4)}$ contains zero letters of $\Supp(\PacZ)$, every cubic monomial of $S^{(3)}$ contains at most one letter of $\Supp(\PacZ)$, no completed BPS letter $(\ghc^A, \bar{\phi}_I, \hat{\psi}_+{}^I, \fhat{}_A)$ or $\nabla_{+\dot{a}}$ derivative thereof contains any letter of $\Supp(\PacZ)$, and $\pi_\infty(S_{\mathrm{int}}) = \Ihol(\Wb)$ holds identically (including when $W$ carries a quadratic mass term $\partial_I\partial_J W|_0 \neq 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We prove~(i) and~(ii) in order.
+\begin{proofpart}{Proof of (i): Orthogonal Hodge--SDR decomposition of $\Qsplit$}
+On $\sE = \iota^{(0)}(\Ehol) \oplus \Eac$, $\Qsplit$ acts as $\dbar^*$ on $\iota^{(0)}(\Ehol)$ and as $P^{\mathrm{ac},(0)}_0(-\Box)$ on $\Eac = \ker\pi^{(0)}$, where $[\QBV + \dsusy, P^{\mathrm{ac},(0)}_0] = \id_{\Eac}$ is purely algebraic of differential order zero. Integrating $\Qsplit\ee^{-\tau(-\Box)}$ over $\tau \in [\eps, L]$ produces $(\iota^{(0)}\otimes\iota^{(0)})\Phol(\eps, L)$ on the first summand and $\int_\eps^L (-\Box)\ee^{\tau\Box}\dd\tau\,P^{\mathrm{ac},(0)}_0 = (K_\eps - K_L)P^{\mathrm{ac},(0)}_0$ on the second summand, yielding~\eqref{eq:Psplit-decomp}.
+\end{proofpart}
+\begin{proofpart}{Proof of (ii): Direct inspection of $\Supp(\PacZ)$ across~\eqref{eq:L-vec}--\eqref{eq:L-bv-xi}}
+In $(\QBV + \dsusy)$, the contractible doublets on $\Eac$ are $\dsusy\phi^I \leftrightarrow \psi_-{}^I$ (paired via $\{\phi^\ddagger_I, \phi^J\}$), $\QBV\bar{F}^{\ddagger I} + \dsusy\psi_+{}^I \leftrightarrow F^I, \bar{F}_I$, $\dsusy V_{+\dot{a}}{}^A \leftrightarrow \bar{\lambda}_{\dot{a}}{}^A$, $\dsusy\lambda_+{}^A \leftrightarrow D^A$, and $\QBV\ghc'_A = B'_A$, giving the 11 letters in~\eqref{eq:pac-support}. Checking every monomial of~\eqref{eq:L-vec}--\eqref{eq:L-bv-xi} confirms that $V^4$ and $V^2\bar{\phi}\phi$ depend solely on $(V_\mu, \bar{\phi}, \phi) \cap \Supp(\PacZ) = \emptyset$, every cubic monomial carries at most one letter of~\eqref{eq:pac-support}, and $\PacZ\bar{\phi} = \PacZ\bar{\psi} = \pi\phi = \pi\psi = 0$ kills all $V \ge 2$ HPL trees (including quadratic mass terms $\partial_I\partial_J W|_0\neq 0$), leaving $\pi_\infty(S_{\mathrm{int}}) = \Ihol(\Wb)$.\qedhere
+\end{proofpart}
+\end{proof}

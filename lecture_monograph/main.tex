@@ -1,0 +1,294 @@
+\pdfoutput=1
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=2.25cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,slashed}
+\let\Bbbk\relax
+\usepackage{newpxtext}
+\usepackage{newpxmath}
+\usepackage{microtype}
+\usepackage{booktabs,array,tabularx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[breakable,skins]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.markings,decorations.pathmorphing,decorations.pathreplacing,shapes.geometric}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage[
+  colorlinks=true,
+  linkcolor=NavyBlue!85!black,
+  citecolor=PineGreen!85!black,
+  urlcolor=RoyalBlue!85!black,
+  pdftitle={Perturbative Quantization, the Four-Dimensional Holomorphic Twist, and the Physical Supercharge: A Pedagogical Lecture Monograph},
+  pdfauthor={Botao Li}
+]{hyperref}
+
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.82}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.82}
+\setlength{\emergencystretch}{1.6em}
+\allowdisplaybreaks[2]
+\setlist{itemsep=2pt,topsep=3.5pt,parsep=0pt}
+\captionsetup{font=small,labelfont=bf,aboveskip=5pt,belowskip=3pt}
+\setcounter{tocdepth}{2}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Perturbative Quantization, the Holomorphic Twist, and the Physical Supercharge}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+\tcolorboxenvironment{proof}{
+  breakable,
+  lines before break=8,
+  enhanced,
+  colback=black!2.5,
+  colframe=black!42,
+  boxrule=0.5pt,
+  left=7.5pt,
+  right=7.5pt,
+  top=5.5pt,
+  bottom=5.5pt,
+  arc=1.8pt,
+  before skip=6pt,
+  after skip=8pt
+}
+
+\newtcolorbox{proofpart}[1]{
+  width=\linewidth,
+  before={\par\vspace{3pt}\noindent},
+  after={\par\vspace{2pt}},
+  enhanced,
+  colback=white,
+  colframe=black!26,
+  boxrule=0.4pt,
+  borderline west={1.6pt}{0pt}{NavyBlue!65!black},
+  left=6.5pt,
+  right=6.5pt,
+  top=4.5pt,
+  bottom=4.5pt,
+  arc=1.2pt,
+  fonttitle=\normalfont\bfseries\small,
+  coltitle=NavyBlue!80!black,
+  attach title to upper={.\enspace},
+  title={#1}
+}
+
+\newtcolorbox{zkmodule}[2]{
+  breakable,
+  lines before break=6,
+  enhanced,
+  colback=TealBlue!2.8,
+  colframe=TealBlue!62!black,
+  colbacktitle=TealBlue!12!white,
+  coltitle=TealBlue!85!black,
+  fonttitle=\bfseries\footnotesize,
+  halign title=flush left,
+  boxrule=0.55pt,
+  arc=1.8pt,
+  left=8pt,
+  right=8pt,
+  top=5.5pt,
+  bottom=5.5pt,
+  before skip=8pt,
+  after skip=9pt,
+  title={Background Card:\ #1\hfill{\normalfont\scriptsize\texttt{[ZK:\detokenize{#2}]}}}
+}
+
+\newtcolorbox{summaryblock}[1]{
+  breakable,
+  lines before break=6,
+  enhanced,
+  colback=white,
+  colframe=NavyBlue!55!black,
+  colbacktitle=NavyBlue!8!white,
+  coltitle=NavyBlue!90!black,
+  fonttitle=\bfseries\footnotesize,
+  halign title=flush left,
+  boxrule=0.5pt,
+  arc=1.5pt,
+  left=8pt,
+  right=8pt,
+  top=5pt,
+  bottom=5pt,
+  before skip=7pt,
+  after skip=8pt,
+  title={#1}
+}
+
+\tcolorboxenvironment{example}{
+  breakable,
+  enhanced,
+  colback=NavyBlue!2.5,
+  colframe=NavyBlue!42,
+  boxrule=0.5pt,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt,
+  arc=1.5pt,
+  before skip=7pt,
+  after skip=9pt
+}
+
+% ---- Unified Feynman-diagram TikZ vocabulary
+\tikzset{
+  fvtx/.style={circle, fill=black!88, inner sep=1.3pt},
+  fins/.style={circle, draw=black!88, fill=white, minimum size=3.3mm, inner sep=0pt, line width=0.65pt,
+    path picture={\draw[black!88, line width=0.55pt]
+      (path picture bounding box.south west) -- (path picture bounding box.north east)
+      (path picture bounding box.north west) -- (path picture bounding box.south east);}},
+  fglu/.style={decorate, decoration={coil, aspect=0.36, segment length=3.3pt, amplitude=1.25pt}, line width=0.65pt, draw=RoyalBlue!82!black},
+  ffer/.style={line width=0.7pt, draw=black!85, postaction={decorate},
+    decoration={markings, mark=at position 0.54 with {\arrow{Stealth[length=1.7mm,width=1.2mm]}}}},
+  fbos/.style={densely dashed, line width=0.7pt, draw=black!78},
+  fgho/.style={dotted, line width=0.85pt, draw=MidnightBlue!85!black},
+  faux/.style={densely dashdotted, line width=0.65pt, draw=Orange!85!black},
+  fhol/.style={line width=0.78pt, draw=PineGreen!85!black, postaction={decorate},
+    decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=1.7mm,width=1.2mm]}}}},
+  fcon/.style={densely dashed, line width=0.75pt, draw=RoyalBlue!85!black},
+  fcut/.style={double=BrickRed!15, double distance=1.1pt, line width=0.55pt, draw=BrickRed!88!black,
+    postaction={decorate}, decoration={markings, mark=at position 0.50 with {
+      \draw[BrickRed!90!black, line width=0.75pt] (-1.3pt,-2.6pt) -- (0.5pt,2.6pt);
+      \draw[BrickRed!90!black, line width=0.75pt] (-0.3pt,-2.6pt) -- (1.5pt,2.6pt);}}},
+  fxileg/.style={densely dashed, line width=0.55pt, draw=Violet!85!black}
+}
+\newcommand{\fxi}[3]{%
+  \draw[fxileg] (#1) -- ++(#2:#3) coordinate (_xip);
+  \fill[Violet!85!black] (_xip) circle (1.0pt);
+  \node[font=\fontsize{5.8}{6.5}\selectfont, text=Violet!85!black] at ($(#1)+(#2:#3)+( #2:0.17cm)$) {$\xi$};
+}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Span}{Span}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\Spin}{Spin}
+\DeclareMathOperator{\USp}{USp}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\let\Re\relax
+\let\Im\relax
+\DeclareMathOperator{\Re}{Re}
+\DeclareMathOperator{\Im}{Im}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dbar}{\bar{\partial}}
+\newcommand{\QBV}{Q_{\mathrm{BV}}}
+\newcommand{\dsusy}{\delta_{\mathrm{susy}}}
+\newcommand{\QGF}{Q^{\mathrm{GF}}}
+\newcommand{\Qstd}{Q^{\mathrm{GF}}_{\mathrm{std}}}
+\newcommand{\Qmid}{Q^{\mathrm{GF}}_{\mathrm{mid}}}
+\newcommand{\Qsplit}{Q^{\mathrm{GF}}_{\mathrm{split}}}
+\newcommand{\QLF}{Q^{\mathrm{GF}}_{\mathrm{LF}}}
+\newcommand{\SfreeBV}{S_{\mathrm{free}}}
+\newcommand{\SsusyBV}{S_{\mathrm{susy}}^{(2)}}
+\newcommand{\sE}{\mathcal{E}}
+\newcommand{\Ehol}{\mathcal{E}_{\mathrm{hol}}}
+\newcommand{\Eac}{\mathcal{E}_{\mathrm{ac}}}
+\newcommand{\Oloc}{\mathcal{O}_{\mathrm{loc}}}
+\newcommand{\sT}{\mathcal{Q}}
+\newcommand{\Ihol}{I_{\mathrm{hol}}}
+\newcommand{\Phol}{P^{\mathrm{hol}}}
+\newcommand{\Khol}{K^{\mathrm{hol}}}
+\newcommand{\Dhol}{\Delta^{\mathrm{hol}}}
+\newcommand{\Pac}{P^{\mathrm{ac}}}
+\newcommand{\PacZ}{P_{\mathrm{ac},0}}
+\newcommand{\shol}{s_{\mathrm{hol}}}
+\newcommand{\Ttwist}{\mathcal{T}_{\mathrm{twist}}}
+\newcommand{\BPS}{\mathcal{B}}
+\newcommand{\dP}[1]{\partial_{#1}}
+\newcommand{\fg}{\mathfrak{g}}
+\newcommand{\ff}{\mathfrak{f}}
+\newcommand{\fh}{\mathfrak{h}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\ghc}{\mathfrak{c}}
+\newcommand{\ghb}{\mathfrak{b}}
+\newcommand{\fpp}{f_{++}}
+\newcommand{\fhat}{\hat{f}_{++}}
+\newcommand{\Wb}{\overline{W}}
+\newcommand{\Wmarg}{\mathcal{W}_{\mathrm{marg}}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+\pdfstringdefDisableCommands{%
+  \def\mathcal#1{#1}%
+  \def\mathfrak#1{#1}%
+  \def\widetilde#1{#1}%
+  \def\widehat#1{#1}%
+  \def\overline#1{#1}%
+  \def\mathbb#1{#1}%
+  \def\Qstd{Qstd}%
+  \def\Qsplit{Qsplit}%
+  \def\Ehol{Ehol}%
+  \def\Wb{W-bar}%
+  \def\Ttwist{Ttwist}%
+}
+
+\title{\vspace{-1.2em}\textbf{Perturbative Quantization, the Four-Dimensional Holomorphic Twist, and the Physical Supercharge}\\[6pt]
+{\large A Self-Contained Pedagogical Lecture Monograph on Batalin--Vilkovisky Renormalization, Feynman-Diagram Contraction, and Loop-Corrected BPS Cohomology}}
+\author{Botao Li}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\input{sec00_abstract}
+
+\tableofcontents
+\newpage
+
+\input{sec01_intro}
+\input{sec02_summary}
+\input{sec03_foundations}
+\input{sec04_action_twist}
+\input{sec05_diagrams}
+\input{sec06_bmhv}
+\input{sec07_allloop}
+\input{sec08_synthesis}
+
+\appendix
+\input{app_conventions}
+
+\input{references}
+
+\end{document}
