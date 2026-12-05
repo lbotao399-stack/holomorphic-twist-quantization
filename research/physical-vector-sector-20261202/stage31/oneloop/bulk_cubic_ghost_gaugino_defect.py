@@ -16,6 +16,8 @@ def run():
     for m,c in zip(EXTERNAL,EXT_COLORS):
         md.set_colour(m,c)
     labels=('c','lambda_-','bar_lambda_dot-')
+    rigid='--rigid' in sys.argv
+    if rigid: labels=('V1','bar_lambda_dot-','V0')
     reverse='--reverse' in sys.argv
     if reverse: labels=labels[::-1]
     sig=tuple(md.gen(f,p) for f,p in zip(labels,EXTERNAL))
@@ -64,7 +66,7 @@ def run():
         print(j,'finite',fin[str(j)],'power',div[str(j)],flush=True)
     result={'fields':labels,'numerators':raw,'finite':fin,'power':div,'routes':reports,
             'sum_finite':sp.expand(sum(fin.values())),'sum_power':sp.expand(sum(div.values()))}
-    E.dump(E.OUT/('physical_bulk_g3_ghost_gaugino_defect'+('_reverse' if reverse else '')+'.json'),result)
+    E.dump(E.OUT/(('physical_bulk_g3_rigid_packet_defect' if rigid else 'physical_bulk_g3_ghost_gaugino_defect')+('_reverse' if reverse else '')+'.json'),result)
     print('marked bulk sum',result['sum_finite'],result['sum_power'])
 
 if __name__=='__main__':

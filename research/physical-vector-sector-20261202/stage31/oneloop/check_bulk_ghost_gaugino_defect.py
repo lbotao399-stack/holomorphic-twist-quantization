@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
 """Independent shifted-Gaussian integration and orientation check of three marked triangles."""
 import json
+import sys
 import sympy as sp
 from covariant_bb_g3_quadratic_source_box import E, Q, B, C
 
-read=lambda tag:json.loads((E.OUT/('physical_bulk_g3_ghost_gaugino_defect'+tag+'.json')).read_text())
+rigid='--rigid' in sys.argv
+base='physical_bulk_g3_rigid_packet_defect' if rigid else 'physical_bulk_g3_ghost_gaugino_defect'
+read=lambda tag:json.loads((E.OUT/(base+tag+'.json')).read_text())
 a,b=read(''),read('_reverse')
 flip={**dict(zip(B,(-x-y for x,y in zip(B,C)))),**dict(zip(Q,(-x for x in Q)))}
 checks=0
 for k in ('numerators','finite','power'):
     for x,y in ((1,1),(2,3),(3,2)):
         e=sp.sympify(a[k][str(x)]).xreplace(flip)
-        # The reversal's color parity and Koszul parity are each -1.
-        assert sp.expand(e-sp.sympify(b[k][str(y)]))==0
+        # Color parity is -1. Koszul parity is -1 for three odd
+        # exterior fields, but +1 for the rigid packet.
+        assert sp.expand(e+(1 if rigid else -1)*sp.sympify(b[k][str(y)]))==0
         checks+=1
 T=sp.symbols('t0:3')
 U=sp.Symbol('u')
