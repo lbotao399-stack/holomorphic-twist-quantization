@@ -79,3 +79,43 @@ This audits a primitive hatted algebra component of the
 \(g^4\) field-sector result. It does not compute the independent
 finite source-partner subtraction or restore the full off-shell
 BV identity by itself.
+
+## Full primitive amplitude replay with the independent Clifford algorithm
+
+The same partition evaluator can be installed in the
+[parameter-first loop integration](bmhv-bb-marked-simplex-reintegration.md).
+At \(g^4\) the target local amplitude has degree zero in exterior
+momenta, so the shifted-parameter numerator has no retained
+parameter dependence and the \(\Delta\)-dependent power
+residue does not contribute. The replay combines the propagators
+and retains the unique logarithmic radial moment. An auxiliary
+infrared mass gives the same UV residue as in the earlier
+[four-vector pole check](bmhv-bb-quartic-source-pole.md).
+
+Every nonzero output matches the pinned diagrams exactly:
+**588** ordered attachment records, **672** color/polarization
+polynomials, no ordinary poles and no primitive bulk-defect
+records. The equality test is not an SU(2) sample, a momentum
+fit, or merely equality of one summed coefficient. It compares
+all graph labels and exact Gaussian-rational entries after
+rational recognition. With the already checked color projection
+this also preserves the physical \(g^4\) family totals
+\(7/6,-19/6,5\), summing to \(3\); it does not identify an isolated
+field projection with an exact BV operator.
+
+The faster replay caches the zero-exterior-degree tensor before
+relabeling the three external vectors. Each relabeling still
+receives its own Wick attachment, exact axis permutation and
+color factor. There is only one exterior spinor so this
+relabeling does not introduce a Grassmann permutation sign.
+The \(g^2\) and \(g^3\) paths keep their independent exterior
+momenta and do not use this shortcut.
+
+```sh
+dir=research/physical-vector-sector-20261202
+OPENBLAS_NUM_THREADS=1 python "$dir/reintegrate-bmhv-bb-marked-simplex.py" stage25 4 /tmp/bb-g4.json --independent-hat
+python "$dir/check-bmhv-bb-g4-independent-hat.py" /path/to/pinned/ff4_offshell.json /tmp/bb-g4.json
+```
+
+The [comparison input](https://github.com/lbotao399-stack/holomorphic-twist-quantization/blob/3dbdd6e35494fb3d5fc5061ffeca2ffb8d4c8f4a/stage36/ch3_2_3_5/out/ff4_offshell.json)
+is not used during amplitude generation.

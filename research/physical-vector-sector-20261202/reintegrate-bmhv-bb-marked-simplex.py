@@ -14,7 +14,16 @@ import model as MD
 order=int(sys.argv[2])
 target=Path(sys.argv[3])
 alternate="--alt" in sys.argv[4:]
-assert order in (2,3)
+if "--independent-hat" in sys.argv[4:]:
+    from importlib.util import spec_from_file_location,module_from_spec
+    spec=spec_from_file_location("hat_audit",Path(__file__).with_name("audit-bmhv-bb-g4-hat-clifford.py"))
+    hat_audit=module_from_spec(spec)
+    spec.loader.exec_module(hat_audit)
+    def independent_hats(words,flags,labels,pairs):
+        ordered,n=hat_audit.index_quotient(words,labels+pairs)
+        return hat_audit.independent(ordered,n)
+    B.hat_value=independent_hats
+assert order in (2,3,4)
 
 def rational(n):
     z=complex(n)
@@ -133,6 +142,44 @@ class ParamRing(B.Ring):
                         a=acc[cs][e]
                         a[h]=a.get(h,0)+w*value
 
+class ZeroDegreeRing(ParamRing):
+    """At zero exterior degree a relabeling only permutes the output axes."""
+    def __init__(self,model,engine):
+        super().__init__(model,engine)
+        self._neutral=False
+        self._last=None
+        self._prime=None
+    def colour(self,*xs):
+        if self._neutral:
+            return 1,((),())
+        return super().colour(*xs)
+    def evaluate(self,terms,legs,lines,assign,ext,results):
+        key=(terms,legs)
+        if self._last!=key:
+            ordered=sorted(assign,key=lambda s:(terms[s[0]].slots[s[1]].f!="L",s))
+            self._ordered=ordered
+            self._last=key
+            self.store0,self.store=self.store,{}
+            self._neutral=True
+            try:
+                super().evaluate(terms,legs,lines,dict(zip(ordered,range(len(ext)))),ext,results)
+                self._prime=next(iter(self.store.values()),{}).get(((),()),{})
+            finally:
+                self.store=self.store0
+                self._neutral=False
+        if not self._prime:return
+        colour=self.colour(terms,lines,assign,ext)
+        if colour is None:return
+        sign,ck=colour
+        label=(tuple(t.name for t in terms),tuple(sorted((ext[i][0]+str(i),v) for (v,s),i in assign.items())))
+        acc=self.store.setdefault(label,defaultdict(lambda:defaultdict(dict)))
+        permutation=np.argsort([assign[slot] for slot in self._ordered])
+        for e, by_h in self._prime.items():
+            assert not any(e)
+            for h,v in by_h.items():
+                d=acc[ck][e]
+                d[h]=d.get(h,0)+sign*np.transpose(v,permutation)
+
 def main():
     def vertex(name,*terms):
         return B.Vertex(name,[t for x in terms for t in x.terms],0)
@@ -157,17 +204,20 @@ def main():
                 else:
                     for i in range(l+1):
                         yield vs[:i]+(extra,)+vs[i:]
-    ext=[("L",0,"C")]+[("V",j,"DE"[j-1]) for j in range(1,order)]
+    ext=[("L",0,"C")]+[("V",j,"DEG"[j-1]) for j in range(1,order)]
     emax=4-order
-    lead="g2_LV" if order==2 else "g3_LVV"
+    lead="g2_LV" if order==2 else "g3_LVV" if order==3 else "g4_LVVV"
     results={}
     for name,key,seqs in [(lead,"E",seqs(order)),(lead+"_D0","O",seqs(order-1,extra=MD.delta0()))]:
         result={}
         for seq in seqs:
             if sum(v.order for v in seq)>order:continue
-            ring=ParamRing(MD.Model,Parameters(order,emax))
+            ring=(ZeroDegreeRing if order==4 else ParamRing)(MD.Model,Parameters(order,emax))
             ring.run(operators[key],seq,ext,order=order)
-            for lab,val in to_polys(ring.store,ext).items():
+            cached=to_polys(ring.store,ext)
+            if order==4 and cached:
+                print("sequence","|".join(v.name for v in seq),len(cached),flush=True)
+            for lab,val in cached.items():
                 result["|".join(v.name for v in seq)+" :: "+lab]=val
         results[name]=result
         print(name,len(result),flush=True)
