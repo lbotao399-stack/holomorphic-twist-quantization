@@ -17,7 +17,8 @@ from box_uv_log_sparse import sparse_log
 Q,B,C,R=tuple(E.QSYM),tuple(E.BSYM),tuple(E.CSYM),tuple(E.BASE[16:20])
 EXTERNAL=('p1','p2','p3')
 PACKET=next((arg.split('=',1)[1].split(',') for arg in sys.argv if arg.startswith('--packet=')),None)
-TAG='' if PACKET is None else '_'+('_'.join(PACKET))
+ZERO_EXTERNAL='--zero-exterior-uv' in sys.argv
+TAG=('' if PACKET is None else '_'+('_'.join(PACKET)))+('_zero_ext' if ZERO_EXTERNAL else '')
 
 
 class BoxModes(SModes):
@@ -30,6 +31,13 @@ class BoxModes(SModes):
             self.momS[m]=tuple(x+a*r for x,r in zip(self.momS[m],R))
             self.mom['-'+m]=tuple(-x for x in self.mom[m])
             self.momS['-'+m]=tuple(-x for x in self.momS[m])
+        if ZERO_EXTERNAL:
+            assert '--ordinary-only' in sys.argv and PACKET is not None
+            for m in self.modes:
+                self.mom[m]=tuple(E.Poly({e:a for e,a in x.t.items() if not any(e[4:])})
+                                  for x in self.mom[m])
+                self.momS[m]=tuple(x.subs({p:0 for p in (*B,*C,*R)}) if hasattr(x,'subs') else x
+                                   for x in self.momS[m])
 
 
 def fast_show(md, poly):

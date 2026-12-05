@@ -5,7 +5,7 @@ Use the standard unsplit physical heat kernel and the historical source
 `V_1(p1), V_1(p2), V_0(p3)` with matrix colors E01, E10, E00 and
 independent exterior momenta. This is an ordinary source graph coefficient,
 not the bare marked row. Put d(p)=i p_0-p_3. Factoring out
-(g^3log(L/t_{min})/(4pi)^2), the sum of diagrams is
+(g³ log(L/t_min)/(4π)^2), the sum of diagrams is
 
 | Source and bulk topology | Coefficient of d(p1)-d(p2) |
 |---|---:|
@@ -29,10 +29,10 @@ the topology coefficients. For replay, unpack its
 alongside the four prior bubble and triangle archives.
 
 The free BV differential maps (V_1(p_2)) to
-(-arlambda_{dot2}(p_2)) in the selected component. Hence this
+(-barred gaugino dotted 2(p_2)) in the selected component. Hence this
 predecessor contributes (-6[d(p_1)-d(p_2)]) to the coefficient of the
 ordinary UV logarithm in the variation on
-(V_1(p_1),arlambda_{dot2}(p_2),V_0(p_3)). This is the sign of the
+(V_1(p_1),barred gaugino dotted 2(p_2),V_0(p_3)). This is the sign of the
 variation of the ordinary graph, not a convention for adding its
 counterterm. The other free predecessors, the nonlinear variation of
 the two-field terms, and finite, outgoing and bulk Ward terms are not
