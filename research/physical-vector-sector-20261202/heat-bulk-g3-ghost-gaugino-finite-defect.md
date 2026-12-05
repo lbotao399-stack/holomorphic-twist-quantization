@@ -50,7 +50,7 @@ uses the nonzero \(d_1\) coefficient. The inherited nonlinear
 variation of the lower vector primitive is zero in this component.
 Run `fit_bulk_ghost_gaugino_defect.py` to replay these statements.
 
-The free coefficient \(a_2\) is not determined by this packet.
+The free coefficient \(a_2\) is not determined by this packet. One homogeneous direction is a [common finite coupling change](heat-bulk-g3-finite-coupling-direction.md), which no additional Ward packet can fix.
 For instance, choosing it zero solves the projected primitive
 equation, but this choice has not been checked in the adjacent BV
 or rigid-supersymmetry channels. The result does not yet fix the
