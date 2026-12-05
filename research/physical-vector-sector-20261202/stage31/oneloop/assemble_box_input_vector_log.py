@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Ordinary three-vector input log for one precursor of the physical bb Ward packet."""
 import json
+import sys
 import re
 from fractions import Fraction
 import sympy as sp
@@ -49,11 +50,11 @@ def box_numerator(rows):
 
 
 def run():
-    box=read('physical_box_partial_ordinary_V1_V1_V0')
-    pal=read('physical_box_partial_ordinary_V1_V0_V1')
     orders=((0,1,2),(0,2,1),(1,0,2))
     values={}
-    for order,d in zip(orders,(box,pal,box)):
+    for order in orders:
+        packet='_'.join(TARGET[j][:-4] for j in order)
+        d=read('physical_box_partial_ordinary_'+packet)
         values[str(order)]=relabel(box_numerator(d),order).get(TARGET,0)
     pieces={'box':values}
     tri3=read('covariant_bb_g3_cubic_source_triangle')['ordinary_log']
@@ -83,13 +84,16 @@ def run():
     s=sp.expand(sum(v for family in pieces.values() for v in family.values()))
     md=BoxModes()
     col,_=md.lifted(E.DATA,'M',['p2'])
-    m=col[md.gen('V1','p2')][md.gen('bar_lambda_dot-','p2')].sym()
-    assert m==-1
+    mid=TARGET[1][:-4]
+    m=col[md.gen(mid,'p2')][md.gen('bar_lambda_dot-','p2')].sym()
+    assert m=={'V1':-1,'V2':-sp.I}[mid]
     out={'input_fields':TARGET,'topology_coefficients':pieces,'input_log_sum':s,
          'free_BV_variation_from_this_precursor':m*s,
-         'scope':'Only predecessor V1(p2) -> bar_lambda_dot-(p2), not full input renormalization.'}
-    E.dump(E.OUT/'physical_bb_g3_V1_V1_V0_input_log.json',out)
+         'scope':f'Only predecessor {mid}(p2) -> bar_lambda_dot-(p2), not full input renormalization.'}
+    E.dump(E.OUT/f'physical_bb_g3_V1_{mid}_V0_input_log.json',out)
     print(json.dumps(out,default=str,indent=1))
 
 if __name__=='__main__':
+    if '--rotated' in sys.argv:
+        TARGET=('V1(p1)','V2(p2)','V0(p3)')
     run()
