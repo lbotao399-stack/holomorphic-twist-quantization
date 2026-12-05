@@ -10,6 +10,7 @@ const ids = new Set(blocks.map(b => b.id));
 const report = {base, pages: [], links: {clicked: [], hashTargets: {checked: 0, failed: []}, external: 0},
   pageErrors: [], consoleErrors: [], blockedWrites: 0, peakTreeRSSMB: 0};
 
+let lastParts = [];
 function treeRSS() {
   try {
     const rows = execFileSync('ps', ['-A', '-o', 'pid=,ppid=,rss=']).toString().trim().split('\n')
@@ -17,18 +18,40 @@ function treeRSS() {
     const kids = new Map();
     for (const [pid, ppid] of rows) { if (!kids.has(ppid)) kids.set(ppid, []); kids.get(ppid).push(pid); }
     const rss = new Map(rows.map(([pid, , r]) => [pid, r]));
-    let total = 0; const stack = [process.pid];
-    while (stack.length) { const p = stack.pop(); total += rss.get(p) || 0; for (const k of kids.get(p) || []) stack.push(k); }
+    let total = 0; const stack = [process.pid]; const parts = [];
+    while (stack.length) { const p = stack.pop(); total += rss.get(p) || 0; parts.push([p, Math.round((rss.get(p) || 0) / 1024)]); for (const k of kids.get(p) || []) stack.push(k); }
+    lastParts = parts.sort((a, b) => b[1] - a[1]).slice(0, 6);
     return total / 1024;
   } catch (_e) { return 0; }
 }
-function sample() { report.peakTreeRSSMB = Math.max(report.peakTreeRSSMB, Math.round(treeRSS())); }
+// Hard memory guard: the whole tree (node + Chrome) is sampled every 500 ms; above LIMIT the browser is closed and the
+// run is reported as failed.  RSS sums count shared pages several times, so the guard errs on the safe side.
+const LIMIT_MB = Number(process.env.CHECK_LIMIT_MB || 1450);
+let guardBrowser = null;
+report.memoryLimitMB = LIMIT_MB; report.memoryGuardTripped = false;
+function sample() {
+  const now = Math.round(treeRSS());
+  if (now > report.peakTreeRSSMB) { report.peakTreeRSSMB = now; report.peakBreakdownMB = lastParts; }
+  if (now > LIMIT_MB && !report.memoryGuardTripped) {
+    report.memoryGuardTripped = true;
+    if (guardBrowser) guardBrowser.close().catch(() => {});
+  }
+}
+const sampler = setInterval(sample, 500);
 
 (async () => {
-  const browser = await chromium.launch({executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true,
-    args: ['--disable-gpu', '--disable-extensions', '--js-flags=--max-old-space-size=512']});
-  try {
-    const context = await browser.newContext({viewport: {width: 1280, height: 900}});
+  const launchOptions = {executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true,
+    args: ['--disable-gpu', '--disable-extensions', '--renderer-process-limit=1', '--disable-site-isolation-trials',
+      '--in-process-gpu', '--mute-audio', '--enable-features=NetworkServiceInProcess2',
+      '--disable-features=site-per-process,IsolateOrigins,Translate,MediaRouter,OptimizationHints,AudioServiceOutOfProcess',
+      '--disable-background-networking', '--disable-component-update', '--js-flags=--max-old-space-size=384']};
+  let browser = null, context = null;
+  // A fresh browser per reader page (and per batch of link targets): memory is returned to the system between pages,
+  // so the peak is bounded by one page rather than accumulated over the run.
+  async function relaunch() {
+    if (browser) await browser.close().catch(() => {});
+    browser = await chromium.launch(launchOptions); guardBrowser = browser;
+    context = await browser.newContext({viewport: {width: 1280, height: 900}});
     await context.addInitScript(() => {
       window.BroadcastChannel = class { postMessage() {} close() {} };
       window.openedLinks = []; window.open = (href) => { window.openedLinks.push(href); return null; };
@@ -38,11 +61,14 @@ function sample() { report.peakTreeRSSMB = Math.max(report.peakTreeRSSMB, Math.r
       if (route.request().method() !== 'GET') { report.blockedWrites++; return route.fulfill({status: 409, json: {error: 'read-only QA'}}); }
       return route.continue();
     });
+  }
+  try {
     report.failedResponses = [];
     // A fresh tab per reader page (and per batch of link targets) keeps the renderer's memory bounded.
     let page = null;
     async function fresh(hash = '') {
-      if (page) await page.close();
+      if (report.memoryGuardTripped) throw Error('memory guard tripped');
+      await relaunch();
       page = await context.newPage();
       page.on('pageerror', e => report.pageErrors.push(e.message));
       page.on('console', m => { if (m.type() === 'error') report.consoleErrors.push(m.text().slice(0, 300)); });
@@ -93,24 +119,30 @@ function sample() { report.peakTreeRSSMB = Math.max(report.peakTreeRSSMB, Math.r
         ...hrefs.filter(h => info.blockIds.includes(decodeURIComponent(h.slice(1)))).slice(0, 1)];
       for (const href of pick) {
         const target = decodeURIComponent(href.slice(1));
-        const a = page.locator(`.paper a[href="${href}"]`).first();
         let ok = false, err = null;
         try {
+          // every click starts from a fresh browser showing the source page
+          await fresh();
+          await page.selectOption('[data-page-select] >> nth=0', opt.value);
+          await page.waitForTimeout(250);
+          await page.waitForFunction(() => !document.querySelector('.loading'), null, {timeout: 20000}).catch(() => {});
+          const a = page.locator(`.paper a[href="${href}"]`).first();
           await a.scrollIntoViewIfNeeded();
           await a.click({timeout: 5000});
           await page.waitForSelector(`[data-block-id="${target}"]`, {timeout: 8000});
           const hash = await page.evaluate(() => decodeURIComponent(location.hash.slice(1)));
           let visible = false;
-          for (let k = 0; k < 20 && !visible; k++) {
+          for (let k = 0; k < 40 && !visible; k++) {
             visible = await page.evaluate(t => { const r = document.querySelector(`[data-block-id="${t}"]`).getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }, target);
             if (!visible) await page.waitForTimeout(150);
           }
           ok = hash === target && visible;
-          if (!ok) err = `hash=${hash} visible=${visible}`;
+          if (!ok) {
+            const rect = await page.evaluate(t => { const r = document.querySelector(`[data-block-id="${t}"]`).getBoundingClientRect(); return {top: Math.round(r.top), bottom: Math.round(r.bottom), innerHeight, scrollY: Math.round(scrollY)}; }, target);
+            err = `hash=${hash} visible=${visible} rect=${JSON.stringify(rect)}`;
+          }
         } catch (e) { err = e.message.split('\n')[0]; }
         report.links.clicked.push({fromPage: opt.value, href, ok, err});
-        await page.selectOption('[data-page-select] >> nth=0', opt.value);
-        await page.waitForTimeout(150);
       }
       sample();
       report.pages.push(pageRow);
@@ -121,7 +153,7 @@ function sample() { report.peakTreeRSSMB = Math.max(report.peakTreeRSSMB, Math.r
       for (const m of src.matchAll(/href="#([^"]+)"/g)) allTargets.add(m[1]);
     let n = 0;
     for (const t of allTargets) {
-      if (n++ % 40 === 0) await fresh();
+      if (n++ % 6 === 0) await fresh();
       report.links.hashTargets.checked++;
       if (!ids.has(t)) { report.links.hashTargets.failed.push({target: t, reason: 'not a block id'}); continue; }
       await page.evaluate(t => { location.hash = '#' + encodeURIComponent(t); }, t);
@@ -133,7 +165,8 @@ function sample() { report.peakTreeRSSMB = Math.max(report.peakTreeRSSMB, Math.r
     report.blocksInDocument = ids.size;
     report.blocksNeverRendered = [...ids].filter(i => !seenBlocks.has(i)).slice(0, 30);
   } finally {
-    await browser.close();
+    clearInterval(sampler);
+    if (browser) await browser.close().catch(() => {});
   }
   const p = report.pages;
   report.summary = {
@@ -149,7 +182,14 @@ function sample() { report.peakTreeRSSMB = Math.max(report.peakTreeRSSMB, Math.r
   };
   report.passed = report.summary.mathErrors === 0 && report.summary.katexErrorNodes === 0 && report.summary.imagesBroken === 0 &&
     report.summary.linksClicked === report.summary.linksClickedOk && report.summary.hashTargetsFailed === 0 &&
-    report.summary.pageErrors === 0 && report.summary.blocksRendered === report.summary.blocksInDocument;
+    report.summary.pageErrors === 0 && report.summary.blocksRendered === report.summary.blocksInDocument &&
+    !report.memoryGuardTripped && report.peakTreeRSSMB <= LIMIT_MB;
+  report.summary.memoryLimitMB = LIMIT_MB; report.summary.memoryGuardTripped = report.memoryGuardTripped;
   fs.writeFileSync(reportPath, JSON.stringify(report, null, 1));
   console.log(JSON.stringify({passed: report.passed, summary: report.summary}, null, 1));
-})().catch(e => { console.error(e.stack); process.exitCode = 1; });
+})().catch(e => {
+  clearInterval(sampler);
+  console.error(e.stack);
+  try { fs.writeFileSync(reportPath, JSON.stringify({...report, crashed: e.message.split('\n')[0]}, null, 1)); } catch (_e) {}
+  process.exitCode = 1;
+});

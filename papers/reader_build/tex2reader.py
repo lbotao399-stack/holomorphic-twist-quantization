@@ -582,6 +582,8 @@ class Converter:
                 folder = aux_path.parent.name
             elif aux_path.parent == (self.dir / 'xr').resolve() and base in PAPERS:
                 folder, base = PAPERS[base][0], 'main'
+            elif aux_path.parent == (self.dir / 'xr').resolve() and base.endswith('S') and base[:-1] in PAPERS:
+                folder, base = PAPERS[base[:-1]][0], 'supplement'   # xr/IIIS.aux: copy of Paper III's supplement.aux
             elif aux_path.parent == self.dir.resolve():
                 folder = self.folder
             else:
@@ -1735,6 +1737,8 @@ class Converter:
         if name in ('caption', 'bibitem', 'item', 'section', 'subsection'):
             self.warn('stray-command', name)
         if name in SKIP_NOARG:
+            if name in ('pagebreak', 'nopagebreak', 'linebreak', 'nolinebreak'):
+                _, i = read_optional(s, self.skip_star(s, i))  # \pagebreak[3]: the priority is not text
             return skip_ws(s, self.skip_star(s, i)) if name not in ('par',) else i
         if name in SKIP_ARGS:
             j = self.skip_star(s, i)

@@ -1,0 +1,394 @@
+{
+ "part": "II.eqA",
+ "reviews": [
+  {
+   "blockId": "p2-eq-working-ambiguity",
+   "verdict": "pass",
+   "reconstruction": "(2.9) s1'O = s1 O + s0 O1 - (s0 O)_1 ; s2'O = s2 O + s0 O2 - (s0 O)_2 + s1 O1 - (s1'O)_1. Context: redefinition [O] -> [O + sum hbar^n O_n] conjugates s-hat; order-by-order expansion of (2.8); (A)_n = order-n map applied to A. Paper's reading: one-loop change s0 O1 - (s0 O)_1 is s0-exact on s0-closed O, so d1 unchanged.",
+   "issues": [],
+   "notes": "Matches the source term by term (also checked (2.9) against (2.8) at orders hbar and hbar^2). Seg 1 'Here O goes to O n is a finite local linear map' is slightly awkward; 'Here the map from O to O n is a finite local linear map...' reads better."
+  },
+  {
+   "blockId": "p2-eq-costello-wick-operators",
+   "verdict": "fix",
+   "reconstruction": "(3.5) d_P F := 1/2 Int d4x d4y P^{AB}(x,y) dl/dPhi^B(y) dl F/dPhi^A(x); tree-sewing bracket [symbol not spoken] (F,G) := d_P(FG) - (d_P F) G - F (d_P G) = Int d4x d4y dr F/dPhi^A(x) P^{AB}(x,y) dl G/dPhi^B(y). Next sentence: for even F, hbar d_P e^{-F/hbar} = (1/(2hbar) tree(F,F) - d_P F) e^{-F/hbar}; e^{hbar d_P} performs all Wick contractions with propagator hbar P.",
+   "issues": [
+    {
+     "segment": 2,
+     "kind": "exactness",
+     "problem": "The left side of the second line is the symbol partial_P^tree(F,G), but the narration only says 'the tree-sewing bracket of F and G'. The listener cannot write the left side, and will not recognise partial-tree of P-dot in Polchinski's flow (3.9) a few blocks later.",
+     "suggestion": "Second line, the tree-sewing bracket, written partial P tree of F and G: it is defined as partial P of the product F G, minus partial P of F, times G, minus F times partial P of G."
+    },
+    {
+     "segment": 4,
+     "kind": "exactness",
+     "problem": "Same symbol: 'the tree bracket of F with F'.",
+     "suggestion": "... equals one over two h bar times partial P tree of F and F, minus partial P of F, all times e to the minus F over h bar; ..."
+    }
+   ],
+   "notes": "All coefficients, derivative sides (left/right) and index orders are correct; targets fine."
+  },
+  {
+   "blockId": "p2-eq-costello-Delta-tau",
+   "verdict": "fix",
+   "reconstruction": "(3.10) Delta_tau := sum_Lambda (-1)^{|phi^Lambda|+1} [heard ambiguously, could be (-1)^{|phi^Lambda|} + 1] Int d4x d4y K_tau(x,y) dl/dphi^Lambda(x) dl/dphi^dd_Lambda(y); {F,G}_tau := (-1)^{|F|}( Delta_tau(FG) - (Delta_tau F) G - (-1)^{|F|} F Delta_tau G ). Purpose: heat kernel replaces the coincident delta in Delta_BV. After: Delta_tau^2 = [Q_BV, Delta_tau] = 0, {,}_tau -> {,} as tau -> 0+.",
+   "issues": [
+    {
+     "segment": 1,
+     "kind": "speech",
+     "problem": "'minus one to the power parity of phi Lambda plus one, times the integral' can be heard as (-1)^{|phi|} + 1 instead of (-1)^{|phi|+1}.",
+     "suggestion": "First line: Delta tau is defined as the sum over the fields phi Lambda of minus one raised to the quantity parity of phi Lambda plus one, times the integral over d four x and d four y of K tau of x, y,"
+    }
+   ],
+   "notes": "Second line and the closing properties are exact."
+  },
+  {
+   "blockId": "p2-eq-primer-qme-intertwine",
+   "verdict": "fix",
+   "reconstruction": "(3.12) Prop 3.2: 0<eps<L, [Q_BV, d_P(eps,L)] = -(Delta_eps - Delta_L), hence (Q_BV - hbar Delta_L) e^{hbar d_P(eps,L)} = e^{hbar d_P(eps,L)} (Q_BV - hbar Delta_eps); (Q_BV S[L] + 1/2 {S[L],S[L]}_L - hbar Delta_L S[L]) e^{-S[L]/hbar} = e^{hbar d_P}[ (Q_BV S^B + 1/2 {S^B,S^B}_eps - hbar Delta_eps S^B) e^{-S^B/hbar} ], S[L] = S_int,eps[L], S^B = S^B_int,eps.",
+   "issues": [
+    {
+     "segment": 5,
+     "kind": "exactness",
+     "problem": "'so the defect at scale L is e to the h bar partial P applied to the bare defect at epsilon' drops the exponential weights; read literally it states E_L = e^{hbar d_P} E_eps, which is not what lines two and three say.",
+     "suggestion": "By equation three point eleven each bracketed combination is the master-equation defect at its scale, so the scale-L defect, times e to the minus S int epsilon of L over h bar, is e to the h bar partial P applied to the bare defect times e to the minus S B over h bar. The paper calls this boundary structure the central identity of the formalism."
+    }
+   ],
+   "notes": "Lines 1-3 are read exactly; sign check of line 2/3 from line 1 and (3.11) is consistent."
+  },
+  {
+   "blockId": "p2-eq-Meps-allorders-split",
+   "verdict": "pass",
+   "reconstruction": "(3.21) Q_BV O^B + {S^B,O^B}_eps - hbar Delta_eps O^B = s0 O + s0(O^B - O) + {S^B - S_int, O^B}_0 + {S^B,O^B}_{Kcheck_eps} - hbar Delta_eps(O^B - O); E_eps(S^B) [= Q_BV S^B + 1/2{S^B,S^B}_eps - hbar Delta_eps S^B] = s0(S^B - S_int) + 1/2 {S^B - S_int, S^B - S_int}_0 + 1/2 {S^B,S^B}_{Kcheck_eps} - hbar Delta_eps S^B; Kcheck_eps = e^{-eps k^2} - 1. Rewrites the two bare expressions of (3.19).",
+   "issues": [],
+   "notes": "Exact; equation 3.19 and 3.20 content correctly cited."
+  },
+  {
+   "blockId": "p2-eq-sn-master-workflow",
+   "verdict": "pass",
+   "reconstruction": "(3.26) s_n O = lim_{eps->0+} [ e^{S_int,eps[L]/hbar} e^{hbar d_P(eps,L)} { ( Q_BV O^B + {S^B,O^B}_eps - hbar Delta_eps O^B - (1/hbar) E_eps(S^B) O^B - sum_{m=0}^{n-1} hbar^m (s_m O)^B_eps ) e^{-S^B/hbar} }_conn ]_{hbar^n, irr}. Theorem 8.2 (Sec. 8): limit exists, local, L-independent.",
+   "issues": [],
+   "notes": "All factors present and in order; Theorem 8.2 / Section 8 references correct."
+  },
+  {
+   "blockId": "p2-eq-s2-explicit",
+   "verdict": "pass",
+   "reconstruction": "(3.27) for s0 O = 0: s2 O = lim_{eps->0+}[ sum_{Gamma,c two-loop one cut} I_{Gamma,c}(Kcheck_eps; P(eps,L)) + sum_{Gamma,c one-loop CT vertex} I_{Gamma,c}(Kcheck_eps; P(eps,L); O1^CT(eps), S_int,1^CT(eps)) - ( sum_{Gamma' one-loop on s1 O} I_{Gamma'}(s1 O; P(eps,L)) + (s1 O)_1^CT(eps) ) + s0(O2^CT(eps)) + {S_int,2^CT(eps), O}_0 + {S_int,1^CT, O1^CT}_0 - Delta_eps O1^CT(eps) ].",
+   "issues": [],
+   "notes": "Exact. Two small polish points: 'written s one O, one, C T of epsilon' is clumsy (e.g. 'the order-one counterterm of s one O, at epsilon'); 'Second row, subtracted:' could say 'Second row, minus the bracket of two terms:' so the second term is clearly inside the subtraction (the paper's next sentence confirms both are subtracted). Capital Gamma is spoken 'gamma'."
+  },
+  {
+   "blockId": "p2-eq-L-vec",
+   "verdict": "fix",
+   "reconstruction": "(4.1) L_vec = 1/4 k_AB f_mn^A f^mnB - i k_AB lbar^A sbar^m (nabla_m l)^B - 1/2 k_AB D^A D^B. (4.2) L_mat = d^mn (nabla phibar)_I (nabla phi)^I - i psibar_I sbar^m nabla psi^I - Fbar_I F^I + i rt2 g phibar_J (t_A)^J_I l^A psi^I - i rt2 g psibar_J (t_A)^J_I lbar^A phi^I + g D^A phibar t_A phi. (4.3) L_pot = -F^I d_I W + 1/2 d_I d_J W psi^I psi^J - Fbar_I d^I Wbar + 1/2 d^I d^J Wbar psibar_I psibar_J. (4.4) L_BV(xi): every antifield times the variation listed (V, l, lbar, D, c, c', phi, psi, F, phibar, psibar, Fbar), all signs/coefficients as in source.",
+   "issues": [
+    {
+     "segment": 6,
+     "kind": "unsupported",
+     "problem": "'terms with the ghost c give the B R S T variation, terms linear in xi the supersymmetry variation' is not the paper's split and is not quite right: the B prime A times c prime double dagger A term has no ghost c but is part of the BRST variation. The paper defines s_BRST as s_xi at xi = 0.",
+     "suggestion": "Equation four point four. The antifield density L BV of xi, for a rigid chiral spinor xi. Each antifield multiplies the variation of its field: the terms without xi give the B R S T variation, s B R S T, which is s xi at xi equal to zero, and the terms linear in xi give the supersymmetry variation."
+    }
+   ],
+   "notes": "All four densities are otherwise exact (every sign, coefficient, generator index order and field checked); the four numbers are announced in order before their densities; targets cover each term group."
+  },
+  {
+   "blockId": "p2-eq-bv-completed-q-action",
+   "verdict": "pass",
+   "reconstruction": "(4.7) letters psihat_+^I = psi_+^I - i rt2 Fbar^{dd I}, fhat_++^A = f_++^A + 2i k^AB l^{dd -}_B. (s_BRST + Q_-) psihat_+^I = -i g c^A (t_A)^I_J psihat_+^J - i rt2 d^I Wbar(phibar); (s_BRST + Q_-) fhat_++^A = + g C^A_BC c^B fhat_++^C - 2 rt2 g k^AB phibar_J (t_B)^J_I psihat_+^I. Bare: Q_- psi_+ = i rt2 F, Q_- f_++ = -2 nabla_+ lbar. Also s0 phibar_I = i g c^A phibar_K (t_A)^K_I, s0 c^A = g/2 C^A_BC c^B c^C.",
+   "issues": [],
+   "notes": "Exact. 'colour rotation' is the paper's own term (Section 5)."
+  },
+  {
+   "blockId": "p2-eq-S-gf-sigma",
+   "verdict": "fix",
+   "reconstruction": "(4.11) S_gf,sigma(phi) := Int_R4 d4x [ -B'_A( d^m V_m^A + i sigma D^A + 1/2(1-sigma^2) [heard ambiguously, could be 1/2(1-sigma)^2] k^AB B'_B ) + (d^m c'_A)(nabla_m c)^A + (1-sigma)(d_{-cdot} lbar^{cdot A}) c'_A - sigma g C^A_BC ( V_{-cdot}^B lbar^{cdot C} + i c^B D^C ) c'_A ]. Mechanism: on the slice V^{m dd}_A = d^m c'_A, D^dd_A = -i sigma c'_A.",
+   "issues": [
+    {
+     "segment": 1,
+     "kind": "speech",
+     "problem": "'plus one half of one minus sigma squared, times kappa A B, B prime B' is ambiguous between one half (1 - sigma^2) and one half (1 - sigma)^2; nothing later disambiguates.",
+     "suggestion": "... plus i sigma D A, plus one half times the quantity one minus sigma squared, times kappa A B, B prime B;"
+    }
+   ],
+   "notes": "Every other term, the cross-term reading and the D-dagger origin of the cubic remainder match the paper."
+  },
+  {
+   "blockId": "p2-eq-QGF-t-explicit",
+   "verdict": "fix",
+   "reconstruction": "(4.13) Prop 4.2: Q^GF_cov(sigma) vanishes on gaugino and ghost antifields and matter antifields; Q^GF_cov(sigma) V_m^A = k^AB( -d_mn V^{n dd}_B + i sigma d_m D^dd_B + 1/2(1-sigma^2) [ambiguous as heard] d_m c'_B ) - d_m B'^{dd A}; Q^GF_cov(sigma) c^A = d^m V_m^A + i sigma D^A + 1/2(1-sigma^2) k^AB B'_B + c'^{dd A}. Reduces to Q_LF at sigma=0, squares to zero, [Q_BV, Q^GF] = -nabla^2.",
+   "issues": [
+    {
+     "segment": 1,
+     "kind": "speech",
+     "problem": "'one half of one minus sigma squared' is ambiguous (1/2(1 - sigma^2) vs 1/2(1 - sigma)^2); segment 3's remark that it drops out at sigma equal one holds for both readings, so it never gets resolved.",
+     "suggestion": "Use 'one half times the quantity one minus sigma squared' here, in segment 2, and in segment 3 ('... through i sigma and one half times the quantity one minus sigma squared, and the latter vanishes at sigma equal one, the standard gauge')."
+    },
+    {
+     "segment": 2,
+     "kind": "speech",
+     "problem": "Same ambiguity.",
+     "suggestion": "... plus i sigma D A, plus one half times the quantity one minus sigma squared, times kappa A B, B prime B, plus the antighost antifield c prime double dagger A."
+    }
+   ],
+   "notes": "Terms, signs and the matter statement are exact. Segment 3's 'repeat the bracket of the gauge fermion Psi sigma' is not said in the paper but is directly checkable against (4.9), so I did not count it as unsupported."
+  },
+  {
+   "blockId": "p2-eq-dsusy-QGF-sigma",
+   "verdict": "pass",
+   "reconstruction": "(4.14) [delta_susy, Q^GF_cov(sigma)] nonzero on four species: V_m^A -> i(sigma-1) k^AB d_m l^{dd +}_B ; l_+^A -> i(sigma-1) k^AB d_m V^{m dd}_B ; c^A -> (sigma-1) d_{-cdot} lbar^{cdot A} ; lbar^{dd adot}_A -> (sigma-1) d_-^{adot} c^dd_A. Every entry has (sigma-1), the factor of the cross term; so Q_std (sigma=1) commutes with delta_susy, (4.15).",
+   "issues": [],
+   "notes": "'i times sigma minus one' in seg 1 and 2 is first heard as i sigma - 1; segment 5 ('every entry carries sigma minus one') resolves it, but 'i times the quantity sigma minus one' would avoid the momentary misreading. Target check: seg 5 uses the tex target \\mathrm{i}(\\sigma - 1), which occurs twice in the source; if the reader highlights only the first match, the top-right entry's factor stays dark (unique alternatives: \\mathrm{i}(\\sigma - 1)\\kappa^{AB}\\partial_\\mu\\lambda and \\mathrm{i}(\\sigma - 1)\\kappa^{AB}\\partial_\\mu V)."
+  },
+  {
+   "blockId": "p2-eq-h0-chiral",
+   "verdict": "pass",
+   "reconstruction": "(4.17) chiral: P psi_-^I = i/rt2 phi^I, P phi^dd_I = i/rt2 psi^{dd -}_I, P F^I = 1/3 Fbar^{dd I} - i rt2/3 psi_+^I ; P Fbar_I = 1/3 F^dd_I, P psi^{dd +}_I = i rt2/3 F^dd_I. (4.18) vector: P lbar_adot^A = -1/2 V_{+adot}^A, P V^{dd + adot}_A = -1/2 lbar^{dd adot}_A, P D^A = -l_+^A, P B'_A = c'_A ; P l^{dd +}_A = k_AB l_+^B + D^dd_A, P c'^{dd A} = -k^AB B'^dd_B. P = P_ac,0 constant, inverts derivative-free part of Q_BV + delta_susy; propagator Delta_eps,L(k) P_ac,0.",
+   "issues": [],
+   "notes": "Exact; 4.17 announced before rows 1-2 and 4.18 before rows 3-4, matching the tag placement."
+  },
+  {
+   "blockId": "p2-eq-s1-s2-schedule",
+   "verdict": "pass",
+   "reconstruction": "(4.21) Q^GF_{t,0} := (1-t) Q_std + t Q_mid = Q_hol + (1-t)(Q_in + Q_out) + Q_ac, t in [0,1]. (4.22) Q^GF_{1,t'} := (1-t') Q_mid + t' Q_split = Q_hol + (1-t') Q_ac + t'(-nabla^2) P_ac,0, t' in [0,1]. On matter Q_ac = -nabla^2 P_ac,0 so Q_mid = Q_split there; both families square to zero, commute with derivatives, [Q_BV + delta_susy, Q] = -nabla^2.",
+   "issues": [],
+   "notes": "Exact; Lemma 4.3 correctly cited; both numbers announced before their lines."
+  },
+  {
+   "blockId": "p2-eq-q-plus-minus-contraction",
+   "verdict": "pass",
+   "reconstruction": "(5.3) q_{+adot} q_-^{adot} = +q^2 = -q_{-adot} q_+^{adot} (i.e. -nabla^2 = d_{+adot} d_-^{adot} on plane waves); (sigma^m)_{a adot}(sigma_m)_{b bdot} = -2 eps_ab eps_{adot bdot}; Int_R4 d4q/(2pi)^4 q^2 D_eps,L(q)^3 = -1/(16 pi^2) log(eps mu^2) + O(1). Convention q_{a adot} = i (sigma^m)_{a adot} q_m. Footnote: orientation of the contraction. Uncut graphs grow like log(L/eps).",
+   "issues": [],
+   "notes": "Exact."
+  },
+  {
+   "blockId": "p2-eq-konishi-O-ct",
+   "verdict": "pass",
+   "reconstruction": "(5.4) O^{CT,sigma,t}_{Kon,I,1,div}^J(eps) = +(1-sigma) g^2 k^AB (t_A)^N_I (t_B)^J_L/(16pi^2) log(eps mu^2) phibar_N psihat_+^L - (1-t)^2/(16pi^2) log(eps mu^2) W_ILM Wbar^JMN phibar_N psi_+^L ; S^CT_int,1,div(eps)|_{F Fbar} = -(1-t)^2/(32pi^2) log(eps mu^2) W_LMN Wbar^KMN Int F^L Fbar_K ; (s0 O_Kon,I^J)^CT_1,div|_{W Wbar} = -i rt2 (1-t)^2/(16pi^2) log(eps mu^2)( W_ILM Wbar^JMN phibar_N F^L + 1/2 W_LMN Wbar^JMN phibar_I F^L ).",
+   "issues": [],
+   "notes": "Exact, including psi-hat in the gauge term versus plain psi in the Yukawa term. Seg 6 target \\textcolor{#a3271f}{(1 - t)^2} occurs three times; if only the first match is highlighted, 'every Yukawa term carries the square of one minus t' lights up one factor only."
+  },
+  {
+   "blockId": "p2-eq-711740e33a",
+   "verdict": "pass",
+   "reconstruction": "Unnumbered: s0( O^{CT,1,t}_{Kon,I,1,div}^J )|_{W Wbar} + { S^CT_int,1,div|_{F Fbar}, -i rt2 phibar_I Fbar^{dd J} }_0 - (s0 O_Kon,I^J)^CT_1,div|_{W Wbar} = 0. Inputs: (Q_BV + delta_susy) psi_+^L = +i rt2 F^L, {Fbar_K, Fbar^{dd J}}_0 = -delta_K^J. So the cut Konishi triangles are finite one by one.",
+   "issues": [],
+   "notes": "No number announced, correctly. The paper attaches 'at sigma = 1, in Q_std and along (t,t')' to the vanishing gauge divergence and the Yukawa cancellation to (W,Wbar) nonzero; the narration's merged phrasing is consistent with the display's superscript 1,t."
+  },
+  {
+   "blockId": "p2-eq-910a92e6f1",
+   "verdict": "pass",
+   "reconstruction": "Unnumbered (Lemma 5.1 item 1, W = Wbar = 0, covariant and split gauges; s0 O_Kon = 0 so its counterterm vanishes): O^{CT,sigma}_{Kon,1,div}(eps)|_{W=Wbar=0} = +(1-sigma) g^2 C2(R)/(16pi^2) log(eps mu^2) O_Kon ; O^{CT,std}_{Kon,1,div}|_0 = O^{CT,split}_{Kon,1,div}|_0 = 0. C2(R) = k^AB t_A t_B on each irreducible summand.",
+   "issues": [],
+   "notes": "Exact; Casimir definition matches Appendix A; no number announced."
+  },
+  {
+   "blockId": "p2-eq-konishi-family-gamma",
+   "verdict": "pass",
+   "reconstruction": "(5.5) units 1/(16pi^2), (Wbar W)^I_J := Wbar^IKL W_JKL. gamma(J_I) = (Wbar W)^I_I J_I + 2 sum_{K,L} Wbar^IKL W_IKL J_K ; gamma_I := 1/2 (Wbar W)^I_I ; gamma(O_Kon) = 3 sum_I (Wbar W)^I_I J_I = 6 sum_I gamma_I J_I. J_I = phibar_I psihat_+^I (no sum). N=4: gamma_K = 3 g^2 N/(4 pi^2).",
+   "issues": [],
+   "notes": "Exact (second line checked against the first by symmetry of Wbar). The hypothesis is 'diagonal in (N, L) for every I' in the paper; 'diagonal for every I' is a slight compression. Targets are partial: seg 2 target ends inside \\sum_{\\substack{K,L and seg 4 highlights only '= 3\\sum' and '6\\sum', not the summands; adding the unique substrings (\\overline{W} W)^I{}_I\\,J_I = 6\\sum and \\gamma_I\\,J_I to seg 4 would cover the second line."
+  },
+  {
+   "blockId": "p2-eq-amp-S1",
+   "verdict": "fix",
+   "reconstruction": "C := +J i rt2 g^2/(16pi^2) (t_C)^K_I (t_E)^J_K. (5.7) A(G^std_{O,phibar}) = +C[1/6 (d_+ c^C) lbar^E + (1/12 - 1/2 log 3/2) c^C (d_+ lbar^E)]; (5.8) A(G^std_{QME,phi}) = +C[(1/12 + 1/2 log3/2)(d_+ c^C) lbar^E + (-1/12 + 1/2 log3/2) c^C d_+ lbar^E]; (5.9) A(G^std_{QME,psibar}) = +C[(1/12 + 1/2 log)(d_+ lbar^C) c^E + (-1/12 + 1/2 log) lbar^C d_+ c^E]; (5.10) A(G^std_{O,psi+}) = -C[(1/12 + 1/2 log)(d_+ lbar^C) c^E + 1/6 lbar^C d_+ c^E]; (5.11) A(G^std_{O,WWbar}) = -J i rt2/(16pi^2) log(3/2) W_ILM Wbar^JMN F^L phibar_N.",
+   "issues": [
+    {
+     "segment": 3,
+     "kind": "speech",
+     "problem": "'plus minus one twelfth plus one half log three halves' sounds like 'plus-or-minus one twelfth'.",
+     "suggestion": "... times partial plus c C, lambda bar E, plus the quantity one half log three halves minus one twelfth, times c C, partial plus lambda bar E."
+    },
+    {
+     "segment": 4,
+     "kind": "speech",
+     "problem": "Same 'plus minus one twelfth' wording.",
+     "suggestion": "... times partial plus lambda bar C, c E, plus the quantity one half log three halves minus one twelfth, times lambda bar C, partial plus c E."
+    },
+    {
+     "segment": 5,
+     "kind": "exactness",
+     "problem": "For the line with an overall minus, 'minus C times one twelfth plus one half log three halves, times ..., plus one sixth, lambda bar C, partial plus c E' does not say that minus C multiplies both terms, so the sign of the one-sixth term is open to misreading.",
+     "suggestion": "Equation five point ten. Cut on the psi plus leg, operator bracket: minus C times the sum of two terms: one twelfth plus one half log three halves, times partial plus lambda bar C, c E; and one sixth, lambda bar C, partial plus c E."
+    }
+   ],
+   "notes": "All coefficients match the source; the five numbers are announced in order; naming rule and prefactor match the text. I also checked that the four gauge amplitudes sum to the Theta_std quoted after the display."
+  },
+  {
+   "blockId": "p2-eq-H-Kon",
+   "verdict": "fix",
+   "reconstruction": "(5.12) H_Kon,I^J(t) := J h_I^J(t); h_I^J(t) = -i rt2 g^2/(64pi^2) (1-t) (t_C)^K_I (t_E)^J_K [ (1/2 + log 3/2)(d_{+adot} c^C) V_+^{adot E} - 1/2 - log3/2 [as heard; source is -(1/2 - log 3/2)] V_{+adot}^C (d_+^{adot} c^E) ] + i rt2/(16pi^2) (1-t)^2 log(3/2) W_ILM Wbar^JMN P_ac,0(F^L) phibar_N. Theta_std = Theta_split + (Q_BV+delta_susy) H(0); s1^std - s1^split = (Q_BV+delta_susy) h(0).",
+   "issues": [
+    {
+     "segment": 2,
+     "kind": "exactness",
+     "problem": "'minus one half minus log three halves, times V plus ...' is naturally heard as (-1/2 - log 3/2); the source is -(1/2 - log 3/2) = -1/2 + log 3/2, so the log term gets the wrong sign.",
+     "suggestion": "one half plus log three halves, times partial plus, lower a dot, of c C, times V plus, upper a dot, E; minus the quantity one half minus log three halves, times V plus, lower a dot, C, times partial plus, upper a dot, of c E."
+    },
+    {
+     "segment": 4,
+     "kind": "speech",
+     "problem": "'Theta split plus Q B V plus delta susy applied to H Kon' can be parsed as Theta split + Q_BV + delta_susy(H).",
+     "suggestion": "With it, Theta std equals Theta split plus the operator Q B V plus delta susy, applied to H Kon at t equal zero, identically; free of the source, s one std minus s one split of phi bar I psi hat plus J equals Q B V plus delta susy, applied to h I J at zero."
+    },
+    {
+     "segment": 5,
+     "kind": "meaning",
+     "problem": "'make h vanish at t equal one, the split end' - t equal one is the intermediate gauge Q mid; the paper's split gauge is t = t' = 1 (the amplitude is constant in t' only because Q mid equals Q split on chiral matter).",
+     "suggestion": "The red factors, one minus t and its square, make h vanish at t equal one, where the amplitude already equals its split-gauge value."
+    }
+   ],
+   "notes": "Coefficients otherwise exact. I checked that (Q_BV+delta_susy)H(0) reproduces Theta_std - Theta_split with the free soldering relation, including the W Wbar part, so the display itself is consistent."
+  },
+  {
+   "blockId": "p2-eq-amp-split-four",
+   "verdict": "fix",
+   "reconstruction": "(5.13) split gauge, P_{phi phibar}=0 kills all std triangles incl. W Wbar; A(G^split_{O,psi+}) = 1/9 Theta_split, A(G^split_{O,Fbar^dd}) = 2/9 Theta_split ; A(G^split_{QME,psibar}) = 1/3 Theta_split, A(G^split_{O,phibar}) = 1/3 Theta_split. Theta_split,I^J = -J i rt2 g^2/(64pi^2) (t_C)^K_I (t_E)^J_K (d_{+adot} c^C)(d_+^{adot} c^E) = -J s1^split(O_Kon,I^J); s1^split(phibar_I psihat_+^J) = +i rt2 g^2/(64pi^2) (t_C)^K_I (t_E)^J_K (d_+ c^C)(d_+ c^E).",
+   "issues": [
+    {
+     "segment": 4,
+     "kind": "target",
+     "problem": "The segment names all four weights, but only the 1/9 and 2/9 fractions are targeted; the two 1/3 weights are not highlighted at all.",
+     "suggestion": "Use the four full-entry targets already used by segments 2 and 3 (the A(Gamma split O, psi plus) = 1/9 Theta, A(Gamma split O, F bar dagger) = 2/9 Theta, A(Gamma split QME, psi bar) = 1/3 Theta and A(Gamma split O, phi bar) = 1/3 Theta substrings)."
+    }
+   ],
+   "notes": "Narration itself is exact."
+  },
+  {
+   "blockId": "p2-eq-Theta-t-affine",
+   "verdict": "pass",
+   "reconstruction": "(5.14) Theta_{t,I}^J = Theta_split,I^J + (Q_BV + delta_susy) H_Kon,I^J(t); s1^t(phibar_I psihat_+^J) - s1^split(phibar_I psihat_+^J) = (Q_BV + delta_susy) h_I^J(t), t in [0,1]. Constant in t'; t=0 is the standard-gauge identity; h(1)=0.",
+   "issues": [],
+   "notes": "Exact. Same optional wording as in H-Kon: 'plus the operator Q B V plus delta susy, applied to ...' avoids the Q_BV + delta_susy(H) misparse."
+  }
+ ],
+ "recheck": [
+  {
+   "blockId": "p2-eq-working-ambiguity",
+   "verdict": "pass",
+   "issues": [],
+   "notes": "Segment 1 wording fixed as suggested."
+  },
+  {
+   "blockId": "p2-eq-costello-wick-operators",
+   "verdict": "pass",
+   "issues": [],
+   "notes": "Both issues fixed: the symbol is now named 'partial P tree of F and G' (seg 2) and used in seg 4; targets unchanged and correct."
+  },
+  {
+   "blockId": "p2-eq-costello-Delta-tau",
+   "verdict": "fix",
+   "issues": [
+    {
+     "segment": 3,
+     "kind": "speech",
+     "problem": "Seg 1 is fixed. The new seg 3 wording 'times the quantity: Delta tau of the product F G, minus Delta tau F times G, and then subtract minus one to the parity of F, times F times Delta tau G' leaves open whether the third term is inside the quantity multiplied by (-1)^{|F|} (as in the source) or subtracted after the product; the two readings differ by the factor (-1)^{|F|} on the last term. The old 'minus minus one' wording was clearer.",
+     "suggestion": "Second line: the bracket of F and G at scale tau is minus one to the parity of F, times a quantity of three terms: Delta tau of the product F G; minus Delta tau F times G; and minus the sign minus one to the parity of F, times F times Delta tau G."
+    }
+   ],
+   "notes": "Seg 1 ('minus one to the power of the quantity parity of phi Lambda plus one') now unambiguous."
+  },
+  {
+   "blockId": "p2-eq-primer-qme-intertwine",
+   "verdict": "pass",
+   "issues": [],
+   "notes": "Seg 5 fixed exactly as suggested (defect times its exponential weight on both sides). The split into 7 segments is fine: new seg 6 ('two Laplacians from the two ends of the proper-time integral ... central identity') is the paper's own sentence before Proposition 3.2, with targets on the two Laplacian terms of line 1. Seg 1 and 4 rewordings exact; coverage unchanged and truthful."
+  },
+  {
+   "blockId": "p2-eq-Meps-allorders-split",
+   "verdict": "pass",
+   "issues": [],
+   "notes": "'the difference O B minus O / S B minus S int' rewordings exact and remove the earlier mild grouping ambiguity."
+  },
+  {
+   "blockId": "p2-eq-s2-explicit",
+   "verdict": "pass",
+   "issues": [],
+   "notes": "Seg 3 now says 'minus a bracket of two terms', matching -( sum I + (s1 O)_1^CT ); 'capital gamma' in seg 1. Exact."
+  },
+  {
+   "blockId": "p2-eq-L-vec",
+   "verdict": "pass",
+   "issues": [],
+   "notes": "Seg 6 fixed (terms without xi = s_BRST = s_xi at xi = 0; terms linear in xi = supersymmetry), supported by the paragraph after Definition 4.1. The 'multiplies the sum of ...' regroupings in segs 7, 8, 10, 12, 13 are exact term by term, signs included (e.g. seg 8 '... and g C A B C, c B, D C' is + g C c D)."
+  },
+  {
+   "blockId": "p2-eq-bv-completed-q-action",
+   "verdict": "pass",
+   "issues": [],
+   "notes": "Seg 0 rewording exact: psi hat plus = psi plus - i rt2 Fbar^dd ('subtracted'), f hat ++ = f ++ + 2 i kappa^{AB} lambda^{dd -}_B ('added')."
+  },
+  {
+   "blockId": "p2-eq-S-gf-sigma",
+   "verdict": "pass",
+   "issues": [],
+   "notes": "Seg 1 fixed ('one half times the quantity one minus sigma squared'); seg 3 '(the quantity one minus sigma)' and seg 4 'times the sum of V ... and i c B D C' exact."
+  },
+  {
+   "blockId": "p2-eq-QGF-t-explicit",
+   "verdict": "pass",
+   "issues": [],
+   "notes": "Segs 1-3 fixed with 'one half times the quantity one minus sigma squared'; 'vanishes at sigma equal one' is correct."
+  },
+  {
+   "blockId": "p2-eq-dsusy-QGF-sigma",
+   "verdict": "pass",
+   "issues": [],
+   "notes": "'i times the quantity sigma minus one' removes the misparse; seg 5 now targets the four (sigma - 1) factors with unique substrings."
+  },
+  {
+   "blockId": "p2-eq-s1-s2-schedule",
+   "verdict": "pass",
+   "issues": [],
+   "notes": "'the quantity one minus t (t prime), times ...' exact in all four segments."
+  },
+  {
+   "blockId": "p2-eq-konishi-O-ct",
+   "verdict": "pass",
+   "issues": [],
+   "notes": "Seg 1 '(the quantity one minus sigma)' exact; seg 6 now targets (1 - sigma) and each of the three (1 - t)^2 factors by unique substrings (verified with plantool check: 0 errors)."
+  },
+  {
+   "blockId": "p2-eq-711740e33a",
+   "verdict": "pass",
+   "issues": [],
+   "notes": "Seg 4 rewording exact ((Q_BV + delta_susy) psi_+^L = + i rt2 F^L; {Fbar_K, Fbar^{dd J}}_0 = -delta_K^J)."
+  },
+  {
+   "blockId": "p2-eq-910a92e6f1",
+   "verdict": "pass",
+   "issues": [],
+   "notes": "Seg 1 '(the quantity one minus sigma)' exact."
+  },
+  {
+   "blockId": "p2-eq-konishi-family-gamma",
+   "verdict": "pass",
+   "issues": [],
+   "notes": "Seg 0 now states the paper's hypothesis exactly (W_ILM Wbar^IMN diagonal in N and L for every I); seg 4 targets now cover the summands of the second line."
+  },
+  {
+   "blockId": "p2-eq-amp-S1",
+   "verdict": "pass",
+   "issues": [],
+   "notes": "All three issues fixed: 'the quantity one half log three halves minus one twelfth' in segs 3-4 equals -1/12 + 1/2 log 3/2; seg 5 'minus C times the sum of two terms' puts both terms under -C; seg 2 regrouped exactly. Minor: dropping 'Throughout' from 'Partial plus and lambda bar share a contracted dotted index' makes the remark read as if it applied to 5.7 only, although it holds on every line (in 5.9/5.10 the dotted index of partial plus is contracted with lambda bar as well); restoring 'Throughout,' would be better but is not a failure."
+  },
+  {
+   "blockId": "p2-eq-H-Kon",
+   "verdict": "pass",
+   "issues": [],
+   "notes": "All three issues fixed: seg 2 'minus the quantity one half minus log three halves' gives -(1/2 - log 3/2); seg 4 'the operator Q B V plus delta susy, applied to'; seg 5 'where the amplitude already equals its split-gauge value'. Seg 1 'all multiplying a bracket' exact."
+  },
+  {
+   "blockId": "p2-eq-amp-split-four",
+   "verdict": "pass",
+   "issues": [],
+   "notes": "Seg 4 now targets all four entries (1/9, 2/9, 1/3, 1/3)."
+  },
+  {
+   "blockId": "p2-eq-Theta-t-affine",
+   "verdict": "pass",
+   "issues": [],
+   "notes": "'the operator Q B V plus delta susy, applied to' in segs 1-2 removes the misparse; exact."
+  }
+ ]
+}
