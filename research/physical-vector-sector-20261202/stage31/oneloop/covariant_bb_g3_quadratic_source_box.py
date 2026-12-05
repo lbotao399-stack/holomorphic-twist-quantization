@@ -12,6 +12,7 @@ from covariant_bb_g2_bubble import trace3
 from step13_s0ct import SModes
 from check_covariant_bb_g3_cubic_source_triangle import odd
 from sparse_physical_wick import SparseWick
+from box_uv_log_sparse import sparse_log
 
 Q,B,C,R=tuple(E.QSYM),tuple(E.BSYM),tuple(E.CSYM),tuple(E.BASE[16:20])
 EXTERNAL=('p1','p2','p3')
@@ -29,6 +30,22 @@ class BoxModes(SModes):
             self.momS[m]=tuple(x+a*r for x,r in zip(self.momS[m],R))
             self.mom['-'+m]=tuple(-x for x in self.mom[m])
             self.momS['-'+m]=tuple(-x for x in self.momS[m])
+
+
+def fast_show(md, poly):
+    out=[]
+    for m,c in poly.items():
+        if not c:
+            continue
+        parts=[]
+        for part, factor in ((c.a,1),(c.b,sp.sqrt(2))):
+            for exponent,a in part.t.items():
+                val=sp.Rational(a.re.numerator,a.re.denominator)
+                val+=sp.I*sp.Rational(a.im.numerator,a.im.denominator)
+                parts.append(val*factor*sp.Mul(*(x**i for x,i in zip(E.BASE,exponent) if i)))
+        coeff=sp.Add(*parts)
+        out.append({'fields':md.describe(m),'coefficient':str(coeff)})
+    return out
 
 
 def scalar_color(a,b,c):
@@ -85,8 +102,8 @@ def routing(md):
     print('first edge and cubic color factorization checked',flush=True)
     p1=D(1,local,v1)
     cache={}
-    total={}
-    for j in (0,1,2,3,4):
+    total={f"mark{j}":{} for j in (1,2,3,4)}
+    for j in ((0,) if "--ordinary-only" in sys.argv else (0,1,2,3,4)):
         label='ordinary' if j==0 else f'mark{j}'
         cp=E.OUT/f'physical_box_partial_{label}{TAG}.json'
         if cp.exists():
@@ -114,7 +131,13 @@ def routing(md):
         raw=W.cross_close(2,3,z,v2,j==2,j==3)
         v=S.scale(-sum(routes),E.keep_external(md,raw,EXTERNAL))
         total[label]=v
-        rows=E.show(md,v)
+        if '--ordinary-only' in sys.argv and j==0:
+            ctr=tuple((3*b+2*c+r)/4 for b,c,r in zip(B,C,R))
+            log=[{'fields':md.describe(m),'coefficient':str(sparse_log(a,E.BASE,ctr))}
+                 for m,a in v.items()]
+            E.dump(E.OUT/f'physical_box_sparse_log{TAG}.json',log)
+            print('saved sparse log for',label,flush=True)
+        rows=fast_show(md,v)
         tmp=cp.with_suffix('.tmp')
         E.dump(tmp,rows)
         tmp.replace(cp)
@@ -158,7 +181,7 @@ def run():
     for m,color in zip(EXTERNAL,EXT_COLORS):
         md.set_colour(m,color)
     S=md.S
-    cp=E.OUT/f'covariant_bb_g3_quadratic_source_box{TAG}_numerators.json'
+    cp=E.OUT/f'covariant_bb_g3_quadratic_source_box{TAG}{"_ordinary_only" if "--ordinary-only" in sys.argv else ""}_numerators.json'
     if '--resume' in sys.argv and cp.exists():
         raw=json.loads(cp.read_text())
         n,cc=raw['internal_color_routes'],raw['explicit_color_factor_checks']
@@ -168,7 +191,7 @@ def run():
     else:
         total,n,cc=routing(md)
         raw={'internal_color_routes':n,'explicit_color_factor_checks':cc,
-             'numerators':{k:E.show(md,v) for k,v in total.items()}}
+             'numerators':{k:fast_show(md,v) for k,v in total.items()}}
         E.dump(cp,raw)
     nums=raw['numerators']
     # On gl(2) the invariant exterior color is unique and alternating, as
@@ -180,7 +203,7 @@ def run():
             compare(relabel(nums[a],rev,True),rowsym(nums[b]))
             raw_checks+=len(nums[a])
     print('raw reflection checks:',raw_checks,flush=True)
-    if '--raw-only' in sys.argv:
+    if '--raw-only' in sys.argv or '--ordinary-only' in sys.argv:
         return
     shifts=[[0]*4,B,[x+y for x,y in zip(B,C)],[x+y+z for x,y,z in zip(B,C,R)]]
     t=E.Integrator(shifts)
