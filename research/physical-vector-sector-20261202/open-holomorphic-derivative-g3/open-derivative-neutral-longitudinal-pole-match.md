@@ -96,3 +96,10 @@ python "$dir/check-open-derivative-neutral-longitudinal.py" /tmp/incoming-field.
 The [Taylor graph output](out/open-relative-incoming-neutral-vector.json)
 has 16 plain derivative and 11 connection records (SHA-256
 `c0cb2bad472fd7a8a226bba988c94db931254543e2aee3afd571fb194769c9ba`).
+
+Independent shifted-simplex integration produces byte-identical
+output for all 27 records. To reproduce the second integration, run
+the [two-method driver](replay-open-derivative-incoming-neutral-vector-two-method.py)
+with the `--method simplex` option (see the driver's help for the
+positional output argument). The checker accepts the simplex table
+as its fifth and optional table argument.
