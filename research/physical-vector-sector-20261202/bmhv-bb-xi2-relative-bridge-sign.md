@@ -62,3 +62,10 @@ the two signs for unequal and equal coefficients on
 nonexceptional Cartesian data. The symbolic identity above
 does not require the chosen momentum samples. Run the script
 with Node and no other dependencies.
+
+**Projected row check.** In the pinned pure-SYM BMHV calculation the
+minus exterior antifield coefficients are both zero; the nonzero
+restoring core uses the plus antifield. See the [direct spin and
+mixing check](bmhv-bb-xi2-minus-antifield-selection.md). The
+relative sewing identity applies on either row, using its own
+free fermion inverse-propagator component.
