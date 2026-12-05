@@ -80,18 +80,19 @@ def main():
     sub=dict.fromkeys(variables,0)
     sub.update({l0[2]:1,v1[0]:1,v2[0]:1,p1[1]:aa,p2[1]:bb})
     old=S.expand(probe.xreplace(sub))
-    if a.mode!="sum":
-        assert old==(-5 if a.mode=="rigid" else S.Rational(5,2))*aa*bb,old
+    curvature_coefficient={"rigid":-5,"gauge":S.Rational(5,2),"sum":-S.Rational(5,2)}[a.mode]
+    assert old==curvature_coefficient*aa*bb,old
     print(f"{a.mode} pole: {len(t)} graph records and {sum(map(len,t.values()))} color/polarization polynomials; {len(sums)} raw contractions, {len(tr)} trace words")
     print("old Cartan amplitude",old)
     curv1=p1[1]*v1[0]-p1[0]*v1[1]
     curv2=p2[1]*v2[0]-p2[0]*v2[1]
     gluino=q[1]*l0[2]-q[0]*l0[3]
     long=S.expand(probe.xreplace(dict(zip(v1,p1))))
-    if a.mode=="rigid":
-        assert probe==S.expand(-5*l0[2]*curv1*curv2
-                               -gluino*(v1[0]*curv2+v2[0]*curv1)/2)
-        assert long==S.expand(-gluino*p1[0]*curv2/2)
+    longitudinal_coefficient={"rigid":-S.Rational(1,2),"gauge":-S.Rational(1,4),
+                              "sum":-S.Rational(3,4)}[a.mode]
+    assert probe==S.expand(curvature_coefficient*l0[2]*curv1*curv2+
+                           longitudinal_coefficient*gluino*(v1[0]*curv2+v2[0]*curv1))
+    assert long==S.expand(longitudinal_coefficient*gluino*p1[0]*curv2)
     print("unrestricted neutral Cartan first-vector longitudinal residual monomials:",len(S.Poly(long,*variables).terms()) if long else 0)
     for config in ((1,2,1,1,3),(1,2,3,3,3)):
         val=su2(sums,config)

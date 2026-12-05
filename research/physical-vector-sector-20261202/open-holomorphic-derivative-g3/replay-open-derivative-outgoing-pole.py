@@ -30,7 +30,7 @@ class TaylorPole(PoleMixin,B.Engine):
     def uv(self,tensor,hat_rank):
         return {} if hat_rank else R.uv_scaled(self,tensor,hat_rank)
 
-def run(mode,method,dest,checkpoint):
+def run(mode,method,dest,checkpoint,selected=()):
     src=gauge_full() if mode=="gauge" else rigid_full()
     extra=MD.mixing() if mode=="gauge" else None
     if method=="taylor":
@@ -42,6 +42,8 @@ def run(mode,method,dest,checkpoint):
         if sum(v.order for v in seq)>2:
             continue
         key="|".join(v.name for v in seq)
+        if selected and key not in selected:
+            continue
         assert key not in seen
         seen.add(key)
         saved=checkpoint/f"{mode}-{method}-{key.replace('|','_') or 'empty'}.json" if checkpoint else None
@@ -71,7 +73,8 @@ if __name__=="__main__":
     p.add_argument("method",choices=("taylor","simplex"))
     p.add_argument("dest",type=Path)
     p.add_argument("--checkpoint",type=Path)
+    p.add_argument("--sequence",action="append",help="Only the given ordered sequence; repeatable")
     a=p.parse_args()
     if a.checkpoint:
         a.checkpoint.mkdir(parents=True,exist_ok=True)
-    run(a.mode,a.method,a.dest,a.checkpoint)
+    run(a.mode,a.method,a.dest,a.checkpoint,a.sequence)
