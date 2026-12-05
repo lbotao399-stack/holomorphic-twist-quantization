@@ -7,7 +7,9 @@ projected \(\overline{\mathrm{MS}}\), with no extra finite source
 redefinition. Use \(\xi=t\xi_0\), with the translation ghost and
 its antifield zero, and \(\widehat f_A=f_{++,A}+2it\lambda^{\ddagger-}_A\),
 \(bb=\kappa^{AB}\widehat f_A\widehat f_B/16\).
-The full projected local result is
+The [bulk Ward completion and direct-amplitude audit](bmhv-bb-bulk-census.md)
+close the contracted row in this particular prescription. The full
+projected local result is
 \[
 \boxed{
 s_1(bb)=\frac{g^2 C_{\rm adj}}{16(4\pi)^2}\left\{
@@ -152,10 +154,10 @@ the mixed generator has zero source bracket. Thus
        4\kappa^{AB}\widehat f_A\widehat f_B
        -2\kappa^{AB}\widehat f_A f^{(2)}_{++,B}\right].}
 \]
-Here \(f^{(2)}_{++}\) is the commutator part. Its four-vector
-and antifield pole entries follow from the local closed-source
-equation and the incoming vector residue, not from new standalone
-loop integrations. The singular brackets cancel as local
+Here \(f^{(2)}_{++}\) is the commutator part. Its four-vector and antifield pole entries were originally inferred
+from the local closed-source equation and the incoming vector residue;
+they were subsequently verified by independent [four-vector](bmhv-bb-quartic-source-pole.md)
+and [antifield](bmhv-bb-antifield-incoming-poles.md) loop integrations. The singular brackets cancel as local
 physical slots using the projected Laurent-residue coefficient.
 Alternative evanescent extensions that induce a finite local
 source term are different finite conventions.
