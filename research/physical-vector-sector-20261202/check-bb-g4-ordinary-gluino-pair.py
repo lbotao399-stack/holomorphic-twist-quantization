@@ -57,7 +57,9 @@ class Two(T.Ring):
                 for n in x.get(p,{}).keys()|y.get(p,{}).keys():
                     a=self.spin(x.get(p,{}).get(n,0),ext,True)
                     b=self.spin(y.get(p,{}).get(n,0),ext,False)
-                    assert a==b,(p,n,a,b)
+                    # Local angular weights contain 1/6, 1/24, etc.; compare
+                    # their exact reconstructed rationals after contraction.
+                    assert (L.num(a)==L.num(b) if self.local else a==b),(p,n,a,b)
             self.check+=1
         self.sites+=1
         for k,vals in x.items():

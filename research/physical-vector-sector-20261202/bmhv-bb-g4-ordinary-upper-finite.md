@@ -38,3 +38,37 @@ finite amplitudes or the finite counterterm/BV assembly.
     python check-bb-g4-ordinary-remaining-upper.py --family vector --stage reduce
     python check-bb-g4-ordinary-upper-finite-family.py vector
     python combine-bb-g4-ordinary-upper-finite.py --barred-only
+
+## Explicit evanescent completion of the upper source
+
+The separate local angular replay has now computed the pure-vector
+explicit hat term. It sums 139,520 Wick attachments for the
+nonprimitive topologies and the exact leading extra-dimensional
+numerators of 16 oriented four-cubic chains. Its barred pole is
+$16-4i$, independently reproducing the full tensor reduction.
+The explicit evanescent finite term is $25/4-25i/16$ in signed
+source-engine normalization. Each topology is checkpointed and
+the completed replay reproduces the same sum without recomputing a
+sequence. The four-cubic angular shortcut is only used for the
+leading pure-vector chain; quartic gauge and nonlinear curvature
+terms use full BMHV Wick rules.
+
+An additional independent 16-attachment contraction of the literal
+source-engine quartic tree tensor gives $-4+i$ on this vector
+projection. Multiplication by the known upper pole factor
+$-2C_{\rm adj}=-4$ gives $16-4i$, the independently integrated
+barred pole. This tree check is a normalization check, not the
+source of the pole or of the evanescent finite term.
+
+After adding the explicit hat contribution, the complete ordinary
+upper source at this particular probe is in
+[out/bb-g4-ordinary-upper-finite-combined.json](out/bb-g4-ordinary-upper-finite-combined.json).
+The pure-vector hat receipt is
+[out/bb-g4-upper-vector-0.hat.json](out/bb-g4-upper-vector-0.hat.json).
+The complete lower and bulk finite terms, local counterterms and
+full BV Ward sum remain outside this result.
+
+    OPENBLAS_NUM_THREADS=1 python check-bb-g4-vector-upper-local-uv.py
+    OPENBLAS_NUM_THREADS=1 python check-bb-g4-quartic-upper-tree-pole.py
+    OPENBLAS_NUM_THREADS=1 python check-bb-g4-ordinary-upper-finite-family.py vector
+    OPENBLAS_NUM_THREADS=1 python combine-bb-g4-ordinary-upper-finite.py

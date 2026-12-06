@@ -3,6 +3,7 @@
 from importlib.machinery import SourceFileLoader
 from pathlib import Path
 import argparse,hashlib,json
+from itertools import permutations
 import numpy as np
 import sympy as S
 d=Path(__file__).resolve().parent
@@ -30,6 +31,7 @@ def raw_for(name,mom,pol,probe,hat=False,shortcut=True,only_linear=False,interio
         return raw,result
     sites,checks=0,0
     pole,hatfin=0,0
+    chain_pole=chain_hat=S.Integer(0)
     chains=0
     for fam,src,seq,ext in C.census(n):
         if fam!=name:continue
@@ -40,6 +42,18 @@ def raw_for(name,mom,pol,probe,hat=False,shortcut=True,only_linear=False,interio
             src=B.Vertex(src.name,terms,src.order)
         bare=fam=="vector" and len(seq)==n and all(q.name=="3g" for q in seq)
         if only_linear and not bare:continue
+        if bare and shortcut and hat and n==4:
+            H=SourceFileLoader("primitive_hat",str(d/"check-bb-g4-vector-pentagon-hats.py")).load_module()
+            colors=C.PROBES[n][probe]
+            for perm in permutations(range(n)):
+                w=O.color(tuple(colors[j] for j in perm))
+                if not w:continue
+                p0,h0=H.averages(H.numerator(pol,perm))
+                chain_pole+=w*p0
+                chain_hat+=w*h0
+                chains+=1
+            print("Leading primitive-vector chain",chains,chain_pole,chain_hat,flush=True)
+            continue
         if bare and shortcut and not hat:
             for _,r,row in O.internal(mom,pol,C.PROBES[n][probe]):
                 chains+=1
@@ -55,7 +69,8 @@ def raw_for(name,mom,pol,probe,hat=False,shortcut=True,only_linear=False,interio
         hatfin+=r.hatfin
         if r.sites:print("Wick",name,hat,[v.name for v in seq],r.sites,r.check,flush=True)
     summ={"wick_assignments":sites,"full_tensor_replays":checks,"ordered_vector_chains":chains}
-    if hat:summ.update({"pole":str(L.num(sgn*pole)),"explicit_hat_finite":str(L.num(sgn*hatfin))})
+    if hat:summ.update({"pole":str(S.expand(L.num(sgn*pole)+chain_pole)),
+                         "explicit_hat_finite":str(S.expand(L.num(sgn*hatfin)+chain_hat))})
     elif sgn!=1:
         for row in raw.values():
             for k in row:row[k]*=sgn
