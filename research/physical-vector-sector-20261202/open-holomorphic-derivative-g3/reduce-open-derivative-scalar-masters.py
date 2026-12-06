@@ -49,7 +49,7 @@ def beta_part(a,b,j,h):
 def bubble(a,b,P0,P1,terms):
     den=math.factorial(a-1)*math.factorial(b-1)
     ss=sq(P0,P1)
-    assert ss>0
+    assert ss!=0
     avg=[-((1-x)*v+x*w) for v,w in zip(P0,P1)]
     pole=0
     finite=0
@@ -58,7 +58,7 @@ def bubble(a,b,P0,P1,terms):
         for k in itertools.product(*(range(0,e+1,2) for e in ex)):
             j=sum(k)//2
             r=2+j-a-b
-            c=val*S.Rational(ss)**r
+            c=val*S.sympify(ss)**r
             c*=S.Rational(math.prod(math.comb(e,u)*int(S.factorial2(u-1)) for e,u in zip(ex,k)),2**j*den)
             if not c:continue
             moment=S.Poly(math.prod(t**(e-u) for t,e,u in zip(avg,ex,k)),x)
@@ -81,7 +81,7 @@ def bubble_scalar(a,b,P0,P1,P2,N):
             j=u+h
             r=2+j-a-b
             multin=math.factorial(N)//(math.factorial(u)*math.factorial(2*h)*math.factorial(v))
-            const=multin*2**h*S.factorial2(2*h-1)*S.Rational(ss)**r/den
+            const=multin*2**h*S.factorial2(2*h-1)*S.sympify(ss)**r/den
             dim=S.sympify(math.prod(2+h+k-E for k in range(u)))
             w0,w1=const*dim.subs(E,0),const*S.diff(dim,E).subs(E,0) if u else 0
             for (g,),c in S.Poly(z2**(v+h),x).terms():
@@ -96,10 +96,10 @@ def three_poly(routes,terms):
     assert len(unique)==3 and unique[0]==(0,0,0,0)
     a,b=(S.Matrix(p) for p in unique[1:])
     basis=a.row_join(b)
-    inv=(basis.T*basis).inv()
-    projector=S.eye(4)-basis*inv*basis.T
-    mu=basis*inv*S.Matrix([(DS[1]-DS[0]-a.dot(a))/2,(DS[2]-DS[0]-b.dot(b))/2])
-    norm=DS[0]-mu.dot(mu)
+    inv=(basis.T*basis).applyfunc(S.expand).inv().applyfunc(S.cancel)
+    projector=(S.eye(4)-basis*inv*basis.T).applyfunc(S.cancel)
+    mu=(basis*inv*S.Matrix([(DS[1]-DS[0]-a.dot(a))/2,(DS[2]-DS[0]-b.dot(b))/2])).applyfunc(S.cancel)
+    norm=S.expand(DS[0]-mu.dot(mu))
     @lru_cache(None)
     def wick(indices):
         if not indices:
@@ -144,7 +144,7 @@ def reduce_row(routes,terms):
                     i=powers.index(2)
                     j,k=[j for j in range(3) if j!=i]
                     X,Y,Z=[sq(unique[a],unique[b]) for a,b in ((i,j),(i,k),(j,k))]
-                    pole=-S.Rational(1,X*Y)
+                    pole=-1/S.sympify(X*Y)
                     f=pole*(LOG+logs(Z)-logs(X)-logs(Y))
             else:
                 i,j=live
