@@ -115,3 +115,13 @@ The soft test is run after transverse numerator generation:
 
     OPENBLAS_NUM_THREADS=1 python check-bb-g4-transverse-soft-degree.py
     OPENBLAS_NUM_THREADS=1 python summarize-bb-g4-transverse-anti.py
+
+As a routing cross-check, one can apply the full-dimensional affine
+pinches before grouping the numerator polynomials. Translate and
+reflect the loop variable to a common denominator representative
+before combining terms. This groups the 38 original denominator
+multisets into 67 pinched representatives. Every master coefficient
+and rational term matches the routewise reduction exactly. This is a
+grouping and routing check, not a second Feynman-rule derivation.
+
+    OPENBLAS_NUM_THREADS=1 python check-bb-g4-transverse-affine-grouped.py --canonical
