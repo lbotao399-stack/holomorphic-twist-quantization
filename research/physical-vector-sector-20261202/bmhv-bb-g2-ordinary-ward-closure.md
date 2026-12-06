@@ -46,7 +46,7 @@ before polarization or integration. The Ward sum of these
 two families is therefore the vector-antifield numerator
 tested on $-q^2 V+q(q\cdot V)$; the separate contributions
 need not vanish. The auxiliary field has no
-interacting ordinary vertex at rigid degree zero. These
+interacting ordinary vertex in this packet at rigid degree zero. These
 observations do not omit the bulk two-point dressings sewn to
 the tree source: the Majorana Euler term and the rigid
 vector-antifield term are both included.
@@ -105,6 +105,29 @@ This test concerns the two-field $g^2$ projection, not the
 complete ordinary proof at $g^3$ or $g^4$, or all exterior
 antifield packets.
 
+### Continuous momentum check
+
+For both barred gluino components the same exact scalar-master
+calculation also closes on the entire real path
+$p=(1,s,0,0)$, $q=(0,0,1,0)$ with vector polarization
+$(1,0,0,1)$ and colors 1,1. The Gram determinant is $1+s^2$;
+all transfers stay nonexceptional. The symbolic reduction keeps
+the scalar triangle, the two independent logarithms
+$\log(1+s^2)$ and $\log(2+s^2)$, and the scale logarithm as
+separate symbols. Their coefficients and the ordinary pole
+all cancel. For literal $bb$ the remaining finite values,
+stripping the same common loop and rigid factors, are
+\[
+ -\frac{1-i}{12}s^2+\frac{1+i}{6}s+\frac{1-i}{2},\qquad
+ -\frac{1+i}{12}s-\frac{1-i}{6}.
+\]
+These agree with the independently computed marked terms as
+polynomials, not by interpolation of amplitudes. A separate
+ordered-simplex Duffy quadrature of the original numerators
+checks each of the sewn ordinary source form factors at a
+transverse equilateral probe (different from this path).
+This is still not an all-momentum or all-polarization result.
+
 ## Check of the existing projected open-derivative result
 
 The same census need not change the earlier first-derivative
@@ -129,5 +152,7 @@ Stage 25/35 sibling engines:
 ```sh
 python check-bb-tree-ward-vertex.py
 python check-bb-g2-ordinary-two-field-ward.py
+python check-bb-g2-ordinary-two-field-ward.py --continuum
+python check-bb-g2-ordinary-two-field-ward.py --duffy
 python audit-open-derivative-extra-vector-antifield.py 0 out/open-derivative-extra-vector-af-audit
 ```

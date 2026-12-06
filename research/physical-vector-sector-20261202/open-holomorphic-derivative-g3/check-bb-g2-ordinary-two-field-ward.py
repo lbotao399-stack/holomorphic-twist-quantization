@@ -192,7 +192,9 @@ def project_marked(expr,p,q,barlam,vec):
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument("--duffy",action="store_true")
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument("--duffy",action="store_true")
+    mode.add_argument("--continuum",action="store_true")
     args=parser.parse_args()
     totals,local=raw()
     mark=marked()
@@ -200,6 +202,11 @@ def main():
     points=[((1,1,0,0),(-1,0,1,0)),((1,0,2,0),(0,1,0,2)),((1,2,0,1),(-1,1,2,0))]
     if args.duffy:
         points=points[:1]
+    if args.continuum:
+        s=S.Symbol("s",real=True)
+        p,q=(1,s,0,0),(0,0,1,0)
+        R.logs=lambda x:{S.Integer(1):0,1+s*s:S.Symbol("log_1_plus_s2"),2+s*s:S.Symbol("log_2_plus_s2")}[S.expand(x)]
+        points=[(p,q)]
     v=(0,0,0,1) if args.duffy else (1,0,0,1)
     for p,q in points:
         for barlam in ((1,0),(0,1)):
