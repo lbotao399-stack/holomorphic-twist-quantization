@@ -96,6 +96,20 @@ The literal finite result is therefore $5(1+i)/4$, as in the
 independent marked calculation. The antighost variation is zero at
 this first transverse vector probe only.
 
+At the second probe keep $p,q$ and choose $r=(2,-1,1,2)$,
+vector polarization $(1,1,1,1)$, and the second dotted gluino.
+All seven nonempty momentum-subset squared norms are distinct, and
+$r\cdot V=4$, so the ordinary antighost term is now nonzero and must
+be included. Again the pole vanishes. Three boxes, six triangles,
+the scale logarithm and all seven independently labelled momentum
+logarithms disappear. In the signed replay the ordinary barred
+piece is $2(1+i)$ and the explicit finite hat piece is $-7(1+i)$.
+Both routes give the literal coefficient $-5(1+i)/4$.
+Removing just the vector-spectator bulk bracket would leave,
+among other terms, $-10i$ times the triangle with squared
+virtualities $(2,5,7)$ in the signed replay. This supplies an
+independent control on the two bulk sewings.
+
 No equation of motion is imposed on the exterior gluino or vector.
 The ordinary result is checked at the stated probes, **not** yet
 proved for unrestricted momenta at this coupling order.
@@ -111,8 +125,17 @@ Run beside the existing Stage 25/35/36 helpers:
     OPENBLAS_NUM_THREADS=1 python check-bb-g3-marked-minus-antifield-tensor.py
     python combine-bb-g3-ordinary-minus-antifield.py
 
+For the second projection, pass `--sample 1 --spin 3` to the first
+four scripts and to the comparison script. The marked tensor replay
+requires no projection arguments.
+
 [Exact comparison](out/bb-g3-minus-antifield-comparison-2.json) ·
 [Marked tensor and same-cycle bulk census](out/bb-g3-marked-minus-antifield-tensor.json) ·
 [Ordinary upper](out/bb-g3-ordinary-minus-antifield-upper-2.json) ·
 [Lower sewings](out/bb-g3-ordinary-minus-antifield-lower-2.json) ·
 [Ordinary bulk](out/bb-g3-ordinary-minus-antifield-bulk-2.json)
+
+[Second exact comparison](out/bb-g3-minus-antifield-comparison-3-sample1.json) ·
+[Second ordinary upper](out/bb-g3-ordinary-minus-antifield-upper-3-sample1.json) ·
+[Second lower](out/bb-g3-ordinary-minus-antifield-lower-3-sample1.json) ·
+[Second bulk](out/bb-g3-ordinary-minus-antifield-bulk-3-sample1.json)
