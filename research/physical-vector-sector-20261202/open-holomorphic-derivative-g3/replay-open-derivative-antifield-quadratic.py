@@ -16,23 +16,25 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("method", choices=("taylor","simplex"))
     parser.add_argument("output", type=Path)
+    parser.add_argument("--hat-local",action="store_true")
     a = parser.parse_args()
     P.EXT = ext
     if a.method == "taylor":
         A.R.enable_scaled_angular()
-    g3, g4 = map(A.barred, (A.R.R.g3, A.R.R.g4))
-    ordinary = (g3,g4)
+    vertices = (A.R.R.g3,A.R.R.g4)
+    ordinary = vertices if a.hat_local else tuple(map(A.barred,vertices))
     table = {}
     for loc in ("source","bulk"):
         for kind,src in A.relative_sources(loc=="source").items():
             for seq in L.sequences(ordinary,2,extra=None if loc=="source" else A.rigid_vertex()):
                 if sum(v.order for v in seq)>2:
                     continue
-                ring = (L.P.PDRing(MD.Model,A.TaylorPole(2,2)) if a.method=="taylor"
+                ring = (L.P.PDRing(MD.Model,(B.Engine if a.hat_local else A.TaylorPole)(2,2)) if a.method=="taylor"
                         else P.Ring(MD.Model,P.Shifted(2,2)))
                 ring.run(src,seq,ext,order=2)
                 for g,rows in L.store_to_polys(ring.store,ext).items():
-                    nonzero = {ck: v["pole"] for ck,v in rows.items() if v["pole"] != "0"}
+                    item = "fin" if a.hat_local else "pole"
+                    nonzero = {ck: v[item] for ck,v in rows.items() if v[item] != "0"}
                     if nonzero:
                         table[f"{loc} {kind} {'|'.join(v.name for v in seq)} :: {g}"] = nonzero
     a.output.write_text(json.dumps(table,indent=0)+"\n")

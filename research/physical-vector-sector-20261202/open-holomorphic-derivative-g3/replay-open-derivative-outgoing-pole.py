@@ -30,7 +30,7 @@ class TaylorPole(PoleMixin,B.Engine):
     def uv(self,tensor,hat_rank):
         return {} if hat_rank else R.uv_scaled(self,tensor,hat_rank)
 
-def run(mode,method,dest,checkpoint,selected=()):
+def run(mode,method,dest,checkpoint,selected=(),hat_local=False):
     src=gauge_full() if mode=="gauge" else rigid_full()
     extra=MD.mixing() if mode=="gauge" else None
     if method=="taylor":
@@ -46,17 +46,21 @@ def run(mode,method,dest,checkpoint,selected=()):
             continue
         assert key not in seen
         seen.add(key)
-        saved=checkpoint/f"{mode}-{method}-{key.replace('|','_') or 'empty'}.json" if checkpoint else None
+        tag = "hat-" if hat_local else ""
+        saved=checkpoint/f"{tag}{mode}-{method}-{key.replace('|','_') or 'empty'}.json" if checkpoint else None
         if saved and saved.exists():
             lines=json.loads(saved.read_text())
         else:
             if method=="taylor":
-                ring=L.P.PDRing(MD.Model,TaylorPole(3,2))
+                ring=L.P.PDRing(MD.Model,(B.Engine if hat_local else TaylorPole)(3,2))
             else:
-                ring=P.Ring(MD.Model,ShiftedPole(3,2))
+                ring=P.Ring(MD.Model,(P.Shifted if hat_local else ShiftedPole)(3,2))
             ring.run(src,seq,ext,order=3)
-            lines={graph:{c:entry["pole"] for c,entry in row.items()}
-                   for graph,row in L.store_to_polys(pole_only(ring.store),ext).items()}
+            item = "fin" if hat_local else "pole"
+            raw = L.store_to_polys(ring.store if hat_local else pole_only(ring.store),ext)
+            lines = {graph:{c:entry[item] for c,entry in row.items() if entry[item]!="0"}
+                     for graph,row in raw.items()}
+            lines = {graph:row for graph,row in lines.items() if row}
             if saved:
                 saved.with_suffix(".tmp").write_text(json.dumps(lines,indent=0)+"\n")
                 saved.with_suffix(".tmp").replace(saved)
@@ -74,7 +78,8 @@ if __name__=="__main__":
     p.add_argument("dest",type=Path)
     p.add_argument("--checkpoint",type=Path)
     p.add_argument("--sequence",action="append",help="Only the given ordered sequence; repeatable")
+    p.add_argument("--hat-local", action="store_true", help="Extract the local finite term proportional to the explicit hatted trace")
     a=p.parse_args()
     if a.checkpoint:
         a.checkpoint.mkdir(parents=True,exist_ok=True)
-    run(a.mode,a.method,a.dest,a.checkpoint,a.sequence)
+    run(a.mode,a.method,a.dest,a.checkpoint,a.sequence,a.hat_local)

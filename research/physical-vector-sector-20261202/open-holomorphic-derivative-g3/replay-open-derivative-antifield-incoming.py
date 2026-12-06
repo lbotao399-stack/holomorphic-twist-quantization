@@ -54,9 +54,9 @@ def barred(vertex):
     return B.Vertex(vertex.name,[t for t in vertex.terms
                                  if not t.hat_mom and not any(s.hat for s in t.slots)],vertex.order)
 
-def run(method, dest, checkpoint):
+def run(method, dest, checkpoint, hat_local=False, only=()):
     R.enable_scaled_angular() if method=="taylor" else None
-    ordinary=tuple(map(barred,(R.R.g3,R.R.g4)))
+    ordinary=(R.R.g3,R.R.g4) if hat_local else tuple(map(barred,(R.R.g3,R.R.g4)))
     data={}
     for place in ("source","bulk"):
         src=relative_sources(place=="source")
@@ -67,14 +67,18 @@ def run(method, dest, checkpoint):
             seqname="|".join(v.name for v in seq)
             for typ,vertex in src.items():
                 key=place+"_"+typ+"_"+(seqname.replace("|","_") or "empty")
-                saved=checkpoint/f"{method}-{key}.json" if checkpoint else None
+                if only and key not in only:
+                    continue
+                tag = "hat-" if hat_local else ""
+                saved=checkpoint/f"{tag}{method}-{key}.json" if checkpoint else None
                 if saved and saved.exists():
                     lines=json.loads(saved.read_text())
                 else:
-                    eng=(L.P.PDRing(MD.Model,TaylorPole(3,1)) if method=="taylor"
+                    eng=(L.P.PDRing(MD.Model,(B.Engine if hat_local else TaylorPole)(3,1)) if method=="taylor"
                          else P.Ring(MD.Model,P.Shifted(3,1)))
                     eng.run(vertex,seq,ext,order=3)
-                    lines={graph:{ck:entry["pole"] for ck,entry in row.items() if entry["pole"]!="0"}
+                    item = "fin" if hat_local else "pole"
+                    lines={graph:{ck:entry[item] for ck,entry in row.items() if entry[item]!="0"}
                            for graph,row in L.store_to_polys(eng.store,ext).items()}
                     lines={k:v for k,v in lines.items() if v}
                     if saved:
@@ -92,7 +96,9 @@ if __name__=="__main__":
     ap.add_argument("method",choices=["taylor","simplex"])
     ap.add_argument("output",type=Path)
     ap.add_argument("--checkpoint",type=Path)
+    ap.add_argument("--hat-local",action="store_true")
+    ap.add_argument("--key",action="append",help="Select an ordered placement/part/sequence")
     a=ap.parse_args()
     if a.checkpoint:
         a.checkpoint.mkdir(parents=True,exist_ok=True)
-    run(a.method,a.output,a.checkpoint)
+    run(a.method,a.output,a.checkpoint,a.hat_local,a.key)
