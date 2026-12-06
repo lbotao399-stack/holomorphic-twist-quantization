@@ -42,7 +42,7 @@ class Bulk(T.Ring):
             if j:r[j:,ext[i][1]]+=1
         routes=tuple(sorted(tuple(map(int,x)) for x in r@self.mom))
         if len(set(routes))<(4 if self.boxes_only else 2):return
-        assert len(set(routes))<=self.n
+        assert len(set(routes))<=self.n+int(np.any(self.mom.sum(axis=0)))
         project=self.projected(terms,assign)
         ee=[("X" if f=="V" else "Xd" if f=="Vd" else f,j,c) for f,j,c in ext]
         s=defaultdict(lambda:defaultdict(dict))
