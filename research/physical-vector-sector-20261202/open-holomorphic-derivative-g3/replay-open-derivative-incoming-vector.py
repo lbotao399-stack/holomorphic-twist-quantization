@@ -4,6 +4,7 @@ import argparse
 from ast import literal_eval
 from collections import defaultdict
 from itertools import permutations
+import hashlib
 from functools import lru_cache
 import importlib.util
 import json
@@ -16,11 +17,20 @@ A = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(A)
 L, MD, P = A.L, A.MD, A.P
 
-def fixed_external_order(ring_type):
+def partial_wick_ring(ring_type, representative, shard, hat_local=False):
     class Representative(ring_type):
         def evaluate(self, terms, legs, lines, assign, externals, results):
-            if tuple(assign[k] for k in sorted(assign)) == (0, 1, 2):
-                super().evaluate(terms, legs, lines, assign, externals, results)
+            if hat_local and not any(terms[i].slots[j].hat for line in lines for i,j in line):
+                return
+            if representative and tuple(assign[k] for k in sorted(assign)) != (0, 1, 2):
+                return
+            if shard:
+                index, size = shard
+                key = repr((tuple(t.name for t in terms), tuple(legs), tuple(sorted(assign.items()))))
+                bucket = int.from_bytes(hashlib.sha256(key.encode()).digest()[:8], "big") % size
+                if bucket != index:
+                    return
+            super().evaluate(terms, legs, lines, assign, externals, results)
     return Representative
 
 @lru_cache(None)
@@ -51,14 +61,19 @@ def main():
     parser.add_argument("--sequence")
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--bose-representative", action="store_true")
+    parser.add_argument("--wick-shard", nargs=2, type=int, metavar=("INDEX","COUNT"))
+    parser.add_argument("--hat-local", action="store_true", help="finite term from explicit hatted vector contractions")
     args = parser.parse_args()
+    if args.wick_shard and not (0 <= args.wick_shard[0] < args.wick_shard[1]):
+        parser.error("require 0 <= INDEX < COUNT")
     if args.checkpoint:
         args.checkpoint.mkdir(exist_ok=True, parents=True)
     ext = [("V", i, c) for i, c in enumerate("CDE")]
     P.EXT = ext
     if args.method == "taylor":
         A.R.enable_scaled_angular()
-    ordinary = tuple(map(A.barred, (A.R.R.g3, A.R.R.g4)))
+    vertices = (A.R.R.g3, A.R.R.g4)
+    ordinary = vertices if args.hat_local else tuple(map(A.barred, vertices))
     data = {}
     for part, source in A.relative_sources(False).items():
         if args.part and part != args.part:
@@ -69,20 +84,28 @@ def main():
             name = "|".join(v.name for v in seq)
             if args.sequence and name != args.sequence:
                 continue
-            tag = "bose-" if args.bose_representative else ""
+            tag = "hat-" if args.hat_local else ""
+            if args.bose_representative:
+                tag += "bose-"
+            if args.wick_shard:
+                i,n = args.wick_shard
+                tag += f"shard-{i}-of-{n}-"
             saved = args.checkpoint / (f"{tag}{args.method}-{part}-{name.replace('|', '_')}.json") if args.checkpoint else None
             if saved and saved.exists():
                 rows = json.loads(saved.read_text())
             else:
-                ring_type, engine = ((L.P.PDRing, A.TaylorPole(3, 2)) if args.method == "taylor"
+                ring_type, engine = ((L.P.PDRing, (A.B.Engine if args.hat_local else A.TaylorPole)(3, 2)) if args.method == "taylor"
                                      else (P.Ring, P.Shifted(3, 2)))
-                if args.bose_representative:
-                    ring_type = fixed_external_order(ring_type)
+                if args.bose_representative or args.wick_shard or args.hat_local:
+                    ring_type = partial_wick_ring(ring_type, args.bose_representative, args.wick_shard, args.hat_local)
                 ring = ring_type(MD.Model, engine)
                 ring.run(source, seq, ext, order=3)
                 rows = {}
                 for label, table in L.store_to_polys(ring.store, ext).items():
-                    row = {c: v["pole"] for c, v in table.items() if v["pole"] != "0"}
+                    if args.hat_local:
+                        assert all(v["pole"] == "0" for v in table.values())
+                    entry = "fin" if args.hat_local else "pole"
+                    row = {c: v[entry] for c, v in table.items() if v[entry] != "0"}
                     if row:
                         rows[label] = row
                 if args.bose_representative:

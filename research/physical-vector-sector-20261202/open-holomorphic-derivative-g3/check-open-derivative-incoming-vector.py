@@ -29,12 +29,14 @@ def main():
     variables = (*v[0], *v[1], *v[2], *p[0], *p[1], *p[2])
     neutral = (1,2,3,3,3)
     neutral_varied = []
+    incoming = []
     for part, expected in (("partial",1),("connection",-S.Rational(7,2))):
         if opts.part and part != opts.part:
             continue
         left, right = (read(opts.tables/f"{method}-{part}.json") for method in ("taylor", "simplex"))
         assert left == right
         rows = O.unpack_table(left)
+        incoming.append(rows)
         tr = O.trace(rows)
         assert tr and O.trace(O.crossed(rows, {"A":"B","B":"A"}, {})) == {k:-e for k,e in tr.items()}
         for e in rows.values():
@@ -45,10 +47,12 @@ def main():
             colors = {x:"CDE"[j] for x,j in zip("CDE",perm)}
             assert O.trace(O.crossed(rows, colors, slots)) == tr, (part, perm)
         neutral_tensor = O.su2(rows, neutral)
-        if part == "connection":
+        if part in ("connection","partial"):
             curvature = [p[i][1]*v[i][0] - p[i][0]*v[i][1] for i in range(3)]
             shape = sum(v[i][0]*curvature[(i+1)%3]*curvature[(i+2)%3] for i in range(3))
-            assert S.expand(neutral_tensor - S.Rational(7,4)*shape) == 0
+            predicted = S.Rational(7,4) if part == "connection" else -S.Rational(1,2)
+            assert S.expand(neutral_tensor - predicted*shape) == 0, (part, S.factor(neutral_tensor - predicted*shape))
+        if part == "connection":
             cross = v[0][0]*v[1][0]*v[2][0]*p[0][1]*p[1][1]
             pure = v[0][0]*v[1][0]*v[2][0]*p[0][1]**2
             for action, mix, square in (("3g",S.Rational(3,2),-S.Rational(5,3)),
@@ -76,6 +80,23 @@ def main():
         print("General neutral residual (bare incoming field + EOM minus bare outgoing):", S.factor(residual))
         raise AssertionError("general neutral match incomplete")
     print("General neutral match, before imposing gluino equation of motion or longitudinal vectors.")
+    colors = (1,2,1,1,3)
+    double_long = dict(zip((*v[1],*v[2]),(*p[1],*p[2])))
+    gluino_replacement = dict(zip(v[0],(l[2],l[3],0,0)))
+    field = S.expand(sum(-2*O.su2(r,colors).xreplace(gluino_replacement)
+                         for r in incoming).xreplace(double_long))
+    def noncommuting(suffix):
+        return O.su2(O.unpack_table(read(out/f"open-relative-{suffix}-simplex.json")), colors)
+    anti = S.expand(noncommuting("incoming-antifield").xreplace({A.LEGS[0]["D"]:A.equation()}).xreplace(double_long))
+    outgoing = S.expand((noncommuting("outgoing-rigid")+noncommuting("outgoing-gauge")).xreplace(double_long))
+    det = p[1][0]*p[2][1] - p[1][1]*p[2][0]
+    eom = p[0][1]*l[2] - p[0][0]*l[3]
+    sum_vector = p[1][0]+p[2][0]
+    assert field == S.expand(eom*det*(89*p[0][0]-88*sum_vector)/24)
+    assert anti == S.expand(eom*det*(-105*p[0][0]+94*sum_vector)/24)
+    assert field+anti == outgoing == S.expand(eom*det*(-S.Rational(2,3)*p[0][0]+sum_vector/4))
+    print("Noncommuting two-longitudinal source-pole match, with the independent linear antifield term.")
+
 
 if __name__ == "__main__":
     main()
