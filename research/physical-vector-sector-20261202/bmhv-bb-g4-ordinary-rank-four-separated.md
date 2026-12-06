@@ -38,3 +38,29 @@ All six ordinary four-field bulk sewings have been integrated, including the qua
 All eleven nonlinear source sewings are now directly integrated. Their total pole is `-24` and their explicit evanescent finite contribution is `-2`, also in the signed source-engine normalization. Both poles are obtained before summing the upper graph families. Together with the lower-valence bulk result, the classical four-field bulk result, and the independent quartic tree, the required total upper pole is `16`. The checkpoint records each nonzero nonlocal coefficient the upper sum must cancel; these are **targets**, not reverse-inferred upper measurements.
 
 For the ten actually occurring minus-source numerators, all superficial UV degrees are `-1` and all inverse routes in each numerator are distinct. Independent Cartesian simplex quadrature without pinching any propagator agrees with the scalar reduction route by route (maximum absolute numerical difference `1.94e-10`, at 42 nodes per sector coordinate). The quadrature check is numerical, alongside the exact rational coefficients and the separate local pole replay.
+
+## Independent integration of two actual pentagon numerators
+
+A separate Cartesian simplex quadrature checks the ultraviolet-convergent part (loop-momentum degree at most five) of two actual all-cubic vector pentagon numerators, with exterior orders `(0,1,2,3)` and `(0,2,3,1)`. Each part has 125 monomials. The polynomial is integrated without pinches: for five unit-power denominators, the coefficient multiplying the (j)-fold Laplacian of the shifted numerator is (Gamma(3-j)/(4^j j!)), divided by the Feynman quadratic to power (3-j). Summing the ordered simplex sectors with a smooth endpoint substitution gives agreements of `1.99e-10` and `6.95e-8` against the scalar reduction, respectively. This numerical test does not integrate the degree-six logarithmically divergent part. The full barred tensor reduction, including that part, gives pure-vector upper pole `16`, matching the independent quartic tree benchmark.
+
+    OPENBLAS_NUM_THREADS=1 python check-bb-g4-rank-four-vector-degree-five-direct.py
+
+## Complete ordinary Ward sum at colors (1,1,2,2)
+
+All 28 separately computed graph packets are present. The ordinary sum cancels the pole, all 30 allowed box keys, all 25 allowed triangle keys, and all 15 independent subset logarithms and the subtraction-scale logarithm. Of the allowed box and triangle keys, 18 and 23, respectively, survive in at least one of the four grouped contributions before the final sum. Neither the marked result nor assuming the cancellation was used to fix a coefficient of an ordinary graph.
+
+| Ordinary contribution | Pole, signed source engine | Explicit evanescent finite |
+| --- | ---: | ---: |
+| Four-field upper-source Ward terms | 16 | 25/4 |
+| Lower-source Ward terms | -24 | -2 |
+| Four-field bulk loops | 0 | 0 |
+| Lower-valence bulk loops | 8 | -12 |
+| Sum | 0 | -31/4 |
+
+The pure-vector upper finite reduction and the independent local replay both give pole 16. They use 124,416 and 139,520 Wick attachments, respectively, in addition to 16 ordered five-route chains. Each of the independently computed upper rigid-curvature partners, the minus-source partner, and the gluino-pair and transverse antifield sewings has zero pole and zero explicit evanescent finite contribution. The two previously untested minus sewings are included; each individually contributes a nonzero finite expression.
+
+The total barred finite residue is $7/4$, and the explicit evanescent finite residue is $-31/4$. The signed-source sum is therefore $-6$, giving literal $bb$ coefficient $3/2$ in units of the rigid ghost times $g^4/(4\pi)^2$. The independent marked replay gives $3/2$ on exactly this projection. The other two listed color targets have not been checked by the complete ordinary calculation at this point. This is not a general-kinematics or complete BV statement.
+
+[Exact assembled receipt](out/bb-g4-ordinary-rank-four-separated.json) · [Independent finite pentagon quadrature](out/bb-g4-rank-four-vector-degree-five-direct-quadrature.json)
+
+    OPENBLAS_NUM_THREADS=1 python check-bb-g4-ordinary-rank-four-separated.py --require-complete

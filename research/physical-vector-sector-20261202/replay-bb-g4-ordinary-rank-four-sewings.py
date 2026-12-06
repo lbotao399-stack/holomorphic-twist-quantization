@@ -164,9 +164,20 @@ def bulk_lower():
 def retag_upper(family):
     stem=OUT/f"upper-{family}-0"
     src=stem.with_suffix(".raw.json")
-    h=load_json(stem.with_suffix(".hat.json"))
     assert hashlib.sha256(src.read_bytes()).hexdigest()==load_json(stem.with_suffix(".wick.json"))["sha256"]
-    v=integrate(Q.F,stem,load_json(src))
+    ready=stem.with_suffix(".tagged-finite.json")
+    if ready.exists():
+        v=load_json(ready)
+        assert hashlib.sha256((stem.with_suffix(".direct.json")).read_bytes()).hexdigest()==v["sha256"]
+        assert load_json(stem.with_suffix(".direct.json"))==load_json(src)
+    else:
+        v=integrate(Q.F,stem,load_json(src))
+        write_json(ready,v)
+    hat=stem.with_suffix(".hat.json")
+    if not hat.exists():
+        print("Barred finite reduction complete; independent local replay pending.",flush=True)
+        return
+    h=load_json(hat)
     assert S.sympify(v["pole"])==S.sympify(h["pole"]),(v["pole"],h["pole"])
     ordinary=stem.with_suffix(".reduce.json")
     if ordinary.exists():

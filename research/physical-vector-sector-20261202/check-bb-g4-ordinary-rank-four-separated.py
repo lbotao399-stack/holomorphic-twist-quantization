@@ -95,7 +95,15 @@ def main():
         p,b,h=map(S.expand,(sum(S.sympify(x[k]) for x in sums.values()) for k in ("pole","barred_finite","hat_finite")))
         rho=S.expand(b+h)
         literal=S.expand(-rho/4)
-        receipt.update({"pole":str(p),"ordinary_finite":str(rho),"ordinary_literal_bb":str(literal),
+        union=set().union(*(S.sympify(x["barred_finite"]).free_symbols for x in sums.values()))
+        names=sorted(map(str,union))
+        counts={key:sum(name.startswith(key) for name in names)
+                for key in ("box_","triangle_","log_subset_","log_mu2")}
+        assert counts["box_"]<=30 and counts["triangle_"]<=25 and counts["log_subset_"]<=15
+        receipt.update({"pole":str(p),"ordinary_barred_finite":str(b),
+                        "ordinary_explicit_hat_finite":str(h),"ordinary_finite":str(rho),
+                        "ordinary_literal_bb":str(literal),
+                        "nonzero_in_family_sums_before_final_cancellation":counts,
                         "remaining_scalar_symbols":sorted(map(str,b.free_symbols))})
         cancels=not (p or b.free_symbols or b.has(S.log))
         receipt["coefficientwise_nonlocal_cancellation"]=cancels
