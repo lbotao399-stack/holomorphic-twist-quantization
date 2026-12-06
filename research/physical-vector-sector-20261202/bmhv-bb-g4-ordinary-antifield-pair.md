@@ -125,3 +125,38 @@ and rational term matches the routewise reduction exactly. This is a
 grouping and routing check, not a second Feynman-rule derivation.
 
     OPENBLAS_NUM_THREADS=1 python check-bb-g4-transverse-affine-grouped.py --canonical
+
+### Sum over all three sewn slots at the same probe
+
+At the same rank-three external momenta, spin and color assignment,
+the two other vector legs have now also been used as the sewing
+slot. The distinct momentum, polarization and color are preserved
+in each assignment, rather than inserting an alternating
+three-point color sign. For each slot, the independent local
+hat-inclusive calculation gives zero barred pole and zero explicit
+hat finite term. Every routed numerator passes the exact double-route
+soft check. The ordinary finite lists contain:
+
+| Sewn slot | Barred Wick assignments | Routed numerators | Box classes | Triangle classes |
+|---|---:|---:|---:|---:|
+| 1 | 3,312 | 38 | 25 | 21 |
+| 2 | 2,680 | 46 | 25 | 21 |
+| 3 | 2,680 | 46 | 25 | 21 |
+
+The three-slot sum has 25 box classes and 21 triangle
+classes in its exact scalar expansion, in addition to the bubble
+logs and rational terms when present. There is no overall
+subtraction-scale logarithm. The exact grouping, unchanged engine
+normalization, and per-slot file hashes are in
+[out/bb-g4-transverse-anti-combined-0.json](out/bb-g4-transverse-anti-combined-0.json).
+This closes the **ordinary vector-antifield plus antighost graph
+family at this projection**, not the other source and bulk partners
+or the full one-loop differential.
+
+    OPENBLAS_NUM_THREADS=1 python check-bb-g4-ordinary-antifield-transverse.py --slot 2 --resume
+    OPENBLAS_NUM_THREADS=1 python check-bb-g4-ordinary-antifield-transverse.py --slot 3 --resume
+    OPENBLAS_NUM_THREADS=1 python check-bb-g4-ordinary-antifield-transverse-hats.py --slot 2
+    OPENBLAS_NUM_THREADS=1 python check-bb-g4-ordinary-antifield-transverse-hats.py --slot 3
+    OPENBLAS_NUM_THREADS=1 python check-bb-g4-transverse-soft-degree.py --slot 2
+    OPENBLAS_NUM_THREADS=1 python check-bb-g4-transverse-soft-degree.py --slot 3
+    OPENBLAS_NUM_THREADS=1 python combine-bb-g4-transverse-antifield-slots.py

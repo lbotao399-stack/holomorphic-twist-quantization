@@ -4,7 +4,7 @@ from collections import defaultdict
 from itertools import product,permutations
 from importlib.machinery import SourceFileLoader
 from pathlib import Path
-import argparse,json
+import argparse,hashlib,json
 import numpy as np
 import sympy as S
 d=Path(__file__).resolve().parent
@@ -133,37 +133,61 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("--slot",type=int,default=1,choices=(1,2,3))
     p.add_argument("--probe",type=int,default=0,choices=(0,1,2))
+    p.add_argument("--resume",action="store_true",help="Reuse locally saved numerator and exact route coefficients")
     args=p.parse_args()
     m=MOM[args.slot]
     pp=POL.copy()
     pp[args.slot]=-(m@m)*POL[args.slot]+m*(m@POL[args.slot])
     assert m@pp[args.slot]==0
-    raw=empty()
-    sites=0
-    for fam,src,seq,ext in C.census(4):
-        if fam!="vector-antifield":continue
-        active=[0,args.slot]+[j for j in range(1,4) if j!=args.slot]
-        ext=[(f,j,C.SYMBOLS[j]) for (f,_,_),j in zip(ext,active)]
-        ring=Ring(MOM,pp,ext,fam,args.probe)
-        ring.run(select(src),tuple(map(select,seq)),ext,order=4)
-        add(raw,ring.rows)
-        sites+=ring.sites
-        if ring.sites:
-            print([x.name for x in seq],ring.sites,"routes",len(ring.rows),"tensor replays",ring.check,flush=True)
-    assert raw
-    out={"slot":args.slot,"probe":args.probe,"wick_assignments":sites}
     prefix=d/"out"/f"bb-g4-transverse-anti-{args.slot}-{args.probe}"
-    raw={r:{k:L.num(z) for k,z in row.items() if z} for r,row in raw.items()}
-    terms=[(r,[(k,str(z)) for k,z in sorted(row.items())]) for r,row in sorted(raw.items()) if row]
-    prefix.with_suffix(".raw.json").write_text(json.dumps(terms,indent=1)+"\n")
+    rp=prefix.with_suffix(".raw.json")
+    mp=prefix.with_suffix(".wick.json")
+    cp=prefix.with_suffix(".routes.jsonl")
+    if args.resume and rp.is_file() and mp.is_file():
+        info=json.loads(mp.read_text())
+        assert info["sha256"]==hashlib.sha256(rp.read_bytes()).hexdigest()
+        sites=info["sites"]
+    else:
+        raw=empty()
+        sites=0
+        for fam,src,seq,ext in C.census(4):
+            if fam!="vector-antifield":continue
+            active=[0,args.slot]+[j for j in range(1,4) if j!=args.slot]
+            ext=[(f,j,C.SYMBOLS[j]) for (f,_,_),j in zip(ext,active)]
+            ring=Ring(MOM,pp,ext,fam,args.probe)
+            ring.run(select(src),tuple(map(select,seq)),ext,order=4)
+            add(raw,ring.rows)
+            sites+=ring.sites
+            if ring.sites:
+                print([x.name for x in seq],ring.sites,"routes",len(ring.rows),"tensor replays",ring.check,flush=True)
+        assert raw
+        raw={r:{k:L.num(z) for k,z in row.items() if z} for r,row in raw.items()}
+        terms=[(r,[(k,str(z)) for k,z in sorted(row.items())]) for r,row in sorted(raw.items()) if row]
+        rp.write_text(json.dumps(terms,indent=1)+"\n")
+        info={"sites":sites,"sha256":hashlib.sha256(rp.read_bytes()).hexdigest()}
+        mp.write_text(json.dumps(info)+"\n")
+    data=json.loads(rp.read_text())
+    if not args.resume or not cp.exists():
+        cp.write_text(json.dumps(info)+"\n")
+    rows=[json.loads(m) for m in cp.read_text().splitlines()]
+    assert rows[0]==info and len(rows)-1<=len(data)
+    out={"slot":args.slot,"probe":args.probe,"wick_assignments":sites}
     coeff=[0,0]
-    for r,row in terms:
-        x=F.reduce(r,row)
-        for j in range(2):coeff[j]+=x[j]
-        print("reduced",r,"numerator coefficients",len(row),"pole",x[0],flush=True)
+    with cp.open("a", buffering=1) as fh:
+        for i,(r,row) in enumerate(data):
+            routes=tuple(map(tuple,r))
+            if i+1<len(rows):
+                rr,x=rows[i+1]
+                assert rr==r,(i,rr,r)
+                x=tuple(map(S.sympify,x))
+            else:
+                x=F.reduce(routes,[(tuple(k),v) for k,v in row])
+                fh.write(json.dumps([r,list(map(str,x))])+"\n")
+                print("reduced",r,"numerator coefficients",len(row),"pole",x[0],flush=True)
+            for j in range(2):coeff[j]+=x[j]
     pole,finite=map(S.expand,coeff)
     assert S.expand(finite.coeff(F.LOG)-pole)==0
-    out.update({"routes":len(terms),"pole":str(pole),"finite":str(finite)})
+    out.update({"routes":len(data),"pole":str(pole),"finite":str(finite)})
     prefix.with_suffix(".json").write_text(json.dumps(out,indent=1)+"\n")
     print("transverse vector-antifield barred result",out,flush=True)
 if __name__=="__main__":main()
