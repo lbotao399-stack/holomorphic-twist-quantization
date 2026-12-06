@@ -99,3 +99,37 @@ The barred finite parts, mixed graph families, lower source sewings and
 bulk sewings are not included in the result tabulated here. In
 particular this is not a value for the complete $s_1(bb)$ or its
 cohomology class.
+
+## Barred finite part at one rank-four projection
+
+The companion ordered-chain replay also integrates the **barred**
+numerator including all loop-degree terms at a single nonexceptional
+projection. For the external states specified in the table, the ordered
+exterior momenta are
+$(1,0,2,0),(0,1,0,1),(1,-1,1,0),(0,1,0,2)$.
+For each color probe there are 16 nonzero oriented pentagons, forming
+eight reversal pairs. All reversal pairs agree individually after
+integration. Each color probe gives 26 scalar box and 24 scalar
+triangle distance classes with nonzero coefficients; the subtraction
+scale logarithm has exactly the independently computed pole
+coefficient. No scalar pentagon remains. Bubble logarithms and
+rational terms are also kept.
+
+The coefficient of every scalar master and logarithm, and the exact
+rational remainder in the universal trace basis, are in
+[out/bb-g4-ordered-vector-assembly.json](out/bb-g4-ordered-vector-assembly.json).
+The field projection and source normalization are the same as in the
+table above. The `unsubtracted_finite` entry includes the evanescent
+finite contribution but not source or bulk subtraction. A useful lower
+order control is that all three ordinary $g^3$ pure-vector box
+coefficients from this ordered-chain contraction agree with the
+independent full Wick calculation. That comparison is separate from
+the $g^4$ reversal and pole checks. The rank-four $g^4$ calculation
+still requires the other graph families and Ward sewing before one
+can infer any cancellation of scalar masters.
+
+Replay after creating the `out/` directory:
+```sh
+OPENBLAS_NUM_THREADS=1 python ordered-bb-vector-cycle.py
+OPENBLAS_NUM_THREADS=1 python check-bb-g4-ordered-vector-assembly.py
+```
