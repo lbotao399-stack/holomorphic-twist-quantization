@@ -73,7 +73,7 @@ the two finite answers are, respectively,
 These are **incoming** amplitudes with an exterior antifield,
 not its Euler image and not (s_1$bb$).
 The analytic scalar-master result was compared against a direct
-ordered-simplex Duffy integration in three independent
+ordered-simplex Duffy integration in four independent
 nonexceptional samples, with no Ward identity used to infer
 either family. The finite pole-free graphs can matter in a
 complete unmarked Ward replay; whether and how their nonlocal
@@ -83,6 +83,24 @@ extracted coefficient or assert that the complete Ward sum is
 nonzero. Four-distinct-route ordinary $g^3$ box integrals
 are not evaluated here; the exact symbolic numerator replay identifies
 three four-distinct-route groups and three three-distinct-route groups.
+
+### Equal-scale check
+
+Take instead $p=(1,1,0,0)$ and $q=(-1,0,1,0)$ with the same colors
+and vector polarization. Now $p^2=q^2=(p+q)^2=2$ and the two-momentum
+Gram determinant is 3. This leaves independent scalar-triangle and
+rational coefficients but eliminates the bubble logarithms: the
+bubbles share one scale and the total pole is zero. For the same
+two families in the same order the finite parts are
+\[
+ \frac{4i}{3}I_3(2,2,2)+\frac{1}{6}-\frac{i}{3},
+ \qquad -\frac{4(1+i)}{3}I_3(2,2,2).
+\]
+The finite rational in the first result comes from the
+$d-2$ transverse angular factor multiplying the reduced bubble
+poles. The second amplitude is a pure scalar-triangle contribution
+at this off-shell point. Neither statement is a claim about the
+complete Ward variation.
 
 ## Replay
 

@@ -9,7 +9,7 @@ import sympy as S
 d=Path(__file__).resolve().parent
 R=SourceFileLoader("bb_audit_masters",str(d/"reduce-open-derivative-scalar-masters.py")).load_module()
 p=d/"out/bb-additional-af-barred-g2.json"
-samples=[(((1,0,2,0),(0,1,0,2)),(1,0,0,1)),
+samples=[(((1,1,0,0),(-1,0,1,0)),(1,0,0,1)),(((1,0,2,0),(0,1,0,2)),(1,0,0,1)),
          (((1,2,0,1),(-1,1,2,0)),(1,-2,1,1)),
          (((0,2,-1,1),(1,0,-2,4)),(2,0,-2,3))]
 for moms,polar in samples:
@@ -46,6 +46,10 @@ for moms,polar in samples:
             b+=bp
         a,b=map(S.expand,(a,b))
         assert a==0
+        if moms==((1,1,0,0),(-1,0,1,0)) and f in ("rigid-plus","rigid-plus-bulk-minus"):
+            expected=(4*S.I*R.TRI/3+S.Rational(1,6)-S.I/3 if f=="rigid-plus"
+                      else -4*(1+S.I)*R.TRI/3)
+            assert S.expand(b-expected)==0,(f,b,expected)
         evaluation=complex(b.subs({R.LOG:0,R.L2:S.log(2),R.TRI:0}))+sum(triangles)
         assert abs(evaluation-direct)<3e-6,(moms,f,evaluation,direct)
         print(moms,polar,f,"pole",a,"finite",b,"Duffy at mu2=1",direct,flush=True)
