@@ -93,3 +93,46 @@ ordinary Ward graph sum.
 The angular implementation now uses cached polynomial powers over
 Gaussian rationals, while retaining the same epsilon expansion and
 full-dimensional denominator recursion.
+
+### Odd tensor across the rank transition
+
+For an independent bridge between the two implementations, start
+with shifts $0,e_1,e_1+e_2,e_1+e_2+e_3$ and lift the fifth shift to
+$(2,3,4,\delta)$. Write $t=\delta^2$ and $H=(20+t)^2+3t$. The
+five components of $Y^{-1}\mathbf 1$ are
+$$
+ H^{-1}(20+2t,\ 20+t,\ 20+t,\ -80-3t,\ 20+t).
+$$
+Their sum is $2t/H$. The replay checks the polynomial matrix
+identity for arbitrary $t$, including its affine limit.
+
+For the ordinary unit-power pentagon with numerator $\bar\ell_4$,
+let its finite integral, with the common loop factor stripped, be
+$A(\delta)$. The full inverse denominators obey
+$$
+ D_0+D_1+D_2-4D_3+D_4=20+t+2\delta\bar\ell_4 .
+$$
+Let $B_i$ be the physical scalar box obtained by pinching route $i$.
+At fixed nonzero $\delta$, the scalar pentagon reduction then gives
+the manifestly regular finite ratio
+$$
+ \frac{A(\delta)}{\delta}
+ =\frac{-(17+t)B_0 +3B_1+3B_2-(32+t)B_3+3B_4}{2H}.
+$$
+No interchange of an unbounded dimensional-regulator limit and the
+planar limit is required: take the finite coefficient at fixed
+nonzero $\delta$ first and use this nonsingular expression.
+
+Alternatively, differentiating the convergent integral at
+$\delta=0$ gives $-2$ times the affine pentagon with its last
+route doubled and numerator $\bar\ell_4^2$. The replay matches
+the exact box coefficients of this doubled integral to the above
+formula at $t=0$. It also compares the full rank-four tensor
+reducer to the regular formula coefficient by coefficient for
+$\delta=1,\frac12,\frac14,\frac18,\frac1{16}$, checks odd parity
+on the reflected routes, and checks all these values with direct
+sector quadratures. The limiting scaled value is about
+$-7.5692378\times10^{-4}$. This test concerns tensor reduction,
+not graph or Ward closure.
+
+    OPENBLAS_NUM_THREADS=1 python check-bmhv-five-route-rank-transition.py
