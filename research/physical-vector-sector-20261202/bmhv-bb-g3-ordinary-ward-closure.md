@@ -1,17 +1,17 @@
-# Contracted bb: a fully sewn ordinary g³ Ward projection
+# Contracted bb: fully sewn ordinary g³ Ward projections
 
 We evaluate the ordinary and directly marked one-loop expressions
 independently in the untwisted Majorana BMHV scheme, at order $g^3$.
 Use $d=4-2\epsilon$, shifted Feynman gauge, and the same pinned
 projected uniform $\overline{\mathrm{MS}}$ convention and finite
 bulk restoration as in the [contracted local result](bmhv-bb-full-renormalized.md).
-This is a complete ordinary check at **one nonexceptional
-three-exterior-field spin and momentum projection**, not the full
+This is a complete ordinary check at **two nonexceptional
+three-exterior-field spin and momentum projections**, not the full
 three-field amplitude or a result for all one-loop operators.
 
 ## Exterior projection
 
-The exterior fields, momenta and colors are
+For the first exterior projection the fields, momenta and colors are
 \[
 \begin{array}{c|c|c|c}
 \text{field} &\text{momentum}&\text{polarization}&SU(2)\text{ color}\\
@@ -93,6 +93,25 @@ for literal $bb$ with the common rigid ghost stripped,
  \boxed{\left.s_1(bb)\right|_{\bar\lambda_{\dot1}VV,\ \mathrm{probe}}
        =\frac{g^3}{(4\pi)^2}\left(-\frac56+i\right).}
 \]
+On an independent projection use $\bar\lambda_{\dot2}$ instead,
+and exterior momenta $(1,2,0,1)$, $(-1,1,2,0)$ and $(0,1,-1,2)$,
+with the same polarizations on the vectors and the same color
+ordering. Each upper Taylor pole again agrees separately with
+the corresponding scalar-master reduction. The three ordinary
+pole contributions are $6+18i$, $-8-24i$, and $2+6i$.
+The sewn ordinary barred finite result is $-115/24+5i/8$;
+the explicit finite hat contribution is $-31/8-69i/8$.
+Both the complete ordinary and the directly marked calculations
+give $-26/3-8i$ in the engine normalization, hence
+\[
+ \left.s_1(bb)\right|_{\bar\lambda_{\dot2}VV,\ \mathrm{probe}}
+       =\frac{g^3}{(4\pi)^2}\left(\frac{13}{6}+2i\right)
+\]
+for literal $bb$ with the rigid ghost stripped. The cancellation
+is a genuinely different check: all momentum and spin-dependent
+coefficients are recomputed, without fitting or importing the
+first projection.
+
 This check does not claim arbitrary external momenta or
 polarizations, the $g^4$ finite ordinary cancellation, or
 all exterior antifield channels.
@@ -100,7 +119,11 @@ all exterior antifield channels.
 ## Replay
 
 Run beside the earlier derivative scripts with the established
-Stage 25/35 sibling engines:
+Stage 25/35 sibling engines. The commands below use the first
+projection. For the second use `--sample 1 --spin 1` on each
+driver, choose the `-s1-spin1.json` suffix in the explicit output
+paths, and use the second-projection barred output as the
+pole-check input.
 ```sh
 python bmhv-routed-finite-masters.py
 python check-bb-g3-ordinary-upper-finite.py out/bb-g3-ordinary-upper-finite-s0.json

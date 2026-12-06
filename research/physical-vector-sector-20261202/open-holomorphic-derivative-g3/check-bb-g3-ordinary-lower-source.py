@@ -5,10 +5,11 @@ from importlib.machinery import SourceFileLoader
 from itertools import permutations,product
 from math import prod
 from pathlib import Path
-import json
+import argparse,json
 import numpy as np
 import sympy as S
 root=Path(__file__).resolve().parent
+P0=SourceFileLoader("bb_g3_inputs",str(root/"bb-g3-probe-data.py")).load_module()
 W=SourceFileLoader("ordinary_g2",str(root/"check-bb-g2-ordinary-two-field-ward.py")).load_module()
 F=SourceFileLoader("finite_masters",str(root/"bmhv-routed-finite-masters.py")).load_module()
 A,B,L,M=W.A,W.B,W.L,W.M
@@ -60,9 +61,12 @@ def vector_gradient(moms,ve):
     return exact(vals)
 
 def main():
-    P,Q,R=map(np.array,((1,0,2,0),(0,1,0,1),(1,-1,1,0)))
-    V,X=map(np.array,((1,0,0,1),(0,1,1,-1)))
-    lam=np.array((0,0,1,0))
+    p=argparse.ArgumentParser()
+    p.add_argument("--sample",type=int,default=0,choices=(0,1))
+    p.add_argument("--spin",type=int,default=0,choices=(0,1))
+    args=p.parse_args()
+    (P,Q,R),(V,X),lam=P0.probe(args.sample,args.spin)
+    suffix=P0.suffix(args.sample,args.spin)
     raw,local=W.raw()
     results={}
     sig=np.array([M.C4@G for G in M.GAM])
@@ -81,7 +85,7 @@ def main():
     for name,val in results.items():print(name,*val,flush=True)
     total=tuple(S.expand(sum(x[j] for x in results.values())) for j in range(3))
     print("lower total",*total,flush=True)
-    dest=root/"out/bb-g3-ordinary-lower-source-s0.json"
+    dest=root/f"out/bb-g3-ordinary-lower-source-{suffix}.json"
     dest.write_text(json.dumps({k:list(map(str,v)) for k,v in (results|{"total":total}).items()},indent=2)+"\n")
 if __name__=="__main__":
     main()

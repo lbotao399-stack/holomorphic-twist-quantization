@@ -5,10 +5,11 @@ from importlib.machinery import SourceFileLoader
 from itertools import permutations,product
 from pathlib import Path
 from math import prod
-import json
+import argparse,json
 import numpy as np
 import sympy as S
 root=Path(__file__).resolve().parent
+P0=SourceFileLoader("bb_g3_inputs",str(root/"bb-g3-probe-data.py")).load_module()
 C=SourceFileLoader("bb_box_check",str(root/"check-bb-g3-ordinary-box-cut.py")).load_module()
 K=SourceFileLoader("bb_finite_masters",str(root/"bmhv-routed-finite-masters.py")).load_module()
 D=SourceFileLoader("bulk_configs",str(root/"check-bmhv-ordinary-cubic-bulk-projection.py")).load_module()
@@ -96,9 +97,12 @@ def tree_insert(op,mom,pol,kind):
     return L.num(ans)
 
 def main():
-    P,Q,R=map(np.array,((1,0,2,0),(0,1,0,1),(1,-1,1,0)))
-    V,X=map(np.array,((1,0,0,1),(0,1,1,-1)))
-    lam=np.array((0,0,1,0))
+    p=argparse.ArgumentParser()
+    p.add_argument("--sample",type=int,default=0,choices=(0,1))
+    p.add_argument("--spin",type=int,default=0,choices=(0,1))
+    args=p.parse_args()
+    (P,Q,R),(V,X),lam=P0.probe(args.sample,args.spin)
+    suffix=P0.suffix(args.sample,args.spin)
     FF=A.contract_source(M.product(M.f_part("A"),M.f_part("B"),"ff"))
     n=B.Term([B.Slot("D","r")],np.array(2*M.KS),colour=[("d","r","B")],name="minus_antifield")
     FD=A.contract_source(M.product(M.f_part("A"),[n],"fd"))
@@ -121,7 +125,7 @@ def main():
     for k,v in total.items():print(k,*v,flush=True)
     u=tuple(S.expand(sum(v[j] for v in total.values())) for j in range(3))
     print("total",*u,flush=True)
-    (root/"out/bb-g3-ordinary-bulk-sewing-s0.json").write_text(json.dumps(
+    (root/f"out/bb-g3-ordinary-bulk-sewing-{suffix}.json").write_text(json.dumps(
         {k:list(map(str,v)) for k,v in (total|{"total":u}).items()},indent=2)+"\n")
 if __name__=="__main__":
     main()

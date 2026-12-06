@@ -7,6 +7,7 @@ import argparse,json
 import numpy as np
 import sympy as S
 root=Path(__file__).resolve().parent
+P0=SourceFileLoader("bb_g3_inputs",str(root/"bb-g3-probe-data.py")).load_module()
 C=SourceFileLoader("bb_box_check",str(root/"check-bb-g3-ordinary-box-cut.py")).load_module()
 B,A,L,M=C.B,C.A,C.L,C.M
 
@@ -58,10 +59,10 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("dest",type=Path)
     p.add_argument("--barred",type=Path)
+    p.add_argument("--sample",type=int,default=0,choices=(0,1))
+    p.add_argument("--spin",type=int,default=0,choices=(0,1))
     args=p.parse_args()
-    m=np.array(((1,0,2,0),(0,1,0,1),(1,-1,1,0)))
-    v=(np.array((1,0,0,1)),np.array((0,1,1,-1)))
-    l=np.eye(4,dtype=int)[2]
+    m,v,l=P0.probe(args.sample,args.spin)
     groups=defaultdict(lambda:[0j,0j])
     for name,src,seq,ext in C.C.census(3):
         for mm,pol,sgn in C.partners(name,m,v,l):
