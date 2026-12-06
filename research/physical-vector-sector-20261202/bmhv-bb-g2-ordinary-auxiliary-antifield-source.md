@@ -22,3 +22,15 @@ The auxiliary antifield can be replaced by the rigid part of its classical BV va
     OPENBLAS_NUM_THREADS=1 python check-bb-g2-ordinary-auxiliary-source-direct.py
 
 [Exact routed coefficients](out/bb-g2-ordinary-auxiliary-antifield-source.json) · [Independent parameter check](out/bb-g2-ordinary-auxiliary-source-direct.json).
+
+## Oriented linear auxiliary attachment
+
+There is a direct independent check on the reducible auxiliary attachment. For physical connector momentum $q$, use the convention in which the derivative at the auxiliary vertex carries $-q$; its row is $i\xi_0^T C_4\gamma_5\slashed q$. The barred propagator numerator is $i\slashed q C_4^{-1}$. Multiplication of the row and propagator in either orientation gives $q^2\xi_0$ (transposed as required). This is a symbolic two-sided identity for all four components, tested with independent symbolic $q_\mu$; it is not a scalar substitution at the two probe momenta.
+
+Replacing the second gluino of the ordinary two-gluino source by this spinor reproduces the barred primitive auxiliary numerator. At the vertex, the two ordinary Majorana placements each give one half of the same signed color row: changing the color order of the second placement gives the minus sign, and moving the odd exterior slot past the surviving gluino in the first placement gives the other minus sign. The remaining spin row equals the required row since $C_4\bar\gamma^\mu$ is symmetric and $\xi_0^T C_4\gamma_5=\xi_0^T C_4$. This explains the equality of the barred tensors before choosing kinematics, with the same orientation and exterior order. The replay independently confirms exact route-by-route numerator equality on both probe momenta in all four exterior spin components. The separate BMHV local check of the linear attachment also gives zero pole and zero explicit evanescent finite contribution in these projections.
+
+This is a connector and numerator identity, not a determination of the relative coefficient with which the linear reducible and nonlinear primitive pieces appear in the full composite BV Ward equation. That relative coefficient has to be fixed in the source Ward expansion, along with the vector-antifield and restoring terms.
+
+    OPENBLAS_NUM_THREADS=1 python check-bb-g2-ordinary-auxiliary-linear-sewing.py
+
+[Oriented connector receipt](out/bb-g2-ordinary-auxiliary-linear-sewing.json).
