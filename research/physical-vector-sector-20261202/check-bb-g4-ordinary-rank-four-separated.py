@@ -66,6 +66,8 @@ def main():
     a=parser.parse_args()
     M=load("rank_four_marked_audit","check-bb-g4-ordinary-full-ward-probe.py")
     pol=Q.POL
+    euler=R.np.einsum("m,mab->ab",R.P[0],R.np.array([R.U.M.C4@g for g in R.U.M.GAM]))@(1j*R.V[0])
+    assert [R.U.L.num(z) for z in euler[:2]]==[S.I,-2*S.I]
     targets=[S.expand(-S.sympify(M.marked(HERE/"out/bb-g4-independent-hat.json",pol,colors)["total"])/4)
              for colors in ((1,1,2,2),(1,2,1,2),(1,2,2,1))]
     assert targets==[S.Rational(3,2),-S.Rational(3,4),-S.Rational(3,4)]
@@ -78,8 +80,17 @@ def main():
         assert S.sympify(json.loads(vector_result.read_text())["pole"])==-4*tree
     sums,missing=verify()
     receipt={"geometry":Q.geometry(),"colors":R.COL,"independent_marked_targets":list(map(str,targets)),
+             "gluino_euler_components":list(map(str,map(R.U.L.num,euler[:2]))),
              "quartic_tree_projection":str(tree),"expected_pure_vector_pole":str(-4*tree),
              "ordinary_complete":not missing,"ordinary_families":sums,"missing":missing}
+    if not any(not k.startswith(("upper-","gluino-","transverse-")) for k in missing):
+        lower_bulk=[v for k,v in sums.items() if k!="upper"]
+        p=S.expand(sum(S.sympify(x["pole"]) for x in lower_bulk))
+        b=S.expand(sum(S.sympify(x["barred_finite"]) for x in lower_bulk))
+        assert -p==-4*tree
+        receipt["nonlocal_upper_targets_inferred_from_ordinary_other_families"]={
+            "pole":str(-p),
+            "coefficients":{str(z): str(-b.coeff(z)) for z in sorted(b.free_symbols,key=str)}}
     if not missing:
         p,b,h=map(S.expand,(sum(S.sympify(x[k]) for x in sums.values()) for k in ("pole","barred_finite","hat_finite")))
         rho=S.expand(b+h)
