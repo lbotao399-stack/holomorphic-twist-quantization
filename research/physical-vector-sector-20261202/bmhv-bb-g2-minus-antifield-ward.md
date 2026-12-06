@@ -103,8 +103,39 @@ There is no use of equations of motion on exterior fields,
 an integrated-total-derivative equivalence, or a twist diagram as input.
 This checks one projected $g^2$ BV channel, not the full $s_1$.
 
+### Unrestricted ordinary finite integration
+
+For the scalar integrations use homogeneity to set \(p^2=1\) and
+write the actual exterior vectors as an arbitrary oriented
+orthonormal pair with \(q=b p+c v\). The components of the
+unit vectors \(p,v\) remain independent polynomial variables modulo
+their three orthonormality relations; the chiral spinor is **not**
+rotated to a preferred orientation. The loop numerator is first
+averaged over its two barred transverse components using the
+four-dimensional projector to that plane. This is only a barred
+angular average, and does not set the hatted part of the denominator
+to zero. The resulting radial polynomial is reduced using the
+full-dimensional scalar propagator powers, keeping the pole-times-
+angular-expansion term. The explicit hat numerator contribution is
+checked separately. In degenerate but nonexceptional Euclidean
+limits, the resulting local polynomial is read by continuation.
+
+The exact rational-function computation then leaves separate zero
+remainders for the pole, scalar triangle, scale logarithm and both
+independent momentum logarithms, in each dotted polarization.
+The finite ordinary source result for the first dotted row is
+$$
+ \frac23(p_1-ip_2)+\frac56(q_1-iq_2).
+$$
+The separately computed ordinary bulk dressing subtracts
+\(p_1-ip_2\), leaving exactly the independently marked answer
+at unrestricted nonexceptional kinematics. No step fits the
+amplitude from the two numerical momentum pairs.
+
     OPENBLAS_NUM_THREADS=1 python check-bb-g2-ordinary-minus-antifield-ward.py
     OPENBLAS_NUM_THREADS=1 python check-bb-g2-marked-minus-antifield-ward.py
+    OPENBLAS_NUM_THREADS=1 python check-bb-g2-minus-antifield-angular.py
 
 [Separate ordinary amplitudes](out/bb-g2-ordinary-minus-antifield-ward.json) ·
-[Direct marked receipt](out/bb-g2-marked-minus-antifield-ward.json)
+[Direct marked receipt](out/bb-g2-marked-minus-antifield-ward.json) ·
+[Unrestricted ordinary integration](out/bb-g2-minus-antifield-generic.json)
