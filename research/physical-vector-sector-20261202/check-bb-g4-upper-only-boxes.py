@@ -103,6 +103,7 @@ def main():
     p.add_argument("--targets",action="store_true")
     p.add_argument("--chains",action="store_true")
     p.add_argument("--all-interior",action="store_true")
+    p.add_argument("--endpoints",action="store_true")
     a=p.parse_args()
     classes_all,k=classes()
     keys,partial=master_keys()
@@ -118,9 +119,18 @@ def main():
     print("18 exact checks of actual gluino numerators versus full tensor reduction.",flush=True)
     if not a.targets:
         sums=partial.copy()
-        if a.all_interior:
-            k=classes_all
-            keys=tuple(map(S.Symbol,k))
+        if a.all_interior or a.endpoints:
+            assert not (a.endpoints and a.chains)
+            if a.endpoints:
+                k=defaultdict(set)
+                for prm in permutations(range(4)):
+                    r=route_of([P[j] for j in prm])
+                    k[str(F.scalar_symbol(r[1:]))].add(prm[0])
+                    k[str(F.scalar_symbol(r[:-1]))].add(prm[-1])
+                assert len(k)==10 and not set(classes_all)&k.keys()
+                ans["endpoint_possible_source_spectators"]={z:sorted(j) for z,j in sorted(k.items())}
+            else:k=classes_all
+            keys=tuple(map(S.Symbol,sorted(k)))
             x=[json.loads((d/"out"/n).read_text())["finite"] for n in (
                 "bb-g4-ordinary-gluino-pair-combined-0.json","bb-g4-transverse-anti-combined-0.json")]
             residue=S.expand(sum(map(S.sympify,x)))
@@ -137,11 +147,13 @@ def main():
             for z in keys:sums[z]+=nums[z]
         ans["full_upper_residual"]={str(z):str(S.expand(sums[z])) for z in keys}
         only=tuple(map(S.Symbol,ans["upper_only_partial_coefficients"]))
-        ans["all_six_cancel"]=all(S.expand(sums[z])==0 for z in only)
+        if not a.endpoints:ans["all_six_cancel"]=all(S.expand(sums[z])==0 for z in only)
+        if a.endpoints:ans["bulk_cancellation_targets"]={str(z):str(-S.expand(sums[z])) for z in keys}
         if a.all_interior:
             ans["lower_source_cancellation_targets"]={str(z):str(-S.expand(sums[z]))
                                                       for z in keys if z not in only}
     name=("bb-g4-upper-only-box-targets.json" if a.targets else
+          "bb-g4-upper-endpoint-targets.json" if a.endpoints else
           "bb-g4-upper-full-transfer-targets.json" if a.all_interior else
           "bb-g4-upper-only-box-chains.json" if a.chains else "bb-g4-upper-only-box-closure.json")
     (d/"out"/name).write_text(json.dumps(ans,indent=1)+"\n")
@@ -149,6 +161,6 @@ def main():
     if not a.targets:
         print("Remaining upper coefficients:",ans["remaining_upper"],flush=True)
         print("Full upper residual:",ans["full_upper_residual"],flush=True)
-        assert ans["all_six_cancel"],ans["full_upper_residual"]
+        if not a.endpoints:assert ans["all_six_cancel"],ans["full_upper_residual"]
 
 if __name__=="__main__":main()

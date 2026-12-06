@@ -106,3 +106,31 @@ one-loop differential.
     python check-bb-g4-upper-only-boxes.py --chains
     python check-bb-g4-upper-only-boxes.py --chains --all-interior
     python check-bb-g4-full-transfer-lower-sewings.py
+
+## Endpoint target ledger (not a bulk calculation)
+
+The complete barred upper Wick numerators, including the exterior
+spectators at a nonlinear source, fix all ten endpoint box targets.
+At this probe each endpoint distance key identifies a unique
+spectator. The three keys whose spectator would be the barred
+gluino vanish in the upper sum; that spectator is not a field of
+the tree source used in the ordinary bulk bracket. Among the seven
+vector-spectator keys, five upper coefficients are nonzero and two
+vanish. No lower-source graph can add an endpoint box: a lower loop
+has at most three effective exterior slots, and reaching four
+distinct denominators uses all three without a source spectator,
+giving the full-transfer classes already checked above.
+
+The required bulk coefficients and the spectator assignments are
+recorded in
+[out/bb-g4-upper-endpoint-targets.json](out/bb-g4-upper-endpoint-targets.json).
+Those entries are predictions for the independent bulk replay,
+not computed bulk amplitudes. The full pure-vector Wick pass uses
+124,416 non-pentagon Wick attachments and 16 ordered primitive
+vector chains; the plus-antifield pass uses 34,560 Wick attachments.
+The matrix-chain reduction is used only for the no-spectator tests,
+not as a shortcut for this complete endpoint ledger.
+
+    OPENBLAS_NUM_THREADS=1 python check-bb-g4-ordinary-remaining-upper.py --family vector --stage raw
+    OPENBLAS_NUM_THREADS=1 python check-bb-g4-ordinary-remaining-upper.py --family bulk-plus --stage raw
+    OPENBLAS_NUM_THREADS=1 python check-bb-g4-upper-only-boxes.py --endpoints
