@@ -93,3 +93,12 @@ Together with the 18 full-transfer checks, this closes the entire
 28-class scalar box sector on the specified rank-three four-field
 projection. Triangles, logarithms, local finite terms and the
 counterterm/BV assembly are not implied by box cancellation.
+
+As a separate integration check, the maximal-cut and full
+dimensionally regulated tensor-reduction box coefficients agree
+exactly on one nonzero routed numerator in every spectator/channel
+combination. The three rigid checks include the repeated route.
+The six explicit checks are in
+[out/bb-g4-endpoint-cut-vs-reduction.json](out/bb-g4-endpoint-cut-vs-reduction.json).
+
+    OPENBLAS_NUM_THREADS=1 python check-bb-g4-endpoint-cut-vs-reduction.py
