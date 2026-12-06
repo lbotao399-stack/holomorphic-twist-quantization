@@ -61,3 +61,35 @@ with the other source and bulk channels at $g^4$.
 ```sh
 python bmhv-five-route-master-probe.py
 ```
+
+## Rank-three five-route cross-check
+
+The reducer now also covers a rank-three probe with exterior momenta
+$(1,0,0,0)$, $(0,1,0,0)$, $(0,0,1,0)$ and $(1,2,3,0)$.
+Write $D_i=(\ell+P_i)^2$ for the **full** dimensional inverse
+propagators. The coefficients are obtained from the nullspace of the
+matrix with columns $(1,P_i)$. For all 24 cumulative routings,
+each four-route pinch has rank three and the affine coefficient vector
+has a nonzero contraction with the squared shifts. In the displayed
+external ordering the coefficient vector is $(1,1,1,-4,1)$ and the
+contraction with $P_i^2$ is $20$. Therefore
+$$
+  \sum_{i=0}^4 c_i D_i=\sum_{i=0}^4 c_i P_i^2
+$$
+holds at the integrand level in full dimension. Dividing by the right
+side replaces a five-route tensor integral by the weighted sum of
+ordinary four-route pinches without changing the numerator. If one
+route is doubled, the corresponding pinch first leaves an ordinary
+pentagon, to which the same identity is applied again. This geometry
+supplements, rather than replaces, the independent rank-four probe.
+
+The replay certifies all affine coefficients exactly and checks the
+resulting formulas with direct sector integrals in two cases: the
+unit scalar pentagon and the repeated zero route with transverse
+numerator $(\bar\ell_4)^2$. The observed deviations at 32 product nodes
+are below $10^{-10}$ in both cases. These are reduction tests, not an
+ordinary Ward graph sum.
+
+The angular implementation now uses cached polynomial powers over
+Gaussian rationals, while retaining the same epsilon expansion and
+full-dimensional denominator recursion.
