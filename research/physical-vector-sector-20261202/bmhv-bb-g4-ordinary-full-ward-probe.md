@@ -91,3 +91,18 @@ The four-field calculation reuses the independently produced
 cubic Wick numerator files from the endpoint check, and the
 last command expects the previously generated independent
 marked replay at `out/bb-g4-independent-hat.json`.
+
+## Independent targets for a rank-four follow-up
+
+A separate marked projection is now available on the ordered momenta
+$(1,0,2,0),(0,1,0,1),(1,-1,1,0),(0,1,0,2)$, with determinant $-1$.
+Use the same surviving dotted gluino component and vector
+polarizations $(1,0,0,1),(0,1,1,-1),(0,0,1,1)$. Unlike the
+rank-three check, the exterior Euler components are both active:
+$(i,-2i)$ in the signed engine convention. The independently
+marked literal $bb$ targets on the three color probes
+$(1,1,2,2),(1,2,1,2),(1,2,2,1)$ are $(3/2,-3/4,-3/4)$.
+These are **targets only** for a future ordinary rank-four Ward
+replay, not a calculation of that replay.
+
+    OPENBLAS_NUM_THREADS=1 python evaluate-bb-g4-marked-rank-four-target.py

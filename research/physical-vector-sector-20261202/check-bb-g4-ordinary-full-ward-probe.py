@@ -32,9 +32,9 @@ def ordinary():
     return p0,residual,h,S.expand(residual+h)
 
 @lru_cache(None)
-def group(key):
+def group(key,colors):
     fs,ds=json.loads(key)
-    ext=dict(zip("CDEG",C.PROBES[4][0]))
+    ext=dict(zip("CDEG",colors))
     labels=sorted(set(x for t in fs+ds for x in t)|{"A","B"})
     independent=[k for k in labels if k not in ext and k!="B"]
     result=0
@@ -45,7 +45,7 @@ def group(key):
             result+=prod(C.structure(*(c[i] for i in t)) for t in fs)
     return result
 
-def marked(filename):
+def marked(filename,polarizations=None,colors=None):
     p=Path(filename)
     raw=p.read_bytes()
     pin=hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()
@@ -53,7 +53,8 @@ def marked(filename):
     canonical=hashlib.sha256(json.dumps(a,sort_keys=True,separators=(",",":")).encode()).hexdigest()
     assert canonical=="6cf9c2869e7834ad866b7ffe524bcea2e516d10606b9a37652dd46658e237c0c",canonical
     assert set(a)=={"g4_LVVV","g4_LVVV_D0"} and not a["g4_LVVV_D0"]
-    v=T.POL
+    v=T.POL if polarizations is None else polarizations
+    colors=C.PROBES[4][0] if colors is None else tuple(colors)
     sub={S.Symbol(x): int(z) for x,z in zip(("Lp0","Lm0","Lb0_0","Lb0_1"),v[0])}
     for j in (1,2,3):
         sub.update({S.Symbol(name):L.num(c) for name,c in
@@ -63,7 +64,7 @@ def marked(filename):
     for label,col in a["g4_LVVV"].items():
         for key,row in col.items():
             assert S.sympify(row["pole"])==0
-            w=group(key)
+            w=group(key,colors)
             if not w:continue
             kg=label.split(" :: ")[0]
             vv=S.sympify(row["fin"]).xreplace(sub)
