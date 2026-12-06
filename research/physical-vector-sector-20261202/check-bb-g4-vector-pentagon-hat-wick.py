@@ -6,6 +6,7 @@ from math import prod
 from pathlib import Path
 import numpy as np
 import sympy as S
+import sys
 
 d=Path(__file__).resolve().parent
 H=SourceFileLoader("pentagon_hats",str(d/"check-bb-g4-vector-pentagon-hats.py")).load_module()
@@ -14,6 +15,8 @@ C,B=O.C,O.C.B
 P=(0,1,2,3)
 COLOR=(1,1,2,2)
 LOOP=(1,-2,3,5)
+MOM=np.array(((1,0,2,0),(0,1,0,1),(1,-1,1,0),(0,1,0,2)))
+BARRED="--barred-routing" in sys.argv
 POL=(O.M.QV_bar_spinor()[:,2],np.array((1,0,0,1)),
      np.array((0,1,1,-1)),np.array((0,0,1,1)))
 B.HAS_AXIS["X"]=False
@@ -23,7 +26,7 @@ class Num(B.Engine):
     def __init__(self):
         super().__init__(4,0)
     def momvec(self,mom,axis):
-        z=np.array(LOOP)*mom[0]
+        z=np.array(LOOP)*mom[0]+(np.array(mom[1])@MOM if BARRED else 0)
         return B.PT([axis],{(0,self.zero_k,self.zero_e):z})
     def inv_sq(self,mom):
         return B.PT([],{(0,self.zero_k,self.zero_e):np.array(1)})
@@ -38,6 +41,8 @@ class Wick(B.Ring):
     def evaluate(self,terms,legs,lines,assign,ext,results):
         if tuple(k for (_,si),k in sorted(assign.items()))!=P:return
         if any(terms[vi].slots[si].hat for vi,si in assign):return
+        if BARRED and any(slot.hat for t in terms for slot in t.slots):return
+        if BARRED and any(t.hat_mom for t in terms):return
         if any((vi,si) in assign for vi,t in enumerate(terms) for si,label in t.hat_mom):return
         c=self.colour(terms,lines,assign,ext)
         if c is None:return
@@ -66,6 +71,13 @@ def main():
     for family,src,seq,ext in C.census(4):
         if family=="vector" and len(seq)==4:w.run(src,seq,ext,order=4)
     got={k:O.L.num(v) for k,v in w.result.items() if v}
+    if BARRED:
+        rows={order:poly for order,rt,poly in O.internal(MOM,POL,COLOR)}
+        check=S.expand(sum(S.sympify(z)*prod(k**e for k,e in zip(LOOP,ex))
+                           for ex,z in rows[P]))
+        assert got=={(0,0):check},(got,check)
+        print("Routed barred numerator exact check:",w.sites,"full Wick assignments; value",check)
+        return
     # Tensor Wick's H contains both the pairings and the resulting
     # closed-index factors. Contracting |hat ell|^r yields
     # n(n+2)...(n+r-2), not (r-1)!! times a single n.

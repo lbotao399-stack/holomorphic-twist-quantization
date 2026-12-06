@@ -133,3 +133,11 @@ Replay after creating the `out/` directory:
 OPENBLAS_NUM_THREADS=1 python ordered-bb-vector-cycle.py
 OPENBLAS_NUM_THREADS=1 python check-bb-g4-ordered-vector-assembly.py
 ```
+
+An additional independent full Wick replay retains the physical
+external shifts and checks the complete barred numerator at the same
+fixed loop vector on the displayed ordering and color probe
+(1,1,2,2). Its 2,592 assignments sum to
+`904531/2 - 364043*I/2`, exactly the ordered-chain numerator.
+Run `python check-bb-g4-vector-pentagon-hat-wick.py --barred-routing`
+to reproduce this routed evaluation.
