@@ -16,6 +16,12 @@ B,L,M,F = U.B,U.L,U.M,U.F
 GG,GH,V3,V4 = U.gg,U.gh,U.g3,U.g4
 P = ((0,1,2,0),(0,1,0,1),(2,-1,1,2))
 V = (1,1,1,1)
+PROBES=((P,V),(((1,2,0,-1),(0,1,3,1),(2,-1,1,2)),(2,-1,3,0)))
+
+
+def output(part, sample):
+    suffix="" if sample==0 else f"-sample{sample}"
+    return H/f"out/bb-g3-ordinary-mixed-ghost-antifield-{part}{suffix}.json"
 
 
 def enumerate_packets(kind,order):
@@ -61,9 +67,9 @@ class Count(B.Ring):
         self.n+=1
 
 
-def project():
-    p,q,r=map(np.array,P)
-    v=np.array(V)
+def project(mom,polarization):
+    p,q,r=map(np.array,mom)
+    v=np.array(polarization)
     a=np.array(list(map(complex,U.W.Q.V.curvature_row(q,1))))
     z=np.zeros(4,complex)
     for j in (0,1):z[j]=-2j*r@U.J(j).terms[0].tensor@v
@@ -78,10 +84,11 @@ def project():
     )
 
 
-def run(names=()):
+def run(names=(),sample=0):
     data={}
-    mom=np.array(P)
-    for label,kind,fields,pol,sgn in project():
+    mm,v=PROBES[sample]
+    mom=np.array(mm)
+    for label,kind,fields,pol,sgn in project(mm,v):
         if names and label not in names:continue
         ext=[(f,j,"CDE"[j]) for j,f in enumerate(fields)]
         raw=defaultdict(lambda:defaultdict(lambda:defaultdict(complex)))
@@ -128,8 +135,10 @@ def run(names=()):
 if __name__=="__main__":
     cli=argparse.ArgumentParser()
     cli.add_argument("--only",nargs="+",default=())
+    cli.add_argument("--sample",type=int,choices=range(len(PROBES)),default=0)
     args=cli.parse_args()
-    packets=run(args.only)
+    mm,v=PROBES[args.sample]
+    packets=run(args.only,args.sample)
     if not args.only:
         total=[S.expand(sum(S.sympify(v["pole_barred_finite_hat"][i])
                             for a in packets.values() for v in a.values())) for i in range(3)]
@@ -140,10 +149,11 @@ if __name__=="__main__":
                       if str(x).startswith("box_")},key=str)
         assert len(boxes)==3
         assert all(S.expand(before).coeff(x)==0 for x in boxes)
-        assert total[0]==-6-18*S.I and total[2]==-S.Rational(1,2)-3*S.I/2
+        if args.sample==0:
+            assert total[0]==-6-18*S.I and total[2]==-S.Rational(1,2)-3*S.I/2
         print("ordinary upper sum",total,flush=True)
-        (H/"out/bb-g3-ordinary-mixed-ghost-antifield-upper.json").write_text(json.dumps({
-            "momenta":P,"vector_polarization":V,"exterior_colors":[1,2,3],
+        output("upper",args.sample).write_text(json.dumps({
+            "momenta":mm,"vector_polarization":v,"exterior_colors":[1,2,3],
             "marked_used_as_input":False,"packets":packets,
             "cancelled_box_tags":list(map(str,boxes)),
             "upper_pole_barred_finite_hat":list(map(str,total))},indent=2)+"\n")

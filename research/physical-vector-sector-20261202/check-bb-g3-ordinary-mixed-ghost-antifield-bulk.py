@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Direct ordinary bulk brackets for the g^3 mixed gauge-ghost Ward probe."""
-from collections import Counter, defaultdict
+import argparse
+from collections import defaultdict
 from importlib.machinery import SourceFileLoader
 from itertools import permutations, product
 import json
@@ -27,9 +28,9 @@ def tails(rest,budget):
     yield from sorted(words,key=lambda x:tuple(v.name for v in x))
 
 
-def setups():
-    p,q,r=map(np.array,T.P)
-    v=np.array(T.V)
+def setups(mom,polarization):
+    p,q,r=map(np.array,mom)
+    v=np.array(polarization)
     f=U.M.f_part()[0].tensor
     a=U.L.num(v@f@r)
     ks=U.L.num(U.M.KS)
@@ -82,16 +83,18 @@ def amplitude(fs,mom,pol,phase,anchor,rest,order):
     return [S.expand(phase*z) for z in (p,b,L.num(h))],records
 
 
-def run():
+def run(sample):
+    mm,vv=T.PROBES[sample]
     rows={}
     total=[S.S.Zero]*3
-    for name,*inputs in setups():
+    for name,*inputs in setups(mm,vv):
         vals,records=amplitude(*inputs)
         print(name,vals,records,flush=True)
         rows[name]={"pole_barred_finite_hat":list(map(str,vals)),"cycles":records}
         total=[S.expand(x+y) for x,y in zip(total,vals)]
     print("independent bulk sum",total,flush=True)
-    ordinary_source=json.loads((H/"out/bb-g3-ordinary-mixed-ghost-antifield-lower.json").read_text())
+    ordinary_source=json.loads(T.output("lower",sample).read_text())
+    assert tuple(map(tuple,ordinary_source["momenta"]))==mm and tuple(ordinary_source["vector_polarization"])==vv
     result=[S.expand(a+S.sympify(b)) for a,b in zip(total,ordinary_source["source_subtotal_pole_barred_finite_hat"])]
     assert result[0]==result[2]==0
     assert not result[1].free_symbols and not result[1].has(S.log)
@@ -99,15 +102,18 @@ def run():
     # general-color receipt strips C_adj f_CDE, which is 2 here.
     marked=json.loads((H/"out/bb-g3-marked-mixed-ghost-antifield.json").read_text())
     vet=next(a for a in marked["results"] if a["engine_antifield_component"]==1)
-    sub={S.Symbol(f"{x}{j}"):n for x,m in zip("pqr",T.P) for j,n in enumerate(m)}
-    marked_engine=S.expand(2*sum(v*S.sympify(t).subs(sub) for v,t in zip(T.V,vet["signed_engine_finite_per_Cadj_f"])))
+    sub={S.Symbol(f"{x}{j}"):n for x,m in zip("pqr",mm) for j,n in enumerate(m)}
+    marked_engine=S.expand(2*sum(v*S.sympify(t).subs(sub) for v,t in zip(vv,vet["signed_engine_finite_per_Cadj_f"])))
     assert S.expand(result[1]-marked_engine)==0
     print("ordinary source plus bulk",result,flush=True)
-    (H/"out/bb-g3-ordinary-mixed-ghost-antifield-bulk.json").write_text(json.dumps({
-        "momenta":T.P,"polarization":T.V,"marked_used_as_input":False,
+    T.output("bulk",sample).write_text(json.dumps({
+        "momenta":mm,"polarization":vv,"marked_used_as_input":False,
         "bulk":rows,"bulk_total":list(map(str,total)),
         "ordinary_source_plus_bulk":list(map(str,result)),
         "marked_compared_only_after_assembly":str(marked_engine),
         "literal_result_stripping_t_g3_over_4pi_squared":str(S.expand(result[1]/4))},indent=2)+"\n")
 
-if __name__=="__main__":run()
+if __name__=="__main__":
+    cli=argparse.ArgumentParser()
+    cli.add_argument("--sample",type=int,choices=range(len(T.PROBES)),default=0)
+    run(cli.parse_args().sample)

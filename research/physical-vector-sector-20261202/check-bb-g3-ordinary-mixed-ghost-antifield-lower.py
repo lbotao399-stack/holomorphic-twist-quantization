@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Compute two-field ordinary source graphs sewn into the mixed g^3 Ward row."""
+import argparse
 from collections import defaultdict
 from importlib.machinery import SourceFileLoader
 from pathlib import Path
@@ -13,18 +14,19 @@ U,B,L,F=T.U,T.B,T.L,T.F
 Q=U.W.Q
 
 
-def cases():
-    p,q,r=map(np.array,T.P)
-    v=np.array(T.V)
+def cases(mom,polarization):
+    p,q,r=map(np.array,mom)
+    v=np.array(polarization)
     c=-2*U.J(1).terms[0].tensor@v
     yield "gauge_vector","VDV",("V","D"),(p+r,q),v
     yield "gauge_gluino_antifield","VDV",("V","D"),(r,p+q),-v
     yield "rigid_vector_antifield","cVdV",("c","Vd"),(p,q+r),c
 
 
-def run():
+def run(sample):
     rows={}
-    for label,kind,fields,mom,pol in cases():
+    mm,vv=T.PROBES[sample]
+    for label,kind,fields,mom,pol in cases(mm,vv):
         ext=[(f,j,"CD"[j]) for j,f in enumerate(fields)]
         probe=tuple(map(int,np.array(mom).ravel()))
         data=defaultdict(lambda:defaultdict(lambda:defaultdict(lambda:S.S.Zero)))
@@ -60,20 +62,26 @@ def run():
             rows[label][mode]={"pole_barred_finite_hat":list(map(str,values)),"wick":c}
         print(label,rows[label],flush=True)
     total=[S.expand(sum(S.sympify(r["pole_barred_finite_hat"][i]) for v in rows.values() for r in v.values())) for i in range(3)]
-    upper=json.loads((H/"out/bb-g3-ordinary-mixed-ghost-antifield-upper.json").read_text())
-    assert tuple(map(tuple,upper["momenta"]))==T.P
+    upper=json.loads(T.output("upper",sample).read_text())
+    assert tuple(map(tuple,upper["momenta"]))==mm and tuple(upper["vector_polarization"])==vv
     combined=[S.expand(a+S.sympify(b)) for a,b in zip(total,upper["upper_pole_barred_finite_hat"])]
     triangles=lambda expr:{str(x) for x in expr.free_symbols if str(x).startswith("triangle_")}
     cancelled=sorted(triangles(total[1]))
     assert len(cancelled)==3 and not (set(cancelled)&triangles(combined[1]))
-    assert triangles(combined[1])=={"triangle_2_5_9","triangle_5_10_17"}
-    assert combined[0]==2+6*S.I
+    p,q,r=map(np.array,mm)
+    def name(a,b):
+        return "triangle_"+"_".join(map(str,sorted((a@a,b@b,(a+b)@(a+b)))))
+    assert triangles(combined[1])=={name(p,q),name(p,r)}
+    if sample==0:assert combined[0]==2+6*S.I
     print("ordinary lower sum",total,flush=True)
     print("ordinary source subtotal",combined,flush=True)
-    (H/"out/bb-g3-ordinary-mixed-ghost-antifield-lower.json").write_text(json.dumps({
-        "marked_used_as_input":False,"momenta":T.P,"vector_polarization":T.V,"exterior_colors":[1,2,3],
+    T.output("lower",sample).write_text(json.dumps({
+        "marked_used_as_input":False,"momenta":mm,"vector_polarization":vv,"exterior_colors":[1,2,3],
         "packets":rows,"lower_pole_barred_finite_hat":list(map(str,total)),
         "cancelled_triangle_tags":cancelled,
         "source_subtotal_pole_barred_finite_hat":list(map(str,combined))},indent=2)+"\n")
 
-if __name__=="__main__":run()
+if __name__=="__main__":
+    cli=argparse.ArgumentParser()
+    cli.add_argument("--sample",type=int,choices=range(len(T.PROBES)),default=0)
+    run(cli.parse_args().sample)

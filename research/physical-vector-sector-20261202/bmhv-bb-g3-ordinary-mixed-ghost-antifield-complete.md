@@ -1,12 +1,12 @@
 # Contracted bb at g³: ordinary and marked mixed Ward amplitudes agree
 
 This completes the ordinary-versus-marked comparison for the
-specified single rank-three off-shell probe of the mixed gauge
+two specified rank-three off-shell probes of the mixed gauge
 ghost, minus gluino antifield, and vector channel. It does not
 claim the complete ordinary tensor at arbitrary momenta, the
 open-color input source, or all one-loop observables.
 
-Use the [source convention and momenta from the source calculation](bmhv-bb-g3-ordinary-mixed-ghost-antifield-sources.md).
+For the first probe, use the [source convention and momenta from the source calculation](bmhv-bb-g3-ordinary-mixed-ghost-antifield-sources.md).
 Keep the single commuting rigid ghost `t`, take the exterior
 SU(2) colors (1,2,3), and set the vector polarization to (1,1,1,1).
 The three momenta have Gram determinant 85. The ordinary source
@@ -66,3 +66,37 @@ From the repository root:
     done
 
 [Bulk and complete Ward receipt](out/bb-g3-ordinary-mixed-ghost-antifield-bulk.json)
+
+## Independent second off-shell probe
+
+For a different Gram matrix and polarization, use incoming momenta
+`p=(1,2,0,-1)`, `q=(0,1,3,1)`, and `r=(2,-1,1,2)`, with
+vector polarization `(2,-1,3,0)`. The Gram determinant is 494,
+and the nonzero transfer is kept throughout. The same code
+enumerates and integrates the graphs at this new probe rather
+than applying a momentum substitution to the first integrated
+answer.
+
+| Signed subtotal | First probe pole | Second probe pole | Second explicit evanescent finite part |
+| --- | ---: | ---: | ---: |
+| Three-field source | -6-18i | 12-48i | 1-4i |
+| Nonlinear two-field source | 8+24i | -16+64i | 0 |
+| Bulk sewing | -2-6i | 4-16i | -1+4i |
+| Complete | 0 | 0 | 0 |
+
+The upper sum again cancels all three scalar boxes. The lower
+source cancels triangles with separation triples (10,19,33),
+(11,12,33), and (6,29,33). Independent bulk graphs cancel
+(6,10,12) and (6,11,19). All logarithms cancel separately.
+The literal second-probe coefficient is
+`(-1/12+i/3) t g^3/(4 pi)^2`, equal to the direct marked
+coefficient when evaluated at this second probe. These are two
+genuine ordinary off-shell checks; neither proves a general
+momentum ordinary identity.
+
+Repeat the three replay commands above with `--sample 1`. Default
+commands still reproduce the original three receipts byte for byte.
+
+[Second upper](out/bb-g3-ordinary-mixed-ghost-antifield-upper-sample1.json)
+· [Second lower](out/bb-g3-ordinary-mixed-ghost-antifield-lower-sample1.json)
+· [Second bulk and comparison](out/bb-g3-ordinary-mixed-ghost-antifield-bulk-sample1.json)
