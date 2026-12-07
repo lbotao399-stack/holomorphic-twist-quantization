@@ -21,12 +21,12 @@ def quartic(which):
         for v in sorted(set(permutations((gg,g4,mix))),key=lambda s:tuple(x.name for x in s)):
             yield root,v,S.Integer(1)
 
-def raw_quartic(j,which):
+def raw_quartic(j,which,probe=0):
     m,pol,ext,factor=E.project(j,T.MOM,T.POL,which)
     raw=defaultdict(lambda:defaultdict(lambda:Z))
     sites=rechecks=0
     for src,seq,w in quartic(which):
-        ring=E.Bulk(m,pol,ext,0,False)
+        ring=E.Bulk(m,pol,ext,probe,False)
         ring.run(T.select(src),tuple(map(T.select,seq)),ext,order=sum(q.order for q in seq))
         print("quartic",j,which,src.name,[q.name for q in seq],ring.sites,flush=True)
         sites+=ring.sites;rechecks+=ring.check

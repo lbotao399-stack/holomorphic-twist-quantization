@@ -20,6 +20,7 @@ P,V=np.array(Q.MOM),np.array(Q.POL)
 OUT=HERE/"out/rank-four-separated"
 Z=S.Integer(0)
 COL=(1,1,2,2)
+PROBE=0
 
 class TaggedLogs:
     """Keep each physical subset logarithm independent until after Ward summation."""
@@ -87,8 +88,8 @@ def lower():
             print(stem.name,v["pole"],meta["hat_finite"],flush=True)
 
 def gluino(slot):
-    rows,c=U.G.compute(P,V,slot,0)
-    _,h=U.G.compute(P,V,slot,0,True)
+    rows,c=U.G.compute(P,V,slot,PROBE)
+    _,h=U.G.compute(P,V,slot,PROBE,True)
     stem=OUT/f"gluino-{slot}"
     v=integrate(Q.F,stem,U.G.exact_raw(rows))
     assert S.sympify(v["pole"])==S.sympify(h["pole"])
@@ -108,11 +109,11 @@ def transverse(slot):
         if fam!="vector-antifield":continue
         active=[0,slot]+[j for j in range(1,4) if j!=slot]
         ext=[(f,j,C.SYMBOLS[j]) for (f,_,_),j in zip(ext,active)]
-        ring=T.Ring(P,pol,ext,fam,0)
+        ring=T.Ring(P,pol,ext,fam,PROBE)
         ring.run(T.select(src),tuple(map(T.select,seq)),ext,order=4)
         T.add(raw,ring.rows)
         sites+=ring.sites
-        local=A.Local(P,pol,ext,0)
+        local=A.Local(P,pol,ext,PROBE)
         local.run(src,seq,ext,order=4)
         local_sites+=local.sites
         p+=local.pole
@@ -126,8 +127,8 @@ def bulk(slot,channel):
     B=load("bulk_four_rank_four","check-bb-g4-ordinary-bulk-four-field-finite.py")
     # These module-local inputs are only read by the quartic sewing function.
     B.T.MOM,B.T.POL=P,V
-    rows,c=B.E.all_raw(slot,P,V,channel,0,boxes_only=False)
-    quartic,q=B.raw_quartic(slot,channel)
+    rows,c=B.E.all_raw(slot,P,V,channel,PROBE,boxes_only=False)
+    quartic,q=B.raw_quartic(slot,channel,PROBE)
     stem=OUT/f"bulk-{slot}-{channel}"
     v=integrate(B.F,stem,B.merge(rows,quartic))
     assert S.sympify(v["pole"])==0
@@ -162,7 +163,16 @@ def bulk_lower():
     write_json(OUT/"bulk-lower.result.json",out)
 
 def retag_upper(family):
-    stem=OUT/f"upper-{family}-0"
+    original=HERE/"out/rank-four-separated"/f"upper-{family}-{PROBE}"
+    stem=OUT/f"upper-{family}-{PROBE}"
+    if original!=stem:
+        # Only copy newly generated inputs. Tagged routes are segregated.
+        for k in ("raw","wick","hat","reduce"):
+            p=original.with_suffix(f".{k}.json")
+            if p.exists():
+                dest=stem.with_suffix(f".{k}.json")
+                if dest.exists():assert dest.read_bytes()==p.read_bytes()
+                else:dest.write_bytes(p.read_bytes())
     src=stem.with_suffix(".raw.json")
     assert hashlib.sha256(src.read_bytes()).hexdigest()==load_json(stem.with_suffix(".wick.json"))["sha256"]
     ready=stem.with_suffix(".tagged-finite.json")
@@ -193,8 +203,12 @@ if __name__=="__main__":
     parser.add_argument("--slot",type=int,choices=(1,2,3))
     parser.add_argument("--channel",choices=("Euler","rigid"))
     parser.add_argument("--upper",choices=U.NAMES)
+    parser.add_argument("--probe",type=int,choices=range(3),default=0)
     a=parser.parse_args()
-    OUT.mkdir(exist_ok=True)
+    PROBE=a.probe
+    COL=U.C.PROBES[4][PROBE]
+    if PROBE:OUT=OUT/("".join(map(str,COL)))
+    OUT.mkdir(parents=True,exist_ok=True)
     if a.family=="lower":lower()
     if a.family=="gluino":gluino(a.slot)
     if a.family=="transverse":transverse(a.slot)
