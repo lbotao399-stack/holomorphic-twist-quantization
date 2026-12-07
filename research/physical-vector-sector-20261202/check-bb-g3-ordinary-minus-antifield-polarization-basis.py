@@ -67,12 +67,14 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--geometry",type=int,choices=(0,1),action="append")
     ap.add_argument("--parallel",type=int,default=4)
+    ap.add_argument("--undotted",action="store_true",help="Evaluate both undotted gluino sectors instead")
     args=ap.parse_args()
     selected=sorted(set(args.geometry if args.geometry is not None else (0,1)))
     for k in selected:independent_moment_scales(geometry[k])
+    selected_spins=(0,1) if args.undotted else spin_indices
     out=[]
     with ProcessPoolExecutor(args.parallel) as pool:
-        pending={pool.submit(row,j):j for j in product(selected,spin_indices,range(4))}
+        pending={pool.submit(row,j):j for j in product(selected,selected_spins,range(4))}
         for future in as_completed(pending):
             print("completed",pending[future],flush=True)
             result=future.result()
@@ -80,5 +82,6 @@ def main():
             print("exact match",result["geometry"],result["gluino_spin"],result["vector_unit_component"],
                   result["ordinary"],result["literal_finite"],flush=True)
     out.sort(key=lambda x:(x["geometry"],x["gluino_spin"],x["vector_unit_component"]))
-    (H/"out/bb-g3-ordinary-minus-antifield-polarization-basis.json").write_text(json.dumps({"rows":out},indent=2)+"\n")
+    suffix="-undotted" if args.undotted else ""
+    (H/f"out/bb-g3-ordinary-minus-antifield-polarization-basis{suffix}.json").write_text(json.dumps({"rows":out},indent=2)+"\n")
 if __name__=="__main__":main()
