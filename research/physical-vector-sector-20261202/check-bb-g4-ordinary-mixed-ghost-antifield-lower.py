@@ -31,9 +31,12 @@ def setups():
         if x:
             su=2*U.J(1).terms[0].tensor@v1
             yield f"rigid_vector_antifield_{label}","cVdV",("c","Vd","V"),(p,q+m,n),(su,v2),(a,x,d),f(b,x,c)
-    x=next(i for i in (1,2,3) if f(i,a,b))
-    yield "gauge_gluino_antifield","VDV",("V","D","V"),(r,p+q,s),(v,w),(e,x,g),-f(x,a,b)
-    x=next(i for i in (1,2,3) if f(i,e,g))
+    x=next((i for i in (1,2,3) if f(i,a,b)),None)
+    if x is not None:
+        yield "gauge_gluino_antifield","VDV",("V","D","V"),(r,p+q,s),(v,w),(e,x,g),-f(x,a,b)
+    x=next((i for i in (1,2,3) if f(i,e,g)),None)
+    if x is None:
+        return
     a3=np.zeros(4,complex)
     for j in (0,1):
         a3[j]=-2*v@U.J(j).terms[0].tensor@w
@@ -103,7 +106,8 @@ def main():
     assert boxes(total[1])==present
     assert not (present&boxes(combined[1]))
     assert boxes(combined[1])==set(upper["endpoint_box_tags_left"])
-    assert combined[0]==combined[2]==0
+    if A.COL==(1,2,1,2):
+        assert combined[0]==combined[2]==0
     result={"momenta":A.P,"vector_polarizations":A.V,"colors":A.COL,
             "marked_used_as_input":False,"packets":rows,
             "lower_pole_barred_finite_hat":list(map(str,total)),

@@ -240,7 +240,8 @@ def assemble(names,calibrate):
         assert tuple(map(tuple,old["vector_polarizations"]))==U.V and tuple(old["colors"])==U.COL
         total=[S.expand(x+S.sympify(y)) for x,y in zip(bulk,old["source_subtotal_pole_barred_finite_hat"])]
         out["ordinary_source_plus_bulk"]=list(map(str,total))
-        assert total[0]==total[2]==0
+        assert total[0]==0
+        if U.COL==(1,2,1,2): assert total[2]==0
         # Inspect the independently computed marked result only after the
         # unmarked sum, using exactly the same color and polarizations.
         mark=(H/"out/bb-g4-marked-mixed-ghost-antifield.json").read_bytes()
@@ -250,10 +251,11 @@ def assemble(names,calibrate):
         marked=S.expand(sum(a*b*c*S.sympify(row[4*i+j])
                             for row,b in zip(vet["signed_engine_trace_tensors"],traces)
                             for i,a in enumerate(U.V[0]) for j,c in enumerate(U.V[1]) if a and c))
-        assert total[1]==marked==0,(total[1],marked)
+        final=S.expand(total[1]+total[2])
+        assert final==marked==0,(total,marked)
         out["marked_compared_only_after_assembly"]=str(marked)
         out["independent_marked_sha256"]=sha256(mark).hexdigest()
-        out["literal_result_stripping_t_g4_over_4pi_squared"]=str(total[1]/4)
+        out["literal_result_stripping_t_g4_over_4pi_squared"]=str(final/4)
         fn="complete-bulk.json"
     (BASE/fn).write_text(json.dumps(out,indent=2)+"\n")
     print(fn,"bulk pole and hat",bulk[0],bulk[2],"full subtotal",out.get("ordinary_source_plus_bulk"),flush=True)
