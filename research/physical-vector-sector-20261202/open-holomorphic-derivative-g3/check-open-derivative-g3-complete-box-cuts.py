@@ -19,7 +19,7 @@ B,L,M=X.B,X.L,X.M
 OUT,MASTER=G.R,G.M
 ZERO=S.Integer(0)
 
-def census(nonderivative=False, box_only=True):
+def census(nonderivative=False, box_only=True, order=3, barred=True):
     ff=G.P.F.relative_sources(False)
     fa=G.P.F.relative_sources(True)
     if nonderivative:
@@ -29,8 +29,9 @@ def census(nonderivative=False, box_only=True):
     gg,gh,mix=M.gaugino_gluon(),M.ghost_gluon(),M.mixing()
     plus,minus=(X.U.jrigid(j) for j in (0,1))
     assert np.array_equal(minus.terms[0].tensor,G.P.F.rigid_vertex().terms[0].tensor)
-    g3,g4=tuple(map(G.P.F.barred,(G.P.F.R.R.g3,G.P.F.R.R.g4)))
-    gs=(g3,g4)
+    gs=G.P.F.R.R.g3,G.P.F.R.R.g4
+    if barred:
+        gs=tuple(map(G.P.F.barred,gs))
     vdd=L.v_dd_vertex()
     candidates=(
         ("vector",ff,(),gs,("V","V","V")),
@@ -44,8 +45,9 @@ def census(nonderivative=False, box_only=True):
         ("antighost",ff,(gh,gg,mix),(gg,gh,*gs),("L","cb","V")),
     )
     for name,sources,base,verts,kinds in candidates:
+        kinds=kinds[:order]
         ext=[(f,i,"CDE"[i]) for i,f in enumerate(kinds)]
-        budget=3-sum(v.order for v in base)
+        budget=order-sum(v.order for v in base)
         combos=set()
         for extra in L.sequences(verts,budget):
             if sum(v.order for v in extra)<=budget:
@@ -53,8 +55,8 @@ def census(nonderivative=False, box_only=True):
         for seq in sorted(combos,key=lambda x:tuple(t.name for t in x)):
             if box_only and len(seq)<3:
                 continue
-            s0=3-sum(t.order for t in seq)
-            n=3-sum(len(t.terms[0].slots)-2 for t in seq)
+            s0=order-sum(t.order for t in seq)
+            n=order-sum(len(t.terms[0].slots)-2 for t in seq)
             assert all(len(u.slots)==len(t.terms[0].slots) for t in seq for u in t.terms)
             for source in sources.values():
                 terms=[t for t in source.terms if t.order==s0 and len(t.slots)==n+2]
@@ -74,7 +76,7 @@ class CutRing(X.CutRing):
         self.box_only=box_only
 
     def evaluate(self,terms,legs,lines,assign,exts,results):
-        route=np.zeros((len(terms),3),dtype=int)
+        route=np.zeros((len(terms),len(self.mom)),dtype=int)
         for (v,_),j in assign.items():
             if v:
                 route[v:,j]+=1
