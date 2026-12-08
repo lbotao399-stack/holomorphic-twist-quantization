@@ -190,19 +190,38 @@ def key(row):
     return f"{kind}/{src}/"+"/".join(names)
 
 
-def run(order,engine,only=None,resume=None,leading=False,workers=1):
+def reverse(row):
+    kind,src,names=row
+    return kind,src,names[::-1]
+
+
+def run(order,engine,only=None,resume=None,leading=False,workers=1,pair_reverse=False):
     selected=[r for r in rows_for(order) if not only or "/".join(r[2]) in only]
+    selected_set=set(selected)
+    known={} if not resume else resume
     rows={}
-    for r in selected:
-        k=key(r)
-        if resume and k in resume:
-            rows[k]=resume[k]
-            print(k,rows[k]["assignments"],rows[k]["finite"],flush=True)
-    work=[(order,engine,leading,r) for r in selected if key(r) not in rows]
-    def record(results):
-        for k,r in results:
+    def put(k,r):
+        if k in rows:
+            assert rows[k]==r,(k,rows[k],r)
+        else:
             rows[k]=r
             print(k,r["assignments"],r["finite"],flush=True)
+
+    work=[]
+    for r in selected:
+        k,opp=key(r),key(reverse(r))
+        if k in known:
+            if pair_reverse and opp in known:assert known[k]==known[opp],(k,opp)
+            put(k,known[k])
+        elif pair_reverse and opp in known:
+            put(k,known[opp])
+        elif not pair_reverse or reverse(r) not in selected_set or k<=opp:
+            work.append((order,engine,leading,r))
+    mates={key(r):key(reverse(r)) for r in selected if reverse(r) in selected_set}
+    def record(results):
+        for k,r in results:
+            put(k,r)
+            if pair_reverse and k in mates:put(mates[k],r)
     if workers>1 and work:
         with Pool(workers) as pool:
             record(pool.imap_unordered(compute_row,work))
@@ -219,6 +238,7 @@ def main():
     a.add_argument("--resume-log",type=Path,help="Reuse completed rows from a prior run of this same order and method")
     a.add_argument("--leading-g5",action="store_true",help="Use the homogeneous logarithmic UV term, for order 5 only")
     a.add_argument("--workers",type=int,default=1)
+    a.add_argument("--pair-reverse",action="store_true",help="Use one representative per reversed cycle pair")
     b=a.parse_args()
     assert not b.leading_g5 or b.order==5
     assert b.workers>=1
@@ -229,7 +249,7 @@ def main():
             key,count,residue=line.split(maxsplit=2)
             assert key not in resume
             resume[key]=dict(assignments=int(count),finite=str(S.expand(S.sympify(residue))))
-    r=run(b.order,b.engine,b.only,resume,b.leading_g5,b.workers)
+    r=run(b.order,b.engine,b.only,resume,b.leading_g5,b.workers,b.pair_reverse)
     refs=json.loads((H/"out/open-relative-g4-g5-marked-mixed.json").read_text())[str(b.order)]["mixed"]
     for key,row in refs.items():
         a,seq=key.split("/",1)
