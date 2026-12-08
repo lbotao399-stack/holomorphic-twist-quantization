@@ -31,7 +31,12 @@ master reduction to within 2.2e-11 for all 76 groups. The complete
 amplitudes, vertex labels, external assignments and master routes
 are in the [compact table](out/open-relative-g3-incoming-generic-probe-amplitudes.json).
 
-## Nonzero box residual before the bulk bracket
+## Nonzero box residual in this incoming subset
+
+**Follow-up:** [the two boxes cancel exactly once the additional
+linear source variations are included](open-derivative-g3-ordinary-box-census.md).
+The table below is the earlier partial-sum diagnostic, not a
+remaining contribution after that larger census.
 
 Subtracting the independently computed ordinary outgoing
 form factors leaves the following coefficients for the two
