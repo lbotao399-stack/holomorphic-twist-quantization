@@ -5,6 +5,8 @@ from collections import defaultdict
 from functools import lru_cache
 from importlib.machinery import SourceFileLoader
 from itertools import permutations
+from math import factorial,prod
+from multiprocessing import Pool
 import json
 from pathlib import Path
 import numpy as np
@@ -68,6 +70,8 @@ class Fast(M.Tweak):
                 if i:R[i:]+=self.mom[e]
             rt=tuple(map(tuple,R.tolist()))
             self.counts+=1
+            if getattr(self,"leading",False) and any((v,j) in assign for v,t in enumerate(ts) for j in t.mom_slots):
+                continue # Proper-exterior-derivative terms are below logarithmic degree at g^5.
             tt=tuple(self.packed(t,tuple(sorted((j,k) for (v,j),k in assign.items() if v==i and k)))
                      for i,t in enumerate(ts))
             ee=tuple((("L" if j==0 else "X"),j,k) for _,j,k in ext)
@@ -105,35 +109,106 @@ def sequences(verts,n):
         for sub in sequences(verts,n-x.order):
             yield (x,)+sub
 
-def run(order,engine,only=None,resume=None):
-    mom,pol,colors=(M.MOM,M.POL,M.COLORS) if order==4 else (
+class LeadingTaylor(M.Taylor):
+    def momvec(self,mom,axis):
+        return B.Engine.momvec(self,(mom[0],(0,)*self.NE),axis)
+
+    def inv_sq(self,mom):
+        return B.PT([], {(1,self.zero_k,self.zero_e):np.array(1.)})
+
+
+class LeadingSimplex(M.R.Numerator):
+    def momvec(self,mom,axis):
+        return B.Engine.momvec(self,(mom[0],(0,)*self.NE),axis)
+
+
+@lru_cache(None)
+def constant_simplex(n,k,r):
+    # n propagators, no shifts in top loop degree: Gamma(n) from
+    # combining denominators is canceled by the simplex volume.
+    assert sum(k)+r+4==2*n and r%2==0
+    if any(v%2 for v in k):
+        return S.S.Zero
+    j=n-2
+    return S.Rational(factorial(j+1)*prod(B.dfact(v-1) for v in k),
+                      factorial(n-1)*prod(4+2*i for i in range(j)))
+
+
+class LeadingRing(Fast):
+    leading=True
+
+    def integrate(self):
+        if isinstance(self.E,LeadingTaylor):
+            return super().integrate()
+        out=[S.S.Zero,S.S.Zero]
+        for (rt,(m,k,r),h),z in self.raw.items():
+            if not z:continue
+            assert m==len(rt)
+            # In a lower-ranked term even the UV pole is absent.
+            if sum(k)+r+4 < 2*m:continue
+            out[h]+=M.R.dyadic(z)*constant_simplex(m,k,r)*(1 if not h else -2)
+        return list(map(S.expand,out))
+
+
+def settings(order):
+    return (M.MOM,M.POL,M.COLORS) if order==4 else (
         np.vstack((M.MOM,(1,1,-2,1))),M.POL+(np.array((1,1,1,-1)),),(1,2,1,2,3,1,2))
-    ext=tuple((x,j,"CDEFG"[j]) for j,x in enumerate(("L",)+("V",)*(order-1)))
-    gg,yy,gh,yyyy=M.D.R.ORD
-    rows={}
+
+
+def rows_for(order):
+    gg,yy,_,yyyy=M.D.R.ORD
     for kind in ("partial","connection"):
-        for source_order in range(4):
-            src=M.source(kind,source_order)
-            if not src.terms:continue
-            for seq in sequences((gg,yy,yyyy),order-source_order):
-                if not seq: continue
-                names="/".join(v.name for v in seq)
-                if only and names not in only:continue
-                key=f"{kind}/{source_order}/{names}"
-                if resume and key in resume:
-                    row=resume[key]
-                    rows[key]=row
-                    print(key,row["assignments"],row["finite"],flush=True)
-                    continue
-                eng=M.Taylor(mom,5-order) if engine=="taylor" else M.R.Numerator(mom)
-                obj=Fast(eng,pol,colors)
-                obj.run(src,seq,ext,order=order)
-                out=obj.integrate()
-                assert out[0]==0
-                rows[key]={"assignments":obj.counts,"finite":str(out[1])}
-                print(key,obj.counts,out[1],flush=True)
-                obj.color_key.cache_clear()
-    return rows
+        for src in range(4):
+            if not M.source(kind,src).terms:continue
+            for seq in sequences((gg,yy,yyyy),order-src):
+                if seq:yield kind,src,tuple(x.name for x in seq)
+
+
+def compute_row(args):
+    order,engine,leading,row=args
+    kind,src,names=row
+    mom,pol,colors=settings(order)
+    ext=tuple((x,j,"CDEFG"[j]) for j,x in enumerate(("L",)+("V",)*(order-1)))
+    verts={x.name:x for x in M.D.R.ORD}
+    seq=tuple(verts[x] for x in names)
+    if leading:
+        assert order==5
+        eng=LeadingTaylor(mom,0) if engine=="taylor" else LeadingSimplex(mom)
+        obj=LeadingRing(eng,pol,colors)
+    else:
+        eng=M.Taylor(mom,5-order) if engine=="taylor" else M.R.Numerator(mom)
+        obj=Fast(eng,pol,colors)
+    obj.run(M.source(kind,src),seq,ext,order=order)
+    out=obj.integrate()
+    assert out[0]==0
+    obj.color_key.cache_clear()
+    return key(row),{"assignments":obj.counts,"finite":str(out[1])}
+
+
+def key(row):
+    kind,src,names=row
+    return f"{kind}/{src}/"+"/".join(names)
+
+
+def run(order,engine,only=None,resume=None,leading=False,workers=1):
+    selected=[r for r in rows_for(order) if not only or "/".join(r[2]) in only]
+    rows={}
+    for r in selected:
+        k=key(r)
+        if resume and k in resume:
+            rows[k]=resume[k]
+            print(k,rows[k]["assignments"],rows[k]["finite"],flush=True)
+    work=[(order,engine,leading,r) for r in selected if key(r) not in rows]
+    def record(results):
+        for k,r in results:
+            rows[k]=r
+            print(k,r["assignments"],r["finite"],flush=True)
+    if workers>1 and work:
+        with Pool(workers) as pool:
+            record(pool.imap_unordered(compute_row,work))
+    else:
+        record(map(compute_row,work))
+    return {key(r):rows[key(r)] for r in selected}
 
 def main():
     a=argparse.ArgumentParser()
@@ -142,7 +217,11 @@ def main():
     a.add_argument("dest",type=Path)
     a.add_argument("--only",action="append")
     a.add_argument("--resume-log",type=Path,help="Reuse completed rows from a prior run of this same order and method")
+    a.add_argument("--leading-g5",action="store_true",help="Use the homogeneous logarithmic UV term, for order 5 only")
+    a.add_argument("--workers",type=int,default=1)
     b=a.parse_args()
+    assert not b.leading_g5 or b.order==5
+    assert b.workers>=1
     resume={}
     if b.resume_log:
         for line in b.resume_log.read_text().splitlines():
@@ -150,7 +229,7 @@ def main():
             key,count,residue=line.split(maxsplit=2)
             assert key not in resume
             resume[key]=dict(assignments=int(count),finite=str(S.expand(S.sympify(residue))))
-    r=run(b.order,b.engine,b.only,resume)
+    r=run(b.order,b.engine,b.only,resume,b.leading_g5,b.workers)
     refs=json.loads((H/"out/open-relative-g4-g5-marked-mixed.json").read_text())[str(b.order)]["mixed"]
     for key,row in refs.items():
         a,seq=key.split("/",1)
