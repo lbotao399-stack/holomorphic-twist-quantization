@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """All primitive marked cycles in the physical one-gluino g^4 projection."""
 import argparse
-from collections import Counter,defaultdict
+from collections import defaultdict
 from functools import lru_cache
 from importlib.machinery import SourceFileLoader
 from itertools import permutations
@@ -105,7 +105,7 @@ def sequences(verts,n):
         for sub in sequences(verts,n-x.order):
             yield (x,)+sub
 
-def run(order,engine,only=None):
+def run(order,engine,only=None,resume=None):
     mom,pol,colors=(M.MOM,M.POL,M.COLORS) if order==4 else (
         np.vstack((M.MOM,(1,1,-2,1))),M.POL+(np.array((1,1,1,-1)),),(1,2,1,2,3,1,2))
     ext=tuple((x,j,"CDEFG"[j]) for j,x in enumerate(("L",)+("V",)*(order-1)))
@@ -119,12 +119,17 @@ def run(order,engine,only=None):
                 if not seq: continue
                 names="/".join(v.name for v in seq)
                 if only and names not in only:continue
+                key=f"{kind}/{source_order}/{names}"
+                if resume and key in resume:
+                    row=resume[key]
+                    rows[key]=row
+                    print(key,row["assignments"],row["finite"],flush=True)
+                    continue
                 eng=M.Taylor(mom,5-order) if engine=="taylor" else M.R.Numerator(mom)
                 obj=Fast(eng,pol,colors)
                 obj.run(src,seq,ext,order=order)
                 out=obj.integrate()
                 assert out[0]==0
-                key=f"{kind}/{source_order}/{names}"
                 rows[key]={"assignments":obj.counts,"finite":str(out[1])}
                 print(key,obj.counts,out[1],flush=True)
                 obj.color_key.cache_clear()
@@ -136,8 +141,16 @@ def main():
     a.add_argument("engine",choices=("taylor","simplex"))
     a.add_argument("dest",type=Path)
     a.add_argument("--only",action="append")
+    a.add_argument("--resume-log",type=Path,help="Reuse completed rows from a prior run of this same order and method")
     b=a.parse_args()
-    r=run(b.order,b.engine,b.only)
+    resume={}
+    if b.resume_log:
+        for line in b.resume_log.read_text().splitlines():
+            if not line.startswith(("partial/","connection/")):continue
+            key,count,residue=line.split(maxsplit=2)
+            assert key not in resume
+            resume[key]=dict(assignments=int(count),finite=str(S.expand(S.sympify(residue))))
+    r=run(b.order,b.engine,b.only,resume)
     refs=json.loads((H/"out/open-relative-g4-g5-marked-mixed.json").read_text())[str(b.order)]["mixed"]
     for key,row in refs.items():
         a,seq=key.split("/",1)
