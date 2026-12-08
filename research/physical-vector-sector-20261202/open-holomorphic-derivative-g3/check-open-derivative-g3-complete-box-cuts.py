@@ -19,7 +19,7 @@ B,L,M=X.B,X.L,X.M
 OUT,MASTER=G.R,G.M
 ZERO=S.Integer(0)
 
-def census(nonderivative=False):
+def census(nonderivative=False, box_only=True):
     ff=G.P.F.relative_sources(False)
     fa=G.P.F.relative_sources(True)
     if nonderivative:
@@ -51,7 +51,7 @@ def census(nonderivative=False):
             if sum(v.order for v in extra)<=budget:
                 combos.update(permutations(base+tuple(extra)))
         for seq in sorted(combos,key=lambda x:tuple(t.name for t in x)):
-            if len(seq)<3:
+            if box_only and len(seq)<3:
                 continue
             s0=3-sum(t.order for t in seq)
             n=3-sum(len(t.terms[0].slots)-2 for t in seq)
@@ -68,9 +68,10 @@ def weight(ck,c):
     return int(OUT.O.contract(ck,dict(zip("ABCDE",c))))
 
 class CutRing(X.CutRing):
-    def __init__(self,ext,mom,pol,sgn,colors):
+    def __init__(self,ext,mom,pol,sgn,colors,box_only=True):
         super().__init__(ext,mom,pol,sgn)
         self.colors=colors
+        self.box_only=box_only
 
     def evaluate(self,terms,legs,lines,assign,exts,results):
         route=np.zeros((len(terms),3),dtype=int)
@@ -79,7 +80,7 @@ class CutRing(X.CutRing):
                 route[v:,j]+=1
         route=tuple(tuple(map(int,r)) for r in route)
         self.count[len(set(route))]+=1
-        if len(set(route))!=4:
+        if len(set(route))<2 or self.box_only and len(set(route))!=4:
             return
         item=self.colour(terms,lines,assign,exts)
         if item is None:
