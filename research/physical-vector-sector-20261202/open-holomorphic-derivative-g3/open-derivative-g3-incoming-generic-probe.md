@@ -48,12 +48,16 @@ one-loop amplitude sewn to a tree Euler vertex. It can have no
 four-distinct-route box: after the sewing the two loop-side labels
 are the Euler momentum and the spectator momentum, so the
 largest number of occupied momentum-injection vertices is three
-including the source. A one-loop bulk integral sewn to the tree
-source can have four distinct routes. Its exact finite computation
-is still needed; the table fixes a direct target for testing its
-two box coefficients, not a derivation of the bulk amplitude or
-of the local Ward sum. The absorptive-looking imaginary entries
-here are from the chosen Euclidean spinor conventions.
+including the source. A single BV sewing of a quadratic or higher tree source
+into a one-loop bulk vertex also leaves at least one spectator
+outside the loop, so it has at most three distinct routes in
+this exterior channel. The two box coefficients are therefore
+a diagnostic of an incomplete ordinary Ward assembly, not a
+bulk target that can be supplied by that simple sewing. Audit
+the source-dependent graph census and the relation between
+the ordinary and marked Ward representations before claiming
+cancellation. The imaginary entries here are from the chosen
+Euclidean spinor conventions.
 
 ## Replay
 
