@@ -49,7 +49,7 @@ def sparse_transverse(routes,terms,linear,dot):
     pol=[R.from_expr(x) for x in linear]
     radial=R.from_expr(norm)
     terms=tuple(terms)
-    power=[tuple(v**j for j in range(1+max(k[i] for k,c in terms)))
+    power=[tuple(R.one if not j else v**j for j in range(1+max(k[i] for k,c in terms)))
            for i,v in enumerate(pol)]
     @lru_cache(None)
     def wick(indices):
@@ -71,7 +71,7 @@ def sparse_transverse(routes,terms,linear,dot):
             levels[m]=levels.get(m,R.zero)+p.mul_ground(gauss)
     res=[]
     for g in (lambda m:S.S.One,lambda m:2*sum(S.Rational(1,j) for j in range(dim,dim+m,2))):
-        p=sum(((radial**(m//2)*c).mul_ground(G.from_sympy(S.sympify(g(m)))) for m,c in levels.items()),R.zero)
+        p=sum((((R.one if not m else radial**(m//2))*c).mul_ground(G.from_sympy(S.sympify(g(m)))) for m,c in levels.items()),R.zero)
         res.append(S.Poly.from_dict(p,d,domain=G))
     return res
 
