@@ -10,6 +10,9 @@ folder was unchanged on 2026-12-05 00:46). Never edit `article_rewrite/` or `art
 its own folder and copies what it needs.
 
 ## Page rule
+**Revised 2026-12-08 (author):** "no need to impose it so strongly ... set the limit to about 60, not 50"; diagram
+computations are being recast in a 4-step presentation, which saves space. The limit below now reads about 60 pages.
+
 Main text ≤ 50 pages (target 40–48) in the article's class/geometry (11pt, a4, same preamble), references included,
 appendices included. Everything that is complete but too long (per-graph tables, full atlases, long proofs of
 lemmas, engine dictionaries) goes to a Supplementary Material PDF per paper (`supplement.tex`), cited as

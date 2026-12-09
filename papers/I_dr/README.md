@@ -11,8 +11,8 @@ counterterms of the action, the operator and the lower corrections. Section 8 gi
 (Prop. 8.2), cores and collision values (Def. 8.3, Fig. 8.1), and Theorem 8.4 (collision locality; the sum rule
 $s_n\mathcal O = C_n - \sum_{m<n}(s_m\mathcal O)^{\rm CT}_{n-m}$ with locked poles; bulk cores fix $\delta S_n$;
 finite counterterm changes = working-action ambiguity), with Zimmermann 1973 and Bonneau 1980 cited last so that
-earlier citation numbers are unchanged. The conclusion is now Section 9. **main.pdf is 55 pages (cap 50)**: a trim is
-pending. Score 975/1000 PASS (same B3 deduction as below), strict audit 100/100.
+earlier citation numbers are unchanged. The conclusion is now Section 9. main.pdf is 55 pages, within the
+limit of about 60 pages set by the author on 2026-12-08 (no trim). Score 975/1000 PASS (same B3 deduction as below), strict audit 100/100.
 
 ## Build
 
