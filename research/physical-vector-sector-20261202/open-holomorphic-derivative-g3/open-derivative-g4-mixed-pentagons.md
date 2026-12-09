@@ -28,4 +28,12 @@ python replay-open-derivative-g4-ordinary-mixed-pentagons.py 4 out/mixed-g4.json
 python check-open-derivative-g4-ordinary-mixed-pentagons.py out/mixed-g4.json out/mixed-g4-local.json --local-only
 ```
 
-The `g^4` per-word numerator archive has SHA-256 `b6c4c9acce284981ebd7a706279c9a154c66220616311416263bbbc447170a91`. The full barred finite reduction is not part of this receipt.
+The `g^4` per-word numerator archive has SHA-256 `b6c4c9acce284981ebd7a706279c9a154c66220616311416263bbbc447170a91`. The full barred finite reduction has SHA-256 `c7b6a7f4eb5aea9093fb336c8446bbdcb68762ac6f38e0675c352a5ca1555bdd`. The [finite sums](out/open-relative-g4-mixed-pentagons-finite-sums.json) include all 90 verified doubled routes. Each of the five nonzero placements has 21 box and 24 triangle master geometries. The differentiated cut independently agrees with the five-denominator part of the reduction on each route.
+
+Adding these amplitudes to the ordinary linear-source vector, rigid gaugino-antifield, and two-gluino channels still leaves 21 nonzero box and 24 nonzero triangle master coefficients. The [combined incoming sum](open-derivative-g4-ordinary-upper-pentagons-sum.json) has pole `-47/12+13i/4` and explicit evanescent finite term `11/80-23i/240` in the signed curvature units. This is not the full Ward sum. The next calculation must include lower-valence source and nonlinear sewing terms before those nonlocal coefficients can test closure.
+
+After replaying the numerators, use the same checker without `--local-only` to reconstruct the complete finite routing receipt. To assemble the published family sums, run:
+
+```sh
+python combine-open-derivative-g4-ordinary-upper-pentagons.py out open-derivative-g4-ordinary-upper-pentagons-sum.json
+```
