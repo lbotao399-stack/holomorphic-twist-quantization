@@ -4,6 +4,24 @@ Split of `article_rewrite/` (commit 3dbdd6e) following `papers/SPLIT_PLAN.md` an
 (three core worked examples in full; every other diagram as figure + value + repository link; supplement optional;
 N=4 section). `main.pdf`: **50 pages including references** (follow-up of 2026-12-05: real N=4 section, cut from 52 pp).
 
+## 2026-12-09: sign corrections in Section 3
+
+The checks of the axiomatic edition (`../I_dr_axiomatic/checks/README.md`) found wrong signs that this paper copied
+from `article_rewrite/ch03_dr.tex`. Since `article_rewrite/` is read only, `src/assemble.py` corrects them in
+`SIGN_FIXES` (16 pairs; the build stops unless each matches exactly once):
+- restoring counterterm $a-b=-g^2C_2/24\pi^2$ (3.9), with $a=-g^2C_2/24\pi^2$, $b=0$; the counterterm insertion is
+  $\hbar^2(b-a)/p^2$; $\delta S^{\rm part}\ni-\hbar\,g^2C_2/24\pi^2\,S_V$; the $\xi^1$ subgraphs give
+  $+\hbar\,g^2C_2/24\pi^2\{S,S_V\}$ and the local defect $+\hbar\,g^2C_2/24\pi^2\int(\nabla F)(\ii\bar\xi\bar\gamma\lambda)$;
+  (3.14) $a=-2z_V-g^2C_2/24\pi^2$, $a+b=-4z_g-g^2C_2/24\pi^2$;
+- $T$, $G$ pole residues in $(K_1,K_2)$: $(\frac32,\frac12)$ and $(-\frac32,-\frac12)$ (text and Figure 3.2 caption);
+- $\lambda\lambda D^\ddagger$ term of $\Delta_0$ (3.3): bilinears in the order $(\bar\xi\gamma_M\lambda^B)(\bar\xi\gamma_5\gamma^M\lambda^C)$;
+- $\xi^2$ antifield defect (3.10): $+(\bar\xi\bar\gamma^\mu\xi)\nabla_\mu D^\ddagger$;
+- $\hbar$ counting: (3.6) carries $\hbar^2$; $K_i=\hbar K_i^{(1)}+\mathcal O(\hbar^2)$ after (3.7).
+
+`fig_sym_susy_ward_12.pdf` (Figure 3.2, from the author's article with the $\xi$ legs): the (R2) label now reads
+$a-b=-g^2C_2/(24\pi^2)$; one minus glyph was inserted into the label's text block, at the position that
+`article_rewrite/feynarts/generate_sec2_figs.wl` gives once its label is corrected. The script itself is unchanged.
+
 ## 2026-12-08: ordinary cuts (Section 8, `ch08_cutforest.tex`)
 
 The author's request (reader block 810): every $s_n$ as the sum of ordinary-cut graphs whose subdivergences are the

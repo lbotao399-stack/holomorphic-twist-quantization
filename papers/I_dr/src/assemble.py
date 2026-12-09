@@ -91,6 +91,54 @@ GLOBAL_SUBS = [
 ]
 
 
+# Sign and hbar corrections of Section 3 (2026-12-09). Evidence: papers/I_dr_axiomatic/checks/README.md
+# (DRED minus DREG gives a - b = -g^2 C_2/24pi^2; bulk_defect_ddagger.py; antifield_defect.py; the
+# T/G residues cancel at d = 4). article_rewrite/ is read only, so the corrections are applied here.
+# Each pair must match exactly once in the assembled paper; main() stops otherwise.
+SIGN_FIXES = [
+    # lambda lambda D^ddagger term of Delta_0: the reader's order of the two odd bilinears
+    (r"- \ii g C^A{}_{BC}\big(\bar{\xi}\gamma_5\gamma^M\lambda^C\big)\big(\bar{\xi}\gamma_M\lambda^B\big)\,D^\ddagger_A",
+     r"- \ii g C^A{}_{BC}\big(\bar{\xi}\gamma_M\lambda^B\big)\big(\bar{\xi}\gamma_5\gamma^M\lambda^C\big)\,D^\ddagger_A"),
+    # one-loop BRST Ward identity: a one-loop correction to an hbar propagator carries hbar^2
+    (r"\delta\big\langle V_\mu{}^A(p)\,\ghc'_B(-p)\big\rangle_{\mathrm{1\text{-}loop}} &= \hbar\delta^A{}_B p_\mu",
+     r"\delta\big\langle V_\mu{}^A(p)\,\ghc'_B(-p)\big\rangle_{\mathrm{1\text{-}loop}} &= \hbar^2\delta^A{}_B p_\mu"),
+    (r"The trees~\eqref{eq:tree-feynman-failure}--\eqref{eq:tree-brst-rescue} cancel.",
+     r"The trees~\eqref{eq:tree-feynman-failure}--\eqref{eq:tree-brst-rescue} cancel, so $K_i = \hbar K_i^{(1)} + \mathcal{O}(\hbar^2)$."),
+    # T and G pole residues in (K_1, K_2): T = (3/2, 1/2) = -G
+    (r"pole residues $+\frac{3}{2}, +\frac{3}{2}$ in $K_1, K_2$",
+     r"pole residues $+\frac{3}{2}, +\frac{1}{2}$ in $K_1, K_2$"),
+    (r"opposite residues $-\frac{3}{2}, -\frac{3}{2}$",
+     r"opposite residues $-\frac{3}{2}, -\frac{1}{2}$"),
+    (r"The pure-$Q_\xi$ classes (pole $+\frac{3}{2}$); (G1a)--(G3b) the BRST--$S_{\lambda\ghc'}$ ghost-mixing classes (pole $-\frac{3}{2}$);",
+     r"The pure-$Q_\xi$ classes (poles $+\frac{3}{2}, +\frac{1}{2}$ in $K_1, K_2$); (G1a)--(G3b) the BRST--$S_{\lambda\ghc'}$ ghost-mixing classes (poles $-\frac{3}{2}, -\frac{1}{2}$);"),
+    # restoring counterterm: a - b = -g^2 C_2/24pi^2; the counterterm insertion is hbar^2 (b - a)/p^2
+    (r"($a - b = \frac{g^2 C_2(\fg)}{24\pi^2}$).}",
+     r"($a - b = -\frac{g^2 C_2(\fg)}{24\pi^2}$).}"),
+    (r"leaves the finite local QME defect $-\frac{g^2 C_2(\fg)}{24\pi^2}\int",
+     r"leaves the finite local QME defect $+\hbar\frac{g^2 C_2(\fg)}{24\pi^2}\int"),
+    (r"a - b = \frac{g^2 C_2(\fg)}{24\pi^2},",
+     r"a - b = -\frac{g^2 C_2(\fg)}{24\pi^2},"),
+    (r"for instance $a = +\frac{g^2C_2(\fg)}{24\pi^2}$, $b = 0$,",
+     r"for instance $a = -\frac{g^2C_2(\fg)}{24\pi^2}$, $b = 0$,"),
+    (r"contributes $+\hbar\delta^{AB}\frac{a-b}{p^2}",
+     r"contributes $+\hbar^2\delta^{AB}\frac{b-a}{p^2}"),
+    # xi^1 subgraphs of the master equation, cancelled by hbar{S, delta S^part}
+    (r"sum to $-\hbar\frac{g^2C_2(\fg)}{24\pi^2}\{S, S_V\}$",
+     r"sum to $+\hbar\frac{g^2C_2(\fg)}{24\pi^2}\{S, S_V\}$"),
+    # xi^2 antifield defect: relative sign +1
+    (r"\Big(\bar{\xi}\gamma_5\slashed{\nabla}\lambda^A - (\bar{\xi}\bar{\gamma}^\mu\xi)\nabla_\mu D^\ddagger_A\Big)",
+     r"\Big(\bar{\xi}\gamma_5\slashed{\nabla}\lambda^A + (\bar{\xi}\bar{\gamma}^\mu\xi)\nabla_\mu D^\ddagger_A\Big)"),
+    # particular restoring counterterm and the general (a, b)
+    (r"\delta S_{\mathrm{recover\ susy}}^{\mathrm{part}} = \hbar\frac{g^2 C_2(\fg)}{24\pi^2}S_V",
+     r"\delta S_{\mathrm{recover\ susy}}^{\mathrm{part}} = -\hbar\frac{g^2 C_2(\fg)}{24\pi^2}S_V"),
+    (r"a = -2z_V + \frac{g^2 C_2(\fg)}{24\pi^2},",
+     r"a = -2z_V - \frac{g^2 C_2(\fg)}{24\pi^2},"),
+    (r"a + b = -4z_g + \frac{g^2 C_2(\fg)}{24\pi^2}",
+     r"a + b = -4z_g - \frac{g^2 C_2(\fg)}{24\pi^2}"),
+]
+FIX_HITS = [0] * len(SIGN_FIXES)
+
+
 # Tall aligned displays that may break across pages: rewritten as one align environment whose
 # last row carries the equation number and the label (rows and values unchanged).
 BREAKABLE = ["eq:bmhv-mixed-matter-diag"]
@@ -122,14 +170,22 @@ def expand(text: str) -> str:
         s = s.replace(old, new)
     for label in BREAKABLE:
         s = make_breakable(s, label)
+    for i, (old, new) in enumerate(SIGN_FIXES):
+        FIX_HITS[i] += s.count(old)
+        s = s.replace(old, new)
     return s
 
 
 def main() -> None:
-    for tpl in sorted(HERE.glob("*.tpl")):
-        dst = PAPER / (tpl.stem + ".tex")
-        dst.write_text(expand(tpl.read_text(encoding="utf-8")), encoding="utf-8")
+    out = {PAPER / (tpl.stem + ".tex"): expand(tpl.read_text(encoding="utf-8"))
+           for tpl in sorted(HERE.glob("*.tpl"))}
+    bad = [(n, old[:70]) for n, (old, _) in zip(FIX_HITS, SIGN_FIXES) if n != 1]
+    if bad:
+        raise SystemExit("sign fixes not matched exactly once: " + repr(bad))
+    for dst, text in out.items():
+        dst.write_text(text, encoding="utf-8")
         print(f"wrote {dst.name}")
+    print(f"sign fixes applied: {len(SIGN_FIXES)}")
 
 
 if __name__ == "__main__":
