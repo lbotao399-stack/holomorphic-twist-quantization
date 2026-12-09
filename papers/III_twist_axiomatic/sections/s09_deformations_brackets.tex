@@ -1,0 +1,299 @@
+% Section 9 (writer E): deformations (source section 7) and higher brackets (source section 8).
+% Sources: source/reader_export/07_*.md, 08_*.md (wording); ../III_twist/ch07c_deformations.tex, ch08a_brackets.tex
+% (equations); proofs in ../III_twist/supp_deformations.tex, supp_brackets.tex.
+% Notation changes against the source (one meaning per symbol): sources \mathsf t_i (source t_i; t, t' are gauge-path
+% parameters, nu_r is a fan coordinate of s08: sources are sans-serif t_i), source sets \mathcal I (I is a matter index),
+% cores Gamma (gamma_I is a field), potential polynomial
+% \mathcal P, free-factor brackets varpi (lambda is the gaugino, vartheta is used in s04), flow parameter upsilon, hat s -> \shb,
+% Q_n -> s^hol_n.
+\providecommand{\sOnineT}{\mathcal T_{\mathrm{twist},\hbar}}
+\providecommand{\sOnineS}{S_{\mathrm{int}}}
+\providecommand{\sOnineL}{\operatorname{Loc}}% leak-ok (macro)
+\providecommand{\sOninet}{{\mathsf t}}% leak-ok (macro)
+\providecommand{\sOnineSupp}[1]{\ghlink{papers/III_twist/supp_#1.tex}}
+
+\section{Deformations and higher brackets}\label{sec:deformations-brackets}\label{sec:deformations_brackets}
+
+\storyline{Which deformations survive quantization and the twist, and which algebra do the $s_n$ form?}{\eqref{s09:eq:obstruction}, \eqref{s09:eq:def-iso}, \eqref{s09:eq:bracket-formula}, \eqref{s09:eq:quadratic}}
+
+\subsection{Deformations: obstructions are page differentials}\label{sec:deformations}
+
+\begin{definition}[Deformations of a quantization]\label{def:deformations}
+$\sOnineS$ a quantization, $\shb=s+\hbar s_1+\cdots$ (Definition~\ref{def:shbar}); $J$ even, $J^2=0$; equivalence: homotopy over $\C[J]/(J^2)$:
+\begin{equation}\label{s09:eq:deformation}
+\begin{gathered}
+\BPS^{\rm loc}_r:=\text{the pages of Definition~\ref{def:pages} with }\Oloc(\sE)\text{ for }\mathcal F,\qquad \BPS^{{\rm loc},1}_r:=\text{their degree }1,\\
+\delta S=\textstyle\sum_{k\ge0}\hbar^k\delta S_k\in\Oloc^0(\sE)[[\hbar]]\ \text{a deformation}\ :\Longleftrightarrow\ \sOnineS[L]+J\,(\delta S)_R[L]\ \text{solves the QME}\ \ \forall L>0,\\
+\delta S_0\ \text{an }r\text{-cycle}\ :\Longleftrightarrow\ \shb\Big(\textstyle\sum_{k<r}\hbar^k\delta S_k\Big)\in\hbar^r\Oloc(\sE)[[\hbar]],\qquad \mathcal D_N:=\big(\Oloc(\sE)[[\hbar]]/\hbar^{N+1},\,\shb\big),\\
+d_r[\delta S_0]:=\big[s_r\,\delta S_0+s_{r-1}\,\delta S_1+\cdots+s_1\,\delta S_{r-1}\big]\in\BPS^{{\rm loc},1}_r .
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Obstructions to deformations are page differentials]\label{thm:obstructions}
+$\delta S_0\in\Oloc^0(\sE)$, $s\,\delta S_0=0$. (0) Deformation classes are $H^0(\Oloc(\sE)[[\hbar]],\shb)$, order by order~\cite[eq.~(222)]{Froeb}
+\begin{equation}\label{s09:eq:hierarchy}
+s\,\delta S_k=-\textstyle\sum_{m=1}^{k}s_m\,\delta S_{k-m}\qquad(k\ge1).
+\end{equation}
+(1) \eqref{s09:eq:hierarchy} is solvable through $\hbar^N$ exactly for $(N+1)$-cycles, re-choosing lower coefficients:
+\begin{equation}\label{s09:eq:obstruction}
+\rbox{\text{obstruction to }\delta S_0:\ r\text{-cycle}\to(r+1)\text{-cycle}\ =\ d_r[\delta S_0]\in\BPS^{{\rm loc},1}_r}
+\end{equation}
+(2) Solutions first differing at order $k$ by $s\Psi_k$ agree after subtracting $\shb(\hbar^k\Psi_k)$. (3) The Milnor sequence $0\to\varprojlim^1_NH^{-1}(\mathcal D_N)\to H^0(\Oloc(\sE)[[\hbar]],\shb)\to\varprojlim_NH^0(\mathcal D_N)\to0$ is exact.
+\origin{page differentials $d_r$; through the twist, the holomorphic fan graphs $s^{\rm hol}_n$ (Theorem~\ref{thm:def-complexes}).}
+\end{theorem}
+\begin{proof}
+(0) Proposition~\ref{prop:ward} at order $J$; $X\mapsto X_R[L]$ is injective. (1) Modulo $r$-boundaries~\cite[\S5.4]{Weibel},
+\[
+s\,\delta S_r=-\big(s_r\,\delta S_0+\cdots+s_1\,\delta S_{r-1}\big)\ \text{solvable}\iff d_r[\delta S_0]=0;\qquad \shb(\hbar^k\Psi_k)=\hbar^ks\Psi_k+\mathrm O(\hbar^{k+1}).
+\]
+(3) $\mathcal D_{N+1}\to\mathcal D_N$ is onto~\cite[\S3.5]{Weibel}. \sOnineSupp{deformations}{Supplement, \S\S S.6.1--S.6.2}.
+\end{proof}
+
+\begin{theorem}[Classical deformations and $Q_-$-exactness]\label{thm:classical-def}
+$\fg$ compact, matter linear; $\xi$ formal ($\xi=1$: Proposition~\ref{prop:restriction}); \eqref{eq:S0}, \eqref{s02:eq:split}, \cite[\S9(a)]{Brandt}, \cite{BBH,MPW}:
+\[\xi^a=\xi\,\delta^a{}_-,\qquad s_\xi=s_{\rm BRST}+\xi Q_-,\qquad \text{$\xi$-torsion: }\ \xi^k[X]=0,\ k\ge1 .\]
+\par\noindent(1) $K$ gauge invariant in $\Phi$, $\bar\Phi\ee^{+2gV}$, $\mathcal W_a$, $\bar{\mathcal W}_{\dot a}$, $D_a$, $\bar D_{\dot a}$; $\mathcal Z$ gauge-invariant chiral:
+\[\delta S=\int\dd^4x\Big(\int\dd^4\theta\,K+\int\dd^2\theta\,\mathcal Z\Big):\]
+\begin{equation}\label{s09:eq:torsion}
+\xi\,\delta S=s_\xi\big(-\Psi_{K,\mathcal Z}\big),\qquad \Psi_{K,\mathcal Z}:=\int_{\RR^4}\dd^4x\Big[\int\dd\theta^+\dd^2\bar\theta\,K+\int\dd\theta^+\mathcal Z\Big]_{\theta^-=0,\,\mathrm{WZ}} .
+\end{equation}
+(2) $\mathcal P(\bar\Phi,\bar{\mathcal W}_{\dot a})$ gauge invariant, of undifferentiated antichiral superfields: $\delta S=\int\dd^4x\int\dd^2\bar\theta\,\mathcal P$ is $s_\xi$-closed, and
+\begin{equation}\label{s09:eq:dictionary}
+\rbox{\pi_\infty[\delta S]\big|_{\xi=1}=\Big[-\int_{\C^2}\Omega\wedge\big[\mathcal P\big(\gamma,-\tfrac12\partial_+\ghc\big)\big]_{(0,2)}\Big]}
+\end{equation}
+(3) $\fg$ semisimple: of the super-Poincar\'e deformations $D^2[A_1(\phi,\lambda)+\bar D^2B_1]+\bar D^2[\bar A_2(\bar\phi,\bar\lambda)+D^2\bar B_2]$~\cite[eq.~(7.6), \S7m)]{Brandt}, all are $\xi$-torsion except $\bar D^2\bar A_2$, mapped by~\eqref{s09:eq:dictionary} at $\mathcal P=\bar A_2$.
+\origin{Gaussian pushforward $\pi$: $\bar\phi_I\mapsto\gamma_I$, $\bar\lambda_{\dot a}{}^A\mapsto-\frac12\partial_{+\dot a}\ghc^A$ (Proposition~\ref{prop:letters}); torsion classes are $Q_-$-exact.}
+\end{theorem}
+\begin{proof}
+(1) $\Psi_{K,\mathcal Z}$ is gauge invariant and antifield free: $s_\xi\Psi_{K,\mathcal Z}=\xi Q_-\Psi_{K,\mathcal Z}=-\xi\,\delta S$.
+(2) $D_-\mathcal P=0$; Proposition~\ref{prop:letters}, \cite[\S3]{LLC}, sign of $\Ihol$ (Axiom~\ref{ax:hol}).
+
+\noindent(3) (1), (2) on~\cite[\S\S7, 10]{Brandt}. \sOnineSupp{deformations}{Supplement, \S S.6.3}.
+\end{proof}
+
+\begin{theorem}[Deformation complexes of the physical and holomorphic theories]\label{thm:def-complexes}
+$\sOnineS$ matched at $\Wb(\hbar)$ (Theorem~\ref{thm:coupling}); $\mathcal P$, $\mathcal P_1$ potentials. (0) Potential vertices sit on trees:
+\begin{equation}\label{s09:eq:nonren}
+\begin{gathered}
+S_{\rm hol}[\mathcal P],\ \shb^{\rm hol}[\mathcal P]:\ \eqref{eq:Shol}\text{ and its }\shb\text{ with }\mathcal P\big(\gamma,-\tfrac12\partial_+\ghc\big)\text{ for }\Wb(\gamma),\\
+\shb^{\rm hol}[\mathcal P]\int_{\C^2}\Omega\wedge\big[\mathcal P_1(\gamma)\big]_{(0,2)}=0,\qquad \shb^{\rm hol}[\mathcal P]\,M=\shol M+\hbar\,s^{\rm hol}_1M\quad(M\ \text{of out-degree one}).
+\end{gathered}
+\end{equation}
+(1) $\sOnineT=\pi_\infty+\mathrm O(\hbar)$ intertwines $\shb^{\rm phys}$, $\shb^{\rm hol}[\Wb(\hbar)]$; in degrees $0$, $-1$, $1$ (deformations, symmetries, obstructions):
+\begin{equation}\label{s09:eq:def-iso}
+\rbox{\begin{gathered}H^\bullet\big(\Oloc(\sE)[[\hbar]],\shb^{\rm phys}\big)\xrightarrow[\ \sOnineT\ ]{\cong}H^\bullet\big(\Oloc(\Ehol)[[\hbar]],\shb^{\rm hol}[\Wb(\hbar)]\big),\\ (\BPS^{\rm loc}_r,d_r)\cong(\BPS^{\rm loc,hol}_r,d^{\rm hol}_r),\ r\ge1\end{gathered}}
+\end{equation}
+(2) $\sOnineT$, then $\xi=1$, has kernel the $\xi$-torsion mod every $\hbar^{N+1}$. (3) $\xi$-torsion and antichiral $\delta S_0$ extend at $\xi=1$: $d_r[\delta S_0]=0$ $\forall r$.
+\origin{twist-map factors (dressing $\Xi_L$, gauge transport $(t,t')$, Gaussian pushforward $\pi$) at the matched coupling $\Wb(\hbar)$; holomorphic fan graphs $s^{\rm hol}_n$ vanish on potentials.}
+\end{theorem}
+\begin{proof}
+(0) Lines run from $(\ghb,\beta)$ to $(\ghc,\gamma)$; in a graph $\Gamma$, out-degree $0$ on the $\#V_{\mathcal P}(\Gamma)$ potential vertices, $1$ elsewhere:
+\[
+\#E(\Gamma)\le\#V(\Gamma)-\#V_{\mathcal P}(\Gamma),\qquad b_1(\Gamma)=\#E(\Gamma)-\#V(\Gamma)+1\le1-\#V_{\mathcal P}(\Gamma).
+\]
+(1) Lemma~\ref{thm:observables}(1), constant source, Theorem~\ref{thm:anomaly}. (2) $\xi=1$ kills torsion on each $\mathcal D_N$. (3) $\delta S_0=s\Psi_0$ extends by $\shb\Psi_0$; antichiral: (1) lifts $\pi_\infty\delta S_0$ to $X$:
+\[
+X_0-\delta S_0=s\Psi_0,\qquad \shb^{\rm phys}\big(X-\shb^{\rm phys}\Psi_0\big)=0,\qquad X-\shb^{\rm phys}\Psi_0=\delta S_0+\mathrm O(\hbar).
+\]
+\sOnineSupp{deformations}{Supplement, \S\S S.6.3--S.6.6}.
+\end{proof}
+
+\begin{proposition}[Field redefinitions, Fayet--Iliopoulos terms, kinetic mixing]\label{prop:fi}
+(1) $\mathcal M(u):=-\int_{\C^2}\Omega\wedge[u_I(\gamma)\beta^I]_{(0,2)}$ generates $\gamma_I\mapsto\gamma_I+u_I(\gamma)$; $m\in\ff$, $\Wb(\hbar)\in\Wb+\hbar\mathrm{Marg}[[\hbar]]$ (Definition~\ref{s05:def:flavour}):
+\begin{equation}\label{s09:eq:flavour-exact}
+\rbox{\shb^{\rm hol}[\Wb(\hbar)]\,\mathcal M(m)=-\int_{\C^2}\Omega\wedge\big[\big(m\cdot\Wb(\hbar)\big)(\gamma)\big]_{(0,2)}}
+\end{equation}
+(2) $\mathfrak a$, $t_{\mathsf a}$, $\mathfrak a_0$ of Definition~\ref{s05:def:cubic}; FI parameter $\zeta\in\mathfrak a^*$; kinetic mixing: a constant symmetric $\chi_{\mathsf a\mathsf b}$ for $\kappa_{AB}$ on the Abelian block:
+\begin{equation}\label{s09:eq:fi}
+\xi\,\zeta_{\mathsf a}\int\dd^4x\,D^{\mathsf a}=s_\xi\Big(-\zeta_{\mathsf a}\int\dd^4x\,\lambda_+{}^{\mathsf a}\Big)\ \ \text{mod total derivatives},\qquad \xi=1:\ \ \lambda^{\ddagger+}{}_{\mathsf a}\mapsto\lambda^{\ddagger+}{}_{\mathsf a}-\zeta_{\mathsf a} ;
+\end{equation}
+FI terms and $\chi_{\mathsf a\mathsf b}$ are $\xi$-torsion, with twisted image $0$; the twist keeps $t_{\mathsf a}$.
+\origin{matched coupling $\Wb(\hbar)$, defined modulo $\exp(\hbar\ff[[\hbar]])$ (Theorem~\ref{thm:ct-independence}); Gaussian pushforward $\pi$: $(\lambda_+{}^{\mathsf a},D^{\mathsf a})$ is contractible.}
+\end{proposition}
+\begin{proof}
+(1) By~\eqref{s09:eq:nonren}, with the matter loop for linear $u$ a total derivative ($k_{AB}$ constant):
+\[
+\shb^{\rm hol}[\mathcal P]\mathcal M(u)=-\int_{\C^2}\Omega\wedge\big[u_I\,\partial^I\mathcal P\big]_{(0,2)}+\hbar\,s^{\rm hol}_1\mathcal M(u),\qquad k_{AB}\varepsilon^{\dot a\dot b}\partial_{+\dot a}\ghc^A\partial_{+\dot b}\ghc^B=\partial_{+\dot a}\big(k_{AB}\varepsilon^{\dot a\dot b}\ghc^A\partial_{+\dot b}\ghc^B\big).
+\]
+(2) On the Abelian block, with a total derivative $f_{+-}{}^{\mathsf a}$:
+\[
+s_\xi\lambda_+{}^{\mathsf a}=\xi\big(-D^{\mathsf a}+\ii f_{+-}{}^{\mathsf a}\big),\qquad s_\xi\ghc^{\mathsf a}=0,\qquad f_{+-}{}^{\mathsf a}=\tfrac12\big(\partial_{+\dot a}V_-{}^{\dot a\mathsf a}+\partial_{-\dot a}V_+{}^{\dot a\mathsf a}\big).
+\]
+$\chi_{\mathsf a\mathsf b}$: antichiral and chiral $F$-terms differ by the topological density. \sOnineSupp{deformations}{Supplement, \S S.6.7}, \ghkey{fi-check}{check}.
+\end{proof}
+
+\begin{theorem}[Admissible deformation cohomology for reductive $\fg$]\label{thm:admissible}
+$\fg=\fg_{\rm ss}\oplus\mathfrak a$ compact, $r_I\in(0,2)$, $\Hom(\mathfrak a,\ff)^{\Wb}:=\{\tau:\tau(e_{\mathsf a})\cdot\Wb=0\ \forall\mathsf a\}$, $H^k:=H^k(\Oloc^{\rm adm}(\Ehol),\shol)$, $k\le0$:
+\begin{equation}\label{s09:eq:admissible}
+\rbox{H^{-2}\cong\mathfrak a_0,\ \ H^{-1}\cong\Hom(\mathfrak a,\mathfrak a_0)\oplus\frac{\Stab_\ff(\Wb)}{t(\mathfrak a)},\ \ H^0\cong\frac{\mathrm{Marg}}{\ff\cdot\Wb}\oplus\frac{\Hom(\mathfrak a,\ff)^{\Wb}}{t\circ\End(\mathfrak a)}\oplus\Hom(\Lambda^2\mathfrak a,\mathfrak a_0)}
+\end{equation}
+represented by $\int\Omega\wedge[v^{\mathsf a}\ghb_{\mathsf a}]_{(0,2)}$; $\mathcal G(\mu)+\mathcal M(m)$; $\int\Omega\wedge[\mathcal P(\gamma)]_{(0,2)}$, $\int\Omega\wedge[\tau_{\mathsf a,I}{}^J\ghc^{\mathsf a}\gamma_J\beta^I]_{(0,2)}$, $\int\Omega\wedge[\varpi^{\mathsf c}{}_{\mathsf a\mathsf b}\ghb_{\mathsf c}\ghc^{\mathsf a}\ghc^{\mathsf b}]_{(0,2)}$.
+\origin{matched coupling $\Wb(\hbar)$: its channel is the summand $\mathrm{Marg}/(\ff\cdot\Wb)$; $\mathfrak a=0$ is Theorem~\ref{thm:coupling}(1).}
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:coupling}(1) with Abelian generators; closedness: $t(v)=0$, $t\circ\mu=0$, $t\circ\varpi=0$, $\tau(e_{\mathsf a})\cdot\Wb=0$. \sOnineSupp{deformations}{Supplement, \S S.6.9}, \ghkey{deformations-reductive}{note}.
+\end{proof}
+
+\subsection{Higher brackets: the loop corrections as one \texorpdfstring{$L_\infty$}{L-infinity} structure}\label{sec:brackets}
+
+\begin{definition}[Several sources]\label{s09:def:sources}
+$\mathcal O_i$ smeared with $f_i\in C^\infty_c(\RR^4)$; sources $\sOninet_i$ of ghost number $-\mathrm{gh}(\mathcal O_i)$, parity $|\mathcal O_i|$; $\mathcal O^B_{\{i\},\varepsilon}$ bare, $\mathcal O^B_{\mathcal I,\varepsilon}$ ($|\mathcal I|\ge2$) the contact counterterm of $\mathcal O_{i\in\mathcal I}$:
+\begin{equation}\label{s09:eq:sources}
+\begin{gathered}
+\mathbb A_k:=\C[\sOninet_1,\dots,\sOninet_k]/(\sOninet_i^2),\qquad \sOninet_{\mathcal I}:=\textstyle\prod_{i\in\mathcal I}\sOninet_i,\qquad
+V_\sOninet:=S^B_{{\rm int},\varepsilon}+\sum_{\mathcal I\neq\emptyset}\sOninet_{\mathcal I}\,\mathcal O^B_{\mathcal I,\varepsilon},\\
+\ee^{-S_\varepsilon[L;\sOninet]/\hbar}:=\ee^{\hbar\partial_{P(\varepsilon,L)}}\ee^{-V_\sOninet/\hbar},\qquad D_L(F):=Q_{\rm BV}F+\tfrac12\{F,F\}_L-\hbar\Delta_LF,\\ X_R[L;\mathcal V]:=\partial_\sOninet\sOnineS[L;\mathcal V+\sOninet X]\big|_{\sOninet=0}\ \ (\sOninet^2=0);
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Local defect with several sources]\label{thm:local-defect}
+$\sOnineS$ solves the QME (over a pro-nilpotent dg base $(\mathbb B,\dd_{\mathbb B})$), $\mathcal V=\sOnineS+\sum_{i}\sOninet_i\mathcal O_i$; a unique odd local $D_{\rm loc}(\mathcal V)=\sum_{\mathcal I\neq\emptyset}\sOninet_{\mathcal I}D_{{\rm loc},\mathcal I}$ obeys
+\begin{equation}\label{s09:eq:local-defect}
+\rbox{\dd_{\mathbb B}\sOnineS[L;\mathcal V]+D_L\big(\sOnineS[L;\mathcal V]\big)=D_{\rm loc}(\mathcal V)_R[L;\mathcal V]\qquad\forall L>0}
+\end{equation}
+(1) $D_{{\rm loc},\mathcal I}$ is $L$-independent, multilinear, zero if $\bigcap_{i\in\mathcal I}\Supp f_i=\emptyset$; (2), (3):
+\[
+\text{(2)}\ \ D_{\rm loc}(\mathcal V)=Q_{\rm BV}\mathcal V+\tfrac12\{\mathcal V,\mathcal V\}+\mathrm O(\hbar),\qquad \text{(3)}\ \ D_{\rm loc}(\sOnineS+\sOninet\mathcal O)=(-1)^{|\mathcal O|}\sOninet\,\shb\mathcal O;
+\]
+(4) the same for $\mathcal V=\sOnineS+\mathcal U$, $\mathcal U$ even in a pro-nilpotent ideal.
+\end{theorem}
+\begin{proof}
+$\mathbb A_k$-linearity of the flow; the cuts between disjoint source sets vanish off the diagonal~\cite[eq.~(3.53)]{LLC}:
+\[
+D_L\big(S_\varepsilon[L;\sOninet]\big)=\ee^{S_\varepsilon[L;\sOninet]/\hbar}\,\ee^{\hbar\partial_{P(\varepsilon,L)}}\big(D_\varepsilon(V_\sOninet)\,\ee^{-V_\sOninet/\hbar}\big).
+\]
+(3): Proposition~\ref{prop:ward} over $\mathbb B$; induction on $k$ with $\sOnineS+\sOninet_k\mathcal O_k+\sOninet_k'\shb\mathcal O_k$, $\dd\sOninet_k'=(-1)^{|\mathcal O_k|+1}\sOninet_k$; $L\to0^+$: uniqueness. \sOnineSupp{brackets}{Supplement, \S\S S.8.1--S.8.2}.
+\end{proof}
+
+\begin{definition}[Higher brackets]\label{def:brackets}
+$\mathcal V$ even local; sources $\sOninet_i$ of parity $|X_i|$; $\{X_1,\dots,X_k\}_{\mathcal V}$ graded symmetric, of parity $1+\sum_i|X_i|$; $\{\ \}^{{\rm hol}(n)}$: the same for $S_{\rm hol}$:
+\begin{equation}\label{s09:eq:brackets}
+\begin{gathered}
+\Big[D_{\rm loc}\Big(\mathcal V+\textstyle\sum_{i=1}^k\sOninet_iX_i\Big)\Big]_{\sOninet_1\cdots\sOninet_k}=(-1)^{\epsilon(X)}\,\sOninet_1\cdots\sOninet_k\,\{X_1,\dots,X_k\}_{\mathcal V},\\
+\epsilon(X):=\sum_{i}|X_i|\Big(1+\sum_{j<i}|X_j|\Big),\qquad \{X_1,\dots,X_k\}_\hbar:=\{X_1,\dots,X_k\}_{0}=\sum_{n\ge0}\hbar^n\{X_1,\dots,X_k\}^{(n)},\\
+\{X_1,\dots,X_k\}_{\sOnineS}:=\sum_{m\ge0}\frac{\{\sOnineS^{\,m},X_1,\dots,X_k\}_\hbar}{m!} .
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Bracket formula for the loop corrections]\label{thm:bracket-formula}
+$\shb\mathcal O=\{\mathcal O\}_{\sOnineS}$; with $\sOnineS=\sum_{j\ge0}\hbar^jS_{{\rm int},j}$, $S_{\rm cl}:=S_{{\rm int},0}$, $\ell$ the loops (singular counterterms of order $\hbar^j$ count $j$), finite sums; twist:~\cite[eq.~(3.61)]{LLC}
+\begin{equation}\label{s09:eq:bracket-formula}
+\rbox{s_n\mathcal O=\sum_{m\ge0}\frac1{m!}\sum_{\ell+j_1+\cdots+j_m=n}\big\{S_{{\rm int},j_1},\dots,S_{{\rm int},j_m},\mathcal O\big\}^{(\ell)}}\qquad s^{\rm hol}_n\mathcal O=\frac{\{\Ihol^{\,n+1},\mathcal O\}^{{\rm hol}(n)}}{(n+1)!}
+\end{equation}
+\origin{finite counterterms enter the entries $S_{{\rm int},j}$, seen through the matched coupling $\Wb(\hbar)$; in the twist: holomorphic fan graphs $s^{\rm hol}_n$ (Proposition~\ref{prop:fan}).}
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:local-defect}(3), \eqref{s09:eq:brackets} at $k=1$, expanded in $\hbar$; $\ell$ loops, $m$ entries $S_{\rm cl}$, valence $v_{\mathcal O}$ leave $\ge m+v_{\mathcal O}-2\ell$ legs.
+\end{proof}
+
+\begin{proposition}[Brackets as collision values]\label{prop:collision}
+\emph{Core} $\Gamma$: connected bridgeless subgraph through the defect (cut $K_\varepsilon$, cut self-loop, $Q_{\rm BV}$); $\bar R$ adds defect-free counterterms; $\Gamma'\to Y$ contracts $\Gamma'$ to a vertex $Y$:
+\begin{equation}\label{s09:eq:loc}
+\sOnineL(\Gamma):=\Big[\bar R(\Gamma)-\sum_{\Gamma'\subsetneq\Gamma\ \text{proper core}}\bar R(\Gamma/\Gamma')\big|_{\Gamma'\to\sOnineL(\Gamma')}\Big]_{\varepsilon^{\le0}},\qquad C_n:=\sum_{\Gamma\ni\mathcal O,\ \text{order }n}\sOnineL(\Gamma).
+\end{equation}
+With minimal singular counterterms, $(s_m\mathcal O)^{\rm CT}_{k}$ the order-$\hbar^k$ counterterm of $s_m\mathcal O$, each entry once (Figure~\ref{s09:fig:cores}):
+\begin{equation}\label{s09:eq:collision}
+\rbox{\{X_1,\dots,X_k\}^{(n)}=\Big[\sum_{\Gamma\ \text{core of order }n}\sOnineL(\Gamma)\Big]_{\varepsilon^0}}\qquad s_n\mathcal O=C_n-\sum_{m<n}(s_m\mathcal O)^{\rm CT}_{n-m};
+\end{equation}
+cores without $\mathcal O$ sum to $D_{\rm loc}(\sOnineS)=0$. In the twist $\sOnineL(\Gamma)=\lim_{\varepsilon\to0^+}\Gamma$, the operatope integral~\cite{BGKWY} of a Laman core.
+\origin{holomorphic fan graphs $s^{\rm hol}_n$ (Laman cores); the physical theory adds counterterm vertices and strata.}
+\end{proposition}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,scale=0.6, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}, ln/.style={line width=0.6pt, black!80},
+  core/.style={fill=BrickRed!9, draw=BrickRed!45, line width=0.4pt, densely dotted},
+  cvtx/.style={rectangle, draw=BrickRed!85!black, fill=BrickRed!12, minimum size=3.0mm, inner sep=0pt, line width=0.65pt}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-1.1,1.45) {(a)};
+    \fill[core] plot[smooth cycle, tension=0.8] coordinates {(-0.75,1.25) (0.9,1.35) (2.35,0.25) (1.9,-0.45) (0.75,-0.4) (-0.65,0.55)};
+    \node[fins] (X1) at (-0.3,0.9) {}; \node[fins] (X2) at (-0.3,-0.95) {}; \node[fins] (X3) at (1.9,0) {};
+    \node[fvtx] (v) at (0.8,0) {}; \fxi{v}{270}{0.36cm}
+    \draw[fcut] (X1) -- (v); \draw[ln] (X2) -- (v); \draw[ln] (v) -- (X3); \draw[ln] (X1) to[bend left=25] (X3);
+    \draw[ln] (X2) -- (-0.9,-1.3); \draw[ln] (X3) -- (2.5,0.35);
+    \node[lbl, left=1pt of X1] {$X_1$}; \node[lbl, left=1pt of X2] {$X_2$}; \node[lbl, below=1pt of X3] {$X_3$};
+    \node[lbl, text=BrickRed!80!black] at (1.45,1.25) {$\Gamma$};
+    \node[lbl] at (0.8,-1.75) {core of $\{S_{\mathrm{cl}},X_1,X_2,X_3\}^{(1)}$};
+  \end{scope}
+  \begin{scope}[shift={(5.6,0)}]
+    \node[tag] at (-1.1,1.45) {(b)};
+    \fill[core] plot[smooth cycle, tension=0.8] coordinates {(-0.85,0.95) (0.55,0.95) (0.75,-0.25) (-0.85,-0.25)};
+    \node[fins] (Y1) at (-0.45,0.55) {}; \node[fvtx] (w) at (0.35,0.15) {};
+    \draw[fcut] (Y1) -- (w); \draw[ln] (Y1) to[bend right=40] (w);
+    \node[lbl, text=BrickRed!80!black] at (-0.15,-0.05) {$\Gamma'$};
+    \fxi{w}{300}{0.30cm}
+    \node[fins] (Z1) at (1.9,0.85) {}; \node[fins] (Z2) at (1.9,-0.85) {};
+    \draw[ln] (w) -- (Z1); \draw[ln] (Y1) to[bend right=50] (Z2); \draw[ln] (Z1) -- (Z2); \draw[ln] (Z1) -- (2.45,1.15);
+    \draw[-{Stealth[length=1.8mm]}, line width=0.6pt] (2.75,0) -- (3.45,0);
+    \node[cvtx] (C) at (4.1,0) {}; \node[fins] (U1) at (5.3,0.85) {}; \node[fins] (U2) at (5.3,-0.85) {};
+    \draw[ln] (C) -- (U1); \draw[ln] (C) -- (U2); \draw[ln] (U1) -- (U2); \draw[ln] (U1) -- (5.85,1.15);
+    \node[lbl, above=2pt of C] {$\sOnineL(\Gamma')$};
+    \node[lbl] at (2.3,-1.75) {stratum $\bar R(\Gamma/\Gamma')\big|_{\Gamma'\to\sOnineL(\Gamma')}$};
+  \end{scope}
+  \begin{scope}[shift={(13.6,0)}]
+    \node[tag] at (-1.1,1.45) {(c)};
+    \node[fins] (O) at (-0.3,0) {}; \node[fvtx] (a) at (1.0,0.8) {}; \node[fvtx] (b) at (1.0,-0.8) {};
+    \fxi{O}{180}{0.36cm}
+    \draw[fcut] (O) -- (a); \draw[ln] (O) -- (b); \draw[ln] (a) -- (b);
+    \draw[ln] (a) -- (1.6,1.1); \draw[ln] (b) -- (1.6,-1.1); \draw[ln] (O) -- (-0.85,0.45);
+    \node[lbl, below=1pt of O] {$\mathcal{O}$};
+    \node[lbl] at (0.6,-1.75) {$\tfrac{1}{2}\{S_{\mathrm{cl}},S_{\mathrm{cl}},\mathcal{O}\}^{(1)}\subset s_1\mathcal O$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Brackets as collision values ($\otimes$ entries, dots vertices, double rail the cut, purple $\xi$, shading a core). (a) A core $\Gamma$. (b) A proper core $\Gamma'$ collapses to $\sOnineL(\Gamma')$. (c) The triangle of $s_1$.}
+\label{s09:fig:cores}
+\end{figure}
+
+\begin{proof}[Proof of Proposition~\ref{prop:collision}]
+Cut-forest theorems (Paper~I, Theorem~\Iref{thm:cutforest}; \cite{PaperII}), every vertex a source. Twist~\cite[Thm.~7, Prop.~5]{Wang}, \cite[eq.~(2.15)]{BGKWY}; $|I_S|\le2|V_S|-3$, $|I|=2|V|-3$~\cite[Thm.~6]{Wang}: no bridges.
+\end{proof}
+
+\begin{theorem}[Quadratic identities]\label{thm:quadratic}
+$\mathcal V$ even local, $D'_{\rm loc}(\mathcal V)[Y]=\{Y\}_{\mathcal V}$, $\epsilon(\sigma;X)$ the Koszul sign of the unshuffle $\sigma$; \eqref{s09:eq:linf} holds order by order in $\hbar$:
+\begin{resultbox}
+\begin{align}
+&D'_{\rm loc}(\mathcal V)\big[D_{\rm loc}(\mathcal V)\big]=0,\qquad \shb\{X,Y\}_{\sOnineS}+\{\shb X,Y\}_{\sOnineS}+(-1)^{|X|}\{X,\shb Y\}_{\sOnineS}=0,\label{s09:eq:quadratic}\\
+&\textstyle\sum_{i=1}^N\sum_{\sigma\in{\rm Sh}(i,N-i)}\epsilon(\sigma;X)\big\{\{X_{\sigma(1)},\dots,X_{\sigma(i)}\}_\hbar,X_{\sigma(i+1)},\dots,X_{\sigma(N)}\big\}_\hbar=0 .\label{s09:eq:linf}
+\end{align}
+\end{resultbox}
+\noindent Consequences, with $s_{\hbar,L}$ of~\eqref{s03:eq:insertion}, disjoint supports, $\mathcal J$ integrated, $\delta_{\mathcal J}\shb:=(-1)^{|\mathcal J|}\{\mathcal J,-\}_{\sOnineS}$:
+\begin{equation}\label{s09:eq:separated}
+\begin{gathered}
+s_{\hbar,L}\big(\mathcal O_1\cdots\mathcal O_k\big)_R[L]=\textstyle\sum_{j=1}^k(-1)^{|\mathcal O_1|+\cdots+|\mathcal O_{j-1}|}\big(\mathcal O_1\cdots(\shb\mathcal O_j)\cdots\mathcal O_k\big)_R[L],\\
+\shb\,\delta_{\mathcal J}\shb+(-1)^{|\mathcal J|}\delta_{\mathcal J}\shb\,\shb=\delta_{\shb\mathcal J}\shb,\qquad \shb^2=0,\qquad \textstyle\sum_{a+b=n}s_as_b=0\ \ (s_0:=s) .
+\end{gathered}
+\end{equation}
+\end{theorem}
+\begin{proof}
+$s_F:=Q_{\rm BV}+\{F,-\}_L-\hbar\Delta_L$ at $F=\sOnineS[L;\mathcal V]$, $\sOninet$ odd square-zero:
+\[
+0=(Q_{\rm BV}-\hbar\Delta_L)^2\ee^{-F/\hbar}=-\tfrac1\hbar\ee^{-F/\hbar}\big(s_FD_L(F)-\tfrac1\hbar D_L(F)^2\big),\qquad \sOnineS\big[L;\mathcal V+\sOninet D_{\rm loc}(\mathcal V)\big]=F+\sOninet D_L(F);
+\]
+Theorem~\ref{thm:local-defect}(4), injectivity; $\sOninet_1\cdots\sOninet_N$ at $\mathcal V=\sum\sOninet_iX_i$; consequences: $\sOninet_j\mathcal O_j+\sOninet_j'\shb\mathcal O_j$, $X=\mathcal J$. \sOnineSupp{brackets}{Supplement, \S\S S.8.5, S.8.8}.
+\end{proof}
+
+\begin{theorem}[Finite renormalizations act by isomorphisms of the brackets]\label{thm:finite-ren}
+$Z(\mathcal V)=\mathcal V+\mathrm O(\hbar)$: finite counterterms as one prescription map (Proposition~\ref{prop:prescription}); $\widetilde D_{\rm loc}$: local defect of $\sOnineS[L;Z(\mathcal V)]$:
+\begin{equation}\label{s09:eq:finite-ren}
+\rbox{dZ_{\mathcal V}\big[\widetilde D_{\rm loc}(\mathcal V)\big]=D_{\rm loc}\big(Z(\mathcal V)\big)}\qquad \widetilde{\shb}=(dZ_{\widetilde S})^{-1}\,\shb[Z(\widetilde S)]\,dZ_{\widetilde S};
+\end{equation}
+$Z$ is an $L_\infty$ isomorphism. An exact $\hbar^ns\Psi_n$ is the gauge path $\partial_\upsilon S_\upsilon=\hbar^n\{\Psi_n\}_{S_\upsilon}$; a non-exact one changes couplings.
+\origin{matched coupling $\Wb(\hbar)$: the non-exact finite counterterms are its channel (Theorem~\ref{thm:ct-independence}).}
+\end{theorem}
+\begin{proof}
+$Y_{\widetilde R}[L;\mathcal V]=(dZ_{\mathcal V}[Y])_R[L;Z(\mathcal V)]$, injectivity; along $\Psi_n$, $\partial_\upsilon D_{\rm loc}(S_\upsilon)=\hbar^n\{\Psi_n,D_{\rm loc}(S_\upsilon)\}_{S_\upsilon}$ (Lemma~\ref{lem:homotopy-ops}). \sOnineSupp{brackets}{Supplement, \S S.8.6}.
+\end{proof}
+
+\begin{corollary}[The pages are rings and the $d_r$ are derivations]\label{cor:rings}
+$\sOnineS$ matched (Theorem~\ref{thm:coupling}), $r\ge1$: $\BPS_r$ (Definition~\ref{def:pages}) is a graded-commutative ring, $d_r$ a derivation; $s$-closed $A$, $B$:
+\begin{equation}\label{s09:eq:rings}
+\langle A,B\rangle_1=s_1(AB)-(s_1A)B-(-1)^{|A|}A\,s_1B\in s(\mathcal F)\qquad\text{(\eqref{s03:eq:tree})}.
+\end{equation}
+\origin{Gaussian pushforward $\pi$ ($\pi_\infty$ multiplicative); holomorphic fan graphs ($d^{\rm hol}_r$ derivations~\cite[Thm.~6.4]{LLC}).}
+\end{corollary}
+\begin{proof}
+$d_r$ corresponds to $d^{\rm hol}_r$ under the page isomorphism~\eqref{s06:eq:pages}, induced by $\pi_\infty$ (Proposition~\ref{prop:collapse}); Section~\ref{sec:ring} proves it inside the physical theory.
+\end{proof}

@@ -1,0 +1,189 @@
+% s10_n4.tex -- Section 10 (writer D). Sources: source/reader_export §9 (wording), ../II_costello/sec9_n4.tex
+% (equations), n4/ (records: README.md, definitions.md, theory/freedom, inner_product, gauge_fixing). Local prefix sTen.
+\providecommand{\sTenA}{\mathbb A_{\mathfrak{psl}}}
+\section{\texorpdfstring{$\mathcal N=4$}{N=4} super Yang--Mills: the one-loop superconformal BV structure}\label{sec:n4}
+
+\storyline{What do the one-loop components of all superconformal generators compute in $\mathcal N=4$ SYM?}{\eqref{s10:eq:relations}, \eqref{s10:eq:gram}, \eqref{s10:eq:konishi-class}, \eqref{s10:eq:spectra}}
+
+\begin{axiom}[$\mathcal N=4$ data, $\mathfrak{psl}(4|4)$, anomalous dimensions; input]\label{s10:ax:n4}
+Theory~\cite{ESW}, algebra and radial quantization~\cite{ChangYin}, Konishi value~\cite{BKRS2000,Beisert2004}, Whitehead's lemma~\cite{Weibel}:
+\begin{equation}\label{s10:eq:algebra}
+\begin{gathered}
+\fg=\mathfrak{su}(N),\quad C_2(\fg)=N,\quad \cR=3\cdot\mathrm{adj},\quad W=g\,\varepsilon_{ijk}\tr\Phi^i[\Phi^j,\Phi^k],\quad \gamma_\Phi=0\quad(\mathcal N=1\ \text{form}),\\
+V_\mu{}^A,\ \phi_m{}^A\ (m\le6),\ \lambda_a{}^{iA},\ \bar\lambda^{\dot a}{}_i{}^A,\ \ghc^A;\qquad S:\ \text{SYM}_{10}\ \text{reduced to four dimensions},\\
+\mathfrak{psl}(4|4)_{\bar0}=\big\langle P_b,\,K_b\ (b\in\C^4),\ M_\omega,\ \mathsf D=2x^\mu\partial_\mu,\ R_r\in\mathfrak{sl}(4)_R\big\rangle,\qquad [\mathsf D,\xi]=-\xi,\quad [\mathsf D,\eta]=\eta,\\
+\xi\in\Sigma=\mathbb S_+\otimes\mathbf4\oplus\mathbb S_-\otimes\bar{\mathbf4},\quad \eta\in\Sigma^*=\mathbb S_+\otimes\bar{\mathbf4}\oplus\mathbb S_-\otimes\mathbf4,\quad [\xi_1,\xi_2]=P_{\Gamma(\xi_1,\xi_2)},\quad [\eta_1,\eta_2]=K_{\Gamma(\eta_1,\eta_2)},\\
+[\xi,\eta]=\tfrac12(\xi,\eta)\mathsf D+M_{\xi\eta}+R_{\xi\eta},\qquad [K_b,P_{b'}]=(b,b')\mathsf D-2M_{b\wedge b'},\\
+\|Q(\xi)\mathcal O\|^2=(\xi,\bar\xi)\big(\Delta_{\mathcal O}-\Delta_{\rm BPS}(\xi,\mathcal O)\big)\|\mathcal O\|^2\ \ (\mathsf S\mathcal O=0),\\
+Q(\xi)^\dagger=-\mathsf S(\bar\xi),\quad (\xi,\bar\xi)>0\ \ (\text{radial}),\qquad H^1(\mathfrak a;\End\mathbb U)=0\ \ (\mathfrak a\ \text{semisimple},\ \dim\mathbb U<\infty),
+\end{gathered}
+\end{equation}
+$\Delta_{\rm BPS}$: eigenvalue of $M_{\xi\bar\xi}+R_{\xi\bar\xi}$; $\Delta_{\mathcal O}=\Delta_{\rm can}(\mathcal O)+\hbar\gamma_{\mathcal O}+\mathrm O(\hbar^2)$ (Callan--Symanzik), $\gamma_{\mathcal O}$ the one-loop anomalous dimension:
+\begin{equation}\label{s10:eq:konishi-def}
+\begin{gathered}
+\mathcal K:=\kappa_{AB}\phi_m{}^A\phi_m{}^B,\qquad \mathcal O_Y:=Y^{mn}\kappa_{AB}\phi_m{}^A\phi_n{}^B\ \ (Y^{mn}=Y^{nm},\ Y^{mm}=0),\\
+\rbox{\gamma_{\mathcal K}=\frac{3g^2N}{4\pi^2}=6N\alphag},\qquad \gamma_{\mathcal O_Y}=0 .
+\end{gathered}
+\end{equation}
+\end{axiom}
+
+\noindent Lemma~\ref{lem:konishi-ct} at $\cR=3\cdot\mathrm{adj}$, $\gamma_I=N\alphag$ (from $\gamma_\Phi=0$): $\gamma(\mathcal O_{\rm Kon})=6N\alphag\,\mathcal O_{\rm Kon}=\gamma_{\mathcal K}\mathcal O_{\rm Kon}$.
+
+\begin{definition}[One-loop equivariant quantization]\label{def:equivariant}
+Constant ghosts $c^{\mathsf x}$, $\mathsf x\in\mathfrak{psl}(4|4)$, of opposite statistics: algebra $\sTenA$, differential $\dd_{\mathbb A}$; $S^{[k]}$ of degree $k$ in the $c^{\mathsf x}$; the square-zero $\QGF$ of Axiom~\ref{ax:heat}:
+\begin{equation}\label{s10:eq:sext}
+\begin{gathered}
+S_{\rm ext}=S+S^{[1]}+S^{[2]},\qquad \epsilon(x)=\xi+x^\mu\Gamma_\mu\eta\ \text{in}\ S^{[1]},\qquad (\QBV+\dd_{\mathbb A})S_{\rm int,ext}+\tfrac12\{S_{\rm int,ext},S_{\rm int,ext}\}=0,\\
+s_{\rm ext}:=\QBV+\dd_{\mathbb A}+\{S_{\rm int,ext},-\},\qquad \Psi=\int\dd^4x\,\ghc'_A\partial^\mu V_\mu{}^A,\qquad s_{\rm ext}\delta S_1=-O_1,\\
+S_{\rm int}[L]:=\lim_{\eps\to0^+}\Big(-\hbar\log\Big(\ee^{\hbar\dP{P(\eps,L)}}\ee^{-(S_{\rm int,ext}+S^{\rm CT}_{\rm int}(\eps)+\hbar\,\delta S_1)/\hbar}\Big)\Big),\\
+(\QBV+\dd_{\mathbb A})S_{\rm int}[L]+\tfrac12\{S_{\rm int}[L],S_{\rm int}[L]\}_L-\hbar\Delta_LS_{\rm int}[L]=\mathrm O(\hbar^2),\\
+s_{\hbar,L}\big(\mathcal O_R[L]\big)=\big(\shb\mathcal O\big)_R[L],\qquad \shb=s_{\rm ext}+\hbar s_1+\mathrm O(\hbar^2)\ \ (\text{Proposition~\ref{prop:ward} over }\sTenA).
+\end{gathered}
+\end{equation}
+$S^{[2]}$: the on-shell closure; $O_1$, $\delta S_1$: Axiom~\ref{ax:costello}, on two-field functionals along every generator (\ghlink{n4/gauge_fixing/gf.pdf}{record}).
+\end{definition}
+
+\begin{definition}[One-loop superconformal components]\label{def:sc-components}
+$\shb^{(0)}$: the ghost-free part of $\shb$; $\mathbb V=\bigoplus_w\mathbb V_w$: $s^{(0)}_{\rm ext}$-cohomology of local operators at the origin, $w$ the classical dimension:
+\begin{equation}\label{s10:eq:components}
+\begin{gathered}
+\shb\mathcal O=\shb^{(0)}\mathcal O+\sum_{\mathsf x}c^{\mathsf x}X_\hbar(\mathsf x)\mathcal O+\mathrm O(c^2),\qquad X_\hbar=X_0+\hbar X_1,\qquad Q_\hbar(\xi):=X_\hbar(\xi),\quad \mathsf S_\hbar(\eta):=X_\hbar(\eta),\\
+D_1:=X_1(\mathsf D),\qquad K_1(b):=X_1(K_b),\qquad X_1(P_b)=X_1(M_\omega)=X_1(R_r)=0,\\
+D_0:=X_0(\mathsf D)=2\Delta_{\rm can},\qquad D_1\mathcal O=2\gamma_{\mathcal O}\mathcal O,\qquad \rho_\hbar(\mathsf x):=-X_\hbar(\mathsf x)\big|_{\mathbb V}=\rho_0(x)+\hbar\rho_1(\mathsf x),\\
+\rho_\hbar(P,Q,(M,\mathsf D,R),\mathsf S,K):\ \mathbb V_w\to\mathbb V_{w+1,\,w+\frac12,\,w,\,w-\frac12,\,w-1},\\
+B\big|_{\mathbb S_\pm\otimes\mathbf4}=+1,\quad B\big|_{\mathbb S_\pm\otimes\bar{\mathbf4}}=-1,\quad B\big|_{\mathfrak{psl}_{\bar0}}=0,\qquad H^0_{\rm gh}\big(s_{\rm ext}\big)_{\dim4}=\big\langle S-S^{[2]},\,G_B\big\rangle\quad(\text{coupling-rigid}).
+\end{gathered}
+\end{equation}
+$B$: the outer hypercharge derivation, $G_B$ its functional; $Q_\hbar,\bar Q_\hbar$ on $\mathbb S_+\otimes\mathbf4$, $\mathbb S_-\otimes\bar{\mathbf4}$, $\mathsf S_\hbar,\bar{\mathsf S}_\hbar$ likewise on $\Sigma^*$.
+\end{definition}
+
+\begin{proposition}[What the one-loop components determine]\label{prop:determine}
+For a one-loop equivariant quantization, $\xi,\xi'\in\Sigma$, $\eta\in\Sigma^*$, $b,b'\in\C^4$, $e,e_{\mathbb M}$ weight-preserving, $a,\gamma\in\C$, $c_0\in\mathbb V$:
+\begin{equation}\label{s10:eq:relations}
+\begin{aligned}
+&\text{(1)}\ \ \{Q_1(\xi),\mathsf S_0(\eta)\}+\{Q_0(\xi),\mathsf S_1(\eta)\}=-\tfrac12(\xi,\eta)D_1,\qquad \{Q_1(\xi),Q_0(\xi')\}+\{Q_0(\xi),Q_1(\xi')\}=0,\\
+&\phantom{\text{(1)}}\ \ [K_1(b),P_0(b')]=-(b,b')D_1,\qquad [D_1,Q_0(\xi)]=[D_1,\mathsf S_0(\eta)]=0;\\
+&\text{(2)}\ \ \text{coupling-rigid, scheme change}:\ \ \rho_1\mapsto\rho_1+[\rho_0,e]-a\,\rho_0\circ B,\quad \operatorname{spec}D_1|_{\mathbb V_w}\ \text{invariant},\\
+&\phantom{\text{(2)}}\ \ \text{scheme changes: finite counterterms},\ \mathrm O(\hbar)\ \text{fields, closed}\ \delta S_1,\ \text{cutoff profile, regulator};\\
+&\text{(3)}\ \ D_1c_0=2\gamma c_0,\ \ \mathsf S_0(\eta)c_0=\mathsf S_1(\eta)c_0=0\ \ \Longrightarrow\ \ \rbox{\mathsf S_0(\eta)Q_1(\xi)c_0+\mathsf S_1(\eta)Q_0(\xi)c_0=-\gamma\,(\xi,\eta)\,c_0},\\
+&\phantom{\text{(3)}}\ \ Q_0(\xi)c_0=0,\ \ \gamma\,(\xi,\eta)\neq0\ \ \Longrightarrow\ \ Q_1(\xi)c_0\neq0;\\
+&\text{(4)}\ \ \mathbb M\subset\mathbb V\ \text{a simple }\rho_0\text{-summand},\ \ D_1|_{\mathbb M}=0\ \ \Longrightarrow\ \ \rho_1^{\mathbb M}=[\rho_0,e_{\mathbb M}].
+\end{aligned}
+\end{equation}
+Convention of (1): $\rho_\hbar=-X_\hbar$, $(\xi,\eta)$ of the bracket \eqref{s10:eq:algebra}. Paper~I normalizes $\mathsf S_0Q_0\mathcal K=\frac12(\xi,\eta)D_0\mathcal K$;
+the same identity then reads $+\frac12$ (Paper~I, eq.~\Iref{s10:eq:thmrel}).
+\origin{the four terms of \eqref{eq:origin} along each constant ghost $c^{\mathsf x}$; (2): scheme change (Theorem~\ref{thm:scheme}) and coboundaries $[\rho_0,e]$.}
+\end{proposition}
+
+\begin{proof}
+$\shb^2=0$ at arity two in the $c^{\mathsf x}$, with $s^{(0)}_1$ removed on $\mathbb V$ (ghost-number-one cohomology $0$~\cite{BBH}), gives a representation modulo $\hbar^2$:
+\[
+\rho_1([\mathsf x,\mathsf y])=[\rho_1(\mathsf x),\rho_0(\mathsf y)\}+[\rho_0(\mathsf x),\rho_1(\mathsf y)\}\ \ \Longrightarrow\ \ \text{(1) at}\ (\xi,\eta),\,(\xi,\xi'),\,(K_b,P_{b'}),\,(\mathsf D,\xi),\,(\mathsf D,\eta).
+\]
+(2): Theorem~\ref{thm:scheme}, closed $\delta S_1\in\C\,G_B$. (3): (1) on $c_0$. (4): \eqref{s10:eq:algebra} (Whitehead) and PBW (\ghlink{n4/theory/freedom/freedom.pdf}{record}).
+\end{proof}
+
+\begin{proposition}[$Q^\dagger=S$ at one loop]\label{prop:qdagger}
+Sources $J_1,J_2$, $J_i^2=0$, disjoint supports; $\langle a,b\rangle_{\rm rad}=\bar a_j(\mathrm{Gram}_0+\hbar\mathrm{Gram}_1)_{jk}b_k$: the reflection pairing conjugated by $\ee^{\frac\pi4(\rho_\hbar(P_n)-\rho_\hbar(K_n))}$; $Z:=\phi_5+\ii\phi_6$, $n$ null:
+\begin{equation}\label{s10:eq:gram}
+\begin{gathered}
+S_{\rm int}[L;J]=S_{\rm int}[L]+J_1\mathcal O_{1,R}[L]+J_2\mathcal O_{2,R}[L]+J_1J_2\,\mathcal C_L(\mathcal O_1,\mathcal O_2),\qquad \langle\mathcal O_1,\mathcal O_2\rangle:=\lim_{L\to\infty}\mathcal C_L(\mathcal O_1,\mathcal O_2)\big|_{\Phi=0},\\
+\langle X_\hbar(\mathsf x)\mathcal O_1,\mathcal O_2\rangle+(-1)^{|\mathsf x||\mathcal O_1|}\langle\mathcal O_1,X_\hbar(\mathsf x)\mathcal O_2\rangle=\mathrm O(\hbar^2)\quad(\mathsf x\in\{P,M,R,\mathsf D,Q,\mathsf S\}),\\
+\big(X_1(\mathsf x)^{\rm adj}\big)_{jk}:=(\mathrm{Gram}_0^{-1})_{jl}\overline{X_1(\mathsf x)_{ml}}(\mathrm{Gram}_0)_{mk},\\
+\rbox{\mathsf S_1=-Q_1^{\rm adj}+\big[\mathsf S_0,\mathrm{Gram}_0^{-1}\mathrm{Gram}_1\big],\qquad D_1=D_1^{\rm adj}+\big[D_0,\mathrm{Gram}_0^{-1}\mathrm{Gram}_1\big]},\\
+\mathrm{Tw}^{ZZ}_j:=\mathrm{span}\big\{\kappa_{AB}(n\cdot\partial)^kZ^A(n\cdot\partial)^{j-k}Z^B\big\},\qquad \mathrm{Tw}^{Z\psi}_j:\ \text{one }Z\text{ replaced by a gaugino component}.
+\end{gathered}
+\end{equation}
+$(\bar Q,\bar{\mathsf S})$: opposite sign of the adjoint. Checks: $\mathrm{Gram}_0D_1$ Hermitian on $\mathrm{Tw}^{ZZ}_{j\le3}$, $\mathrm{Tw}^{Z\psi}_{j\le2}$; at $j=0$ the first identity equals the one-loop two-point graphs.
+\origin{the two-source master equation along $c^{\mathsf x}$; $X_1(\mathsf x)$ from the four terms of \eqref{eq:origin}; $\mathrm{Gram}_1$: one-loop graphs of $\mathcal C_L$.}
+\end{proposition}
+
+\begin{proof}
+Differentiate the two-source master equation along $c^{\mathsf x}$ (\ghlink{n4/inner_product/ward_identity.md}{record}); radial pairing: $Q(\xi)^\dagger=-\mathsf S(\bar\xi)$, $P_b^\dagger=-K_{\bar b}$, $\mathsf D^\dagger=\mathsf D$. Tests: \ghlink{n4/inner_product/gram1_graphs.md}{graphs}.
+\end{proof}
+
+\begin{definition}[Konishi descendant, spin chains]\label{s10:def:BV}
+$\mathbb S_+=\langle u_+,u_-\rangle$, $\mathsf w$ a weight of $\mathbf4$; $[\cdot]$ modulo $(s^{(0)}_{\rm ext}+Q_0(\xi))$-exact; sites $k,k+1$: $P$ permutation, $K$ $\mathfrak{so}(6)$ trace, $\Pi$ graded permutation:
+\begin{equation}\label{s10:eq:BV}
+\begin{gathered}
+\xi=u_+\otimes\mathsf w,\qquad \xi'=u_-\otimes\mathsf w,\qquad B_V:=\kappa_{AB}\,Q_0(\xi)V_\mu{}^A\,Q_0(\xi')V^{\mu B},\\
+\mathfrak{su}(2)\ \text{words}:\ \text{single traces in}\ Z,\ \phi_3+\ii\phi_4,\\
+\mathfrak{su}(1|1)\ \text{words}:\ \text{single traces in}\ Z\ \text{and one gaugino component}\ \psi .
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{theorem}[One-loop superconformal data of $\mathcal N=4$ SYM]\label{thm:n4}
+In Definitions~\ref{def:sc-components}, \ref{s10:def:BV}:
+\begin{resultbox}
+\begin{gather}
+D_1\mathcal O_Y=0,\qquad D_1\mathcal K=2\gamma_{\mathcal K}\,\mathcal K=12N\alphag\,\mathcal K,\qquad K_1(b)=-(b,x_{\mathcal O})D_1\ \ \text{(scalar bilinears at }x_{\mathcal O}),\notag\\
+\big[Q_1(\xi)Q_0(\xi')\mathcal K\big]=\frac{\gamma_{\mathcal K}}2\big[B_V\big]=3N\alphag\big[B_V\big],\qquad \big[Q_1(\xi)Q_0(\xi')\mathcal O_Y\big]=0,\label{s10:eq:konishi-class}\\
+\operatorname{spec}D_1\big|_{\mathrm{Tw}^{ZZ}_j}=\operatorname{spec}D_1\big|_{\mathrm{Tw}^{ZZ}_{j-1}}\cup\Big\{8N\alphag\sum_{i=1}^j\frac1i\Big\}\ \ (j=2,4),\notag\\
+D_1\big|_{\mathfrak{su}(2)\ \text{words}}=2N\alphag\sum_k\big(1-P_{k,k+1}+\tfrac12K_{k,k+1}\big),\qquad D_1\big|_{\mathfrak{su}(1|1)\ \text{words}}=2N\alphag\sum_k\big(1-\Pi_{k,k+1}\big),\label{s10:eq:spectra}
+\end{gather}
+\end{resultbox}
+Last line: equal cyclic spectra on words of length $\le8$ ($\mathfrak{su}(2)$), $\le6$ ($\mathfrak{su}(1|1)$); twist two~\cite{KotikovLipatov2003,Beisert2004}, chains~\cite{MZ2003}; Figure~\ref{s10:fig:konishi}.
+$Q_1(\xi)\mathcal K=0\Rightarrow\mathsf S_1(\eta)Q_0(\xi)\mathcal K=-\frac12(\xi,\eta)D_1\mathcal K$.
+\origin{$D_1$: logarithms of $\FO$, $\FS$ along the dilatation ghost; Konishi lift: cuts $\Cop+\Cbulk$ on the triangles ($\log\frac32$ cancels), Proposition~\ref{prop:Qn-from-sn}; $\mathbf{20}'$: coboundary.}
+\end{theorem}
+
+\begin{proof}
+Table~\ref{s10:tab:data} (\ghlink{n4/README.md}{records}). Lift, as in Proposition~\ref{prop:konishi}: $X_V:=\kappa_{AB}V_\mu{}^AQ_0(\xi')V^{\mu B}$; the ghost-sector graphs give a multiple of $s_{\rm BRST}X_V$:
+\[
+\big[s_{\rm BRST}X_V\big]=-\big[Q_0(\xi)X_V\big],\qquad Q_0(\xi)X_V\big|_{\text{two gauginos}}=B_V,\qquad Q_0(\xi)Q_0(\xi')\mathcal K\big|_{\text{two letters}}=0 .
+\]
+$\mathbf{20}'$: Proposition~\ref{prop:determine}(4). Scheme: $\frac{\gamma_{\mathcal K}}2$ in the heat kernel and in dimensional reduction with four-dimensional $\mathcal K$~\cite{DuganGrinstein}; $\frac5{12}\gamma_{\mathcal K}$ with $\eps$-scalars in $\mathcal K$, one $e$ of Proposition~\ref{prop:determine}(2).
+\end{proof}
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{0.72\linewidth}{!}{%
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm,
+  op/.style={inner sep=2pt},
+  treear/.style={-{Stealth[length=2.2mm,width=1.6mm]}, line width=0.65pt, draw=black!85},
+  looparr/.style={-{Stealth[length=2.5mm,width=1.9mm]}, line width=1.15pt, draw=Plum!85!black},
+  sarr/.style={-{Stealth[length=2.2mm,width=1.6mm]}, line width=0.65pt, densely dashed, draw=black!70}]
+  \foreach \dx/\lab/\Op/\sTenC/\Bout/\Dlab in {0/{(a) Konishi}/{\mathcal{K}}/{Q_0(\xi')\mathcal{K}}/{\tfrac{\gamma_{\mathcal{K}}}{2}B_V}/{2\gamma_{\mathcal{K}}}, 7.6/{(b) $\mathbf{20}'$}/{\mathcal{O}_Y}/{Q_0(\xi')\mathcal{O}_Y}/{[\,0\,]}/{0}} {
+    \begin{scope}[xshift=\dx cm]
+      \draw[black!55, -{Stealth[length=1.8mm,width=1.4mm]}] (0,-0.95) -- (0,3.2) node[above, black] {$\Delta_{\mathrm{can}}$};
+      \foreach \y/\l in {0/2, 1.3/\tfrac{5}{2}, 2.6/3} {
+        \draw[black!55] (-0.08,\y) -- (0.08,\y);
+        \node[left, black!80] at (-0.1,\y) {$\l$};
+      }
+      \node[op] (K) at (1.45,0) {$\Op$};
+      \node[op] (C) at (3.05,1.3) {$\sTenC$};
+      \node[op] (Z) at (1.25,2.6) {$0$};
+      \node[op] (B) at (5.0,2.6) {$\Bout$};
+      \draw[treear] (K) -- node[above left=-1.5pt] {$Q_0(\xi')$} (C);
+      \draw[sarr] (C.south) to[bend left=32] node[below right=-1.5pt] {$\mathsf S_0(\eta)$} (K.east);
+      \draw[treear] (C) -- node[below left=-1pt, pos=0.5] {$Q_0(\xi)$} (Z);
+      \draw[looparr] (C) -- node[below right=-1pt, pos=0.5] {$\hbar Q_1(\xi)$} (B);
+      \draw[looparr] (K.south east) .. controls +(0.75,-0.95) and +(-0.75,-0.95) .. (K.south west);
+      \node[Plum!85!black] at (1.45,-1.25) {$\hbar D_1\!:\ \Dlab$};
+      \node[black] at (4.4,-0.6) {\lab};
+    \end{scope}
+  }
+\end{tikzpicture}}
+\caption{Konishi lift (a), $\mathbf{20}'$ protection (b), against $\Delta_{\rm can}$: black, tree; dashed, $\mathsf S_0(\eta)$; violet, one loop.}
+\label{s10:fig:konishi}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\scriptsize\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.15cm}@{}}
+\toprule
+quantity & one-loop value & evidence\\ \midrule
+$D_1$ on $\mathcal O_Y$; on $\mathcal K$ & $0$; $12N\alphag=2\gamma_{\mathcal K}$ & two evaluations; DR\\
+$D_1$ on twist two & $8N\alphag\sum_{i\le j}\frac1i$, $j$ even superconformal spin: $\mathrm{Tw}^{ZZ}_{j\le4}$, two gauginos ($\le3\,\partial$), two field strengths ($\le1\,\partial$) & one evaluation\\
+$D_1$ on scalar; $\mathfrak{su}(1|1)$ words & \eqref{s10:eq:spectra}: $\mathfrak{su}(2)$ to length $8$ (Heisenberg); graded, to length $6$ & one evaluation\\
+Konishi; $\mathbf{20}'$ class of $Q_1$ & $3N\alphag[B_V]$, rational, modulo finite parts $Q_0Q_0\mathcal K\mapsto B_V$; $0$ & two evaluations; DR\\
+$K_1$; $[K,P]=D$ & $-(b,x_{\mathcal O})D_1$ on scalar bilinears; $K_1(\partial_{b'}\mathcal O)(0)=-(b,b')D_1\mathcal O$ & one; two evaluations\\
+$\{Q,\mathsf S\}$; $\{Q,\bar Q\}=P$, $X_1(P)=0$ & $\mathrm{Tw}^{ZZ}_{j\le3}$, $\mathfrak{su}(1|1)$ to length $6$; $\mathrm{Tw}^{ZZ}_{j\le2}$ & one evaluation\\
+$[D_1,Q_0]=[D_1,\mathsf S_0]=0$ & $\mathrm{Tw}^{Z\psi}_{j\le2}$ (eigenvalues $0$, $2\gamma_{\mathcal K}$), $\mathfrak{su}(1|1)$ to length $5$ & one evaluation\\
+tree closure \eqref{s10:eq:sext} & $(\xi,\eta)$: $\mathsf D+M+R$; $(\eta,\eta')$: $K$ & one evaluation\\
+\bottomrule
+\end{tabularx}
+\caption{One-loop $\mathfrak{psl}(4|4)$ data, $\fg=\mathfrak{su}(N)$; evidence: independent evaluations, each with target and controls; DR: Paper~I, Theorem~\protect\Iref{thm:n4}.}
+\label{s10:tab:data}
+\end{table}

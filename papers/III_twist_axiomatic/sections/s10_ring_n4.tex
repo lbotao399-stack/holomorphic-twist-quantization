@@ -1,0 +1,245 @@
+% Section 10 (writer E): quantum BPS ring (source section 9), N=4 at one loop (source section 10), and the
+% Konishi benchmark (source Example 11.1). Sources: source/reader_export/09_*.md, 10_*.md, 11_*.md (wording);
+% ../III_twist/ch08b_ring.tex, ch09_n4.tex, ch10_conclusion.tex (equations); proofs in ../III_twist/supp_ring.tex,
+% supp_n4.tex. Notation changes against the source (one meaning per symbol): eta_a -> G^hol_a (eta is the N=4
+% special-supersymmetry parameter), hat G_a -> G_a, Phi_2^(n) -> <-,->_n (Phi is a superfield), {,}^{(n),gamma} ->
+% {,}^{(n)}_star (gamma_I is a field), radius r -> varrho (r is the page index), mathcal T -> \mathcal T_{twist,hbar}
+% (s04 uses \mathcal T for contractible pairs), K -> O_{Kon} of s08, B -> Upsilon, G_B -> \mathcal H_Upsilon,
+% rho_hbar not used (s03 uses rho_L), <O1,O2> -> \mathcal C_infty(O1,O2), Gamma(xi1,xi2) -> v(xi1,xi2),
+% source t -> \mathsf t (as in s09), hat s_tot -> \shb^{tot}, D_1 -> Delta_1 (s06 uses D_1 for the BRST-filtration
+% component), Sigma -> mathbb S (s06 uses d Sigma_mu), <O1,O2> -> mathsf C_infty (s08 uses mathcal C_{I,CE}), B -> Upsilon.
+% Q_hbar(xi) is the Q_hbar of s03 (xi-coefficient of hat s) for xi in mathbb S.
+\providecommand{\sTenT}{\mathcal T_{\mathrm{twist},\hbar}}
+\providecommand{\sTenS}{S_{\mathrm{int}}}
+\providecommand{\sTenSupp}[1]{\ghlink{papers/III_twist/supp_#1.tex}}
+
+\section{The quantum BPS ring and \texorpdfstring{$\mathcal N=4$}{N=4} at one loop}\label{sec:ring-n4}\label{sec:ring_n4}
+
+\storyline{Do the pages form a ring inside the physical theory, and what do the one-loop $\mathcal N=4$ supercharges determine?}{\eqref{s10:eq:point-split}, \eqref{s10:eq:ring-iso}, \eqref{s10:eq:lift}, \eqref{s10:eq:konishi}}
+
+\subsection{The quantum BPS ring of the physical theory}\label{sec:ring}
+
+\begin{proposition}[Quantum descent]\label{prop:descent}
+$A\in\mathcal F$ inserted at $x$ by the source $\mathsf t\,\delta^{(4)}(y-x)$; joint insertions on $\mathrm{Conf}_k:=\{x_i\neq x_j\}$ obey~\eqref{s09:eq:separated}; $\dbar_{\dot a}:=\partial/\partial x^{-\dot a}$.\par\noindent (1) $\mathcal F_{\rm hol}$: point operators of $\Ehol$; $G^{\rm hol}_{\dot a}$: contraction with $\partial/\partial x^{-\dot a}$:
+\[
+\shb^{\rm hol}G^{\rm hol}_{\dot a}+G^{\rm hol}_{\dot a}\shb^{\rm hol}=\dbar_{\dot a},\qquad G^{\rm hol}_{\dot a}G^{\rm hol}_{\dot b}+G^{\rm hol}_{\dot b}G^{\rm hol}_{\dot a}=0,\qquad [\partial_\mu,G^{\rm hol}_{\dot a}]=0 .
+\]
+(2) With $\iota_{\infty,\hbar}$, $P_{{\rm ac},\infty,\hbar}$ of Definition~\ref{s06:def:qdata}, obeying~\eqref{s06:eq:qsdr}:
+\begin{equation}\label{s10:eq:descent}
+\rbox{G_{\dot a}:=\iota_{\infty,\hbar} G^{\rm hol}_{\dot a}\sTenT+P_{{\rm ac},\infty,\hbar}\dbar_{\dot a}:\quad \shb G_{\dot a}+G_{\dot a}\shb=\dbar_{\dot a},\quad [\partial_\mu,G_{\dot a}]=0,\quad \sTenT G_{\dot a}=G^{\rm hol}_{\dot a}\sTenT}
+\end{equation}
+(3) $\mathbf A:=\ee^{\dd x^{-\dot a}G_{\dot a}}A=A^{(0)}+A^{(1)}+A^{(2)}$, $A^{(1)}=\dd x^{-\dot a}G_{\dot a}A$: $(\shb+\dbar)\mathbf A=\ee^{\dd x^{-\dot a}G_{\dot a}}(\shb A)$, $\sTenT\mathbf A=\ee^{\dd x^{-\dot a}G^{\rm hol}_{\dot a}}(\sTenT A)$.
+\origin{twist-map factors (dressing $\Xi_L$, gauge transport $(t,t')$, Gaussian pushforward $\pi$) in $\sTenT$ and its lift: $\{Q_-,\bar Q_{\dot a}\}=2P_{-\dot a}$, $P_{-\dot a}$ the translation along $x^{-\dot a}$.}
+\end{proposition}
+\begin{proof}
+(1) The contraction is skew for $\int\Omega\wedge(\alpha\wedge\beta)$, commutes with $\dbar^*$, $\Khol_L$, kills $\int\Omega\wedge[\mathcal P]_{(0,2)}$; Cartan. (2) Lift identities~\eqref{s06:eq:qsdr}:
+\[
+\begin{gathered}
+[\shb,\iota_{\infty,\hbar} G^{\rm hol}_{\dot a}\sTenT]=\dbar_{\dot a}\iota_{\infty,\hbar}\sTenT,\qquad [\shb,P_{{\rm ac},\infty,\hbar}\dbar_{\dot a}]=(\id-\iota_{\infty,\hbar}\sTenT)\dbar_{\dot a},\\
+[\shb,\dd x^{-\dot a}G_{\dot a}]=-\dbar .
+\end{gathered}
+\]
+\sTenSupp{ring}{Supplement, \S\S S.9.1--S.9.3}.
+\end{proof}
+
+\begin{definition}[Point-split and marked products]\label{s10:def:products}
+$S^3_\varrho$, $B_\varrho$: sphere, ball of radius $\varrho$ about $0$; auxiliary pair $a_{\rm aux}$, $b_{\rm aux}$ of degrees $0$, $1$, action $\int\Omega\wedge a_{\rm aux}\dbar b_{\rm aux}$, $\shb^{\rm tot}:=\shb\otimes\id+\id\otimes s_{\rm aux}$~\cite[\S\S4.3, 4.5]{GKW}:
+\begin{equation}\label{s10:eq:products}
+\begin{gathered}
+\omega_{\rm BM}(x):=-\frac{x^-{}_{\dot a}\,\dd x^{-\dot a}}{8\pi^2|x|^4},\qquad (A\star_\varrho B)[L]:=\int_{S^3_\varrho}\Omega\wedge\omega_{\rm BM}(x)\,\big(A(x)B(0)\big)_R[L],\\
+\langle A,B\rangle_\hbar:=\shb(AB)-(\shb A)B-(-1)^{|A|}A\,\shb B=\sum_{n\ge1}\hbar^n\langle A,B\rangle_n,\qquad \mathcal J_A:=\int_{\C^2}\Omega\wedge\big[\mathbf A\,\mathbf a_{\rm aux}\big]_{(0,2)},\\
+A\star B:=(-1)^{|A|}\Big[\big\{\mathcal J_A,\,b^{(0)}_{\rm aux}B\big\}_{\sTenS}\Big]_{\rm aux=0}=\sum_{n\ge0}\hbar^n\{A,B\}^{(n)}_\star ;
+\end{gathered}
+\end{equation}
+$\omega_{\rm BM}$: propagator of the pair at $L=\infty$~\cite[eq.~(6.39)]{LLC}, $\dd(\Omega\wedge\omega_{\rm BM})=\delta^{(4)}(x)\dd^4x$, $\int_{S^3_\varrho}\Omega\wedge\omega_{\rm BM}=1$ (Figure~\ref{s10:fig:ring}(a)); $\langle A,B\rangle_1$: \eqref{s03:eq:tree}; $\star_{\rm hol}$: \eqref{s10:eq:products} for $S_{\rm hol}$.
+\end{definition}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,scale=0.56, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}, ln/.style={line width=0.6pt, black!80},
+  mk/.style={line width=0.7pt, densely dashed, draw=BrickRed!85!black}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-1.9,1.45) {(a)};
+    \fill[BrickRed!7] (0,0) circle (1.15);
+    \draw[mk] (0,0) circle (1.15);
+    \node[fins] (B) at (0,0) {}; \node[fins] (A) at (0.81,0.81) {};
+    \draw[-{Stealth[length=1.6mm]}, line width=0.5pt, black!70] (0,0) -- (A);
+    \node[lbl, below=1pt of B] {$B(0)$}; \node[lbl, right=1pt of A] {$A(x)$};
+    \node[lbl, text=BrickRed!80!black] at (-1.35,-1.05) {$S^3_\varrho$};
+  \end{scope}
+  \begin{scope}[shift={(5.4,0)}]
+    \node[tag] at (-1.6,1.45) {(b)};
+    \node[fins] (A) at (-0.9,0.9) {}; \node[fins] (B) at (-0.9,-0.9) {}; \node[fvtx] (v) at (0.6,0) {};
+    \draw[mk] (A) to[bend right=35] (B);
+    \draw[ln] (A) -- (v); \draw[ln] (B) -- (v); \draw[fgho] (v) -- (1.6,0);
+    \node[lbl, left=1pt of A] {$A$}; \node[lbl, left=1pt of B] {$\mathcal O$};
+    \node[lbl] at (0.65,0.38) {$\ghc\gamma\beta$}; \node[lbl] at (2.05,0.25) {$\partial_+\ghc$};
+  \end{scope}
+  \begin{scope}[shift={(10.6,0)}]
+    \node[tag] at (-1.6,1.45) {(c)};
+    \node[fins] (O) at (-0.9,0) {}; \node[fvtx] (v0) at (0.5,0.8) {}; \node[fvtx] (v1) at (0.5,-0.8) {};
+    \draw[fhol] (v0) -- (O); \draw[fhol] (O) -- (v1); \draw[fhol] (v1) -- (v0);
+    \draw[fgho] (v0) -- (1.6,0.8); \draw[fgho] (v1) -- (1.6,-0.8);
+    \node[lbl, left=1pt of O] {$\gamma_I\beta^J$};
+    \node[lbl] at (2.4,0.8) {$\partial_{+\dot a}\ghc^C$}; \node[lbl] at (2.4,-0.8) {$\partial_+{}^{\dot a}\ghc^E$};
+    \node[lbl] at (0.5,1.18) {$v_0$}; \node[lbl] at (0.5,-1.2) {$v_1$};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) Point-split product over $S^3_\varrho$ (dashed red: $\omega_{\rm BM}$). (b) Marked triangle $\{A,\mathcal O\}^{(1)}_\star$ of Calculation~\ref{ex:konishi-product}. (c) One-loop fan of Calculation~\ref{ex:konishi} (green: $\langle\gamma\beta\rangle$; dotted: ghosts).}
+\label{s10:fig:ring}
+\end{figure}
+
+\begin{theorem}[The marked product]\label{thm:marked}
+$A\star B$ is local, bilinear, of parity $|A|+|B|$; (1) $\{A,B\}^{(0)}_\star=AB$, $1\star B=B=B\star1$; (2) for $A,B\in\mathcal F[[\hbar]]$
+\begin{equation}\label{s10:eq:leibniz}
+\rbox{\shb(A\star B)=(\shb A)\star B+(-1)^{|A|}A\star(\shb B)}
+\end{equation}
+(3) $s\{A,B\}^{(1)}_\star=-\langle A,B\rangle_1$ for $s$-closed $A$, $B$; (4) order-$\mathsf t$ counterterms, $G_{\dot a}\mapsto G_{\dot a}+[\shb,H_{\dot a}]$ change $\star$ by $[\shb,h]$, $h$ odd local.
+\origin{Gaussian pushforward $\pi$ of the tree term $AB$; loops: holomorphic marked graphs of $\star_{\rm hol}$~\cite[eq.~(6.11)]{LLC} through $\sTenT$.}
+\end{theorem}
+\begin{proof}
+$\shb^{\rm tot}\mathcal J_A=\mathcal J_{\shb A}$; \eqref{s09:eq:separated} at $\mathcal J=\mathcal J_A$, $\dd\mathsf t'=(-1)^{|A|+1}\mathsf t$; $\mathcal Y_A$: the $\mathsf t$-coefficient of $Y$; $\shb A=0$:
+\[
+\big(\delta_{\mathcal J_A}\shb\,Y\big)_R=(-1)^{|A|}s_{\hbar,L}\mathcal Y_A+\{\mathcal J_{A,R},Y_R\}_L-\mathcal Y_{\shb Y},\qquad Y=b^{(0)}_{\rm aux}B:\ \ \shb^{\rm tot}Y=-b^{(0)}_{\rm aux}\shb B .
+\]
+(1) Tree pairing $a^{(2)}_{\rm aux}$--$b^{(0)}_{\rm aux}$; (3) order $\hbar$ of (2). \sTenSupp{ring}{Supplement, \S\S S.9.5--S.9.6}.
+\end{proof}
+
+\begin{theorem}[Point-split equals corrected coincident product]\label{thm:point-split}
+Regular joint insertions, $\shb$-closed $A$, $B$, $L,\varrho>0$, $(\,)^{\rm coll}_R$ with the order-$\mathsf t$ counterterms at $0$:
+\begin{equation}\label{s10:eq:point-split}
+\rbox{(A\star B)_R(0)[L]=(A\star_\varrho B)[L]+s_{\hbar,L}\int_{B_\varrho}\Omega\wedge\omega_{\rm BM}(x)\wedge\big(A^{(1)}(x)B(0)\big)^{\rm coll}_R[L]}
+\end{equation}
+\end{theorem}
+\begin{proof}
+$Y=b^{(0)}_{\rm aux}(0)B(0)$: $\shb^{\rm tot}Y=0$, $K^{\rm aux}_\infty=0$; $\omega_{\rm BM}$ selects $A^{(1)}\wedge a^{(1)}_{\rm aux}$; $\dbar_x(A(x)B(0))_R=-s_{\hbar,L}(A^{(1)}(x)B(0))_R$; Stokes on $|x|\ge\varrho$. \sTenSupp{ring}{\S S.9.7}.
+\end{proof}
+
+\begin{theorem}[The quantum BPS ring of the physical theory]\label{thm:ring}
+(1) $[A]\cdot[B]:=[A\star B]$ makes $H^\bullet(\mathcal F[[\hbar]],\shb)$ associative, graded commutative, unital, choice independent. (2) On $\BPS_r$, $r\ge1$:
+\begin{equation}\label{s10:eq:ring}
+\rbox{[a]\cdot[b]=[ab],\quad d_r\big([a][b]\big)=(d_r[a])[b]+(-1)^{|a|}[a]\,d_r[b],\quad \BPS_{r+1}=H(\BPS_r,d_r)\ \text{as algebras}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Closed $A$, $D$, $B$, independent auxiliary pairs~\cite[eqs.~(6.14), (6.23), (6.25)]{LLC}, sign $\mp=-(-1)^{|A||D|}$; $B=1$: commutativity, then associativity:
+\[
+(A+\shb X)\star(B+\shb Y)-A\star B=\shb(X\star B+(-1)^{|A|}A\star Y+X\star\shb Y),\quad A\star(D\star B)\mp D\star(A\star B)=\shb H .
+\]
+(2) \eqref{s10:eq:leibniz} on $r$-cycles. \sTenSupp{ring}{Supplement, \S S.9.9}.
+\end{proof}
+
+\begin{theorem}[The twist is a ring isomorphism]\label{thm:ring-iso}
+$\sTenT+\mathsf t\,\mathcal T'_A+\mathsf t'\mathcal T'_{\shb A}$: twist of the deformed family; $\mathcal T^\star(A,B):=(-1)^{|A|}[\mathcal T'_A(b^{(0)}_{\rm aux}B)]_{\rm aux=0}$:
+\begin{equation}\label{s10:eq:ring-iso}
+\rbox{\sTenT(A\star B)-\sTenT A\star_{\rm hol}\sTenT B=\shb^{\rm hol}\mathcal T^\star(A,B)+\mathcal T^\star(\shb A,B)+(-1)^{|A|}\mathcal T^\star(A,\shb B)}
+\end{equation}
+At $\Wb(\hbar)$: algebra isomorphisms $H^\bullet(\mathcal F[[\hbar]],\shb)\cong H^\bullet(\mathcal F_{\rm hol}[[\hbar]],\shb^{\rm hol}[\Wb(\hbar)])$, $(\BPS_r,\cdot)\cong(\BPS^{\rm hol}_r,\cdot)$, $d_r\leftrightarrow d^{\rm hol}_r$~\cite[Thm.~6.4]{LLC}.
+\origin{twist-map factors (dressing $\Xi_L$, gauge transport $(t,t')$, Gaussian pushforward $\pi$) at the matched coupling $\Wb(\hbar)$; loops in $d^{\rm hol}_r$: holomorphic fan graphs.}
+\end{theorem}
+\begin{proof}
+The twist intertwines $\dd+\shb^{(\mathsf t)}$, $\dd+\shb^{{\rm hol},(\mathsf t)}$; order $\mathsf t$ on $Y=b^{(0)}_{\rm aux}B$; Lemma~\ref{thm:observables}(1), Proposition~\ref{prop:collapse}. \sTenSupp{ring}{\S\S S.9.10--S.9.12}.
+\end{proof}
+
+\begin{calculation}[Konishi anomaly of a double-trace product]\label{ex:konishi-product}
+$\mathcal N=1$, one adjoint chiral, $W=\Wb=0$; $s$-closed $A:=\kappa^{BD}\bar\phi_B\bar\phi_D$, $\mathcal O:=\mathcal O_{{\rm Kon},B}{}^B$ (Table~\ref{s08:tab:imported}); $\pi_\infty\mathcal O=\ii\sqrt2\gamma_B\beta^B$; $\kappa$ raises adjoint indices.
+\step{1}{Graph} Figure~\ref{s10:fig:ring}(b); the marked bubble vanishes: $\partial_{\beta^E}\partial_{\beta^F}(\gamma_B\beta^B)=0$.
+\step{2}{Rules} Vertex $\ii g\,\ghc^E(t_E)^J{}_I\gamma_J\beta^I$~\eqref{eq:Shol}; $\pi_\infty\bar\lambda_{\dot a}{}^E=-\frac12\partial_{+\dot a}\ghc^E$~\eqref{s04:eq:dictionary}; indices $C^D{}_{EB}$ open.
+\step{3}{Integral} Physical graphs, $\Qstd$ and $\Qsplit$ (\ghkey{ring-oneloop}{$\mathfrak{su}_2$, $\mathfrak{su}_3$}); twist: the marked triangle~\cite[eq.~(6.31)]{LLC}:
+\[
+\begin{gathered}
+\langle A,\mathcal O\rangle_1=\ii\sqrt2\,\alphag\,\kappa_{DG}C^D{}_{EB}C^G{}_{FH}\,\bar\lambda_{\dot a}{}^E\bar\lambda^{\dot aF}\bar\phi^B\bar\phi^H,\qquad \{A,\mathcal O\}^{(1)}_\star=\frac{\ii\sqrt2}{2}\,\frac{\alphag}{g}\,C^D{}_{EB}\,\bar\lambda_{\dot a}{}^E(\nabla_+{}^{\dot a}\bar\phi)^B\bar\phi_D,\\
+\pi_\infty\{A,\mathcal O\}^{(1)}_\star=-\frac{\ii\sqrt2}{4}\,\frac{\alphag}{g}\,C^D{}_{EB}(\partial_{+\dot a}\ghc^E)(\partial_+{}^{\dot a}\gamma^B)\gamma_D .
+\end{gathered}
+\]
+\step{4}{Value} $\langle A,\mathcal O\rangle_1=-s\{A,\mathcal O\}^{(1)}_\star$; $d_r[A]=0$~\cite[Cor.~4.12]{LLC}; Proposition~\ref{prop:konishi-norm}:
+\begin{equation}\label{s10:eq:konishi-product}
+\rbox{d_1\big[A\,\mathcal O\big]=[A]\,d_1[\mathcal O]=\frac{\ii\sqrt2}{2}\,\alphag\,T({\rm adj})\,\big[A\,\kappa_{CD}\bar\lambda_{\dot a}{}^C\bar\lambda^{\dot aD}\big]}
+\end{equation}
+\origin{holomorphic fan graphs: marked triangle of $\star_{\rm hol}$ at $\ghc\gamma\beta$; Gaussian pushforward $\pi$; matched coupling $\Wb(\hbar)=0$; no twist graph joins $A$, $\mathcal O$.}
+\end{calculation}
+
+\subsection{\texorpdfstring{$\mathcal N=4$}{N=4} super Yang--Mills theory at one loop}\label{sec:n4}
+
+\begin{axiom}[Input: superconformal BV data, Supplement~\S S.10.1]\label{s10:ax:n4}
+$\fg=\mathfrak{su}(N)$, Corollary~\ref{cor:n4-existence}; $\mathfrak{psl}(4|4)$ \cite{ChangYin}: $P_b$, $K_b$, $M_\omega$, $R_r$, $\Delta=2x^\mu\partial_\mu$, $Q(\xi)$, $S(\eta)$; $\mathbb W\cong\C^4$, $\mathbb S:=S_+\otimes\mathbb W\oplus S_-\otimes\mathbb W^*\ni\xi$, $\eta\in\mathbb S^*$:
+\begin{equation}\label{s10:eq:psl}
+\begin{gathered}
+[\Delta,\xi]=-\xi,\qquad [\Delta,\eta]=\eta,\qquad [\xi_1,\xi_2]=P_{v(\xi_1,\xi_2)},\\ [\xi,\eta]=\tfrac12(\xi,\eta)\Delta+M_{\xi\eta}+R_{\xi\eta},\qquad [K_b,P_{b'}]=(b,b')\Delta-2M_{b\wedge b'};
+\end{gathered}
+\end{equation}
+ghosts $c^{\mathsf x}$, $\mathsf x$ over a basis; Feynman gauge, finite local counterterm $\hbar S^{\rm fin}_1$~\cite{ESW}:
+\[
+\begin{gathered}
+S_{[k]}:=\text{part of degree }k\text{ in }c^{\mathsf x},\qquad S_{[1]}:\ \text{transformations on antifields},\qquad S_{[2]}:\ \text{closure},\\
+S+S_{[1]}+S_{[2]}\ \text{solves the}\ (\QBV+\dd_{\mathbb A})\ \text{master equation},\qquad \shb=s_{\rm ext}+\hbar s_1+\mathrm O(\hbar^2).
+\end{gathered}
+\]
+\end{axiom}
+
+\begin{definition}[One-loop superconformal components]\label{def:sc-components}
+$\shb\mathcal O=\shb|_{c=0}\mathcal O+\sum_{\mathsf x}c^{\mathsf x}X_\hbar(\mathsf x)\mathcal O+\mathrm O(c^2)$, $X_\hbar=X_0+\hbar X_1+\mathrm O(\hbar^2)$, $X_1(P_b)=X_1(M_\omega)=X_1(R_r)=0$:
+\begin{equation}\label{s10:eq:components}
+Q_\hbar(\xi)=Q_0(\xi)+\hbar Q_1(\xi):=X_\hbar(\xi),\qquad S_\hbar(\eta)=S_0(\eta)+\hbar S_1(\eta):=X_\hbar(\eta),\qquad X_1(\Delta)\mathcal O=2\gamma_{\mathcal O}\,\mathcal O ;
+\end{equation}
+$\gamma_{\mathcal O}$: anomalous dimension; $\mathbb V=\bigoplus_w\mathbb V_w$: classical BRST cohomology at $0$ by dimension; $\Upsilon$: $+1$ on $S_\pm\otimes\mathbb W$, $-1$ on $S_\pm\otimes\mathbb W^*$, $0$ on even generators; $\mathcal H_\Upsilon$: its dimension-$4$ functional.
+\end{definition}
+
+\begin{proposition}[What the one-loop components determine]\label{prop:n4-determine}
+(1) $x\mapsto-X_\hbar(x)$ represents $\mathfrak{psl}(4|4)$ on $\mathbb V\otimes\C[\hbar]/(\hbar^2)$: for $\xi,\xi'\in\mathbb S$, $\eta\in\mathbb S^*$, $b,b'\in\C^4$,
+\begin{equation}\label{s10:eq:relations}
+\begin{gathered}
+\{Q_1(\xi),S_0(\eta)\}+\{Q_0(\xi),S_1(\eta)\}=-\tfrac12(\xi,\eta)X_1(\Delta),\qquad [X_1(K_b),X_0(P_{b'})]=-(b,b')X_1(\Delta),\\
+\{Q_1(\xi),Q_0(\xi')\}+\{Q_0(\xi),Q_1(\xi')\}=0,\qquad [X_1(\Delta),Q_0(\xi)]=[X_1(\Delta),S_0(\eta)]=0 .
+\end{gathered}
+\end{equation}
+(2) If $S-S_{[2]}$, $\mathcal H_\Upsilon$ span degree-$0$ dimension-$4$ local $s_{\rm ext}$-cohomology, scheme changes send $X_1\mapsto X_1+[X_0,e]-a\,X_0\circ\Upsilon$ ($e\in\operatorname{End}\mathbb V$ weight preserving, $a\in\C$): $X_1(\Delta)$ and its eigenpairs are invariant.\par\noindent (3) $\mathcal O\in\mathbb V$, $X_1(\Delta)\mathcal O=2\gamma_{\mathcal O}\mathcal O$, $S_0(\eta)\mathcal O=S_1(\eta)\mathcal O=0$:
+\begin{equation}\label{s10:eq:lift}
+\rbox{S_0(\eta)\,Q_1(\xi)\,\mathcal O+S_1(\eta)\,Q_0(\xi)\,\mathcal O=-\gamma_{\mathcal O}(\xi,\eta)\,\mathcal O}
+\end{equation}
+so $Q_0(\xi)\mathcal O=0$, $\gamma_{\mathcal O}(\xi,\eta)\neq0$ give $Q_1(\xi)\mathcal O\neq0$. (4) A simple summand $\mathbb M\subset\mathbb V$, generated in lowest dimension, with $X_1(\Delta)|_{\mathbb M}=0$: $X_1|_{\mathbb M}=[X_0,e_{\mathbb M}]$.
+\origin{one-loop graphs of the original theory; scheme freedom $[X_0,e]$, $X_0\circ\Upsilon$ (Proposition~\ref{prop:three-sources}).}
+\end{proposition}
+\begin{proof}
+(1) $\shb^2=0$ at ghost arity two: $[X_\hbar(\mathsf x),X_\hbar(\mathsf y)\}=-X_\hbar([\mathsf x,\mathsf y])$, order $\hbar$, \eqref{s10:eq:psl}.\par\noindent (2) Counterterms reduce to $s_{\rm ext}\varphi+a_g(S-S_{[2]})+a\,\mathcal H_\Upsilon$, $a_g\in\C$. (3) (1) at $\mathcal O$. (4) Whitehead's first lemma, PBW. \sTenSupp{n4}{\S S.10.2}.
+\end{proof}
+
+\begin{proposition}[Two-point Ward identity]\label{prop:n4-ward}
+$\mathsf C_L$: $-\hbar^{-1}\times$ connected two-source correlator, $\mathsf C_\infty:=\lim_{L\to\infty}\mathsf C_L|_{\Phi=0}$; $\mathcal O_{1,2}$ disjoint, gauge invariant, of ghost number $0$, $\shb|_{c=0}\mathcal O_a=\mathrm O(\hbar^2)$:
+\begin{equation}\label{s10:eq:ward}
+\rbox{\mathsf C_\infty\big(X_\hbar(\mathsf y)\mathcal O_1,\mathcal O_2\big)+(-1)^{|\mathsf y||\mathcal O_1|}\,\mathsf C_\infty\big(\mathcal O_1,X_\hbar(\mathsf y)\mathcal O_2\big)=\mathrm O(\hbar^2)}
+\end{equation}
+for $\mathsf y\in\{P_b,M_\omega,R_r,\Delta,Q(\xi),S(\eta)\}$, where all limits converge; along $K_b$, $\mathsf C_L$ grows as $\log L$.
+\origin{one-loop graphs of the original theory at separated points.}
+\end{proposition}
+\begin{proof}
+At separation $d$ the cutoff-$\varepsilon$ defect is $\mathrm O(\ee^{-d^2/(8\varepsilon)})$; at $\Phi=0$, $\mathsf y$-arity one the adjoint-linear terms vanish; $K_L\to0$. \sTenSupp{n4}{\S S.10.3}.
+\end{proof}
+
+\begin{axiom}[Input: Konishi and $\mathbf{20}'$, Paper~I, Theorem~\Iref{thm:n4}]\label{s10:ax:konishi-n4}
+Paper~I's one-loop dilatation is $X_1(\Delta)$; $Y$ traceless symmetric; Konishi $\mathcal K$, $\mathbf{20}'$ operator $\mathcal O_Y$, ghost pair $\xi,\xi'$, descendant $B_V$:
+\[\begin{gathered}\mathcal K:=\kappa_{AB}\phi_m{}^A\phi_m{}^B,\qquad \mathcal O_Y:=Y^{mn}\kappa_{AB}\phi_m{}^A\phi_n{}^B,\\
+\xi=u_+\otimes w,\qquad \xi'=u_-\otimes w,\qquad B_V:=\kappa_{AB}Q_0(\xi)V_\mu{}^A\,Q_0(\xi')V^{\mu B}:\end{gathered}\]
+\begin{equation}\label{s10:eq:konishi-n4}
+\begin{gathered}
+X_1(\Delta)\mathcal K=2\gamma_{\mathcal K}\mathcal K,\qquad \gamma_{\mathcal K}=6N\alphag~\text{\cite{BKRS2000}},\qquad \big[Q_1(\xi)Q_0(\xi')\mathcal K\big]=\frac{\gamma_{\mathcal K}}2[B_V]=3N\alphag[B_V],\\
+X_1(\Delta)\mathcal O_Y=0,\qquad \big[Q_1(\xi)Q_0(\xi')\mathcal O_Y\big]=0\qquad\big(\text{classes mod }(s_{\rm ext}|_{c=0}+Q_0(\xi))\text{-exact terms}\big).
+\end{gathered}
+\end{equation}
+\end{axiom}
+
+\begin{calculation}[Benchmark: the Konishi anomaly is the first page differential]\label{ex:konishi}
+$\fg$ compact, $\cR$ any representation, $\Wb(\hbar)=\Wb=0$; $\bar\phi_I\psit{}^I$ is $s$-closed, $\pi_\infty(\bar\phi_I\psit{}^J)=\ii\sqrt2\,\gamma_I\beta^J$~\eqref{s04:eq:dictionary}.
+\step{1}{Graph} Figure~\ref{s10:fig:ring}(c): $n=1$ fan on $\gamma_I(x_0)\beta^J(x_1)$, chain $v_0$--$v_1$, external $\partial_{+\dot a}\ghc^C$, $\partial_+{}^{\dot a}\ghc^E$.
+\step{2}{Rules} Vertices $\ii g\,\ghc^A(t_A)^J{}_I\gamma_J\beta^I$~\eqref{eq:Shol}; propagators~\eqref{s02:eq:hol-prop}; kernel $\frac{\alphag}{4g^2}\partial_{+\dot a}\otimes\partial_+{}^{\dot a}$ on $R_1$~\eqref{eq:fan}.
+\step{3}{Integral} Proposition~\ref{prop:fan}, $n=1$; $\vol R_1=\frac12$ (Definition~\ref{s08:def:Rn}); two vertices: $g^2\cdot\frac{\alphag}{4g^2}=\frac14\alphag$:
+\[
+s^{\rm hol}_1\big[\gamma_I(x_0)\beta^J(x_1)\big]=\frac{\alphag}4\,(t_C)^K{}_I(t_E)^J{}_K\int_{R_1}\dd\alpha\,\dd\beta\;\partial_{+\dot a}\ghc^C\big(x(\alpha)\big)\,\partial_+{}^{\dot a}\ghc^E\big(x(\beta)\big).
+\]
+\step{4}{Value} $x_0=x_1$, $J=I$, $(t_C)^K{}_I(t_E)^I{}_K=\tr_\cR(t_Et_C)$; $\pi_\infty^{-1}(\partial_{+\dot a}\ghc^C\partial_+{}^{\dot a}\ghc^E)=4\bar\lambda_{\dot a}{}^C\bar\lambda^{\dot aE}$; $\ii\sqrt2\cdot\frac14\cdot\frac12\cdot4=\frac{\ii\sqrt2}2$:
+\begin{equation}\label{s10:eq:konishi}
+\rbox{d_1\big[\bar\phi_I\psit{}^I\big]=\big[s_1\big(\bar\phi_I\psit{}^I\big)\big]=\frac{\ii\sqrt2}{2}\,\alphag\,\big[\tr_\cR(t_Ct_E)\,\bar\lambda_{\dot a}{}^C\bar\lambda^{\dot aE}\big]\in\BPS_1}
+\end{equation}
+the Konishi anomaly~\cite{Konishi,CDSW}; Proposition~\ref{prop:konishi-norm}, Paper~I, Calculation~\Iref{calc:konishi}; every scheme (Theorem~\ref{thm:bracket-law}).
+\origin{holomorphic fan graphs $s^{\rm hol}_1$ ($n=1$ Laman core) through the Gaussian pushforward $\pi$ ($\psit\mapsto\ii\sqrt2\beta$, $\bar\lambda\mapsto-\frac12\partial_+\ghc$), matched coupling $\Wb(\hbar)=0$; dressing $\Xi_L$, gauge transport $(t,t')$: $s$-exact on $\BPS_1$.}
+\end{calculation}

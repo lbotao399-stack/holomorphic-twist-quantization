@@ -1,0 +1,304 @@
+% s08_freedoms.tex -- Section 8 (writer D). Sources: source/reader_export §7 (wording), ../II_costello/sec7_freedom.tex
+% (equations), stage34/gauge_family, stage34/complex_rep, stage34/abelian (records). Local macros carry the prefix sOe.
+\providecommand{\sOeLa}{\log\tfrac32}
+\providecommand{\sOeLb}{\log\tfrac43}
+\providecommand{\sOeQ}{(\QBV+\dsusy)}
+\section{Every freedom at one loop: the gauge path and the scheme}\label{sec:freedoms}
+
+\storyline{What moves along the gauge path $(\sigma,t,t')$ and under a change of scheme, and what stays?}{\eqref{s08:eq:path}, \eqref{s08:eq:transport}, \eqref{s08:eq:ren-bracket}}
+
+\subsection{The gauge parameter in the Feynman rules}
+
+\begin{proposition}[The $\sigma$-dependent lines and the bulk counterterm]\label{prop:gauge-lines}
+Superscript $\sigma$: computed with $\QGF_{\rm cov}(\sigma)$ (Proposition~\ref{prop:std-gauge}). With $D'^\ddagger$ below, $\QBV$, $\dsusy$, $S_{\rm int}$, letters are $\sigma$-free; three rules carry $\sigma$:
+\begin{equation}\label{s08:eq:lines}
+\begin{gathered}
+D'^\ddagger_A:=D^\ddagger_A+\ii\ghc'_A\quad(=0\ \text{on}\ \mathcal L_{\Psi_1}),\\
+\text{(a)}\ \ \langle V_\mu{}^A(-k)\,D^B(k)\rangle_\sigma=-\hchg{\sigma}\,\kappa^{AB}k_\mu\mathcal D_{\eps,L}(k),\qquad
+\text{(b)}\ \ \langle\ghc^A(-k)\,D'^\ddagger_B(k)\rangle_\sigma=\ii\hchg{(1-\sigma)}\,\delta^A{}_B\mathcal D_{\eps,L}(k),\\
+\text{(c)}\ \ \ghc^A\ \xrightarrow{\ -\ii(\partial_{-\dot c}\bar\lambda^{\dot c})^AD'^\ddagger_A\ \in\ \SsusyBV\ }\ \lambda_+{}^B:\quad \hchg{(1-\sigma)}\,k^2\mathcal D_{\eps,L}(k)^2\times(\text{unit }\ghc\text{--}\lambda_+\text{ contraction}).
+\end{gathered}
+\end{equation}
+Every $\sigma$-dependent one-loop graph carries $\sigma-1$, of degree $\le6$ in $\sigma$; with $A_S$, $\delta S_1$ of Lemma~\ref{lem:ct-trio}, $O_1$ of Axiom~\ref{ax:costello}, $\mathcal X$ a letter, $\Xi_\sigma$ local:
+\begin{equation}\label{s08:eq:bulk-sigma}
+\begin{gathered}
+S^{{\rm CT},\sigma}_{{\rm int},1}(\eps)=-A_S^\sigma\log(\eps\mu_0^2)+\eps^{-1}B_S^\sigma+\delta S_1^\sigma,\qquad B_S^\sigma=B_S^1,\qquad A_S^\sigma-A_S^1=\sOeQ\,\Xi_\sigma,\\
+O_1^\sigma-O_1^1=-\sOeQ\big(\delta S_1^\sigma-\delta S_1^1\big),\qquad \big\{\delta S_1^\sigma-\delta S_1^1,\mathcal X\big\}_0=0,\qquad \partial_\sigma(\text{kinetic, Yukawa})=0 .
+\end{gathered}
+\end{equation}
+\origin{gauge transport: \eqref{s08:eq:lines} enters the operator cut $\Cop$, the bulk cut $\Cbulk$ and, through $A_S^\sigma$, the action counterterm $\FS$.}
+\end{proposition}
+
+\begin{proof}
+Table~\ref{tab:rules} and Lemma~\ref{lem:nolog} (an insertion adds a proper time; polygons of at most six lines):
+\[
+\begin{gathered}
+\langle\ghc D'^\ddagger\rangle_\sigma=\langle\ghc D^\ddagger\rangle_\sigma+\ii\langle\ghc\ghc'\rangle_\sigma=(-\ii\sigma+\ii)\mathcal D,\qquad \text{(a)}_\sigma-\text{(a)}_1=(1-\sigma)\kappa^{AB}k_\mu\mathcal D,\\
+\text{logarithms}:\ \log2,\ \sOeLa\ \ (\text{no insertion}),\qquad \sOeLb,\ \log\tfrac54\ \ (\text{insertions}).
+\end{gathered}
+\]
+One two-point vertex per loop line; matter lines $\sigma$-free; the rest of $\QGF_{\rm cov}(\sigma)-\Qstd$ ends on $\ghc'^\ddagger$, $B'^\ddagger$, absent from vertices and letters. Bulk bubbles: \ghkey{family}{record}.
+\end{proof}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,lbl/.style={font=\scriptsize},tag/.style={font=\scriptsize\bfseries}]
+  \begin{scope}[shift={(0,2.2)}]
+    \node[tag] at (-0.95,0) {(a)};
+    \draw[fglu] (0,0) -- (0.8,0); \fill (0.8,0) circle (1.3pt); \draw[faux] (0.8,0) -- (1.6,0);
+    \node[lbl,anchor=east] at (-0.02,0) {$V_\mu{}^A$}; \node[lbl,anchor=west] at (1.62,0) {$D^B$};
+  \end{scope}
+  \begin{scope}[shift={(0,1.35)}]
+    \node[tag] at (-0.95,0) {(b)};
+    \draw[fghoa] (0.8,0) -- (0,0); \fill (0.8,0) circle (1.3pt); \draw[fcon] (0.8,0) -- (1.6,0);
+    \node[lbl,anchor=east] at (-0.02,0) {$\ghc^A$}; \node[lbl,anchor=west] at (1.62,0) {$D'^\ddagger_B$};
+  \end{scope}
+  \begin{scope}[shift={(0,0.45)}]
+    \node[tag] at (-0.95,0) {(c)};
+    \draw[fghoa] (0.9,0) -- (0,0); \draw[fcon] (0.9,0) -- (1.55,0);
+    \node[rectangle,draw=black!85,fill=white,minimum size=2.4mm,inner sep=0pt] (dd) at (1.55,0) {};
+    \draw[ffer] (1.55,0) -- (2.35,0); \draw[ffer] (3.15,0) -- (2.35,0);
+    \node[lbl,anchor=east] at (-0.02,0) {$\ghc^A$}; \node[lbl,anchor=west] at (3.17,0) {$\lambda_+{}^B$};
+  \end{scope}
+  \begin{scope}[shift={(6.0,1.3)}]
+    \node[tag] at (-0.55,1.05) {(d)};
+    \node[fins,label=left:{\scriptsize$\bar\phi_I\psit{}^J$}] (O) at (0.2,0) {};
+    \node[fvtx] (I1) at (1.6,0.75) {}; \node[fvtx] (I2) at (1.6,-0.75) {};
+    \draw[fbos] (I1) -- node[lbl,above left=-1pt] {$k_1$} (O);
+    \draw[ffer] (O) -- node[lbl,below left=-1pt] {$k_3$} (I2);
+    \draw[fglu] (I2) -- (1.6,0); \fill (1.6,0) circle (1.3pt); \draw[faux] (1.6,0) -- (I1);
+    \draw[fbos] (2.35,1.0) -- (I1); \draw[ffer] (I2) -- (2.35,-1.0);
+    \node[lbl,anchor=west] at (1.66,0) {$k_2$};
+    \node[lbl,anchor=west] at (2.38,1.0) {$\bar\phi_N$}; \node[lbl,anchor=west] at (2.38,-1.0) {$\psit{}^K$};
+  \end{scope}
+  \begin{scope}[shift={(10.0,1.3)}]
+    \node[tag] at (-0.55,1.05) {(e)};
+    \node[fins] (O) at (0.2,0) {};
+    \node[fvtx] (I1) at (1.6,0.75) {}; \node[fvtx] (I2) at (1.6,-0.75) {};
+    \draw[fcut] (O) -- node[lbl,above left=-1pt] {$\check K_\eps$} (I1);
+    \draw[ffer] (O) -- (I2);
+    \draw[fghoa] (I1) -- (1.6,0); \fill (1.6,0) circle (1.3pt); \draw[fcon] (1.6,0) -- (I2);
+    \node[lbl,anchor=west] at (1.66,0.3) {$\ghc$}; \node[lbl,anchor=west] at (1.66,-0.35) {$D'^\ddagger$};
+    \node[lbl,anchor=west] at (1.72,-0.95) {$=0$};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a)--(c) the rules \eqref{s08:eq:lines} (square: two-point vertex of $\SsusyBV$); (d) the exchange triangle, (a) on $k_2$; (e) a cut on $k_1$, (b) on $k_2$.}
+\label{s08:fig:lines}
+\end{figure}
+
+\subsection{Core example 3: the Konishi operator along the whole gauge path}
+
+\begin{calculation}[The colour-open Konishi operator along $\sigma$, $t$, $t'$]\label{calc:konishi-family}
+Input: $\mathcal O:=\mathcal O_{{\rm Kon},I}{}^J=\bar\phi_I\psit{}^J$, general $(\fg,\cR,W,\Wb)$ (Section~\ref{sec:konishi}), two-field outputs. Output: \eqref{s08:eq:kon-s1}, Table~\ref{s08:tab:family}, \eqref{s08:eq:path}.
+\step{1}{Graph} Both letters are matter: $\sigma$ sits on the middle line $k_2$ (Figure~\ref{s08:fig:lines}(d), (e)); a cut on $k_2$ leaves two $\sigma$-free matter lines:
+\begin{equation}\label{s08:eq:kon-graphs}
+\begin{gathered}
+\text{(d)}:\ k_2=\langle V_\mu D\rangle_\sigma;\qquad
+\text{(e)}\ \text{(and the cut on }k_3\text{)}:\ I_1=-\ii g\,\ghc^A\bar\phi_N(t_A)^N{}_I\bar\phi^{\ddagger I},\quad k_2=\langle\ghc D'^\ddagger\rangle_\sigma,\\
+\frac{\delta(-S_{\rm int})}{\delta D'^\ddagger_B}=\ii g\,\xi^aC^B{}_{CD}V_{a\dot b}{}^C\bar\lambda^{\dot bD}-gC^B{}_{CD}\ghc^CD^D\quad\Longrightarrow\quad\text{(e)}=0 .
+\end{gathered}
+\end{equation}
+\step{2}{Rules} One generator per matter vertex, colour $\kappa^{AB}(t_A)^N{}_I(t_B)^J{}_K$; by \eqref{s08:eq:lines}(a), (d) $=-\hchg{\sigma}\times$(gluon exchange).
+\step{3}{Integral} $\int\frac{\dd^4q}{(2\pi)^4}=\frac1{16\pi^2}\int q^2\,\dd(q^2)$ and Frullani's integral:
+\begin{equation}\label{s08:eq:kon-int}
+\int\!\frac{\dd^4q}{(2\pi)^4}\,q^2\mathcal D_{\eps,L}(q)^3=\frac1{16\pi^2}\log\frac{L(2\eps+L)^3}{\eps(\eps+2L)^3}\ \xrightarrow{\ \eps\to0^+\ }\ \frac{\log(L\mu_0^2/8)-\log(\eps\mu_0^2)}{16\pi^2}.
+\end{equation}
+\step{4}{Value} (gluon)$+$(d)$=\hchg{(1-\sigma)}g^2\kappa^{AB}(t_A)^N{}_I(t_B)^J{}_K\bar\phi_N\psit{}^K\times$\eqref{s08:eq:kon-int}: the $\sigma$-part of Lemma~\ref{lem:konishi-ct}. With $s_0\bar\phi_N$, $s_0\psit{}^M$ of Definition~\ref{def:letters}:
+\begin{equation}\label{s08:eq:kon-s0ct}
+\begin{aligned}
+s_0\big(\mathcal O^{{\rm CT},\sigma}_{1}-\mathcal O^{{\rm CT},1}_{1}\big)\big|_{\ghc\bar\phi\psit}
+&=\hchg{(1-\sigma)}\tfrac12\alphag\log(\eps\mu_0^2)\kappa^{AB}(t_A)^N{}_I(t_B)^J{}_M\\&\qquad\times\ii g\ghc^C\big(\bar\phi_K(t_C)^K{}_N\psit{}^M-\bar\phi_N(t_C)^M{}_K\psit{}^K\big)\\
+&=\big(\big(s_0\mathcal O\big)^{{\rm CT},\sigma}_1-\big(s_0\mathcal O\big)^{{\rm CT},1}_1\big)\big|_{\ghc\bar\phi\psit}\qquad\text{by}\ \ [\kappa^{AB}t_A\otimes t_B,\,t_C\otimes1+1\otimes t_C]=0,
+\end{aligned}
+\end{equation}
+\begin{equation}\label{s08:eq:kon-s1}
+\rbox{s_1^\sigma\mathcal O-s_1^1\mathcal O=\underbrace{\Cop^\sigma-\Cop^1+\Cbulk^\sigma-\Cbulk^1}_{0\ \text{(Step 1)}}+\underbrace{\FS^\sigma-\FS^1}_{0\ \eqref{s08:eq:bulk-sigma}}+\underbrace{\FO^\sigma-\FO^1}_{0\ \eqref{s08:eq:kon-s0ct}}=0 .}
+\end{equation}
+Along $t$, $t'$: Lemma~\ref{lem:konishi-ct}, Proposition~\ref{prop:konishi} ($\Theta_{\diamond,I}{}^J$, $U_I{}^J(t)$, $\mathcal A(\Gamma^{\rm std}_{{\rm op},W\Wb})$ there), $\Qmid=\Qsplit$ on matter (Lemma~\ref{lem:homotopy}); Table~\ref{s08:tab:family}:
+\begin{equation}\label{s08:eq:path}
+\begin{gathered}
+t_\diamond:=0,\ t,\ 1\ \ \text{on the}\ \sigma\text{-},\ t\text{-},\ t'\text{-segments},\\
+\rbox{s_1^\diamond\,\mathcal O=s_1^{\rm split}\,\mathcal O+\sOeQ\,U_I{}^J(t_\diamond)\qquad\text{at every gauge}\ \diamond\ \text{of the path}.}
+\end{gathered}
+\end{equation}
+\origin{gauge transport: operator counterterm $\FO$ carries the $\sigma$-logarithm and cancels it; the cuts $\Cop+\Cbulk$ move with $t$ by $\sOeQ U_I{}^J(t)$.}
+\end{calculation}
+
+\begin{table}[!htbp]
+\centering\scriptsize\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\linewidth}{@{}l l >{\raggedright\arraybackslash}X c >{\raggedright\arraybackslash}X c@{}}
+\toprule
+gauge $\diamond$ & varying lines & $\mathcal O^{\rm CT}_{{\rm Kon},I,1,\rm div}{}^J\big/\log(\eps\mu_0^2)$ & $S^{\rm CT}_{{\rm int},1}|_{F\bar F}$ & $\Theta_{\diamond,I}{}^J=-\vartheta\,s_1^\diamond\mathcal O$ & $U_I{}^J(t_\diamond)$\\
+\midrule
+$\QGF_{\rm cov}(\sigma)$ & \eqref{s08:eq:lines} & $\hchg{(1-\sigma)}\tfrac12\alphag\kappa^{AB}(t_A)^N{}_I(t_B)^J{}_K\bar\phi_N\psit{}^K$ $-\tfrac1{16\pi^2}W_{IKM}\Wb^{JMN}\bar\phi_N\psi_+{}^K$ & $-\frac1{32\pi^2}$ & $\Theta_{{\rm std},I}{}^J$ & $U_I{}^J(0)$\\
+$\QGF_{t,0}$ & $P_t$, Table~\ref{tab:rules} & $-\tfrac{\hchg{(1-t)^2}}{16\pi^2}W_{IKM}\Wb^{JMN}\bar\phi_N\psi_+{}^K$ & $-\frac{\hchg{(1-t)^2}}{32\pi^2}$ & $\hchg{(1-t)}\Theta_{\rm std}|_{g^2}+\hchg{(1-t)^2}\mathcal A(\Gamma^{\rm std}_{{\rm op},W\Wb})$ $+\hchg{t}\,\Theta_{\rm split}$ & $U_I{}^J(\hchg t)$\\
+$\QGF_{1,t'}$ & $P_{1,t'}$, vector sector & $0$ & $0$ & $\Theta_{{\rm split},I}{}^J$ & $0$\\
+\bottomrule
+\end{tabularx}
+\caption{Core example 3 on the path $\QLF\xrightarrow{\sigma}\Qstd\xrightarrow{t}\Qmid\xrightarrow{t'}\Qsplit$; $S^{\rm CT}_{{\rm int},1}|_{F\bar F}$ multiplies $\log(\eps\mu_0^2)(\Wb W)^K{}_M\!\int\!F^M\bar F_K$; red: path factors.}
+\label{s08:tab:family}
+\end{table}
+
+\subsection{Every pair along \texorpdfstring{$\sigma$}{sigma}: the transport of \texorpdfstring{$s_1$}{s1}}
+
+\begin{theorem}[$\sigma$-transport of the one-loop supercharge on pairs]\label{thm:transport}
+$\cR=\mathrm{adj}$, $W$ arbitrary, $\mathcal O=\kappa_{AB}\mathcal X^A\mathcal Y^B$ a pair of Table~\ref{s08:tab:r} other than $\tr(\ft\ft)$, $\kappa^{AB}T_A^{(\mathcal X)}T_B^{(\mathcal Y)}=-C_2(\fg)$ on $\mathcal O$ ($T_A^{(\mathcal X)}$: generator on $\mathcal X$), two-field outputs, $A_{\mathcal O},A_P$ of Lemma~\ref{lem:ct-trio}:
+\begin{resultbox}
+\begin{gather}
+\mathcal O^{{\rm CT},\sigma}_{1,\rm div}-\mathcal O^{{\rm CT},1}_{1,\rm div}=\tfrac12\alphag\,\hchg{r_{\mathcal{XY}}(\sigma)}\,C_2(\fg)\log(\eps\mu_0^2)\,\mathcal O+(\text{mixing}),\label{s08:eq:r}\\
+\sOeQ\big(A_{\mathcal O}^\sigma-A_{\mathcal O}^1\big)-\big\{A_S^\sigma-A_S^1,\mathcal O\big\}_0=A_P^\sigma-A_P^1,\label{s08:eq:trio}
+\end{gather}
+\begin{equation}\label{s08:eq:transport}
+s_1^\sigma\mathcal O-s_1^{\sigma'}\mathcal O=\sOeQ\big(U_\sigma\mathcal O-U_{\sigma'}\mathcal O\big),\qquad U_1=0,\qquad \big[s_1^\sigma\mathcal O\big]=\big[s_1^1\mathcal O\big]\ \text{of Proposition~\ref{prop:pairs}},
+\end{equation}
+\end{resultbox}
+$U_\sigma\mathcal O$ polynomial in $\sigma$, \eqref{s08:eq:U} on pairs with $\ft$, zero on the others; poles, one-field outputs and the class are $\sigma$-free; the class is free of $\sOeLa,\sOeLb,\log\frac54$.
+On $\tr(\ft\ft)$: $\sOeQ(s_1^\sigma-s_1^1)\mathcal O+(s_1^\sigma-s_1^1)(s_0\mathcal O)=0$.
+\origin{gauge transport: the $\sigma$-logarithms of $\FO$ and $\FS$ cancel by \eqref{s08:eq:trio}; $U_\sigma$ collects finite parts of the cuts $\Cop$, $\Cbulk$.}
+\end{theorem}
+
+\begin{table}[!htbp]
+\centering\footnotesize\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}l l@{}}
+\toprule
+$r_{\mathcal{XY}}(\sigma)$ & pairs $\mathcal{XY}$ ($\partial:=\partial_{+\dot+}$, $\partial':=\partial_{+\dot-}$; m: plus mixing; cl: class form)\\ \midrule
+$\hchg{(1-\sigma)(1+\sigma)}$ & $\ghc\bar\phi$,\ $\ghc\psit$,\ $\ghc\ft$ m,\ $\partial\ghc\,\partial'\ghc$ cl,\ $\partial\ghc\,\ghc$ cl\\
+$\tfrac12\hchg{(1-\sigma)(1+\sigma)}$;\ \ $\tfrac12\hchg{(1-\sigma)(3+\sigma)}$ & $\partial\ghc\,\psit$,\ $\partial\ghc\,\ft$ m;\ \ $\partial\ghc\,\bar\phi$ cl\\
+$2\hchg{(1-\sigma)}$;\ \ $\hchg{1-\sigma}$;\ \ $\tfrac12\hchg{(1-\sigma)}$ & $\bar\phi\bar\phi$;\ \ $\bar\phi\psit$,\ $\ft\bar\phi$ m,\ $\bar\phi\,\partial\psit$ m;\ \ $\partial\bar\phi\,\psit$\\
+$0$ & $\ghc\ghc$,\ $\psit\psit$,\ $\ft\psit$,\ $\ft\ft$\\
+\bottomrule
+\end{tabular}
+\caption{$r_{\mathcal{XY}}(\sigma)$ of \eqref{s08:eq:r}: line (a) in every row, (b) with $1+\sigma$, $3+\sigma$, (c) on $\ghc\ft$, $\partial\ghc\,\ft$, cl; $W,\Wb$ add no $\sigma$; derivative rows at $W=\Wb=0$.}
+\label{s08:tab:r}
+\end{table}
+
+$\partial:=\partial_{+\dot+}$, $v_1(Y):=\tr(V_{+\dot a}\partial_+{}^{\dot a}Y)$, $v_2(Y):=\tr((\partial_+{}^{\dot a}V_{+\dot a})Y)$, $v_3(Y):=\tr((\partial V_{+\dot a})\partial_+{}^{\dot a}Y)$, $v_{\bar\lambda}:=\tr(V_{+\dot a}\bar\lambda^{\dot a})$; units $\frac12\alphag$; symmetrized outputs:
+\begin{equation}\label{s08:eq:U}
+\begin{aligned}
+U_\sigma(\ft\psit)&=\ii\hchg{(\sigma-1)}\big(\tfrac16-\sOeLa\big)v_2(\psit),\qquad
+U_\sigma(\ft\bar\phi)=-\ii\hchg{(\sigma-1)}\big(\tfrac16+\sOeLa\big)\big(v_1(\bar\phi)+v_2(\bar\phi)\big),\\
+U_\sigma(\ghc\ft)&=-\ii\hchg{(\sigma-1)}\Big[\hchg{(\sigma+1)}\Big(\big(\tfrac16+\sOeLa\big)v_1(\ghc)+\tfrac13v_2(\ghc)\Big)+4\big(\sOeLa-\sOeLb\big)v_{\bar\lambda}\Big],\\
+U_\sigma(\partial\ghc\,\ft)&=\ii\hchg{(\sigma-1)}\Big[\sOeLa\Big(\tfrac12v_3(\ghc)-\tfrac{2\hchg{\sigma}+5}6v_1(\partial\ghc)-v_2(\partial\ghc)-\partial v_{\bar\lambda}\Big)\\
+&\hphantom{=\ii\hchg{(\sigma-1)}\Big[}+\sOeLb\Big(-\tfrac12v_3(\ghc)+\tfrac12v_1(\partial\ghc)+\tfrac12v_2(\partial\ghc)+\partial v_{\bar\lambda}\Big)\Big].
+\end{aligned}
+\end{equation}
+
+\begin{proof}
+A gauge path is a homotopy (Axiom~\ref{ax:costello}(3)) and conjugates $\shb$ (Proposition~\ref{s03:prop:freedoms}); at one loop, on two-field outputs of closed $\mathcal O$,
+\[
+s_1^\sigma-s_1^{\sigma'}=\big[s_0,U_\sigma-U_{\sigma'}\big]+\big\{\delta S_1^\sigma-\delta S_1^{\sigma'},-\big\}_0,\qquad \big[s_0,U_\sigma\big]\mathcal O=\sOeQ\,U_\sigma\mathcal O .
+\]
+The derivation vanishes on letters by \eqref{s08:eq:bulk-sigma}; \eqref{s08:eq:trio} is Lemma~\ref{lem:ct-trio}(3) at $\sigma$ minus at $1$, $A_1$ being $\sigma$-free. Graphs as polynomials in $\sigma$: \ghkey{family}{record}; $\sigma=1$: Proposition~\ref{prop:pairs}.
+\end{proof}
+
+\subsection{A complex representation with a superpotential}
+
+\begin{calculation}[$\mathfrak u(2)$ with quarks and a singlet]\label{ex:complex-rep}
+Input: $\cR=\mathbf2\oplus\bar{\mathbf2}\oplus\mathbf1$ ($\mathsf Q^a$, $\tilde{\mathsf Q}_a$, $\Phi_{\rm s}$), $W=y\,\Phi_{\rm s}\tilde{\mathsf Q}_a\mathsf Q^a+\frac y3\Phi_{\rm s}^3$, $\Wb=W^\dagger$, $\mathcal O_{(I)}$ of Section~\ref{sec:konishi}. Output: Table~\ref{s08:tab:gamma} for
+\begin{equation}\label{s08:eq:K}
+K_{\mathsf Q}:=\textstyle\sum_a\mathcal O_{(\mathsf Q^a)},\quad K_{\tilde{\mathsf Q}}:=\sum_a\mathcal O_{(\tilde{\mathsf Q}_a)},\quad K_{\rm s}:=\mathcal O_{(\rm s)},\quad K:=\mathcal O_{\rm Kon}=K_{\mathsf Q}+K_{\tilde{\mathsf Q}}+K_{\rm s},\quad K_{\rm B}:=K_{\mathsf Q}-K_{\tilde{\mathsf Q}}.
+\end{equation}
+\step{1}{Graph} The pair graphs of Proposition~\ref{prop:pairs} with complex matter in $\Qstd$, $\Qsplit$; the $D$-tadpole of the Abelian factor.
+\step{2}{Rules} $W_{\mathsf Q^a\tilde{\mathsf Q}_b\Phi_{\rm s}}=y\delta^a{}_b$, $W_{\rm sss}=2y$; bulk bubbles in $\Qstd$, $N_\varphi:=\int\varphi^\ddagger\varphi$, $\gamma_I$ of Lemma~\ref{lem:konishi-ct}:
+\begin{equation}\label{s08:eq:AS}
+\begin{gathered}
+(\Wb W)^{\mathsf Q}{}_{\mathsf Q}=(\Wb W)^{\tilde{\mathsf Q}}{}_{\tilde{\mathsf Q}}=2|y|^2,\quad (\Wb W)^{\rm s}{}_{\rm s}=8|y|^2,\quad \gamma_{\mathsf Q}=\gamma_{\tilde{\mathsf Q}}=|y|^2,\quad \gamma_{\rm s}=4|y|^2,\\
+A_S\big|_{\text{matter}}=\sOeQ\sum_I\Big[\frac{(\Wb W)^I{}_I}{64\pi^2}\big(N_{\Phi^I}+N_{\bar\Phi_I}\big)+C_2(\cR_I)\alphag N_{\bar\psi_I}\Big],\qquad B_S\ni C_2(\cR)\alphag\bar\phi_I\phi^I,\\
+\delta S_1\ni\tfrac34C_2(\cR)\alphag\,\partial_\mu\bar\phi_I\partial^\mu\phi^I,\qquad \{B_S,\mathcal X\}_0=\{\delta S_1,\mathcal X\}_0=0 .
+\end{gathered}
+\end{equation}
+\step{3}{Integral} Vertex logarithms: Lemma~\ref{lem:konishi-ct}; field parts: the $N_\varphi$ terms of \eqref{s08:eq:AS}; the $D$-tadpole, by $\int\frac{\dd^4q}{(2\pi)^4}\ee^{-\tau q^2}=\frac1{16\pi^2\tau^2}$:
+\begin{equation}\label{s08:eq:tadpole}
+g\tr_\cR(t_A)\!\int\!\dd^4x\,D^A\int_\eps^L\!\frac{\dd\tau}{16\pi^2\tau^2}=\frac{\alphag}{2g}\tr_\cR(t_A)\big(\eps^{-1}-L^{-1}\big)\!\int\!\dd^4x\,D^A .
+\end{equation}
+\step{4}{Value} Table~\ref{s08:tab:gamma}; a Fayet--Iliopoulos counterterm removes \eqref{s08:eq:tadpole}; vertex $+$ field gives the $6$ of Lemma~\ref{lem:konishi-ct}:
+\begin{equation}\label{s08:eq:cr-value}
+\begin{gathered}
+\mathcal O^{\rm CT,split}_1\big|_{\rm pairs}=0,\qquad \text{vertex}(K)=2\,\text{field}(K),\qquad \gamma(K_{\rm B})=0,\\ \partial_\zeta\big(S^{\rm CT}_{\rm int},\shb,s_n\big)\big|_{S_{\rm int}+\zeta_a\int\dd^4x\,D^a}=0\ \ (\text{Abelian factors of }\fg).
+\end{gathered}
+\end{equation}
+$W$ enters $\Qstd$ through exact terms; $K_{\mathsf Q},K_{\tilde{\mathsf Q}},K_{\rm B}$ use $s^{(1)}(A_1)$ (\ghkey{complexrep}{records}; FI: \ghkey{abelian}{record}).
+\origin{operator counterterm $\FO$ (vertex) and action counterterm $\FS$ (rescalings $N_\varphi$); the classes come from the cuts $\Cop+\Cbulk$ (Proposition~\ref{prop:pairs}).}
+\end{calculation}
+
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}l c c c | l c c c@{}}
+\toprule
+operator & vertex & field & $\gamma$ & operator & vertex & field & $\gamma$\\
+\midrule
+$K_{\mathsf Q}$ & $(0,2,4)$ & $(2,0,0)$ & $(2,2,4)$ & $K_{\rm B}$ & $(-2,2,0)$ & $(2,-2,0)$ & $0$\\
+$K_{\tilde{\mathsf Q}}$ & $(2,0,4)$ & $(0,2,0)$ & $(2,2,4)$ & $\bar\phi_{\mathsf Q}\cdot\bar\phi_{\tilde{\mathsf Q}}$ & $0$ & $(2,0)$ & $2=\gamma_{\mathsf Q}+\gamma_{\tilde{\mathsf Q}}$\\
+$K_{\rm s}$ & $(2,2,8)$ & $(0,0,8)$ & $(2,2,16)$ & $\bar\phi_{\rm s}^2$ & $0$ & $(0,8)$ & $8=2\gamma_{\rm s}$\\
+$K$ & $(4,4,16)$ & $(2,2,8)$ & $(6,6,24)$ & $\psit{}^{\mathsf Q}\cdot\psit{}^{\tilde{\mathsf Q}}$ & $0$ & $2$ & $2=\gamma_{\mathsf Q}+\gamma_{\tilde{\mathsf Q}}$\\
+\bottomrule
+\end{tabular}
+\caption{Anomalous dimensions in $\Qstd$, units $\frac{|y|^2}{16\pi^2}$, bases $(K_{\mathsf Q},K_{\tilde{\mathsf Q}},K_{\rm s})$, $(\bar\phi_{\mathsf Q}\cdot\bar\phi_{\tilde{\mathsf Q}},\bar\phi_{\rm s}^2)$; vertex $=-2A_{\mathcal O}$, as $\mu_0\partial_{\mu_0}\log(\eps\mu_0^2)=2$.}
+\label{s08:tab:gamma}
+\end{table}
+
+\subsection{Changes of scheme act as redefinitions}
+
+\begin{axiom}[The Stückelberg--Petermann group, imported~\cite{SP,BDF,RejznerBook}]\label{s08:ax:spg}
+Two prescriptions $\mathcal S_L$, $\mathcal S_L'$ (local interaction $\mapsto$ effective interaction at scale $L$) of one classical theory; a source $J$, $J^2=0$:
+\begin{equation}\label{s08:eq:spg}
+\begin{gathered}
+\SPG:=\big\{\mathcal Z\ \text{local}:\ \mathcal Z(\mathcal V)=\mathcal V+\mathrm O(\hbar),\ \mathcal Z(0)=0\big\},\qquad \mathcal S_L'=\mathcal S_L\circ\mathcal Z\ \ \text{for a unique}\ \mathcal Z\in\SPG,\\
+\mathcal Z(\mathcal V+J\mathcal O)=\mathcal Z(\mathcal V)+J\,d\mathcal Z_{\mathcal V}(\mathcal O),\qquad d\mathcal Z_{\mathcal V}=\id+\mathrm O(\hbar)\ \ \text{local, linear, invertible}.
+\end{gathered}
+\end{equation}
+\end{axiom}
+
+\begin{definition}[BV canonical transformations and the Koszul bracket]\label{s08:def:canonical}
+Renormalized BV canonical transformation: $T$ filtered, linear, invertible on $\mathcal F[[\hbar]]$ (Definition~\ref{def:pages}), action shift $\hbar\,\delta S_1+\mathrm O(\hbar^2)$:
+\begin{equation}\label{s08:eq:koszul}
+\begin{gathered}
+T=T_0+\hbar T_1+\cdots,\qquad T_0(\mathcal{XY})=T_0(\mathcal X)T_0(\mathcal Y),\qquad \shb'T=T\shb,\qquad s_0\delta S_1=0,\\
+\langle\mathcal X,\mathcal Y\rangle_1:=s_1(\mathcal{XY})-(s_1\mathcal X)\mathcal Y-(-1)^{|\mathcal X|}\mathcal X(s_1\mathcal Y),\\
+K_{T_1}(\mathcal X,\mathcal Y):=T_1(\mathcal{XY})-T_1(\mathcal X)T_0(\mathcal Y)-T_0(\mathcal X)T_1(\mathcal Y).
+\end{gathered}
+\end{equation}
+Instances: $T_0=\ee^{\{\Psi,-\}}$ (classical canonical transformation); $T_0=\id$ (gauge path, prescription change). First-order operators have $\langle\,,\rangle_1=0$.
+\end{definition}
+
+\begin{theorem}[Scheme changes and the transformation law of the Koszul bracket]\label{thm:scheme}
+(i) A change of prescription at fixed bulk interaction is a renormalized BV canonical transformation, $T=d\mathcal Z_{S_{\rm int}}$:
+\begin{equation}\label{s08:eq:spg-conj}
+\begin{gathered}
+\mathcal O'_{R'}[L]=\big(d\mathcal Z_{S_{\rm int}}(\mathcal O)\big)_R[L],\qquad \shb'=\big(d\mathcal Z_{S_{\rm int}}\big)^{-1}\shb\,d\mathcal Z_{S_{\rm int}},\\
+s_1'\mathcal O=s_1\mathcal O+\{\delta S_1,\mathcal O\}_0+s_0\delta_1\mathcal O-\delta_1(s_0\mathcal O),\quad \delta_1:=\big(d\mathcal Z_{S_{\rm int}}\big)_1 .
+\end{gathered}
+\end{equation}
+(ii) For every renormalized BV canonical transformation $T$ and $\mathcal X,\mathcal Y\in\mathcal F$:
+\begin{equation}\label{s08:eq:ren-bracket}
+\rbox{\langle T_0\mathcal X,T_0\mathcal Y\rangle_1'=T_0\langle\mathcal X,\mathcal Y\rangle_1-\Big(s_0'K_{T_1}(\mathcal X,\mathcal Y)-K_{T_1}(s_0\mathcal X,\mathcal Y)-(-1)^{|\mathcal X|}K_{T_1}(\mathcal X,s_0\mathcal Y)\Big)}
+\end{equation}
+(iii) On $\BPS_1$, an action shift adds the derivation $[\{\delta S_1,-\}_0]$, zero at matched couplings, $\delta S_1=s_0F_1$ (Definition~\ref{def:freedoms}); in every scheme:
+\begin{equation}\label{s08:eq:d1}
+\begin{gathered}
+d_1'[T_0]=[T_0]\,d_1,\qquad \big[\{s_0F_1,-\}_0\big]=\big[[s_0,\{F_1,-\}_0]\big]=0,\\
+d_1=[s_1]\ \ \text{(Definition~\ref{def:pages}), on pairs Proposition~\ref{prop:pairs}}.
+\end{gathered}
+\end{equation}
+\origin{scheme change: operator counterterm $\FO$ through $\delta_1\mathcal O$ and $K_{T_1}$; action counterterm $\FS$ through the derivation $\{\delta S_1,-\}_0$, invisible to the bracket.}
+\end{theorem}
+
+\begin{proof}
+(i): Axiom~\ref{s08:ax:spg} at order $J$; both sides of the second identity solve Proposition~\ref{prop:ward} (unique solution); order $\hbar$ gives the third. (ii), (iii): orders $\hbar^0,\hbar^1$ of $\shb'T=T\shb$,
+\[
+s_0'T_0=T_0s_0,\qquad s_1'T_0=T_0s_1+T_1s_0-s_0'T_1,\qquad \{s_0F_1,-\}_0=\big[s_0,\{F_1,-\}_0\big],
+\]
+inserted into \eqref{s08:eq:koszul} and applied to $s_0\mathcal X=0$; $T_0$ is multiplicative, and the Leibniz rules of $s_0$, $s_0'$ turn $T_1s_0-s_0'T_1$ into the $K_{T_1}$ terms.
+\end{proof}
+
+\begin{corollary}[The universal Konishi class]\label{s08:cor:konishi}
+For every $(\fg,\cR)$, regulator, scheme and gauge of the path, with $\tr_\cR(t_Ct_D)\bar\lambda_{\dot a}{}^C\bar\lambda^{\dot aD}=\tr_\cR(\bar\lambda_{\dot a}\bar\lambda^{\dot a})$ (Konishi anomaly~\cite{Konishi}, Paper~I~\cite{PaperI}):
+\begin{equation}\label{s08:eq:konishi-universal}
+\rbox{\langle\bar\phi_I,\psit{}^I\rangle_1=\frac{\ii}{\sqrt2}\,\alphag\,\tr_\cR\big(\bar\lambda_{\dot a}\bar\lambda^{\dot a}\big)\qquad\text{(class, readout of Proposition~\ref{prop:Qn-from-sn})}}
+\end{equation}
+\origin{operator cut $\Cop$ and bulk cut $\Cbulk$ (Proposition~\ref{prop:konishi}); invariance: scheme change (Theorem~\ref{thm:scheme}) and gauge transport \eqref{s08:eq:path}.}
+\end{corollary}
+
+\begin{proof}
+Proposition~\ref{prop:konishi} with the readout of Proposition~\ref{prop:Qn-from-sn}; Theorem~\ref{thm:scheme}(ii), (iii) and \eqref{s08:eq:path} transport the class.
+\end{proof}

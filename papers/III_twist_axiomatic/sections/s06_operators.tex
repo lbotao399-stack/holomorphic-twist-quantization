@@ -1,0 +1,295 @@
+% ============================================================================================
+% s06_operators: observable cohomology equivalence, covariant-derivative collapse, the ORIGIN theorem,
+% the twist of the Konishi composite, the constructive representative comparison
+% (Paper III, Section 4.3: Theorem 4.7, Proposition 4.8, Theorem 4.9; Section 5: Theorem 5.3, Example 5.2).
+% Full proofs: papers/III_twist/supp_allloop.tex (S.3.6-S.3.7), supp_twist_all_operators.tex (S.4).
+% Local macros carry the prefix sOsix.
+% ============================================================================================
+\providecommand{\sOsixT}{\mathcal T_{\mathrm{twist},\hbar}} % leak-ok (macro)
+\providecommand{\sOsixsp}{s_\hbar^{\mathrm{phys}}} % leak-ok (macro)
+\providecommand{\sOsixsh}{s_\hbar^{\mathrm{hol}}[\Wb(\hbar)]} % leak-ok (macro)
+\providecommand{\sOsixih}{\iota_{\infty,\hbar}} % leak-ok (macro)
+\providecommand{\sOsixPh}{P_{\mathrm{ac},\infty,\hbar}} % leak-ok (macro)
+\providecommand{\sOsixPc}{\Pi_{\mathrm{comp},\hbar}} % leak-ok (macro)
+\providecommand{\sOsixiH}{\iota^{\mathrm{HPL}}_{\infty,\hbar}} % leak-ok (macro)
+\providecommand{\sOsixPH}{P^{\mathrm{HPL}}_{\mathrm{ac},\infty,\hbar}} % leak-ok (macro)
+
+\section{Local operators: the origin theorem}\label{sec:operators}
+
+\storyline{Does the twist intertwine the physical and holomorphic quantum differentials on every local operator?}{\eqref{eq:origin} and the pages~\eqref{s06:eq:pages}}
+
+\begin{definition}[Quantum differentials]\label{s06:def:diff}
+$S_{\rm int}$ of Theorem~\ref{thm:coupling}(2), insertions $\mathcal O_R[L]$ (Proposition~\ref{prop:ward}); $\sOsixsp$, $s_\hbar^{\rm hol}[\Wb']$: the $\shb$ (Definition~\ref{def:shbar})
+of $S_{\rm int}$, $\Ihol(\Wb')$; $\sOsixT$ of~\eqref{eq:twist}:
+\begin{equation}\label{s06:eq:diff}
+\begin{gathered}
+\big(\sOsixsp\mathcal O\big)_R[L]=\big(\QBV+\dsusy+\{S_{\rm int}[L],-\}_L-\hbar\Delta_L\big)\mathcal O_R[L],\qquad \sOsixT=\sum_{n\ge0}\hbar^n\,\mathcal T^{(n)}_{\rm twist},\\
+\sOsixsp=s_0+\sum_{n\ge1}\hbar^ns_n^{\rm phys},\qquad s_\hbar^{\rm hol}[\Wb']=\shol+\sum_{n\ge1}\hbar^ns_n^{\rm hol}[\Wb'],\\ \sOsixsh=:\shol+\sum_{n\ge1}\hbar^ns_n^{\rm hol}\ \ \big(\Wb(\hbar)\ \text{re-expanded}\big) .
+\end{gathered}
+\end{equation}
+Over the source pair $\mathbb A_J$ of~\cite{PaperII} ($J^2=JJ'=J'^2=0$), $S_{\rm int}[L]+J\mathcal O_R[L]+J'(\sOsixsp\mathcal O)_R[L]$ is a quantization.
+\end{definition}
+
+\begin{axiom}[{Input: maps of $\hbar$-filtered complexes~\cite[\S5.2]{Weibel}}]\label{s06:ax:filtered}
+Pages $(\BPS_r,d_r)$ of Definition~\ref{def:pages}; a filtered chain map $T=T_0+\hbar T_1+\cdots$ induces maps of pages commuting with $d_r$:
+\begin{equation}\label{s06:eq:filtered}
+T_0\ \text{a quasi-isomorphism}\quad\Longrightarrow\quad \big(\BPS_r,d_r\big)\xrightarrow{\ \cong\ }\big(\BPS'_r,d'_r\big)\ \ \forall r\ge1,\qquad [x_0+\hbar x_1+\cdots]\mapsto[T_0x_0] .
+\end{equation}
+\end{axiom}
+
+\begin{lemma}[Observable cohomology equivalence and primitive recursion]\label{thm:observables}
+Hypotheses of Theorem~\ref{thm:coupling}. (1) On $\Oloc(\sE)[[\hbar]]$ and point operators, $\mathcal T^{(0)}_{\rm twist}=\pi_\infty$, the intertwining~\eqref{eq:origin} holds, and
+\begin{equation}\label{s06:eq:chain}
+H\big(\Oloc(\sE)[[\hbar]],\sOsixsp\big)\xrightarrow{\ \cong\ }H\big(\Oloc(\Ehol)[[\hbar]],\sOsixsh\big),
+\end{equation}
+with isomorphisms of all pages $r\ge1$. (2) The coefficients of $\hbar,\hbar^2$, the exact completion and the primitive recursion:
+\begin{equation}\label{s06:eq:recursion}
+\begin{gathered}
+\pi_\infty s_1^{\rm phys}-s_1^{\rm hol}\pi_\infty=\shol\mathcal T^{(1)}_{\rm twist}-\mathcal T^{(1)}_{\rm twist}s_0,\\
+\pi_\infty s_2^{\rm phys}-s_2^{\rm hol}\pi_\infty=\shol\mathcal T^{(2)}_{\rm twist}-\mathcal T^{(2)}_{\rm twist}s_0+s_1^{\rm hol}\mathcal T^{(1)}_{\rm twist}-\mathcal T^{(1)}_{\rm twist}s_1^{\rm phys},\\
+s_0x_0=0,\ \ [\pi_\infty x_0]=0\ \ \Rightarrow\ \ x_0=s_0F_0,\\
+\sum_n\hbar^nx_n\in\im\sOsixsp\iff s_0F_n=x_n-\sum_{k=1}^ns_k^{\rm phys}F_{n-k}\ \text{solvable}\ \forall n .
+\end{gathered}
+\end{equation}
+\origin{dressing $\Xi_L$, gauge transport $(t,t')$, Gaussian pushforward $\pi$: each factor is linear over $\mathbb A_J$; at $\hbar^0$ the trees of $\pi$ give $\pi_\infty$}
+\end{lemma}
+
+\begin{proof}
+(1) The three factors are $\mathbb A_J$-linear (Propositions~\ref{prop:dressing}, \ref{prop:pushforward}, Theorem~\ref{thm:gauge-lift});
+$J'$-coefficients of the twisted master equation over $\mathbb A_J$, with Proposition~\ref{prop:ward}:
+\begin{equation*}
+\big(\sOsixsh\,\sOsixT\mathcal O\big)_R[L]=\big(\sOsixT\,\sOsixsp\mathcal O\big)_R[L],\qquad \Pac(L,\infty)\xrightarrow{\,L\to0^+\,}\delta^{(4)}\PacZ\ \Rightarrow\ \mathcal T^{(0)}_{\rm twist}=\pi_\infty .
+\end{equation*}
+The mapping cone is $\hbar$-complete and acyclic mod $\hbar$ (Theorem~\ref{thm:contraction}, Proposition~\ref{prop:letters}); Axiom~\ref{s06:ax:filtered} gives the pages.
+(2) Expand the intertwining of~(1) in $\hbar$. Full proof: \ghlink{papers/III_twist/supp_allloop.tex}{Supplement~\S S.3.6}.
+\end{proof}
+
+\begin{definition}[Quantum contraction data]\label{s06:def:qdata}
+$\iota_{\rm alg}$: the multiplicative lift of $\iota$; $\PacZ^{\rm poly}$, $s_{\rm int}$ of~\eqref{s04:eq:tree}; Axiom~\ref{s04:ax:inputs}(1) with $\delta'=s_{\rm int}$, then $\delta'=\sOsixsp-s_0$:
+\begin{equation}\label{s06:eq:qdata}
+\begin{gathered}
+\iota_\infty:=\big(\id+\PacZ^{\rm poly}s_{\rm int}\big)^{-1}\iota_{\rm alg},\qquad P_{{\rm ac},\infty}:=\PacZ^{\rm poly}\big(\id+s_{\rm int}\PacZ^{\rm poly}\big)^{-1},\qquad \pi_\infty\iota_\infty=\id,\\
+\sOsixiH:=\big(\id+P_{{\rm ac},\infty}(\sOsixsp-s_0)\big)^{-1}\iota_\infty,\qquad \sOsixPH:=P_{{\rm ac},\infty}\big(\id+(\sOsixsp-s_0)P_{{\rm ac},\infty}\big)^{-1},\\
+\sOsixih:=\sOsixiH\big(\sOsixT\,\sOsixiH\big)^{-1},\qquad \sOsixPh:=\big(\id-\sOsixih\sOsixT\big)\sOsixPH .
+\end{gathered}
+\end{equation}
+$d'$ and $\pi^{\rm HPL}_{\infty,\hbar}$: the transferred differential and projection of~\eqref{s04:eq:hpl} for the second perturbation.
+\end{definition}
+
+\begin{proposition}[Covariant-derivative collapse and source precomposition]\label{prop:collapse}
+(1) To all field arities, for every jet polynomial $X$ and every string of holomorphic covariant derivatives:
+\begin{equation}\label{s06:eq:collapse}
+\pi_\infty V_{+\dot a}{}^A=\pi_\infty f_{++}{}^A=0,\qquad \pi_\infty\bar\lambda_{\dot a}{}^A=-\tfrac12\partial_{+\dot a}\ghc^{(0)A},\qquad
+\pi_\infty\big(\nabla_{+\dot a_1}\cdots\nabla_{+\dot a_k}X\big)=\partial_{+\dot a_1}\cdots\partial_{+\dot a_k}\big(\pi_\infty X\big).
+\end{equation}
+(2) The prescription $Z^{\rm tw}$ (Proposition~\ref{prop:prescription}) with source precomposition $J_b\mapsto J_a(dZ^{\rm tw}_{S_{\rm int}})^b{}_a$ fixes the bulk action and absorbs every loop of the twist:
+\begin{equation}\label{s06:eq:dZ}
+\rbox{\begin{gathered}
+dZ^{\rm tw}_{S_{\rm int}}:=\big(\id+\iota_\infty(\sOsixT-\pi_\infty)\big)^{-1}=\id+\sum_{n\ge1}\hbar^nZ^{\rm tw}_n,\qquad Z^{\rm tw}_n=-\iota_\infty\sum_{k=1}^n\mathcal T^{(k)}_{\rm twist}Z^{\rm tw}_{n-k},\\
+\sOsixT\,dZ^{\rm tw}_{S_{\rm int}}=\pi_\infty,\qquad \widetilde s^{\,\rm phys}_\hbar:=(dZ^{\rm tw}_{S_{\rm int}})^{-1}\,\sOsixsp\,dZ^{\rm tw}_{S_{\rm int}},\qquad \pi_\infty\widetilde s^{\,\rm phys}_n=s_n^{\rm hol}\pi_\infty\ \ \forall n\ge0 .
+\end{gathered}}
+\end{equation}
+\origin{Gaussian pushforward $\pi$ at order $\hbar^0$ (collapse); matched coupling $\Wb(\hbar)$ in $s_n^{\rm hol}$}
+\end{proposition}
+
+\begin{proof}
+(1) Proposition~\ref{prop:letters}(3), multiplicativity, induction on $k$; $\pi_\infty(2\ii\kappa^{AB}\lambda^{\ddagger-}{}_B)=-4\kappa^{AB}\ghb^{(0)}_B=\pi_\infty(\ft{}^A)$ by~\eqref{s04:eq:Pacvalues}.
+\par\noindent(2) $\pi_\infty\iota_\infty=\id$ gives $\pi_\infty (dZ^{\rm tw}_{S_{\rm int}})^{-1}=\sOsixT$; with Proposition~\ref{prop:prescription} and Lemma~\ref{thm:observables}(1):
+\begin{equation*}
+\begin{gathered}
+\sOsixT\,dZ^{\rm tw}_{S_{\rm int}}=\pi_\infty (dZ^{\rm tw}_{S_{\rm int}})^{-1}dZ^{\rm tw}_{S_{\rm int}}=\pi_\infty,\\
+\pi_\infty\widetilde s^{\,\rm phys}_\hbar=\sOsixT\,\sOsixsp\,dZ^{\rm tw}_{S_{\rm int}}=\sOsixsh\,\sOsixT\,dZ^{\rm tw}_{S_{\rm int}}=\sOsixsh\,\pi_\infty .\qedhere
+\end{gathered}
+\end{equation*}
+\end{proof}
+
+\begin{theorem}[The origin theorem: the twist on all local operators]\label{thm:origin}
+Hypotheses of Theorem~\ref{thm:coupling}. (1) Quantizations (Theorems~\ref{thm:anomaly}, \ref{thm:coupling}; $\simeq$: BV homotopy):
+\begin{equation}\label{s06:eq:quant}
+\Ttwist:\sT^{(\infty)}_{\Qstd}\big(\sE,\SsusyBV+S_{\rm int}\big)\xrightarrow{\ \rm w.e.\ }\sT^{(\infty)}_{\dbar^*}\big(\Ehol,\Ihol\big),\qquad \Ttwist(S_{\rm int})\simeq\Ihol\big(\Wb(\hbar)\big).
+\end{equation}
+(2) On point operators $\mathcal F[[\hbar]]$ and on $\Oloc(\sE)[[\hbar]]$, $\sOsixT$ is a filtered quasi-isomorphism and
+\begin{equation}\label{eq:origin}
+\rbox{\sOsixT\,\sOsixsp=\sOsixsh\,\sOsixT,\qquad \sOsixT=\pi_\infty+\sum_{n\ge1}\hbar^n\mathcal T^{(n)}_{\rm twist},}
+\end{equation}
+completed by the quantum contraction data of Definition~\ref{s06:def:qdata}:
+\begin{equation}\label{s06:eq:qsdr}
+\begin{gathered}
+\sOsixsp\sOsixih=\sOsixih\sOsixsh,\qquad \sOsixT\sOsixih=\id,\qquad \sOsixT\sOsixPh=0,\\
+\sOsixsp\sOsixPh+\sOsixPh\sOsixsp=\id-\sOsixih\sOsixT .
+\end{gathered}
+\end{equation}
+(3) On every page $r\ge1$ the twist acts by $\pi_\infty$ on leading representatives:
+\begin{equation}\label{s06:eq:pages}
+\rbox{\big(\BPS_r^{\rm phys},d_r^{\rm phys}\big)\xrightarrow{\ \cong\ }\big(\BPS_r^{\rm hol}[\Wb(\hbar)],\,d_r^{\rm hol}[\Wb(\hbar)]\big),\qquad [x_0+\hbar x_1+\cdots]\mapsto[\pi_\infty x_0] .}
+\end{equation}
+(4) For every operator prescription $Z$, transport homotopy and finite counterterm the page maps stay $\pi_\infty$ on representatives:
+\begin{equation}\label{s06:eq:indep}
+\sOsixT\mapsto\sOsixT Z,\qquad \sOsixT\,dZ^{\rm tw}_{S_{\rm int}}=\pi_\infty .
+\end{equation}
+Counterterms: Theorem~\ref{thm:ct-independence}; scales: Theorem~\ref{thm:rg}; deformations: Theorem~\ref{thm:def-complexes}; ring: Theorem~\ref{thm:ring-iso}.
+\origin{dressing $\Xi_L$, gauge transport $(t,t')$, Gaussian pushforward $\pi$ build $\sOsixT$ (Proposition~\ref{s04:prop:factor}); matched coupling $\Wb(\hbar)$ fixes $\sOsixsh$}
+\end{theorem}
+
+\begin{proof}
+(1) Theorems~\ref{thm:anomaly}(1), \ref{thm:coupling}(2). (2) Lemma~\ref{thm:observables}(1); the identities of $\sOsixiH,\sOsixPH$
+(Axiom~\ref{s04:ax:inputs}) and $C:=\sOsixT\sOsixiH=\pi_\infty\iota_\infty+\mathrm O(\hbar)$, invertible:
+\begin{equation*}
+\begin{gathered}
+\sOsixsp\sOsixiH=\sOsixiH d',\qquad \sOsixsp\sOsixPH+\sOsixPH\sOsixsp=\id-\sOsixiH\pi^{\rm HPL}_{\infty,\hbar},\qquad Cd'=\sOsixsh C,\\
+\sOsixsp\sOsixih=\sOsixiH d'C^{-1}=\sOsixiH C^{-1}\sOsixsh=\sOsixih\sOsixsh,\qquad \sOsixT\sOsixih=CC^{-1}=\id,\\
+\sOsixT\sOsixPh=\big(\sOsixT-\sOsixT\big)\sOsixPH=0,\qquad \big(\id-\sOsixih\sOsixT\big)\sOsixiH=0,\\
+\sOsixsp\sOsixPh+\sOsixPh\sOsixsp=\big(\id-\sOsixih\sOsixT\big)\big(\id-\sOsixiH\pi^{\rm HPL}_{\infty,\hbar}\big)=\id-\sOsixih\sOsixT .
+\end{gathered}
+\end{equation*}
+(3) Axiom~\ref{s06:ax:filtered} with $T_0=\pi_\infty$. (4) Proposition~\ref{prop:prescription}, Proposition~\ref{prop:collapse}(2), Theorem~\ref{thm:ct-independence}.
+Full proof: \ghlink{papers/III_twist/supp_twist_all_operators.tex}{Supplement~\S S.4.2}.
+\end{proof}
+
+\begin{calculation}[The twist of the Konishi composite]\label{s06:calc:konishi}
+\step{1}{Graph} Figure~\ref{s06:fig:stages}: the three factors of~\eqref{s04:eq:factor} on $\mathcal O=\bar\phi_I\psit{}^I$ (crossed circle), $\psit{}^I=\psi_+{}^I-\ii\sqrt2\bar F^{\ddagger I}$.
+\begin{center}
+\begin{tikzpicture}[x=0.9cm, y=0.9cm, lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.2, 1.65) {(a)};
+    \node[fins] (o) at (0.9, 0.85) {};
+    \draw[fbos] (0.05, 1.35) -- (o);
+    \node[lbl, anchor=east] at (0.05, 1.35) {$\bar\phi$};
+    \draw[ffer] (o) -- (1.85, 0.85);
+    \node[fvtx] (d) at (1.85, 0.85) {};
+    \fxi{d}{90}{0.42cm}
+    \draw[fcon, line width=0.75pt] (d) -- (2.85, 0.85);
+    \node[lbl, anchor=west] at (2.88, 0.85) {$\bar F^\ddagger$};
+    \node[lbl] at (1.40, 0.62) {$\psi_+$};
+    \node[lbl] at (1.6, 0.10) {dressing $\Xi_L$};
+  \end{scope}
+  \begin{scope}[shift={(4.4,0)}]
+    \node[tag] at (-0.2, 1.65) {(b)};
+    \node[fins] (o) at (0.9, 0.85) {};
+    \node[fvtx] (v) at (2.2, 0.85) {};
+    \draw[line width=1.0pt, draw=BrickRed!85!black] (o) -- node[above=1pt, lbl, text=BrickRed!85!black] {$P'_t$} (v);
+    \draw[black!85, line width=0.65pt] (v) -- (2.95, 1.35);
+    \draw[black!85, line width=0.65pt] (v) -- (2.95, 0.35);
+    \draw[black!85, line width=0.65pt] (0.05, 1.35) -- (o);
+    \node[lbl] at (1.6, 0.10) {transport $(t,t')$};
+  \end{scope}
+  \begin{scope}[shift={(8.8,0)}]
+    \node[tag] at (-0.2, 1.65) {(c)};
+    \node[fins] (o) at (0.9, 0.85) {};
+    \node[fvtx] (v) at (2.2, 0.85) {};
+    \draw[fcon, line width=0.75pt] (o) -- node[above=1pt, lbl, text=RoyalBlue!85!black] {$K_L\PacZ$} (v);
+    \draw[fhol] (v) -- (2.95, 1.35);
+    \draw[fhol] (v) -- (2.95, 0.35);
+    \draw[fhol] (o) -- (0.05, 1.35);
+    \node[lbl, anchor=west, text=PineGreen!85!black] at (3.0, 0.85) {$\pi$};
+    \node[lbl] at (1.6, 0.10) {pushforward $\pi$};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{(a) The dressing turns the leg $\psi_+$ into $\bar F^\ddagger$ through $\SsusyBV$ (violet: $\xi$). (b) One marked line $P'_t$ (red). (c) Contact line $K_L\PacZ$ (blue), leaves projected by $\pi$ (green).}
+\label{s06:fig:stages}
+\end{center}
+\step{2}{Rules} (a) $\Xi_L$ completes $\psi_+$ to $\psit$, scheme map $Z_{\rm dress}=\id$ in minimal subtraction~\eqref{s04:eq:agreement}; (b) $\mathcal T_{\rm path}$, generator $u_t$ (Theorem~\ref{thm:gauge-lift}); (c) $\mathcal T_{{\rm push},\hbar}$ of~\eqref{s04:eq:pushop}.
+\step{3}{Integral} At $\hbar^0$ the three factors reduce to trees and compose to $\pi_\infty$ (Lemma~\ref{thm:observables}(1)), multiplicative by Proposition~\ref{prop:letters}(1).
+\step{4}{Value} With the letters~\eqref{s04:eq:dictionary}:
+\begin{equation}\label{s06:eq:konishi}
+\rbox{\sOsixT\big(\bar\phi_I\psit{}^I\big)=\pi_\infty(\bar\phi_I)\,\pi_\infty(\psit{}^I)+\mathrm O(\hbar)=\ii\sqrt2\,\gamma^{(0)}_I\beta^{(0)I}+\mathrm O(\hbar).}
+\end{equation}
+\origin{dressing $\Xi_L$ completes $\psi_+$ to $\psit$; gauge transport $(t,t')$ and Gaussian pushforward $\pi$ act by their trees at $\hbar^0$}
+\end{calculation}
+
+\subsection{The physical supercharge}
+
+\begin{definition}[Quantum BRST reduction]\label{s06:def:brst}
+$\xi^-$ a variable (Proposition~\ref{prop:restriction}); $\xi^-(x)\in C^\infty_c(\RR^4)$ gives the supercurrent $j_-^\mu$; $(\iota_{\rm BRST},\pi_{\rm BRST},h_{\rm BRST})$:
+a quantum $D_0$-retraction onto $H^0(D_0)$; \cite[App.~B]{LLC}:
+\begin{equation}\label{s06:eq:brst}
+\begin{gathered}
+\mathbf D(\xi^-)=\sum_{k\ge0}(\xi^-)^kD_k,\quad \mathbf D(1)=\sOsixsp,\quad {\rm gh}(D_k)=1-k,\quad D_0^2=0=D_0D_1+D_1D_0,\\
+\pi_{{\rm BRST},\infty}:=\pi_{\rm BRST}\Big(\id+\sum_{k\ge1}D_kh_{\rm BRST}\Big)^{-1},\qquad [Q_\hbar]:=\pi_{\rm BRST}D_1\iota_{\rm BRST}=\sum_{n\ge0}\hbar^n[Q_n],\\
+\sOsixPc:=\pi_{{\rm BRST},\infty}\sOsixih=\sum_{n\ge0}\hbar^n\Pi^{(n)}_{\rm comp} .
+\end{gathered}
+\end{equation}
+$D_0$: quantum BRST differential; $D_1=Q_\hbar$ of Definition~\ref{def:shbar} at $\xi=\xi_0$; $\mathcal F^{\rm phys}$: gauge-invariant operators of physical
+fields and $\nabla_\mu$ without bare $\ghc^A$, $2(\Delta_{\rm can}+J_L)$-eigenspaces finite ($J_L$: left spin).
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.74, sub/.style={font=\fontsize{7}{8.4}\selectfont},
+  ar/.style={-{Stealth[length=2.1mm,width=1.5mm]}, line width=0.75pt, draw=MidnightBlue!85!black}]
+  \begin{scope}[shift={(-4.4, 0)}]
+    \node[fins, label=below:{\fontsize{7}{8.4}\selectfont$\mathcal O$}] (Oh) at (-1.35, -0.45) {};
+    \node[fvtx] (v0) at (-2.05, 0.72) {};
+    \node[fvtx] (v1) at (-0.65, 0.72) {};
+    \draw[fcut] (Oh) -- (v0);
+    \draw[fhol] (v0) -- (v1);
+    \draw[fhol] (Oh) -- (v1);
+    \draw[fhol] (v0) -- (-2.55, 1.15);
+    \draw[fhol] (v1) -- (-0.15, 1.15);
+    \node[sub, text=PineGreen!85!black] at (-1.35, -1.62) {(a) $s^{\rm hol}_\hbar\mathcal O$};
+    \draw[ar] (-0.05, 0.15) -- node[above=1pt, sub] {$\iota_{\infty,\hbar}$} (1.05, 0.15);
+    \node[fins, label=below:{\fontsize{7}{8.4}\selectfont$\iota_{\infty,\hbar}\mathcal O$}] (Op) at (2.25, -0.45) {};
+    \fxi{Op}{162}{0.40cm}
+    \node[fvtx] (u1) at (1.75, 0.45) {};
+    \node[fvtx] (u2) at (2.75, 0.45) {};
+    \draw[ffer] (Op) -- (u1);
+    \draw[fbos] (Op) -- (u2);
+    \draw[fglu] (u1) -- (u2);
+    \draw[fcon] (u1) -- (1.35, 1.10);
+    \draw[ffer] (u2) -- (3.15, 1.10);
+    \node[sub, text=MidnightBlue!90!black] at (2.25, -1.62) {physical lift};
+  \end{scope}
+  \draw[ar] (-0.45, 0.15) -- node[above=1pt, sub] {$\pi_{\mathrm{BRST},\infty}$} (0.75, 0.15);
+  \begin{scope}[shift={(3.25, 0.12)}]
+    \fill[MidnightBlue!4] (0,0) circle (1.02cm);
+    \draw[line width=0.75pt, draw=MidnightBlue!80!black] (0,0) circle (1.02cm);
+    \draw[densely dashed, draw=MidnightBlue!45!black, line width=0.5pt] (-1.02,0) arc (180:360:1.02cm and 0.28cm);
+    \draw[dotted, draw=MidnightBlue!35!black, line width=0.45pt] (1.02,0) arc (0:180:1.02cm and 0.28cm);
+    \node[fins] at (0,0) {};
+    \foreach \ang in {35, 145, 225, 315} {
+      \draw[-{Stealth[length=1.5mm,width=1.1mm]}, BrickRed!85!black, line width=0.6pt] (\ang:1.02cm) -- (\ang:1.42cm);
+    }
+    \node[sub, text=BrickRed!85!black] at (1.88, 0.85) {$j^\mu_{-,R}$};
+    \node[sub, text=MidnightBlue!90!black] at (1.52, -0.78) {$\partial B$};
+    \node[sub] at (0, -1.72) {(b) flux around $\Pi_{\mathrm{comp},\hbar}\mathcal O(x)$};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{$\sOsixPc=\pi_{{\rm BRST},\infty}\sOsixih$: (a) a holomorphic graph (crimson: cut) lifted by source graphs (violet: $\xi$); (b) $[Q_\hbar]$ as the flux of $j^\mu_{-,R}$.}
+\label{s06:fig:pipeline}
+\end{center}
+
+\begin{theorem}[Constructive representative comparison]\label{thm:representative}
+On $\mathcal F^{\rm phys}$, with the sourced Master Ward identity~\cite{BD,Froeb} (Proposition~\ref{prop:ward}): (1) for all holomorphic $\mathcal O$ and $\mathcal O'\in\mathcal F^{\rm phys}$:
+\begin{equation}\label{s06:eq:lift}
+\sOsixsp\big(\sOsixih\mathcal O\big)=\sOsixih\big(\sOsixsh\mathcal O\big),\qquad
+\sOsixsp\mathcal O'=\sOsixih\,\sOsixsh\,\sOsixT\mathcal O'+\sOsixsp\sOsixPh\sOsixsp\mathcal O' .
+\end{equation}
+(2) With the localized supercurrent Ward identity, $[Q_\hbar]$ on $H^0(D_0)$ (gauge-invariant operators modulo equations of motion) is the outward
+Noether flux (Figure~\ref{s06:fig:pipeline}(b)), and
+\begin{equation}\label{s06:eq:Qhbar}
+\begin{gathered}
+[Q_\hbar]=\hbar^{-1}\int_{\partial B}\dd\Sigma_\mu\,j_{-,R}^\mu,\qquad \pi_{{\rm BRST},\infty}\,\sOsixsp=[Q_\hbar]\,\pi_{{\rm BRST},\infty},\\
+\rbox{[Q_\hbar]\,\sOsixPc=\sOsixPc\,\sOsixsh,}\\
+[Q_n]\,\Pi^{(0)}_{\rm comp}=\sum_{k=0}^n\Pi^{(n-k)}_{\rm comp}s^{\rm hol}_k-\sum_{k=0}^{n-1}[Q_k]\,\Pi^{(n-k)}_{\rm comp}\qquad(n\ge1,\ s_0^{\rm hol}:=\shol).
+\end{gathered}
+\end{equation}
+\origin{matched coupling $\Wb(\hbar)$: the physical supercharge is the holomorphic differential at $\Wb(\hbar)$, carried by $\sOsixPc$}
+\end{theorem}
+
+\begin{proof}
+(1) The first identity is in~\eqref{s06:eq:qsdr}; its last identity, applied to $\sOsixsp\mathcal O'$ with $(\sOsixsp)^2=0$, gives the second:
+\begin{equation*}
+\begin{gathered}
+\sOsixsp\mathcal O'=\big(\sOsixih\sOsixT+\sOsixsp\sOsixPh+\sOsixPh\sOsixsp\big)\sOsixsp\mathcal O',\\
+\sOsixih\sOsixT\sOsixsp\mathcal O'=\sOsixih\sOsixsh\sOsixT\mathcal O',\qquad \sOsixPh(\sOsixsp)^2\mathcal O'=0 .
+\end{gathered}
+\end{equation*}
+(2) The localized breaking is $\partial_\mu C^\mu_{(n)}$~\cite[Theorem~4.1]{BBH}, absorbed by $j_-^\mu\mapsto j_-^\mu-C^\mu_{(n)}$~\cite{RS2001,RSS2001}; a transferred
+term with $r$ factors $D_{a_j}$ and $r-1$ homotopies $h_{\rm BRST}$, on $H^0(D_0)$, and the comparison:
+\begin{equation*}
+\begin{gathered}
+{\rm gh}=1-\textstyle\sum_{j=1}^ra_j\ \Rightarrow\ r=a_1=1,\\
+[Q_\hbar]\,\sOsixPc=\pi_{{\rm BRST},\infty}\,\sOsixsp\,\sOsixih=\pi_{{\rm BRST},\infty}\,\sOsixih\,\sOsixsh=\sOsixPc\,\sOsixsh .
+\end{gathered}
+\end{equation*}
+Expand in $\hbar$. Full proof: \ghlink{papers/III_twist/supp_allloop.tex}{Supplement~\S S.3.7}.
+\end{proof}

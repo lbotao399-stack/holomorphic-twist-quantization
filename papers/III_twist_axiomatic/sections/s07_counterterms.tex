@@ -1,0 +1,235 @@
+% s07_counterterms.tex -- writer D. Reader §4.4-4.6 (source/reader_export/04_4_all_loops...md);
+% equations: ../III_twist/ch07_all_loop.tex (subsec:counterterm-twist, subsec:ct-independence, subsubsec:rg-wbar);
+% proofs: ../III_twist/supp_allloop.tex, §S.3.9-S.3.16.
+\providecommand{\ssevenOchi}{\Oloc^{\chi\ge1}(\sE)}%   chiral-charge subcomplex (F^1 of the source)
+\providecommand{\ssevenSupp}[1]{\ghlink{papers/III_twist/supp_allloop.tex}{Supplement, \S S.3.#1}}%
+\section{Counterterms and the renormalization group through the matched coupling}\label{sec:counterterms}
+\storyline{How do finite counterterms and the subtraction scale reach the pages?}{through $\Wb(\hbar)$ modulo flavour rotations, \eqref{s07:eq:delta-s}, \eqref{s07:eq:pages}, \eqref{s07:eq:rg}}
+
+\begin{definition}[Chiral charge]\label{s07:def:charge}
+On monomials in fields and antifields (Axiom~\ref{ax:fields}), with $W(\phi)=\tfrac12m_{IJ}\phi^I\phi^J+\tfrac16W_{IJK}\phi^I\phi^J\phi^K=(\Wb(\bar\phi))^\dagger$:
+\begin{equation}\label{s07:eq:chi}
+\chi:=\textstyle\sum_{I}\big(\#\phi^I+\#\psi_-{}^I-\#\phi^\ddagger_I-\#\psi^{\ddagger-}{}_I\big),\qquad
+\ssevenOchi:=\big\{X\in\Oloc(\sE):\ \chi(\text{monomials of }X)\ge1\big\}.
+\end{equation}
+$\Gamma_c$: a connected set of holomorphic vertices and Dolbeault lines $\Phol$ (Axiom~\ref{ax:hol}) in a $\Qsplit$ graph; $b_1(\Gamma_c)$ its cycles,
+$\#V_{\Wb}(\Gamma_c)$ its $\Wb$ vertices, $\#E_{\rm out}(\Gamma_c)$ its lines to $\mathcal O$ or to other components.
+\end{definition}
+
+\begin{theorem}[Bare split-gauge reduction and chiral-charge decoupling of $W=(\Wb)^\dagger$]\label{thm:bare-split}
+Gauge $\Qsplit$ (Theorem~\ref{thm:gauge-lift}); $\fg$ compact reductive, Abelian factors included; $\cR$ finite-dimensional. (1) At $W=0$,
+\begin{equation}\label{s07:eq:count}
+\begin{gathered}
+0\le\#\{\text{external }(\ghb,\beta)\text{ legs of }\Gamma_c\}=1-b_1(\Gamma_c)-\#V_{\Wb}(\Gamma_c)-\#E_{\rm out}(\Gamma_c),\\
+\#E_{\rm out}(\Gamma_c)\ge1\ \Rightarrow\ b_1(\Gamma_c)=\#V_{\Wb}(\Gamma_c)=0,\ \#E_{\rm out}(\Gamma_c)=1;\\
+\text{other cycles: vanishing bubbles and tadpoles};\\
+\mathcal O\ \text{a word in }\ghc^A,\bar\phi_I,\psit{}^I,\ft{}^A,\partial_{+\dot a}:\qquad \text{bare }\Qsplit\text{ amplitude of }\mathcal O=\text{holomorphic graph of }\pi_\infty\mathcal O .
+\end{gathered}
+\end{equation}
+(2) At every loop order ($v$: vertices; $\pi$-leg: projected legs),
+\begin{equation}\label{s07:eq:chi-values}
+\begin{gathered}
+\chi(F^I\phi^J)=\chi(\psi_+{}^I\psi_-{}^J)=1\ \ (m_{IJ}),\qquad \chi(F^I\phi^J\phi^K)=\chi(\phi^I\psi_+{}^J\psi_-{}^K)=2\ \ (W_{IJK}),\\
+\chi(P^{\rm split})=\chi(K_L)=0,\quad \chi(v)\ge0,\quad \chi(\pi\text{-leg})\le0,\quad \chi(\ghc,\bar\phi,\psit,\ft)=0,\quad \textstyle\sum_v\chi(v)=\chi_{\rm ext}\le0;
+\end{gathered}
+\end{equation}
+bare graphs contain no $W$ vertex, and
+\begin{equation}\label{s07:eq:Fone}
+\rbox{\text{every $W$-dependent counterterm lies in the contractible subcomplex }\ssevenOchi .}
+\end{equation}
+\origin{gauge transport $(t,t')$ to $\Qsplit$; Gaussian pushforward $\pi$, which kills $\phi,\psi_-,\psi^{\ddagger-}$ and keeps $\phi^\ddagger$.}
+\end{theorem}
+
+\begin{proof}
+(1) Cubic holomorphic vertices carry one $(\ghb,\beta)$ leg, $\Wb$ none; each line consumes one (Figure~\ref{s07:fig:dropout}(b)):
+\[
+\begin{gathered}
+\#\{\text{external }(\ghb,\beta)\text{ legs}\}=\#V(\Gamma_c)-\#V_{\Wb}(\Gamma_c)-\#E(\Gamma_c)-\#E_{\rm out}(\Gamma_c),\\
+b_1(\Gamma_c)=\#E(\Gamma_c)-\#V(\Gamma_c)+1,\qquad C^B{}_{BA}=0;
+\end{gathered}
+\]
+$\Pac$ is a matching; species sums cancel bubbles $(K_L,\Pac)$ and tadpoles. (2) $\phi^\ddagger,\psi^{\ddagger-}$ sit in $\ghc\phi\phi^\ddagger$, $\ghc\psi_-\psi^{\ddagger-}$;
+$\delta_0$: derivative-free part of $\QBV+\dsusy$ (Theorem~\ref{thm:contraction}):
+\[
+\pi\phi=\pi\psi_-=\pi\psi^{\ddagger-}=0,\quad
+\delta_0\phi^I=-\ii\sqrt2\,\psi_-{}^I,\quad \delta_0\psi^{\ddagger-}{}_I=-\ii\sqrt2\,\phi^\ddagger_I,\quad
+h:=\tfrac{\ii}{\sqrt2}\textstyle\sum_I\big(\phi^I\partial_{\psi_-{}^I}-\psi^{\ddagger-}{}_I\partial_{\phi^\ddagger_I}\big);
+\]
+$[\delta_0,h]=\chi$ on these letters, and $h\int_0^1\frac{\dd\lambda}{\lambda}\lambda^{\chi}$ contracts $\ssevenOchi$. Full proof: \ssevenSupp{9}.
+\end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, scale=0.64, lbl/.style={font=\fontsize{7}{8}\selectfont}, tag/.style={font=\fontsize{7}{8.4}\selectfont\bfseries}, xkill/.style={line width=0.85pt, draw=BrickRed!85!black}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.10, 2.45) {(a)};
+    \node[fvtx] (v) at (1.40, 1.30) {};
+    \draw[fglu] (v) -- (0.40, 2.20); \draw[fglu] (v) -- (0.40, 0.40); \draw[fglu] (v) -- (2.40, 2.20); \draw[fcut] (v) -- (2.60, 0.50);
+    \node[lbl, anchor=east] at (0.38, 2.24) {$V_{+\dot{a}}$}; \node[lbl, anchor=east] at (0.38, 0.36) {$V_{-}$};
+    \node[lbl, anchor=west] at (2.42, 2.24) {$V_{+\dot{b}}$}; \node[lbl, anchor=west, text=BrickRed!85!black] at (2.62, 0.46) {$K_L$};
+    \draw[xkill] (0.18, 1.98) -- (0.62, 2.42) (0.18, 2.42) -- (0.62, 1.98);
+    \node[lbl, text=BrickRed!85!black] at (1.30, -0.15) {$\pi V_+ = P^{\mathrm{split}}_{V_+\bullet} = 0$};
+  \end{scope}
+  \begin{scope}[shift={(6.6,0)}]
+    \node[tag] at (-0.10, 2.45) {(b)};
+    \node[fins] (O) at (0.30, 1.30) {};
+    \node[fvtx, fill=PineGreen!85!black] (v1) at (1.50, 1.30) {}; \node[fvtx, fill=PineGreen!85!black] (v2) at (2.60, 2.10) {}; \node[fvtx, fill=PineGreen!85!black] (v3) at (2.60, 0.50) {};
+    \draw[fhol] (v1) -- (O); \draw[fhol] (v2) -- (v1); \draw[fhol] (v3) -- (v1);
+    \draw[fgho] (v2) -- (3.50, 2.50); \draw[fgho] (v2) -- (3.50, 1.75); \draw[fgho] (v3) -- (3.50, 0.85); \draw[fgho] (v3) -- (3.50, 0.10);
+    \node[lbl] at (0.90, 1.62) {$\#E_{\mathrm{out}}$}; \node[lbl] at (2.00, -0.15) {$b_1(\Gamma_c) = 0$};
+  \end{scope}
+  \begin{scope}[shift={(13.2,0)}]
+    \node[tag] at (-0.10, 2.45) {(c)};
+    \node[fvtx] (w) at (1.40, 1.30) {};
+    \draw[fbos] (0.30, 2.10) -- (w); \draw[ffer] (0.30, 0.50) -- (w); \draw[ffer] (w) -- (2.50, 1.30);
+    \node[lbl, anchor=east] at (0.28, 2.14) {$\phi$}; \node[lbl, anchor=east] at (0.28, 0.46) {$\psi_+$}; \node[lbl, anchor=west] at (2.52, 1.30) {$\psi_-$};
+    \node[lbl] at (1.40, 1.85) {$\chi = 2$};
+    \draw[xkill] (1.18, 1.08) -- (1.62, 1.52) (1.18, 1.52) -- (1.62, 1.08);
+    \node[lbl] at (1.40, -0.15) {lines $\chi = 0$, legs $\chi \le 0$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Dropout in $\Qsplit$: (a) the quartic vertex; (b) a component with an outgoing Dolbeault line (green) is a tree,
+\eqref{s07:eq:count}; (c) a $W$ vertex carries $\chi\ge1$, lines $\chi=0$, projected legs $\chi\le0$.}
+\label{s07:fig:dropout}
+\end{figure}
+
+\begin{proposition}[The twist sees $\delta S_n$ through $\Wb$ alone]\label{prop:sees-Wbar}
+Hypotheses of Theorem~\ref{thm:coupling}; $F$-equivariant quantizations $S_{\rm int},S'_{\rm int}$ of $S(\xi_0)$ in gauge $\Qstd$; $\Delta\Wb\in\mathrm{Marg}^F$:
+\begin{equation}\label{s07:eq:dS}
+S'_{\rm int}-S_{\rm int}=\hbar^n\,\delta S_n+\mathrm O(\hbar^{n+1}),\quad s_0\,\delta S_n=0,\quad
+\pi_\infty\delta S_n=-\!\int_{\C^2}\!\Omega\wedge\big[\Delta\Wb(\gamma)\big]_{(0,2)}+(\text{no }\gamma^3\text{ term}).
+\end{equation}
+Then the matched couplings of Theorem~\ref{thm:coupling}(2) satisfy
+\begin{equation}\label{s07:eq:delta-s}
+\rbox{\Wb'(\hbar)=\Wb(\hbar)+\hbar^n\Delta\Wb+\mathrm O(\hbar^{n+1})\qquad\text{modulo }\exp\big(\hbar\ff^F[[\hbar]]\big).}
+\end{equation}
+\begin{equation}\label{s07:eq:graphs}
+\begin{aligned}
+&(1)\ \ \Delta\Wb=0\ \ \text{for }\delta S_n\in\im s_0,\ \text{gauge-coupling shifts},\ \delta S_n\in\ssevenOchi\ (\text{all $W$ terms});\\
+&(2)\ \ \Wb\mapsto\Wb+\hbar^n\delta\Wb:\ \ \Delta\Wb=\delta\Wb;\quad \text{homotopic twist}\iff\delta\Wb=m\cdot\Wb,\ m\in\ff^F;\\
+&(3)\ \ \delta S_n\ \text{from graphs of }S(\xi_0):\ \ \Delta\Wb\big|_{n=1}=\big(\textstyle\sum_u a_u\,\kappa^{AB}_{(u)}t_At_B\big)\cdot\Wb,\quad
+\Delta\Wb\big|_{\text{mult.\ one}}=\tfrac{c}{3}\,\mathbf 1\cdot\Wb,
+\end{aligned}
+\end{equation}
+$\fg=\bigoplus_u\fg_u$ (ideals), $\kappa^{AB}_{(u)}$: $\kappa^{-1}$ on $\fg_u$; $a_u,c$ numbers; mult.\ one: of the irreducible summand of $\mathrm{Marg}$ containing $\Wb$;
+$m$ acts as $\gamma\mapsto(1+\hbar^nm)\gamma$.
+\origin{matched coupling $\Wb(\hbar)$: the $\gamma^3$ class of the Gaussian pushforward $\pi_\infty\delta S_n$; one $\Wb$ vertex per graph.}
+\end{proposition}
+
+\begin{proof}
+Exact cubics: $\shol$ of $\int\Omega\wedge[\mu^B{}_A\ghb_B\ghc^A]_{(0,2)}$ (no $\gamma^3$) and of $\int\Omega\wedge[m^J{}_I\gamma_J\beta^I]_{(0,2)}$ ($\ff\cdot\Wb$). By Theorem~\ref{thm:coupling} (\ssevenSupp{10}),
+\[
+H^0\big(\Oloc^{\rm adm}(\Ehol),\shol\big)\cong\mathrm{Marg}/(\ff\cdot\Wb):\qquad [\pi_\infty\delta S_n]=\Big[-\!\int_{\C^2}\!\Omega\wedge[\Delta\Wb(\gamma)]_{(0,2)}\Big];
+\]
+$\Wb$ enters no holomorphic loop: \eqref{s07:eq:delta-s}. (1) $\pi_\infty$ trees through $\delta S_n\in\ssevenOchi$,~\eqref{s07:eq:chi-values}; (3) Konishi number $\pm3$
+on $W,\Wb$, $-3$ on $\gamma^3$; $t^{(i)}_A$ on leg $i$; Schur's lemma (\ssevenSupp{12}):
+\[
+\begin{gathered}
+(1)\ \ 1\le\chi(\delta S_n)+\textstyle\sum_{v\neq\delta S_n}\chi(v)=\sum_{\ell\ \text{leaves}}\chi(\ell)\le0;\qquad(2)\ \ \pi_\infty(S_{\rm int})=\Ihol(\Wb)\ \text{linear in }\Wb;\\
+\text{Konishi number: the charge of }\Phi\mapsto\ee^{\ii\alpha}\Phi;\\
+(3)\ \ n_W=0,\ 3n_W-3n_{\Wb}=-3\Rightarrow n_{\Wb}=1;\ \ 
+\textstyle\sum_it^{(i)}_A\Wb=0\Rightarrow\sum_{i<j}\kappa^{AB}_{(u)}t^{(i)}_At^{(j)}_B\Wb=-\tfrac12\sum_{i}\kappa^{AB}_{(u)}t^{(i)}_At^{(i)}_B\Wb .
+\end{gathered}\qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Homotopies of quantizations act on local operators]\label{lem:homotopy-ops}
+A homotopy $S_{\rm int}(t)+\dd t\,\Psi(t)$, constant modulo $\hbar^n$; $s^{t}_{\hbar,L}:=\QBV+\{S_{\rm int}(t)[L],-\}_L-\hbar\Delta_L$. Then
+\begin{equation}\label{s07:eq:homotopy}
+\begin{gathered}
+\partial_tS_{\rm int}(t)[L]=s^{t}_{\hbar,L}\Psi(t)[L],\qquad
+\partial_ts^{t}_{\hbar,L}=\big[s^{t}_{\hbar,L},\{\Psi(t)[L],-\}_L\big],\\
+\partial_tT_{L,t}=-\{\Psi(t)[L],-\}_L\,T_{L,t},\qquad T_{L,0}=\id,
+\end{gathered}
+\end{equation}
+and a local filtered $T=\id+\mathrm O(\hbar^n)$, unique up to homotopy, has $\shb^{t=1}\,T=T\,\shb^{t=0}$, $T|_{\BPS_1}=\id$ and isomorphic pages.
+\origin{homotopies of quantizations: field and antifield redefinitions at fixed matched coupling $\Wb(\hbar)$.}
+\end{lemma}
+
+\begin{proof}
+The $\dd t$-part of $(\dd_t+\QBV-\hbar\Delta_L)\,\ee^{-(S_{\rm int}(t)[L]+\dd t\,\Psi(t)[L])/\hbar}=0$ is the first equation; derivations of $\{-,-\}_L$ give the second;
+\[
+D_t:=s^{t}_{\hbar,L}T_{L,t}-T_{L,t}s^{t=0}_{\hbar,L}:\qquad \partial_tD_t=-\{\Psi(t)[L],-\}_L\,D_t,\quad D_0=0\ \Rightarrow\ D_t=0 .
+\]
+Source-deformed lifts make $T$ local (Proposition~\ref{prop:ward}). Full proof: \ssevenSupp{14}.
+\end{proof}
+
+\begin{theorem}[Counterterm independence of the pages and recovery of the holomorphic $Q_n$]\label{thm:ct-independence}
+$S_{\rm int},S'_{\rm int}$ as in Proposition~\ref{prop:sees-Wbar}; any finite counterterms and operator prescriptions; $r\ge1$.
+\begin{gather}
+(1)\ \ \Wb'(\hbar)\in\exp\big(\hbar\ff^F[[\hbar]]\big)\cdot\Wb(\hbar)\ \Rightarrow\ \shb'T=T\shb,\ \ T=\id+\mathrm O(\hbar),\ \ (\BPS'_r,d'_r)\cong(\BPS_r,d_r);\notag\\
+(2)\ \ \rbox{\mathcal T_{{\rm twist},\hbar}:\ \big(\BPS^{\rm phys}_r,d^{\rm phys}_r\big)\xrightarrow{\ \cong\ }\big(\BPS^{\rm hol}_r[\Wb(\hbar)],\,d^{\rm hol}_r[\Wb(\hbar)]\big);}\label{s07:eq:pages}
+\end{gather}
+counterterms enter the pages through $\Wb(\hbar)$ modulo field--antifield redefinitions, first by~\eqref{s07:eq:delta-s}. (3) Orderwise antichiral counterterms
+\begin{equation}\label{s07:eq:fix}
+\rbox{S_{\rm int}\mapsto S_{\rm int}-\hbar^n\!\int\!\dd^2\bar\theta\,\Wb_n(\bar\Phi)\ \ (\text{Axiom~\ref{ax:action}}),\qquad \Wb(\hbar)\mapsto\Wb(\hbar)-\hbar^n\Wb_n+\mathrm O(\hbar^{n+1})}
+\end{equation}
+reach $\Wb(\hbar)=\Wb$; then pages and $Q_n$ on $Q_-$-cohomology are those of the holomorphic theory at $\Wb$.
+\origin{matched coupling $\Wb(\hbar)$ modulo $\exp(\hbar\ff^F[[\hbar]])$; pages of the holomorphic fan graphs $s^{\rm hol}_n$ at $\Wb(\hbar)$.}
+\end{theorem}
+
+\begin{proof}
+(1) $\Wb'(\hbar)=\exp(\hbar m)\cdot\Wb(\hbar)$; Theorems~\ref{thm:coupling}(2), \ref{thm:anomaly}(1), Lemma~\ref{lem:homotopy-ops}, Proposition~\ref{prop:prescription}.
+(2) Theorem~\ref{thm:origin}; $\delta S_n=s_0\Psi+\delta_{\Delta\Wb}S$, $\delta_{\Delta\Wb}$: $\Wb\mapsto\Wb+\hbar^n\Delta\Wb$ (\ssevenSupp{13}):
+\[
+\begin{gathered}
+(1)\ \ S'_{\rm int}\xrightarrow{\ \exp(-\hbar m)\ }S''_{\rm int},\qquad \Ttwist(S_{\rm int})\simeq\Ihol\big(\Wb(\hbar)\big)\simeq\Ttwist(S''_{\rm int})\ \Rightarrow\ S_{\rm int}\simeq S''_{\rm int};\\
+(2)\ \ (\shb'-\shb)\mathcal O=\hbar^n\big(\{\delta S_n,\mathcal O\}+s_0\mathcal O_n-(s_0\mathcal O)_n\big)+\mathrm O(\hbar^{n+1}),\qquad \{s_0\Psi,-\}=\big[s_0,\{\Psi,-\}\big];
+\end{gathered}
+\] (3) $s_0$-closed, unobstructed (Theorem~\ref{thm:anomaly});
+Proposition~\ref{prop:sees-Wbar} with $\Delta\Wb=-\Wb_n$. Full proof: \ssevenSupp{15}.
+\end{proof}
+
+\begin{definition}[Subtraction-scale rescaling]\label{s07:def:scale}
+$\mathrm{wt}$, $r_I$ of Axiom~\ref{ax:fields}; $\lambda>0$; $S^{(\mu)}_{\rm int}$: a quantization at subtraction scale $\mu>0$; following~\cite[Ch.~4]{Costello},
+\begin{equation}\label{s07:eq:scale}
+\begin{gathered}
+D_\lambda:\ x\mapsto\lambda x,\ \ \varphi\mapsto\lambda^{\mathrm{wt}(\varphi)}\varphi,\qquad
+S^{(\lambda\mu)}_{\rm int}[L]:=D^*_\lambda\big(S^{(\mu)}_{\rm int}[\lambda^2L]\big),\\
+\mathrm{wt}(\xi^-)=0,\quad \mathrm{wt}(\ghc,\ghb,\gamma_I,\beta^I)=\big(1,2,1+\tfrac{r_I}2,2-\tfrac{r_I}2\big),\qquad
+\Wb_\mu(\hbar):=\Wb(\hbar)\text{ of }S^{(\mu)}_{\rm int}.
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{lemma}[Subtraction-scale shifts and the twist]\label{lem:scale}
+$S^{(\mu)}_{\rm int}$ as $S_{\rm int}$ in Proposition~\ref{prop:sees-Wbar}; $\Wb\in\mathrm{Marg}$. (1) So is $S^{(\lambda\mu)}_{\rm int}$;
+\begin{equation}\label{s07:eq:scale-twist}
+\text{(2)}\ \ \Ttwist\big(S^{(\lambda\mu)}_{\rm int}\big)[L]\simeq D^*_\lambda\Big(\Ttwist\big(S^{(\mu)}_{\rm int}\big)[\lambda^2L]\Big);\quad
+\text{(3)}\ \ D^*_\lambda\big(\Ihol(\Wb)[\lambda^2L]\big)=\Ihol(\Wb)[L].
+\end{equation}
+\origin{dressing $\Xi_L$, gauge transport $(t,t')$, Gaussian pushforward $\pi$: weight zero; no holomorphic scale.}
+\end{lemma}
+
+\begin{proof}
+Weight-$w$ densities scale by $\lambda^{w-4}$; $S(\xi_0)$ has weight $4$, $\iota,\pi$ weight $0$, $\PacZ$ weight $-1$, brackets $+1$ (\ssevenSupp{16}, \ghkey{rg}{note}):
+\[
+D^*_\lambda K_\tau=K_{\tau/\lambda^2},\qquad D^*_\lambda P(\eps,L)=P(\eps/\lambda^2,L/\lambda^2),\qquad D^*_\lambda\Phol(\eps,L)=\Phol(\eps/\lambda^2,L/\lambda^2).\qedhere
+\]
+\end{proof}
+
+\begin{theorem}[The renormalization group acts on twisted quantizations by flavour rotations]\label{thm:rg}
+$S^{(\mu)}_{\rm int}$ as $S_{\rm int}$ in Proposition~\ref{prop:sees-Wbar}, any finite counterterms; $\lambda>0$:
+\begin{equation}\label{s07:eq:rg}
+\rbox{\Wb_{\lambda\mu}(\hbar)\in\exp\big(\hbar\ff^F[[\hbar]]\big)\cdot\Wb_\mu(\hbar)},
+\qquad S^{(\lambda\mu)}_{\rm int}\simeq S^{(\mu)}_{\rm int}\big|_{\bar\phi\mapsto\bar\phi\,\ee^{\hbar m_\lambda}},\quad m_\lambda\in\ff^F[[\hbar]],\ m_1=0.
+\end{equation}
+(1) The $\log\mu$ terms of all counterterms form a field--antifield redefinition and a flavour rotation. (2) The pages at $\lambda\mu$ and $\mu$ agree.
+\begin{equation}\label{s07:eq:beta}
+\begin{gathered}
+(3)\ \ \Wb_\mu(\hbar)=\Wb\ (\text{Theorem~\ref{thm:ct-independence}(3)}),\qquad \beta_{\Wb}:=\partial_{\log\lambda}\big(\ee^{\hbar m_\lambda}\cdot\Wb\big)\big|_{\lambda=1}\ \ (\text{running}):\\
+\rbox{\beta_{\Wb}=\gamma_{\bar\Phi}\cdot\Wb,\qquad \gamma_{\bar\Phi}:=\hbar\,\partial_{\log\lambda}m_\lambda\big|_{\lambda=1}\in\ff^F[[\hbar]]}
+\end{gathered}
+\end{equation}
+for every $(\fg,\cR,\Wb)$ at every loop order. (4) $\Wb_\mu(\hbar)-\Wb$ modulo $\exp(\hbar\ff^F)$ is scale independent.
+\origin{matched coupling $\Wb(\hbar)$: its running is a flavour rotation; the holomorphic quantization is scale free.}
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{lem:scale}(2)--(3) and Theorem~\ref{thm:coupling}(2):
+\[
+\Ttwist\big(S^{(\lambda\mu)}_{\rm int}\big)[L]\simeq D^*_\lambda\Big(\Ttwist\big(S^{(\mu)}_{\rm int}\big)[\lambda^2L]\Big)\simeq D^*_\lambda\Big(\Ihol\big(\Wb_\mu(\hbar)\big)[\lambda^2L]\Big)=\Ihol\big(\Wb_\mu(\hbar)\big)[L];
+\]
+uniqueness, Theorem~\ref{thm:anomaly}(1): \eqref{s07:eq:rg}; Lemma~\ref{lem:homotopy-ops}, Theorem~\ref{thm:ct-independence}(1), $m_1=0$ (\ssevenSupp{16}).
+\end{proof}
+

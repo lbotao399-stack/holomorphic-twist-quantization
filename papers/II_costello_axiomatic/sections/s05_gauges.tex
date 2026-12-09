@@ -1,0 +1,242 @@
+% s05_gauges: the path of gauges (Paper II, Sections 4.1.1, 4.2, 4.3; Proposition 4.2, Lemma 4.3, Tables 4.1-4.4)
+\section{The path of gauges}\label{sec:gauges}
+\storyline{Along which gauge-fixing operators are the graphs followed, and with which lines?}{\eqref{s05:eq:std}, \eqref{s05:eq:Psplit}, Table~\ref{tab:rules}}
+
+Three affine segments carry the Lorenz--Feynman gauge to the split gauge, with contact non-BPS lines (Figure~\ref{s05:fig:path}).
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=0.93cm, y=0.64cm,
+  mnode/.style={circle, draw=MidnightBlue!85!black, fill=white, inner sep=1.9pt, line width=0.85pt},
+  hnode/.style={circle, draw=PineGreen!85!black, fill=PineGreen!12, inner sep=2.1pt, line width=0.95pt},
+  tar/.style={-{Stealth[length=2.1mm,width=1.45mm]}, line width=0.75pt, draw=MidnightBlue!85!black},
+  xkill/.style={line width=1.0pt, draw=BrickRed!85!black},
+  lbl/.style={font=\scriptsize}]
+  \foreach \xx in {2.5, 5.7, 8.9, 12.1} {\draw[densely dashed, black!18, line width=0.5pt] (\xx, 0.42) -- (\xx, 3.38);}
+  \draw[tar] (2.68, 3.66) -- node[below=0pt, lbl, pos=0.5] {$\sigma\in[0,1]$} (5.52, 3.66);
+  \draw[tar] (5.88, 3.66) -- node[below=0pt, lbl, pos=0.5] {$t\in[0,1]$} (8.72, 3.66);
+  \draw[tar] (9.08, 3.66) -- node[below=0pt, lbl, pos=0.5] {$t'\in[0,1]$} (11.92, 3.66);
+  \node[mnode, label={[yshift=1pt]above:{\scriptsize Lorenz--Feynman}}] at (2.5, 3.66) {};
+  \node[mnode, label={[yshift=1pt]above:{\scriptsize standard}}] at (5.7, 3.66) {};
+  \node[mnode, label={[yshift=1pt]above:{\scriptsize intermediate}}] at (8.9, 3.66) {};
+  \node[mnode, label={[yshift=1pt]above:{\scriptsize split}}] at (12.1, 3.66) {};
+  \node[lbl, anchor=east] at (2.28, 2.78) {$\langle V_\mu V_\nu\rangle,\;\langle\ghc\ghc'\rangle$};
+  \draw[fglu] (2.5, 2.87) -- (8.72, 2.87);
+  \draw[fghoa] (8.72, 2.66) -- (2.5, 2.66);
+  \draw[xkill] (8.80, 2.66) -- (9.00, 2.88) (8.80, 2.88) -- (9.00, 2.66);
+  \node[lbl, anchor=east] at (2.28, 2.13) {$\langle V_\mu D\rangle$};
+  \draw[xkill] (2.40, 2.03) -- (2.60, 2.23) (2.40, 2.23) -- (2.60, 2.03);
+  \draw[fglu] (2.68, 2.13) -- (7.30, 2.13);
+  \fill[black!85] (7.30, 2.13) circle (1.2pt);
+  \draw[faux] (7.30, 2.13) -- (11.92, 2.13);
+  \draw[xkill] (12.00, 2.03) -- (12.20, 2.23) (12.00, 2.23) -- (12.20, 2.03);
+  \node[lbl, anchor=east] at (2.28, 1.56) {$\langle\lambda_+\bar\lambda\rangle,\;\langle\phi\bar\phi\rangle$};
+  \draw[ffer] (11.92, 1.67) -- (2.5, 1.67);
+  \draw[fbos] (8.72, 1.45) -- (2.5, 1.45);
+  \draw[xkill] (8.80, 1.35) -- (9.00, 1.55) (8.80, 1.55) -- (9.00, 1.35);
+  \draw[xkill] (12.00, 1.57) -- (12.20, 1.77) (12.00, 1.77) -- (12.20, 1.57);
+  \node[lbl, text=RoyalBlue!85!black, anchor=east] at (2.28, 1.00) {pole-free contact};
+  \draw[fcon, line width=0.75pt] (5.7, 1.00) -- (12.1, 1.00);
+  \node[lbl, text=RoyalBlue!85!black] at (10.50, 1.24) {$\ee^{-\eps k^2}\!-\!\ee^{-L k^2}$};
+  \node[lbl, text=PineGreen!85!black, anchor=east] at (2.28, 0.50) {Dolbeault line};
+  \draw[PineGreen!85!black, fill=white, line width=0.7pt] (5.7, 0.50) circle (1.3pt);
+  \draw[fhol] (12.1, 0.50) -- (5.82, 0.50);
+\end{tikzpicture}
+\caption{The path, affine in $\sigma,t,t'$. Wavy $V_\mu$, dotted ghosts, arrowed matter, blue dashed contacts, green Dolbeault lines, red cross a zero line.}
+\label{s05:fig:path}
+\end{figure}
+
+\subsection{From the Lorenz--Feynman gauge to the standard gauge}
+
+\begin{definition}[The covariant gauge family]\label{s05:def:sigma}
+For $\sigma\in[0,1]$, with $\QGF|_\Psi$ and $\mathcal L_\Psi$ of Axiom~\ref{ax:heat} (so $\Psi_0=\Psi_{\rm LF}$ and $\QGF_{\rm cov}(0)=\QLF$):
+\begin{equation}\label{s05:eq:Psi}
+\begin{gathered}
+\Psi_\sigma:=-\int_{\RR^4}\dd^4x\,\ghc'_A\Big(\partial^\mu V_\mu{}^A+\ii\sigma D^A+\tfrac12(1-\sigma^2)\kappa^{AB}B'_B\Big),\qquad
+\QGF_{\rm cov}(\sigma):=\QGF\big|_{\Psi=\Psi_\sigma},\\
+\Qstd:=\QGF_{\rm cov}(1),\qquad P_\sigma(\eps,L):=\int_\eps^L\big(\QGF_{\rm cov}(\sigma)\otimes\mathbf 1\big)K_\tau\,\dd\tau .
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{calculation}[The action on the slice $\mathcal L_{\Psi_\sigma}$]\label{s05:calc:slice}
+Input: $S$ of~\eqref{eq:S0}; on $\mathcal L_{\Psi_\sigma}$ four vector-sector antifields survive,
+\begin{equation}\label{s05:eq:slice}
+\ghc'^{\ddagger A}=-\big(\partial^\mu V_\mu{}^A+\ii\sigma D^A+\tfrac12(1-\sigma^2)\kappa^{AB}B'_B\big),\quad
+V^{\mu\ddagger}{}_A=\partial^\mu\ghc'_A,\quad
+D^\ddagger_A=-\ii\sigma\,\ghc'_A,\quad
+B'^{\ddagger A}=-\tfrac12(1-\sigma^2)\kappa^{AB}\ghc'_B .
+\end{equation}
+Output: $S|_{\mathcal L_{\Psi_\sigma}}=S|_{\varphi^\ddagger=0}+S_{{\rm gf},\sigma}$ and the free gaugino--antighost mixing:
+\begin{equation}\label{s05:eq:Sgf}
+\begin{aligned}
+S_{{\rm gf},\sigma}&=\int_{\RR^4}\dd^4x\,\Big[-B'_A\big(\partial^\mu V_\mu{}^A+\ii\sigma D^A+\tfrac12(1-\sigma^2)\kappa^{AB}B'_B\big)+(\partial^\mu\ghc'_A)(\nabla_\mu\ghc)^A\\
+&\hspace{6.2em}+\hchg{(1-\sigma)}\big(\partial_{-\dot c}\bar\lambda^{\dot cA}\big)\ghc'_A-\hchg{\sigma}\,gC^A{}_{BC}\big(V_{-\dot c}{}^B\bar\lambda^{\dot cC}+\ii\,\ghc^BD^C\big)\ghc'_A\Big],\\
+\SsusyBV\big|_{\mathcal L_{\Psi_\sigma}}&=\int_{\RR^4}\dd^4x\,\Big[\big(\partial_{-\dot c}\bar\lambda^{\dot cA}\big)\ghc'_A-\ii\big(\partial_{-\dot c}\bar\lambda^{\dot cA}\big)\big(-\ii\sigma\,\ghc'_A\big)\Big]
+=\rbox{\hchg{(1-\sigma)}\int_{\RR^4}\dd^4x\,\big(\partial_{-\dot c}\bar\lambda^{\dot cA}\big)\ghc'_A}
+\end{aligned}
+\end{equation}
+First term: $V^{\mu\ddagger}{}_A=\partial^\mu\ghc'_A$ in $\mathcal L_{\mathrm{BV}}(\xi_0)$ of \eqref{eq:S0}; second term and the $\hchg{\sigma}g$ vertex: $D^\ddagger_A=-\ii\sigma\ghc'_A$.
+\origin{gauge transport: the slice of $\Psi_\sigma$; the boxed mixing vanishes at $\sigma=1$}
+\end{calculation}
+
+\begin{proposition}[The gauge-fixing operator $\QGF_{\rm cov}(\sigma)$ and its commutator with $\dsusy$]\label{prop:std-gauge}
+For $\sigma\in[0,1]$, $\QGF_{\rm cov}(\sigma)$ vanishes on $\lambda^{\ddagger a}{}_A,\bar\lambda^{\ddagger\dot a}{}_A,\ghc^\ddagger_A$ and the matter antifields; on the other coordinates
+\begin{equation}\label{s05:eq:Qcov}
+\begin{gathered}
+\QGF_{\rm cov}(\sigma)V_\mu{}^A=\kappa^{AB}\big(-\delta_{\mu\nu}V^{\nu\ddagger}{}_B+\ii\hchg{\sigma}\,\partial_\mu D^\ddagger_B+\tfrac12\hchg{(1-\sigma^2)}\partial_\mu\ghc'_B\big)-\partial_\mu B'^{\ddagger A},\qquad (\QGF_{\rm cov}(\sigma))^2=0,\\
+\QGF_{\rm cov}(\sigma)\ghc^A=\partial^\mu V_\mu{}^A+\ii\hchg{\sigma}D^A+\tfrac12\hchg{(1-\sigma^2)}\kappa^{AB}B'_B+\ghc'^{\ddagger A},\qquad [\QBV,\QGF_{\rm cov}(\sigma)]=(-\nabla^2)\mathbf 1_{\sE},\\
+\QGF_{\rm cov}(\sigma)\phi^I=-\bar\phi^{\ddagger I},\qquad \QGF_{\rm cov}(\sigma)F^I=(-\nabla^2)\bar F^{\ddagger I},\qquad \QGF_{\rm cov}(\sigma)\psi_a{}^I=\ii\,\partial_{a\dot b}\bar\psi^{\ddagger\dot bI}\quad\text{and conjugates},
+\end{gathered}
+\end{equation}
+and $[\dsusy,\QGF_{\rm cov}(\sigma)]$ lives on four species; the standard gauge commutes with $\dsusy$:
+\begin{equation}\label{s05:eq:dsusyQ}
+\begin{aligned}
+[\dsusy,\QGF_{\rm cov}(\sigma)]V_\mu{}^A&=\ii\hchg{(\sigma-1)}\kappa^{AB}\partial_\mu\lambda^{\ddagger+}{}_B,&\qquad
+[\dsusy,\QGF_{\rm cov}(\sigma)]\lambda_+{}^A&=\ii\hchg{(\sigma-1)}\kappa^{AB}\partial_\mu V^{\mu\ddagger}{}_B,\\
+[\dsusy,\QGF_{\rm cov}(\sigma)]\ghc^A&=\hchg{(\sigma-1)}\partial_{-\dot c}\bar\lambda^{\dot cA},&\qquad
+[\dsusy,\QGF_{\rm cov}(\sigma)]\bar\lambda^{\ddagger\dot a}{}_A&=\hchg{(\sigma-1)}\partial_-{}^{\dot a}\ghc^\ddagger_A,
+\end{aligned}
+\end{equation}
+\begin{equation}\label{s05:eq:std}
+\rbox{(\Qstd)^2=0,\qquad [\QBV,\Qstd]=(-\nabla^2)\mathbf 1_{\sE},\qquad [\dsusy,\Qstd]=0,\qquad (\dsusy\Qstd)^2=0}
+\end{equation}
+\origin{gauge transport along $\sigma$: every entry of~\eqref{s05:eq:dsusyQ} carries the mixing factor $\sigma-1$ of~\eqref{s05:eq:Sgf}}
+\end{proposition}
+
+\begin{proof}
+$\Psi_\sigma$ is quadratic: $\ee^{\{-,\Psi_\sigma\}}=\id+\{-,\Psi_\sigma\}$, and~\eqref{s02:eq:qgf} gives~\eqref{s05:eq:Qcov}. From~\eqref{eq:S0} at $\xi_0$, $g=0$:
+\begin{equation}\label{s05:eq:pf-std}
+\begin{gathered}
+\partial^\mu\dsusy V_\mu{}^A=-\partial_{-\dot c}\bar\lambda^{\dot cA},\quad \dsusy D^A=-\ii\partial_{-\dot c}\bar\lambda^{\dot cA},\quad \dsusy\ghc^A=\dsusy B'_A=\dsusy\ghc'^{\ddagger A}=0,\\
+[\dsusy,\QGF_{\rm cov}(\sigma)]\ghc^A=\dsusy\big(\partial^\mu V_\mu{}^A+\ii\sigma D^A\big)=-\partial_{-\dot c}\bar\lambda^{\dot cA}+\ii\sigma\big(-\ii\partial_{-\dot c}\bar\lambda^{\dot cA}\big)=(\sigma-1)\,\partial_{-\dot c}\bar\lambda^{\dot cA},\\
+(\dsusy\Qstd)^2=\dsusy\big([\dsusy,\Qstd]-\dsusy\Qstd\big)\Qstd=-\dsusy^2(\Qstd)^2=0 .
+\end{gathered}
+\end{equation}
+The other rows of~\eqref{s05:eq:dsusyQ} follow coordinate by coordinate (\ghkey{ch-gauges}{repository}).
+\end{proof}
+
+\subsection{The homotopy to the split gauge and the Feynman rules}
+
+\begin{axiom}[Contact homotopy, input from~\cite{PaperIII,LLC}]\label{s05:ax:contact}
+Dolbeault fields $\Ehol$ on $\C^2$, with $(0,0)$-forms $\ghc^{(0)A}$, $\gamma^{(0)}_I$, carry $\dbar$, $\dbar^*$, $\Khol_\tau$; at every momentum there are $\iota:\Ehol\hookrightarrow\sE$, $\pi$, a constant $\PacZ$:
+\begin{equation}\label{s05:eq:contact}
+\begin{gathered}
+[\dbar,\dbar^*]=-\nabla^2,\qquad \Phol(\eps,L):=\int_\eps^L(\dbar^*\otimes\id)\Khol_\tau\,\dd\tau,\qquad \iota\pi\,\Qstd\,\iota\pi=\iota\dbar^*\pi,\\
+\pi\iota=\id,\quad (\QBV+\dsusy)\PacZ+\PacZ(\QBV+\dsusy)=\id_{\sE}-\iota\pi,\quad \PacZ^2=\PacZ\iota=\pi\PacZ=0,
+\end{gathered}
+\end{equation}
+nonzero exclusively on
+\begin{equation}\label{s05:eq:Pac}
+\begin{gathered}
+\PacZ\psi_-{}^I=\tfrac{\ii}{\sqrt2}\phi^I,\quad \PacZ\phi^\ddagger_I=\tfrac{\ii}{\sqrt2}\psi^{\ddagger-}{}_I,\quad \PacZ F^I=\tfrac13\bar F^{\ddagger I}-\tfrac{\ii\sqrt2}{3}\psi_+{}^I,\quad \PacZ\bar F_I=\tfrac13F^\ddagger_I,\\
+\PacZ\psi^{\ddagger+}{}_I=\tfrac{\ii\sqrt2}{3}F^\ddagger_I,\quad \PacZ\bar\lambda_{\dot a}{}^A=-\tfrac12V_{+\dot a}{}^A,\quad \PacZ V^{\ddagger+\dot a}{}_A=-\tfrac12\bar\lambda^{\ddagger\dot a}{}_A,\quad \PacZ D^A=-\lambda_+{}^A,\\
+\PacZ B'_A=\ghc'_A,\quad \PacZ\lambda^{\ddagger+}{}_A=\kappa_{AB}\lambda_+{}^B+D^\ddagger_A,\quad \PacZ\ghc'^{\ddagger A}=-\kappa^{AB}B'^\ddagger_B,\\
+\pi\big(\ghc^A,\bar\phi_I,\bar\lambda_{\dot a}{}^A\big)=\big(\ghc^{(0)A},\gamma^{(0)}_I,-\tfrac12\partial_{+\dot a}\ghc^{(0)A}\big),\qquad \pi(F^I)=\pi(V_{+\dot a}{}^A)=\pi(\phi^I)=0.
+\end{gathered}
+\end{equation}
+\end{axiom}
+
+\begin{definition}[Block, intermediate and split gauges]\label{s05:def:split}
+With $\Pi:=\iota\pi$, $\Pi^\perp:=\id_{\sE}-\iota\pi$, cut $\Qstd$ along $\sE=\iota(\Ehol)\oplus\ker\pi$ and join the blocks affinely:
+\begin{equation}\label{s05:eq:blocks}
+\begin{gathered}
+\Qholb:=\Pi\Qstd\Pi,\quad \Qinb:=\Pi\Qstd\Pi^\perp,\quad \Qoutb:=\Pi^\perp\Qstd\Pi,\quad \Qacb:=\Pi^\perp\Qstd\Pi^\perp,\\
+\Qmid:=\Qholb+\Qacb,\qquad \Qsplit:=\iota\dbar^*\pi+(-\nabla^2)\PacZ,\qquad
+\QGF_{t,0}:=(1-t)\Qstd+t\,\Qmid,\\
+\QGF_{1,t'}:=(1-t')\Qmid+t'\,\Qsplit,\qquad
+P_t:=\int_\eps^L\QGF_{t,0}K_\tau\dd\tau,\qquad P_{1,t'}:=\int_\eps^L\QGF_{1,t'}K_\tau\dd\tau,\\
+\chi_{\eps,L}(k):=\ee^{-\eps k^2}-\ee^{-Lk^2}=k^2\mathcal D_{\eps,L}(k).
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{table}[!t]
+\centering
+\caption{All nonzero lines $\langle\Phi_1(-k)\,\Phi_2(k)\rangle$; $k_{a\dot b}$ of Axiom~\ref{ax:spinors}, $\mathcal D=\mathcal D_{\eps,L}(k)$, $\chi=\chi_{\eps,L}(k)$; reversed order $(-1)^{|\Phi_1||\Phi_2|}$, $k\mapsto-k$; red: varies along the path.}
+\label{tab:rules}
+\renewcommand{\arraystretch}{1.0}
+\setlength{\tabcolsep}{3.2pt}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+pair $(-k,k)$ & $P_\sigma$: $\QLF\to\Qstd$ & $P_t$: $\Qstd\to\Qmid$ & $P_{1,t'}$: $\Qmid\to\Qsplit$\\
+\midrule
+$\langle V_\mu{}^A,V_\nu{}^B\rangle$ & $\kappa^{AB}\delta_{\mu\nu}\mathcal D$ & $\hchg{(1-t)}\kappa^{AB}\delta_{\mu\nu}\mathcal D$ & $0$\\
+$\langle V_{+\dot a}{}^A,V_-{}^{B\dot b}\rangle$ & $-2\kappa^{AB}\delta_{\dot a}{}^{\dot b}\mathcal D$ & $-2\hchg{(1-t)}\kappa^{AB}\delta_{\dot a}{}^{\dot b}\mathcal D$ & $0$\\
+$\langle V_{+\dot a}{}^A,D^B\rangle;\ \langle V_-{}^{A\dot a},D^B\rangle$ & $\ii\hchg{\sigma}\kappa^{AB}[k_{+\dot a};\,k_-{}^{\dot a}]\mathcal D$ & $\ii\kappa^{AB}[\hchg{(1+t)}k_{+\dot a};\,\hchg{(1-t)}k_-{}^{\dot a}]\mathcal D$ & $[2\ii\hchg{(1-t')}\kappa^{AB}k_{+\dot a};\,0]\mathcal D$\\
+$\langle V_{+\dot a}{}^A,B'_B\rangle;\ \langle V_-{}^{A\dot a},B'_B\rangle$ & $-\delta^A{}_B[k_{+\dot a};\,k_-{}^{\dot a}]\mathcal D$ & $-\delta^A{}_B[k_{+\dot a};\,\hchg{(1-t)}k_-{}^{\dot a}]\mathcal D$ & $[-\hchg{(1-t')}\delta^A{}_Bk_{+\dot a};\,0]\mathcal D$\\
+$\langle D^A,D^B\rangle$ & $-\kappa^{AB}\chi$ & $-\hchg{(1+t)}\kappa^{AB}\chi$ & $-2\hchg{(1-t')}\kappa^{AB}\chi$\\
+$\langle\ghc^A,\ghc'_B\rangle;\ \langle\ghc^A,D^\ddagger_B\rangle$ & $\delta^A{}_B[1;\,-\ii\hchg{\sigma}]\mathcal D$ & $\hchg{(1-t)}\delta^A{}_B[1;\,-\ii]\mathcal D$ & $0$\\
+$\langle\ghc^A,V^{\mu\ddagger}{}_B\rangle$ & $\ii\delta^A{}_Bk^\mu\mathcal D$ & components: next row & components: next row\\
+$\langle\ghc^A,V^{\ddagger-\dot a}{}_B\rangle;\ \langle\ghc^A,V^{\ddagger+\dot a}{}_B\rangle$ & $\tfrac12\delta^A{}_B[k_+{}^{\dot a};\,k_-{}^{\dot a}]\mathcal D$ & $\tfrac12\delta^A{}_B[\hchg{(1+t)}k_+{}^{\dot a};\,\hchg{(1-t)}k_-{}^{\dot a}]\mathcal D$ & $\delta^A{}_B[k_+{}^{\dot a};\,0]\mathcal D$\\
+$\langle\ghc^A,B'^{\ddagger B}\rangle;\ \langle V_\mu{}^A,\ghc'^{\ddagger B}\rangle$ & $-\tfrac12\hchg{(1-\sigma^2)}\kappa^{AB}[1;\,\ii k_\mu]\mathcal D$ & $0$ & $0$\\
+$\langle B'_A,\ghc'^{\ddagger B}\rangle$ & $\delta_A{}^B\chi$ & $\delta_A{}^B\chi$ & $\delta_A{}^B\chi$\\
+$\langle\lambda_-{}^A,\bar\lambda_{\dot b}{}^B\rangle;\ \langle\lambda_+{}^A,\bar\lambda_{\dot b}{}^B\rangle$ & $-\ii\kappa^{AB}[k_{-\dot b};\,k_{+\dot b}]\mathcal D$ & $-\ii\kappa^{AB}[\hchg{(1-t)}k_{-\dot b};\,k_{+\dot b}]\mathcal D$ & $-\ii\kappa^{AB}[0;\,\hchg{(1-t')}k_{+\dot b}]\mathcal D$\\
+$\langle\bar\lambda_{\dot a}{}^A,\ghc'_B\rangle;\ \langle\bar\lambda_{\dot a}{}^A,D^\ddagger_B\rangle$ & $0$ & $\hchg{\tfrac t2}\delta^A{}_B[-1;\,+\ii]k_{+\dot a}\mathcal D$ & $\hchg{\tfrac{1-t'}2}\delta^A{}_B[-1;\,+\ii]k_{+\dot a}\mathcal D$\\
+$\langle V_-{}^{A\dot a},\lambda^{\ddagger-}{}_B\rangle$ & $0$ & $-\ii\hchg{t}\,\delta^A{}_Bk_+{}^{\dot a}\mathcal D$ & $-\ii\delta^A{}_Bk_+{}^{\dot a}\mathcal D$\\
+$\langle\bar\lambda_{\dot a}{}^A,V^{\ddagger-\dot b}{}_B\rangle$ & $0$ & $\hchg{\tfrac t4}\delta^A{}_Bk_{+\dot a}k_+{}^{\dot b}\mathcal D$ & $\hchg{\tfrac{1+t'}4}\delta^A{}_Bk_{+\dot a}k_+{}^{\dot b}\mathcal D$\\
+$\langle V_{+\dot a}{}^A,\lambda^{\ddagger+}{}_B\rangle$ & $0$ & $-\ii\hchg{t}\,\delta^A{}_Bk_{+\dot a}\mathcal D$ & $-\ii\hchg{(1-t')}\delta^A{}_Bk_{+\dot a}\mathcal D$\\
+$\langle\bar\lambda_{\dot a}{}^A,V^{\ddagger+\dot b}{}_B\rangle$ & $0$ & $\delta^A{}_B\big[\hchg{\tfrac t2}\delta_{\dot a}{}^{\dot b}\chi-\hchg{\tfrac t4}k_{+\dot a}k_-{}^{\dot b}\mathcal D\big]$ & $\delta^A{}_B\big[\tfrac12\delta_{\dot a}{}^{\dot b}\chi-\hchg{\tfrac{1-t'}4}k_{+\dot a}k_-{}^{\dot b}\mathcal D\big]$\\
+$\langle D^A,\lambda^{\ddagger+}{}_B\rangle;\ \langle\lambda^{\ddagger+}{}_A,\lambda^{\ddagger+}{}_B\rangle$ & $0;\ 0$ & $\hchg{\tfrac t2}\delta^A{}_B\chi;\ 0$ & $\hchg{\tfrac{1-3t'}2}\delta^A{}_B\chi;\ \hchg{t'}\kappa_{AB}\chi$\\
+$\langle D^A,B'_B\rangle=-\langle B'_B,\lambda^{\ddagger+}{}_A\rangle$ & $0$ & $-\tfrac{\ii}{2}\hchg{t}\,\delta^A{}_B\chi$ & $-\tfrac{\ii}{2}\hchg{(1-t')}\delta^A{}_B\chi$\\
+\midrule
+$\langle\phi^I,\bar\phi_J\rangle$ & $\delta^I{}_J\mathcal D$ & $\hchg{(1-t)}\delta^I{}_J\mathcal D$ & $0$\\
+$\langle\psi_-{}^I,\bar\psi_{\dot aJ}\rangle;\ \langle\psi_+{}^I,\bar\psi_{\dot aJ}\rangle$ & $-\ii\delta^I{}_J[k_{-\dot a};\,k_{+\dot a}]\mathcal D$ & $-\ii\delta^I{}_J[\hchg{(1-t)}k_{-\dot a};\,\hchg{(1-\tfrac23t)}k_{+\dot a}]\mathcal D$ & $-\ii\delta^I{}_J[0;\,\tfrac13k_{+\dot a}]\mathcal D$\\
+$\langle\bar F^{\ddagger I},\bar\psi_{\dot aJ}\rangle;\ \langle\bar\phi_I,\bar\psi^{\ddagger\dot aJ}\rangle$ & $0$ & $[\hchg{\tfrac{\sqrt2}3t}\delta^I{}_Jk_{+\dot a};\,\hchg{\tfrac{t}{\sqrt2}}\delta_I{}^Jk_+{}^{\dot a}]\mathcal D$ & $[\tfrac{\sqrt2}3\delta^I{}_Jk_{+\dot a};\,\tfrac{1}{\sqrt2}\delta_I{}^Jk_+{}^{\dot a}]\mathcal D$\\
+$\langle F^I,\bar F_J\rangle$ & $-\delta^I{}_J\chi$ & $-\hchg{(1-\tfrac23t)}\delta^I{}_J\chi$ & $-\tfrac13\delta^I{}_J\chi$\\
+$\langle F^I,\psi^{\ddagger+}{}_J\rangle;\ \langle\psi_-{}^I,\phi^\ddagger_J\rangle$ & $0$ & $-\ii\big[\hchg{\tfrac{\sqrt2}3t};\,\hchg{\tfrac{t}{\sqrt2}}\big]\delta^I{}_J\chi$ & $-\ii\big[\tfrac{\sqrt2}3;\,\tfrac1{\sqrt2}\big]\delta^I{}_J\chi$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{lemma}[Block decomposition and the affine homotopies]\label{lem:homotopy}
+On matter $\Qacb=(-\nabla^2)\PacZ$, so $\Qmid=\Qsplit$ there, and
+\begin{equation}\label{s05:eq:homotopy}
+\begin{gathered}
+\QGF_{t,0}=\Qholb+\hchg{(1-t)}\big(\Qinb+\Qoutb\big)+\Qacb,\qquad \QGF_{1,t'}=\Qholb+\hchg{(1-t')}\Qacb+\hchg{t'}(-\nabla^2)\PacZ,\\
+(\QGF_{t,0})^2=(\QGF_{1,t'})^2=[\QGF_{t,0},\partial_t\QGF_{t,0}]=[\QGF_{1,t'},\partial_{t'}\QGF_{1,t'}]=0,\\
+[\QBV+\dsusy,\QGF_{t,0}]=[\QBV+\dsusy,\QGF_{1,t'}]=(-\nabla^2)\mathbf 1_{\sE},
+\end{gathered}
+\end{equation}
+\begin{equation}\label{s05:eq:Psplit}
+\rbox{P^{\rm split}(\eps,L):=P_{1,1}(\eps,L)=(\iota\otimes\iota)\,\Phol(\eps,L)+\chi_{\eps,L}\,\PacZ}
+\end{equation}
+\origin{gauge transport along $t$ (mixing blocks $\Qinb+\Qoutb$ off) and $t'$ (acyclic block traded for $\PacZ$)}
+\end{lemma}
+
+\begin{proof}
+$\Qstd$ maps the antiholomorphic components of $\iota(\Ehol)$ into themselves, so $\Qoutb\Qinb=0$; the blocks of $(\Qstd)^2=0$ and~\eqref{s05:eq:contact} give
+\begin{equation}\label{s05:eq:pf-hom}
+\begin{gathered}
+(\Qacb)^2=(\Qholb)^2=\iota(\dbar^*)^2\pi=0,\quad [\Qinb+\Qoutb,\Qmid]=0\ \Longrightarrow\ (\Qmid)^2=[\Qstd,\Qmid]=0,\\
+\Qstd(\im\PacZ)\subset\ker\PacZ\ \Longrightarrow\ [\Qacb,\PacZ]=[\Qmid,\Qsplit]=0,\qquad [\QBV+\dsusy,\Qinb+\Qoutb]=0,\\
+[\QBV+\dsusy,\Qholb]=(-\nabla^2)\Pi,\qquad [\QBV+\dsusy,\Qacb]=[\QBV+\dsusy,(-\nabla^2)\PacZ]=(-\nabla^2)\Pi^\perp,
+\end{gathered}
+\end{equation}
+with $((1-u)X_0+uX_1)^2=u(1-u)[X_0,X_1]$ for $X_0^2=X_1^2=0$ and $\int_\eps^Lk^2\ee^{-\tau k^2}\dd\tau=\chi_{\eps,L}(k)$.
+\end{proof}
+
+\begin{proposition}[Feynman rules in the three gauges]\label{s05:prop:rules}
+The vertices are gauge independent; with momenta incoming, $\sum_rp_r=0$, $\partial_\mu\mapsto\ii p_\mu$, the factors $n!$ included,
+\begin{equation}\label{s05:eq:vertices}
+\begin{gathered}
+-\tfrac1\hbar S_{\rm int}=\sum_{n=3,4}\frac{1}{\hbar\,n!}\int V_{\Lambda_1\cdots\Lambda_n}\Phi^{\Lambda_1}\cdots\Phi^{\Lambda_n},\quad
+\bar\lambda V\lambda:\ +\ii g\,C_{ABC}(\bar\sigma^\mu)^{\dot ab},\quad V\ghc V^\ddagger:\ +gC^A{}_{BC}\delta_\nu{}^\mu,\\
+\bar\phi V\phi:\ +g(t_A)^J{}_I(p_\phi-p_{\bar\phi})_\mu,\qquad
+\bar\phi\lambda\psi;\,\bar\psi\bar\lambda\phi:\ +\ii\sqrt2\,g(t_A)^J{}_I[\varepsilon^{ab};\varepsilon^{\dot a\dot b}],
+\end{gathered}
+\end{equation}
+with the two-point vertices of $\SsusyBV$ (Axiom~\ref{ax:action}); the lines $P_\sigma$, $P_t$, $P_{1,t'}$ are those of Table~\ref{tab:rules}, and
+\begin{equation}\label{s05:eq:decouple}
+\rbox{\langle\phi\bar\phi\rangle_{t=1}=\langle\psi_-\bar\psi\rangle_{t=1}=\langle V_\mu V_\nu\rangle_{t=1}=\langle\ghc\ghc'\rangle_{t=1}=0,\qquad P^{\rm split}_{V_+\bullet}=P^{\rm split}_{\phi\bullet}=0}
+\end{equation}
+with $P^{\rm split}_{X\bullet}$ the split lines ending on $X$; at $\sigma=1$, $\langle V_{+\dot a}V_-{}^{\dot b}\rangle$, $\langle\phi\bar\phi\rangle$ join non-BPS to BPS letters.
+\origin{gauge transport: the gauge enters the lines alone, through $\QGF$; at $t=t'=1$ the non-BPS lines decouple}
+\end{proposition}
+
+\begin{proof}
+Each entry is $\int_\eps^L\QGF K_\tau\,\dd\tau$ on a pair of coordinates by~\eqref{s05:eq:Qcov}, \eqref{s05:eq:blocks}; vertex list: \ghkey{ch-gauges}{repository}.
+\end{proof}
+
+

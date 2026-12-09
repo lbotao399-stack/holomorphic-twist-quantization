@@ -1,0 +1,67 @@
+\section{Map: from the origin formula to the physical effects}\label{sec:map}
+
+\storyline{Where does each physical effect come from?}{from one of the four terms below, or from a freedom; Figure~\ref{s01:fig:map}}
+
+\begin{resultbox}
+\begin{equation*}
+s_1\mathcal O=\lim_{\eps\to0^+}\Big[\underbrace{\Cop(\mathcal O)}_{\text{operator cut}}+\underbrace{\Cbulk(\mathcal O)}_{\text{bulk cut}}
++\underbrace{\FS(\mathcal O)}_{\text{action counterterm}}+\underbrace{\FO(\mathcal O)}_{\text{operator counterterm}}\Big]
+\tag*{\small Thm.~\ref{thm:origin}}
+\end{equation*}
+\end{resultbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\small, >=Stealth,
+  orig/.style={draw=RoyalBlue!80!black, line width=0.6pt, fill=RoyalBlue!5, rounded corners=1.5pt,
+    text width=4.4cm, minimum height=0.95cm, align=center, inner sep=2.5pt},
+  free/.style={draw=ForestGreen!70!black, line width=0.6pt, fill=ForestGreen!5, rounded corners=1.5pt,
+    text width=4.4cm, minimum height=0.95cm, align=center, inner sep=2.5pt},
+  eff/.style={draw=black!55, line width=0.5pt, fill=black!2, rounded corners=1.5pt,
+    text width=9.0cm, minimum height=0.95cm, align=left, inner sep=3pt},
+  arr/.style={->, line width=0.55pt, draw=RoyalBlue!70!black},
+  arrd/.style={->, line width=0.5pt, draw=black!45, dashed},
+  arrr/.style={->, line width=0.45pt, draw=RoyalBlue!55, densely dotted},
+  arrf/.style={->, line width=0.55pt, draw=ForestGreen!60!black}]
+\def\dy{1.36}
+\node[orig] (E)  at (0, 0)      {operator cut $\Cop$\\[-1pt]{\scriptsize $\{S_{\rm int},\mathcal O\}_{\check K_\eps}$: cut at the insertion}};
+\node[orig] (B)  at (0,-1*\dy)  {bulk cut $\Cbulk$\\[-1pt]{\scriptsize $-\frac1{2\hbar}\{S_{\rm int},S_{\rm int}\}_{\check K_\eps}\mathcal O$: cut between vertices}};
+\node[orig] (F)  at (0,-2*\dy)  {action counterterm $\FS$\\[-1pt]{\scriptsize $\{S^{\rm CT}_{{\rm int},1},\mathcal O\}_0$}};
+\node[orig] (R)  at (0,-3*\dy)  {operator counterterm $\FO$\\[-1pt]{\scriptsize $s_0\mathcal O^{\rm CT}_1-(s_0\mathcal O)^{\rm CT}_1$}};
+\node[free] (G)  at (0,-4.2*\dy)  {gauge transport\\[-1pt]{\scriptsize along the gauge path}};
+\node[free] (Sc) at (0,-5.2*\dy)  {scheme change\\[-1pt]{\scriptsize finite counterterms of action and operators}};
+\node[eff] (e1) at (7.9, 0)      {letter pairs: one simplex kernel; covariant completion\\[-1pt]{\scriptsize Lem.~\ref{lem:simplex}, Prop.~\ref{prop:pairs}, Prop.~\ref{prop:covariant}}};
+\node[eff] (e2) at (7.9,-1*\dy)  {Konishi operator: anomalous dimension; all graphs\\[-1pt]{\scriptsize Lem.~\ref{lem:konishi-ct}, Prop.~\ref{prop:konishi}}};
+\node[eff] (e3) at (7.9,-2*\dy)  {poles and $\log\eps$ cancel in the sum of the four terms\\[-1pt]{\scriptsize Lem.~\ref{lem:ct-trio}, Lem.~\ref{lem:nolog}}};
+\node[eff] (e7) at (7.9,-3*\dy)  {every loop order from ordinary-cut cores; two loops\\[-1pt]{\scriptsize Thm.~\ref{thm:recursion}, Thm.~\ref{thm:cutforest}, Thm.~\ref{thm:twoloop}}};
+\node[eff] (e5) at (7.9,-4.2*\dy)  {covariant gauge family: one class of $s_1$ on pairs\\[-1pt]{\scriptsize Prop.~\ref{prop:gauge-lines}, Thm.~\ref{thm:transport}}};
+\node[eff] (e6) at (7.9,-5.2*\dy)  {$\shb$ conjugated; all spectral-sequence pages kept\\[-1pt]{\scriptsize Prop.~\ref{s03:prop:freedoms}, Thm.~\ref{thm:scheme}}};
+\foreach \a/\b in {E/e1,B/e1,E/e2,B/e2,F/e2,R/e2}{\draw[arr] (\a.east) -- (\b.west);}
+\foreach \a/\b in {R/e1,F/e3,R/e3}{\draw[arrd] (\a.east) -- (\b.west);}
+\foreach \a in {E,B,F,R}{\draw[arrr] (\a.east) -- (e7.west);}
+\draw[arrf] (G.east) -- (e5.west);
+\draw[arrf] (Sc.east) -- (e6.west);
+\end{tikzpicture}
+\caption{Origins (blue: the four terms of \eqref{eq:origin}; green: freedoms, which keep classes) and effects. Solid: builds
+the value; dashed: cancels poles or completes representatives; dotted: all four terms, order by order.}
+\label{s01:fig:map}
+\end{figure}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+term studied & question & section\\
+\midrule
+data & fields, action, heat kernel, Costello's theorem & \ref{sec:axioms}, \ref{sec:definitions}\\
+all four & the origin formula and its proof & \ref{sec:origins}\\
+propagators & the gauges along the path & \ref{sec:gauges}\\
+all four, one operator & the Konishi operator, graph by graph & \ref{sec:konishi}\\
+both cuts, $\FO$ & every pair of letters & \ref{sec:pairs}\\
+freedoms & gauge transport and scheme changes & \ref{sec:freedoms}\\
+all four, all loops & recursion, cut forest, two loops & \ref{sec:allloops}\\
+both cuts, counterterms & $\mathcal N=4$ with superconformal ghosts & \ref{sec:n4}\\
+\bottomrule
+\end{tabular}
+\end{center}

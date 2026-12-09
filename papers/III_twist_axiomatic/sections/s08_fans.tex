@@ -1,0 +1,211 @@
+% s08_fans.tex -- writer D. Reader §6 (source/reader_export/06_6_loop_corrections...md);
+% equations: ../III_twist/ch07d_fans.tex; proofs: ../III_twist/supp_fans.tex, §S.5.2, S.5.4, S.5.5.
+\providecommand{\seightSupp}[1]{\ghlink{papers/III_twist/supp_fans.tex}{Supplement, \S S.5.#1}}%
+\providecommand{\seightlog}{\log\tfrac32}%
+\providecommand{\seightC}{\mathcal C_{I,CE}{}^J}%
+\section{Loop corrections as resistor fans}\label{sec:fans}
+\storyline{Which graphs and integrals give the loop corrections $Q_n$ of the supercharge?}{resistor fans over one chamber of currents, \eqref{eq:fan}, \eqref{s08:eq:fan-all}, \eqref{s08:eq:q2}}
+
+\begin{definition}[Fan chamber]\label{s08:def:Rn}
+$n\ge1$; $\Delta^n:=\{\alpha\in\RR^{n+1}_{\ge0}:\sum_r\alpha_r=1\}$; $\alpha,\beta\in\Delta^n$; points $x_0,\dots,x_n\in\RR^4$:
+\begin{equation}\label{s08:eq:Rn}
+\begin{gathered}
+R_n:=\Big\{(\alpha,\beta)\in\Delta^n\times\Delta^n:\ \frac{\alpha_0}{\beta_0}\ge\frac{\alpha_1}{\beta_1}\ge\cdots\ge\frac{\alpha_n}{\beta_n}\Big\},\qquad
+x(\alpha):=\sum_{r=0}^n\alpha_rx_r,\qquad x(\beta):=\sum_{r=0}^n\beta_rx_r,\\
+a_r:=\textstyle\sum_{j\ge r}\alpha_j,\ \ b_r:=\sum_{j<r}\beta_j\ \ (0\le r\le n+1),\qquad
+\mu_r:=\alpha_{r-1}\beta_r-\alpha_r\beta_{r-1}\ \ (1\le r\le n),\\
+\nu_r:=a_rb_{r+1}-b_ra_{r+1}\ \ (0\le r\le n),\qquad \nu_0=\beta_0,\quad \nu_n=\alpha_n .
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{axiom}[Fan graphs~\cite{Mathews,BGKWY,Wang,LLC}]\label{s08:ax:fan}
+$s^{\rm hol}_n$: the $\hbar^n$ part of $s^{\rm hol}_\hbar$ (Theorem~\ref{thm:origin}) on zero-form letters $X\in\{\ghc^A,\ghb_A,\gamma_I,\beta^I\}$ of Axiom~\ref{ax:hol}:
+\begin{equation}\label{s08:eq:hol-data}
+\{\ghb_A,\ghc^B\}=\delta_A{}^B,\qquad \{\beta^I,\gamma_J\}=\delta^I{}_J,\qquad \shol X=\textstyle\sum_{U,V}(\shol X)_{UV}\,UV\quad(U,V\ \text{letters}).
+\end{equation}
+An $n$-loop graph on $X_0(x_0)\cdots X_n(x_n)$ has $n+1$ cubic vertices and $2n+1$ edges; the Laman bound makes it a fan (Figure~\ref{s08:fig:fan}(a)):
+\begin{equation}\label{s08:eq:laman}
+\begin{gathered}
+|\Gamma_1[S]|\le2|S|-3\ \ (S\subset\text{vertices})\ \Rightarrow\ \text{chain }v_0-\cdots-v_n,\quad \text{spokes }X_r\to v_r\ \ (0\le r\le n);\\
+\text{currents:}\quad q_r=\alpha_rk+\beta_rk'\ \ (\text{spoke }r),\qquad -a_rk+b_rk'\ \ (\text{chain edge }v_{r-1}v_r),
+\end{gathered}
+\end{equation}
+with external momenta $k,k'$ at $v_0,v_n$, spoke and chain Schwinger parameters $\ell_0,\dots,\ell_n$ and $\ell'_1,\dots,\ell'_n$, and $(\alpha,\beta)\in\Delta^n\times\Delta^n$.
+\end{axiom}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[scale=0.74,
+  res/.style={rectangle, draw=black!85, fill=white, minimum width=4.6mm, minimum height=1.6mm, inner sep=0pt, line width=0.55pt},
+  vtx/.style={circle, fill=black, inner sep=1.35pt},
+  ins/.style={circle, draw=black!85, fill=white, minimum size=3.4mm, inner sep=0pt, line width=0.65pt, path picture={\draw[black!85, line width=0.55pt] (path picture bounding box.south west) -- (path picture bounding box.north east) (path picture bounding box.north west) -- (path picture bounding box.south east);}},
+  sub/.style={font=\scriptsize}]
+  \begin{scope}[shift={(-2.3, 0)}]
+    \node[ins, label=below:{\scriptsize$\mathcal{O}$}] (O) at (0.45, -0.15) {};
+    \node[vtx, label=above:{\scriptsize$v_0$}] (v0) at (-2.4, 1.45) {};
+    \node[vtx, label=above:{\scriptsize$v_1$}] (v1) at (-0.75, 1.45) {};
+    \node[font=\footnotesize] (dots) at (0.75, 1.45) {$\cdots$};
+    \node[vtx, label=above:{\scriptsize$v_{n-1}$}] (vn1) at (2.25, 1.45) {};
+    \node[vtx, label=above:{\scriptsize$v_n$}] (vn) at (3.9, 1.45) {};
+    \draw[line width=0.58pt] (v0) -- node[res] {} node[above=2pt, sub] {$\ell'_1$} (v1);
+    \draw[line width=0.58pt] (v1) -- (0.3, 1.45);
+    \draw[line width=0.58pt] (1.2, 1.45) -- (vn1);
+    \draw[line width=0.58pt] (vn1) -- node[res] {} node[above=2pt, sub] {$\ell'_n$} (vn);
+    \draw[line width=0.58pt] (O) -- node[res, sloped] {} node[pos=0.70, below left=0.5pt, sub] {$\ell_0$} (v0);
+    \draw[line width=0.58pt] (O) -- node[res, sloped] {} node[pos=0.72, left=1.5pt, sub] {$\ell_1$} (v1);
+    \draw[line width=0.58pt] (O) -- node[res, sloped] {} node[pos=0.62, left=2pt, sub] {$\ell_{n-1}$} (vn1);
+    \draw[line width=0.58pt] (O) -- node[res, sloped] {} node[pos=0.70, below right=0.5pt, sub] {$\ell_n$} (vn);
+    \draw[-{Stealth[length=1.7mm,width=1.2mm]}, teal!65!black, line width=0.65pt] (v0) -- ++(-0.65, 0.48) node[left, sub] {$\mathsf E(x(\alpha))$};
+    \draw[-{Stealth[length=1.7mm,width=1.2mm]}, teal!65!black, line width=0.65pt] (vn) -- ++(0.65, 0.48) node[right, sub] {$\mathsf E'(x(\beta))$};
+    \node[sub] at (0.75, -1.25) {(a) $(n+1)$-spoke circuit};
+  \end{scope}
+  \begin{scope}[shift={(5.4, -0.15)}]
+    \fill[Emerald!14] (0,0) -- (1.85,0) -- (1.85,1.85) -- cycle;
+    \draw[line width=0.6pt, draw=black!75] (0,0) rectangle (1.85,1.85);
+    \draw[line width=0.7pt, draw=PineGreen!85!black] (0,0) -- (1.85,1.85);
+    \draw[-{Stealth[length=1.4mm,width=1.0mm]}, black!80] (0,0) -- (2.18,0) node[right, sub] {$\alpha_0$};
+    \draw[-{Stealth[length=1.4mm,width=1.0mm]}, black!80] (0,0) -- (0,2.15) node[above, sub] {$\beta_0$};
+    \node[sub, text=PineGreen!85!black] at (1.30, 0.50) {$R_1$};
+    \node[sub, text=black!70] at (0.62, 1.12) {$0\!\leftrightarrow\!1$};
+    \node[sub] at (1.85, -0.22) {$1$};
+    \node[sub] at (-0.18, 1.85) {$1$};
+    \node[sub] at (0.95, -1.10) {(b) cells of $\Delta^1\times\Delta^1$};
+  \end{scope}
+\end{tikzpicture}
+\caption{A fan of $s^{\rm hol}_n$: (a) spoke and chain resistances $\ell_r,\ell'_r$, outputs at the points~\eqref{s08:eq:Rn};
+(b) $[0,1]^2=\Delta^1\times\Delta^1$ cut into $R_1=\{\beta_0\le\alpha_0\}$ and its image under the index swap $0\leftrightarrow1$.}
+\label{s08:fig:fan}
+\end{figure}
+
+\begin{proposition}[Inverse Kirchhoff map and fan formula~{\cite[Theorem~5.1]{LLC}}]\label{prop:fan}
+(1) $(\ell,\ell')\in\RR^{2n+1}_{>0}$ iff $\mu_r>0$ for all $r$, i.e.\ $(\alpha,\beta)\in R_n$; inverse map, spanning-tree polynomial $\mathcal U$, Jacobian, volume:
+\begin{equation}\label{s08:eq:kirchhoff}
+\begin{gathered}
+\ell_r=\frac{\varsigma}{\nu_r},\qquad \ell'_r=\frac{\varsigma\,\mu_r}{\nu_{r-1}\nu_r}\ \ (\varsigma>0),\qquad
+\mathcal U(\ell,\ell')=\frac{\varsigma^n}{\prod_r\nu_r},\\
+\Big|\det\frac{\partial(\ell,\ell')}{\partial(\varsigma,\alpha,\beta)}\Big|=\frac{\varsigma^{2n}}{\prod_r\nu_r^3},\qquad
+\vol R_n=\frac1{(n!)^2(n+1)!};
+\end{gathered}
+\end{equation}
+$\mathcal U$ cancels the Jacobian: flat measure $\dd^n\alpha\,\dd^n\beta$ on $R_n$. (2) $p$: a chain contraction pattern, end letters $\mathsf E_p,\mathsf E'_p$ at $v_0,v_n$:
+\begin{equation}\label{eq:fan}
+\rbox{\begin{aligned}
+s^{\rm hol}_n\big[X_0(x_0)\cdots X_n(x_n)\big]&=\Big(\frac{\alphag}{4g^2}\Big)^n\sum_{p}B^{(p)}_n\int_{R_n}\dd^n\alpha\,\dd^n\beta\,\big(\partial_{+\dot a}\otimes\partial_+{}^{\dot a}\big)^n\mathsf E_p\big(x(\alpha)\big)\,\mathsf E'_p\big(x(\beta)\big),\\
+B^{(p)}_n&:=(\shol X_0)_{\mathsf E_pU_0}\{U_0,V_1\}(\shol X_1)_{V_1U_1}\cdots\{U_{n-1},V_n\}(\shol X_n)_{V_n\mathsf E'_p}.
+\end{aligned}}
+\end{equation}
+\origin{holomorphic fan graphs $s^{\rm hol}_n$: one chain of cubic vertices, one chamber $R_n$.}
+\end{proposition}
+
+\begin{proof}
+(1) Kirchhoff's loop law at $v_r$; its determinants with $(a_r,b_r)$ and with $(a_{r-1},b_{r-1})$ give $\ell_r$ and $\ell'_r$:
+\[
+\begin{gathered}
+(\ell_{r-1}+\ell_r+\ell'_r)(a_r,b_r)=\ell_{r-1}(a_{r-1},b_{r-1})+\ell_r(a_{r+1},b_{r+1})\ \Rightarrow\ \ell_{r-1}\nu_{r-1}=\ell_r\nu_r=:\varsigma,\quad \ell'_r\nu_{r-1}\nu_r=\varsigma\mu_r ;\\
+\vol(\Delta^n\times\Delta^n)=(n!)^{-2}=(n+1)!\,\vol R_n ;
+\end{gathered}
+\]
+the $(n+1)!$ diagonal index permutations of $R_n$ tile $\Delta^n\times\Delta^n$ (Figure~\ref{s08:fig:fan}(b)). (2) Spoke $r$ feeds $X_r$ to $v_r$, which realizes $\shol X_r$;
+edge $v_{r-1}v_r$ contracts $U_{r-1}$ with $V_r$:
+\[
+(\ell_0,\dots,\ell_n,\ell'_1,\dots,\ell'_n)\in\RR^{2n+1}_{>0}\ \longleftrightarrow\ (\varsigma,\alpha,\beta)\in\RR_{>0}\times R_n ;
+\]
+the $\varsigma$-integral and $\Phol$ give $(\alphag/4g^2)^n(\partial_{+\dot a}\otimes\partial_+{}^{\dot a})^n$~\cite[Theorem~5.1]{LLC}. Full proof: \seightSupp{2}.
+\end{proof}
+
+\begin{definition}[Twist-adapted scheme, chain tensors]\label{s08:def:adapted}
+\emph{Twist-adapted scheme}: Proposition~\ref{prop:collapse} for operators,~\eqref{s07:eq:fix} with $\Wb(\hbar)=\Wb$; dictionary of Proposition~\ref{prop:letters}:
+\begin{equation}\label{s08:eq:tensors}
+\begin{gathered}
+X\in\{\ghc^A,\ft{}_A,\bar\phi_I,\psit{}^I\},\qquad \ft{}_A:=\kappa_{AB}\ft{}^B,\qquad \bar\lambda_{\dot a}{}^A\equiv-\tfrac12\partial_{+\dot a}\ghc^A,\\
+(S_X)_{\mathsf EU}:=\partial_{\mathsf E}\partial_U(s_0X),\qquad
+\mathsf M_{\ghc^A\ft{}_B}=-\mathsf M_{\ft{}_B\ghc^A}=4\,\delta^A{}_B,\qquad \mathsf M_{\bar\phi_I\psit{}^J}=-\mathsf M_{\psit{}^J\bar\phi_I}=-\ii\sqrt2\,\delta_I{}^J,\\
+\gamma_I\mapsto\bar\phi_I,\quad \beta^I\mapsto-\tfrac{\ii}{\sqrt2}\psit{}^I,\quad \ghb_A\mapsto-\tfrac14\ft{}_A,\quad
+\partial_{+\dot a_1}\cdots\partial_{+\dot a_k}\ghc^A\mapsto-2\nabla_{+(\dot a_1}\cdots\nabla_{+\dot a_{k-1}}\bar\lambda_{\dot a_k)}{}^A .
+\end{gathered}
+\end{equation}
+Word $\mathcal O=X_1(x_1)\cdots X_m(x_m)$, distinct positions $r=(r_0,\dots,r_n)$: $\epsilon_{\rm K}(r)$ the Koszul sign of moving $X_{r_0},\dots,X_{r_n}$ to the front,
+$\mathcal O_{\widehat r}$ the remaining word.
+\end{definition}
+
+\begin{corollary}[All-loop fan formula~{\cite[Theorem~5.1]{LLC}}]\label{cor:fan-all}
+Any $(\fg,\cR)$; $(\mathrm{Marg}/\ff\cdot\Wb)^F=0$ or the twist-adapted scheme; $\mathcal O=X_1(x_1)\cdots X_m(x_m)$ in the letters of~\eqref{s08:eq:tensors}; $n\ge1$:
+\begin{equation}\label{s08:eq:fan-all}
+\rbox{\begin{aligned}
+Q_n\,\mathcal O=\frac12\Big(\frac{\alphag}{4g^2}\Big)^n\sum_{r}\epsilon_{\rm K}(r)\sum_{\mathsf E,\mathsf E'}&\big(S_{X_{r_0}}\mathsf MS_{X_{r_1}}\cdots\mathsf MS_{X_{r_n}}\big)_{\mathsf E\mathsf E'}\\
+&\times\int_{R_n}\dd^n\alpha\,\dd^n\beta\,\big(\nabla_{+\dot a}\otimes\nabla_+{}^{\dot a}\big)^n\mathsf E\big(x(\alpha)\big)\,\mathsf E'\big(x(\beta)\big)\,\mathcal O_{\widehat r},
+\end{aligned}}
+\end{equation}
+$x(\alpha)=\sum_k\alpha_kx_{r_k}$, $x(\beta)$ likewise; $n=1$: the one-loop kernel of Table~\ref{s08:tab:imported}; $n=2$: Theorem~\ref{thm:twoloop}.
+\origin{holomorphic fan graphs $s^{\rm hol}_n$ at matched coupling $\Wb(\hbar)=\Wb$; Gaussian pushforward $\pi$ through~\eqref{s08:eq:tensors}.}
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:coupling} or~\eqref{s07:eq:fix}; Propositions~\ref{prop:fan},~\ref{prop:collapse}; Lemma~\ref{thm:observables}; rescalings cancel along the chain:
+$\sum_pB^{(p)}_n$ with fixed ends is the matrix product (constants fixed at $n=1$); reversal:
+\[
+\Wb(\hbar)=\Wb,\qquad \partial_{+\dot a}\mapsto\nabla_{+\dot a},\qquad (\alpha_r,\beta_r)\mapsto(\beta_{n-r},\alpha_{n-r})\ :\ R_n\to R_n\ \Rightarrow\ \tfrac12 .
+\]
+Full proof: \seightSupp{2}.
+\end{proof}
+
+\begin{theorem}[Two-loop supercharge of a general $\mathcal N=1$ theory]\label{thm:twoloop}
+$\fg$ compact, $\cR$ unitary, no cubic anomaly, $\Wb=\frac16\Wb^{IJK}\bar\phi_I\bar\phi_J\bar\phi_K+(\text{mass, linear})$; twist-adapted scheme; $\vol R_2=\frac1{24}$:
+\begin{gather}
+\rbox{\begin{aligned}
+Q_2\,\mathcal O=\frac12\Big(\frac{\alphag}{4g^2}\Big)^2\sum_r\epsilon_{\rm K}(r)\sum_{\mathsf E,\mathsf E'}&B_2(X_{r_0},X_{r_1},X_{r_2})_{\mathsf E\mathsf E'}\\
+&\times\int_{R_2}\dd^2\alpha\,\dd^2\beta\,\big(\nabla_{+\dot a}\nabla_{+\dot b}\mathsf E\big)\big(x(\alpha)\big)\big(\nabla_+{}^{\dot a}\nabla_+{}^{\dot b}\mathsf E'\big)\big(x(\beta)\big)\,\mathcal O_{\widehat r},
+\end{aligned}}\label{s08:eq:q2}\\
+\rbox{B_2(X,Y,Z)=S_X\mathsf MS_Y\mathsf MS_Z,\qquad \mathsf M\ \text{of}~\eqref{s08:eq:tensors},}\label{s08:eq:B2}
+\end{gather}
+on words in the letters of~\eqref{s08:eq:tensors} with symmetrized $\nabla_{+\dot a}$-strings; orders $g^3$ and $g^2\Wb$, one $\Wb$; $W$, mass and linear terms drop out:
+\begin{equation}\label{s08:eq:B2-sample}
+\begin{gathered}
+\nabla_{+\dot a}\ \text{on the input at chain position }k\ \mapsto\ \alpha_k\nabla_{+\dot a}\mathsf E+\beta_k\nabla_{+\dot a}\mathsf E',\qquad\text{all nonzero }B_2:\ \text{\seightSupp{5}};\\
+B_2(\ghc^A,\ft{}_B,\ft{}_C)_{\ghc^D\ghc^E}=16g^3C^A{}_{DF}C^F{}_{BG}C^G{}_{CE},\\
+B_2(\ft{}_A,\ft{}_B,\psit{}^K)_{\bar\phi_L\bar\phi_M}=16\sqrt2\,\ii g^2\,\Wb^{KMN}(t_A)^L{}_P(t_B)^P{}_N .
+\end{gathered}
+\end{equation}
+\origin{holomorphic fan graphs $s^{\rm hol}_2$ at matched coupling $\Wb(\hbar)=\Wb$; Gaussian pushforward $\pi$ through~\eqref{s08:eq:tensors}.}
+\end{theorem}
+
+\begin{proof}
+(1) Proposition~\ref{prop:collapse}; three-spoke fans~\cite[Cor.~4.8]{LLC}; valence one or two: fewer than two outputs; $W\notin\Ihol$.
+(2) The chain times~\eqref{eq:fan} at $n=2$~\cite[\S5]{LLC}; $\mathsf M$ from $n=1$ and~\cite[\Iref{eq:all16}]{PaperI}:
+\[
+\begin{gathered}
+(1)\ \ \pi_\infty s_2=s^{\rm hol}_2\pi_\infty;\qquad (2)\ \ \textstyle\sum_pB^{(p)}_2\big|_{\eqref{s08:eq:tensors}}=(S_X\mathsf MS_Y\mathsf MS_Z)_{\mathsf E\mathsf E'};\\
+(3)\ \ \text{charge}(\bar\phi,\psit)=(+1,-1):\ \ \Delta_{\Wb}=\pm3,\ \ \Delta_{\rm other}=0,\ \ 3\ \text{inputs}\to2\ \text{outputs}\ \Rightarrow\ \#\Wb\le1 .
+\end{gathered}
+\]
+Repository table: \ghkey{q2-table}{q2general}. Full proof: \seightSupp{4}.
+\end{proof}
+
+\begin{table}[!htb]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}l l l@{}}
+\toprule
+value & formula & source\\
+\midrule
+notation & $\mathcal O_{{\rm Kon},I}{}^J:=\bar\phi_I\psit{}^J$, odd source $\vartheta$; $\mathcal A$: one cut graph on $\vartheta\,\mathcal O_{{\rm Kon},I}{}^J$; $\Theta$: the sum over cuts & \\
+one-loop kernel & $s_1\big[\bar\phi_I(x_0)\psit{}^J(x_1)\big]=\frac{\ii\sqrt2}{4}\alphag\,(t_C)^K{}_I(t_E)^J{}_K\int_{R_1}\!\dd\alpha\,\dd\beta\,\partial_{+\dot a}\ghc^C(x(\alpha))\,\partial_+{}^{\dot a}\ghc^E(x(\beta))$ & \cite[\Iref{thm:general-s1}]{PaperI}\\
+ & $\alpha_1=r_1$, $\beta_1=r_1+r_2$ in the cell of~\cite[\Iref{def:R1}]{PaperI}; every entry also by heat kernel & \cite{PaperII}\\
+$\Qstd$, cut $\psi_+$ & $\mathcal A/\vartheta=-\seightC\big[(\frac1{12}+\frac12\seightlog)(\partial\bar\lambda^C)\ghc^E+\frac16\,\bar\lambda^C\partial\ghc^E\big]$ & \cite{PaperII}\\
+$\Qstd$, cut $\bar\phi$ & $\mathcal A/\vartheta=+\seightC\big[\frac16(\partial\ghc^C)\bar\lambda^E+(\frac1{12}-\frac12\seightlog)\,\ghc^C\partial\bar\lambda^E\big]$ & \cite{PaperII}\\
+$\Qstd$, cut $\phi$ & $\mathcal A/\vartheta=+\seightC\big[(\frac1{12}+\frac12\seightlog)(\partial\ghc^C)\bar\lambda^E+(-\frac1{12}+\frac12\seightlog)\,\ghc^C\partial\bar\lambda^E\big]$ & \cite{PaperII}\\
+$\Qstd$, cut $\bar\psi$ & $\mathcal A/\vartheta=+\seightC\big[(\frac1{12}+\frac12\seightlog)(\partial\bar\lambda^C)\ghc^E+(-\frac1{12}+\frac12\seightlog)\,\bar\lambda^C\partial\ghc^E\big]$ & \cite{PaperII}\\
+$\Qstd$, scalar $W\Wb$ & $\mathcal A/\vartheta=-\frac{\ii\sqrt2}{16\pi^2}\,\seightlog\;W_{ILM}\Wb^{JMN}F^L\bar\phi_N$ & \cite{PaperII}\\
+$\Qstd$, sum $\Theta$ & $\Theta/\vartheta=\seightC\big[(\frac14+\frac12\seightlog)(\partial\ghc^C)\bar\lambda^E-(\frac14-\frac12\seightlog)\,\bar\lambda^C\partial\ghc^E\big]+(\text{scalar }W\Wb)$ & \cite{PaperII}\\
+$\Qstd$, trace $I=J$ & $\Theta/\vartheta=\frac{\ii\sqrt2}{4}\alphag\,\tr_\cR\big((\partial_{+\dot a}\ghc)\bar\lambda^{\dot a}\big)$ at $W=\Wb=0$ & \cite{PaperII}\\
+$\Qsplit$, each cut & $\mathcal A/\vartheta=-\frac{\ii}{12\sqrt2}\alphag\,(t_C)^K{}_I(t_E)^J{}_K(\partial_{+\dot b}\ghc^C)(\partial_+{}^{\dot b}\ghc^E)$; three cuts: $\Theta/\vartheta=-\frac{\ii\sqrt2}{8}\alphag\,(\cdots)$ & \cite{PaperII}\\
+Konishi, traced & $s_1\big(\bar\phi_I\psit{}^I\big)=\frac{\ii\sqrt2}{2}\alphag\,\tr_\cR\big(\bar\lambda_{\dot a}\bar\lambda^{\dot a}\big)$, $\Theta=-\vartheta\,s_1\mathcal O$ & Prop.~\ref{prop:konishi-norm}\\
+two-loop, DR & $s_2\tr(\cdots\ft\ft\ft\cdots)|_{3\to2}=\frac{N^2\alphag^2}{24g}\big[(\partial\partial\ghc)(\partial\partial\ft)-(\partial\partial\ft)(\partial\partial\ghc)\big]$, equal to~\eqref{s08:eq:q2} & \cite[\Iref{prop:s2-fff}]{PaperI}\\
+two-loop, $\Qstd$ & heat-kernel fan graphs: kernel~\eqref{s08:eq:q2}, cut placements tiling $R_2$ & \cite{PaperII}\\
+\bottomrule
+\end{tabular}
+\caption{Imported values, $\alphag=g^2/8\pi^2$; $\seightC:=\frac{\ii\sqrt2}{2}\alphag(t_C)^K{}_I(t_E)^J{}_K$;
+$\partial\bar\lambda:=\partial_{+\dot a}\bar\lambda^{\dot a}$, $\bar\lambda\partial\ghc:=\bar\lambda^{\dot a}\partial_{+\dot a}\ghc$; DR row: $\fg=\mathfrak{su}_N$ or $\mathfrak{u}_N$, $\kappa_{AB}=\delta_{AB}$, $\partial\partial\cdot\partial\partial:=\partial_{+\dot a}\partial_{+\dot b}\cdot\partial_+{}^{\dot a}\partial_+{}^{\dot b}$.}
+\label{s08:tab:imported}
+\end{table}

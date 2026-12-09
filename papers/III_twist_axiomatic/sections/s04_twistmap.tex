@@ -1,0 +1,415 @@
+% s04_twistmap.tex -- writer B. Source: reader Section 3 and Definition 5.1; LaTeX ../III_twist/sec5_paqft_transfer.tex,
+% sec5_paqft_transfer_all_operators.tex (Definition 5.1); proofs: ../III_twist/supp_twist.tex, supp_twist_all_operators.tex.
+% Origins defined here: dressing \Xi_L, gauge transport (t,t'), Gaussian pushforward \pi.
+\providecommand{\sOfourTpath}{\mathcal T_{\mathrm{path}}} % leak-ok (macro definition)
+\providecommand{\sOfourTpush}{\mathcal T_{\mathrm{push}}} % leak-ok (macro definition)
+\providecommand{\sOfourTtw}{\mathcal T_{\mathrm{twist},\hbar}} % leak-ok (macro definition)
+\providecommand{\sOfourQs}{(\QBV+\dsusy)} % leak-ok (macro definition)
+
+\section{The quantum twist map}\label{sec:twistmap}
+
+\storyline{How is the physical theory at scale $L$ carried to the holomorphic theory?}{three factors, Definition~\ref{def:twist}, \eqref{eq:twist}}
+
+Three factors: a dressing, a gauge transport along two segments, a Gaussian pushforward over contractible fields.
+
+\subsection{The classical twist and the constant contact contraction}
+
+\begin{axiom}[Covariant and standard gauges; input from Paper~II]\label{s04:ax:std}
+$\QGF_{\rm cov}(\sigma)$, $\sigma\in[0,1]$: the $\QGF$ (Axiom~\ref{s02:ax:heat}) of $\Psi_\sigma$; Lorenz--Feynman $\QLF$, standard $\Qstd$ \cite[Prop.~4.2]{PaperII}:
+\begin{equation}\label{s04:eq:std}
+\begin{gathered}
+\Psi_\sigma:=-\!\int\!\ghc'_A\big(\partial^\mu V_\mu{}^A+\ii\sigma D^A+\tfrac12(1-\sigma^2)\kappa^{AB}B'_B\big),\qquad \Psi_{\rm std}:=\Psi_1,\\
+\QLF:=\QGF_{\rm cov}(0),\qquad \Qstd:=\QGF_{\rm cov}(1),\\
+(\Qstd)^2=0,\qquad [\QBV,\Qstd]=(-\nabla^2)\mathbf 1_{\sE},\qquad [\dsusy,\Qstd]=0,\qquad (\dsusy\Qstd)^2=0 .
+\end{gathered}
+\end{equation}
+\end{axiom}
+
+\begin{axiom}[Strong deformation retractions (SDR); Gaussian integration]\label{s04:ax:inputs}
+(1) \cite{Crainic,Mnev}: an SDR $(\iota_0,\pi_0,h_0)$ of $(\mathcal E,\delta_0)$ onto $(\mathcal E',d_0)$ and $\delta'$ with $\delta'h_0$ locally nilpotent
+give an SDR $(\iota',\pi',h')$:
+\begin{equation}\label{s04:eq:hpl}
+\begin{gathered}
+\pi_0\iota_0=\id,\qquad \delta_0h_0+h_0\delta_0=\id-\iota_0\pi_0,\qquad h_0^2=h_0\iota_0=\pi_0h_0=0,\qquad (\delta_0+\delta')^2=0,\\
+\iota'=(\id+h_0\delta')^{-1}\iota_0,\qquad \pi'=\pi_0(\id+\delta'h_0)^{-1},\qquad h'=h_0(\id+\delta'h_0)^{-1},\qquad d'=\pi'(\delta_0+\delta')\iota' .
+\end{gathered}
+\end{equation}
+Symplectic SDR ($\ker\pi_0=(\im\iota_0)^\perp$, $\iota_0$ and $h_0$ compatible with the pairing) stay symplectic under pairing-preserving $\delta'$.
+
+(2) \cite{Mnev}, \cite[Ch.~2]{Costello}: a symplectic SDR $(\iota_0,\pi_0,h_0)$ of $(\mathcal E,Q)$ onto $(\mathcal E_{\rm red},Q_{\rm red})$, $P_{h_0}$ the propagator of $h_0$:
+\begin{equation}\label{s04:eq:gauss}
+\pi_0\,\ee^{\hbar\dP{P_{h_0}}}\big(Q-\hbar\Delta\big)=\big(Q_{\rm red}-\hbar\Delta_{\rm red}\big)\,\pi_0\,\ee^{\hbar\dP{P_{h_0}}} .
+\end{equation}
+\end{axiom}
+
+\begin{proposition}[Classical twist~{\cite[\S3.1--3.2]{LLC}}]\label{prop:classical-twist}
+On $\sE|_{\ghc'=B'=0}$, with the superfields of Axiom~\ref{ax:action}, modulo the topological term $\int\kappa_{AB}\varepsilon^{\mu\nu\rho\sigma}f_{\mu\nu}{}^Af_{\rho\sigma}{}^B$,
+\begin{equation}\label{s04:eq:Psi}
+\begin{gathered}
+\Psi_{\rm tw}:=\int\!\dd^4x\Big[\int\!\dd\theta^+\dd^2\bar\theta\,\bar\Phi_I\big(\ee^{+2gV}\big)^I{}_J\Phi^J+\int\!\dd\theta^+\Big(-\tfrac12\kappa_{AB}\mathcal W^{aA}\mathcal W_a{}^B+W(\Phi)\Big)\Big]_{\theta^-=0,\ \mathrm{WZ}},\\
+(s_{\rm BRST}+Q_-)\Psi_{\rm tw}=-S_{\rm phys}+\int\mathcal L_{\Wb},\qquad
+\varphi^\ddagger_{\rm new}:=\varphi^\ddagger-\frac{\delta_l\Psi_{\rm tw}}{\delta\varphi} .
+\end{gathered}
+\end{equation}
+With $S_{\rm new}(\varphi,\varphi^\ddagger_{\rm new}):=S(\varphi,\varphi^\ddagger;\xi_0)$, the pairs $(u,v)\in\mathcal T$, $\{S_{\rm new},u\}=a_{uv}\,v$, and $(\ghc'_A,B'_A)$ with $a_{uv}=+1$:
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lll|lll@{}}
+\toprule
+$u$ & partner $v$ & $a_{uv}$ & $u$ & partner $v$ & $a_{uv}$\\
+\midrule
+$V_{+\dot a}{}^A$ & $\bar\lambda'_{\dot a}{}^A:=\bar\lambda_{\dot a}{}^A+\tfrac12(\nabla_{+\dot a}\ghc)^A$ & $-2$ &
+$\phi^I$ & $\psi'_-{}^I:=\psi_-{}^I+\tfrac{g}{\sqrt2}\ghc^A(t_A)^I{}_J\phi^J$ & $-\ii\sqrt2$\\
+$\lambda_+{}^A$ & $D'^A:=D^A-gC^A{}_{BC}\ghc^B\lambda_+{}^C-\ii f_{+-}{}^A$ & $-1$ &
+$\psi_+{}^I$ & $F'^I:=F^I-\tfrac{g}{\sqrt2}\ghc^A(t_A)^I{}_J\psi_+{}^J$ & $+\ii\sqrt2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+split the action into the holomorphic action of Axiom~\ref{ax:hol} and an acyclic rest:
+\begin{equation}\label{s04:eq:split}
+\rbox{S_{\rm new}=S_{\rm hol}+S_{\mathcal T},\qquad S_{\mathcal T}:=\int\sum_{(u,v)\in\mathcal T}a_{uv}\,v\,u^\ddagger_{\rm new},\qquad \{S_{\rm hol},S_{\mathcal T}\}=0 .}
+\end{equation}
+In the form components of Axiom~\ref{ax:hol}, the fields of $S_{\rm hol}$ are
+\begin{equation}\label{s04:eq:assembly}
+\begin{aligned}
+\ghc^A&=\ghc^{(0)A}+\tfrac12\dd x^-_{\dot a}V_-{}^{A\dot a}-\tfrac{\ii}{4}\dd^2x^-\lambda_-{}^A,&
+\ghb_A&=\ghb^{(0)}_A+\tfrac14\dd x^-_{\dot a}V^{\ddagger-\dot a}_{A,\rm new}-\tfrac18\dd^2x^-\ghc^\ddagger_{A,\rm new},\\
+\gamma_I&=\bar\phi_I-\tfrac1{2\sqrt2}\dd x^-_{\dot a}\bar\psi^{\dot a}{}_I+\tfrac18\dd^2x^-\bar F_I,&
+\beta^I&=\beta^{(0)I}-\tfrac1{2\sqrt2}\dd x^-_{\dot a}\bar\psi^{\ddagger\dot aI}_{\rm new}-\tfrac18\dd^2x^-\bar\phi^{\ddagger I}_{\rm new},\\
+\ghc^{(0)A}&=\ghc^A,\quad \ghb^{(0)}_A=-\tfrac14\kappa_{AB}f_{++}{}^B-\tfrac{\ii}{2}\lambda^{\ddagger-}{}_A,&
+\beta^{(0)I}&=-\bar F^{\ddagger I}-\tfrac{\ii}{\sqrt2}\psi_+{}^I .
+\end{aligned}
+\end{equation}
+\origin{classical part of all three factors: $\mathcal T$ is the set of fields the Gaussian pushforward integrates out}
+\end{proposition}
+
+\begin{proof}
+\eqref{s02:eq:superspace} for $Q_-$, $\Psi_{\rm tw}$ fermionic, $S$ linear in antifields (Axiom~\ref{ax:action}):
+\begin{equation}\label{s04:eq:Psiproof}
+-\tfrac18\,\Omega\wedge\dd^2x^-=\dd^4x,\qquad
+S_{\rm new}-\int(s_{\xi_0}\varphi)\varphi^\ddagger_{\rm new}=S_{\rm phys}+\int(s_{\xi_0}\varphi)\frac{\delta_l\Psi_{\rm tw}}{\delta\varphi}
+=\int\mathcal L_{\Wb};
+\end{equation}
+$\{S_{\rm new},u\}$ gives the table, $\beta^{(0)I}$ of \eqref{s04:eq:assembly} gives $S_{\rm hol}$ (\ghlink{papers/III_twist/supp_twist.tex}{Supplement, \S S.2.1}).
+\end{proof}
+
+\begin{theorem}[Constant contact contraction]\label{thm:contraction}
+There are translation- and $\SU(2)_-$-equivariant $\iota:\Ehol\to\sE$, $\pi:\sE\to\Ehol$ and a constant matrix $\PacZ$ on $\sE$,
+preserving antibrackets, with $\Eac:=\ker\pi$:
+\begin{equation}\label{s04:eq:contraction}
+\begin{gathered}
+\pi\iota=\id_{\Ehol},\qquad \sOfourQs\PacZ+\PacZ\sOfourQs=\id_{\sE}-\iota\pi,\qquad \PacZ^2=\PacZ\iota=\pi\PacZ=0,\\
+\pi\sOfourQs\iota=\dbar,\quad \pi\Qstd\iota=\dbar^*,\quad
+\delta_0:=\sOfourQs|_{\partial=0}:\ \ \delta_0u=a_{uv}v\ \Rightarrow\ \PacZ v=a_{uv}^{-1}u .
+\end{gathered}
+\end{equation}
+$\pi$ kills the pairs and their antifield partners (Figure~\ref{s04:fig:split}); for instance
+\begin{equation}\label{s04:eq:Pacvalues}
+\PacZ\bar\lambda_{\dot a}{}^A=-\tfrac12V_{+\dot a}{}^A,\ \ \pi(\bar\lambda_{\dot a}{}^A)=-\tfrac12\partial_{+\dot a}\ghc^{(0)A},\ \
+\pi(\psi_+{}^I)=\tfrac{\ii\sqrt2}{3}\beta^{(0)I},\quad \pi(\bar F^{\ddagger I})=-\tfrac23\beta^{(0)I},\ \ \pi(\lambda^{\ddagger-}{}_A)=2\ii\ghb^{(0)}_A .
+\end{equation}
+The gauge-fixing operator $(-\nabla^2)\PacZ$ on $\Eac$ has the pole-free contact propagator
+\begin{equation}\label{s04:eq:contact}
+\Pac(\eps,L):=\int_\eps^L(-\nabla^2)\PacZ K_\tau\,\dd\tau=(K_\eps-K_L)\PacZ,\quad
+\Pac(\eps,L)(k)=\big(\ee^{-\eps k^2}-\ee^{-Lk^2}\big)\PacZ .
+\end{equation}
+\origin{Gaussian pushforward $\pi$: its linear data $(\iota,\pi,\PacZ)$; the line $\PacZ$ is a point contact $\delta^{(4)}(x-y)\PacZ$}
+\end{theorem}
+
+\begin{proof}
+$\PacZ$ inverts $\delta_0$ on each pair block: a symplectic SDR $(\iota_0,\pi_0,\PacZ)$ onto $(\Ehol,0)$; $\delta_\partial:=\QBV+\dsusy-\delta_0$ maps
+$\im\PacZ$ into $\ker\PacZ$; Axiom~\ref{s04:ax:inputs}(1) with $\delta'=\delta_\partial$:
+\begin{equation}\label{s04:eq:truncate}
+\PacZ\delta_\partial\PacZ=0,\ \ h'=\PacZ,\ \ \iota=(\id-\PacZ\delta_\partial)\iota_0,\ \ \pi=\pi_0(\id-\delta_\partial\PacZ),\ \
+\pi\sOfourQs\iota=\pi_0\delta_\partial\iota_0=\dbar ;
+\end{equation}
+$\pi\Qstd\iota=\dbar^*$ component by component; $(-\nabla^2)K_\tau=-\partial_\tau K_\tau$ (\ghlink{papers/III_twist/supp_twist.tex}{Supplement, \S S.2.3}).
+\end{proof}
+
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.74cm,
+  bps/.style={draw=PineGreen!80!black, fill=PineGreen!7, rounded corners=2pt, line width=0.6pt, inner sep=2.5pt, font=\small, align=center},
+  acy/.style={draw=RoyalBlue!80!black, fill=RoyalBlue!5, rounded corners=2pt, line width=0.6pt, inner sep=2pt, font=\small},
+  lbl/.style={font=\scriptsize}]
+  \node[bps, text width=10.2cm] (B) at (-0.6,1.75) {$\iota(\Ehol)$:\ \ $\ghc^A,\ V_-{}^{A\dot a},\ \lambda_-{}^A;\ \bar\phi_I,\ \bar\psi^{\dot a}{}_I,\ \bar F_I$;\ \ shifted antifields\\[1pt]
+    $\ghb^{(0)}_A=-\tfrac14\kappa_{AB}f_{++}{}^B-\tfrac{\ii}2\lambda^{\ddagger-}{}_A,\qquad \beta^{(0)I}=-\bar F^{\ddagger I}-\tfrac{\ii}{\sqrt2}\psi_+{}^I$};
+  \node[bps, text width=2.9cm] (H) at (6.85,1.75) {$\Ehol$: Dolbeault\\ $\ghc^A,\ \ghb_A,\ \gamma_I,\ \beta^I$};
+  \draw[-{Stealth[length=2mm]}, PineGreen!80!black, line width=0.8pt] (B.east) -- node[above, lbl]{$\pi$} node[below, lbl]{$\cong$} (H.west);
+  \foreach \i/\u/\v/\a in {0/V_{+\dot a}{}^A/\bar\lambda'_{\dot a}{}^A/-2, 1/\lambda_+{}^A/D'^A/-1, 2/\phi^I/\psi'_-{}^I/-\ii\sqrt2, 3/\psi_+{}^I/F'^I/+\ii\sqrt2, 4/\ghc'_A/B'_A/+1} {
+    \node[acy] (u\i) at ({-5.2+2.05*\i},0.3) {$\u$};
+    \node[acy] (v\i) at ({-5.2+2.05*\i},-0.85) {$\v$};
+    \draw[-{Stealth[length=1.6mm]}, line width=0.6pt] ([xshift=-3pt]u\i.south) -- node[left, lbl]{$\a$} ([xshift=-3pt]v\i.north);
+    \draw[-{Stealth[length=1.6mm]}, fcon] ([xshift=3pt]v\i.north) -- ([xshift=3pt]u\i.south);
+  }
+  \draw[RoyalBlue!80!black, dashed, rounded corners=3pt, line width=0.5pt] (-6.0,-1.35) rectangle (3.6,0.8);
+  \node[lbl, anchor=west] at (3.7,0.35) {$\delta_0u=a_{uv}v$};
+  \node[lbl, text=RoyalBlue!80!black, anchor=west] at (3.7,-0.25) {$\PacZ v=a_{uv}^{-1}u$};
+  \node[lbl, text=RoyalBlue!80!black, anchor=west] at (3.7,-0.85) {$\Eac=\ker\pi$};
+  \draw[-{Stealth[length=2mm]}, RoyalBlue!80!black, line width=0.7pt] (5.5,-0.25) -- node[above, lbl]{$\pi$} (6.8,-0.25) node[right, font=\small]{$0$};
+\end{tikzpicture}
+\caption{Field splitting (Theorem~\ref{thm:contraction}): the fields of $\iota(\Ehol)$ (green) go to Dolbeault forms; $\PacZ$ (dashed) inverts pairs.}
+\label{s04:fig:split}
+\end{figure}
+
+\begin{proposition}[Tilde letters and their tree projection]\label{prop:letters}
+With $s_{\rm int}:=\{S_{\rm int},-\}$, $\pi_{\rm alg}$ the multiplicative lift of $\pi$, $\epsilon(\tau,r)$ the Koszul sign \cite{Weibel}:
+\begin{equation}\label{s04:eq:tree}
+\begin{gathered}
+\PacZ^{\rm poly}(\Phi_1\cdots\Phi_m):=\frac1{m!}\sum_{\tau\in S_m}\sum_{r=1}^m\epsilon(\tau,r)\,(\iota\pi\Phi_{\tau(1)})\cdots(\iota\pi\Phi_{\tau(r-1)})(\PacZ\Phi_{\tau(r)})\Phi_{\tau(r+1)}\cdots\Phi_{\tau(m)},\\
+\pi_\infty:=\pi_{\rm alg}\big(\id+s_{\rm int}\PacZ^{\rm poly}\big)^{-1}:\Oloc(\sE)\to\Oloc(\Ehol).
+\end{gathered}
+\end{equation}
+(1) $\pi_\infty s_0=\shol\pi_\infty$ ($s_0$ of \eqref{s02:eq:split}), $\pi_\infty(\mathcal O_1\mathcal O_2)=\pi_\infty(\mathcal O_1)\,\pi_\infty(\mathcal O_2)$, and on letters
+$\pi_\infty(\Phi)=\pi(\Phi)-\pi_\infty\big(\{S_{\rm int},\PacZ\Phi\}\big)$.
+
+(2) The BV-completed letters are the $(0,0)$-components of \eqref{s04:eq:assembly}:
+\begin{equation}\label{s04:eq:tilde}
+\psit{}^I=\psi_+{}^I-\ii\sqrt2\,\bar F^{\ddagger I}=\ii\sqrt2\,\beta^{(0)I},\qquad
+\ft{}^A:=f_{++}{}^A+2\ii\kappa^{AB}\lambda^{\ddagger-}{}_B=-4\kappa^{AB}\ghb^{(0)}_B .
+\end{equation}
+(3) To all orders in the fields, for every jet polynomial $X$:
+\begin{equation}\label{s04:eq:dictionary}
+\rbox{\begin{aligned}
+\pi_\infty(\bar\phi_I)&=\gamma^{(0)}_I,&\ \pi_\infty(\psit{}^I)&=\ii\sqrt2\,\beta^{(0)I},&\ \pi_\infty(\ft{}^A)&=-4\kappa^{AB}\ghb^{(0)}_B,&\ \pi_\infty(\bar\lambda_{\dot a}{}^A)&=-\tfrac12\partial_{+\dot a}\ghc^{(0)A},\\
+\pi_\infty(\phi^I)&=0,&\ \pi_\infty(\psi_-{}^I)&=0,&\ \pi_\infty(V_{+\dot a}{}^A)&=0,&\ \pi_\infty(\nabla_{+\dot a}X)&=\partial_{+\dot a}\big(\pi_\infty X\big).
+\end{aligned}}
+\end{equation}
+\origin{Gaussian pushforward $\pi$ at order $\hbar^0$: rooted trees of $S_{\rm int}$ with contact edges $\PacZ$, leaves projected by $\pi$}
+\end{proposition}
+
+\begin{proof}
+(1) Axiom~\ref{s04:ax:inputs}(1) with $\delta'=s_{\rm int}$ (it raises arity); disjoint trees; $\pi_\infty=\pi_{\rm alg}-\pi_\infty s_{\rm int}\PacZ^{\rm poly}$.
+(3) $\PacZ$ vanishes on $\bar\phi,\phi,V_+,\psi_+,\bar F^\ddagger,\lambda^{\ddagger-}$, so $\pi_\infty=\pi$ there; with \eqref{s04:eq:Pacvalues}:
+\begin{equation}\label{s04:eq:letterproof}
+\begin{gathered}
+\pi_\infty(\psit{}^I)=\tfrac{\ii\sqrt2}{3}\beta^{(0)I}-\ii\sqrt2\big(-\tfrac23\beta^{(0)I}\big),\qquad
+\{S_{\rm int},V_{+\dot a}{}^A\}=-gC^A{}_{BC}V_{+\dot a}{}^B\ghc^C,\\
+\{S_{\rm int},\phi^I\}=-\ii g\ghc^A(t_A)^I{}_J\phi^J,\qquad
+\nabla_{+\dot a}X=\partial_{+\dot a}X-\ii gV_{+\dot a}{}^A(t_A\cdot X),
+\end{gathered}
+\end{equation}
+and $\pi_\infty(V_+)=\pi_\infty(\phi)=0$ remove every tail (\ghlink{papers/III_twist/supp_twist.tex}{Supplement, \S S.2.4}).
+\end{proof}
+
+\subsection{The gauge path}
+
+\begin{definition}[Blocks, intermediate and split gauges, the two segments]\label{s04:def:gauges}
+Along $\sE=\iota(\Ehol)\oplus\Eac$, with $\bar p:=\id_{\sE}-\iota\pi$:
+\begin{equation}\label{s04:eq:blocks}
+\begin{gathered}
+\Qholb:=\iota\pi\Qstd\iota\pi,\qquad \Qinb:=\iota\pi\Qstd\bar p,\qquad \Qoutb:=\bar p\Qstd\iota\pi,\qquad \Qacb:=\bar p\Qstd\bar p,\\
+\Qmid:=\Qholb+\Qacb,\qquad \Qsplit:=\iota\dbar^*\pi+(-\nabla^2)\PacZ,\\
+\QGF_{t,0}:=(1-\hchg{t})\Qstd+\hchg{t}\,\Qmid,\qquad \QGF_{1,t'}:=(1-\hchg{t'})\Qmid+\hchg{t'}\,\Qsplit,\qquad (t,t')\in[0,1]^2 .
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{lemma}[Block decomposition and the affine $(t,t')$-homotopies]\label{lem:blocks}
+(1) $\Qstd=\Qholb+\Qinb+\Qoutb+\Qacb$, $\Qholb=\iota\dbar^*\pi$, $\Qsplit=\Qholb+(-\nabla^2)\PacZ$; on matter $\Qacb=(-\nabla^2)\PacZ$, $\Qmid=\Qsplit$.
+
+(2) Both segments are gauge fixings (Figure~\ref{s04:fig:path}); at $(t,t')=(1,1)$ the propagator splits:
+\begin{equation}\label{s04:eq:segments}
+\begin{gathered}
+(\Qmid)^2=[\Qstd,\Qmid]=[\Qmid,\Qsplit]=0,\qquad [\QBV+\dsusy,\QGF_{t,0}]=[\QBV+\dsusy,\QGF_{1,t'}]=-\nabla^2,\\
+\QGF_{t,0}=\Qholb+(1-\hchg{t})(\Qinb+\Qoutb)+\Qacb,\qquad \QGF_{1,t'}=\Qholb+(1-\hchg{t'})\Qacb+\hchg{t'}(-\nabla^2)\PacZ,\\
+(\QGF_{t,0})^2=[\QGF_{t,0},\partial_t\QGF_{t,0}]=(\QGF_{1,t'})^2=[\QGF_{1,t'},\partial_{t'}\QGF_{1,t'}]=0,\\
+P^{\rm split}(\eps,L)=(\iota\otimes\iota)\Phol(\eps,L)+\Pac(\eps,L),\qquad
+\hchg{P^{\rm split}_{V_+\bullet}=P^{\rm split}_{\phi\bullet}=0}.
+\end{gathered}
+\end{equation}
+\origin{gauge transport $(t,t')$: $\hchg{t}$ switches off the mixing $\Qinb+\Qoutb$, $\hchg{t'}$ turns $\Qacb$ into the contact $(-\nabla^2)\PacZ$}
+\end{lemma}
+
+\begin{proof}
+$\Qstd$ maps $\iota(\mathrm{span}\{\ghb^{(q)}_A,\beta^{(q)I}\})$ into itself, so $\Qoutb\Qinb=0$; with the blocks of $(\Qstd)^2=0$, \eqref{s04:eq:contraction}
+and $(\QGF_{t,0})^2=t(1-t)[\Qstd,\Qmid]$, $(\QGF_{1,t'})^2=t'(1-t')[\Qmid,\Qsplit]$ for square-zero ends:
+\begin{equation}\label{s04:eq:blockproof}
+\begin{gathered}
+(\Qacb)^2=-\Qoutb\Qinb=0,\qquad \Qholb\Qinb+\Qinb\Qacb=\Qoutb\Qholb+\Qacb\Qoutb=0,\\
+[\Qstd,\Qmid]=2(\Qmid)^2+[\Qinb+\Qoutb,\Qmid],\qquad [\QBV+\dsusy,\Qinb+\Qoutb]=[\Qacb,\PacZ]=0,\\
+[\QBV+\dsusy,\Qholb]=(-\nabla^2)\iota\pi,\qquad [\QBV+\dsusy,\Qacb]=(-\nabla^2)\bar p ;
+\end{gathered}
+\end{equation}
+$P^{\rm split}=\int_\eps^L\Qsplit K_\tau\dd\tau$ and \eqref{s04:eq:contact} give the propagator (\ghlink{papers/III_twist/supp_twist.tex}{Supplement, \S S.2.5}).
+\end{proof}
+
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=0.95cm, y=0.5cm,
+  mnode/.style={circle, draw=MidnightBlue!85!black, fill=white, inner sep=1.6pt, line width=0.8pt},
+  hnode/.style={circle, draw=PineGreen!85!black, fill=PineGreen!12, inner sep=1.7pt, line width=0.9pt},
+  tar/.style={-{Stealth[length=2.0mm,width=1.4mm]}, line width=0.7pt, draw=MidnightBlue!85!black},
+  xkill/.style={line width=0.95pt, draw=BrickRed!85!black},
+  lbl/.style={font=\scriptsize}]
+  \foreach \xx in {0, 3.6, 7.2, 10.8} {\draw[densely dashed, black!18, line width=0.5pt] (\xx,0.0) -- (\xx,3.55);}
+  \node[mnode, label={[yshift=-1pt]above:{\scriptsize$\Qstd$}}] at (0,4.1) {};
+  \node[mnode, label={[yshift=-1pt]above:{\scriptsize$\Qmid$}}] at (3.6,4.1) {};
+  \node[mnode, label={[yshift=-1pt]above:{\scriptsize$\Qsplit$}}] at (7.2,4.1) {};
+  \node[hnode, label={[yshift=-1pt, text=PineGreen!85!black]above:{\scriptsize$(\Ehol,\dbar^*)$}}] at (10.8,4.1) {};
+  \draw[tar] (0.2,4.1) -- node[above=0pt, lbl]{$\hchg{t}$} (3.4,4.1);
+  \draw[tar] (3.8,4.1) -- node[above=0pt, lbl]{$\hchg{t'}$} (7.0,4.1);
+  \draw[tar, draw=PineGreen!85!black] (7.4,4.1) -- node[above=0pt, lbl]{$\pi$, tail $[L,\infty)$} (10.6,4.1);
+  \node[lbl, anchor=east] at (-0.25,2.9) {mixing $\Qinb+\Qoutb$};
+  \draw[fglu] (0,2.9) -- (3.45,2.9);
+  \draw[xkill] (3.5,2.7) -- (3.7,3.1) (3.5,3.1) -- (3.7,2.7);
+  \node[lbl] at (1.8,3.4) {$\hchg{1-t}$};
+  \node[lbl, anchor=east] at (-0.25,1.95) {acyclic block $\Qacb$};
+  \draw[ffer] (0,1.95) -- (7.05,1.95);
+  \draw[xkill] (7.1,1.75) -- (7.3,2.15) (7.1,2.15) -- (7.3,1.75);
+  \node[lbl] at (5.4,2.45) {$\hchg{1-t'}$};
+  \node[lbl, anchor=east, text=RoyalBlue!85!black] at (-0.25,1.0) {contact $(-\nabla^2)\PacZ$};
+  \draw[fcon, line width=0.75pt] (3.6,1.0) -- (7.2,1.0);
+  \draw[fcon, -{Stealth[length=1.7mm,width=1.2mm]}, line width=0.75pt] (7.2,1.0) -- (10.68,1.0);
+  \fill[RoyalBlue!85!black] (10.8,1.0) circle (1.4pt);
+  \node[lbl] at (5.4,1.5) {$\hchg{t'}$};
+  \node[lbl, text=RoyalBlue!85!black] at (9.0,1.5) {$K_\eps\PacZ$};
+  \node[lbl, text=RoyalBlue!85!black, anchor=west] at (10.9,1.0) {$\delta^{(4)}(x\!-\!y)\PacZ$};
+  \node[lbl, anchor=east, text=PineGreen!85!black] at (-0.25,0.1) {Dolbeault $\Qholb=\iota\dbar^*\pi$};
+  \draw[fhol] (0,0.1) -- (10.68,0.1);
+  \fill[PineGreen!85!black] (10.8,0.1) circle (1.4pt);
+  \node[lbl, text=PineGreen!85!black, anchor=west] at (10.9,0.1) {$\Phol(\eps,L)$};
+\end{tikzpicture}
+\caption{Gauge path (Lemma~\ref{lem:blocks}): mixing lines die at $\Qmid$, acyclic lines become contacts at $\Qsplit$.}
+\label{s04:fig:path}
+\end{figure}
+
+\subsection{The three factors and the twist map}
+
+\begin{proposition}[Dressing $\Xi_L$]\label{prop:dressing}
+In the gauge $\Qstd$, with $\mathcal D_{0,L}$ the operator of $\mathcal D_{\eps,L}(k)$~\eqref{s02:eq:heat} at $\eps=0$:
+\begin{equation}\label{eq:dressing}
+\begin{gathered}
+\mathcal D_{0,L}:=\int_0^L\ee^{\tau\nabla^2}\dd\tau,\qquad \mathcal D_{0,L}(-\nabla^2)=\id-\ee^{L\nabla^2},\qquad \Xi_L:=\id_{\sE}+\mathcal D_{0,L}\dsusy\Qstd,\\
+\Xi_L^{-1}=\id_{\sE}-\mathcal D_{0,L}\dsusy\Qstd,\qquad \sOfourQs\,\Xi_L=\Xi_L\big(\QBV+\ee^{L\nabla^2}\dsusy\big).
+\end{gathered}
+\end{equation}
+$\Xi_L$ fixes antifields, preserves $\{-,-\}$ and $\Delta_L$, and completes the letters at $L=\infty$; $f^{(1)}_{++}{}^A:=f_{++}{}^A|_{g=0}$:
+\begin{equation}\label{s04:eq:Xivalues}
+\Xi_L\psi_+{}^I=\psi_+{}^I-\ii\sqrt2\big(\id-\ee^{L\nabla^2}\big)\bar F^{\ddagger I},\qquad
+\Xi_\infty\psi_+{}^I=\psit{}^I,\qquad \Xi_\infty f^{(1)}_{++}{}^A=f^{(1)}_{++}{}^A+2\ii\kappa^{AB}\lambda^{\ddagger-}{}_B .
+\end{equation}
+For $Q\in\{\QBV,\QBV+\dsusy\}$, bare actions $\mathcal V^B(\eps):=\mathcal V-\mathcal V^{\rm CT}(\eps)$ (Axiom~\ref{ax:costello}), $P(\eps,L)$ of Axiom~\ref{s02:ax:heat} with $\QGF=\Qstd$:
+\begin{equation}\label{s04:eq:agreement}
+\begin{gathered}
+\mathcal S^{(Q)}_L(\mathcal V):=\lim_{\eps\to0^+}\ee^{\hbar\dP{P(\eps,L)}}\ee^{-\mathcal V^B(\eps)/\hbar},\\
+\rbox{\Xi_L\Big(\ee^{+\SsusyBV/\hbar}\,\mathcal S^{(\QBV)}_L\big(\SsusyBV+\mathcal V\big)\Big)=\mathcal S^{(\QBV+\dsusy)}_L\big(Z_{\rm dress}(\mathcal V)\big),\qquad Z^{\rm min}_{\rm dress}=\id,}
+\end{gathered}
+\end{equation}
+For $\mathcal S^{(\QBV)}_L\circ Z_{\rm scheme}$, $Z_{\rm scheme}$ finite and local \cite{SP}: $Z_{\rm dress}=Z_{\rm scheme}$ (perturbative agreement \cite{HW,DHP}).
+\origin{dressing $\Xi_L$: $\SsusyBV$ enters as a shift of external field legs by antifield legs; in minimal subtraction $Z_{\rm dress}=\id$}
+\end{proposition}
+
+\begin{proof}
+By \eqref{s04:eq:std}, $\dsusy\mathcal D_{0,L}\dsusy\Qstd=\mathcal D_{0,L}\dsusy\Qstd\dsusy=0$; further
+\begin{equation}\label{s04:eq:dressproof}
+\begin{gathered}
+[\QBV,\mathcal D_{0,L}\dsusy\Qstd]=-\mathcal D_{0,L}\dsusy[\QBV,\Qstd]=\big(\ee^{L\nabla^2}-\id\big)\dsusy,\\
+\Xi_L\big(\id-(\mathcal D_{0,L}-\mathcal D_{0,\eps})\dsusy\Qstd\big)=\Xi_\eps,\qquad \lim_{\eps\to0^+}\eps^{-1}\mathcal D_{0,\eps}=\id ;
+\end{gathered}
+\end{equation}
+so at $0<\eps<L$, $\Xi_L$ turns the graphs of $\SsusyBV+\mathcal V^B(\eps)$ into those of $\Xi_\eps(\mathcal V^B(\eps))$.
+
+$\SsusyBV$: one field, one antifield leg; the $\eps^{-1}$ pole of $\mathcal D_{0,\eps}$ cancels against $-\mathcal V^{\rm CT}(\eps)$ (\ghlink{papers/III_twist/supp_twist.tex}{Supplement, \S S.2.7}).
+\end{proof}
+
+\begin{theorem}[Gauge-interval homotopy lifting along $\Qstd\xrightarrow{t}\Qmid\xrightarrow{t'}\Qsplit$]\label{thm:gauge-lift}
+$\QGF_{(t)}:=(1-t)\QGF_{(0)}+t\QGF_{(1)}$, $t\in[0,1]$: either segment of Definition~\ref{s04:def:gauges}; $\dd G:=\QGF_{(1)}-\QGF_{(0)}$, $P_t(\eps,L):=\int_\eps^L\QGF_{(t)}K_\ell\,\dd\ell$.
+
+(1) \emph{Family kernels.} With $P'_t(\eps,L):=\QGF_{(t)}\,\dd G\!\int_\eps^L\ell K_\ell\,\dd\ell$, $R_t(\ell):=\dd G\,\ell K_\ell$ and $\dd t$ on the left:
+\begin{equation}\label{s04:eq:family}
+\begin{gathered}
+\big[\QBV+\dsusy,P'_t(\eps,L)\big]=\partial_tP_t(\eps,L)+R_t(\eps)-R_t(L),\\
+\widetilde K_\ell:=K_\ell-\dd t\,R_t(\ell),\qquad \widetilde P:=P_t+\dd t\,P'_t,\qquad
+(\QBV+\dsusy+\dd t\,\partial_t)\widetilde P(\eps,L)=\widetilde K_\eps-\widetilde K_L .
+\end{gathered}
+\end{equation}
+(2) \emph{Quantizations} modulo $\hbar^{n+1}$, with obstructions and locality, transport from $\QGF_{(0)}$ to $\QGF_{(1)}$, unique up to homotopy.
+
+(3) \emph{Operators.} With $\shb^{t}=s_0+\hbar s^{t}_1+\cdots$ of Definition~\ref{def:shbar} in the gauge $\QGF_{(t)}$, ends $\shb^{t=0}$, $\shb^{t=1}$, $u_t=\hbar u_{1,t}+\hbar^2u_{2,t}+\cdots$:
+\begin{equation}\label{s04:eq:transport}
+\begin{gathered}
+s_{\hbar,\rm fam}:=\dd t\,\partial_t+\shb^{t}+\dd t\,u_t,\quad \partial_t\shb^{t}=[\shb^{t},u_t],\quad \mathcal T_t:=\mathrm P\exp\Big(-\!\int_0^t\!u_v\,\dd v\Big),\quad U_n:=\int_0^1\!u_{n,t}\,\dd t,\\
+\sOfourTpath:=\mathcal T_1=1-\hbar U_1+\hbar^2\Big(-U_2+\int_0^1\!u_{1,t}U_1(t)\,\dd t\Big)\ \ \mathrm{mod}\ \hbar^3,\quad U_1(t):=\int_0^t\!u_{1,v}\,\dd v,\\
+\rbox{\shb^{t=1}\,\sOfourTpath=\sOfourTpath\,\shb^{t=0},\qquad s^{t=1}_2-s^{t=0}_2=\int_0^1\big[s^{t}_1,u_{1,t}\big]\dd t+\big[s_0,U_2\big].}
+\end{gathered}
+\end{equation}
+Along $\Qstd\to\Qmid\to\Qsplit$: $\sOfourTpath:=\mathcal T^{(t')}_{\rm path}\mathcal T^{(t)}_{\rm path}$.
+\origin{gauge transport $(t,t')$: $u_t$ is a sum of graphs with one marked edge $P'_t$, one cut $-R_t(\eps)$, or one local $\dd t$-vertex}
+\end{theorem}
+
+\begin{proof}
+(1) $[\QBV+\dsusy,\QGF_{(i)}]=-\nabla^2$, $[\QBV+\dsusy,\dd G]=0$, $(-\nabla^2)K_\ell=-\partial_\ell K_\ell$, integration by parts and $[\dd t\,\partial_t,\QGF_{(t)}]=\dd t\,\dd G$:
+\begin{equation}\label{s04:eq:ibp}
+\int_\eps^L\ell\big(-\partial_\ell K_\ell\big)\dd\ell=\eps K_\eps-LK_L+\int_\eps^LK_\ell\,\dd\ell,\qquad \partial_tP_t=\dd G\!\int_\eps^LK_\ell\,\dd\ell,\qquad
+\ee^{-\ell(-\nabla^2+\dd t\,\dd G)}=\widetilde K_\ell .
+\end{equation}
+(2) By \eqref{s04:eq:family}, $\partial_t\ee^{\hbar\dP{P_t}}\ee^{-S^B_{{\rm int},t}/\hbar}$ is exact with one $P'_t$ edge up to ends at $\eps,L$; local shifts
+cancel the defect order by order (Axiom~\ref{ax:costello}).
+
+(3) $s_0$ is gauge independent; $\mathcal T_t\shb^{t=0}\mathcal T_t^{-1}$ and $\shb^{t}$ obey one flow, one initial value (\ghlink{papers/III_twist/supp_twist.tex}{Supplement, \S S.2.8}):
+\begin{equation}\label{s04:eq:famsq}
+0=s_{\hbar,\rm fam}^2=(\shb^{t})^2+\dd t\big(\partial_t\shb^{t}-[\shb^{t},u_t]\big),\qquad \partial_ts^{t}_2=[s_0,u_{2,t}]+[s^{t}_1,u_{1,t}] .\qedhere
+\end{equation}
+\end{proof}
+
+\begin{proposition}[Gaussian pushforward $\pi$ over $\Eac$]\label{prop:pushforward}
+In the gauge $\Qsplit$, with $\Pac(\eps,\infty)(x,y)=K_\eps(x,y)\PacZ$ and $\Pac(L,\infty)=K_L\PacZ$:
+\begin{equation}\label{s04:eq:pushprop}
+\begin{gathered}
+\Pac(L,\infty)+P^{\rm split}(\eps,L)=(\iota\otimes\iota)\Phol(\eps,L)+\Pac(\eps,\infty),\\
+\sOfourTpush(S_{\rm int})[L]:=-\hbar\log\Big(\pi\,\ee^{\hbar\dP{\Pac(L,\infty)}}\ee^{-S_{\rm int}[L]/\hbar}\Big).
+\end{gathered}
+\end{equation}
+$\sOfourTpush$ commutes with the flow from $L$ to $L'$, $0<L<L'$, and needs no counterterms beyond those of $S_{\rm int}$:
+\begin{equation}\label{s04:eq:push}
+\rbox{\begin{gathered}
+\pi\,\ee^{\hbar\dP{\Pac(L,\infty)}}\big(\QBV+\dsusy-\hbar\Delta_L\big)=\big(\dbar-\hbar\Dhol_L\big)\,\pi\,\ee^{\hbar\dP{\Pac(L,\infty)}},\\
+\ee^{-\sOfourTpush(S_{\rm int})[L]/\hbar}=\lim_{\eps\to0^+}\ee^{\hbar\dP{\Phol(\eps,L)}}\,\pi\,\ee^{\hbar\dP{\Pac(\eps,\infty)}}\ee^{-S^B_{\rm int}(\eps)/\hbar}.
+\end{gathered}}
+\end{equation}
+\origin{Gaussian pushforward $\pi$: contact lines $K_L\PacZ$ join the legs, the leaves are projected by $\pi$}
+\end{proposition}
+
+\begin{proof}
+\eqref{s04:eq:pushprop} at $(L,L')$ exchanges pushforward and flow; Axiom~\ref{s04:ax:inputs}(2) for Theorem~\ref{thm:contraction} intertwines;
+\eqref{s02:eq:counterterm} with $P^{\rm split}$ gives the bare formula (\ghlink{papers/III_twist/supp_twist.tex}{Supplement, \S S.2.10}).
+\end{proof}
+
+\begin{definition}[The regularized quantum twist map]\label{def:twist}
+$S_{\rm int}$: a quantization in the gauge $\Qstd$ from bare cutoffs $\eps$; $\sT^{(n)}_{Q}(\mathcal E,S)$: quantizations of $S$ modulo $\hbar^{n+1}$ in the gauge $Q$
+(Axiom~\ref{ax:costello}); $S_{\rm split}$: the transport (Theorem~\ref{thm:gauge-lift}(2)) of the dressed $S_{\rm int}$ (Proposition~\ref{prop:dressing}).
+For $\mathcal O\in\mathcal F[[\hbar]]$ or $\Oloc(\sE)[[\hbar]]$, $J^2=0$, and every $L>0$:
+\begin{resultbox}
+\begin{equation}\label{eq:twist}
+\begin{gathered}
+\Ttwist:\sT^{(n)}_{\Qstd}\big(\sE,\SsusyBV+S_{\rm int}\big)\to\sT^{(n)}_{\dbar^*}\big(\Ehol,\Ihol\big),\\
+\Ttwist(S_{\rm int})[L]:=-\hbar\log\Big(\pi\,\ee^{\hbar\dP{\Pac(L,\infty)}}\ee^{-S_{\rm split}[L]/\hbar}\Big)
+=-\hbar\log\Big(\lim_{\eps\to0^+}\ee^{\hbar\dP{\Phol(\eps,L)}}\pi\big(\ee^{\hbar\dP{\Pac(\eps,\infty)}}\ee^{-S^B_{\rm split}(\eps)/\hbar}\big)\Big),\\
+\Ttwist\big(S_{\rm int}+J\mathcal O\big)[L]=\Ttwist(S_{\rm int})[L]+J\,\big(\sOfourTtw\mathcal O\big)^{\rm hol}_R[L]\ \ \mathrm{mod}\ J^2 .
+\end{gathered}
+\end{equation}
+\end{resultbox}
+On insertions, with $S_{\rm push}:=\Ttwist(S_{\rm int})$ and $\mathcal O_R[L]$ of Definition~\ref{def:effective}, the pushforward factor is
+\begin{equation}\label{s04:eq:pushop}
+\big(\mathcal T_{{\rm push},\hbar}\mathcal O\big)_R[L]\,\ee^{-S_{\rm push}[L]/\hbar}:=\pi\,\ee^{\hbar\dP{\Pac(L,\infty)}}\Big(\mathcal O_R[L]\,\ee^{-S_{\rm split}[L]/\hbar}\Big).
+\end{equation}
+\end{definition}
+
+\begin{proposition}[The three factors of the twist]\label{s04:prop:factor}
+For every $\mathcal O\in\mathcal F[[\hbar]]$ or $\Oloc(\sE)[[\hbar]]$ and every $L>0$, with $Z_{\rm dress}$ acting through its source-linear part:
+\begin{equation}\label{s04:eq:factor}
+\rbox{\sOfourTtw=\mathcal T_{{\rm push},\hbar}\circ\sOfourTpath\circ Z_{\rm dress}.}
+\end{equation}
+\origin{dressing $\Xi_L$ ($Z_{\rm dress}$), gauge transport $(t,t')$ ($\sOfourTpath$), Gaussian pushforward $\pi$ ($\mathcal T_{{\rm push},\hbar}$)}
+\end{proposition}
+
+\begin{proof}
+$\Ttwist(S)=\sOfourTpush(S_{\rm split})$ composes dressing, transport and pushforward (Definition~\ref{def:twist}), each linear over the source base; $J^2=0$:
+\begin{equation}\label{s04:eq:chain}
+\partial_J\Ttwist(S+J\mathcal O)\big|_{J=0}=\mathcal T_{{\rm push},\hbar}\circ\sOfourTpath\circ\partial_JZ_{\rm dress}(S+J\mathcal O)\big|_{J=0}\quad\text{(chain rule)},
+\end{equation}
+factors \eqref{s04:eq:agreement}, \eqref{s04:eq:transport}, \eqref{s04:eq:pushop} (\ghlink{papers/III_twist/supp_twist_all_operators.tex}{Supplement, \S S.4.1}).
+\end{proof}

@@ -1,0 +1,350 @@
+% =====================================================================================================
+% s07_pairs: all pairs of letters, the simplex, core example 2 (c, ft), covariant completion,
+% derivative towers, decoupling of W (reader ch. 6; II_costello/sec6_pairs.tex). Writer C. Local prefix sOseven.
+% =====================================================================================================
+\providecommand{\sOsevenL}{\log\tfrac32}
+\providecommand{\sOsevenpair}[2]{\big(#1\big|#2\big)}
+\providecommand{\sOsevenCC}{C^A{}_{FC}C^F{}_{BE}}
+\tikzset{sOsevenlab/.style={font=\fontsize{6.2}{7}\selectfont, inner sep=0.8pt},
+         sOseventtl/.style={font=\fontsize{6.8}{7.6}\selectfont, inner sep=0pt}}
+
+\section{Pairs of letters: the simplex, core example 2, covariant completion}\label{sec:pairs}
+
+\storyline{What is $s_1$ on every separated pair of letters, at every holomorphic derivative order, and how does $\partial_+$ become $\nabla_+$?}{\eqref{eq:pairs}, \eqref{eq:covariant}}
+
+\begin{lemma}[Simplex tiling; holomorphic numerators]\label{lem:simplex}
+Triangle with routing \eqref{s06:eq:route} and proper times of \eqref{s06:eq:shift}; $r_i:=\tau_i/\tau_{\rm tot}$; cut line $m$, uncut lines $a<b$:
+\begin{equation}\label{s07:eq:cell}
+\begin{gathered}R_1:=\{(r_1,r_2)\in\RR^2_{\ge0}:r_1+r_2\le1\},\\ \Sigma_m:=\{r\in\RR^3_{\ge0}:r_1+r_2+r_3=1,\ r_m\le r_a,\ r_m\le r_b\}.\end{gathered}
+\end{equation}
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item $(\tau_m,\tau_a,\tau_b)=\eps(1,u,v)$ maps $[1,\infty)^2$ onto $\Sigma_m$, bijectively; for bounded continuous $f$:
+\begin{equation}\label{s07:eq:tiling}
+\begin{gathered}\dd^2r=\frac{\dd u\,\dd v}{(1+u+v)^3},\qquad \operatorname{area}\Sigma_m=\tfrac16,\\ \sum_{m=1}^3\int_{[1,\infty)^2}f\big(r(u,v)\big)\frac{\dd u\,\dd v}{(1+u+v)^3}=\int_{R_1}f\,\dd r_1\dd r_2 .\end{gathered}
+\end{equation}
+\item Numerators in $k_{i,+\dot b}$ alone ($\Qsplit$ triangles without a contact line): no pole at any derivative order, and the letters sit at
+\begin{equation}\label{eq:simplex}
+\rbox{\begin{gathered}x_1=x'+r_1(x''-x'),\qquad x_2=x'+(r_1+r_2)(x''-x'),\\ \int_{R_1}\!\dd r_1\dd r_2\;r_1^a\,r_2^b\,(1-r_1-r_2)^c=\frac{a!\,b!\,c!}{(a+b+c+2)!}\end{gathered}}
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\origin{operator cut $\Cop$ and bulk cut $\Cbulk$: the cut line picks the sector $\Sigma_m$; no counterterm enters.}
+
+\begin{proof}
+(1) Jacobian and sectors; (2) \eqref{s06:eq:shift}, $q'_{+\dot b}q'_+{}^{\dot b}=0$, so $q'\to0$ in the numerator; Euler beta integrals; areas: \eqref{s06:eq:master}:
+\begin{equation}\label{s07:eq:pf-simplex}
+\begin{gathered}
+r_m=\tfrac1{1+u+v},\quad r_a=\tfrac u{1+u+v},\quad r_b=\tfrac v{1+u+v},\qquad u,v\ge1\iff r_m\ \text{smallest},\\ \frac{\partial(r_a,r_b)}{\partial(u,v)}=\frac{(1+u)(1+v)-uv}{(1+u+v)^4}=\frac1{(1+u+v)^3},\\
+k_1^*=(1-r_1)p_1+(1-r_1-r_2)p_2,\qquad -k_3^*=r_1p_1+(r_1+r_2)p_2,\qquad \ee^{\ii k_1^*\cdot x'-\ii k_3^*\cdot x''}=\ee^{\ii p_1\cdot x_1+\ii p_2\cdot x_2}.
+\end{gathered}
+\end{equation}
+\end{proof}
+
+\subsection{The one-loop supercharge on all pairs}
+
+\begin{proposition}[One loop on every pair of letters]\label{prop:pairs}
+$\fg$ compact, $\cR$ unitary, $(W,\Wb)$ renormalizable; gauges $\Qstd$, $\Qsplit$, $\QGF_{t,0}$, $\QGF_{1,t'}$; fixed $L$, $\eps\to0^+$; $s_1[XY]:=s_1[X(x')Y(x'')]$;
+\begin{equation}\label{s07:eq:density}
+\sOsevenpair XY:=\int_{R_1}\!\dd r_1\dd r_2\,\big(\partial_{+\dot a}X\big)(x_1)\,\big(\partial_+{}^{\dot a}Y\big)(x_2),\qquad x_1,x_2\ \text{of \eqref{eq:simplex}}.
+\end{equation}
+
+\noindent The class is zero on $(\ghc,\ghc)$, $(\ghc,\bar\phi)$, $(\bar\phi,\ghc)$, $(\ghc,\psit)$, $(\psit,\ghc)$, $(\bar\phi,\bar\phi)$; on the other pairs:
+\begin{resultbox}
+\begin{equation}\label{eq:pairs}
+\begin{aligned}
+s_1[\bar\phi_I\psit{}^J]&=\tfrac{\ii\sqrt2}4\alphag\,(t_C)^K{}_I(t_E)^J{}_K\sOsevenpair{\ghc^C}{\ghc^E},\qquad
+s_1[\psit{}^I\bar\phi_J]=\tfrac{\ii\sqrt2}4\alphag\,(t_C)^I{}_K(t_E)^K{}_J\sOsevenpair{\ghc^C}{\ghc^E},\\
+s_1[\ghc^A\ft{}_B]&=-\alphag\,C^A{}_{FC}C^F{}_{BE}\sOsevenpair{\ghc^C}{\ghc^E},\qquad
+s_1[\ft{}_A\ghc^B]=-\alphag\,C^F{}_{AC}C^B{}_{FE}\sOsevenpair{\ghc^C}{\ghc^E},\\
+s_1[\bar\phi_I\ft{}_B]&=-\alphag\,(t_E)^M{}_I(t_B)^K{}_M\sOsevenpair{\ghc^E}{\bar\phi_K}+\ii\alphag\,(t_F)^K{}_IC^F{}_{BE}\sOsevenpair{\bar\phi_K}{\ghc^E},\\
+s_1[\ft{}_A\bar\phi_J]&=-\ii\alphag\,C^F{}_{AE}(t_F)^K{}_J\sOsevenpair{\ghc^E}{\bar\phi_K}+\alphag\,(t_A)^K{}_M(t_E)^M{}_J\sOsevenpair{\bar\phi_K}{\ghc^E},\\
+s_1[\psit{}^I\ft{}_B]&=-\alphag\,(t_E)^I{}_N(t_B)^N{}_K\sOsevenpair{\ghc^E}{\psit{}^K}+\ii\alphag\,(t_F)^I{}_KC^F{}_{BE}\sOsevenpair{\psit{}^K}{\ghc^E}\\&\quad+\frac{\sqrt2}g\alphag\,\Wb^{IKM}(t_B)^N{}_M\sOsevenpair{\bar\phi_K}{\bar\phi_N},\\
+s_1[\ft{}_A\psit{}^J]&=\ii\alphag\,C^F{}_{AE}(t_F)^J{}_K\sOsevenpair{\ghc^E}{\psit{}^K}-\alphag\,(t_A)^N{}_K(t_E)^J{}_N\sOsevenpair{\psit{}^K}{\ghc^E}\\&\quad-\frac{\sqrt2}g\alphag\,(t_A)^K{}_M\Wb^{MJN}\sOsevenpair{\bar\phi_K}{\bar\phi_N},\\
+s_1[\psit{}^I\psit{}^J]&=-\frac{\ii}{2g}\alphag\Big((t_E)^I{}_M\Wb^{MJK}\sOsevenpair{\ghc^E}{\bar\phi_K}+\Wb^{IKM}(t_E)^J{}_M\sOsevenpair{\bar\phi_K}{\ghc^E}\Big),\\
+s_1[\ft{}_A\ft{}_B]&=\alphag\Big(C^E{}_{AF}C^F{}_{BG}\sOsevenpair{\ft{}_E}{\ghc^G}-C^F{}_{AE}C^G{}_{BF}\sOsevenpair{\ghc^E}{\ft{}_G}\Big)\\
+&\quad-2\sqrt2\,\ii\alphag\Big((t_A)^M{}_K(t_B)^N{}_M\sOsevenpair{\psit{}^K}{\bar\phi_N}-(t_A)^K{}_M(t_B)^M{}_N\sOsevenpair{\bar\phi_K}{\psit{}^N}\Big)
+\end{aligned}
+\end{equation}
+\end{resultbox}
+
+\noindent Every gauge of the path; derivatives: Taylor expansion in $(x'-x,x''-x)$; weights: Table~\ref{s07:tab:pairs}.
+\end{proposition}
+\origin{operator cut $\Cop$ $+$ bulk cut $\Cbulk$; no graph carries $\eps^{-k}$ or $\log\frac L\eps$; $\FS+\FO$: no finite class; $W$-terms of $\Qstd$: exact (Proposition~\ref{s07:prop:W}).}
+
+\begin{proof}
+$\Qsplit$: each triangle is the density of Calculation~\ref{calc:cf}, Step~3, times the line normalizations $1,\frac13,\frac23$ of Table~\ref{tab:rules}.
+
+By Lemma~\ref{lem:simplex} each is a rational multiple of $\operatorname{area}\Sigma_m=\frac16$; the cut placements of one colour structure tile $R_1$.
+
+Colour: the variations of the two letters (Definition~\ref{def:letters}) joined by the cut line, $\ghc$ with $\ft$, $\bar\phi$ with $\psit$; no conjugate letter, no term.
+
+$\Qstd$: master integrals \eqref{s06:eq:master}; $\pi$ of \eqref{s05:eq:Pac} gives the same class (Lemma~\ref{lem:homotopy}, Proposition~\ref{prop:Qn-from-sn}).
+
+Units $\frac{g^2}{32\pi^2}=\frac14\alphag$; every graph in both gauges: \ghkey{pairs}{table of every pair}, \ghkey{pairs-std}{standard-gauge record}, \ghkey{ch-oneloop}{one-loop chapter}.
+\end{proof}
+
+\begin{table}[!htb]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}llll@{}}
+\toprule
+pair & output classes, in the order of \eqref{eq:pairs} & $\Qstd$ & $\Qsplit$\\
+\midrule
+$(\bar\phi,\psit)$, $(\psit,\bar\phi)$ & $\partial\ghc|\partial\ghc$;\ \ order $W\Wb$: zero class & $\varpi_1$;\ $0$ & $\varpi_5$;\ none\\
+$(\ghc,\ft)$, $(\ft,\ghc)$ & $\partial\ghc|\partial\ghc$ & $\varpi_2$ & $\varpi_3$\\
+$(\bar\phi,\ft)$ & $\partial\ghc|\partial\bar\phi$,\ $\partial\bar\phi|\partial\ghc$;\ \ order $gW$: zero class & $\varpi_1$, $\varpi_2$;\ $0$ & $\varpi_5$, $\varpi_3$;\ none\\
+$(\ft,\bar\phi)$ & $\partial\ghc|\partial\bar\phi$,\ $\partial\bar\phi|\partial\ghc$;\ \ order $gW$: zero class & $\varpi_2$, $\varpi_1$;\ $0$ & $\varpi_3$, $\varpi_5$;\ none\\
+$(\psit,\ft)$ & $\partial\ghc|\partial\psit$,\ $\partial\psit|\partial\ghc$,\ $\partial\bar\phi|\partial\bar\phi$ & $\varpi_3$, $\varpi_4$, $\varpi_3$ & $\varpi_5$, $\varpi_5$, $\varpi_5$\\
+$(\ft,\psit)$ & $\partial\ghc|\partial\psit$,\ $\partial\psit|\partial\ghc$,\ $\partial\bar\phi|\partial\bar\phi$ & $\varpi_4$, $\varpi_3$, $\varpi_3$ & $\varpi_5$, $\varpi_5$, $\varpi_5$\\
+$(\psit,\psit)$ & $\partial\ghc|\partial\bar\phi$,\ $\partial\bar\phi|\partial\ghc$ & $\varpi_3$, $\varpi_3$ & $\varpi_5$, $\varpi_5$\\
+$(\ft,\ft)$ & $\partial\ft|\partial\ghc$,\ $\partial\ghc|\partial\ft$,\ $\partial\psit|\partial\bar\phi$,\ $\partial\bar\phi|\partial\psit$;\ \ order $g^2$: six graphs, zero class & $\varpi_1$, $\varpi_1$, $\varpi_3$, $\varpi_3$;\ $0$ & $\varpi_3$, $\varpi_3$, $\varpi_5$, $\varpi_5$;\ $0$\\
+$(\bar\phi,\bar\phi)$ & order $gW$: four graphs, zero class & $0$ & none\\
+\midrule
+\multicolumn{4}{@{}l}{$\varpi_1=\{\frac13,\frac16+\sOsevenL,\frac16-\sOsevenL,\frac13\}$,\quad $\varpi_2=\{\frac13,\frac1{12}+\frac12\sOsevenL,\frac14-\frac12\sOsevenL,\frac1{12}+\frac12\sOsevenL,-\frac1{12}-\frac12\sOsevenL,\frac14+\frac32\sOsevenL,\frac1{12}-\frac32\sOsevenL\}$,}\\
+\multicolumn{4}{@{}l}{$\varpi_3=\{\frac13,\frac13,\frac13\}$,\quad $\varpi_4=\{\frac29,\frac19,\frac13,\frac16+\sOsevenL,\frac16-\sOsevenL\}$,\quad $\varpi_5=\{\frac13,\frac13,\frac29,\frac19\}$;\quad each list adds up to $1$.}\\
+\bottomrule
+\end{tabular}
+\caption{Class weights $w_\Gamma$ of the graphs of every pair, as lists; graph order and fields on the lines: \ghkey{pairs}{record}. Zero class: outputs on $F$, $(\QBV+\dsusy)$-exact, or without class.}
+\label{s07:tab:pairs}
+\end{table}
+
+\subsection{Core example 2: the gluon--ghost pair \texorpdfstring{$(\ghc,\ft)$}{(c, ft)}}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=0.95cm,y=1cm]
+% ---------------- row 1: standard gauge
+\begin{scope}[shift={(0,0)}]
+  \node[sOseventtl] at (0.75,1.12) {$\Gamma^{\rm std}_{{\rm op},\ghc}$};
+  \draw[fcut] (0,0) -- node[sOsevenlab,above left]{$A$} (1.2,0.62); \draw[fgho] (1.2,0.62) -- node[sOsevenlab,right,pos=0.28]{$F$} (1.2,-0.62); \draw[fglu] (1.2,-0.62) -- node[sOsevenlab,below left]{$B$} (0,0);
+  \draw[fgho] (1.2,0.62) -- (1.85,0.85) node[sOsevenlab,right]{$\ghc^C$}; \draw[fgho] (1.2,-0.62) -- (1.85,-0.85) node[sOsevenlab,right]{$\ghc^E,\bar\lambda^E$};
+\end{scope}
+\begin{scope}[shift={(3.3,0)}]
+  \node[sOseventtl] at (0.75,1.12) {$\Gamma^{\rm std}_{{\rm bulk},D}$};
+  \draw[fgho] (0,0) -- node[sOsevenlab,above left]{$A$} (1.2,0.62); \draw[fcut] (1.2,0.62) -- node[sOsevenlab,right,pos=0.28]{$F$} (1.2,-0.62); \draw[fglu] (1.2,-0.62) -- node[sOsevenlab,below left]{$B$} (0,0);
+  \draw[fgho] (1.2,0.62) -- (1.85,0.85) node[sOsevenlab,right]{$\ghc^C$}; \draw[ffer] (1.2,-0.62) -- (1.85,-0.85) node[sOsevenlab,right]{$\bar\lambda^E$};
+\end{scope}
+\begin{scope}[shift={(6.6,0)}]
+  \node[sOseventtl] at (0.75,1.12) {$\Gamma^{\rm std}_{{\rm bulk},V}$};
+  \draw[fgho] (0,0) -- node[sOsevenlab,above left]{$A$} (1.2,0.62); \draw[fcut] (1.2,0.62) -- node[sOsevenlab,right,pos=0.28]{$F$} (1.2,-0.62); \draw[fglu] (1.2,-0.62) -- node[sOsevenlab,below left]{$B$} (0,0);
+  \draw[fgho] (1.2,0.62) -- (1.85,0.85) node[sOsevenlab,right]{$\ghc^C,\bar\lambda^C$}; \draw[fgho] (1.2,-0.62) -- (1.85,-0.85) node[sOsevenlab,right]{$\ghc^E$};
+\end{scope}
+\begin{scope}[shift={(9.9,0)}]
+  \node[sOseventtl] at (0.75,1.12) {$\Gamma^{\rm std}_{{\rm op},V;DV}$};
+  \draw[fgho] (0,0) -- node[sOsevenlab,above left]{$A$} (1.2,0.62); \draw[faux] (1.2,0.62) -- (1.2,0); \draw[fglu] (1.2,0) -- node[sOsevenlab,right,pos=0.28]{$F$} (1.2,-0.62); \draw[fcut] (1.2,-0.62) -- node[sOsevenlab,below left]{$B$} (0,0);
+  \draw[fgho] (1.2,0.62) -- (1.85,0.85) node[sOsevenlab,right]{$\ghc^C$}; \draw[fgho] (1.2,-0.62) -- (1.85,-0.85) node[sOsevenlab,right]{$\ghc^E$};
+\end{scope}
+\begin{scope}[shift={(13.2,0)}]
+  \node[sOseventtl] at (0.75,1.12) {$\Gamma^{\rm std}_{{\rm op},\lambda_-;DV}$};
+  \draw[fgho] (0,0) -- node[sOsevenlab,above left]{$A$} (1.2,0.62); \draw[faux] (1.2,0.62) -- (1.2,0); \draw[fglu] (1.2,0) -- node[sOsevenlab,right,pos=0.28]{$F$} (1.2,-0.62); \draw[fcut] (1.2,-0.62) -- node[sOsevenlab,below left]{$B$} (0,0);
+  \draw[fgho] (1.2,0.62) -- (1.85,0.85) node[sOsevenlab,right]{$\ghc^C$}; \draw[ffer] (1.2,-0.62) -- (1.85,-0.85) node[sOsevenlab,right]{$\bar\lambda^E$};
+\end{scope}
+% ---------------- row 2: standard gauge (two) and split gauge (three)
+\begin{scope}[shift={(0,-2.3)}]
+  \node[sOseventtl] at (0.75,1.12) {$\Gamma^{\rm std}_{{\rm op},V;VV}$};
+  \draw[fgho] (0,0) -- node[sOsevenlab,above left]{$A$} (1.2,0.62); \draw[fglu] (1.2,0.62) -- node[sOsevenlab,right,pos=0.28]{$F$} (1.2,-0.62); \draw[fcut] (1.2,-0.62) -- node[sOsevenlab,below left]{$B$} (0,0);
+  \draw[fgho] (1.2,0.62) -- (1.85,0.85) node[sOsevenlab,right]{$\ghc^C,\bar\lambda^C$}; \draw[fgho] (1.2,-0.62) -- (1.85,-0.85) node[sOsevenlab,right]{$\ghc^E$};
+\end{scope}
+\begin{scope}[shift={(3.3,-2.3)}]
+  \node[sOseventtl] at (0.75,1.12) {$\Gamma^{\rm std}_{{\rm op},\lambda_-;VV}$};
+  \draw[fgho] (0,0) -- node[sOsevenlab,above left]{$A$} (1.2,0.62); \draw[fglu] (1.2,0.62) -- node[sOsevenlab,right,pos=0.28]{$F$} (1.2,-0.62); \draw[fcut] (1.2,-0.62) -- node[sOsevenlab,below left]{$B$} (0,0);
+  \draw[fgho] (1.2,0.62) -- (1.85,0.85) node[sOsevenlab,right]{$\ghc^C,\bar\lambda^C$}; \draw[ffer] (1.2,-0.62) -- (1.85,-0.85) node[sOsevenlab,right]{$\bar\lambda^E$};
+\end{scope}
+\draw[black!30, line width=0.4pt] (6.05,-1.1) -- (6.05,-3.35);
+\begin{scope}[shift={(6.6,-2.3)}]
+  \node[sOseventtl] at (0.75,1.12) {$\Gamma^{\rm split}_{{\rm op},\ghc}$};
+  \draw[fcut] (0,0) -- node[sOsevenlab,above left]{$A$} (1.2,0.62); \draw[fhol] (1.2,0.62) -- node[sOsevenlab,right,pos=0.28]{$F$} (1.2,-0.62); \draw[fhol] (1.2,-0.62) -- node[sOsevenlab,below left]{$B$} (0,0);
+\end{scope}
+\begin{scope}[shift={(9.9,-2.3)}]
+  \node[sOseventtl] at (0.75,1.12) {$\Gamma^{\rm split}_{{\rm bulk},V}$};
+  \draw[fhol] (0,0) -- node[sOsevenlab,above left]{$A$} (1.2,0.62); \draw[fcut] (1.2,0.62) -- node[sOsevenlab,right,pos=0.28]{$F$} (1.2,-0.62); \draw[fhol] (1.2,-0.62) -- node[sOsevenlab,below left]{$B$} (0,0);
+\end{scope}
+\begin{scope}[shift={(13.2,-2.3)}]
+  \node[sOseventtl] at (0.75,1.12) {$\Gamma^{\rm split}_{{\rm op},\lambda_-}$};
+  \draw[fhol] (0,0) -- node[sOsevenlab,above left]{$A$} (1.2,0.62); \draw[fhol] (1.2,0.62) -- node[sOsevenlab,right,pos=0.28]{$F$} (1.2,-0.62); \draw[fcut] (1.2,-0.62) -- node[sOsevenlab,below left]{$B$} (0,0);
+\end{scope}
+\foreach \sh in {6.6,9.9,13.2}{\begin{scope}[shift={(\sh,-2.3)}]
+  \draw[fgho] (1.2,0.62) -- (1.85,0.85) node[sOsevenlab,right]{$\ghc^C$}; \draw[fgho] (1.2,-0.62) -- (1.85,-0.85) node[sOsevenlab,right]{$\ghc^E$};
+\end{scope}}
+\foreach \sh/\y in {0/0,3.3/0,6.6/0,9.9/0,13.2/0,0/-2.3,3.3/-2.3,6.6/-2.3,9.9/-2.3,13.2/-2.3}{\begin{scope}[shift={(\sh,\y)}]
+  \node[fins] at (0,0) {}; \node[sOsevenlab,left] at (-0.17,0) {$\ghc^A\ft{}_B$}; \node[fvtx] at (1.2,0.62) {}; \node[fvtx] at (1.2,-0.62) {};
+\end{scope}}
+\end{tikzpicture}
+\caption{Graphs on $\ghc^A(x')\ft{}_B(x'')$, colour $C^A{}_{FC}$ at $I_1$ (top), $C^F{}_{BE}$ at $I_2$: seven of $\Qstd$, three of $\Qsplit$ (right of the bar). Wavy: $V$; dashed: $D$; dotted: ghost; double rail: cut; green: Dolbeault line.}
+\label{s07:fig:cf}
+\end{figure}
+
+\begin{calculation}[The pair $\ghc^A(x')\,\ft{}_B(x'')$ in both gauges]\label{calc:cf}
+Input: routing \eqref{s06:eq:route}, $\ghc^A$ on $k_1$, $\ft{}_B$ on $k_3$, $\eps\to0^+$ at fixed $L$. Output: \eqref{eq:cf}; $\Theta_\diamond(\ghc^A,\ft{}_B):=\sum_{\Gamma\in\mathcal G_\diamond}\mathcal A(\Gamma)$, $\diamond\in\{{\rm std},{\rm split},(t,0),(1,t')\}$.
+\step{1}{Graph}
+Figure~\ref{s07:fig:cf}; lines $\mathcal OI_1\,|\,I_1I_2\,|\,I_2\mathcal O$, cut line first in each slot it occupies:
+\begin{equation}\label{s07:eq:cf-lines}
+\begin{gathered}
+\Qstd:\ \ \ghc\ghc^\ddagger|\ghc\ghc'|V\ft,\quad \ghc\ghc'|DD^\ddagger|V\ft,\quad \ghc\ghc'|VV^\ddagger|V\ft,\\ \ghc\ghc'|DV|V^\ddagger V,\quad \ghc\ghc'|DV|\lambda_-\lambda_-^\ddagger,\quad \ghc\ghc'|VV|V^\ddagger V,\quad \ghc\ghc'|VV|\lambda_-\lambda_-^\ddagger,\\
+\Qsplit:\ \ \ghc\ghc^\ddagger|\ghc V^\ddagger|V\ft,\qquad \ghc V^\ddagger|VV^\ddagger|V\ft,\qquad \ghc V^\ddagger|V\lambda^{\ddagger-}|\lambda_-\lambda^{\ddagger-}.
+\end{gathered}
+\end{equation}
+\step{2}{Rules}
+Vertices of \eqref{eq:S0}, colour stripped; lines of Table~\ref{tab:rules}; $\Qstd$ components: \ghkey{pairs-std}{record}. $\Qsplit$, with $k\cdot k':=k_{+\dot b}k'_+{}^{\dot b}$:
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}llllc@{}}
+\toprule
+graph & cut & vertices $I_1$;\ $I_2$ & uncut lines ($t'=1$) & $N_\Gamma$\\
+\midrule
+$\Gamma^{\rm split}_{{\rm op},\ghc}$ & $k_1$: $\langle\ghc\,\ghc^\ddagger\rangle$, $+1$ & $(\ghc^\ddagger,\ghc,\ghc)$: $-g$;\ $(V^\ddagger,V,\ghc)$: $+g$ & $\langle\ghc\,V^{\ddagger-}\rangle(k_2)$, $\langle V_-\lambda^{\ddagger-}\rangle(k_3)$ & $+\ii g^2\,k_2\cdot k_3$\\
+$\Gamma^{\rm split}_{{\rm bulk},V}$ & $k_2$: $\langle V\,V^\ddagger\rangle$, $-1$ & $(V^\ddagger,V,\ghc)$: $-g$;\ $(V^\ddagger,V,\ghc)$: $+g$ & $\langle\ghc\,V^{\ddagger-}\rangle(k_1)$, $\langle V_-\lambda^{\ddagger-}\rangle(k_3)$ & $-\ii g^2\,k_1\cdot k_3$\\
+$\Gamma^{\rm split}_{{\rm op},\lambda_-}$ & $k_3$: $\langle\lambda_-\lambda^{\ddagger-}\rangle$, $+1$ & $(V^\ddagger,V,\ghc)$: $-g$;\ $(\lambda^{\ddagger-},\lambda_-,\ghc)$: $+g$ & $\langle\ghc\,V^{\ddagger-}\rangle(k_1)$, $\langle V_-\lambda^{\ddagger-}\rangle(k_2)$ & $+\ii g^2\,k_1\cdot k_2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\step{3}{Integral}
+By \eqref{s06:eq:shift} the three split numerators are one density, $r_m=\tau_m/\tau_{\rm tot}$ (Lemma~\ref{lem:simplex}); $\Qstd$: \eqref{s06:eq:master}:
+\begin{equation}\label{s07:eq:cf-int}
+\begin{gathered}
+\ii g^2\,k^*_2\cdot k^*_3=\ii g^2r_1p_{12},\qquad -\ii g^2\,k^*_1\cdot k^*_3=\ii g^2r_2p_{12},\qquad \ii g^2\,k^*_1\cdot k^*_2=\ii g^2r_3p_{12},\\
+\lim_{\eps\to0^+}\int\!\frac{\dd^4q}{(2\pi)^4}\,N_\Gamma\,\check K_\eps(k_m)\mathcal D(k_a)\mathcal D(k_b)=\frac{\ii}2\alphag\,p_{12}\int_1^\infty\!\!\int_1^\infty\!\frac{\dd u\,\dd v}{(1+u+v)^3}=\frac{\ii}{12}\alphag\,p_{12}\quad(m=1,2,3).
+\end{gathered}
+\end{equation}
+\step{4}{Value}
+Zeroth Taylor order, first factor at $x'$; unit $u_{\ghc\ft}:=-\frac12\alphag\,C^A{}_{FC}C^F{}_{BE}$, the line of \eqref{eq:pairs} at $x'=x''$; with $\pi$ of \eqref{s05:eq:Pac}:
+\begin{equation}\label{s07:eq:cf-basis}
+\begin{gathered}
+b_1=(\partial_{+\dot a}\ghc^C)(\partial_+{}^{\dot a}\ghc^E),\quad b_2=(\partial_{+\dot a}\ghc^C)(-2\bar\lambda^{\dot aE}),\quad b_3=(-2\bar\lambda_{\dot a}{}^C)(\partial_+{}^{\dot a}\ghc^E),\quad b_4=(-2\bar\lambda_{\dot a}{}^C)(-2\bar\lambda^{\dot aE}),\\
+b_5=\ghc^C(-2\partial_{+\dot a}\bar\lambda^{\dot aE}),\quad b_6=(2\partial_{+\dot a}\bar\lambda^{\dot aC})\ghc^E;\qquad \pi b_2=\pi b_3=\pi b_4=b_1,\qquad \pi b_5=\pi b_6=0 .
+\end{gathered}
+\end{equation}
+Raw values $\mathcal A(\Gamma)/u_{\ghc\ft}$, coefficients of $b_1,\dots,b_6$; $w_\Gamma$: coefficient of $b_1$ in $\pi\mathcal A(\Gamma)/u_{\ghc\ft}$:
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.4pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+graph & $b_1$ & $b_2$ & $b_3$ & $b_4$ & $b_5$ & $b_6$ & $w_\Gamma$\\
+\midrule
+$\Gamma^{\rm std}_{{\rm op},\ghc}$ & $\frac16$ & $\frac16$ & & & $\frac1{12}-\frac12\sOsevenL$ & & $\frac13$\\
+$\Gamma^{\rm std}_{{\rm bulk},D}$ & & $\frac1{12}+\frac12\sOsevenL$ & & & $-\frac1{12}+\frac12\sOsevenL$ & & $\frac1{12}+\frac12\sOsevenL$\\
+$\Gamma^{\rm std}_{{\rm bulk},V}$ & $\frac16$ & & $\frac1{12}-\frac12\sOsevenL$ & & & $-\frac1{12}-\frac12\sOsevenL$ & $\frac14-\frac12\sOsevenL$\\
+$\Gamma^{\rm std}_{{\rm op},V;DV}$ & $\frac1{12}+\frac12\sOsevenL$ & & & & & & $\frac1{12}+\frac12\sOsevenL$\\
+$\Gamma^{\rm std}_{{\rm op},\lambda_-;DV}$ & & $-\frac1{12}-\frac12\sOsevenL$ & & & $-\frac16$ & & $-\frac1{12}-\frac12\sOsevenL$\\
+$\Gamma^{\rm std}_{{\rm op},V;VV}$ & $\frac1{12}+\frac12\sOsevenL$ & & $\frac16+\sOsevenL$ & & & $\frac1{12}+\frac12\sOsevenL$ & $\frac14+\frac32\sOsevenL$\\
+$\Gamma^{\rm std}_{{\rm op},\lambda_-;VV}$ & & $\frac1{12}-\frac12\sOsevenL$ & & $-\sOsevenL$ & $\frac16$ & & $\frac1{12}-\frac32\sOsevenL$\\
+\midrule
+sum, $\Qstd$ & $\frac12+\sOsevenL$ & $\frac14-\frac12\sOsevenL$ & $\frac14+\frac12\sOsevenL$ & $-\sOsevenL$ & $0$ & $0$ & $1$\\
+each $\Gamma^{\rm split}$ & $\frac13$ & & & & & & $\frac13$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{resultbox}
+\begin{equation}\label{eq:cf}
+\begin{aligned}
+\Theta_{\rm split}(\ghc^A,\ft{}_B)&=\big(\underbrace{\tfrac13+\tfrac13}_{\Cop}+\underbrace{\tfrac13}_{\Cbulk}\big)\big(-\alphag\,C^A{}_{FC}C^F{}_{BE}\big)\sOsevenpair{\ghc^C}{\ghc^E},\\
+\pi\Theta_{\rm std}(\ghc^A,\ft{}_B)&=\Big(\underbrace{\tfrac13+\big(\tfrac1{12}+\tfrac12\sOsevenL\big)+\big(-\tfrac1{12}-\tfrac12\sOsevenL\big)+\big(\tfrac14+\tfrac32\sOsevenL\big)+\big(\tfrac1{12}-\tfrac32\sOsevenL\big)}_{\Cop:\ 2/3}\\
+&\qquad+\underbrace{\big(\tfrac1{12}+\tfrac12\sOsevenL\big)+\big(\tfrac14-\tfrac12\sOsevenL\big)}_{\Cbulk:\ 1/3}\Big)\big(-\alphag\,C^A{}_{FC}C^F{}_{BE}\big)\sOsevenpair{\ghc^C}{\ghc^E},\\
+\Theta_{(t,0)}-\pi\Theta_{(t,0)}&=(\QBV+\dsusy)\,U_{\ghc\ft}(t),\qquad \Theta_{(1,t')}=\pi\Theta_{(1,t')},\qquad U_{\ghc\ft}(1)=0,\\
+U_{\ghc\ft}(t)&=\tfrac12\alphag\,C^A{}_{FC}C^F{}_{BE}\Big[-\tfrac14\hchg{(1-t)}\big(4\sOsevenL-1+2\hchg t\sOsevenL\big)(\partial_{+\dot a}\ghc^C)V_+{}^{\dot aE}\\&\qquad+\tfrac14\hchg{(1-t)}\big(1-2\hchg t\sOsevenL\big)V_+{}^{\dot aC}(\partial_{+\dot a}\ghc^E)\\
+&\qquad+\hchg{(1-t)^2}\sOsevenL\big(\bar\lambda_{\dot a}{}^CV_+{}^{\dot aE}-V_{+\dot a}{}^C\bar\lambda^{\dot aE}\big)\Big]
+\end{aligned}
+\end{equation}
+\end{resultbox}
+\end{calculation}
+\origin{operator cut $\Cop$: $\Gamma^\diamond_{{\rm op},X}$, weight $\frac23$ in both gauges; bulk cut $\Cbulk$: $\Gamma^\diamond_{{\rm bulk},X}$, weight $\frac13$; $\FS=\FO=0$; gauge transport: $U_{\ghc\ft}(t)$, every $\sOsevenL$.}
+
+\noindent $U_{\ghc\ft}$: each term carries $V_+=-2\PacZ\bar\lambda$; mirror pair $(\ft,\ghc)$: reflected graphs, Table~\ref{s07:tab:pairs}.
+
+\subsection{Covariant completion and the physical supercharge}
+
+\begin{proposition}[Covariant completion; $Q_1$ on pairs of physical letters]\label{prop:covariant}
+Letter $X$ with gauge generators $t^{(X)}_A$; $\mathsf J_A$ coadjoint, $s_0\mathsf J_A=gC^B{}_{AE}\ghc^E\mathsf J_B$; $Z,Z'\in\{\bar\phi_K,\psit{}^K,\ft{}_K\}$; $C_2$ of Axiom~\ref{ax:gauge}:
+\begin{equation}\label{s07:eq:cov-rule}
+\begin{gathered}
+\nabla_{+\dot a}X:=\partial_{+\dot a}X-\ii g\,V_{+\dot a}{}^At^{(X)}_AX,\qquad \big[\nabla_{+\dot a},\nabla_{+\dot b}\big]X=\ii g\,\varepsilon_{\dot a\dot b}\,\fpp{}^At^{(X)}_AX,\\
+\partial_{+(\dot a_1}\cdots\partial_{+\dot a_k)}X\longmapsto\nabla_{+(\dot a_1}\cdots\nabla_{+\dot a_k)}X,\qquad \partial_{+\dot a_1}\cdots\partial_{+\dot a_k}\ghc^A\longmapsto-2\,\nabla_{+(\dot a_1}\cdots\nabla_{+\dot a_{k-1}}\bar\lambda_{\dot a_k)}{}^A,\\
+\mathcal H(V_+,\mathsf J):=V_{+\dot a}{}^A\big(\partial_+{}^{\dot a}\mathsf J_A+\tfrac g2C^B{}_{AE}V_+{}^{\dot aE}\mathsf J_B\big),\\ s_0\,\mathcal H(V_+,\mathsf J)=-(\partial_{+\dot a}\ghc^A)(\partial_+{}^{\dot a}\mathsf J_A)-2\bar\lambda_{\dot a}{}^A(\nabla_+{}^{\dot a}\mathsf J)_A .
+\end{gathered}
+\end{equation}
+
+\noindent In $\Qsplit$ add $\hbar\,\mathcal H(V_+,\mathsf J)$; colour tensors of \eqref{eq:pairs} unchanged; $\ghc$ and antifields set to zero:
+\begin{resultbox}
+\begin{equation}\label{eq:covariant}
+\begin{gathered}
+(\partial_{+\dot a}\ghc^C)(\partial_+{}^{\dot a}\ghc^E)\mapsto4\bar\lambda_{\dot a}{}^C\bar\lambda^{\dot aE},\qquad (\partial_{+\dot a}\ghc^E)(\partial_+{}^{\dot a}Z)\mapsto-2\bar\lambda_{\dot a}{}^E(\nabla_+{}^{\dot a}Z),\\ (\partial_{+\dot a}Z)(\partial_+{}^{\dot a}Z')\mapsto(\nabla_{+\dot a}Z)(\nabla_+{}^{\dot a}Z'),\\
+Q_1\big(\kappa_{AB}\fpp{}^A\fpp{}^B\big)=2\alphag\,C_2(\fg)\,\kappa_{AB}(\nabla_{+\dot a}\fpp)^A\bar\lambda^{\dot aB}-2\sqrt2\,\ii\alphag\,\kappa^{AB}(t_At_B)^M{}_K(\nabla_{+\dot a}\psi_+)^K(\nabla_+{}^{\dot a}\bar\phi)_M
+\end{gathered}
+\end{equation}
+\end{resultbox}
+\end{proposition}
+\origin{operator cut $\Cop$ $+$ bulk cut $\Cbulk$: the kernel \eqref{eq:pairs}; operator counterterm $\FO$: the finite part $\delta_1\mathcal O=\mathcal H(V_+,\mathsf J)$, whose $s_0$ completes $\partial_+$ to $\nabla_+$.}
+
+\begin{proof}
+Commutator: \eqref{s02:eq:fpp} and Jacobi; symmetrized strings add no letter.
+
+$s_0\mathcal H$: \eqref{s03:eq:solder}, $s_0V_+=-\nabla_+\ghc-2\bar\lambda$; the $V_+^2$ term absorbs $s_0\mathsf J$, pointwise in $g$.
+
+Three-leg graphs of $\Qsplit$ vanish: no split line ends on $V_+$, \eqref{s05:eq:decouple}.
+
+Glueball: $\kappa^{AB}$ on the last line of \eqref{eq:pairs} at $x'=x''$, $\sOsevenpair XY\mapsto\frac12(\partial_{+\dot a}X)(\partial_+{}^{\dot a}Y)$, $\kappa^{AB}C^E{}_{AF}C^F{}_{BG}=-C_2(\fg)\delta^E{}_G$, then \eqref{eq:covariant}.
+
+Same coefficients: Paper~I, Corollary~\Iref{s09:cor:glueball} (dimensional regularization).
+\end{proof}
+
+\begin{corollary}[Order $g^3$ on $(\ghc,\ft)$]\label{s07:cor:g3}
+On closed words the gauges differ at order $g^3$ by the transport of $U^{(2)}$ and a multiple $a$ of the covariant completion:
+\[
+\begin{gathered}
+\text{one external }V_{+\dot a}:\ \text{boxes, quartic triangles, the triangle of }f^{(2)A}_{++}=\tfrac g2C^A{}_{BC}V_{+\dot a}{}^BV_+{}^{\dot aC};\\
+R^{(3)}_\diamond:\ \text{raw order-}g^3\text{ output},\qquad U^{(2)}:=U_{\ghc\ft}(0),
+\end{gathered}
+\]
+\begin{equation}\label{s07:eq:g3}
+\rbox{\begin{gathered}
+\Qsplit:\ R^{(3)}_{\rm split}=0;\qquad \Qstd:\ \text{each graph type on }(\ghc,\ft),(\ft,\ghc)\text{ sums to }0\text{ over its cut placements};\\
+\sum_{\rm gaps}\big(R^{(3)}_{\rm std}-R^{(3)}_{\rm split}\big)\big|_\pi=\sum_{\rm gaps}\big\{S^{(3)},U^{(2)}\big\}_0\big|_\pi+a\,{\rm Cov}^{(3)},\\ a=\tfrac14-\sOsevenL\ \text{on}\ \tr(\ghc\,\ft),\quad a=\tfrac12\ \text{on}\ \tr(\bar\phi\,\psit)
+\end{gathered}}
+\end{equation}
+$S^{(3)}$: cubic vertices of $S$; ${\rm Cov}^{(3)}$: order-$g^3$ part of $s_0\mathcal H(V_+,\mathsf J)$;
+gaps: the slots between cyclically adjacent letters of the closed word, where the external $V_+$ attaches.
+\end{corollary}
+\origin{operator cut $\Cop$ $+$ bulk cut $\Cbulk$ at order $g^3$; gauge transport: $\{S^{(3)},U^{(2)}\}_0$; operator counterterm $\FO$: $a\,{\rm Cov}^{(3)}$.}
+
+\begin{proof}
+No split line ends on $V_+$ and the quartic vertex drops out, \eqref{s05:eq:decouple}; standard gauge: the $V_-$ components vanish, every line component sum is pole-free.
+
+Konishi pair: the boxes $\pm\frac{\ii\sqrt2}8g\,\alphag\log\frac43\,V_+{}^{\dot aE}\bar\lambda_{\dot a}{}^B\ghc^A$ cancel between adjacent cut placements. Records: \ghkey{cutscaling}{order-$g^3$ graphs}.
+\end{proof}
+
+\subsection{Derivative towers and the decoupling of \texorpdfstring{$W$}{W}}
+
+\begin{example}[Derivative tower of the Konishi current]\label{ex:tower}
+$\mathcal O=\tr(\bar\phi\,\partial_{+\dot c}\psit)$, adjoint $\mathfrak u(2)$, $W=\Wb=0$, $\varepsilon^{\dot+\dot-}=+1$; $A$'s of Lemma~\ref{lem:ct-trio}(3):
+\begin{resultbox}
+\begin{equation}\label{s07:eq:tower}
+\begin{gathered}
+s_1[\bar\phi_I\,\partial_{+\dot c}\psit{}^J]=\tfrac{\ii\sqrt2}4\alphag\,(t_C)^K{}_I(t_E)^J{}_K\Big(\tfrac16(\partial_{+\dot c}\partial_{+\dot a}\ghc^C)(\partial_+{}^{\dot a}\ghc^E)+\tfrac13(\partial_{+\dot a}\ghc^C)(\partial_{+\dot c}\partial_+{}^{\dot a}\ghc^E)\Big),\\
+A_{\mathcal O}=\sqrt2\,\ii\,\alphag\,\tr\big(V_{+\dot c}(\partial_{+\dot a}\bar\lambda^{\dot a})+\bar\lambda_{\dot c}\,\partial_{+\dot a}V_+{}^{\dot a}\big),\qquad A_1=0,\qquad \QBV A_{\mathcal O}-\{A_S,\mathcal O\}_0=A_P\ \ \text{on}\ \ghc\,\bar\lambda
+\end{gathered}
+\end{equation}
+\end{resultbox}
+\end{example}
+\origin{operator cut $\Cop$ $+$ bulk cut $\Cbulk$: the class, a simplex moment; operator counterterm $\FO$ ($A_{\mathcal O}$) and action counterterm $\FS$ ($A_S$): singular parts locked, no finite class.}
+
+\begin{proof}
+First line: $\partial_{x''}$ of \eqref{eq:pairs}, $\partial_{x''}x_1=r_1$, $\partial_{x''}x_2=r_1+r_2$, moments $\frac16$, $\frac13$ of \eqref{eq:simplex}; the $\Qstd$ class equals it, every cut graph pole-free.
+
+$A_{\mathcal O}$: record \ghkey{cutscaling}{counterterms of the towers}, coefficient $2\sqrt2\,\ii$ in units $\frac{g^2}{16\pi^2}=\frac12\alphag$; $\QBV A_{\mathcal O}$ supplies the $\ghc\,\bar\lambda$ terms, the class is untouched.
+\end{proof}
+
+\begin{proposition}[Decoupling of $W$]\label{s07:prop:W}
+Units $\frac1{16\pi^2}$; part of $s_1$ of order $W\Wb$ on $(\bar\phi_J,\psit{}^I)$ and of order $gW$ on $(\bar\phi_I,\ft{}_B)$, gauge $\Qstd$:
+\begin{equation}\label{s07:eq:W}
+\rbox{\begin{gathered}
+s_1^{\rm std}[\bar\phi_J\psit{}^I]\big|_{W\Wb}=\ii\sqrt2\,\sOsevenL\,\Wb^{IKN}W_{JMN}F^M\bar\phi_K=(\QBV+\dsusy)U_y,\\ U_y=\ii\sqrt2\,\sOsevenL\,\Wb^{IKN}W_{JMN}\PacZ(F^M)\bar\phi_K,\\
+s_1^{\rm std}[\bar\phi_I\ft{}_B]\big|_{gW}=2\sqrt2\,g\,\sOsevenL\,W_{IKM}(t_B)^M{}_NF^K\psit{}^N\in\operatorname{im}(\QBV+\dsusy),\\ s_1^{\rm split}\big|_{W\Wb}=s_1^{\rm split}\big|_{gW}=0
+\end{gathered}}
+\end{equation}
+The class of $s_1$ is independent of $W=(\Wb)^\dagger$; all loops: Paper~III, Theorem~\IIIref{thm:bare-split}.
+\end{proposition}
+\origin{operator cut $\Cop$ of $\Qstd$ ($\Gamma^{\rm std}_{{\rm op},W\Wb}$ of Figure~\ref{s06:fig:konishi}), exact; gauge transport removes it.}
+
+\begin{proof}
+$P^{\rm split}_{\phi\bullet}=0$, \eqref{s05:eq:decouple}, removes every vertex of $W$; $U_y$ traced over $I=J$ is $-\delta^{\rm std}_1\mathcal O_{\rm Kon}|_{W\Wb}$ of \eqref{s06:eq:dO}.
+\end{proof}

@@ -17,3 +17,4 @@ again before committing, snapshot the live folder and port every hunk since the 
 | (no snapshot) | 2026-12-09 06:34 | live folder unchanged since Dec 2 03:07; origin/main = 30f597f | nothing to port (Paper I axiomatic edition, papers/I_dr_axiomatic; skill axiomatic-formula-paper) |
 | (no snapshot) | 2026-12-09 06:58 | live folder unchanged since Dec 2 03:07; origin/main = 1bbf380 | nothing to port (sign checks for the Paper I axiomatic edition, papers/I_dr_axiomatic/checks) |
 | (no snapshot) | 2026-12-09 07:48 | live folder unchanged since Dec 2 03:07; origin/main = 4cf65b3 | nothing to port (Paper I axiomatic round 2: origin names, leak audit, alpha_g) |
+| (no snapshot) | 2026-12-09 09:11 | live folder unchanged since Dec 2 03:07; origin/main = 5b8f4f9 | nothing to port (Papers II and III axiomatic editions, papers/II_costello_axiomatic, papers/III_twist_axiomatic) |

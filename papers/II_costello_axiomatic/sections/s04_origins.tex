@@ -1,0 +1,219 @@
+% s04_origins: where the one-loop correction comes from (Paper II, Section 3.4, Steps 1-3 and 5; eq. (3.22), Lemmas 3.6-3.8, eq. (3.28))
+\section{Where the one-loop correction comes from}\label{sec:origins}
+\storyline{Which graphs and counterterms make up $s_1\mathcal O$ in the heat-kernel scheme?}{four terms, \eqref{eq:origin}: two subtracted cuts, the action counterterm, the operator counterterms}
+
+Lemmas~\ref{lem:one-source}--\ref{lem:ct-trio} hold $L$ fixed and send $\eps\to0^+$; Proposition~\ref{prop:Qn-from-sn} reads the supercharge off $\shb$.
+
+\subsection{One source and the subtracted kernel}
+
+\begin{definition}[Insertions at scale $L$]\label{s04:def:insert}
+For local $A$ ($\mathcal O$ and its variations $s_m\mathcal O$ alike) with counterterms $A^{\rm CT}(\eps)=\sum_{k\ge1}\hbar^kA^{\rm CT}_k(\eps)$ (Definition~\ref{def:renop}), $S^B:=S^B_{{\rm int},\eps}$, $X$ local or bilocal:
+\begin{equation}\label{s04:eq:insert}
+\begin{gathered}
+A^B_\eps:=A+\sum_{k\ge1}\hbar^kA^{\rm CT}_k(\eps),\qquad \mathrm{Fl}_{\eps,L}(X):=\ee^{S_{{\rm int},\eps}[L]/\hbar}\,\ee^{\hbar\dP{P(\eps,L)}}\big(X\,\ee^{-S^B/\hbar}\big),\\
+A_\eps[L]=\mathrm{Fl}_{\eps,L}\big(A^B_\eps\big),\qquad S^{\rm CT}_{\rm int}(\eps)=:\sum_{k\ge1}\hbar^kS^{\rm CT}_{{\rm int},k}(\eps),\qquad s_{\hbar,L,\eps}:=\QBV+\{S_{{\rm int},\eps}[L],-\}_L-\hbar\Delta_L .
+\end{gathered}
+\end{equation}
+$[X]_{\hbar^n,\rm irr}$: $\hbar^n$ part of graphs $X$ less classical trees on external legs ($[A_R[L]]_{\hbar^0,\rm irr}=A$); $[X]_{\mathcal O\text{-conn}}$: graphs joined to $\mathcal O^B_\eps$.
+\end{definition}
+
+\begin{lemma}[Intertwining identity with one composite source]\label{lem:one-source}
+For $0<\eps<L$, local $\mathcal O$, $\mathcal O^B:=\mathcal O^B_\eps$ and $\mathcal E_\tau$ of~\eqref{s03:eq:Etau},
+\begin{equation}\label{s04:eq:one-source}
+s_{\hbar,L,\eps}\,\mathcal O_\eps[L]=\Big[\mathrm{Fl}_{\eps,L}\Big(\QBV\mathcal O^B+\{S^B,\mathcal O^B\}_\eps-\hbar\Delta_\eps\mathcal O^B-\tfrac1\hbar \mathcal E_\eps(S^B)\,\mathcal O^B\Big)\Big]_{\mathcal O\text{-conn}}\ \xrightarrow[\eps\to0^+]{}\ (\shb\mathcal O)_R[L].
+\end{equation}
+\origin{common source of the four origins: each cut of $s_1$ is a bracket $\{-,-\}_\eps$ on the right}
+\end{lemma}
+
+\begin{proof}
+With $I:=S_{{\rm int},\eps}[L]$: Lemma~\ref{s03:lem:sL}, Lemma~\ref{lem:bvrg}, the second-order rule, \eqref{s03:eq:bvrg} on the components without $\mathcal O^B$, and~\eqref{s03:eq:ward}:
+\begin{equation}\label{s04:eq:pf-one}
+\begin{aligned}
+s_{\hbar,L,\eps}\,\mathcal O_\eps[L]&=\ee^{I/\hbar}\big(\QBV-\hbar\Delta_L\big)\big(\ee^{-I/\hbar}\mathcal O_\eps[L]\big)+\tfrac1\hbar \mathcal E_L(I)\,\mathcal O_\eps[L]\\
+&=\ee^{I/\hbar}\ee^{\hbar\dP{P(\eps,L)}}\big(\QBV-\hbar\Delta_\eps\big)\big(\mathcal O^B\ee^{-S^B/\hbar}\big)+\tfrac1\hbar \mathcal E_L(I)\,\mathcal O_\eps[L]\\
+&\xrightarrow[\eps\to0^+]{}\ s_{\hbar,L}\,\mathcal O_R[L]=(\shb\mathcal O)_R[L],\\
+(\QBV-\hbar\Delta_\tau)\big(F\ee^{-S/\hbar}\big)&=\Big(\QBV F+\{S,F\}_\tau-\hbar\Delta_\tau F-\tfrac1\hbar \mathcal E_\tau(S)F\Big)\ee^{-S/\hbar},\\
+\Big[\mathrm{Fl}_{\eps,L}\big(-\tfrac1\hbar \mathcal E_\eps(S^B)\,\mathcal O^B\big)\Big]_{\text{disconn}}&=-\tfrac1\hbar \mathcal E_L(I)\,\mathcal O_\eps[L].\qedhere
+\end{aligned}
+\end{equation}
+\end{proof}
+
+\begin{lemma}[The ultraviolet cut loses its contact part]\label{s04:lem:split}
+Let $\Delta_\tau\mathcal O=0$ (no monomial of $\mathcal O$ holds a field with its own antifield) and $s_0=\QBV+\{S_{\rm int},-\}_0$. Then
+\begin{equation}\label{s04:eq:split}
+\begin{aligned}
+\QBV\mathcal O^B\!+\{S^B,\mathcal O^B\}_\eps\!-\hbar\Delta_\eps\mathcal O^B&=s_0\mathcal O+s_0(\mathcal O^B\!-\mathcal O)+\{S^B\!-S_{\rm int},\mathcal O^B\}_0+\{S^B,\mathcal O^B\}_{\check K_\eps}\!-\hbar\Delta_\eps(\mathcal O^B\!-\mathcal O),\\
+\mathcal E_\eps(S^B)&=s_0(S^B-S_{\rm int})+\tfrac12\{S^B-S_{\rm int},S^B-S_{\rm int}\}_0+\tfrac12\{S^B,S^B\}_{\check K_\eps}-\hbar\Delta_\eps S^B,\\
+\Delta_\eps S_{\rm int}&=0,\qquad |\check K_\eps(k)|\le\min(1,\eps k^2),\\
+\check K_\eps(p)&=-\eps p^2+\mathrm O(\eps^2p^4)\qquad(p\ \text{on a bridge}).
+\end{aligned}
+\end{equation}
+\origin{the $-1=-K_0(k)$ in $\check K_\eps$ deletes the contact spent on $s_0\mathcal O$ (operator cuts) and on the classical master equation (bulk cuts)}
+\end{lemma}
+
+\begin{proof}
+\eqref{s02:eq:Deltatau} splits each bracket; $\QBV S_{\rm int}+\frac12\{S_{\rm int},S_{\rm int}\}_0=0$ (Axiom~\ref{ax:action}) and $s_0$ absorb the contacts, with $|\ee^{-x}-1|\le\min(1,x)$ for $x\ge0$:
+\begin{equation}\label{s04:eq:pf-split}
+\tfrac12\{S^B,S^B\}_0=\tfrac12\{S_{\rm int},S_{\rm int}\}_0+\{S_{\rm int},S^B-S_{\rm int}\}_0+\tfrac12\{S^B-S_{\rm int},S^B-S_{\rm int}\}_0,\qquad \Delta_\eps\mathcal O^B=\Delta_\eps(\mathcal O^B-\mathcal O).
+\end{equation}
+$\Delta_\eps S_{\rm int}$ sums multiples of $C^B{}_{BA}K_\eps(0)\ghc^A$, $C^B{}_{BA}=\tr\ad(e_A)=0$, and of $\tr_\cR(t_A)K_\eps(0)\ghc^A$, cancelling between conjugate fields and between bosons and fermions.
+\end{proof}
+
+\subsection{The origin formula}
+
+\begin{definition}[The four origins of $s_1$]\label{def:cuts}
+$\mathcal I_{\Gamma,c}(\check K_\eps;P(\eps,L))$: order-$\hbar$ weight of a bridgeless one-loop graph $\Gamma$ (root $\mathcal O$, vertices $-S_{\rm int}/\hbar$), $\check K_\eps$ on line $c$, $P(\eps,L)$ elsewhere:
+\begin{equation}\label{s04:eq:cuts}
+\begin{aligned}
+&\text{operator cut, graphs of }\{S_{\rm int},\mathcal O\}_{\check K_\eps}:&\Cop(\mathcal O)&:=\sum_{\Gamma}\ \sum_{c\ \text{ends on}\ \mathcal O}\mathcal I_{\Gamma,c}\big(\check K_\eps;P(\eps,L)\big),\\
+&\text{bulk cut, graphs of }-\tfrac1\hbar\tfrac12\{S_{\rm int},S_{\rm int}\}_{\check K_\eps}\mathcal O:&\Cbulk(\mathcal O)&:=\sum_{\Gamma}\ \sum_{c\ \text{joins two vertices}}\mathcal I_{\Gamma,c}\big(\check K_\eps;P(\eps,L)\big),\\
+&\text{action counterterm:}&\FS(\mathcal O)&:=\big\{S^{\rm CT}_{{\rm int},1}(\eps),\mathcal O\big\}_0,\\
+&\text{operator counterterms:}&\FO(\mathcal O)&:=s_0\big(\mathcal O^{\rm CT}_1(\eps)\big)-\big(s_0\mathcal O\big)^{\rm CT}_1(\eps),
+\end{aligned}
+\end{equation}
+with the sign of $+\{S_{\rm int},\mathcal O\}_{\check K_\eps}$ in $\Cop$ and of $-\frac12\{S_{\rm int},S_{\rm int}\}_{\check K_\eps}$ in $\Cbulk$ (Figure~\ref{s04:fig:origins}).
+\end{definition}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  lbl/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries},
+  ctbox/.style={rectangle, draw=MidnightBlue!85!black, fill=MidnightBlue!10, inner sep=1.8pt, line width=0.6pt, font=\scriptsize}]
+  \begin{scope}
+    \node[tag] at (-0.05,0.95) {(a)};
+    \node[fins] (Oa) at (0.4,0) {};
+    \node[fvtx] (a1) at (1.55,0.55) {}; \node[fvtx] (a2) at (1.55,-0.55) {};
+    \draw[fcut] (Oa) -- (a1);
+    \draw[ffer] (a1) -- (a2);
+    \draw[fbos] (a2) -- (Oa);
+    \draw[fgho] (a1) -- ++(0.7,0.18); \draw[ffer] (a2) -- ++(0.7,-0.18);
+    \node[lbl, text=BrickRed!85!black] at (0.72,0.5) {$\check K_\eps$};
+    \node[lbl] at (1.2,-1.05) {$\Cop$: $\{S_{\rm int},\mathcal O\}_{\check K_\eps}$};
+  \end{scope}
+  \begin{scope}[shift={(3.55,0)}]
+    \node[tag] at (-0.05,0.95) {(b)};
+    \node[fins] (Ob) at (0.4,0) {};
+    \node[fvtx] (b1) at (1.55,0.55) {}; \node[fvtx] (b2) at (1.55,-0.55) {};
+    \draw[ffer] (Ob) -- (b1);
+    \draw[fcut] (b1) -- (b2);
+    \draw[fbos] (b2) -- (Ob);
+    \draw[fgho] (b1) -- ++(0.7,0.18); \draw[ffer] (b2) -- ++(0.7,-0.18);
+    \node[lbl, text=BrickRed!85!black, anchor=west] at (1.62,0) {$\check K_\eps$};
+    \node[lbl] at (1.2,-1.05) {$\Cbulk$: $-\tfrac1{2\hbar}\{S_{\rm int},S_{\rm int}\}_{\check K_\eps}\mathcal O$};
+  \end{scope}
+  \begin{scope}[shift={(7.5,0)}]
+    \node[tag] at (-0.05,0.95) {(c)};
+    \node[fins] (Oc) at (0.4,0) {};
+    \node[ctbox] (Sc) at (1.6,0) {$S^{\rm CT}_{{\rm int},1}$};
+    \draw[fcon, line width=0.7pt] (Oc) -- node[above=1pt, lbl, text=RoyalBlue!85!black] {$K_0$} (Sc);
+    \draw[fgho] (Sc.east) -- ++(0.45,0.3); \draw[ffer] (Sc.east) -- ++(0.45,-0.3);
+    \node[lbl] at (1.2,-1.05) {$\FS$: $\{S^{\rm CT}_{{\rm int},1},\mathcal O\}_0$};
+  \end{scope}
+  \begin{scope}[shift={(10.9,0)}]
+    \node[tag] at (-0.05,0.95) {(d)};
+    \node[ctbox] (Od) at (0.75,0.42) {$\mathcal O^{\rm CT}_1$};
+    \node[fvtx] (d1) at (1.85,0.42) {};
+    \draw[fcon, line width=0.7pt] (Od) -- node[above=1pt, lbl, text=RoyalBlue!85!black] {$s_0$} (d1);
+    \draw[fgho] (d1) -- ++(0.5,0.2); \draw[ffer] (d1) -- ++(0.5,-0.2);
+    \node[lbl] at (0.15,-0.32) {$-$};
+    \node[ctbox] (Pd) at (1.15,-0.32) {$(s_0\mathcal O)^{\rm CT}_1$};
+    \node[lbl] at (1.2,-1.05) {$\FO$: $s_0\mathcal O^{\rm CT}_1-(s_0\mathcal O)^{\rm CT}_1$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The four origins at one loop ($\otimes$: $\mathcal O$; crimson double rail: subtracted cut $\check K_\eps$; blue boxes: counterterms). (a) operator cut, (b) bulk cut, (c) action counterterm, (d) operator counterterms.}
+\label{s04:fig:origins}
+\end{figure}
+
+\begin{theorem}[Origin formula]\label{thm:origin}
+For local $\mathcal O$ with $\Delta_\tau\mathcal O=0$ and every fixed $L>0$ the limit below exists, is independent of $L$, and
+\begin{equation}\label{eq:origin}
+\rbox{s_1\mathcal O=\lim_{\eps\to0^+}\Big[\underbrace{\Cop(\mathcal O)}_{\substack{\text{operator cut}\\ \{S_{\rm int},\mathcal O\}_{\check K_\eps}}}+\underbrace{\Cbulk(\mathcal O)}_{\substack{\text{bulk cut}\\ -\frac1{2\hbar}\{S_{\rm int},S_{\rm int}\}_{\check K_\eps}\mathcal O}}+\underbrace{\FS(\mathcal O)}_{\substack{\text{action counterterm}\\ \{S^{\rm CT}_{{\rm int},1},\mathcal O\}_0}}+\underbrace{\FO(\mathcal O)}_{\substack{\text{operator counterterms}\\ s_0\mathcal O^{\rm CT}_1-(s_0\mathcal O)^{\rm CT}_1}}\Big]}
+\end{equation}
+\origin{all four: operator cut $\Cop$, bulk cut $\Cbulk$; action counterterm $\FS$ from $S^{\rm CT}_{{\rm int},1}$; operator counterterms $\FO$ from $\mathcal O^{\rm CT}_1$, $(s_0\mathcal O)^{\rm CT}_1$}
+\end{theorem}
+
+\begin{proof}
+Order $\hbar$ of~\eqref{s03:eq:ward}, Lemma~\ref{lem:one-source}, $(s_0\mathcal O)_\eps[L]=\mathrm{Fl}_{\eps,L}((s_0\mathcal O)^B_\eps)$ and~\eqref{s04:eq:split}; order-$\hbar$ counterterms enter at tree level:
+\begin{equation}\label{s04:eq:pf-origin}
+\begin{gathered}
+s_1\mathcal O=\big[(\shb\mathcal O)_R[L]-(s_0\mathcal O)_R[L]\big]_{\hbar,\rm irr}=\lim_{\eps\to0^+}\big[s_{\hbar,L,\eps}\,\mathcal O_\eps[L]-(s_0\mathcal O)_\eps[L]\big]_{\hbar,\rm irr},\\
+\big[s_{\hbar,L,\eps}\,\mathcal O_\eps[L]-(s_0\mathcal O)_\eps[L]\big]_{\hbar,\rm irr}=\Cop(\mathcal O)+\Cbulk(\mathcal O)+\FS(\mathcal O)+\FO(\mathcal O)+B_\eps+T_\eps,\\
+B_\eps=\sum_{\text{bridges}}\check K_\eps(p)\,\big(\text{one-loop subgraph}+\text{its counterterm vertex}\big)\xrightarrow[\eps\to0^+]{}0,\qquad T_\eps\xrightarrow[\eps\to0^+]{}0 .
+\end{gathered}
+\end{equation}
+$B_\eps$: the bracket is finite by Input~\ref{ax:costello}(1). $T_\eps$: $\frac12\{S^B,S^B\}_{\check K_\eps}$, $s_0(S^B-S_{\rm int})$, $\hbar\Delta_\eps S^B$ on a loop joined to $\mathcal O$ by a tree: graphs of $\mathcal E_L(S_{{\rm int},\eps}[L])\to0$ \eqref{eq:qme}.
+\end{proof}
+
+\subsection{The counterterm trio and the absence of \texorpdfstring{$\log\eps$}{log epsilon}}
+
+\begin{lemma}[A cut graph carries no $\log\eps$]\label{lem:nolog}
+For $\eps$-independent $\QGF$, any holomorphic derivatives in $\mathcal O$, $\mathcal I_{\Gamma,c}$ of~\eqref{s04:eq:cuts} with $e_\Gamma$ uncut lines, fixed $L>0$, local polynomials $\mathsf c_k=\mathsf c_k(\Gamma,c)$:
+\begin{equation}\label{s04:eq:nolog}
+\rbox{\mathcal I_{\Gamma,c}\big(\check K_\eps;P(\eps,L)\big)=\sum_{k=1}^{k_{\max}}\eps^{-k}\mathsf c_k+\mathsf c_0+\mathrm O(\eps\log\eps),\qquad \mathsf c_0\in\mathbb Q+\mathbb Q\log\tfrac{e_\Gamma+1}{e_\Gamma}\ \ \text{per monomial}}
+\end{equation}
+\origin{operator cut $\Cop$ and bulk cut $\Cbulk$: power poles and finite parts, free of $\log\eps$}
+\end{lemma}
+
+\begin{proof}
+After the Gaussian loop integral, $n$ Wick pairs and $j$ powers of the exponent give proper-time degree $j-n-2$; the cut line carries $\tau_c=\eps$ minus $\tau_c=0$; with $\tau_e=\eps u_e$:
+\begin{equation}\label{s04:eq:pf-nolog}
+\begin{gathered}
+\mathcal I_{\Gamma,c}=\eps^{-k}\int_{[1,L/\eps]^{e_\Gamma}}\big[f(1,u)-f(0,u)\big]\,\dd^{e_\Gamma}u,\qquad k=n+2-e_\Gamma-j,\\
+f(\tau_c/\eps,u):\ \text{the rescaled integrand, homogeneous of degree}\ -k-e_\Gamma.
+\end{gathered}
+\end{equation}
+For $k\ge1$ the integral converges; for $k=0$ the leading terms of $f(1,u)$, $f(0,u)$ cancel and leave $\log\frac{e_\Gamma+1}{e_\Gamma}$ and rationals; $k<0$ gives $\mathrm O(\eps\log\eps)$.
+\end{proof}
+
+\begin{lemma}[One-loop counterterm trio]\label{lem:ct-trio}
+With $\operatorname{div}$ the $\eps^{-k}$, $\log\eps$ part, $\operatorname{fin}$ the $\eps^0$ part, and the finite parts $\delta S_1$, $\delta_1\mathcal O$, $\delta_1(s_0\mathcal O)$ of Definition~\ref{def:freedoms},
+\begin{equation}\label{s04:eq:trio-split}
+\mathcal O^{\rm CT}_1=\mathcal O^{\rm CT}_{1,\rm div}+\delta_1\mathcal O,\qquad S^{\rm CT}_{{\rm int},1}=S^{\rm CT}_{{\rm int},1,\rm div}+\delta S_1,\qquad (s_0\mathcal O)^{\rm CT}_1=(s_0\mathcal O)^{\rm CT}_{1,\rm div}+\delta_1(s_0\mathcal O) .
+\end{equation}
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item The poles of the four origins cancel, $\operatorname{div}_{\eps\to0^+}[\Cop+\Cbulk+\FS+\FO](\mathcal O)=0$:
+\begin{equation}\label{s04:eq:div-lock}
+(s_0\mathcal O)^{\rm CT}_{1,\rm div}(\eps)-s_0\big(\mathcal O^{\rm CT}_{1,\rm div}(\eps)\big)-\big\{S^{\rm CT}_{{\rm int},1,\rm div}(\eps),\mathcal O\big\}_0=\operatorname{div}_{\eps\to0^+}\sum_{\Gamma,c}\mathcal I_{\Gamma,c}\big(\check K_\eps;P(\eps,L)\big).
+\end{equation}
+\item Finite parts: $s_1\mathcal O=\operatorname{fin}_{\eps\to0^+}\sum_{\Gamma,c}\mathcal I_{\Gamma,c}+s_0\delta_1\mathcal O+\{\delta S_1,\mathcal O\}_0-\delta_1(s_0\mathcal O)$.
+\item Two-letter $\mathcal O$, $s_0=\QBV+\dsusy+s^{(1)}+\cdots$ ($s^{(1)}$ adds one field), scale $\mu_0>0$, two- and one-letter logarithms $A_{\mathcal O}$, $A_1$:
+\begin{equation}\label{s04:eq:trio-log}
+\begin{gathered}
+\mathcal O^{\rm CT}_{1,\rm div}=(A_{\mathcal O}+A_1)\log(\eps\mu_0^2),\qquad S^{\rm CT}_{{\rm int},1,\rm div}=-A_S\log(\eps\mu_0^2),\qquad (s_0\mathcal O)^{\rm CT}_{1,\rm div}=A_P\log(\eps\mu_0^2)\\
+\Longrightarrow\quad\rbox{(\QBV+\dsusy)A_{\mathcal O}+s^{(1)}(A_1)-\{A_S,\mathcal O\}_0=A_P\ \ \text{on two output letters}}
+\end{gathered}
+\end{equation}
+\end{enumerate}
+\origin{action counterterm $\FS$ and operator counterterms $\FO$ cancel the poles of $\Cop$, $\Cbulk$; their finite parts $\delta S_1$, $\delta_1\mathcal O$, $\delta_1(s_0\mathcal O)$ stay in $s_1$}
+\end{lemma}
+
+\begin{proof}
+At fixed $L$, $\mathcal O_R[L]$, $S_{\rm int}[L]$, $(s_0\mathcal O)_R[L]$ are finite and $K_L$ decays, so the bracket $[\cdots]$ of~\eqref{eq:origin} converges; by~\eqref{s04:eq:nolog},
+\begin{equation}\label{s04:eq:pf-trio-a}
+[\cdots]=\operatorname{div}_{\eps\to0^+}[\cdots]+\operatorname{fin}_{\eps\to0^+}[\cdots]+o(1)\quad\Longrightarrow\quad \operatorname{div}_{\eps\to0^+}[\cdots]=0\ \ \text{(1)},\qquad s_1\mathcal O=\operatorname{fin}_{\eps\to0^+}[\cdots]\ \ \text{(2)}.
+\end{equation}
+For (3), $s_0$ maps $A_1$ to two letters through $s^{(1)}$, $A_{\mathcal O}$ through $\QBV+\dsusy$; the $\log(\eps\mu_0^2)$ part of~\eqref{s04:eq:div-lock}:
+\begin{equation}\label{s04:eq:pf-trio}
+A_P-(\QBV+\dsusy)A_{\mathcal O}-s^{(1)}(A_1)+\{A_S,\mathcal O\}_0=\Big[\operatorname{div}_{\eps\to0^+}\sum_{\Gamma,c}\mathcal I_{\Gamma,c}\Big]_{\log(\eps\mu_0^2)}\overset{\eqref{s04:eq:nolog}}{=}0\qquad\text{on two letters}.\qedhere
+\end{equation}
+\end{proof}
+
+\subsection{From \texorpdfstring{$s_n$}{s\_n} to the supercharge}
+
+\begin{proposition}[Readout of $Q_n$]\label{prop:Qn-from-sn}
+For finite operator counterterms $\delta_k\mathcal O$ (Definition~\ref{def:freedoms}) removing the ghost legs by the soldering~\eqref{s03:eq:solder}, $Q_n$ of Definition~\ref{def:Qn}:
+\begin{equation}\label{s04:eq:Qn}
+\begin{gathered}\widetilde{\mathcal O}:=\mathcal O+\sum_{k\ge1}\hbar^k\delta_k\mathcal O,\\
+\rbox{\big(\shb\widetilde{\mathcal O}\big)_{\hbar^n}=s_n\mathcal O+\sum_{k=1}^ns_{n-k}\delta_k\mathcal O,\qquad Q_n\mathcal O=\big(\shb\widetilde{\mathcal O}\big)_{\hbar^n}\Big|_{\ghc=\varphi^\ddagger=0}\ \ \text{modulo equations of motion}}\end{gathered}
+\end{equation}
+\origin{the four origins of each $s_{n-k}$, acting on the finite operator counterterms $\delta_k\mathcal O$; the ghost legs are traded for gauginos}
+\end{proposition}
+
+\begin{proof}
+Linearity of $\shb=\sum_m\hbar^ms_m$, the soldering~\eqref{s03:eq:solder} times a cofactor $X$, and Lemma~\ref{s03:lem:letters}:
+\begin{equation}\label{s04:eq:pf-Qn}
+\begin{gathered}\big(\shb\widetilde{\mathcal O}\big)_{\hbar^n}=s_n\mathcal O+\sum_{k=1}^ns_{n-k}\delta_k\mathcal O,\qquad s_0\varphi^\ddagger_\Lambda=-\frac{\delta_rS}{\delta\varphi^\Lambda},\\
+(\nabla_{+\dot a}\ghc)^A\,X=-2\bar\lambda_{\dot a}{}^AX-s_0\big(V_{+\dot a}{}^AX\big)+V_{+\dot a}{}^A\,s_0X.\end{gathered}
+\end{equation}
+The exact middle term enters $\delta_k\mathcal O$; bare ghosts span $\shb|_{\xi^0}$ and antifield terms are field equations, so $\ghc=\varphi^\ddagger=0$ leaves $\shb|_{\xi^1}=Q_\hbar$ on $H^0(\shb|_{\xi^0})$.
+\end{proof}

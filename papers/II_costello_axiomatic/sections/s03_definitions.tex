@@ -1,0 +1,230 @@
+% s03_definitions: master equations, the quantum differential s_hbar and its scale-L realization, Q_hbar, letters, freedoms, pages.
+\section{Definitions}\label{sec:definitions}
+\storyline{What is the quantum BV differential, how does the heat kernel realize it at scale $L$, and which choices move it?}{\eqref{s03:eq:ward} and \eqref{s03:eq:conj}}
+
+\begin{definition}[Master equations]\label{def:qme}
+For a BV action $S$, an even functional $I$, and the regularized operations of Axioms~\ref{ax:bracket}, \ref{ax:heat}:
+\begin{gather}
+\tfrac12\{S,S\}-\hbar\Delta_{\mathrm{BV}}S=0\ \ (\text{QME}),\qquad -\hbar\Delta_{\mathrm{BV}}\ee^{-S/\hbar}=-\frac1\hbar\Big(\tfrac12\{S,S\}-\hbar\Delta_{\mathrm{BV}}S\Big)\ee^{-S/\hbar},\label{s03:eq:qme-local}\\
+\mathcal E_\tau(I):=\QBV I+\tfrac12\{I,I\}_\tau-\hbar\Delta_\tau I,\qquad \big(\QBV-\hbar\Delta_\tau\big)\ee^{-I/\hbar}=-\frac1\hbar\,\mathcal E_\tau(I)\,\ee^{-I/\hbar}.\label{s03:eq:Etau}
+\end{gather}
+Bare and effective interactions; $S^{\mathrm{CT}}_{\mathrm{int}}(\eps)$ local, singular part $-\mathcal V^{\mathrm{CT}}(\eps)$ for $\mathcal V=S_{\mathrm{int}}$ (Input~\ref{ax:costello}(1)):
+\begin{gather}
+S^B_{\mathrm{int},\eps}:=S_{\mathrm{int}}+S^{\mathrm{CT}}_{\mathrm{int}}(\eps),\qquad S_{\mathrm{int},\eps}[L]:=\mathcal W\big(P(\eps,L),S^B_{\mathrm{int},\eps}\big),\qquad S_{\mathrm{int}}[L]:=\lim_{\eps\to0^+}S_{\mathrm{int},\eps}[L],\notag\\
+\rbox{\mathcal E_L\big(S_{\mathrm{int}}[L]\big)=\QBV S_{\mathrm{int}}[L]+\tfrac12\{S_{\mathrm{int}}[L],S_{\mathrm{int}}[L]\}_L-\hbar\Delta_LS_{\mathrm{int}}[L]=0\quad\text{for every}\ L>0.}\label{eq:qme}
+\end{gather}
+A prescription is a choice of the finite part of $S^{\mathrm{CT}}_{\mathrm{int}}(\eps)$ with \eqref{eq:qme}: the QME at scale $L$.
+\end{definition}
+
+\begin{definition}[Quantum BV differential]\label{def:shbar}
+Regulator $\eps$ with $\{-,-\}_\eps$, $\Delta_\eps$ (Axiom~\ref{ax:heat}); local basis $\{\mathcal O_\beta\}$, sources $J^\beta$, $\mathrm{gh}\,J^\beta=-\mathrm{gh}\,\mathcal O_\beta$; points $x_i\notin\Supp J$:
+\begin{gather}
+S_{\mathrm{reg}}(\eps):\ S\ \text{with lines regularized at}\ \eps,\qquad S^{\mathrm{CT}}_n(\eps):\ \text{local counterterm at loop order}\ n,\notag\\
+\langle\cdot\rangle,\ \langle\cdot\rangle_J:\ \text{expectation values with weights}\ \ee^{-S_{\mathrm{tot}}(\eps)/\hbar},\ \ee^{-S_J/\hbar},\notag\\
+S_J:=S_{\mathrm{tot}}(\eps)+\sum_\beta\int\dd^4x\,[\mathcal O_\beta](x)J^\beta(x),\qquad S_{\mathrm{tot}}(\eps):=S_{\mathrm{reg}}(\eps)+\sum_{n\ge1}\hbar^nS^{\mathrm{CT}}_n(\eps),\notag\\
+[\mathcal O_\beta]:=\mathcal O_\beta+\sum_{n\ge1}\hbar^n\mathcal O^{\mathrm{CT}}_{\beta,n},\notag\\
+\lim_{\eps\to0}\Big\langle\Phi_1(x_1)\cdots\Phi_m(x_m)\Big(\tfrac12\{S_{\mathrm{tot}},S_{\mathrm{tot}}\}_\eps-\hbar\Delta_\eps S_{\mathrm{tot}}\Big)\Big\rangle=0,\label{s03:eq:ST}
+\end{gather}
+\begin{equation}\label{eq:shbar}
+\rbox{\lim_{\eps\to0}\Big\langle\Phi_1\cdots\Phi_m\Big(\tfrac12\{S_J,S_J\}_\eps-\hbar\Delta_\eps S_J\Big)\Big\rangle_J=\sum_\beta\int\dd^4x\,\Big\langle\Phi_1\cdots\Phi_m\,[\shb\mathcal O_\beta](x)\Big\rangle J^\beta(x)+\mathrm O(J^2),}
+\end{equation}
+$\shb=s_0+\hbar s_1+\hbar^2s_2+\cdots$ linear and local; $s_n$ is the $n$-loop correction; \eqref{s03:eq:ST} is the Slavnov--Taylor identity \cite{BBH,FR2}.
+\end{definition}
+
+\begin{lemma}[BV--RG intertwining \cite{Costello}]\label{lem:bvrg}
+For $0<\eps<L<\infty$ and $S^B:=S^B_{\mathrm{int},\eps}$, with $\dot P_L$ of \eqref{s02:eq:homotopy}:
+\begin{gather}
+[\QBV,\dP{P(\eps,L)}]=\Delta_L-\Delta_\eps,\qquad \big(\QBV-\hbar\Delta_L\big)\ee^{\hbar\dP{P(\eps,L)}}=\ee^{\hbar\dP{P(\eps,L)}}\big(\QBV-\hbar\Delta_\eps\big),\notag\\
+\mathcal E_L\big(S_{\mathrm{int},\eps}[L]\big)\,\ee^{-S_{\mathrm{int},\eps}[L]/\hbar}=\ee^{\hbar\dP{P(\eps,L)}}\Big[\mathcal E_\eps\big(S^B\big)\,\ee^{-S^B/\hbar}\Big],\label{s03:eq:bvrg}\\
+\partial_LS_{\mathrm{int},\eps}[L]=-\tfrac12\dP{\dot P_L}^{\mathrm{tree}}\big(S_{\mathrm{int},\eps}[L],S_{\mathrm{int},\eps}[L]\big)+\hbar\,\dP{\dot P_L}S_{\mathrm{int},\eps}[L]\quad(\text{Polchinski's flow}).\notag
+\end{gather}
+\origin{the two ends $K_\eps$, $K_L$ of the proper-time window (Figure~\ref{s02:fig:window})}
+\end{lemma}
+\begin{proof}
+Both sides of the first identity are second order with constant coefficients; on quadratic monomials, by \eqref{s02:eq:homotopy},
+\begin{gather}
+\dP{P}(z_1z_2)=\{z_1,Pz_2\},\qquad [\QBV,\dP{P}](z_1z_2)=-(-1)^{|z_1|}\{z_1,(\QBV P+P\QBV)z_2\}\notag\\
+=-(-1)^{|z_1|}\{z_1,(\ee^{-\eps H}-\ee^{-LH})z_2\}=(\Delta_L-\Delta_\eps)(z_1z_2),\notag\\
+[\Delta_L-\Delta_\eps,\dP{P}]=0\ \Longrightarrow\ \QBV\ee^{\hbar\dP{P}}=\ee^{\hbar\dP{P}}\big(\QBV+\hbar\Delta_L-\hbar\Delta_\eps\big),\qquad \partial_L\ee^{\hbar\dP{P(\eps,L)}}=\hbar\dP{\dot P_L}\ee^{\hbar\dP{P(\eps,L)}}.\notag
+\end{gather}
+Second line: the intertwining; with \eqref{s03:eq:Etau} on $\ee^{-S^B/\hbar}$: \eqref{s03:eq:bvrg}; flow: \eqref{s02:eq:wick}.
+Lines: $P(\eps,L)\mapsto K_\eps-K_L$ (Figure~\ref{s03:fig:cuts}); the $-K_L$ cuts: scale-$L$ bracket and Laplacian:
+\begin{equation}\label{s03:eq:cutrule}
+\QBV:\ P(\eps,L)\longmapsto K_\eps-K_L .
+\end{equation}
+\par\smallskip
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}
+\node[font=\small\bfseries] at (-0.1,1.35) {(a)};
+\node[fvtx] (a1) at (0.4,0.55) {}; \node[fvtx] (a2) at (2.4,0.55) {};
+\draw[fcut] (a1) to[bend left=50] node[above=2pt, font=\scriptsize, text=BrickRed!85!black] {$K_\eps-K_L$} (a2);
+\draw[ffer] (a1) to[bend right=50] node[below=1pt, font=\scriptsize] {$P(\eps,L)$} (a2);
+\draw[line width=0.6pt] (a1) -- ++(-0.5,0.35); \draw[line width=0.6pt] (a1) -- ++(-0.5,-0.35);
+\draw[fglu] (a2) -- ++(0.6,0);
+\end{scope}
+\begin{scope}[xshift=4.3cm]
+\node[font=\small\bfseries] at (-0.3,1.35) {(b)};
+\node[circle, draw=RoyalBlue!85!black, fill=RoyalBlue!8, inner sep=1pt, font=\scriptsize] (b1) at (0.3,0.55) {$S_{\mathrm{int}}[L]$};
+\node[circle, draw=RoyalBlue!85!black, fill=RoyalBlue!8, inner sep=1pt, font=\scriptsize] (b2) at (2.6,0.55) {$S_{\mathrm{int}}[L]$};
+\draw[fcon] (b1) -- node[above, font=\scriptsize, text=RoyalBlue!85!black] {$K_L$} (b2);
+\node[circle, draw=RoyalBlue!85!black, fill=RoyalBlue!8, inner sep=1pt, font=\scriptsize] (b3) at (4.4,0.35) {$S_{\mathrm{int}}[L]$};
+\draw[fcon] (b3.north west) .. controls (3.8,1.5) and (5.0,1.5) .. node[above, font=\scriptsize, text=RoyalBlue!85!black] {$-\hbar\Delta_L$} (b3.north east);
+\node[font=\scriptsize, text=RoyalBlue!85!black] at (2.2,-0.45) {$-K_L$ cuts: $\tfrac12\{S_{\mathrm{int},\eps}[L],S_{\mathrm{int},\eps}[L]\}_L-\hbar\Delta_LS_{\mathrm{int},\eps}[L]$};
+\end{scope}
+\begin{scope}[xshift=10.6cm]
+\node[font=\small\bfseries] at (-0.4,1.35) {(c)};
+\node[circle, draw=BrickRed!85!black, fill=BrickRed!8, inner sep=1pt, font=\scriptsize] (c1) at (0.4,0.55) {$\mathcal E_\eps(S^B)$};
+\node[fvtx] (c2) at (2.6,0.55) {};
+\draw[fglu] (c1.north east) to[bend left=40] node[above, font=\scriptsize] {$P(\eps,L)$} (c2);
+\draw[ffer] (c1.south east) to[bend right=40] (c2);
+\draw[line width=0.6pt] (c2) -- ++(0.55,0);
+\draw[line width=0.6pt] (c1.west) -- ++(-0.4,0);
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{Lemma~\ref{lem:bvrg}: $\QBV$ cuts one line (a); the $-K_L$ cuts are the scale-$L$ bracket and Laplacian (b); the $K_\eps$ cuts leave $\mathcal E_\eps(S^B)$ dressed by lines $P(\eps,L)$ (c).}\label{s03:fig:cuts}
+\end{proof}
+
+\begin{definition}[Renormalized composite operator at scale $L$]\label{def:renop}
+For local $\mathcal O$: $\mathcal O^{\mathrm{CT}}(\eps)$ local, singular part the $J$-coefficient of $-\mathcal V^{\mathrm{CT}}(\eps)$ for $\mathcal V=S_{\mathrm{int}}+J\mathcal O$, $J^2=0$; $\mathcal O^B_\eps:=\mathcal O+\mathcal O^{\mathrm{CT}}(\eps)$:
+\begin{gather}
+\ee^{-(S_{\mathrm{int},\eps}[L]+J\mathcal O_\eps[L])/\hbar}=\ee^{\hbar\dP{P(\eps,L)}}\ee^{-(S^B_{\mathrm{int},\eps}+J\mathcal O^B_\eps)/\hbar},\qquad \mathcal U_{L\to L'}(Y):=\ee^{S_{\mathrm{int}}[L']/\hbar}\ee^{\hbar\dP{P(L,L')}}\big(Y\ee^{-S_{\mathrm{int}}[L]/\hbar}\big),\notag
+\end{gather}
+\begin{equation}\label{s03:eq:renop}
+\rbox{\begin{gathered}\mathcal O_\eps[L]=\ee^{S_{\mathrm{int},\eps}[L]/\hbar}\ee^{\hbar\dP{P(\eps,L)}}\big(\mathcal O^B_\eps\,\ee^{-S^B_{\mathrm{int},\eps}/\hbar}\big),\qquad \mathcal O_R[L]:=\lim_{\eps\to0^+}\mathcal O_\eps[L],\\
+s_{\hbar,L}:=\QBV+\{S_{\mathrm{int}}[L],-\}_L-\hbar\Delta_L\end{gathered}}
+\end{equation}
+$\mathcal O_\eps[L]$: connected graphs with one vertex $\mathcal O^B_\eps$, vertices $-S^B_{\mathrm{int},\eps}/\hbar$, lines $P(\eps,L)$; $0<L<L'$ in $\mathcal U_{L\to L'}$.
+\end{definition}
+
+\begin{lemma}[The scale-$L$ differential and the flow]\label{s03:lem:sL}
+In a prescription, for functionals $Y$ and $0<L<L'$:
+\begin{gather}
+s_{\hbar,L}Y=\ee^{S_{\mathrm{int}}[L]/\hbar}\big(\QBV-\hbar\Delta_L\big)\big(\ee^{-S_{\mathrm{int}}[L]/\hbar}Y\big),\qquad s_{\hbar,L}^2=0,\notag\\
+\mathcal U_{L\to L'}\big(\mathcal O_R[L]\big)=\mathcal O_R[L'],\qquad s_{\hbar,L'}\,\mathcal U_{L\to L'}=\mathcal U_{L\to L'}\,s_{\hbar,L}.\label{s03:eq:sL}
+\end{gather}
+\end{lemma}
+\begin{proof}
+The product rule of $\Delta_L$ (Axiom~\ref{ax:heat}), \eqref{s03:eq:Etau}, \eqref{eq:qme}, Axiom~\ref{ax:heat} and $P(\eps,L')=P(\eps,L)+P(L,L')$ give, in order,
+\begin{gather}
+\big(\QBV-\hbar\Delta_L\big)\big(\ee^{-I/\hbar}Y\big)=\ee^{-I/\hbar}\Big(s_{\hbar,L}Y-\tfrac1\hbar \mathcal E_L(I)\,Y\Big)\Big|_{I=S_{\mathrm{int}}[L]},\notag\\
+\big(\QBV-\hbar\Delta_L\big)^2=\QBV^2-\hbar[\QBV,\Delta_L]+\hbar^2\Delta_L^2=0,\notag\\
+\ee^{\hbar\dP{P(\eps,L')}}=\ee^{\hbar\dP{P(L,L')}}\ee^{\hbar\dP{P(\eps,L)}}\ \Longrightarrow\ \mathcal O_\eps[L']=\ee^{S_{\mathrm{int},\eps}[L']/\hbar}\ee^{\hbar\dP{P(L,L')}}\big(\mathcal O_\eps[L]\,\ee^{-S_{\mathrm{int},\eps}[L]/\hbar}\big).\notag
+\end{gather}
+The last claim is the intertwining of Lemma~\ref{lem:bvrg} for the pair $(L,L')$.
+\end{proof}
+
+\begin{proposition}[Source-linear Ward identity at scale $L$ \cite{Costello,CG2}]\label{prop:ward}
+In a prescription there is a unique local $\shb=s_0+\sum_{n\ge1}\hbar^ns_n$ on $\Oloc(\sE)[[\hbar]]$ with
+\begin{equation}\label{s03:eq:ward}
+\rbox{s_{\hbar,L}\big(\mathcal O_R[L]\big)=\big(\shb\mathcal O\big)_R[L]\quad\text{for every}\ L>0,\qquad \shb^2=0;}
+\end{equation}
+equivalently, the source-linear defect of the QME at scale $L$ is the renormalized variation, the form \eqref{eq:shbar} takes here:
+\begin{equation}\label{s03:eq:ward-source}
+\mathcal E_L\big(S_{\mathrm{int}}[L]+J\mathcal O_R[L]\big)=(-1)^{|\mathcal O|}J\,\big(\shb\mathcal O\big)_R[L]\qquad(J^2=0,\ |J|=|\mathcal O|).
+\end{equation}
+\origin{the source-linear defect $\mathcal E_L$ of the master equation at scale $L$}
+\end{proposition}
+\begin{proof}
+Two tree facts, $\mathcal U^{(0)}$ the $\hbar^0$ part of $\mathcal U$, then the induction; Lemma~\ref{s03:lem:sL} moves each identity along $L$:
+\begin{gather}
+\text{(T1)}\ \ P(0,L)(k)=\QGF(k)\,\frac{1-\ee^{-Lk^2}}{k^2}\,\Omega_{\mathrm{BV}}\xrightarrow[L\to0^+]{}0:\ \ X_R[L]\to X\ \text{at lowest order in}\ \hbar,\notag\\
+\text{(T2)}\ \ Z[L']=\mathcal U^{(0)}_{L\to L'}Z[L]\ \ \text{and}\ \ Z[L]\xrightarrow[L\to0^+]{}0\ \Longrightarrow\ Z=0,\notag\\
+X_R[L]=0\ \forall L,\ \ X=\hbar^mX_m+\mathrm O(\hbar^{m+1})\ \overset{\text{(T1)}}{\Longrightarrow}\ X_m=0\ \ (\text{uniqueness}),\notag\\
+s_{\hbar,L}\mathcal O_R[L]\big|_{\hbar^0}\overset{\text{(T2)}}{=}(s_0\mathcal O)_R[L]\big|_{\hbar^0},\qquad D_n[L]:=\Big[s_{\hbar,L}\mathcal O_R[L]-\sum_{m<n}\hbar^m(s_m\mathcal O)_R[L]\Big]_{\hbar^n},\notag\\
+S_{\mathrm{int}}[L]+J\mathcal O_R[L]+J'\,s_{\hbar,L}\mathcal O_R[L],\qquad \dd J'=(-1)^{|\mathcal O|+1}J,\notag\\
+s_n\mathcal O:=\lim_{L\to0^+}D_n[L]\in\Oloc(\sE)\quad\text{(Input~\ref{ax:costello}(2))},\qquad (\shb^2\mathcal O)_R[L]=s_{\hbar,L}^2\,\mathcal O_R[L]=0\ \Longrightarrow\ \shb^2=0,\notag\\
+\mathcal E_L(I+J\mathcal O)=\mathcal E_L(I)+(-1)^{|J|}J\big(\QBV\mathcal O+\{I,\mathcal O\}_L-\hbar\Delta_L\mathcal O\big)+\mathrm O(J^2)\quad(I\ \text{even}).\notag
+\end{gather}
+The two-source interaction obeys the QME over $\C[J,J']/(J^2,JJ',J'^2)$ by $s_{\hbar,L}^2=0$; $D_n[L]$ is the $J$-part of its order-$\hbar^n$ obstruction.
+
+Input~\ref{ax:costello}(2) makes $s_n\mathcal O$ local; (T2) extends \eqref{s03:eq:ward} to order $\hbar^n$; the last line and \eqref{eq:qme} give \eqref{s03:eq:ward-source}; \ghkey{ch-costello}{full argument}.
+\end{proof}
+
+\begin{definition}[Quantum supercharge]\label{def:Qn}
+For $S(\xi)$ of Axiom~\ref{ax:action}: $\shb|_{\xi^k}$ is the part of order $k$ in $\xi$; $H^0(\shb|_{\xi^0})$: gauge invariants modulo field equations.
+\begin{gather}
+Q_\hbar=Q_0+\hbar Q_1+\hbar^2Q_2+\cdots:=\shb|_{\xi^1}\ \ \text{on}\ H^0\big(\shb|_{\xi^0}\big),\qquad Q_0=Q_\xi,\notag\\
+s_0=s_{\mathrm{BRST}}+Q_-,\qquad s_{\mathrm{BRST}}^2=s_{\mathrm{BRST}}Q_-+Q_-s_{\mathrm{BRST}}=Q_-^2=0\qquad(\xi=\xi_0).\label{s03:eq:Qminus}
+\end{gather}
+$S(\xi)$ is linear in $\xi$, so $s_\xi^2=0$ splits by $\xi$-degree into \eqref{s03:eq:Qminus}. Modulo $\SU(2)_+\times\C^\times_R$ a nonzero $\xi\in\mathbb S_+$ is $\xi_0$; from here on $\xi=\xi_0$.
+\end{definition}
+
+\begin{definition}[BPS letters]\label{def:letters}
+The antifield-completed letters, with $\fpp$ of \eqref{s02:eq:fpp}, $\lambda^{\ddagger a}{}_A$ the antifield of $\lambda_a{}^A$ and $\bar F^{\ddagger I}$ that of $\bar F_I$:
+\begin{equation}\label{eq:letters}
+\rbox{\psit{}^I:=\psi_+{}^I-\ii\sqrt2\,\bar F^{\ddagger I},\qquad \ft{}^A:=\fpp{}^A+2\ii\kappa^{AB}\lambda^{\ddagger-}{}_B,\qquad \ft{}_A:=\kappa_{AB}\ft{}^B.}
+\end{equation}
+BPS letters: $\ghc^A$, $\bar\phi_I$, $\psit{}^I$, $\ft{}_A$ and their holomorphic covariant derivatives, with linear part
+\begin{equation}\label{s03:eq:linear}
+(\nabla_{+\dot a}\ghc)^A\big|_{V=0}=\partial_{+\dot a}\ghc^A;
+\end{equation}
+the other fields form contractible pairs \cite[Table~1]{LLC}; $\bar\lambda_{\dot a}{}^A$ enters through \eqref{s03:eq:solder}.
+\end{definition}
+
+\begin{lemma}[Classical variations of the letters; soldering]\label{s03:lem:letters}
+\begin{gather}
+s_0\psit{}^I=-\ii g\ghc^A(t_A)^I{}_J\psit{}^J-\ii\sqrt2\,\partial^I\Wb(\bar\phi),\qquad s_0\ft{}^A=gC^A{}_{BC}\ghc^B\ft{}^C-2\sqrt2\,g\,\kappa^{AB}\bar\phi_J(t_B)^J{}_I\psit{}^I,\notag\\
+s_0\bar\phi_I=\ii g\ghc^A\bar\phi_K(t_A)^K{}_I,\qquad s_0\ghc^A=\tfrac g2C^A{}_{BC}\ghc^B\ghc^C,\label{s03:eq:letters-s0}\\
+s_0V_{+\dot a}{}^A=-(\nabla_{+\dot a}\ghc)^A-2\bar\lambda_{\dot a}{}^A,\qquad Q_-V_{-\dot a}{}^A=0,\qquad \bar\lambda_{\dot a}{}^A+\tfrac12(\nabla_{+\dot a}\ghc)^A=s_0\big(-\tfrac12V_{+\dot a}{}^A\big).\label{s03:eq:solder}
+\end{gather}
+\end{lemma}
+\begin{proof}
+With $s_0\Phi^\Lambda=\delta_rS/\delta\Phi^\ddagger_\Lambda$, $s_0\Phi^\ddagger_\Lambda=-\delta_rS/\delta\Phi^\Lambda$, $\xi_0{}^-=1$, $\xi_{0+}=-1$, read off \eqref{s02:eq:L} and use \eqref{s02:eq:fierz}:
+\begin{gather}
+s_0\psi_+{}^I=\ii\sqrt2F^I-\ii g\ghc^A(t_A)^I{}_J\psi_+{}^J,\qquad s_0\bar F^{\ddagger I}=F^I+\partial^I\Wb-\ii g\ghc^A(t_A)^I{}_J\bar F^{\ddagger J},\qquad (\sigma^\mu)_{+\dot a}(\sigma_\mu)_{-\dot c}=2\varepsilon_{\dot a\dot c},\notag\\
+\frac{\delta_rS}{\delta\lambda_-{}^B}=\ii\kappa_{BC}(\nabla_{+\dot c}\bar\lambda^{\dot c})^C-\ii\sqrt2\,g\,\bar\phi_J(t_B)^J{}_I\psi_+{}^I+gC^D{}_{EB}\ghc^E\lambda^{\ddagger-}{}_D-2g\,\bar\phi_J(t_B)^J{}_I\bar F^{\ddagger I},\notag\\
+s_0V_{+\dot a}{}^A=-(\nabla_{+\dot a}\ghc)^A-(\sigma^\mu)_{+\dot a}(\sigma_\mu)_{-\dot c}\bar\lambda^{\dot cA},\qquad s_0\fpp{}^A=gC^A{}_{BC}\ghc^B\fpp{}^C+\big(\nabla_{+\dot a}(s_0V_+{}^{\dot a}+\nabla_+{}^{\dot a}\ghc)\big)^A,\notag\\
+-\kappa^{AB}C^D{}_{EB}=C^A{}_{EC}\kappa^{CD},\qquad (\sigma^\mu)_{-\dot a}(\sigma_\mu)_{-\dot c}=0.\notag
+\end{gather}
+Inserted in \eqref{eq:letters}, the $\nabla\bar\lambda$ terms cancel and $\psi_+-\ii\sqrt2\bar F^\ddagger$ recombines into $\psit$; $\bar\lambda_{\dot a}=s_0(-\tfrac12V_{+\dot a})-\tfrac12\nabla_{+\dot a}\ghc$.
+\end{proof}
+
+\begin{definition}[Freedoms: redefinitions and coupling shifts]\label{def:freedoms}
+Finite local shifts, loop orders $n\ge1$; $\delta_n$ (finite operator counterterm): linear, local, keeps quantum numbers:
+\begin{gather}
+S\longmapsto S+\sum_{n\ge1}\hbar^n\delta S_n,\quad s_0\,\delta S_n=0,\qquad\qquad [\mathcal O]\longmapsto\Big[\mathcal O+\sum_{n\ge1}\hbar^n\delta_n\mathcal O\Big],\label{s03:eq:freedom}\\
+\text{field redefinition:}\ \ \delta S_n=\{S,F_n\}=s_0F_n,\ \ \mathrm{gh}\,F_n=-1;\notag\\
+\text{coupling shift:}\ \ [\delta S_n]\neq0\in H^0\big(\Oloc(\sE),s_0\big).\notag
+\end{gather}
+A coupling shift changes $g$, $W$, $\Wb$; primes denote the shifted prescription and what it determines.
+\end{definition}
+
+\begin{definition}[BPS pages \cite{Weibel}]\label{def:pages}
+$\mathcal F$: local operators at a point. $\mathcal O\in\mathcal F$ is an $r$-cycle if \eqref{s03:eq:cycle} holds for some $\mathcal O_k\in\mathcal F$; $\mathcal B$ is an $r$-boundary if $\shb\mathcal P\in\hbar^k\mathcal B+\hbar^{k+1}\mathcal F[[\hbar]]$, $\mathcal P\in\mathcal F[[\hbar]]$, $0\le k<r$:
+\begin{gather}
+\shb\big(\mathcal O+\hbar\mathcal O_1+\cdots+\hbar^{r-1}\mathcal O_{r-1}\big)\in\hbar^r\mathcal F[[\hbar]],\label{s03:eq:cycle}\\
+\BPS_r:=\frac{\{r\text{-cycles}\}}{\{r\text{-boundaries}\}},\qquad d_r[\mathcal O]:=\big[s_r\mathcal O+s_{r-1}\mathcal O_1+\cdots+s_1\mathcal O_{r-1}\big]\in\BPS_r,\notag\\
+\BPS_1=H^\bullet(\mathcal F,s_0),\qquad d_1=[s_1],\qquad d_r^2=0,\qquad \BPS_{r+1}=H(\BPS_r,d_r)\quad\text{\cite[\S5.4]{Weibel}}.\label{s03:eq:pages}
+\end{gather}
+At ghost number zero $\BPS_1$ is the semi-chiral ring \cite{CDSW,BGKWWY}; classes on every page are the quantum BPS operators.
+\end{definition}
+
+\begin{proposition}[Freedoms conjugate $\shb$; pages are invariant]\label{s03:prop:freedoms}
+Shifts \eqref{s03:eq:freedom} starting at order $\hbar^n$: $\delta S_k=0$, $\delta_k=0$ for $k<n$; \eqref{s03:eq:intertwine} for $\delta S=0$:
+\begin{gather}
+\shb'\mathcal O+\sum_{k\ge1}\hbar^k\delta_k(\shb'\mathcal O)=\shb\Big(\mathcal O+\sum_{k\ge1}\hbar^k\delta_k\mathcal O\Big)\quad(\delta S=0),\label{s03:eq:intertwine}\\
+s_1'\mathcal O=s_1\mathcal O+s_0\delta_1\mathcal O-\delta_1(s_0\mathcal O),\qquad s_2'\mathcal O=s_2\mathcal O+s_0\delta_2\mathcal O-\delta_2(s_0\mathcal O)+s_1\delta_1\mathcal O-\delta_1(s_1'\mathcal O),\notag
+\end{gather}
+\begin{equation}\label{s03:eq:conj}
+\rbox{\begin{gathered}(\shb'-\shb)\mathcal O=\hbar^n\Big(\{\delta S_n,\mathcal O\}+s_0\delta_n\mathcal O-\delta_n(s_0\mathcal O)\Big)+\mathrm O(\hbar^{n+1}),\\
+d_1'[\mathcal O]=d_1[\mathcal O]\ \ \text{on}\ \BPS_1\ \ \text{for operator and field redefinitions}\end{gathered}}
+\end{equation}
+\begin{equation}\label{s03:eq:pages-iso}
+\rbox{\delta S=0:\qquad T:=\mathrm{id}+\sum_{k\ge1}\hbar^k\delta_k,\qquad T\,\shb'=\shb\,T,\qquad T:\BPS_r'\xrightarrow{\ \cong\ }\BPS_r,\quad T\,d_r'=d_r\,T\quad(r\ge1).}
+\end{equation}
+\origin{scheme change: finite operator counterterm $\delta_n\mathcal O$ and finite action counterterm $\delta S_n$}
+\end{proposition}
+\begin{proof}
+\eqref{eq:shbar} is linear in $[\mathcal O]$; the shifted insertion is $[\mathcal O]'=[\mathcal O+\sum_k\hbar^k\delta_k\mathcal O]$, and $[X]=0$ forces $X=0$:
+\begin{gather}
+[\shb'\mathcal O]'=\Big[\shb'\mathcal O+\sum_k\hbar^k\delta_k(\shb'\mathcal O)\Big]=\Big[\shb\Big(\mathcal O+\sum_k\hbar^k\delta_k\mathcal O\Big)\Big]\ \Longrightarrow\ \eqref{s03:eq:intertwine};\qquad \hbar^1,\ \hbar^2\ \text{of \eqref{s03:eq:intertwine}},\ s_0'=s_0,\notag\\
+\tfrac12\{S_J+\hbar^n\delta S_n,S_J+\hbar^n\delta S_n\}_\eps\big|_{J^1,\,\hbar^n,\,\text{tree}}=\hbar^n\{\delta S_n,[\mathcal O]J\},\qquad \{\{S,F_n\},\mathcal O\}=s_0\{F_n,\mathcal O\}-\{F_n,s_0\mathcal O\},\notag\\
+s_0\mathcal O=0\ \Longrightarrow\ \delta_1(s_0\mathcal O)=0,\quad \{\delta S_1,\mathcal O\}=s_0\{F_1,\mathcal O\}\ \Longrightarrow\ s_1'\mathcal O-s_1\mathcal O=s_0\big(\delta_1\mathcal O+\{F_1,\mathcal O\}\big).\notag
+\end{gather}
+The middle line uses $s_0\delta S_n=0$ for the $J^0$ part and the graded Jacobi identity with $|F_n|=1$.
+\eqref{s03:eq:pages-iso}, with the mapping lemma~\cite[Lemma~5.2.4]{Weibel} for the filtered chain map $T$:
+\[
+\eqref{s03:eq:intertwine}\ \Longleftrightarrow\ T\shb'=\shb T,\qquad T|_{\hbar^0}=\mathrm{id}\ \Longrightarrow\ T|_{\BPS_1}=\mathrm{id}\ \Longrightarrow\ T:\BPS_r'\xrightarrow{\ \cong\ }\BPS_r\ \ (r\ge1).
+\]
+\end{proof}

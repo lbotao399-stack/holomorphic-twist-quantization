@@ -1,0 +1,372 @@
+% =====================================================================================================
+% s06_konishi: core example 1, the colour-open Konishi operator (reader ch. 5; II_costello/sec5_konishi.tex)
+% Writer C. Local macros carry the prefix sOsix.
+% =====================================================================================================
+\providecommand{\sOsixL}{\log\tfrac32}
+\providecommand{\sOsixO}{\mathcal O_{{\rm Kon},I}{}^J}
+\providecommand{\sOsixC}{\mathcal C_{I,CE}{}^J}
+\tikzset{sOsixlab/.style={font=\fontsize{6.4}{7.2}\selectfont, inner sep=0.8pt},
+         sOsixttl/.style={font=\fontsize{6.8}{7.6}\selectfont, inner sep=0pt},
+         sOsixrow/.style={font=\fontsize{7.2}{8}\selectfont\bfseries, anchor=west, inner sep=0pt}}
+
+\section{Core example 1: the colour-open Konishi operator}\label{sec:konishi}
+
+\storyline{What is $s_1$ on $\bar\phi_I\psit{}^J$ at open $(I,J)$ and general $(\fg,\cR,W,\Wb)$, graph by graph and origin by origin?}{\eqref{eq:konishi}}
+
+\begin{definition}[Konishi bilinear, odd source, amplitudes]\label{s06:def:konishi}
+Theory $(\fg,\cR,W,\Wb)$ of Axiom~\ref{ax:action}, letters of Definition~\ref{def:letters}, indices $I,J,K,M,N$ of $\cR$:
+\begin{equation}\label{s06:eq:def}
+\begin{gathered}
+\sOsixO:=\bar\phi_I\,\psit{}^J=\bar\phi_I\big(\psi_+{}^J-\ii\sqrt2\,\bar F^{\ddagger J}\big),\qquad
+\mathcal O_{\rm Kon}:=\mathcal O_{{\rm Kon},I}{}^I,\qquad \mathcal O_{(I)}:=\bar\phi_I\,\psit{}^I\ \ (\text{no sum}),\\
+W_{IKM}:=\partial_I\partial_K\partial_MW,\qquad \Wb^{JMN}:=\partial^J\partial^M\partial^N\Wb,\qquad (\Wb W)^I{}_J:=\Wb^{IKM}W_{JKM},\\
+\tr_\cR(XY):=\tr_\cR(t_Ct_E)\,X^CY^E,\quad \mathcal A(\Gamma):=\lim_{\eps\to0^+}\mathcal I_\eps(\Gamma;L),\quad \Theta_{\diamond,I}{}^J:=\sum_{\Gamma\in\mathcal G_\diamond}\mathcal A(\Gamma),\quad \diamond\in\{{\rm std},{\rm split},t\}.
+\end{gathered}
+\end{equation}
+$\vartheta$: odd constant, $|\vartheta|=1$; $\mathcal I_\eps(\Gamma;L)$: graph $\Gamma$ on $\vartheta\,\sOsixO$, one line $\check K_\eps$, the others $P(\eps,L)$ (Axiom~\ref{ax:heat});
+$\mathcal G_\diamond$, $s_n^\diamond$: these graphs with two output letters and $s_n$, in $\Qstd$, $\Qsplit$, $\QGF_{t,0}$ for $\diamond={\rm std},{\rm split},t$:
+\begin{equation}\label{s06:eq:names}
+\begin{gathered}
+\Gamma^\diamond_{{\rm op},X}:\ \text{cut on the line }X\text{ at the insertion, a term of the operator cut }\Cop\ \text{(Theorem~\ref{thm:origin})},\\
+\Gamma^\diamond_{{\rm bulk},X}:\ \text{cut on the line }X\text{ between two vertices, a term of the bulk cut }\Cbulk .
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\noindent By Definition~\ref{def:letters}, with $s_0$ and $\vartheta$ odd,
+\begin{equation}\label{s06:eq:s0}
+s_0\sOsixO=\ii g\,\ghc^A\big(\bar\phi_K(t_A)^K{}_I\psit{}^J-\bar\phi_I(t_A)^J{}_K\psit{}^K\big)-\ii\sqrt2\,\bar\phi_I\,\partial^J\Wb(\bar\phi),\qquad
+s_1^\diamond\big(\vartheta\,\sOsixO\big)=-\vartheta\,s_1^\diamond\sOsixO .
+\end{equation}
+
+\subsection{Counterterms: the uncut exchanges}
+
+Figure~\ref{s06:fig:konishi}(u) draws the three uncut graphs; their logarithms are the singular counterterms of \eqref{eq:origin}.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=0.98cm,y=1cm]
+% ================= row (u): uncut exchanges
+\node[sOsixrow] at (-0.75,1.32) {(u)};
+\foreach \sh/\nm in {0/{gluon $\langle V_\mu V_\nu\rangle_\sigma$},3.45/{mixed $\langle V_\mu D\rangle_\sigma$},6.9/{Yukawa $W$, $\Wb$}}{
+\begin{scope}[shift={(\sh,0)}]
+  \node[sOsixttl] at (0.8,1.12) {\nm};
+\end{scope}}
+\begin{scope}[shift={(0,0)}]
+  \draw[fbos] (0,0) -- node[sOsixlab,above left]{$I$} (1.3,0.65); \draw[fglu] (1.3,0.65) -- (1.3,-0.65); \draw[ffer] (1.3,-0.65) -- node[sOsixlab,below left]{$J$} (0,0);
+  \draw[fbos] (1.3,0.65) -- (2.0,0.88) node[sOsixlab,right]{$\bar\phi_N$}; \draw[ffer] (1.3,-0.65) -- (2.0,-0.88) node[sOsixlab,right]{$\psit{}^K$};
+\end{scope}
+\begin{scope}[shift={(3.45,0)}]
+  \draw[fbos] (0,0) -- node[sOsixlab,above left]{$I$} (1.3,0.65); \draw[fglu] (1.3,0.65) -- (1.3,0); \draw[faux] (1.3,0) -- (1.3,-0.65); \draw[ffer] (1.3,-0.65) -- node[sOsixlab,below left]{$J$} (0,0);
+  \draw[fbos] (1.3,0.65) -- (2.0,0.88) node[sOsixlab,right]{$\bar\phi_N$}; \draw[ffer] (1.3,-0.65) -- (2.0,-0.88) node[sOsixlab,right]{$\psit{}^K$};
+\end{scope}
+\begin{scope}[shift={(6.9,0)}]
+  \draw[fbos] (0,0) -- node[sOsixlab,above left]{$I$} (1.3,0.65); \draw[ffer] (1.3,0.65) -- node[sOsixlab,right]{$M$} (1.3,-0.65); \draw[ffer] (1.3,-0.65) -- node[sOsixlab,below left]{$J$} (0,0);
+  \draw[ffer] (1.3,0.65) -- (2.0,0.88) node[sOsixlab,right]{$\psi_+{}^K$}; \draw[fbos] (1.3,-0.65) -- (2.0,-0.88) node[sOsixlab,right]{$\bar\phi_N$};
+\end{scope}
+\foreach \sh in {0,3.45,6.9}{\begin{scope}[shift={(\sh,0)}]
+  \node[fins] at (0,0) {}; \node[sOsixlab,left] at (-0.17,0) {$\mathcal O_I{}^J$}; \node[fvtx] at (1.3,0.65) {}; \node[fvtx] at (1.3,-0.65) {};
+\end{scope}}
+% ================= row (a): standard gauge
+\begin{scope}[shift={(0,-2.55)}]
+\node[sOsixrow] at (-0.75,1.32) {(a)};
+\foreach \sh/\nm in {0/{$\Gamma^{\rm std}_{{\rm op},\bar\phi}$},3.45/{$\Gamma^{\rm std}_{{\rm bulk},\phi}$},6.9/{$\Gamma^{\rm std}_{{\rm bulk},\bar\psi}$},10.35/{$\Gamma^{\rm std}_{{\rm op},\psi_+}$},13.8/{$\Gamma^{\rm std}_{{\rm op},W\Wb}$}}{
+\begin{scope}[shift={(\sh,0)}]
+  \node[sOsixttl] at (0.8,1.12) {\nm};
+\end{scope}}
+\begin{scope}[shift={(0,0)}]
+  \draw[fcut] (0,0) -- node[sOsixlab,above left]{$I$} (1.3,0.65); \draw[fbos] (1.3,0.65) -- node[sOsixlab,right]{$K$} (1.3,-0.65); \draw[ffer] (1.3,-0.65) -- node[sOsixlab,below left]{$J$} (0,0);
+  \draw[fgho] (1.3,0.65) -- (2.0,0.88) node[sOsixlab,right]{$\ghc^C$}; \draw[ffer] (1.3,-0.65) -- (2.0,-0.88) node[sOsixlab,right]{$\bar\lambda^{\dot aE}$};
+\end{scope}
+\begin{scope}[shift={(3.45,0)}]
+  \draw[fbos] (0,0) -- node[sOsixlab,above left]{$I$} (1.3,0.65); \draw[fcut] (1.3,0.65) -- node[sOsixlab,right]{$K$} (1.3,-0.65); \draw[ffer] (1.3,-0.65) -- node[sOsixlab,below left]{$J$} (0,0);
+  \draw[fgho] (1.3,0.65) -- (2.0,0.88) node[sOsixlab,right]{$\ghc^C$}; \draw[ffer] (1.3,-0.65) -- (2.0,-0.88) node[sOsixlab,right]{$\bar\lambda^{\dot aE}$};
+\end{scope}
+\begin{scope}[shift={(6.9,0)}]
+  \draw[fbos] (0,0) -- node[sOsixlab,above left]{$I$} (1.3,0.65); \draw[fcut] (1.3,0.65) -- node[sOsixlab,right]{$K$} (1.3,-0.65); \draw[ffer] (1.3,-0.65) -- node[sOsixlab,below left]{$J$} (0,0);
+  \draw[ffer] (1.3,0.65) -- (2.0,0.88) node[sOsixlab,right]{$\bar\lambda^{\dot aC}$}; \draw[fgho] (1.3,-0.65) -- (2.0,-0.88) node[sOsixlab,right]{$\ghc^E$};
+\end{scope}
+\begin{scope}[shift={(10.35,0)}]
+  \draw[fbos] (0,0) -- node[sOsixlab,above left]{$I$} (1.3,0.65); \draw[ffer] (1.3,0.65) -- node[sOsixlab,right]{$K$} (1.3,-0.65); \draw[fcut] (1.3,-0.65) -- node[sOsixlab,below left]{$J$} (0,0);
+  \draw[ffer] (1.3,0.65) -- (2.0,0.88) node[sOsixlab,right]{$\bar\lambda^{\dot aC}$}; \draw[fgho] (1.3,-0.65) -- (2.0,-0.88) node[sOsixlab,right]{$\ghc^E$};
+\end{scope}
+\begin{scope}[shift={(13.8,0)}]
+  \fxi{0,0}{235}{0.34cm}
+  \draw[fbos] (0,0) -- node[sOsixlab,above left]{$I$} (1.3,0.65); \draw[fbos] (1.3,0.65) -- node[sOsixlab,right]{$M$} (1.3,-0.65); \draw[fcut] (1.3,-0.65) -- node[sOsixlab,below left]{$J$} (0,0);
+  \draw[faux] (1.3,0.65) -- (2.0,0.88) node[sOsixlab,right]{$F^K$}; \draw[fbos] (1.3,-0.65) -- (2.0,-0.88) node[sOsixlab,right]{$\bar\phi_N$};
+\end{scope}
+\foreach \sh in {0,3.45,6.9,10.35,13.8}{\begin{scope}[shift={(\sh,0)}]
+  \node[fins] at (0,0) {}; \node[sOsixlab,left] at (-0.17,0) {$\mathcal O_I{}^J$}; \node[fvtx] at (1.3,0.65) {}; \node[fvtx] at (1.3,-0.65) {};
+\end{scope}}
+\end{scope}
+% ================= row (b): split gauge
+\begin{scope}[shift={(0,-5.1)}]
+\node[sOsixrow] at (-0.75,1.32) {(b)};
+\foreach \sh/\nm in {0/{$\Gamma^{\rm split}_{{\rm op},\psi_+}$},3.45/{$\Gamma^{\rm split}_{{\rm op},\bar F^\ddagger}$},6.9/{$\Gamma^{\rm split}_{{\rm bulk},\bar\psi}$},10.35/{$\Gamma^{\rm split}_{{\rm op},\bar\phi}$}}{
+\begin{scope}[shift={(\sh,0)}]
+  \node[sOsixttl] at (0.8,1.12) {\nm};
+  \fxi{0,0}{235}{0.34cm}
+  \draw[fgho] (1.3,0.65) -- (2.0,0.88) node[sOsixlab,right]{$\ghc^C$}; \draw[fgho] (1.3,-0.65) -- (2.0,-0.88) node[sOsixlab,right]{$\ghc^E$};
+\end{scope}}
+\begin{scope}[shift={(0,0)}]
+  \draw[fhol] (0,0) -- node[sOsixlab,above left]{$I$} (1.3,0.65); \draw[ffer] (1.3,0.65) -- node[sOsixlab,right]{$K$} (1.3,-0.65); \draw[fcut] (1.3,-0.65) -- node[sOsixlab,below left]{$J$} (0,0);
+\end{scope}
+\begin{scope}[shift={(3.45,0)}]
+  \draw[fhol] (0,0) -- node[sOsixlab,above left]{$I$} (1.3,0.65); \draw[fhol] (1.3,0.65) -- node[sOsixlab,right]{$K$} (1.3,-0.65); \draw[fcut] (1.3,-0.65) -- node[sOsixlab,below left]{$J$} (0,0);
+\end{scope}
+\begin{scope}[shift={(6.9,0)}]
+  \draw[fhol] (0,0) -- node[sOsixlab,above left]{$I$} (1.3,0.65); \draw[fcut] (1.3,0.65) -- node[sOsixlab,right]{$K$} (1.3,-0.65); \draw[fhol] (1.3,-0.65) -- node[sOsixlab,below left]{$J$} (0,0);
+\end{scope}
+\begin{scope}[shift={(10.35,0)}]
+  \draw[fcut] (0,0) -- node[sOsixlab,above left]{$I$} (1.3,0.65); \draw[fhol] (1.3,0.65) -- node[sOsixlab,right]{$K$} (1.3,-0.65); \draw[fhol] (1.3,-0.65) -- node[sOsixlab,below left]{$J$} (0,0);
+\end{scope}
+\foreach \sh in {0,3.45,6.9,10.35}{\begin{scope}[shift={(\sh,0)}]
+  \node[fins] at (0,0) {}; \node[sOsixlab,left] at (-0.17,0) {$\mathcal O_I{}^J$}; \node[fvtx] at (1.3,0.65) {}; \node[fvtx] at (1.3,-0.65) {};
+\end{scope}}
+\node[sOsixlab,anchor=west,align=left] at (13.75,0.1) {$k_1:\ \mathcal O\to I_1$ (top)\\ $k_2:\ I_1\to I_2$\\ $k_3:\ I_2\to\mathcal O$ (bottom)};
+\end{scope}
+\end{tikzpicture}
+\caption{Graphs on $\bar\phi_I\psit{}^J$, colour path $(t_C)^K{}_I(t_E)^J{}_K$: (u) uncut; (a) cut, $\Qstd$; (b) cut, $\Qsplit$. Solid: fermion; dashed: scalar;
+dotted: ghost; double rail: cut $\check K_\eps$; green: Dolbeault line; violet: $\xi$; $p_1$ enters at $I_1$ (top), $p_2$ at $I_2$.}
+\label{s06:fig:konishi}
+\end{figure}
+
+\begin{calculation}[Uncut exchanges on $\vartheta\,\sOsixO$]\label{s06:calc:uncut}
+Input: zero external momentum, gauges $\QGF_{\rm cov}(\sigma)$ (Proposition~\ref{prop:std-gauge}) and $\QGF_{t,0}$ (Lemma~\ref{lem:homotopy}). Output: \eqref{s06:eq:uncut}.
+\step{1}{Graph}
+Figure~\ref{s06:fig:konishi}(u); every line carries the loop momentum $q$; outputs $\bar\phi_N\psit{}^K$ (gauge) and $\psi_+{}^K\bar\phi_N$ (Yukawa).
+\step{2}{Rules}
+Vertices of \eqref{eq:S0}:
+\begin{equation}\label{s06:eq:uncut-rules}
+\begin{gathered}
+\bar\phi V\phi:\ \ii g\cdot\ii q_\mu(t_A)^N{}_I,\qquad \bar\psi V\psi:\ -g\,\bar\sigma^\nu(t_B)^J{}_K,\qquad gD^B\bar\phi_J(t_B)^J{}_K\phi^K,\\
+W_{IKM}\phi^I\psi_-{}^M\psi_+{}^K,\qquad \tfrac12\Wb^{JMN}\bar\phi_N\bar\psi_{\dot aM}\bar\psi^{\dot a}{}_J;
+\end{gathered}
+\end{equation}
+lines of Table~\ref{tab:rules}:
+\[
+\begin{gathered}
+\langle\phi\bar\phi\rangle_t=\hchg{(1-t)}\mathcal D_{\eps,L},\qquad \langle V_\mu V_\nu\rangle_\sigma=\kappa^{AB}\delta_{\mu\nu}\mathcal D_{\eps,L},\qquad \langle V_\mu D\rangle_\sigma=-\hchg\sigma\kappa^{AB}q_\mu\mathcal D_{\eps,L},\\
+\langle\psi_-(-q)\bar\psi_{\dot a}(q)\rangle_t=-\ii\hchg{(1-t)}q_{-\dot a}\mathcal D_{\eps,L},\qquad
+\langle\bar\psi^{\dot a}(-q)\psit(q)\rangle_t=-\ii q_+{}^{\dot a}\mathcal D_{\eps,L}\quad(t\in[0,1]).
+\end{gathered}
+\]
+\step{3}{Integral}
+Plane waves $\partial_{a\dot a}\mapsto q_{a\dot a}=\ii(\sigma^\mu)_{a\dot a}q_\mu$ (Axiom~\ref{ax:spinors}); angular average; radial variable $q^2$:
+\begin{equation}\label{s06:eq:uncut-int}
+\begin{gathered}
+q_{+\dot a}q_-{}^{\dot a}=q^2=-q_{-\dot a}q_+{}^{\dot a},\qquad q_\mu q_\rho\,\sigma^\rho\bar\sigma^\mu\mapsto-q^2,\\
+\int\!\frac{\dd^4q}{(2\pi)^4}\,q^2\mathcal D_{\eps,L}(q)^3=\frac1{16\pi^2}\int_0^\infty\!\frac{\dd(q^2)}{q^2}\big(\ee^{-\eps q^2}-\ee^{-Lq^2}\big)^3=\frac1{16\pi^2}\log\frac{L(2\eps+L)^3}{\eps(\eps+2L)^3}=-\frac{\log(\eps\mu_0^2)}{16\pi^2}+\mathrm O(1).
+\end{gathered}
+\end{equation}
+\step{4}{Value}
+The three graphs in one sum; a graph $A\log\frac L\eps$ has counterterm $+A\log(\eps\mu_0^2)$, $\mu_0>0$ a scale (Theorem~\ref{thm:origin}):
+\begin{equation}\label{s06:eq:uncut}
+\begin{aligned}
+&\Big[\underbrace{g^2\kappa^{AB}(t_A)^N{}_I(t_B)^J{}_K\,\bar\phi_N\psit{}^K}_{\rm gluon}\ \underbrace{-\,\hchg\sigma g^2\kappa^{AB}(t_A)^N{}_I(t_B)^J{}_K\,\bar\phi_N\psit{}^K}_{\rm mixed}\\
+&\quad\underbrace{-\,\hchg{(1-t)^2}W_{IKM}\Wb^{JMN}\bar\phi_N\psi_+{}^K}_{\rm Yukawa}\Big]\int\!\frac{\dd^4q}{(2\pi)^4}\,q^2\mathcal D_{\eps,L}(q)^3 .
+\end{aligned}
+\end{equation}
+\end{calculation}
+\origin{operator counterterm $\FO$: the logarithms define $\mathcal O^{\rm CT}_{1,\rm div}$, first term of $\FO=s_0\mathcal O^{\rm CT}_1-(s_0\mathcal O)^{\rm CT}_1$.}
+
+\begin{lemma}[Counterterms of the Konishi operator]\label{lem:konishi-ct}
+In $\QGF_{\rm cov}(\sigma)$, $\sigma\in[0,1]$, along $\QGF_{t,0}$, $t\in[0,1]$, and in $\Qsplit$:
+\begin{resultbox}
+\begin{equation}\label{s06:eq:ct}
+\begin{aligned}
+\mathcal O^{\rm CT}_{{\rm Kon},I,1,\rm div}{}^J&=\hchg{(1-\sigma)}\,\tfrac12\alphag\,\kappa^{AB}(t_A)^N{}_I(t_B)^J{}_K\log(\eps\mu_0^2)\,\bar\phi_N\psit{}^K\\
+&\quad-\frac{\hchg{(1-t)^2}}{16\pi^2}\log(\eps\mu_0^2)\,W_{IKM}\Wb^{JMN}\bar\phi_N\psi_+{}^K,\\
+S^{\rm CT}_{{\rm int},1,\rm div}\big|_{F\bar F}&=-\frac{\hchg{(1-t)^2}}{32\pi^2}\log(\eps\mu_0^2)\,(\Wb W)^K{}_M\!\int\!\dd^4x\,F^M\bar F_K,\\
+\big(s_0\sOsixO\big)^{\rm CT}_{1,\rm div}\big|_{W\Wb}&=-\frac{\ii\sqrt2\,\hchg{(1-t)^2}}{16\pi^2}\log(\eps\mu_0^2)\Big(W_{IKM}\Wb^{JMN}\bar\phi_NF^K+\tfrac12(\Wb W)^J{}_K\bar\phi_IF^K\Big),\\
+\mathcal O^{\rm CT}_{{\rm Kon},1,\rm div}\big|_{W=\Wb=0}&=\hchg{(1-\sigma)}\,\tfrac12\alphag\,C_2(\cR)\log(\eps\mu_0^2)\,\mathcal O_{\rm Kon},\\
+\mathcal O^{\rm CT,std}_{{\rm Kon},1,\rm div}\big|_{W=\Wb=0}&=\mathcal O^{\rm CT,split}_{{\rm Kon},1,\rm div}\big|_{W=\Wb=0}=0,
+\end{aligned}
+\end{equation}
+\end{resultbox}
+and the three singular counterterms of Lemma~\ref{lem:ct-trio} lock on the $W\Wb$ part:
+\begin{equation}\label{s06:eq:lock}
+s_0\big(\mathcal O^{\rm CT}_{{\rm Kon},I,1,\rm div}{}^J\big)\big|_{W\Wb}+\Big\{S^{\rm CT}_{{\rm int},1,\rm div}\big|_{F\bar F},\,-\ii\sqrt2\,\bar\phi_I\bar F^{\ddagger J}\Big\}_0-\big(s_0\sOsixO\big)^{\rm CT}_{1,\rm div}\big|_{W\Wb}=0 .
+\end{equation}
+For $\Wb^{IMN}W_{IKM}$ diagonal in $(N,K)$ at every $I$, the logarithms mix the $\mathcal O_{(I)}$; in units of $\frac1{16\pi^2}$, $\sigma$-independently,
+\begin{equation}\label{s06:eq:gamma}
+\gamma(\mathcal O_{(I)})=(\Wb W)^I{}_I\,\mathcal O_{(I)}+2\sum_{K,M}\Wb^{IKM}W_{IKM}\,\mathcal O_{(K)},\qquad \gamma_I:=\tfrac12(\Wb W)^I{}_I,\qquad
+\gamma(\mathcal O_{\rm Kon})=6\sum_I\gamma_I\,\mathcal O_{(I)},
+\end{equation}
+$\gamma_I$ the Yukawa part of the anomalous dimension of $\phi^I$; at $\gamma_I=\gamma_1$ for all $I$, $\gamma(\mathcal O_{\rm Kon})=6\gamma_1\mathcal O_{\rm Kon}$ (Theorem~\ref{thm:n4}).
+\end{lemma}
+\origin{action counterterm $\FS$ ($S^{\rm CT}_{{\rm int},1}|_{F\bar F}$) and operator counterterm $\FO$ ($s_0\mathcal O^{\rm CT}_1-(s_0\mathcal O)^{\rm CT}_1$): singular parts locked by \eqref{s06:eq:lock}.}
+
+\begin{proof}
+\eqref{s06:eq:ct}: Calculation~\ref{s06:calc:uncut}, $\frac{g^2}{16\pi^2}=\frac12\alphag$, $\kappa^{AB}(t_A)^N{}_I(t_B)^I{}_K=C_2(\cR)\delta^N{}_K$ (Axiom~\ref{ax:gauge}); $P^{\rm split}_{VV}=P^{\rm split}_{\phi\bar\phi}=0$ (Table~\ref{tab:rules}).
+\eqref{s06:eq:lock}: with $(\QBV+\dsusy)\psi_+{}^K=\ii\sqrt2F^K$, $(\QBV+\dsusy)\bar\phi_N=0$ and $\{\bar F_K,\bar F^{\ddagger J}\}_0=-\delta_K{}^J$,
+\begin{equation*}
+s_0\big(\bar\phi_N\psi_+{}^K\big)\big|_{\rm lin}=\ii\sqrt2\,\bar\phi_NF^K,\qquad
+\Big\{\!\int\!F^M\bar F_K,\,-\ii\sqrt2\,\bar\phi_I\bar F^{\ddagger J}\Big\}_0=\ii\sqrt2\,\delta_K{}^J\,\bar\phi_IF^M,
+\end{equation*}
+and the coefficients of \eqref{s06:eq:ct} sum to its third line. \eqref{s06:eq:gamma}: each chiral field carries $\gamma_I$ from the $\bar FF$, $\bar\psi\psi$ logarithms of $S^{\rm CT}$; $\mu_0\partial_{\mu_0}\log(\eps\mu_0^2)=2$.
+\end{proof}
+
+\subsection{The cut triangles in the standard and split gauges}
+
+Couple $\vartheta\,\sOsixO$ to $S$; route the loop momentum along the matter path; $p_1$ enters at $I_1$, $p_2$ at $I_2$; $\partial_{+\dot a}\mapsto k_{+\dot a}$:
+\begin{equation}\label{s06:eq:route}
+\bar\phi_I\xrightarrow{\ k_1=q\ }I_1(p_1)\xrightarrow{\ k_2=q-p_1\ }I_2(p_2)\xrightarrow{\ k_3=q-p_1-p_2\ }\psit{}^J,\qquad \mathcal D(k):=\mathcal D_{\eps,L}(k).
+\end{equation}
+
+\begin{calculation}[The cut Konishi triangles]\label{calc:konishi}
+Input: \eqref{s06:eq:route}, $\eps\to0^+$ at fixed $L$. Output: $\Theta_{{\rm std},I}{}^J$, $\Theta_{{\rm split},I}{}^J$ of \eqref{s06:eq:value}.
+\step{1}{Graph}
+Figure~\ref{s06:fig:konishi}(a), (b). Selection, with ${\rm tdeg}={\rm gh}-R$ of Axiom~\ref{ax:fields} and $S^{(4)}$ the quartic part of $S_{\rm int}$:
+\begin{equation}\label{s06:eq:select}
+\begin{gathered}
+{\rm tdeg}\big(s_1\sOsixO\big)={\rm tdeg}(\bar\phi_I)+{\rm tdeg}(\psit{}^J)+1=2>1\ge{\rm tdeg}(\text{adjoint field or antifield}),\\
+S^{(4)}\not\ni\Phi^\ddagger_\Lambda,\bar F_I .
+\end{gathered}
+\end{equation}
+Bubbles have zero cut placements; every graph is a triangle; $\Qmid=\Qsplit$ on matter (Lemma~\ref{lem:homotopy}) makes every amplitude constant in $t'$.
+\step{2}{Rules}
+Vertices: terms of $-S_{\rm int}$ from \eqref{eq:S0}; lines: Table~\ref{tab:rules}; prefactor: vertices $\times$ line coefficients $\times$ Grassmann sign:
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lllllc@{}}
+\toprule
+graph & cut & vertex $I_1$ & vertex $I_2$ & uncut lines & prefactor\\
+\midrule
+$\Gamma^{\rm std}_{{\rm op},\bar\phi}$ & $k_1$: $\bar\phi\bar\phi^\ddagger$ & $-\ii g\,\ghc^C\bar\phi_K(t_C)^K{}_I\bar\phi^{\ddagger I}$ & $\ii\sqrt2g\,\bar\psi_{\dot aJ}(t_E)^J{}_K\bar\lambda^{\dot aE}\phi^K$ & $\mathcal D(k_2)$, $-\ii(k_3)_{+\dot a}\mathcal D(k_3)$ & $-\ii\sqrt2g^2$\\
+$\Gamma^{\rm std}_{{\rm bulk},\phi}$ & $k_2$: $\phi^\ddagger\phi$ & $\ii g\,\ghc^C(t_C)^K{}_I\phi^I\phi^\ddagger{}_K$ & $\ii\sqrt2g\,\bar\psi_{\dot aJ}(t_E)^J{}_K\bar\lambda^{\dot aE}\phi^K$ & $\mathcal D(k_1)$, $-\ii(k_3)_{+\dot a}\mathcal D(k_3)$ & $+\ii\sqrt2g^2$\\
+$\Gamma^{\rm std}_{{\rm bulk},\bar\psi}$ & $k_2$: $\bar\psi\bar\psi^\ddagger$ & $\ii\sqrt2g\,\bar\psi_{\dot aK}(t_C)^K{}_I\bar\lambda^{\dot aC}\phi^I$ & $-\ii g\,\ghc^E\bar\psi_{\dot bJ}(t_E)^J{}_K\bar\psi^{\ddagger\dot bK}$ & $\mathcal D(k_1)$, $-\ii(k_3)_{+\dot a}\mathcal D(k_3)$ & $+\ii\sqrt2g^2$\\
+$\Gamma^{\rm std}_{{\rm op},\psi_+}$ & $k_3$: $\psi^{\ddagger+}\psi_+$ & $\ii\sqrt2g\,\bar\psi_{\dot aK}(t_C)^K{}_I\bar\lambda^{\dot aC}\phi^I$ & $\ii g\,\ghc^E(t_E)^J{}_K\psi_+{}^K\psi^{\ddagger+}{}_J$ & $\mathcal D(k_1)$, $-\ii(k_2)_{+\dot a}\mathcal D(k_2)$ & $-\ii\sqrt2g^2$\\
+$\Gamma^{\rm std}_{{\rm op},W\Wb}$ & $k_3$: $\bar F\bar F^\ddagger$ & $\tfrac12W_{IKM}F^K\phi^I\phi^M$ & $\tfrac12\Wb^{JMN}\bar F_J\bar\phi_M\bar\phi_N$ & $\mathcal D(k_1)$, $\mathcal D(k_2)$ & $+\ii\sqrt2$\\
+\midrule
+$\Gamma^{\rm split}_{{\rm op},\psi_+}$ & $k_3$: $\psi^{\ddagger+}\psi_+$ & $-\ii g\,\ghc^C\bar\psi_{\dot bK}(t_C)^K{}_I\bar\psi^{\ddagger\dot bI}$ & $\ii g\,\ghc^E(t_E)^J{}_K\psi_+{}^K\psi^{\ddagger+}{}_J$ & $\tfrac1{\sqrt2}k_{1+}\mathcal D$, $-\tfrac\ii3k_{2+}\mathcal D$ & $-\tfrac{\ii g^2}{3\sqrt2}$\\
+$\Gamma^{\rm split}_{{\rm op},\bar F^\ddagger}$ & $k_3$: $\bar F\bar F^\ddagger$ & $-\ii g\,\ghc^C\bar\psi_{\dot bK}(t_C)^K{}_I\bar\psi^{\ddagger\dot bI}$ & $-\ii g\,\ghc^E\bar F_J(t_E)^J{}_K\bar F^{\ddagger K}$ & $\tfrac1{\sqrt2}k_{1+}\mathcal D$, $\tfrac{\sqrt2}3k_{2+}\mathcal D$ & $-\tfrac{2\ii g^2}{3\sqrt2}$\\
+$\Gamma^{\rm split}_{{\rm bulk},\bar\psi}$ & $k_2$: $\bar\psi\bar\psi^\ddagger$ & $-\ii g\,\ghc^C\bar\psi_{\dot bK}(t_C)^K{}_I\bar\psi^{\ddagger\dot bI}$ & $-\ii g\,\ghc^E\bar\psi_{\dot bJ}(t_E)^J{}_K\bar\psi^{\ddagger\dot bK}$ & $\tfrac1{\sqrt2}k_{1+}\mathcal D$, $-\ii k_{3+}\mathcal D$ & $+\tfrac{\ii g^2}{\sqrt2}$\\
+$\Gamma^{\rm split}_{{\rm op},\bar\phi}$ & $k_1$: $\bar\phi\bar\phi^\ddagger$ & $-\ii g\,\ghc^C\bar\phi_K(t_C)^K{}_I\bar\phi^{\ddagger I}$ & $-\ii g\,\ghc^E\bar\psi_{\dot bJ}(t_E)^J{}_K\bar\psi^{\ddagger\dot bK}$ & $\tfrac1{\sqrt2}k_{2+}\mathcal D$, $-\ii k_{3+}\mathcal D$ & $-\tfrac{\ii g^2}{\sqrt2}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+With the cut line $m$, the other lines $a<b$, outputs in vertex order as drawn, and $\hchg{(1-t)}$ per scalar line along $\QGF_{t,0}$:
+\begin{equation}\label{s06:eq:numer}
+\begin{gathered}
+\mathcal A(\Gamma)=\lim_{\eps\to0^+}\big(\text{prefactor}\big)\,\vartheta\,T_\Gamma\!\int\!\frac{\dd^4q}{(2\pi)^4}\,N_\Gamma\,\check K_\eps(k_m)\mathcal D(k_a)\mathcal D(k_b),\\
+T_\Gamma=(t_C)^K{}_I(t_E)^J{}_K\ \ \text{or}\ \ W_{IKM}\Wb^{JMN},\\ N_\Gamma\ \text{by rows}:\ (k_3)_{+\dot a},\ (k_3)_{+\dot a},\ (k_3)_{+\dot a},\ (k_2)_{+\dot a},\ 1;\quad
+k_{1,+\dot b}k_{2,+}{}^{\dot b},\ k_{1,+\dot b}k_{2,+}{}^{\dot b},\ k_{1,+\dot b}k_{3,+}{}^{\dot b},\ k_{2,+\dot b}k_{3,+}{}^{\dot b}.
+\end{gathered}
+\end{equation}
+\step{3}{Integral}
+Proper times (Axiom~\ref{ax:heat}): $\mathcal D(k)=\int_\eps^L\ee^{-\tau k^2}\dd\tau$, $\check K_\eps(k)=[\ee^{-\tau_mk^2}]_{\tau_m=0}^{\tau_m=\eps}$, $\tau_{\rm tot}:=\tau_1+\tau_2+\tau_3$; completing the square,
+\begin{equation}\label{s06:eq:shift}
+\begin{gathered}
+{\textstyle\sum_i}\tau_ik_i^2=\tau_{\rm tot}q'^2+\mathcal M_\tau,\qquad k_i=q'+k_i^*,\qquad
+\mathcal M_\tau=\frac{\tau_1\tau_2p_1^2+\tau_2\tau_3p_2^2+\tau_1\tau_3(p_1+p_2)^2}{\tau_{\rm tot}},\\
+k_1^*=\frac{(\tau_2+\tau_3)p_1+\tau_3p_2}{\tau_{\rm tot}},\qquad k_2^*=\frac{-\tau_1p_1+\tau_3p_2}{\tau_{\rm tot}},\qquad k_3^*=\frac{-\tau_1p_1-(\tau_1+\tau_2)p_2}{\tau_{\rm tot}},\\
+\int\!\frac{\dd^4q'}{(2\pi)^4}\ee^{-\tau_{\rm tot}q'^2}=\frac1{16\pi^2\tau_{\rm tot}^2},\qquad \int\!\frac{\dd^4q'}{(2\pi)^4}\,q'_{+\dot a}\,\ee^{-\tau_{\rm tot}q'^2}=0,\qquad p_{12}:=p_{1,+\dot b}\,p_{2,+}{}^{\dot b},\qquad q'_{+\dot b}q'_+{}^{\dot b}=0,\\
+k^*_{2,+\dot b}k^{*\dot b}_{3,+}=\frac{\tau_1}{\tau_{\rm tot}}p_{12},\qquad k^*_{1,+\dot b}k^{*\dot b}_{3,+}=-\frac{\tau_2}{\tau_{\rm tot}}p_{12},\qquad k^*_{1,+\dot b}k^{*\dot b}_{2,+}=\frac{\tau_3}{\tau_{\rm tot}}p_{12} .
+\end{gathered}
+\end{equation}
+With $(\tau_m,\tau_a,\tau_b)=\eps(1,u,v)$, $|\check K_\eps(k)|\le\min(1,\eps k^2)$ and dominated convergence send $[1,\frac L\eps]^2\to[1,\infty)^2$, independently of $L$:
+\begin{equation}\label{s06:eq:master}
+\begin{aligned}
+\int_1^\infty\!\!\dd u\!\int_1^\infty\!\frac{\dd v}{(1+u+v)^3}&=\int_1^\infty\!\frac{\dd u}{2(2+u)^2}=\frac16,\\
+\int_1^\infty\!\!\dd u\!\int_1^\infty\!\Big[\frac1{(1+u+v)^2}-\frac1{(u+v)^2}\Big]\dd v&=\int_1^\infty\!\Big[\frac1{2+u}-\frac1{1+u}\Big]\dd u=-\sOsixL,\\
+\int_1^\infty\!\!\dd u\!\int_1^\infty\!\Big[\frac v{(1+u+v)^3}-\frac v{(u+v)^3}\Big]\dd v&=\int_1^\infty\!\Big[\frac{3+u}{2(2+u)^2}-\frac{2+u}{2(1+u)^2}\Big]\dd u=-\tfrac12\sOsixL-\tfrac1{12},
+\end{aligned}
+\end{equation}
+by $\int_1^\infty\frac{v\,\dd v}{(c+v)^3}=\frac{c+2}{2(c+1)^2}$; by $u\leftrightarrow v$ the numerators $1+u$, $1+v$ give $\frac1{12}-\frac12\sOsixL$. Weights of $\frac1{16\pi^2}p_{1,+\dot a}$, $\frac1{16\pi^2}p_{2,+\dot a}$, and of $\frac1{16\pi^2}p_{12}$:
+\begin{equation}\label{s06:eq:weights}
+\renewcommand{\arraystretch}{1.15}
+\begin{array}{l|cc}
+\text{std graph (cut, numerator)} & p_1 & p_2\\\hline
+\Gamma^{\rm std}_{{\rm op},\bar\phi}\ (k_1,k_3^*) & -\frac16 & \frac12\sOsixL-\frac1{12}\\
+\Gamma^{\rm std}_{{\rm bulk},\phi},\ \Gamma^{\rm std}_{{\rm bulk},\bar\psi}\ (k_2,k_3^*) & \frac12\sOsixL+\frac1{12} & \frac12\sOsixL-\frac1{12}\\
+\Gamma^{\rm std}_{{\rm op},\psi_+}\ (k_3,k_2^*) & \frac12\sOsixL+\frac1{12} & \frac16\\
+\Gamma^{\rm std}_{{\rm op},W\Wb}\ (k_3,1) & \multicolumn{2}{c}{-\sOsixL\ \ (\text{momentum-free})}
+\end{array}\quad
+\begin{gathered}
+\text{split: the factor }\tau_m\text{ kills }\tau_m=0,\\[1pt]
+\frac{\tau_m\,\dd\tau_a\dd\tau_b}{\tau_{\rm tot}^3}\Big|_{\tau_m=\eps}=\frac{\dd u\,\dd v}{(1+u+v)^3}\to\frac16 .
+\end{gathered}
+\end{equation}
+\step{4}{Value}
+Momenta to derivatives, prefactor, basis of the four monomials:
+\begin{equation}\label{s06:eq:basis}
+\begin{gathered}
+p_{j,+\dot a}X(p_j)\mapsto\partial_{+\dot a}X,\qquad \sOsixC:=\vartheta\,\frac{\ii}{\sqrt2}\alphag\,(t_C)^K{}_I(t_E)^J{}_K,\\
+\big((\partial_{+\dot a}\ghc^C)\bar\lambda^{\dot aE},\,\ghc^C(\partial_{+\dot a}\bar\lambda^{\dot aE}),\,(\partial_{+\dot a}\bar\lambda^{\dot aC})\ghc^E,\,\bar\lambda^{\dot aC}(\partial_{+\dot a}\ghc^E)\big).
+\end{gathered}
+\end{equation}
+\begin{resultbox}
+\begin{equation}\label{s06:eq:value}
+\begin{aligned}
+\Theta_{{\rm std},I}{}^J&=\sOsixC\Big[\underbrace{\big(\tfrac16,\tfrac1{12}{-}\tfrac12\sOsixL,0,0\big)}_{\Gamma^{\rm std}_{{\rm op},\bar\phi}}
++\underbrace{\big(\tfrac1{12}{+}\tfrac12\sOsixL,{-}\tfrac1{12}{+}\tfrac12\sOsixL,0,0\big)}_{\Gamma^{\rm std}_{{\rm bulk},\phi}}\\
+&\qquad\ \ +\underbrace{\big(0,0,\tfrac1{12}{+}\tfrac12\sOsixL,{-}\tfrac1{12}{+}\tfrac12\sOsixL\big)}_{\Gamma^{\rm std}_{{\rm bulk},\bar\psi}}
++\underbrace{\big(0,0,{-}\tfrac1{12}{-}\tfrac12\sOsixL,{-}\tfrac16\big)}_{\Gamma^{\rm std}_{{\rm op},\psi_+}}\Big]\\
+&\qquad\ \ \underbrace{-\,\vartheta\,\frac{\ii\sqrt2}{16\pi^2}\sOsixL\,W_{IKM}\Wb^{JMN}F^K\bar\phi_N}_{\Gamma^{\rm std}_{{\rm op},W\Wb}}\\
+&=\vartheta\,\frac{\ii}{\sqrt2}\,\alphag\Big(\tfrac14\{t_E,t_C\}+\tfrac12\sOsixL\,[t_E,t_C]\Big)^J{}_I(\partial_{+\dot a}\ghc^C)\bar\lambda^{\dot aE}\\
+&\quad-\vartheta\,\frac{\ii\sqrt2}{16\pi^2}\sOsixL\,W_{IKM}\Wb^{JMN}F^K\bar\phi_N,\\
+\Theta_{{\rm split},I}{}^J&=\Big(\underbrace{\tfrac19}_{\Gamma^{\rm split}_{{\rm op},\psi_+}}+\underbrace{\tfrac29}_{\Gamma^{\rm split}_{{\rm op},\bar F^\ddagger}}+\underbrace{\tfrac13}_{\Gamma^{\rm split}_{{\rm bulk},\bar\psi}}+\underbrace{\tfrac13}_{\Gamma^{\rm split}_{{\rm op},\bar\phi}}\Big)
+\Big(-\vartheta\,\frac{\ii\sqrt2}{8}\,\alphag\,(t_Et_C)^J{}_I\,(\partial_{+\dot a}\ghc^C)(\partial_+{}^{\dot a}\ghc^E)\Big).
+\end{aligned}
+\end{equation}
+\end{resultbox}
+Std: $\bar\lambda^{\dot aC}(\partial_{+\dot a}\ghc^E)=-(\partial_{+\dot a}\ghc^E)\bar\lambda^{\dot aC}$, $C\leftrightarrow E$. Split: prefactor $\times\frac{(1,1,-1,1)}{96\pi^2}p_{12}$, $\frac1{\sqrt2}\frac{g^2}{96\pi^2}=\frac13\cdot\frac{\sqrt2}8\alphag$.
+\end{calculation}
+\origin{operator cut $\Cop$: $\Gamma^\diamond_{{\rm op},X}$, split weight $\tfrac19+\tfrac29+\tfrac13=\tfrac23$; bulk cut $\Cbulk$: $\Gamma^\diamond_{{\rm bulk},X}$, split weight $\tfrac13$.}
+
+\begin{proposition}[Colour-open Konishi supercharge]\label{prop:konishi}
+Any $(\fg,\cR,W,\Wb)$, one loop, $\eps\to0^+$; with
+\begin{equation}\label{s06:eq:h}
+\begin{aligned}
+U_I{}^J(t):={}&-\frac{\ii\sqrt2}{8}\alphag\,\hchg{(1-t)}(t_C)^K{}_I(t_E)^J{}_K\Big[\big(\tfrac12{+}\sOsixL\big)(\partial_{+\dot a}\ghc^C)V_+{}^{\dot aE}-\big(\tfrac12{-}\sOsixL\big)V_{+\dot a}{}^C(\partial_+{}^{\dot a}\ghc^E)\Big]\\
+&+\frac{\ii\sqrt2}{16\pi^2}\,\hchg{(1-t)^2}\sOsixL\,W_{IKM}\Wb^{JMN}\PacZ(F^K)\,\bar\phi_N ,
+\end{aligned}
+\end{equation}
+\begin{resultbox}
+\begin{equation}\label{eq:konishi}
+\begin{aligned}
+s_1^{\rm std}\big(\bar\phi_I\psit{}^J\big)&=-\frac{\ii}{\sqrt2}\,\alphag\Big(\tfrac14\{t_E,t_C\}+\tfrac12\sOsixL\,[t_E,t_C]\Big)^J{}_I(\partial_{+\dot a}\ghc^C)\bar\lambda^{\dot aE}\\
+&\quad+\frac{\ii\sqrt2}{16\pi^2}\sOsixL\,W_{IKM}\Wb^{JMN}F^K\bar\phi_N,\\
+s_1^{\rm split}\big(\bar\phi_I\psit{}^J\big)&=\frac{\ii\sqrt2}{8}\,\alphag\,(t_Et_C)^J{}_I\,(\partial_{+\dot a}\ghc^C)(\partial_+{}^{\dot a}\ghc^E),\\
+s_1^{t}\big(\bar\phi_I\psit{}^J\big)&=s_1^{\rm split}\big(\bar\phi_I\psit{}^J\big)+(\QBV+\dsusy)\,U_I{}^J(t)\qquad(t\in[0,1],\ \text{every }t'\in[0,1]),\\
+s_1^{\rm std}\mathcal O_{\rm Kon}\big|_{W=0}&=-\frac{\ii\sqrt2}{4}\,\alphag\,\tr_\cR\big((\partial_{+\dot a}\ghc)\bar\lambda^{\dot a}\big),\\
+s_1^{\rm split}\mathcal O_{\rm Kon}&=\frac{\ii\sqrt2}{8}\,\alphag\,\tr_\cR\big((\partial_{+\dot a}\ghc)(\partial_+{}^{\dot a}\ghc)\big),\\
+(Q_0+\hbar Q_1)\big(\bar\phi_I\psi_+{}^I\big)&=-\ii\sqrt2\,\bar\phi_I\,\partial^I\Wb(\bar\phi)+\hbar\,\frac{\ii}{\sqrt2}\,\alphag\,\tr_\cR\big(\bar\lambda_{\dot a}\bar\lambda^{\dot a}\big),
+\end{aligned}
+\end{equation}
+\end{resultbox}
+free of $L$ and $\mu_0$; last line modulo field equations, every gauge (Proposition~\ref{prop:Qn-from-sn}), with
+\begin{equation}\label{s06:eq:dO}
+\delta^{\rm std}_1\mathcal O_{\rm Kon}=-\frac{\ii\sqrt2}4\,\alphag\,\tr_\cR\big(V_{+\dot a}\bar\lambda^{\dot a}\big)-\frac{\ii\sqrt2}{16\pi^2}\sOsixL\,W_{IKM}\Wb^{IMN}\PacZ(F^K)\,\bar\phi_N .
+\end{equation}
+\end{proposition}
+\origin{operator cut $\Cop$ ($\tfrac23$ of the split class), bulk cut $\Cbulk$ ($\tfrac13$); action and operator counterterms $\FS+\FO$: singular parts cancel, finite part $s_0\delta^{\rm std}_1\mathcal O_{\rm Kon}$; gauge transport carries $\log\frac32$.}
+
+\begin{proof}
+Theorem~\ref{thm:origin}, Lemma~\ref{lem:konishi-ct}, \eqref{s06:eq:s0}: $\Theta_{\diamond,I}{}^J=-\vartheta\,s_1^\diamond\sOsixO$, and \eqref{s06:eq:value} gives the first two lines. Primitive, with Definition~\ref{def:letters} and \eqref{s05:eq:Pac}:
+\begin{equation*}
+\begin{gathered}
+(\QBV+\dsusy)V_{+\dot a}{}^A=-\partial_{+\dot a}\ghc^A-2\bar\lambda_{\dot a}{}^A,\qquad (\QBV+\dsusy)\ghc=(\QBV+\dsusy)\bar\phi=0,\qquad w_{\dot a}z^{\dot a}=-w^{\dot a}z_{\dot a},\\
+\PacZ F^K=\tfrac13\bar F^{\ddagger K}-\tfrac{\ii\sqrt2}3\psi_+{}^K,\qquad (\QBV+\dsusy)\big(\PacZ(F^K)\bar\phi_N\big)=\big(\tfrac13+\tfrac23\big)F^K\bar\phi_N,\\
+(\QBV+\dsusy)\big[(\partial_{+\dot a}\ghc^C)V_+{}^{\dot aE}\big]=(\partial_{+\dot a}\ghc^C)(\partial_+{}^{\dot a}\ghc^E)+2(\partial_{+\dot a}\ghc^C)\bar\lambda^{\dot aE},\\
+(\QBV+\dsusy)\big[V_{+\dot a}{}^C(\partial_+{}^{\dot a}\ghc^E)\big]=-(\partial_{+\dot a}\ghc^C)(\partial_+{}^{\dot a}\ghc^E)+2\bar\lambda^{\dot aC}(\partial_{+\dot a}\ghc^E),\\
+-\vartheta\,(\QBV+\dsusy)U_I{}^J(0)=\Theta_{{\rm std},I}{}^J-\Theta_{{\rm split},I}{}^J .
+\end{gathered}
+\end{equation*}
+Path: each scalar line carries $\hchg{(1-t)}$, the completed line $\langle\bar\psi\psit\rangle_t=-\ii k_{+\dot a}\mathcal D$ is $t$-free, and the split products relative to $t=1$ are $\hchg{t(3-2t)},\hchg{t^2},\hchg t,\hchg t$:
+\begin{equation*}
+\begin{gathered}
+\Theta_{t,I}{}^J=\hchg{(1-t)}\,\Theta_{{\rm std},I}{}^J\big|_{g^2}+\hchg{(1-t)^2}\mathcal A\big(\Gamma^{\rm std}_{{\rm op},W\Wb}\big)\\
++\Big(\tfrac{\hchg{t(3-2t)}}9+\tfrac{2\hchg{t^2}}9+\tfrac{\hchg t}3+\tfrac{\hchg t}3\Big)\Theta_{{\rm split},I}{}^J,\\
+\tfrac{t(3-2t)}9+\tfrac{2t^2}9+\tfrac{2t}3=t,\qquad \Theta_{t,I}{}^J=-\vartheta\,s_1^t\sOsixO .
+\end{gathered}
+\end{equation*}
+Trace and readout; in $\Qsplit$ the soldering $\partial_{+\dot a}\ghc\mapsto-2\bar\lambda_{\dot a}$ acts on both legs; $Q_0$ is \eqref{s06:eq:s0} at $\ghc=\varphi^\ddagger=0$:
+\begin{equation*}
+\begin{gathered}
+\tr_\cR\{t_E,t_C\}=2\tr_\cR(t_Ct_E),\qquad \tr_\cR[t_E,t_C]=0,\\
+(\QBV+\dsusy)\tr_\cR\big(V_{+\dot a}\bar\lambda^{\dot a}\big)=-\tr_\cR\big((\partial_{+\dot a}\ghc)\bar\lambda^{\dot a}\big)-2\tr_\cR\big(\bar\lambda_{\dot a}\bar\lambda^{\dot a}\big).
+\end{gathered}
+\end{equation*}
+\end{proof}

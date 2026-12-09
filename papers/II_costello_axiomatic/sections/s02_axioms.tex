@@ -1,0 +1,159 @@
+% s02_axioms: conventions, the general N=1 BV action, the antibracket, the heat-kernel regulator, Costello's theorems.
+\section{Axioms}\label{sec:axioms}
+\storyline{Which theory, regulator and imported theorems does the paper start from?}{the action \eqref{eq:S0}, the kernels \eqref{s02:eq:kernels} and Input~\ref{ax:costello}}
+
+\begin{axiom}[Weight, loop counting and coupling]\label{ax:coupling}
+Euclidean $\RR^4$, metric $\delta_{\mu\nu}$, weight $\ee^{-S/\hbar}$; $\ell$ loops carry $\hbar^\ell$; the coupling parameter carries no group factor:
+\begin{equation}\label{s02:eq:alphag}
+\alphag:=\frac{g^2}{8\pi^2},\qquad \frac{g^2}{16\pi^2}=\tfrac12\alphag,\quad \frac{g^2}{24\pi^2}=\tfrac13\alphag,\quad \frac{g^2}{32\pi^2}=\tfrac14\alphag,\quad \frac{g^2}{4\pi^2}=2\alphag,\quad \frac{g^4}{(16\pi^2)^2}=\tfrac14\alphag^2 .
+\end{equation}
+\end{axiom}
+
+\begin{axiom}[Spinors and bispinor coordinates]\label{ax:spinors}
+Chiral $a,b\in\{+,-\}$ on $\mathbb S_+$, antichiral $\dot a,\dot b\in\{\dot+,\dot-\}$ on $\mathbb S_-$ \cite[Ch.~26]{Weinberg}, bispinors as in \cite[App.~A]{LLC}; conventions shared with \cite{PaperI,PaperIII}:
+\begin{gather}
+\varepsilon^{+-}=\varepsilon^{\dot+\dot-}=+1=-\varepsilon_{+-}=-\varepsilon_{\dot+\dot-},\qquad \psi^a=\varepsilon^{ab}\psi_b,\quad \psi_b=\varepsilon_{bc}\psi^c,\quad \bar\psi^{\dot a}=\varepsilon^{\dot a\dot b}\bar\psi_{\dot b},\quad \bar\psi_{\dot b}=\varepsilon_{\dot b\dot c}\bar\psi^{\dot c},\notag\\[-1pt]
+(\sigma^\mu)_{a\dot b}=(-\ii\mathbf 1_2,\sigma_1,\sigma_2,\sigma_3)_{a\dot b},\qquad (\bar\sigma^\mu)^{\dot ab}=\varepsilon^{\dot a\dot c}\varepsilon^{bd}(\sigma^\mu)_{d\dot c},\qquad (S_L^{\mu\nu})_a{}^b=\tfrac{\ii}{4}\big(\sigma^\mu\bar\sigma^\nu-\sigma^\nu\bar\sigma^\mu\big)_a{}^b,\notag\\
+(\sigma^\mu)_{a\dot c}(\bar\sigma^\nu)^{\dot cb}+(\sigma^\nu)_{a\dot c}(\bar\sigma^\mu)^{\dot cb}=-2\delta^{\mu\nu}\delta_a{}^b,\qquad (\sigma^\mu)_{a\dot a}(\sigma_\mu)_{b\dot b}=-2\varepsilon_{ab}\varepsilon_{\dot a\dot b},\label{s02:eq:fierz}\\
+x^{a\dot a}=x^\mu(\bar\sigma_\mu)^{\dot aa},\qquad z^{\dot a}:=x^{+\dot a},\qquad \partial_{a\dot a}:=(\sigma^\mu)_{a\dot a}\partial_\mu,\qquad \partial_{a\dot a}\ee^{\ii k\cdot x}=k_{a\dot a}\ee^{\ii k\cdot x},\qquad k_{a\dot a}=\ii(\sigma^\mu)_{a\dot a}k_\mu,\notag\\
+\partial_{+\dot+}=\partial_3-\ii\partial_0,\qquad \partial_{+\dot-}=\partial_1-\ii\partial_2,\qquad \partial_{-\dot+}=\partial_1+\ii\partial_2,\qquad \partial_{-\dot-}=-\partial_3-\ii\partial_0,\notag\\
+-\nabla^2:=-\delta^{\mu\nu}\partial_\mu\partial_\nu=\partial_{+\dot a}\partial_-{}^{\dot a},\qquad (\sigma^\mu)_{+\dot a}(\sigma_\mu)_{+\dot b}=0.\label{s02:eq:bispinor}
+\end{gather}
+The twisting spinor is $\xi_0{}^a:=\delta^a{}_-$; holomorphic derivatives are $\partial_{+\dot a}$.
+\end{axiom}
+
+\begin{axiom}[Gauge algebra, matter representation, curvature]\label{ax:gauge}
+Compact reductive $\fg$, adjoint indices $A,B,C,E$, invariant $\kappa_{AB}$ (inverse $\kappa^{AB}$), Hermitian $t_A$; unitary $\cR$, indices $I,J,K$:
+\begin{gather}
+[t_B,t_C]=\ii C^A{}_{BC}t_A,\qquad C_{ABC}:=\kappa_{AE}C^E{}_{BC},\qquad C_2(\fg)\kappa_{AB}=C_{ACE}\kappa^{CF}\kappa^{EG}C_{BFG},\notag\\
+C_2(\cR)\mathbf 1_{\cR'}=\kappa^{AB}t_At_B\big|_{\cR'}\ \ \text{for each irreducible summand}\ \cR'\subset\cR,\notag\\
+(\nabla_\mu Y)^I=\partial_\mu Y^I-\ii gV_\mu{}^A(t_A)^I{}_JY^J,\qquad (\nabla_\mu X)^A=\partial_\mu X^A+gC^A{}_{BC}V_\mu{}^BX^C,\qquad V_{a\dot a}{}^A:=(\sigma^\mu)_{a\dot a}V_\mu{}^A,\notag\\
+f_{\mu\nu}{}^A=\partial_\mu V_\nu{}^A-\partial_\nu V_\mu{}^A+gC^A{}_{BC}V_\mu{}^BV_\nu{}^C,\qquad \fpp{}^A=\partial_{+\dot a}V_+{}^{\dot aA}+\tfrac g2C^A{}_{BC}V_{+\dot a}{}^BV_+{}^{\dot aC},\label{s02:eq:fpp}
+\end{gather}
+for a connection $V_\mu{}^A$, $\cR$-valued $Y^I$ and adjoint $X^A$. The convention $\nabla_\mu=\partial_\mu+\ii gV_\mu$ is $g\mapsto-g$; terms even in $g$ agree.
+\end{axiom}
+
+\begin{axiom}[Fields, gradings, antifields]\label{ax:fields}
+The data $(\fg,\cR,W,\Wb)$: vector multiplet, chiral matter in $\cR$, ghosts, superpotentials $W(\phi)\in(\Sym^{\le3}\cR^*)^\fg$, $\Wb(\bar\phi)\in(\Sym^{\le3}\cR)^\fg$ of $R$-charges $+2$, $-2$ \cite{PaperIII}:
+\begin{center}\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{l|ccccccc|cccccc}
+$\Phi^\Lambda$ & $V_\mu{}^A$ & $\lambda_a{}^A$ & $\bar\lambda_{\dot a}{}^A$ & $D^A$ & $\ghc^A$ & $\ghc'_A$ & $B'_A$ & $\phi^I$ & $\psi_a{}^I$ & $F^I$ & $\bar\phi_I$ & $\bar\psi_{\dot aI}$ & $\bar F_I$\\ \hline
+$\mathrm{gh}$ & $0$&$0$&$0$&$0$&$1$&$-1$&$0$&$0$&$0$&$0$&$0$&$0$&$0$\\
+$|\Phi^\Lambda|$ & $0$&$1$&$1$&$0$&$1$&$1$&$0$&$0$&$1$&$0$&$0$&$1$&$0$\\
+$R$ & $0$&$1$&$-1$&$0$&$0$&$0$&$0$&$r_I$&$r_I-1$&$r_I-2$&$-r_I$&$1-r_I$&$2-r_I$\\
+$\Delta_{\mathrm{can}}$ & $1$&$\tfrac32$&$\tfrac32$&$2$&$0$&$2$&$2$&$1$&$\tfrac32$&$2$&$1$&$\tfrac32$&$2$
+\end{tabular}
+\end{center}
+\begin{gather}
+\mathrm{gh}(\Phi^\ddagger_\Lambda)=-1-\mathrm{gh}(\Phi^\Lambda),\quad |\Phi^\ddagger_\Lambda|=|\Phi^\Lambda|+1,\quad R(\Phi^\ddagger_\Lambda)=-R(\Phi^\Lambda),\quad \Delta_{\mathrm{can}}(\Phi^\ddagger_\Lambda)=4-\Delta_{\mathrm{can}}(\Phi^\Lambda),\notag\\
+\mathrm{tdeg}:=\mathrm{gh}-R,\qquad \mathrm{wt}:=\Delta_{\mathrm{can}}+\tfrac12R+\mathrm{tdeg},\qquad \mathrm{gh}(\xi^a)=1,\qquad |\xi^a|=0.\label{s02:eq:grading}
+\end{gather}
+$|\cdot|\in\ZZ/2$: parity; $\sE$: graded space of fields and antifields; $\xi^a\in\mathbb S_+$ constant; $\xi_0$ of Axiom~\ref{ax:spinors}: a number, of degree zero.
+\end{axiom}
+
+\begin{axiom}[Antibracket and BV Laplacian]\label{ax:bracket}
+Summed over fields $\Lambda$; the odd pairing $\omega_{\mathrm{BV}}$ is $\{\Phi^\ddagger_\Lambda(x),\Phi^\Sigma(y)\}=\delta_\Lambda{}^\Sigma\delta^{(4)}(x-y)$ \cite{BBH,FR2}:
+\begin{gather}
+\{F,G\}:=\sum_\Lambda\int\dd^4x\Big(\frac{\delta_rF}{\delta\Phi^\ddagger_\Lambda}\frac{\delta_lG}{\delta\Phi^\Lambda}-\frac{\delta_rF}{\delta\Phi^\Lambda}\frac{\delta_lG}{\delta\Phi^\ddagger_\Lambda}\Big),\notag\\
+\Delta_{\mathrm{BV}}:=\sum_\Lambda(-1)^{|\Phi^\Lambda|+1}\int\dd^4x\,\frac{\delta_l}{\delta\Phi^\Lambda(x)}\frac{\delta_l}{\delta\Phi^\ddagger_\Lambda(x)},\notag\\
+\Delta_{\mathrm{BV}}(FG)=(\Delta_{\mathrm{BV}}F)G+(-1)^{|F|}F\Delta_{\mathrm{BV}}G+(-1)^{|F|}\{F,G\}.\label{eq:bracket}
+\end{gather}
+$\Oloc(\sE)$: integrals of polynomials in fields, antifields and finitely many of their derivatives.
+\end{axiom}
+
+\begin{axiom}[Off-shell BV action of the $\mathcal N=1$ theory $(\fg,\cR,W,\Wb)$; \cite{Weinberg,LLC}]\label{ax:action}
+For constant $\xi^a\in\mathbb S_+$, $S(\xi)$ obeys $\{S(\xi),S(\xi)\}=0$, with
+\begin{equation}\label{eq:S0}
+S(\xi)=\int_{\RR^4}\dd^4x\,\big(\mathcal L_{\mathrm{vec}}+\mathcal L_{\mathrm{mat}}+\mathcal L_{\mathrm{pot}}+\mathcal L_{\mathrm{BV}}(\xi)\big),
+\end{equation}
+\begin{align}
+\mathcal{L}_{\mathrm{vec}} &= \tfrac{1}{4}\kappa_{AB}f_{\mu\nu}{}^A f^{\mu\nu B} - \ii\kappa_{AB}\bar{\lambda}_{\dot{a}}{}^A(\bar{\sigma}^\mu)^{\dot{a}b}(\nabla_\mu\lambda_b)^B - \tfrac{1}{2}\kappa_{AB}D^A D^B,\notag\\
+\mathcal{L}_{\mathrm{mat}} &= \delta^{\mu\nu}(\nabla_\mu\bar{\phi})_I(\nabla_\nu\phi)^I - \ii\bar{\psi}_{\dot{a}I}(\bar{\sigma}^\mu)^{\dot{a}b}(\nabla_\mu\psi_b)^I - \bar{F}_I F^I \notag\\
+&\quad + \ii\sqrt{2}\,g\,\bar{\phi}_J(t_A)^J{}_I\lambda^{aA}\psi_a{}^I - \ii\sqrt{2}\,g\,\bar{\psi}_{\dot{a}J}(t_A)^J{}_I\bar{\lambda}^{\dot{a}A}\phi^I + g\,D^A\bar{\phi}_J(t_A)^J{}_I\phi^I,\notag\\
+\mathcal{L}_{\mathrm{pot}} &= -F^I\partial_I W(\phi) + \tfrac{1}{2}\partial_I\partial_J W(\phi)\,\psi^{aI}\psi_a{}^J - \bar{F}_I\partial^I\Wb(\bar{\phi}) + \tfrac{1}{2}\partial^I\partial^J\Wb(\bar{\phi})\,\bar{\psi}_{\dot{a}I}\bar{\psi}^{\dot{a}}{}_J,\label{s02:eq:L}\\
+\mathcal{L}_{\mathrm{BV}}(\xi) &= \big(\!-(\nabla_\mu\ghc)^A - \xi^a(\sigma_\mu)_{a\dot{c}}\bar{\lambda}^{\dot{c}A}\big)V^{\mu\ddagger}{}_A + \big(\!-(S_L^{\mu\nu})_a{}^c\xi_c\,f_{\mu\nu}{}^A + \xi_a D^A + g C^A{}_{BC}\ghc^B\lambda_a{}^C\big)\lambda^{\ddagger a}{}_A \notag\\
+&\quad + g C^A{}_{BC}\ghc^B\bar{\lambda}_{\dot{a}}{}^C\bar{\lambda}^{\ddagger\dot{a}}{}_A + \big(-\ii\xi^a(\sigma^\mu)_{a\dot{c}}(\nabla_\mu\bar{\lambda}^{\dot{c}})^A + g C^A{}_{BC}\ghc^B D^C\big)D^\ddagger_A + \tfrac{g}{2}C^A{}_{BC}\ghc^B\ghc^C\ghc^\ddagger_A + B'_A\ghc'^{\ddagger A} \notag\\
+&\quad + \big(-\ii\sqrt{2}\,\xi^a\psi_a{}^I - \ii g\ghc^A(t_A)^I{}_J\phi^J\big)\phi^\ddagger_I + \big(-\ii\sqrt{2}\,\xi_a F^I - \ii g\ghc^A(t_A)^I{}_J\psi_a{}^J\big)\psi^{\ddagger a}{}_I \notag\\
+&\quad - \ii g\ghc^A(t_A)^I{}_J F^J F^\ddagger_I + \ii g\ghc^A\bar{\phi}_J(t_A)^J{}_I\bar{\phi}^{\ddagger I} + \big(\sqrt{2}\,\xi^b(\sigma^\mu)_{b\dot{a}}(\nabla_\mu\bar{\phi})_I + \ii g\ghc^A\bar{\psi}_{\dot{a}J}(t_A)^J{}_I\big)\bar{\psi}^{\ddagger\dot{a}I} \notag\\
+&\quad + \big(-\sqrt{2}\,\xi^b(\sigma^\mu)_{b\dot{a}}(\nabla_\mu\bar{\psi}^{\dot{a}})_I + 2g\,\xi^a\lambda_a{}^A\bar{\phi}_J(t_A)^J{}_I + \ii g\ghc^A\bar{F}_J(t_A)^J{}_I\big)\bar{F}^{\ddagger I}.\notag
+\end{align}
+Variations, the twisting supercharge, and the canonical split at $\xi_0$ with $\mathcal L_{\mathrm{pot}}$ in the interaction ($W,\Wb$ cubic for the grades):
+\begin{gather}
+s_\xi:=\{S(\xi),-\},\qquad s_{\mathrm{BRST}}:=s_\xi|_{\xi=0},\qquad Q_\xi:=s_\xi-s_{\mathrm{BRST}}=\xi^aQ_a,\qquad Q_-:=\xi_0{}^aQ_a,\notag\\
+S:=S(\xi_0),\qquad s_0:=\{S,-\},\qquad s_{\mathrm{BRST}}V_\mu{}^A=-(\nabla_\mu\ghc)^A,\qquad s_{\mathrm{BRST}}\ghc^A=\tfrac g2C^A{}_{BC}\ghc^B\ghc^C,\notag\\
+s_{\mathrm{BRST}}\phi^I=-\ii g\ghc^A(t_A)^I{}_J\phi^J,\qquad Q_\xi V_\mu{}^A=-\xi^b(\sigma_\mu)_{b\dot c}\bar\lambda^{\dot cA},\notag\\
+S=\SfreeBV+S_{\mathrm{int}},\qquad \SfreeBV:=S(0)\big|_{g=W=\Wb=0},\qquad \SsusyBV:=S\big|_{g=W=\Wb=0}-\SfreeBV,\notag\\
+S_{\mathrm{int}}=\SsusyBV+\big(\text{terms of order}\ g,\ W,\ \Wb\big),\qquad \QBV:=\{\SfreeBV,-\},\qquad \dsusy:=\{\SsusyBV,-\},\notag\\
+\QBV^2=\QBV\dsusy+\dsusy\QBV=\dsusy^2=0,\qquad s_0=\QBV+\{S_{\mathrm{int}},-\},\notag\\
+\mathrm{tdeg}(S)=0,\qquad \mathrm{wt}\big(\text{density of}\ S\big)=4.\label{s02:eq:split}
+\end{gather}
+The two-valent part $\SsusyBV$ of $S_{\mathrm{int}}$ has vertices $-\hbar^{-1}(\dsusy\varphi^\Lambda)\varphi^\ddagger_\Lambda$: one field leg, one antifield leg.
+\end{axiom}
+
+\begin{axiom}[Heat-kernel regularization \cite{Costello,CG2}]\label{ax:heat}
+$H:=-\nabla^2$, $0<\eps<L<\infty$; $\QGF$ odd, $\mathrm{gh}\,\QGF=-1$; gauge fermion $\Psi$, slice $\mathcal L_\Psi=\{\varphi^\ddagger_\Lambda=\delta_l\Psi/\delta\varphi^\Lambda\}$, kinetic operator $H_\Psi$ of $\SfreeBV|_{\mathcal L_\Psi}$:
+\begin{gather}
+\mathcal D_{\eps,L}(p):=\int_\eps^L\ee^{-\tau p^2}\dd\tau=\frac{\ee^{-\eps p^2}-\ee^{-Lp^2}}{p^2}\xrightarrow[\eps\to0^+,\,L\to\infty]{}\frac1{p^2},\qquad (\QGF)^2=0,\qquad [\QBV,\QGF]=H\,\mathbf 1_{\sE},\notag\\
+\{\QGF z_1,z_2\}+(-1)^{|z_1|}\{z_1,\QGF z_2\}=0,\qquad \QGF=\ee^{-\{-,\Psi\}}\,\QGF_{\mathrm{sh}}\,\ee^{\{-,\Psi\}},\qquad \QGF_{\mathrm{sh}}\varphi^\ddagger_\Lambda=0,\notag\\
+\QGF_{\mathrm{sh}}\varphi^\Lambda=-H\big(H_\Psi^{-1}\big)^{\Lambda\Sigma}\varphi^\ddagger_\Sigma,\qquad \QLF:=\QGF\big|_{\Psi=\Psi_{\mathrm{LF}}},\notag\\
+\Psi_{\mathrm{LF}}=-\int\dd^4x\,\ghc'_A\big(\partial^\mu V_\mu{}^A+\tfrac12\kappa^{AB}B'_B\big),\label{s02:eq:qgf}
+\end{gather}
+Kernels, propagator, homotopy inverse; $\Omega_{\mathrm{BV}}$ pairs each $\Phi^\Lambda$ with $\Phi^\ddagger_\Lambda$ as $\omega_{\mathrm{BV}}$ does, $\Pi_{H>0}$ projects on nonzero modes:
+\begin{equation}\label{s02:eq:kernels}
+\rbox{\begin{gathered}K_\tau(x,y):=\frac{\ee^{-|x-y|^2/4\tau}}{(4\pi\tau)^2}\,\Omega_{\mathrm{BV}},\qquad K_\tau(k)=\ee^{-\tau k^2}\,\Omega_{\mathrm{BV}},\qquad P(\eps,L):=\int_\eps^L\big(\QGF\otimes\mathbf 1\big)K_\tau\,\dd\tau,\\
+\check K_\eps:=K_\eps-K_0,\qquad \check K_\eps(k)=\big(\ee^{-\eps k^2}-1\big)\,\Omega_{\mathrm{BV}}\end{gathered}}
+\end{equation}
+\begin{gather}
+\QBV P(\eps,L)+P(\eps,L)\QBV=\ee^{-\eps H}-\ee^{-LH},\qquad \dot P_L:=\partial_LP(\eps,L)=\big(\QGF\otimes\mathbf 1\big)K_L,\notag\\
+h:=\QGF H^{-1}\Pi_{H>0},\qquad \QBV h+h\QBV=\mathbf 1_{\sE}-\Pi_{H=0},\qquad P(0,\infty)=(h\otimes\mathbf 1)\,\Omega_{\mathrm{BV}}.\label{s02:eq:homotopy}
+\end{gather}
+Regularized Laplacian and bracket for a kernel $X\in\{K_\tau,\check K_\eps,\dots\}$, with scalar factor $X(x,y)$:
+\begin{gather}
+\Delta_X:=\sum_\Lambda(-1)^{|\varphi^\Lambda|+1}\!\int\dd^4x\,\dd^4y\,X(x,y)\frac{\delta_l}{\delta\varphi^\Lambda(x)}\frac{\delta_l}{\delta\varphi^\ddagger_\Lambda(y)},\qquad \Delta_\tau:=\Delta_{K_\tau},\qquad \Delta_\tau^2=[\QBV,\Delta_\tau]=0,\notag\\
+\{F,G\}_X:=(-1)^{|F|}\big(\Delta_X(FG)-(\Delta_XF)G\big)-F\Delta_XG,\qquad \{-,-\}_\tau:=\{-,-\}_{K_\tau},\qquad \{-,-\}_0=\{-,-\},\notag\\
+\{A,B\}_\eps=\{A,B\}_0+\{A,B\}_{\check K_\eps}.\label{s02:eq:Deltatau}
+\end{gather}
+The two identities of \eqref{s02:eq:homotopy} follow from $[\QBV,\QGF]=H$ and $[\QBV,H]=0$; Figure~\ref{s02:fig:window} places the kernels.
+\par\smallskip
+\centering
+\begin{tikzpicture}[font=\small]
+\fill[PineGreen!12] (2.6,-0.16) rectangle (9.6,0.16);
+\draw[-{Stealth[length=2mm]}, line width=0.7pt] (0,0) -- (12.6,0) node[right] {$\tau$};
+\foreach \x in {0,2.6,9.6} { \draw[line width=0.7pt] (\x,-0.12) -- (\x,0.12); }
+\node[below=2pt] at (0,-0.12) {$0$};
+\node[below=2pt] at (2.6,-0.12) {$\eps\to0^+$};
+\node[below=2pt] at (9.6,-0.12) {$L$ fixed};
+\node[above=1pt, PineGreen!45!black] at (6.1,0.16) {$P(\eps,L)=\int_\eps^L(\QGF\otimes\mathbf 1)K_\tau\,\dd\tau$};
+\draw[decorate, decoration={brace, amplitude=4pt}, BrickRed!85!black, line width=0.6pt] (0.03,0.26) -- (2.57,0.26) node[midway, above=4pt] {$\check K_\eps=K_\eps-K_0$};
+\node[anchor=north west, font=\scriptsize] at (-0.2,-0.62) {$K_0=\delta^{(4)}(x-y)\,\Omega_{\mathrm{BV}}$: contact};
+\node[anchor=north, font=\scriptsize, RoyalBlue!85!black] at (9.6,-0.62) {$K_L$: chord at scale $L$};
+\node[anchor=south, font=\scriptsize, black!70] at (11.6,0.05) {infrared};
+\end{tikzpicture}
+\captionof{figure}{The proper-time window of Axiom~\ref{ax:heat}: internal lines carry $P(\eps,L)$; the subtracted kernel $\check K_\eps$ lives on $[0,\eps]$; $L$ stays finite.}\label{s02:fig:window}
+\end{axiom}
+
+\begin{axiom}[Wick contraction and effective interaction \cite{Costello}]\label{s02:ax:wick}
+For a propagator $P$ with components $P^{\mathsf{AB}}(x,y)$, $\mathsf A,\mathsf B$ running over fields and antifields, and $\mathcal V$ local:
+\begin{gather}
+\dP{P}F:=\frac12\int\dd^4x\,\dd^4y\,P^{\mathsf{AB}}(x,y)\frac{\delta_l}{\delta\Phi^{\mathsf B}(y)}\frac{\delta_lF}{\delta\Phi^{\mathsf A}(x)},\qquad \dP{P}^{\mathrm{tree}}(F,G):=\dP{P}(FG)-(\dP{P}F)G-F\dP{P}G,\notag\\
+\hbar\dP{P}\ee^{-F/\hbar}=\Big(\frac1{2\hbar}\dP{P}^{\mathrm{tree}}(F,F)-\dP{P}F\Big)\ee^{-F/\hbar}\ \ (F\ \text{even}),\qquad \mathcal W(P,\mathcal V):=-\hbar\log\big(\ee^{\hbar\dP{P}}\ee^{-\mathcal V/\hbar}\big).\label{s02:eq:wick}
+\end{gather}
+$\mathcal W(P,\mathcal V)$ is the sum of connected graphs: vertices $-\mathcal V$, internal lines $P$, weight $\hbar^\ell$ at $\ell$ loops.
+\end{axiom}
+
+\begin{axiom}[Local counterterms and obstructions; input {\cite[Chs.~2,~5]{Costello}, \cite[\S7.2, \S8.2]{CG2}}]\label{ax:costello}\leavevmode
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item Every local $\mathcal V$ over a pro-nilpotent base (e.g.\ $\C[J]/(J^2)$) has a unique purely singular local $\mathcal V^{\mathrm{CT}}(\eps)$ with
+\begin{equation}\label{s02:eq:ct}
+\lim_{\eps\to0^+}\mathcal W\big(P(\eps,L),\mathcal V-\mathcal V^{\mathrm{CT}}(\eps)\big)\ \text{finite for every}\ L>0;\qquad \text{finite local counterterms are free.}
+\end{equation}
+\item Let the family $I[L]$, with classical part $S-\SfreeBV$, solve the equation below modulo $\hbar^{n+1}$ for every $L>0$. Then
+\begin{gather}
+\lim_{L\to0^+}\Big[\QBV I[L]+\tfrac12\{I[L],I[L]\}_L-\hbar\Delta_LI[L]\Big]_{\hbar^{n+1}}=O_{n+1}\in\Oloc(\sE),\quad \mathrm{gh}\,O_{n+1}=1,\quad s_0O_{n+1}=0,\notag\\
+I\ \text{lifts to order}\ \hbar^{n+1}\iff[O_{n+1}]=0\in H^1(\Oloc(\sE),s_0).\label{s02:eq:obstruction}
+\end{gather}
+The lifts up to homotopy are classified by $H^0(\Oloc(\sE),s_0)$: couplings modulo field redefinitions.
+\item A homotopy $I(t)[L]+\dd t\,\Psi(t)[L]$ obeys the equation of (2) with $\QBV+\dd_t$: $\partial_tI(t)[L]=\QBV\Psi(t)[L]+\{I(t)[L],\Psi(t)[L]\}_L-\hbar\Delta_L\Psi(t)[L]$.
+\end{enumerate}
+\end{axiom}

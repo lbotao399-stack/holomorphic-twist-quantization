@@ -1,0 +1,290 @@
+% ============================================================================================
+% s05_existence: existence with full N=1 super-Poincare symmetry, the cubic anomaly, the matched coupling
+% (Paper III, Sections 4.1-4.2: Theorem 4.1, Corollary 4.3, Proposition 4.4, Theorem 4.5, Theorem 4.6).
+% Full proofs: papers/III_twist/supp_allloop.tex, Sections S.3.1-S.3.5. Local macros carry the prefix sOfive.
+% ============================================================================================
+\providecommand{\sOfiveA}{\mathbb{A}_{\mathrm{sp}}} % leak-ok (macro)
+\providecommand{\sOfivedA}{\dd_{\mathbb{A}}} % leak-ok (macro)
+\providecommand{\sOfivekap}[1]{\kappa^{\cR}_{(#1)}} % leak-ok (macro)
+\providecommand{\sOfiveadm}{\Oloc^{\mathrm{adm}}(\Ehol)} % leak-ok (macro)
+\providecommand{\sOfivesupp}[1]{\ghlink{papers/III_twist/supp_allloop.tex}{Supplement~\S S.3.#1}} % leak-ok (macro)
+
+\section{Existence and the matched coupling}\label{sec:existence}
+
+\storyline{Which physical quantizations exist, and which holomorphic quantization is the twist of each?}{\eqref{s05:eq:anomaly} and the matched coupling~\eqref{eq:Wbar-hbar}}
+
+\subsection{Quantization with every super-Poincar\'e Ward identity}
+
+\begin{definition}[Rigid ghosts and the extended action]\label{s05:def:rigid}
+Constant ghosts of ghost number one; Chevalley--Eilenberg differential of Axiom~\ref{ax:spinors}~\cite{MPW,Brandt}; $S(\xi)$ of~\eqref{eq:S0}:
+\begin{equation}\label{s05:eq:dA}
+\begin{gathered}
+\sOfiveA:=\C\big[\xi^a,\bar\xi^{\dot a},c^\mu,\omega^{\mu\nu}\big],\qquad \xi,\bar\xi\ \text{even},\quad c,\omega\ \text{odd},\qquad \Delta_{\rm can}(\xi,\bar\xi,c,\omega)=\big(-\tfrac12,-\tfrac12,-1,0\big),\\
+\sOfivedA\omega^{\mu\nu}=-\omega^\mu{}_\rho\,\omega^{\rho\nu},\qquad
+\sOfivedA c^\mu=-\omega^\mu{}_\nu\,c^\nu+2\ii\,\xi^a(\sigma^\mu)_{a\dot b}\bar\xi^{\dot b},\\
+\sOfivedA\xi^a=+\tfrac\ii2\omega_{\mu\nu}\,\xi^b(S_L^{\mu\nu})_b{}^a,\qquad
+\sOfivedA\bar\xi^{\dot a}=-\tfrac\ii2\omega_{\mu\nu}(S_R^{\mu\nu})^{\dot a}{}_{\dot b}\,\bar\xi^{\dot b},\\
+S_{\rm ext}:=S(\xi)+\!\int\!\dd^4x\,\big(\delta_{\rm sp}\varphi^\Lambda\big)\varphi^\ddagger_\Lambda-\!\int\!\dd^4x\,2\ii\,\xi^a(\sigma^\rho)_{a\dot b}\bar\xi^{\dot b}\,V_\rho{}^A\ghc^\ddagger_A,\\
+\delta_{\rm sp}:=(c^\mu+\omega^\mu{}_\nu x^\nu)\partial_\mu+\tfrac\ii2\omega_{\mu\nu}S^{\mu\nu}+\bar\xi^{\dot a}\bar Q_{\dot a},\qquad
+s_{\rm ext}:=\QBV+\sOfivedA+\{S_{\rm ext}-\SfreeBV,-\},\qquad s_{\rm ext}^2=0 .
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{definition}[Cubic anomaly]\label{s05:def:cubic}
+$\fg=\fg_{\rm ss}\oplus\mathfrak a$ compact reductive, $\cR$ finite dimensional, Hermitian $t_A$, basis $e_{\mathsf a}$ of $\mathfrak a$, diagonal Abelian charges $q_{\mathsf a,I}$, free factors $\mathfrak a_0$:
+\begin{equation}\label{s05:eq:cubic}
+\begin{gathered}
+(t_{\mathsf a})^I{}_J=q_{\mathsf a,I}\,\delta^I{}_J,\qquad \mathfrak a_0:=\big\{x^{\mathsf a}e_{\mathsf a}\in\mathfrak a:\ x^{\mathsf a}q_{\mathsf a,I}=0\ \ \forall I\big\},\qquad
+\sOfivekap{ABC}:=\tfrac12\tr_\cR\big(t_A\{t_B,t_C\}\big),\\
+\sOfivekap{ABC}\big|_{\fg}=0\quad\Longleftrightarrow\quad
+\tr_\cR\big(t_{(A}t_Bt_{C)}\big)=0,\qquad \textstyle\sum_I q_{\mathsf a,I}\,q_{\mathsf b,I}\,q_{\mathsf c,I}=0,\qquad \tr_\cR\big(t_{\mathsf a}\,t_Bt_C\big)=0 ,
+\end{gathered}
+\end{equation}
+($\mathsf a,\mathsf b,\mathsf c$ label the basis of $\mathfrak a$, $A,B,C\in\fg_{\rm ss}$); on each irreducible summand $t_{\mathsf a}t_{\mathsf b}$ is scalar and $t_C$ traceless.
+\end{definition}
+
+\begin{theorem}[Existence with full $\mathcal N=1$ super-Poincar\'e symmetry]\label{thm:existence}
+On flat $\RR^4$ take $\fg,\cR$ of Definition~\ref{s05:def:cubic}, a kinetic matrix $K$, a Fayet--Iliopoulos parameter $\zeta\in\mathfrak a^*$, $m_{\mathsf a}\in\End_\fg(\cR)$, and
+\begin{equation}\label{s05:eq:hyp}
+\begin{gathered}
+W\in\big(\Sym^{\le3}\cR^*\big)^\fg,\qquad \Wb\in\big(\Sym^{\le3}\cR\big)^\fg,\qquad \sOfivekap{ABC}=0\ \ \forall A,B,C\in\fg,\\
+\text{(Ab)}\quad \mathfrak a\neq0:\ \ W,\Wb\ \text{cubic, and}\ \ghc^{\mathsf a}(\bar\Phi m_{\mathsf a}\Phi)_D\ \text{completed by its}\ s_{\rm ext}\ghc^{\mathsf a}\text{-terms}.
+\end{gathered}
+\end{equation}
+Then $S_{\rm ext}$ has an all-order quantization $\{S_{\rm int}[L]\}_{L>0}$, polynomial in $\sOfiveA$, with local counterterms of $\Delta_{\rm can}\le4$:
+\begin{equation}\label{s05:eq:qme}
+\rbox{(\QBV+\sOfivedA)S_{\rm int}[L]+\tfrac12\{S_{\rm int}[L],S_{\rm int}[L]\}_L-\hbar\Delta_LS_{\rm int}[L]=0\qquad\forall L>0 .}
+\end{equation}
+The freedom at each order; the Fayet--Iliopoulos term, with its one-loop singular counterterm in $\Qstd$ (zero in $\Qsplit$):
+\begin{equation}\label{s05:eq:freedom}
+\begin{gathered}
+\delta(g_{\rm ss},K,\zeta,W,\Wb),\qquad t_{\mathsf a}\mapsto t_{\mathsf a}+\epsilon\tau_{\mathsf a}\ \ \big(\partial_\epsilon\sOfivekap{ABC}\big|_{\epsilon=0}=0,\ \ \tau_{\mathsf a}\cdot W=\tau_{\mathsf a}\cdot\Wb=0\big),\\
+\text{cubic couplings among}\ \mathfrak a_0,\qquad \text{field and antifield redefinitions};\qquad \Big\{\int\dd^4x\,D^{\mathsf a},S_{\rm int}[L]\Big\}_L=0,\\
+\rbox{\delta S^{\rm CT}_{\hbar^1}\ni-\hbar\,\frac{\alphag\,\tr_\cR(t_{\mathsf a})}{2g\,\eps}\int\dd^4x\,D^{\mathsf a} .}
+\end{gathered}
+\end{equation}
+\origin{cubic anomaly $\sOfivekap{ABC}$: the one-loop triangle, protected at all loops by Adler--Bardeen; Fayet--Iliopoulos term: the scalar tadpole on $D^{\mathsf a}$}
+\end{theorem}
+
+\begin{proof}
+Axiom~\ref{ax:costello} over $(\sOfiveA,\sOfivedA)$, degree $\le4-\sum_{\rm ext}\Delta_{\rm can}$ in $\QLF$; \cite[\S7, \S9(a), \S10]{Brandt}; Adler--Bardeen~\cite[\S5]{MPW};
+Abelian families: (Ab), Theorem~\ref{thm:anomaly}(2); tadpole: $P^{\rm split}_{\phi\bar\phi}=0$ (Lemma~\ref{lem:blocks}), \eqref{s02:eq:heat}:
+\begin{equation*}
+\begin{gathered}
+s_{\rm ext}O_{n+1}=0,\qquad O_{n+1}=\sum_dr_d^{(n+1)}\Omega^{\rm anom}_d+\text{(Abelian)}+s_{\rm ext}S^{\rm fin}_{n+1},\qquad S_{{\rm int},n+1}\mapsto S_{{\rm int},n+1}-S^{\rm fin}_{n+1},\\
+\tr_{\fg_{\rm ad}}\big(\ad_x^3\big)=0=\tr_\cR\big((x^At_A)^3\big)=\sOfivekap{ABC}\,x^Ax^Bx^C\ \Longrightarrow\ r_d^{(1)}=0\ \Longrightarrow\ r_d^{(n+1)}=0,\\
+gD^{\mathsf a}(0)\,\tr_\cR(t_{\mathsf a})\int\!\frac{\dd^4q}{(2\pi)^4}\,\mathcal D_{\eps,L}(q)=\frac{\alphag\,\tr_\cR(t_{\mathsf a})}{2g}\Big(\frac1\eps-\frac1L\Big)D^{\mathsf a}(0),\qquad \Big\{\int\dd^4x\,D^{\mathsf a},S_{\rm int}[L]\Big\}_L=0 .
+\end{gathered}
+\end{equation*}
+$P(\eps,L)$, $\SsusyBV$ at zero momentum are free of $D^{\mathsf a},D^\ddagger_{\mathsf a}$; freedom: closed ghost-number-zero functionals~\cite{MPW,Brandt}.
+Full proof: \sOfivesupp{1}; repository: \ghkey{fi-check}{computation}.
+\end{proof}
+
+\begin{corollary}[Poincar\'e-supercharge existence for $\mathcal N=4$ super Yang--Mills]\label{cor:n4-existence}
+At the $\mathcal N=4$ couplings each compact reductive $\fg$ has an all-order quantization with the Poincar\'e supersymmetry of $\mathfrak{psu}(2,2|4)$~\cite{BBS2006,BB2006}:
+\begin{equation}\label{s05:eq:n4}
+\cR=\C^3\otimes\fg_{\rm ad},\qquad W=+\tfrac g6\,\varepsilon_{ijk}\,\kappa_{AE}C^E{}_{BC}\,\Phi^{iA}\Phi^{jB}\Phi^{kC},\qquad \Wb=W^\dagger .
+\end{equation}
+\origin{cubic anomaly $\sOfivekap{ABC}=0$ by skewness of the adjoint action}
+\end{corollary}
+
+\begin{proof}
+$(\ad_x)^{\mathsf T_\kappa}=-\ad_x$; the centre acts by zero on adjoint fields, $\mathfrak a_0=\mathfrak a$; the $R$--gauge--gauge trace at $r_i=\frac23$~\cite[\S2.1]{IW2003}:
+\begin{equation*}
+\sOfivekap{ABC}x^Ax^Bx^C=3\,\ii^3\tr_{\fg_{\rm ad}}\big(\ad_x^3\big)=0,\qquad \tr_\cR(t_{\mathsf a})=0,\qquad \big(1+3(\tfrac23-1)\big)\tr_{\fg_{\rm ad}}(t_At_B)=0 .
+\end{equation*}
+$W$ is invariant as $C_{ABC}$ is; the $\SU(4)_R$-rotated supercharges are unobstructed~\cite[\S3.1--3.2]{BBS2006},~\cite[\S3.2]{BB2006}.
+\end{proof}
+
+\begin{proposition}[Restriction of rigid ghosts commutes with renormalization]\label{prop:restriction}
+Transport a quantization of Theorem~\ref{thm:existence} along $\QGF_{\rm cov}(\hchg{\sigma})$, from $\QLF=\QGF_{\rm cov}(0)$ to $\Qstd=\QGF_{\rm cov}(1)$; restrict
+\begin{equation}\label{s05:eq:restrict}
+\xi^+=\bar\xi^{\dot a}=c^\mu=\omega^{\mu\nu}=0\qquad\Longrightarrow\qquad \sOfiveA\to\C[\xi^-],\qquad \sOfivedA\to0 .
+\end{equation}
+This commutes with Wick contraction, counterterms, $\Delta_L$ and sources; at fixed arity it is polynomial in $\xi^-$; at $\xi^-=1$ it quantizes $S(\xi_0)$.
+\end{proposition}
+
+\begin{proof}
+$\mathbb I:=(\xi^+,\bar\xi^{\dot a},c^\mu,\omega^{\mu\nu})$; BV operations are $\sOfiveA$-linear; $k$: the $\xi^-$-degree of a ghost-number-zero
+monomial in fields $\varphi_1,\dots,\varphi_m$, ${\rm gh}(\varphi_j)\ge{\rm gh}(\ghc^\ddagger)=-2$; by~\eqref{s05:eq:dA} and $\{Q_-,Q_-\}=0$:
+\begin{equation*}
+\sOfivedA\mathbb I\subset\mathbb I,\qquad \sOfiveA/\mathbb I=\C[\xi^-],\qquad 0=k+\textstyle\sum_{j=1}^m{\rm gh}(\varphi_j)\ge k-2m\ \Longrightarrow\ k\le2m .\qedhere
+\end{equation*}
+\end{proof}
+
+\subsection{The anomaly criterion and the matched coupling}
+
+\begin{axiom}[Input: towers of quantizations~\cite{GoerssJardine}]\label{s05:ax:towers}
+Each $\sT^{(n)}$ is a Kan complex; a weak equivalence (w.e.) is bijective on all $\pi_k$; five lemma, Milnor sequence:
+\begin{equation}\label{s05:eq:towers}
+\begin{gathered}
+f\ \text{w.e. mod}\ \hbar^n,\ \text{bijective on extensions and their symmetries}\ \Rightarrow\ f\ \text{w.e. mod}\ \hbar^{n+1},\\
+f\ \text{w.e. mod}\ \hbar^{n}\ \ \forall n<\infty\ \Rightarrow\ f\ \text{w.e. at}\ n=\infty .
+\end{gathered}
+\end{equation}
+\end{axiom}
+
+\begin{definition}[Admissible local complex]\label{s05:def:adm}
+$W,\Wb$ cubic of $R$-charges $\pm2$; $r_I:=R(\phi^I)$; ${\rm tdeg},{\rm wt}$ of Axiom~\ref{ax:fields}; local functionals invariant under translations, $G$, $\mathrm U(2)_{\rm tw}$:
+\begin{equation}\label{s05:eq:adm}
+\begin{gathered}
+\mathrm U(2)_{\rm tw}:=\text{stabilizer of }Q_-\text{ in }\Spin(4)\times\mathrm U(1)_R,\\
+\Oloc^{{\rm adm},k}(\sE),\ \Oloc^{{\rm adm},k}(\Ehol):=\big\{{\rm tdeg}={\rm gh}-R=k,\ \ {\rm wt}(\text{density})=\Delta_{\rm can}+\tfrac12R+{\rm tdeg}=4+k\big\},\\
+{\rm wt}(\iota)={\rm wt}(\pi)=0,\qquad {\rm wt}(\PacZ)=-1\qquad\Longrightarrow\qquad\pi_\infty(S_{\rm int})=\Ihol\ \ \ (r_I\in(0,2)).
+\end{gathered}
+\end{equation}
+The antibracket preserves the grading; masses and Fayet--Iliopoulos terms are included (\sOfivesupp{2}).
+\end{definition}
+
+\begin{calculation}[The wheels: the cubic anomaly as the holomorphic obstruction]\label{s05:calc:wheel}
+\step{1}{Graph} Figure~\ref{s05:fig:outdeg}(b): three $\ghc\gamma\beta$ vertices in cyclic order on $[\eps,L]$; the adjoint $\ghb\ghc\ghc$ wheel is routed identically.
+\begin{center}
+\begin{tikzpicture}[x=1cm, y=1cm, scale=0.85, lbl/.style={font=\fontsize{7}{8.4}\selectfont}, tag/.style={font=\fontsize{7}{8.4}\selectfont\bfseries},
+  hv/.style={circle, fill=PineGreen!85!black, inner sep=1.3pt},
+  hext/.style={line width=0.7pt, draw=PineGreen!85!black}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-1.15, 0.70) {(a)};
+    \node[hv] (v) at (0,0) {};
+    \draw[fhol] (v) -- (-0.85, 0);
+    \draw[fhol] (0.75, 0.50) -- (v);
+    \draw[fhol] (0.75, -0.50) -- (v);
+    \node[lbl, anchor=east] at (-0.85, 0) {$\ghb_A$};
+    \node[lbl, anchor=west] at (0.75, 0.50) {$\ghc^B$};
+    \node[lbl, anchor=west] at (0.75, -0.50) {$\ghc^C$};
+    \node[lbl] at (0, -0.85) {$-g\,C^A{}_{BC}$};
+  \end{scope}
+  \begin{scope}[shift={(3.05,0)}]
+    \node[hv] (v) at (0,0) {};
+    \draw[fhol] (v) -- (-0.85, 0);
+    \draw[fhol] (0.75, 0.50) -- (v);
+    \draw[fhol] (0.75, -0.50) -- (v);
+    \node[lbl, anchor=east] at (-0.85, 0) {$\beta^I$};
+    \node[lbl, anchor=west] at (0.75, 0.50) {$\gamma_J$};
+    \node[lbl, anchor=west] at (0.75, -0.50) {$\ghc^A$};
+    \node[lbl] at (0, -0.85) {$-\ii g\,(t_A)^J{}_I$};
+  \end{scope}
+  \begin{scope}[shift={(6.10,0)}]
+    \node[hv] (v) at (0,0) {};
+    \draw[fhol] (-0.85, 0) -- (v);
+    \draw[fhol] (0.75, 0.50) -- (v);
+    \draw[fhol] (0.75, -0.50) -- (v);
+    \node[lbl, anchor=east] at (-0.85, 0) {$\gamma_I$};
+    \node[lbl, anchor=west] at (0.75, 0.50) {$\gamma_J$};
+    \node[lbl, anchor=west] at (0.75, -0.50) {$\gamma_K$};
+    \node[lbl] at (0, -0.85) {$+\partial^I\partial^J\partial^K\Wb$};
+  \end{scope}
+  \begin{scope}[shift={(10.75,0.0)}]
+    \node[tag] at (-2.05, 0.70) {(b)};
+    \node[hv] (w1) at (90:0.72) {};
+    \node[hv] (w2) at (210:0.72) {};
+    \node[hv] (w3) at (330:0.72) {};
+    \draw[fhol] (w1) -- node[lbl, above left=-1.5pt] {$q$} (w2);
+    \draw[fhol] (w2) -- node[lbl, below=1pt] {$q+p_2$} (w3);
+    \draw[fhol] (w3) -- node[lbl, above right=-1.5pt] {$q-p_1$} (w1);
+    \draw[hext] (w1) -- (90:1.15) node[lbl, right] {$\ghc^A(p_1)$};
+    \draw[hext] (w2) -- (210:1.20) node[lbl, left] {$\ghc^B(p_2)$};
+    \draw[hext] (w3) -- (330:1.20) node[lbl, right] {$\ghc^C(p_3)$};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Gauge $\dbar^*$, green lines $\Phol(\eps,L)$. (a) Vertex factors of $-\Ihol$, out-degrees $1,1,0$. (b) The matter wheel, $p_1+p_2+p_3=0$.}
+\label{s05:fig:outdeg}
+\end{center}
+\step{2}{Rules} Vertices $-\ii g\,(t_A)^J{}_I$; lines $\Phol(q)$, $\Phol(q+p_2)$, $\Phol(q-p_1)$; the obstruction replaces one line in turn by $\Khol_\eps$.
+\step{3}{Integral} Orient $\Phol$ and $\Khol_L$ from $(\ghb,\beta)$ to $(\ghc,\gamma)$, Figure~\ref{s05:fig:outdeg}(a); a connected graph $\Gamma$ of $\Ihol$ (Axiom~\ref{ax:hol}) obeys
+\begin{equation}\label{s05:eq:outdeg}
+\begin{gathered}
+{\rm outdeg}(\ghb\ghc\ghc)={\rm outdeg}(\ghc\gamma\beta)=1,\ \ {\rm outdeg}(\Wb)=0\ \Rightarrow\\
+\#E(\Gamma)=\textstyle\sum_{v}{\rm outdeg}(v)\le\#V(\Gamma),\ \ b_1(\Gamma)=\#E(\Gamma)-\#V(\Gamma)+1\le1 ,
+\end{gathered}
+\end{equation}
+so the obstruction graphs are the one-loop wheels, convergent without counterterms.
+\step{4}{Value} Cyclicity pairs the six label orders into two triples; the adjoint trace vanishes by skewness:
+\begin{equation}\label{s05:eq:wheel}
+\rbox{\frac1{3!}\sum_{\sigma\in S_3}(-\ii g)^3\tr_\cR\big(t_{\sigma(A)}t_{\sigma(B)}t_{\sigma(C)}\big)=\ii g^3\,\sOfivekap{ABC},\qquad
+\tr_{\fg_{\rm ad}}\big(\ad_x^3\big)=0 .}
+\end{equation}
+The matter class is injective in $\sOfivekap{ABC}$~\cite[\S4.2]{Williams}, Abelian components included (\sOfivesupp{3}):
+\begin{equation}\label{s05:eq:wheel-class}
+\Big[\int_{\C^2}\Omega\wedge\big[\sOfivekap{ABC}\,\ghc^A\wedge\partial_{+\dot a}\ghc^B\wedge\partial_+{}^{\dot a}\ghc^C\big]_{(0,2)}\Big]=0\ \ \text{in}\ H^1\big(\Oloc(\Ehol),\shol\big)\quad\Longleftrightarrow\quad\sOfivekap{ABC}=0 .
+\end{equation}
+\origin{cubic anomaly $\sOfivekap{ABC}$: the matter wheel; the adjoint wheel vanishes for every compact $\fg$}
+\end{calculation}
+
+\begin{theorem}[Weak equivalence and anomaly criterion]\label{thm:anomaly}
+$\fg$ compact reductive, $\deg W,\deg\Wb\le3$, $r_I\in(0,2)$ if massless. (1) For $1\le n\le\infty$, $\Ttwist$ (Definition~\ref{def:twist})
+is a weak equivalence:
+\begin{equation}\label{s05:eq:we}
+\begin{gathered}
+\Ttwist:\sT^{(n)}_{\Qstd}\big(\sE,\SsusyBV+S_{\rm int}\big)\xrightarrow{\ \rm w.e.\ }\sT^{(n)}_{\dbar^*}\big(\Ehol,\Ihol\big),\\
+\big[O_{n+1}\big(\Ttwist(S_{\rm int})\big)\big]=\pi_\infty\big[O_{n+1}(S_{\rm int})\big]\in H^1\big(\Oloc(\Ehol),\shol\big).
+\end{gathered}
+\end{equation}
+(2) In gauge $\dbar^*$ the effective interaction stops at one loop, and the anomaly criterion holds:
+\begin{equation}\label{s05:eq:anomaly}
+\rbox{\begin{gathered}
+S_{{\rm hol,int},n}[L]=0\ \ (n\ge2),\\
+\sT^{(\infty)}_{\Qstd}\big(\sE,\SsusyBV+S_{\rm int}\big)\neq\emptyset\quad\Longleftrightarrow\quad\sOfivekap{ABC}=0\ \ \forall A,B,C\in\fg .
+\end{gathered}}
+\end{equation}
+\origin{dressing $\Xi_L$, gauge transport $(t,t')$ and Gaussian pushforward $\pi$ act on towers; cubic anomaly $\sOfivekap{ABC}$ (Calculation~\ref{s05:calc:wheel})}
+\end{theorem}
+
+\begin{proof}
+(1) Dressing, transport, pushforward (Propositions~\ref{prop:dressing}, \ref{prop:pushforward}, Theorem~\ref{thm:gauge-lift}) act on families,
+commute with truncation and intertwine $\QBV+\dsusy-\hbar\Delta_L$ with $\dbar-\hbar\Dhol_L$; $\Pac(L,\infty)\to\delta^{(4)}\PacZ$:
+\begin{equation*}
+\begin{gathered}
+\hbar^nO^{\rm hol}_{n+1}[L]\,\ee^{-\Ttwist(S_{\rm int})[L]/\hbar}=\pi\,\ee^{\hbar\dP{\Pac(L,\infty)}}\Big(\hbar^nO_{n+1}[L]\,\ee^{-S_{\rm split}[L]/\hbar}\Big)+\mathrm O(\hbar^{n+1}),\\
+\pi_\infty\circ s_0=\shol\circ\pi_\infty,\qquad \pi_\infty:H^k\big(\Oloc(\sE),s_0\big)\xrightarrow{\ \cong\ }H^k\big(\Oloc(\Ehol),\shol\big)\quad\text{(Theorem~\ref{thm:contraction})}.
+\end{gathered}
+\end{equation*}
+Fibres: $H^0$-torsors, symmetries $H^{-1}$, acted on by $\pi_\infty$; Axiom~\ref{s05:ax:towers}. (2) $b_1=n\le1$ at $\hbar^n$ by~\eqref{s05:eq:outdeg};
+obstruction~\eqref{s05:eq:wheel-class}. Full proof: \sOfivesupp{3}.
+\end{proof}
+
+\begin{definition}[Flavour data]\label{s05:def:flavour}
+$F\subset{\rm Aut}_\fg(\cR)^R$ a preserved compact flavour group; $\mu\in\End_\fg(\fg)$; $m\in\ff$; $\Ihol(\Wb')[L]$: the quantization of Axiom~\ref{ax:hol} at $\Wb'$:
+\begin{equation}\label{s05:eq:flavour}
+\begin{gathered}
+\ff:=\End_\fg(\cR)^R,\qquad \mathrm{Marg}:=\big\{P(\gamma)\in(\Sym^3\cR)^\fg:\ R(P)=2\big\},\qquad \Wb'\in\Wb+\hbar\mathrm{Marg}[[\hbar]],\\
+(m\cdot\Wb)(\gamma):=\partial^I\Wb(\gamma)\,m^J{}_I\gamma_J,\qquad \Stab_\ff(\Wb):=\ker\big(m\mapsto m\cdot\Wb\big),\\
+\mathcal G(\mu):=\int_{\C^2}\Omega\wedge\big[\mu^B{}_A\ghb_B\ghc^A\big]_{(0,2)},\qquad
+\mathcal M(m):=-\int_{\C^2}\Omega\wedge\big[m^J{}_I\gamma_J\beta^I\big]_{(0,2)} .
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{theorem}[The matched coupling]\label{thm:coupling}
+$\fg=\fg_{\rm ss}\oplus\mathfrak a$ compact reductive, $r_I\in(0,2)$, $\sOfivekap{ABC}=0$ on $\fg$. (1) For $\mathfrak a=0$ and for $F$-invariant parts
+($\mathfrak a\neq0$: Theorem~\ref{thm:admissible}):
+\begin{equation}\label{s05:eq:def-cohom}
+\begin{gathered}
+\shol\mathcal M(m)=-\int_{\C^2}\Omega\wedge\big[(m\cdot\Wb)(\gamma)\big]_{(0,2)},\\
+H^{-1}\big(\sOfiveadm,\shol\big)\cong\Stab_\ff(\Wb),\qquad H^0\big(\sOfiveadm,\shol\big)\cong\mathrm{Marg}\big/\ff\cdot\Wb .
+\end{gathered}
+\end{equation}
+(2) Each $F$-equivariant $S_{\rm int}\in\sT^{(\infty)}_{\Qstd}(\sE,\SsusyBV+S_{\rm int})$ has a \emph{matched coupling}, unique modulo $\exp(\hbar\ff^F[[\hbar]])$ and BV homotopy:
+\begin{equation}\label{eq:Wbar-hbar}
+\rbox{\begin{gathered}
+\Wb(\hbar)=\Wb+\sum_{n\ge1}\hbar^n\,\Wb_n,\qquad \Wb_n\in\mathrm{Marg}^F,\\
+\ee^{-\Ttwist(S_{\rm int})[L]/\hbar}-\ee^{-\Ihol(\Wb(\hbar))[L]/\hbar}\in\im\big(\dbar-\hbar\Dhol_L\big)\qquad\forall L>0,\\
+\big(\mathrm{Marg}/\ff\cdot\Wb\big)^F=0\quad\Longrightarrow\quad\Wb(\hbar)=\Wb .
+\end{gathered}}
+\end{equation}
+For $\mathfrak a\neq0$ the summands of Theorem~\ref{thm:admissible} add matched charge and bracket deformations, unique also modulo $\exp(\hbar\End(\mathfrak a)[[\hbar]])$.
+\origin{matched coupling $\Wb(\hbar)$: the antichiral vertex enters trees alone, so each discrepancy is a class in $\mathrm{Marg}/\ff\cdot\Wb$}
+\end{theorem}
+
+\begin{proof}
+(1) Weight count (\ghlink{papers/III_twist/supp_deformations.tex}{Supplement, Lemma S.7.1}). (2) Induction from $\pi_\infty(S_{\rm int})=\Ihol$;
+the twist has weight and degree zero, commutes with $F$; the $\Wb$-vertex enters trees alone~\eqref{s05:eq:outdeg}:
+\begin{equation*}
+\begin{gathered}
+\Oloc^{{\rm adm},-1}=\big\langle\mathcal G(\mu),\mathcal M(m)\big\rangle,\qquad \Oloc^{{\rm adm},0}=\big\langle\dbar\text{-kinetic terms},\ \text{cubic vertices},\ \mathrm{Marg}\text{-vertices}\big\rangle,\\
+j_n:=\text{order-}\hbar^n\text{ discrepancy class}\in H^0\big(\sOfiveadm,\shol\big)^F\cong\big(\mathrm{Marg}/\ff\cdot\Wb\big)^F,\qquad [\Wb_n]:=-j_n,\\
+\hbar^n\Wb_n\ \text{adds}\ -\hbar^n\Big[\textstyle\int_{\C^2}\Omega\wedge\big[\Wb_n(\gamma)\big]_{(0,2)}\Big]\ \text{at order}\ \hbar^n .
+\end{gathered}
+\end{equation*}
+Uniqueness: flavour rotations $\gamma\mapsto\ee^{\hbar m}\gamma$, generated by $\mathcal M(m)$, free of loop corrections. Full proof: \sOfivesupp{5}.
+\end{proof}

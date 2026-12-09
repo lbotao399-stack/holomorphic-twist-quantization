@@ -1,0 +1,301 @@
+% Section 9 (writer E): every loop order -- one source, the recursion, ordinary cuts and cut forests; the two-loop
+% supercharge of a general N=1 theory (fan, five cuts), three field strengths, gauge path and scheme at two loops.
+% Sources: source/reader_export/08_8_the_recursion...md (wording); ../II_costello/sec8_twoloop.tex and sec3 Step 4
+% (equations); stage31/q2general, stage31/twoloop, stage36/ch7_1 (repository records).
+\providecommand{\snineLoc}{\operatorname{Loc}}
+\tikzset{s09ctv/.style={rectangle, draw=BrickRed!85!black, fill=BrickRed!12, minimum size=2.7mm, inner sep=0pt, line width=0.65pt},
+  s09ln/.style={line width=0.65pt, draw=black!85}, s09lab/.style={font=\scriptsize}, s09tag/.style={font=\footnotesize\bfseries},
+  s09q4/.style={circle, fill=black, minimum size=2.3mm, inner sep=0pt}}
+
+\section{Every loop order and the two-loop supercharge}\label{sec:allloops}
+\storyline{Which graphs give $s_n\mathcal O$ at every order, and what is $Q_2$ of a general $\mathcal N=1$ theory?}{\eqref{eq:cf-sum}, \eqref{s09:eq:q2}}
+
+\subsection{One source and the recursion}
+
+\begin{definition}[Joined flow, tree dressing]\label{s09:def:flow}
+$\mathrm{Fl}_{\eps,L}$, $s_{\hbar,L,\eps}$, $S^B$, $A^B_\eps$, $[X]_{\hbar^n,\rm irr}$ of Definition~\ref{s04:def:insert}, $\mathcal E_\tau$ of~\eqref{s03:eq:Etau}, $X_R[L]$ of Definition~\ref{def:renop}; local $A,B,X$:
+\begin{equation}\label{s09:eq:flow}
+\mathrm{Fl}^{\rm c}_{\eps,L}(A;B):=\big[\mathrm{Fl}_{\eps,L}(AB)\big]_{A\text{ joined to }B},\qquad T_L(X):=\big[X_R[L]\big]_{\hbar^0}\quad(\text{vertices }-S_{\rm int},\ \text{lines }P(0,L)).
+\end{equation}
+\end{definition}
+
+\begin{proposition}[One-source master identity]\label{prop:one-source}
+For $0<\eps<L$, local $\mathcal O$, $\mathcal O^B:=\mathcal O^B_\eps$, the two arguments split into five insertions:
+\begin{equation}\label{s09:eq:master}
+s_{\hbar,L,\eps}\,\mathcal O_\eps[L]=\mathrm{Fl}_{\eps,L}\big(\QBV\mathcal O^B+\{S^B,\mathcal O^B\}_\eps-\hbar\Delta_\eps\mathcal O^B\big)-\tfrac1\hbar\,\mathrm{Fl}^{\rm c}_{\eps,L}\big(\mathcal E_\eps(S^B);\mathcal O^B\big),
+\end{equation}
+\begin{equation}\label{s09:eq:five}
+\begin{aligned}
+&\QBV\mathcal O^B+\{S^B,\mathcal O^B\}_\eps-\hbar\Delta_\eps\mathcal O^B=\underbrace{s_0\mathcal O}_{\text{classical}}+\underbrace{\{S^B,\mathcal O^B\}_{\check K_\eps}}_{\text{(I) cut at }\mathcal O}\ \underbrace{-\hbar\Delta_\eps\mathcal O^B}_{\text{(II) self-cut}}+\underbrace{s_0(\mathcal O^B-\mathcal O)+\{S^B-S_{\rm int},\mathcal O^B\}_0}_{\text{(V) counterterm vertices}},\\
+&\mathcal E_\eps(S^B)=\underbrace{\tfrac12\{S^B,S^B\}_{\check K_\eps}}_{\text{(III) cut between vertices}}\ \underbrace{-\hbar\Delta_\eps S^B}_{\text{(IV) bulk tadpole}}+\underbrace{s_0(S^B-S_{\rm int})+\tfrac12\{S^B-S_{\rm int},S^B-S_{\rm int}\}_0}_{\text{(V) counterterm vertices}}.
+\end{aligned}
+\end{equation}
+\origin{(I): operator cut $\Cop$; (III): bulk cut $\Cbulk$; (V): action counterterm $\FS$, operator counterterm $\FO$ (Theorem~\ref{thm:origin}).}
+\end{proposition}
+\begin{proof}
+Lemma~\ref{lem:one-source}, $[\mathrm{Fl}_{\eps,L}(\mathcal E_\eps(S^B)\,\mathcal O^B)]_{\mathcal O\text{-conn}}=\mathrm{Fl}^{\rm c}_{\eps,L}(\mathcal E_\eps(S^B);\mathcal O^B)$; the split of Lemma~\ref{s04:lem:split}, self-cut kept.
+\end{proof}
+
+\begin{theorem}[Recursion for the loop corrections]\label{thm:recursion}
+Let the master equation hold at scale $L$ modulo $\hbar^{n+1}$ (Definition~\ref{def:qme}), $s_0,\dots,s_{n-1}$ be known with counterterms $(s_m\mathcal O)^{\rm CT}_k(\eps)$, $k\le n-m$. Then
+\begin{equation}\label{eq:recursion}
+\rbox{T_L(s_n\mathcal O)=\lim_{\eps\to0^+}\Big[s_{\hbar,L,\eps}\,\mathcal O_\eps[L]-\sum_{m=0}^{n-1}\hbar^m\,(s_m\mathcal O)_\eps[L]\Big]_{\hbar^n}}
+\end{equation}
+exists; $s_n\mathcal O$ is local, $L$-independent; $s_n$ has order $n+1$ on $\mathcal F$: $[\cdots[s_n,a_1],\dots,a_k](1)=0$ for $k>n+1$, $a_i\in\mathcal F$.
+\origin{the five insertions of Proposition~\ref{prop:one-source}, minus the lower $s_m\mathcal O$ flowed to $L$.}
+\end{theorem}
+\begin{proof}
+Proposition~\ref{prop:ward}; $\Gamma$ a graph of~\eqref{s09:eq:master}, $G$ its component at the insertion with $\mathcal O$ removed, $k$ lines from $G$ to $\mathcal O$:
+\[
+\begin{gathered}
+\lim_{\eps\to0^+}[\cdots]=(\shb\mathcal O)_R[L]-\sum_{m<n}\hbar^m(s_m\mathcal O)_R[L]=\hbar^n(s_n\mathcal O)_R[L]+\mathrm O(\hbar^{n+1}),\\
+\ell(\Gamma)=\ell(G)+k-1\le n\ \Rightarrow\ k\le n+1;\qquad \text{spectator letters: flows of the lower }s_m\mathcal O,\ \text{subtracted}.
+\end{gathered}
+\]
+\end{proof}
+
+\subsection{Ordinary cuts and the cut-forest formula}
+
+Keep every cut ordinary, $K_\eps$, as in Lemma~\ref{lem:one-source}: the contact $-K_0$ and the lower $s_m\mathcal O$ of~\eqref{eq:recursion} become one subtraction.
+
+\begin{definition}[Ordinary-cut graphs, cores, collision values]\label{def:cf-graphs}
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item An \emph{ordinary-cut graph} $\Gamma$: $\mathcal O$-connected, of Lemma~\ref{lem:one-source}, root $\mathcal O^B$, vertices $S^B$, lines $P(\eps,L)$, one \emph{mark}:
+\[
+K_\eps\ \text{in}\ \{S^B,\mathcal O^B\}_\eps\ (\text{root cut}),\quad K_\eps\ \text{in}\ {-\tfrac1{2\hbar}}\{S^B,S^B\}_\eps\mathcal O^B\ (\text{bulk cut}),\quad -\hbar\Delta_\eps\ (\text{self-cut}),\quad \QBV;
+\]
+$A_\Gamma$: its irreducible value, weight $-\frac1\hbar$ on a marked non-root vertex; $\operatorname{ord}\Gamma:=\#\text{loops}+\sum\text{counterterm orders}$.
+\item A \emph{core} $\gamma\subseteq\Gamma$ is connected, bridgeless and contains the mark; \emph{root core} if $\mathcal O^B\in\gamma$, \emph{bulk core} otherwise. \emph{Minimal cores} $\gamma_c$: the cut with its two ends; the marked vertex; the self-cut loop.
+\item \emph{Collision value} (each subtracted term a \emph{stratum}); $[X]_{\le0}$ keeps the terms $\eps^{-k}\log^j\eps$, $k,j\ge0$, of $X$ as $\eps\to0^+$:
+\begin{equation}\label{s09:eq:loc}
+\snineLoc(\gamma):=\Big[\bar R(\gamma)-\sum_{\gamma'\subsetneq\gamma\ \text{core}}\snineLoc(\gamma')\star\bar R(\gamma/\gamma')\Big]_{\le0},\qquad
+\snineLoc(\gamma_c)\in\big\{\{A,B\}_0,\ \QBV A,\ [-\hbar\Delta_\eps A]_{\le0}\big\};
+\end{equation}
+$\bar R$ adds the counterterm vertices of $S^B$, $\mathcal O^B$ on subgraphs avoiding the mark; $\gamma/\gamma'$ carries $\snineLoc(\gamma')$ at the contracted vertex.
+\item Root and bulk collision sums:
+\[
+\snineLoc^{\rm root}_n:=\sum_{\gamma\ \text{root core},\ \operatorname{ord}\gamma=n}\snineLoc(\gamma),\qquad \snineLoc^{\rm bulk}_n:=\sum_{\gamma\ \text{bulk core},\ \operatorname{ord}\gamma=n}\snineLoc(\gamma).
+\]
+\end{enumerate}
+\end{definition}
+
+\noindent The tree stratum replaces $K_\eps$ by $K_0$ (Figure~\ref{s09:fig:cutforest}); proper times $\tau_e=\eps u_e$, on each external-momentum monomial:
+\begin{equation}\label{s09:eq:rescale}
+\begin{gathered}
+\snineLoc(\gamma)\big|_{\text{one loop}}=\big[\mathcal I_{\Gamma,c}\big(\check K_\eps;P(\eps,L)\big)\big]_{\le0},\qquad
+\bar R(\gamma)=\eps^{-k}\!\int_{[1,L/\eps]^{e_\gamma}}\!f_\gamma(u)\,\dd^{e_\gamma}u,\quad f_\gamma\ \text{homogeneous},\\
+\snineLoc(\gamma_\triangle)=\frac1{16\pi^2}\int_{[1,\infty)^2}\Big[\frac{1}{(1+a+b)^2}-\frac{1}{(a+b)^2}\Big]\dd a\,\dd b=\frac1{16\pi^2}\int_2^\infty(u-2)\Big[\frac1{(1+u)^2}-\frac1{u^2}\Big]\dd u=\frac{\log\frac23}{16\pi^2},
+\end{gathered}
+\end{equation}
+$e_\gamma$: uncut lines of $\gamma$; $\gamma_\triangle$: scalar triangle cut at $\mathcal O$, zero momentum, $(4\pi)^{-2}(\sum_e\tau_e)^{-2}$, the $-\log\frac32$ of Lemma~\ref{lem:nolog}; alone, the ordinary cut grows as $\log\frac L\eps$.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[scale=0.68]
+  \begin{scope}[shift={(0,0)}]
+    \fill[black!7, rounded corners=6pt] (-1.05,-0.35) -- (1.05,-0.35) -- (1.05,2.25) -- (-1.05,2.25) -- cycle;
+    \node[fins] (O) at (0,0) {}; \node[fvtx] (v) at (-0.7,1.0) {}; \node[fvtx] (w) at (0.7,1.0) {}; \node[fvtx] (u) at (0,1.9) {};
+    \node[fvtx] (z) at (1.75,2.25) {};
+    \draw[fcut] (O)--(v); \draw[s09ln] (O)--(w); \draw[s09ln] (v)--(w); \draw[s09ln] (v)--(u); \draw[s09ln] (w)--(u);
+    \draw[s09ln] (u)--(z); \draw[s09ln] (z)--(2.2,2.6); \draw[s09ln] (z)--(2.2,1.9);
+    \node[s09lab, left] at (v) {$v$}; \node[s09lab, right] at (w) {$w$}; \node[s09lab, above] at (u) {$u$};
+    \node[s09lab] at (0.3,-0.7) {core $\gamma$, bridge $uz$}; \node[s09tag] at (-1.3,2.4) {(a)};
+  \end{scope}
+  \begin{scope}[shift={(5.0,0)}]
+    \node[s09ctv] (Ov) at (-0.35,0.45) {}; \node[fvtx] (w) at (0.7,1.0) {}; \node[fvtx] (u) at (0,1.9) {};
+    \draw[s09ln] (Ov)--(w); \draw[s09ln] (Ov) to[bend left=18] (w); \draw[s09ln] (Ov)--(u); \draw[s09ln] (w)--(u);
+    \node[s09lab, left=2pt] at (Ov) {$\{\,,\}_0$};
+    \node[s09lab] at (0.1,-0.7) {$\snineLoc(\gamma_c)\star\bar R(\gamma/\gamma_c)$}; \node[s09tag] at (-1.3,2.4) {(b)};
+  \end{scope}
+  \begin{scope}[shift={(9.6,0)}]
+    \node[s09ctv] (T) at (0,0.55) {}; \node[fvtx] (u) at (0,1.9) {};
+    \draw[s09ln] (T) to[bend left=30] (u); \draw[s09ln] (T) to[bend right=30] (u);
+    \node[s09lab, right=3pt] at (T) {$\snineLoc(\gamma_1)$};
+    \node[s09lab] at (0.1,-0.7) {$\snineLoc(\gamma_1)\star\bar R(\gamma/\gamma_1)$}; \node[s09tag] at (-1.3,2.4) {(c)};
+  \end{scope}
+  \begin{scope}[shift={(14.0,0)}]
+    \fill[black!7, rounded corners=6pt] (-0.95,0.75) -- (0.95,0.75) -- (0.95,1.6) -- (-0.95,1.6) -- cycle;
+    \node[fins] (O) at (0,0) {}; \node[fvtx] (v) at (-0.65,1.15) {}; \node[fvtx] (w) at (0.65,1.15) {};
+    \draw[s09ln] (O)--(v); \draw[s09ln] (O)--(w); \draw[fcut] (v) to[bend left=35] (w); \draw[s09ln] (v) to[bend right=35] (w);
+    \node[s09lab] at (0,-0.7) {bulk core, $\snineLoc^{\rm bulk}_n=0$}; \node[s09tag] at (-1.3,2.4) {(d)};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) Ordinary-cut graph, cut $\mathcal Ov$, core $\gamma$ shaded; (b) tree stratum; (c) stratum $\gamma_1=\{\mathcal O,v,w\}$; (d) bulk core.}
+\label{s09:fig:cutforest}
+\end{figure}
+
+\begin{theorem}[Cut-forest formula in the heat-kernel regularization]\label{thm:cutforest}
+Hypotheses of Theorem~\ref{thm:recursion}; counterterms of $\mathcal O$, $S_{\rm int}$ and the $s_m\mathcal O$ in $\C[\eps^{-1},\log\eps]$.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item Collision: the bracket of~\eqref{s09:eq:loc} is $\snineLoc(\gamma)+\mathrm O(\eps\log^j\eps)$, $\snineLoc(\gamma)$ local, $L$-independent, in $\C[\eps^{-1},\log\eps]$.
+\item Sum rule: the singular parts agree, and $s_n\mathcal O$ is the $\eps^0$ term of
+\begin{equation}\label{eq:cf-sum}
+\rbox{s_n\mathcal O=\snineLoc^{\rm root}_n-\sum_{m=0}^{n-1}(s_m\mathcal O)^{\rm CT}_{n-m}(\eps)}
+\end{equation}
+\item Bulk cores: $\snineLoc^{\rm bulk}_n=0$, which fixes $\delta S_n$ modulo $s_0$-closed terms.
+\item Low orders: $\snineLoc^{\rm root}_0=\QBV\mathcal O+\{S_{\rm int},\mathcal O\}_0=s_0\mathcal O$; at $n=1$,~\eqref{eq:cf-sum} is~\eqref{eq:origin}.
+\end{enumerate}
+\origin{$\snineLoc^{\rm root}_n$: root cores cut at $\mathcal O$ ($\Cop$) or between vertices ($\Cbulk$); counterterm vertices ($\FS$, $\FO$).}
+\end{theorem}
+\begin{proof}
+(1) After rescaling a sector has long lines growing, short lines of order $1$; the cut ($u=1$) is short:
+\[
+\begin{gathered}
+\text{short core }\gamma'\subsetneq\gamma\Rightarrow\snineLoc(\gamma')\star\bar R(\gamma/\gamma')\ \text{(subtracted)},\quad
+\text{short cluster off the mark}\Rightarrow\bar R~\text{\cite[Ch.~2]{Costello}};\\
+\text{cores share the mark}\Rightarrow\text{Bogoliubov recursion~\cite{BogoliubovParasiuk,Hepp1966}};\qquad \text{tail beyond }\tfrac L\eps:\ \mathrm O(\eps\log^j\eps).
+\end{gathered}
+\]
+(2), (3) As in Paper~I, Theorem~\Iref{thm:cutforest}, bridges finite, Lemma~\ref{lem:one-source} for the limit:
+\[
+\begin{aligned}
+&\sum_{\Gamma}A_\Gamma=\sum_{n\ge0}\hbar^n\Big[\mathrm{Fl}_{\eps,L}(\snineLoc^{\rm root}_n)-\tfrac1\hbar\mathrm{Fl}^{\rm c}_{\eps,L}(\snineLoc^{\rm bulk}_n;\mathcal O^B)\Big]_{\rm irr}+o(1)\\
+&\qquad\longrightarrow\ \mathrm{Fl}\Big(\sum_{n\ge0}\hbar^n\Big[s_n\mathcal O+\sum_{m<n}(s_m\mathcal O)^{\rm CT}_{n-m}\Big]\Big),\\
+&\snineLoc^{\rm bulk}_n=o(1)\ \ (\text{master equation at }L),\qquad \snineLoc^{\rm root}_n-s_n\mathcal O-\sum_{m<n}(s_m\mathcal O)^{\rm CT}_{n-m}=o(1)\ \ (\text{induction on }n);
+\end{aligned}
+\]
+a polynomial in $\eps^{-1},\log\eps$ tending to $0$ vanishes. (4) Minimal cores at order $0$.
+\end{proof}
+
+\subsection{The two-loop supercharge from the standard gauge}
+
+\begin{definition}[Fan, cell $R_2$, chain tensor]\label{s09:def:fan}
+$X|_{3\to2}$: the part of $X$ taking three letters of $\mathcal O$ (Definition~\ref{def:letters}) to two. In $\Qstd$ (Proposition~\ref{prop:std-gauge}), Figure~\ref{s09:fig:twoloop}(a), $\tau_e$ the proper time of line $e$:
+\begin{equation}\label{s09:eq:fan}
+\begin{gathered}
+\text{spokes }k_j:\mathcal O\to v_j,\quad\text{rails }q_1=v_0v_1,\ q_2=v_1v_2,\qquad k_0=p_1+q_1,\quad k_1=q_2-q_1,\quad k_2=p_2-q_2,\\
+k_j^*=\alpha_jp_1+\beta_jp_2,\qquad R_2:=\Big\{(\alpha,\beta)\in\Delta^2\times\Delta^2:\tfrac{\alpha_0}{\beta_0}\ge\tfrac{\alpha_1}{\beta_1}\ge\tfrac{\alpha_2}{\beta_2}\Big\},\qquad \vol R_2=\tfrac{(1/2)^2}{3!}=\tfrac1{24},
+\end{gathered}
+\end{equation}
+$p_{1,2}$: outputs at $v_{0,2}$; $k_j^*$: spoke momenta at the Kirchhoff saddle ($U$: Kirchhoff polynomial); $R_2^{(c)}$: the $(\alpha,\beta)$ with $\tau_c=\min_e\tau_e$;
+\begin{equation}\label{s09:eq:chain}
+\begin{gathered}
+(S_X)_{EE'}:=\partial_E\partial_{E'}(s_0X),\qquad \mathsf B_2(X,Y,Z):=S_XMS_YMS_Z,\qquad I_c[f]:=\textstyle\int_{R_2^{(c)}}f\,\dd^2\alpha\,\dd^2\beta,\\
+M_{\ghc^A\ft{}_B}=-M_{\ft{}_B\ghc^A}=4\,\delta^A{}_B,\quad M_{\bar\phi_I\psit{}^J}=-M_{\psit{}^J\bar\phi_I}=-\ii\sqrt2\,\delta_I{}^J,
+\end{gathered}
+\end{equation}
+other entries of $M$ zero; $D^{(2)}[E,E']:=(\nabla_{+\dot a}\nabla_{+\dot b}E)(\nabla_+{}^{\dot a}\nabla_+{}^{\dot b}E')$; $X_{i_k}$ at $x_{i_k}$ in $\mathcal O=X_1\cdots X_m$, $x(\alpha):=\sum_k\alpha_kx_{i_k}$; $\epsilon_{\rm K}(i)$: Koszul sign of moving $X_{i_0}X_{i_1}X_{i_2}$ to the front; $\mathcal O_{\widehat i}$: the rest.
+\end{definition}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=0.86cm,y=0.78cm]
+  \begin{scope}[shift={(0,0)}]
+    \node[s09tag] at (-3.4,2.3) {(a)};
+    \node[fins] (O) at (0,0) {}; \fxi{O}{200}{0.40cm}
+    \node[s09lab, anchor=north] at (0,-0.2) {$X_{i_0}X_{i_1}X_{i_2}$};
+    \node[fvtx] (v0) at (-1.6,1.5) {}; \node[fvtx] (v1) at (0,1.7) {}; \node[fvtx] (v2) at (1.6,1.5) {};
+    \draw[s09ln] (O) -- node[left=1pt, s09lab] {$k_0$} (v0);
+    \draw[s09ln] (O) -- node[right=-1pt, s09lab, pos=0.55] {$k_1$} (v1);
+    \draw[s09ln] (O) -- node[right=1pt, s09lab] {$k_2$} (v2);
+    \draw[s09ln] (v0) -- node[above, s09lab] {$q_1$} (v1); \draw[s09ln] (v1) -- node[above, s09lab] {$q_2$} (v2);
+    \draw[s09ln] (v0) -- (-2.2,2.0); \draw[s09ln] (v2) -- (2.2,2.0);
+    \node[s09lab, anchor=south] at (-2.2,2.0) {$E(x(\alpha))$}; \node[s09lab, anchor=south] at (2.2,2.0) {$E'(x(\beta))$};
+    \node[s09lab] at (0,2.05) {$S_Y$}; \node[s09lab] at (-1.85,1.15) {$S_X$}; \node[s09lab] at (1.85,1.15) {$S_Z$};
+  \end{scope}
+  \begin{scope}[shift={(6.0,0)}]
+    \node[s09tag] at (-1.6,2.4) {(b)};
+    \node[fins] (O) at (0,0) {}; \fxi{O}{200}{0.40cm}
+    \node[fvtx] (a) at (-0.6,1.3) {}; \node[fvtx] (c) at (0.85,1.4) {};
+    \draw[s09ln] (O) to[bend left=22] node[left, s09lab] {$e$} (a); \draw[s09ln] (O) to[bend right=22] node[right=-1pt, s09lab, pos=0.4] {$e'$} (a);
+    \draw[s09ln] (O)--(c); \draw[s09ln] (a)--(c);
+    \draw[s09ln] (a)--(-1.1,1.85); \draw[s09ln] (c)--(1.35,1.85);
+    \node[s09lab] at (0.1,-0.55) {bubble};
+  \end{scope}
+  \begin{scope}[shift={(10.6,0)}]
+    \node[s09tag] at (-1.6,2.4) {(c)};
+    \node[fins] (O) at (0,0) {}; \fxi{O}{200}{0.40cm}
+    \node[fvtx] (a) at (-0.85,1.35) {}; \node[s09q4] (q) at (0.7,1.35) {};
+    \draw[s09ln] (O) -- node[left, s09lab] {$k_0$} (a);
+    \draw[s09ln] (O) to[bend left=14] node[left=-1pt, s09lab, pos=0.6] {$k_1$} (q); \draw[s09ln] (O) to[bend right=14] node[right, s09lab] {$k_2$} (q);
+    \draw[s09ln] (a) -- (q);
+    \draw[s09ln] (a)--(-1.35,1.85); \draw[s09ln] (q)--(1.2,1.85);
+    \node[s09lab] at (0.1,-0.55) {cubic--quartic};
+  \end{scope}
+\end{tikzpicture}
+\caption{Two-loop graphs of $\Qstd$ on three letters ($\otimes$, dashed ghost $\xi$): (a) fan; (b) bubble; (c) cubic--quartic.}
+\label{s09:fig:twoloop}
+\end{figure}
+
+\begin{calculation}[The five cuts of the fan]\label{s09:calc:fan}
+Cut $c\in\{k_0,k_1,k_2,q_1,q_2\}$ with $\check K_\eps(c)$, other lines $\mathcal D_{\eps,L}$ (Axiom~\ref{ax:heat}), vertices $S_X,S_Y,S_Z$, rails $M$, colour open in $\mathsf B_2$; numerators, $(a\,b):=a_{+\dot a}b_+{}^{\dot a}$:
+\begin{equation}\label{s09:eq:Nc}
+\begin{gathered}
+N_{k_0}=(k_1q_1)(k_2q_2),\qquad N_{k_1}=-(k_0p_1)(k_2q_2),\qquad N_{k_2}=-(k_0p_1)(k_1q_1),\qquad N_{q_1}=(k_2q_2)(k_0k_1),\\
+N_{q_2}=-(k_0p_1)(k_1k_2),\qquad U^{-2}N_c\big|_{\rm saddle}=(p_1p_2)^2\,\tau_c\,\tau_{k_0}\tau_{k_1}\tau_{k_2}\,U^{-4}.
+\end{gathered}
+\end{equation}
+$\tau_c$ cancels the contact $-K_0$; the slice $\tau_c=\eps$ is the flat measure on $R_2^{(c)}$; cut $c$ gives $\frac{\alpha_g^2}{32g^4}\mathsf B_2(X,Y,Z)_{EE'}I_c[1]\,D^{(2)}[E,E']$:
+\begin{equation}\label{s09:eq:fansum}
+\begin{gathered}
+\lim_{\eps\to0^+}\int\!\frac{\dd^4q_1\,\dd^4q_2}{(2\pi)^8}\,N_c\,\check K_\eps(c)\!\prod_{e\neq c}\!\mathcal D_{\eps,L}(e)=\frac{(p_1p_2)^2}{(16\pi^2)^2}\,I_c[1],\qquad
+\rbox{\textstyle\sum_{c}I_c[1]=\tfrac{3}{72}=\tfrac1{24}=\vol R_2}\\
+I_{k_0}[1]=I_{k_2}[1]=\tfrac{27\log3-41\log2-1}{72},\qquad I_{k_1}[1]=\tfrac{24\log3-36\log2-1}{72},\qquad I_{q_1}[1]=I_{q_2}[1]=\tfrac{3+59\log2-39\log3}{72}
+\end{gathered}
+\end{equation}
+\origin{operator cut $\Cop$ on the spokes $k_0,k_1,k_2$, bulk cut $\Cbulk$ on the rails $q_1,q_2$: root cores of order $2$.}
+\end{calculation}
+
+\begin{theorem}[Two-loop supercharge of a general $\mathcal N=1$ theory]\label{thm:twoloop}
+Minimal subtraction in $\Qstd$; $\fg$ compact, $\cR$ unitary, $\tr_\cR(t_{(A}t_Bt_{C)})=0$, $\deg\Wb\le3$; order $g^3$, $g^2\Wb$, letters $\ghc,\ft,\bar\phi,\psit$:
+\begin{equation}\label{s09:eq:q2}
+\rbox{\begin{aligned}Q_2\mathcal O\big|_{3\to2}=\frac{\alpha_g^2}{32\,g^4}\sum_{(i_0,i_1,i_2)}&\epsilon_{\rm K}(i)\sum_{E,E'}\mathsf B_2(X_{i_0},X_{i_1},X_{i_2})_{EE'}\\
+&\times\int_{R_2}\dd^2\alpha\,\dd^2\beta\,\big(\nabla_{+\dot a}\nabla_{+\dot b}E\big)(x(\alpha))\,\big(\nabla_+{}^{\dot a}\nabla_+{}^{\dot b}E'\big)(x(\beta))\,\mathcal O_{\widehat i}\end{aligned}}
+\end{equation}
+$(i_0,i_1,i_2)$ distinct; all colours and derivative orders; $W$, mass and linear terms absent.
+\origin{the fan, sole two-loop root core: operator cut $\Cop$ on the spokes, bulk cut $\Cbulk$ on the rails.}
+\end{theorem}
+\begin{proof}
+Tiling; bubble lines $e,e'$, momenta $k_e,k_{e'}$; quartic graphs ($d$: input derivative order); lower term of~\eqref{eq:recursion}:
+\[
+\begin{gathered}
+\textstyle\sum_{c}I_c[f]=\int_{R_2}f\,\dd^2\alpha\,\dd^2\beta,\qquad
+\tau_e\,\bar k_e=\tau_{e'}\,\bar k_{e'}\Rightarrow k_{e,+\dot a}\,k_{e',+}{}^{\dot a}=0,\qquad
+\deg N=2+d<4+d,\\
+-\hbar(s_1\mathcal O)_\eps[L]:\ \text{fan with its cut loop shrunk}=\text{bubble or current-free self-loop}=0.
+\end{gathered}
+\]
+$N^{\Qstd}=N^{\rm hol}$ on the holomorphic plane (\ghkey{q2general}{tensors $\mathsf B_2$}, \ghkey{twoloop}{two-loop graphs}); Proposition~\ref{prop:Qn-from-sn} reads $Q_2$.
+\end{proof}
+
+\begin{corollary}[Three field strengths]\label{ex:fff}
+$\mathsf h^{ABC}$ symmetric invariant, derivative order $0$, \eqref{s09:eq:planar} per face of $\mathfrak u(N)$:
+\begin{resultbox}
+\begin{align}
+Q_2\big[\mathsf h^{ABC}\ft{}_A\ft{}_B\ft{}_C\big]&=\frac{\alpha_g^2}{\sqrt2\,g}\,(\mathsf h^{ABC}t_At_Bt_C)^I{}_J\,D^{(2)}[\bar\phi_I,\psit{}^J],\label{s09:eq:fff}\\
+Q_2\tr(\cdots\ft\,\ft\,\ft\cdots)\big|_{3\to2,\,\rm face}&=\frac{N^2\alpha_g^2}{24\,g}\big(D^{(2)}[\ghc,\ft]-D^{(2)}[\ft,\ghc]\big).\label{s09:eq:planar}
+\end{align}
+\end{resultbox}
+\origin{the fan of Theorem~\ref{thm:twoloop}: operator cuts on the spokes, bulk cuts on the rails.}
+\end{corollary}
+\begin{proof}
+\eqref{s09:eq:q2} at order $0$, six orders $i$, outputs $(\bar\phi,\psit)$, $(\psit,\bar\phi)$; gauge outputs $\mathsf h^{ABC}(\ad_A\ad_B\ad_C)$: invariant, antisymmetric, $0$:
+\[
+\mathsf B_2(\ft{}_A,\ft{}_B,\ft{}_C)_{\bar\phi_I\psit^J}=32\sqrt2g^3(t_At_Bt_C)^I{}_J,\qquad \frac{6\cdot2\cdot32\sqrt2}{24}\,\frac{\alpha_g^2}{32g^4}\,g^3=\frac{\alpha_g^2}{\sqrt2\,g};
+\]
+planar face: \ghkey{q2general}{per-face check}, residual $4\cdot10^{-14}$, the value of Paper~I, Proposition~\Iref{prop:s2-fff}.
+\end{proof}
+
+\begin{proposition}[Gauge path and scheme at two loops]\label{s09:prop:consistency}
+(1) Gauge homotopy along $\QGF_{\hchg{t},0}$, $\QGF_{1,\hchg{t'}}$ (Lemma~\ref{lem:homotopy}), generator $\hbar u_{1,t}+\hbar^2u_{2,t}$ (Definition~\ref{s08:def:canonical}); (2) scheme change $\delta_n$, $\Wb_n$ (Definition~\ref{def:freedoms}):
+\begin{equation}\label{s09:eq:scheme}
+\begin{gathered}
+\Wb\longmapsto\Wb+\textstyle\sum_{n\ge1}\hbar^n\Wb_n,\\
+\partial_ts_2^t=[s_1^t,u_{1,t}]+[s_0,u_{2,t}],\qquad
+Q_2'=Q_2+\partial_1Q_1+\partial_2Q_0+[Q_0,\delta_2]+\big(Q_1+\partial_1Q_0\big)\delta_1-\delta_1Q_1',\\
+\rbox{\big[s_2\mathcal O|_{3\to2}\big]^{\QGF_{\hchg{t},0},\,\QGF_{1,\hchg{t'}}}_{\rm hol}=\big[s_2\mathcal O|_{3\to2}\big]^{\Qstd}_{\rm hol},\qquad Q_2'\mathcal O\big|_{3\to2}=Q_2\mathcal O\big|_{3\to2},\qquad Q_0Q_2+Q_2Q_0+Q_1Q_1=0}
+\end{gathered}
+\end{equation}
+on three-letter words, in (1) without a $\Wb$ vertex; $u_{n,t}$: $\partial_tP_t$ on an uncut line or the boundary kernel on the cut; $\partial_kQ_n:=\partial_{\Wb}Q_n\cdot\Wb_k$; $[X]_{\rm hol}$: holomorphic part.
+\origin{gauge transport $u_{n,t}$ (Theorem~\ref{thm:transport}); scheme: operator counterterm $\FO$ ($\delta_n$), action counterterm $\FS$ ($\Wb_n$).}
+\end{proposition}
+\begin{proof}
+$\hbar^2$ part of $\partial_t\shb=[\shb,u_t]$; number of separated letters:
+\[
+\begin{gathered}
+\text{(1)}\ \QGF_{1,t'}:\ u_t=0;\qquad \text{(2)}\ Q_0\ \text{raises},\ Q_1\ \text{keeps on pairs},\ \text{counterterms keep or raise};\\
+\text{(1)}\ \QGF_{t,0}:\ \text{bubbles}=0,\ \text{quartic graphs}\big|_{\rm hol}=0,\ \text{fan numerators linear in }\bar k_e.
+\end{gathered}
+\]
+Closure: $\hbar^2$ part of $\shb^2=0$, Proposition~\ref{prop:pairs}; records: \ghkey{q2general}{closure}, \ghkey{transport2}{transport}.
+\end{proof}
