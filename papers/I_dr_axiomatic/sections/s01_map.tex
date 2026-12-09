@@ -1,68 +1,63 @@
 \section{Map: from the origin formula to the physical effects}\label{sec:map}
 
-\begin{figure}[!htb]
+\storyline{Where does each physical effect come from?}{from one of the four terms below; Figure~\ref{s01:fig:map}}
+
+\begin{resultbox}
+\begin{equation*}
+\hbar\,s_1\mathcal O=\underbrace{\Cop(\mathcal O)}_{\text{operator cut}}+\underbrace{\Cdef(\mathcal O)}_{\text{defect cut}}
++\hbar\,\underbrace{\FS(\mathcal O)}_{\text{action counterterm}}+\hbar\,\underbrace{\FO(\mathcal O)}_{\text{operator counterterm}}
+\tag*{\small Thm.~\ref{thm:origin}}
+\end{equation*}
+\end{resultbox}
+
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[
   font=\small, >=Stealth,
   orig/.style={draw=RoyalBlue!80!black, line width=0.6pt, fill=RoyalBlue!5, rounded corners=1.5pt,
-    minimum width=3.6cm, minimum height=0.78cm, align=center, inner sep=2pt},
+    text width=4.3cm, minimum height=0.95cm, align=center, inner sep=2.5pt},
   eff/.style={draw=black!55, line width=0.5pt, fill=black!2, rounded corners=1.5pt,
-    minimum height=0.8cm, align=left, inner sep=3pt, text width=8.4cm},
-  zero/.style={draw=black!35, dashed, line width=0.5pt, rounded corners=1.5pt, minimum width=3.6cm,
-    minimum height=0.7cm, align=center, inner sep=2pt, text=black!60},
+    text width=8.7cm, minimum height=0.95cm, align=left, inner sep=3pt},
+  zero/.style={draw=black!35, dashed, line width=0.5pt, rounded corners=1.5pt, text width=4.3cm,
+    minimum height=0.8cm, align=center, inner sep=2pt, text=black!60},
   arr/.style={->, line width=0.55pt, draw=RoyalBlue!70!black},
   arrd/.style={->, line width=0.5pt, draw=black!45, dashed}]
-\node[orig] (E)  at (0, 0)    {$\oE$: operator cut at $x$\\[-1pt]{\scriptsize hat remainder of each letter}};
-\node[orig] (Ds) at (0,-1.25) {$\oDs$: defect cut, $O(\xi)$\\[-1pt]{\scriptsize evanescent Fierz defect $\times$ pole}};
-\node[orig] (Db) at (0,-2.5)  {$\oDb$: defect cut, $O(\xi^0)$\\[-1pt]{\scriptsize chiral matter, $t+t^{\mathsf T}\neq0$}};
-\node[orig] (F)  at (0,-3.75) {$\oF=\{\delta S_1,\mathcal O\}$\\[-1pt]{\scriptsize finite restoring counterterm}};
-\node[orig] (R)  at (0,-5.0)  {$\oR=s_0\mathcal O_1-(s_0\mathcal O)_1$\\[-1pt]{\scriptsize operator redefinition}};
-\node[zero] (S)  at (0,-6.15) {singular counterterms\\[-1pt]{\scriptsize cancel: Prop.~\ref{prop:sing-cancel}}};
-\node[eff] (e1) at (7.9, 0)  {pure SYM kernel on $(\ghc,\ft)$, every $\partial_{+\dot a}$ pattern\\[-1pt]{\scriptsize Thm.~\ref{thm:puresym-s1}, Thm.~\ref{thm:alld}}};
-\node[eff] (e2) at (7.9,-1.05)  {$\partial_{+\dot a}\to\nabla_{+\dot a}$ at every power of $g$\\[-1pt]{\scriptsize Prop.~\ref{prop:covariant}, Prop.~\ref{prop:matter-fullg}}};
-\node[eff] (e3) at (7.9,-2.1)  {matter kernel, Konishi pair, glueball $C_2(\cR)$ term\\[-1pt]{\scriptsize Thm.~\ref{thm:general-s1}, Calc.~\ref{calc:konishi}, \eqref{eq:glueball-q1}}};
-\node[eff] (e4) at (7.9,-3.15)  {$\Wb$ terms; $W(\phi)$, masses, linear terms drop out\\[-1pt]{\scriptsize Thm.~\ref{thm:general-s1}}};
-\node[eff] (e5) at (7.9,-4.2)  {$\mathcal N=4$: Konishi $2\gamma_{\mathcal K}$, lift $\gamma_{\mathcal K}/2$, $\mathfrak{psl}(4|4)$\\[-1pt]{\scriptsize Thm.~\ref{thm:n4}}};
-\node[eff] (e6) at (7.9,-5.25)  {field-equation and $s_0$-exact terms; classes unchanged\\[-1pt]{\scriptsize Calc.~\ref{calc:glueball}, Def.~\ref{def:pages}}};
-\node[eff] (e7) at (7.9,-6.3)  {every loop order from ordinary-cut cores\\[-1pt]{\scriptsize Thm.~\ref{thm:cutforest}, Prop.~\ref{prop:s2-fff}}};
-\node[draw=RoyalBlue!60!black, dashed, rounded corners=2pt, inner sep=3pt, fit=(Ds)(Db), label={[font=\small,text=RoyalBlue!80!black]left:$\oD$}] (D) {};
-\foreach \a/\b in {E/e1,Ds/e1,E/e2,Ds/e2,E/e3,Ds/e3,Db/e3,Ds/e4}{\draw[arr] (\a.east) -- (\b.west);}
-\draw[arr] (D.east) -- (e5.west);
-\foreach \a/\b in {F/e6,R/e6,S/e7}{\draw[arrd] (\a.east) -- (\b.west);}
+\def\dy{1.32}
+\node[orig] (E)  at (0, 0)       {operator cut $\Cop$\\[-1pt]{\scriptsize $\{S_d,\mathcal O\}_d-s_0\mathcal O$ at the insertion}};
+\node[orig] (Ds) at (0,-1*\dy)   {SUSY defect cut $\CdefS$\\[-1pt]{\scriptsize $\Delta_0$ linear in the supersymmetry ghost}}; % leak-ok: defined on the spot (node text)
+\node[orig] (Db) at (0,-2*\dy)   {BRST defect cut $\CdefB$\\[-1pt]{\scriptsize $\Delta_0$ without supersymmetry ghost}}; % leak-ok: defined on the spot (node text)
+\node[orig] (F)  at (0,-3*\dy)   {action counterterm $\FS$\\[-1pt]{\scriptsize $\{\delta S_1,\mathcal O\}$}};
+\node[orig] (R)  at (0,-4*\dy)   {operator counterterm $\FO$\\[-1pt]{\scriptsize $s_0\delta_1\mathcal O-\delta_1(s_0\mathcal O)$}};
+\node[zero] (S)  at (0,-5*\dy)   {singular counterterms\\[-1pt]{\scriptsize cancel (Prop.~\ref{prop:sing-cancel})}};
+\node[eff] (e1) at (7.9, 0)      {pure SYM: $s_1$ on ghost and curvature, every derivative\\[-1pt]{\scriptsize Thm.~\ref{thm:puresym-s1}, Thm.~\ref{thm:alld}}};
+\node[eff] (e2) at (7.9,-1*\dy)  {partial $\to$ covariant derivatives at every power of $g$\\[-1pt]{\scriptsize Prop.~\ref{prop:covariant}, Prop.~\ref{prop:matter-fullg}}};
+\node[eff] (e3) at (7.9,-2*\dy)  {chiral matter, any representation; Konishi operator\\[-1pt]{\scriptsize Thm.~\ref{thm:general-s1}, Calc.~\ref{calc:konishi}}};
+\node[eff] (e4) at (7.9,-3*\dy)  {supersymmetry of the action restored at one loop\\[-1pt]{\scriptsize Prop.~\ref{prop:restoring}}};
+\node[eff] (e5) at (7.9,-4*\dy)  {representatives change, cohomology classes stay\\[-1pt]{\scriptsize Calc.~\ref{calc:glueball}, Def.~\ref{def:pages}}};
+\node[eff] (e6) at (7.9,-5*\dy)  {$\mathcal N=4$ data; every loop order from one-cut graphs\\[-1pt]{\scriptsize Thm.~\ref{thm:n4}, Thm.~\ref{thm:cutforest}}};
+\foreach \a/\b in {E/e1,E/e2,Ds/e2,E/e3,Ds/e3,Db/e3,Ds/e4,F/e4}{\draw[arr] (\a.east) -- (\b.west);}
+\foreach \a/\b in {R/e5,F/e5,S/e6}{\draw[arrd] (\a.east) -- (\b.west);}
+\draw[arr] (Ds.east) -- (e6.west);
 \end{tikzpicture}
-\caption{Origins (left, the terms of \eqref{eq:origin}) and the effects they produce (right). Solid: changes the
-class; dashed: changes representatives or organizes higher loops.}
+\caption{Origins (left; defect cut split by order in the supersymmetry ghost, its quadratic part cancels $\FS$ on letters)
+and effects (right). Solid: changes a class; dashed: changes representatives or organizes higher loops.}
 \label{s01:fig:map}
 \end{figure}
-
-\begin{resultbox}
-\begin{align}
-\hbar\,s_1\mathcal O&=\oE(\mathcal O)+\oD(\mathcal O)+\hbar\,\oF(\mathcal O)+\hbar\,\oR(\mathcal O)
-&&\text{Theorem~\ref{thm:origin}}\notag\\
-Q_1\big(\kappa_{AB}f_{++}{}^Af_{++}{}^B\big)&=\frac{g^2C_2(\fg)}{4\pi^2}\,\kappa_{AB}\big(\nabla_{+\dot a}f_{++}{}^A\big)\bar\lambda^{\dot aB}
--\frac{\ii\sqrt2\,g^2C_2(\cR)}{4\pi^2}\big(\nabla_{+\dot a}\psi_+{}^I\big)\big(\nabla_+{}^{\dot a}\bar\phi_I\big)
-&&\text{\eqref{eq:glueball-q1}}\notag\\
-\gamma_{\mathcal K}&=\frac{3g^2N}{4\pi^2},\qquad \text{Konishi lift }\tfrac12\gamma_{\mathcal K}
-&&\text{Theorem~\ref{thm:n4}}\notag\\
-s_n\mathcal O&=C_n-\sum_{m=0}^{n-1}(s_m\mathcal O)^{\rm CT}_{n-m}
-&&\text{Theorem~\ref{thm:cutforest}}\notag
-\end{align}
-\end{resultbox}
 
 \begin{center}
 \small
 \begin{tabular}{@{}lll@{}}
 \toprule
-step & question & section\\
+term studied & question & section\\
 \midrule
 data & fields, action, BMHV, subtraction & \ref{sec:axioms}, \ref{sec:definitions}\\
-sources & the origin formula and its four terms & \ref{sec:origins}\\
-$\oF$ & the finite counterterm that restores supersymmetry & \ref{sec:restoration}\\
-all terms at once & the glueball, panel by panel & \ref{sec:glueball}\\
-$\oE+\oDs$ & pure SYM letters, every derivative and power of $g$ & \ref{sec:puresym}, \ref{sec:allorders}\\
-$\oE+\oDs+\oDb$ & chiral matter in any representation & \ref{sec:general}\\
-$\mathcal N=4$ & the superconformal data & \ref{sec:n4}\\
-all loops & ordinary cuts and the two-loop test & \ref{sec:allloops}\\
+all four & the origin formula and its proof & \ref{sec:origins}\\
+action counterterm & the $\delta S_1$ that restores supersymmetry & \ref{sec:restoration}\\
+counterterms, one operator & the glueball, graph by graph & \ref{sec:glueball}\\
+operator cut & pure SYM, every derivative and power of $g$ & \ref{sec:puresym}, \ref{sec:allorders}\\
+$+$ BRST defect cut & chiral matter in any representation & \ref{sec:general}\\
+defect cut & $\mathcal N=4$ in dimensional reduction & \ref{sec:n4}\\
+all four, all loops & ordinary cuts and the two-loop test & \ref{sec:allloops}\\
 \bottomrule
 \end{tabular}
 \end{center}

@@ -51,15 +51,15 @@ Results not shown in full: a figure + one sum/table line + `\ghkey{key}{text}` o
 
 Section s04 proves the origin formula (from Paper I Theorem 4.4, eq. (bmhv-s1)) and every later section uses it:
 \[
-\hbar\,s_1\mathcal O=\oE(\mathcal O)+\oD(\mathcal O)+\hbar\,\oF(\mathcal O)+\hbar\,\oR(\mathcal O),\qquad \oD=\oDs+\oDb(+\ \text{the }\xi^2\text{ part, if present}),
+\hbar\,s_1\mathcal O=\Cop(\mathcal O)+\Cdef(\mathcal O)+\hbar\,\FS(\mathcal O)+\hbar\,\FO(\mathcal O),\qquad \Cdef=\CdefS+\CdefB+\Cdef|_{\xi^2},
 \]
-$\oE(\mathcal O)=\lim_{\eps\to0}\langle\{S_d,\mathcal O\}_d-s_0\mathcal O\rangle_{\text{1-loop, local }x}$ (operator cut),
-$\oD(\mathcal O)=-\lim_{\eps\to0}\langle\hbar^{-1}\Delta_0\,\mathcal O\rangle_{\text{1-loop, local }x}$ (bulk defect cut, $\Delta_0=\tfrac12\{S_d,S_d\}_d$),
-$\oF(\mathcal O)=\{\delta S_1,\mathcal O\}$ (finite action counterterm), $\oR(\mathcal O)=s_0\mathcal O_1-(s_0\mathcal O)_1$ (operator redefinition),
-and the singular counterterms cancel. Macros `\oE, \oD, \oDs, \oDb, \oF, \oR` are in `preamble.tex`.
+$\Cop(\mathcal O)=\lim_{\eps\to0}\langle\{S_d,\mathcal O\}_d-s_0\mathcal O\rangle_{\text{1-loop, local }x}$ (operator cut),
+$\Cdef(\mathcal O)=-\lim_{\eps\to0}\langle\hbar^{-1}\Delta_0\,\mathcal O\rangle_{\text{1-loop, local }x}$ (defect cut, $\Delta_0=\tfrac12\{S_d,S_d\}_d$),
+$\FS(\mathcal O)=\{\delta S_1,\mathcal O\}$ (action counterterm), $\FO(\mathcal O)=s_0\delta_1\mathcal O-\delta_1(s_0\mathcal O)$ (operator counterterm),
+and the singular counterterms cancel. Macros `\Cop, \Cdef, \CdefS, \CdefB, \FS, \FO` are in `preamble.tex` (round 2, 2026-12-09: fraktur names by formula; tags name each term in words; α_g := g²/8π², Casimirs explicit; no symbol before its definition, checked by notation.tsv + first_use.py).
 Rules for every section:
 - every Proposition/Theorem/Lemma and every final Calculation carries `\origin{...}` naming its terms, e.g.
-  `\origin{$\oDs$ with one Yukawa vertex; $\oDb$ cancels the $\delta_{IJ}$-pairing}`;
+  `\origin{SUSY defect cut $\CdefS$ with one Yukawa vertex; BRST defect cut $\CdefB$ cancels the $\delta_{IJ}$-pairing}`;
 - one full 4-step derivation per mechanism; other graphs of the same mechanism: one table or one sum equation, with a
   repository link;
 - shorter is better; never repeat material owned by another section: cite its label.
