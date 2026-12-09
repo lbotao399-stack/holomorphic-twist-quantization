@@ -14,3 +14,4 @@ again before committing, snapshot the live folder and port every hunk since the 
 | (no snapshot) | 2026-12-05 08:38 | live folder unchanged since Dec 2 03:07; origin/main = d6e714a | nothing to port (reader tooling commit) |
 | (no snapshot) | 2026-12-08 20:32 | live folder unchanged since Dec 2 03:07; origin/main = 24705dd | nothing to port (ordinary-cut / cut-forest round: Papers I–III, readers spliced) |
 | (no snapshot) | 2026-12-08 21:41 | live folder unchanged since Dec 2 03:07; origin/main = 35e4b15 | nothing to port (page limit raised to about 60 by the author) |
+| (no snapshot) | 2026-12-09 06:34 | live folder unchanged since Dec 2 03:07; origin/main = 30f597f | nothing to port (Paper I axiomatic edition, papers/I_dr_axiomatic; skill axiomatic-formula-paper) |

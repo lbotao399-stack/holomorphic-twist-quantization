@@ -1,0 +1,161 @@
+% Section 10 (owner: s10_n4). N=4 SYM in dimensional reduction: the one-loop psl(4|4) data.
+% Sources: source/reader_export/07_n4.md (wording), ../I_dr/ch07_n4.tex (equations), stage37/n4_dr (checks).
+\section{$\mathcal N=4$ super Yang--Mills in dimensional reduction}\label{sec:n4}
+
+Each one-loop component is a defect cut $\oD$ of~\eqref{eq:origin}; $a:=\frac{g^2N}{16\pi^2}=-2u$ (heat-kernel unit $u$~\cite{PaperII}).
+
+\begin{axiom}[Dimensional reduction with all superconformal ghosts~\cite{Siegel1979,Stockinger2005}]\label{s10:ax:dred}
+SYM$_{10}$ reduced to $d=4-2\eps$; Feynman gauge $\xi_f$; weight $\ee^{-S/\hbar}$; loop momenta in $d$ dimensions, index sums $10$:
+\begin{equation}\label{s10:eq:action}
+\begin{gathered}
+A^A_M=\big(V^A_\mu,\ (4-d)\ \eps\text{-scalars},\ \phi^A_m\big),\qquad \lambda^A_\alpha\ \text{chiral},\qquad \sigma^M\bar\sigma^N+\sigma^N\bar\sigma^M=2\delta^{MN},\qquad \partial_M\big|_{M\neq\mu}=0,\\
+S_d=\int\dd^dx\Big(\tfrac14F^A_{MN}F^A_{MN}+\tfrac12\lambda^A\bar\sigma^M(\nabla_M\lambda)^A\Big)+S_{\mathrm{gf}},\qquad (\nabla_M\lambda)^A=\partial_M\lambda^A+gC^A{}_{BC}A^B_M\lambda^C,\\
+\textstyle\sum_{\rho=1}^{d}\bar\sigma^\rho\sigma^M\bar\sigma_\rho=(2-d)\,\bar\sigma^M\ \ (M=\mu),\qquad -d\,\bar\sigma^M\ \ (M\neq\mu).
+\end{gathered}
+\end{equation}
+Ghosts $\xi$ ($Q$ on $S_+\otimes W$, $\bar Q$ on $S_-\otimes W^*$), $\eta$ ($S,\bar S$), conformal Killing vectors (even generators); $\Sigma_-$ mirrors $\Sigma_+$:
+\begin{equation}\label{s10:eq:susy}
+\epsilon(x)=\xi+x^\mu\sigma_\mu\eta,\ \ \delta A^A_M=\epsilon^{\mathsf T}\bar\sigma_M\lambda^A,\quad \delta\lambda^A=-\tfrac12F^A_{MN}\Sigma_+^{MN}\epsilon+2\phi^A_m\sigma^m\eta,\ \ \Sigma_+^{MN}=\tfrac12\big(\sigma^M\bar\sigma^N-\sigma^N\bar\sigma^M\big).
+\end{equation}
+\end{axiom}
+
+\begin{lemma}[Defect and one-loop components]\label{s10:lem:components}
+$\Delta_0=\frac12\{S_{\mathrm{tot}},S_{\mathrm{tot}}\}_d$ at ghost arity one (zero along translations, rotations, $R$-symmetry):
+\begin{equation}\label{s10:eq:defect}
+\begin{aligned}
+\xi&:\ \mathcal F(\xi)=\tfrac12 g\,C_{ABC}\!\int\!\dd^dx\,(\lambda^A\bar\sigma^M\lambda^C)(\xi^{\mathsf T}\bar\sigma_M\lambda^B), &\Delta&:\ 2(4-d)\,S_d\big|_{\mathrm{inv}},\\
+\eta&:\ (4-d)\,\mathcal N(\eta)+\textstyle\sum_{\mu}\int x^\mu\mathcal F_x(\sigma_\mu\eta),\quad \mathcal N(\eta)=-\tfrac12\!\int\!\dd^dx\,F^A_{MN}\lambda^A\Sigma_-^{MN}\eta, &K_b&:\ -2(4-d)\!\int(b,x)\,\mathscr L .
+\end{aligned}
+\end{equation}
+With Definition~\ref{def:shbar}, four-dimensional letters $V_\mu,\phi_m,\lambda$ and minimal subtraction,
+\begin{equation}\label{s10:eq:components}
+\begin{gathered}
+R[X]:=\big[\text{bridgeless one-loop graphs with one vertex }X\big]_{(4-d)^{-1}}\big|_{d\to4}\quad\big(\text{self-energies }\tfrac12\text{ per letter in }D_1\big),\\
+D_1\mathcal O=-2\,R[\mathcal O],\quad\ Q_1(\xi)\mathcal O=\partial_d\,R\big[\mathcal F(\xi)\cdot\mathcal O\big]\big|_{d=4},\quad\ S_1(\eta)\mathcal O=-R\big[\mathcal N(\eta)\cdot\mathcal O\big]\big|_{d=4},\quad\ \delta S_1\big|_{\xi}=0 .
+\end{gathered}
+\end{equation}
+\origin{$\oD$ along $\Delta$, $\xi$, $\eta$; $\oF=0$ along $\xi$.}
+\end{lemma}
+\begin{proof}
+The $d$-dimensional Ward identity is exact (pole $=$ counterterm mismatch); $c_{MN}\in\{0,2,4\}$ cancels against $2\phi\,\sigma\eta$; gaugino--boson Fierz graphs vanish at $d=4$ and in $\partial_d$ (\ghkey{n4dr-obxi}{check}):
+\[
+\begin{aligned}
+&\mathcal F|_{d=10}=0\ \big(\bar\sigma^M_{(\alpha\beta}\bar\sigma_{M\,\gamma)\delta}=0\big),\quad [g]=\tfrac{4-d}2,\quad \textstyle\sum_{\rho=1}^d\bar\sigma^\rho\Sigma_+^{MN}\sigma_\rho=(c_{MN}+d-4)\Sigma_-^{MN},\\
+&-\tfrac1{4-d}\big(R(d)-R(4)\big)\xrightarrow{d\to4}\partial_dR(4)\quad\text{for a vertex vanishing at }d=4\text{ and }d=10,\ \ \partial_d\text{ acting on }\textstyle\sum_\rho .
+\end{aligned}
+\]
+\end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[scale=0.78,
+  sca/.style={line width=0.65pt, densely dashed, draw=black!85},
+  fer/.style={line width=0.65pt, draw=black!85},
+  glu/.style={line width=0.6pt, draw=black!85, decorate, decoration={coil, aspect=0.38, segment length=2.9pt, amplitude=1.15pt}},
+  vtx/.style={circle, fill=black, inner sep=1.1pt},
+  fz/.style={rectangle, draw=BrickRed!85!black, fill=BrickRed!12, inner sep=2.1pt, line width=0.65pt},
+  lab/.style={font=\scriptsize}, tag/.style={font=\scriptsize\bfseries}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.5,1.05) {(a)};
+    \node[fins] (O) at (0,0) {};
+    \node[vtx] (u) at (1.35,0.75) {}; \node[vtx] (d) at (1.35,-0.75) {};
+    \draw[sca] (O) -- (u); \draw[sca] (O) -- (d); \draw[glu] (u) -- node[right, lab] {$k$} (d);
+    \draw[sca] (u) -- (2.0,1.1) node[right, lab] {$p_1$}; \draw[sca] (d) -- (2.0,-1.1) node[right, lab] {$p_2$};
+    \node[lab] at (0.95,-1.35) {$\xi_f$};
+  \end{scope}
+  \begin{scope}[shift={(3.5,0)}]
+    \node[tag] at (-0.5,1.05) {(b)};
+    \node[fins] (O) at (0,0) {};
+    \node[vtx] (q) at (1.4,0) {};
+    \draw[sca] (O) to[bend left=40] node[above, lab] {$\ell$} (q); \draw[sca] (O) to[bend right=40] (q);
+    \draw[sca] (q) -- (2.05,0.7); \draw[sca] (q) -- (2.05,-0.7);
+    \node[lab] at (0.9,-1.35) {$-1+2P-K$};
+  \end{scope}
+  \begin{scope}[shift={(7.0,0)}]
+    \node[tag] at (-0.5,1.05) {(c)};
+    \node[fins] (O) at (0,0) {};
+    \node[vtx] (s1) at (0.75,0.42) {}; \node[vtx] (s2) at (1.55,0.88) {};
+    \draw[sca] (O) -- (s1); \draw[sca] (s2) -- (2.1,1.15); \draw[sca] (O) -- (2.1,-1.15);
+    \draw[glu] (s1) to[bend left=55] (s2); \draw[sca] (s1) to[bend right=35] (s2);
+    \node[vtx] (t1) at (0.75,-0.42) {}; \node[vtx] (t2) at (1.55,-0.88) {};
+    \draw[fer] (t1) to[bend left=50] (t2); \draw[fer] (t1) to[bend right=50] (t2);
+    \node[lab] at (1.0,-1.35) {$\tfrac12\big[(3-\xi_f)-4\big]$ per leg};
+  \end{scope}
+  \begin{scope}[shift={(11.6,0)}]
+    \node[tag] at (-0.45,1.05) {(d)};
+    \node[fins] (O) at (0,0) {};
+    \fxi{O}{150}{0.42}
+    \node[vtx] (y) at (1.7,0.75) {};
+    \node[fz] (f) at (1.7,-0.75) {};
+    \fxi{f}{-30}{0.42}
+    \draw[sca] (O) -- node[above left=-2pt, lab] {$\phi_m(\ell)$} (y);
+    \draw[fer] (O) -- node[below left=-3pt, lab] {$\lambda(\ell{+}p_1{+}p_2)$} (f);
+    \draw[fer] (y) -- node[right, lab] {$\lambda(\ell{+}p_1)$} (f);
+    \draw[fer] (y) -- (2.4,1.1) node[right, lab] {$\lambda^A(p_1)$};
+    \draw[fer] (f) -- (2.5,-0.5) node[right, lab] {$\lambda^B(p_2)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Konishi graphs: (a)--(c) $D_1$; (d) $Q_1(\xi)$ on $Q_0(\xi')\mathcal K$, red box $\mathcal F(\xi)$, purple legs $\xi,\xi'$.}
+\label{s10:fig:konishi}
+\end{figure}
+
+\begin{calculation}[Konishi operator and $\mathbf{20}'$ at one loop]\label{s10:calc:konishi}
+$\mathcal O=T_{mn}\phi^A_m\phi^A_n$, tree kernel $2\delta^{AB}T_{mn}$; $\mathcal K$: $T=\delta$; $\mathcal O_Y$: $T=Y=Y^{\mathsf T}$, $\tr Y=0$; $\xi=u_+\otimes w$, $\xi'=u_-\otimes w$, $\xi^{\mathsf T}\bar\sigma^M\xi'=0$.
+\step{1}{Graph} Figure~\ref{s10:fig:konishi}: (a) gluon exchange, (b) quartic bubble, (c) self-energies, (d) Fierz triangle.
+\step{2}{Rules} From~\eqref{s10:eq:action} with $A_m=\phi_m$, Majorana factor $-\frac12$ per gaugino loop, and $\mathcal F(\xi)$ of~\eqref{s10:eq:defect}:
+\begin{equation}
+\begin{gathered}
+\tfrac{\delta_{\mu\nu}-(1-\xi_f)k_\mu k_\nu/k^2}{k^2},\quad \tfrac{g^2}{4}C^A{}_{BC}C_{ADE}\phi^B_m\phi^C_n\phi^D_m\phi^E_n,\quad \tfrac g2C_{ABC}\lambda^A\bar\sigma^mA^B_m\lambda^C,\quad Q_0(\xi')\mathcal K=2\phi^A_m(\xi'^{\mathsf T}\bar\sigma_m\lambda^A),\\
+\tr_{16}(\bar\sigma_m\sigma^\mu\bar\sigma_n\sigma^\nu)=-16\,\delta_{mn}\delta^{\mu\nu},\qquad (\sigma^\rho\bar\sigma^M)\otimes(\bar\sigma_M\sigma_\rho)=d\,\mathbf 1\otimes\mathbf 1+(\text{antisymmetric}).
+\end{gathered}
+\end{equation}
+\step{3}{Integral} Units $\frac a\eps\times$tree ($P$ swaps, $K$ traces); (d): units $\frac12aT_{mn}$, $\lambda(p_2)$ in the three slots of $\mathcal F$:
+\begin{equation}
+\begin{aligned}
+&\text{(a)}:\ k^\mu\big(\delta_{\mu\nu}-(1-\xi_f)\tfrac{k_\mu k_\nu}{k^2}\big)k^\nu=\xi_f k^2,\qquad
+\text{(b)}:\ [(-1+2P-K)T]_{mn}=-T_{mn}+2T_{nm}-\delta_{mn}\delta^{rs}T_{rs},\\
+&\text{(c)}:\ 2p^2-(1-\xi_f)\big(\tfrac4d-2\big)p^2\to(3-\xi_f)p^2,\qquad \big(-\tfrac12\big)(-16)\big(-\tfrac12p^2\big)=-4p^2,\qquad \tfrac12\ \text{per leg},\\
+&\text{(d)}:\ \text{(i)}\,\big[\xi'^{\mathsf T}\bar\sigma_n\sigma^\rho\bar\sigma^M\sigma_\rho\bar\sigma_m\lambda\big]\big[\xi^{\mathsf T}\bar\sigma_M\lambda\big]+\text{(ii)}\,\big[\xi'^{\mathsf T}\bar\sigma_n\sigma^\rho\bar\sigma^M\lambda\big]\big[\xi^{\mathsf T}\bar\sigma_M\sigma_\rho\bar\sigma_m\lambda\big]\\
+&\phantom{\text{(d)}:\ }+\text{(iii)}\,\big[\xi'^{\mathsf T}\bar\sigma_n\sigma^\rho\bar\sigma_M\xi\big]\big[\lambda^{\mathsf T}\bar\sigma^M\sigma_\rho\bar\sigma_m\lambda\big],\qquad \big[\text{(i)}+\text{(ii)}\big]_{d=4}=0\ \ \text{(Fierz)},\qquad \text{(iii)}=0,\\
+&\phantom{\text{(d)}:\ }\partial_d\big[(2-d)\bar\sigma^M\big]=\partial_d\big[-d\,\bar\sigma^M\big]=-\bar\sigma^M,\qquad \partial_d\big[d\,\mathbf 1\otimes\mathbf 1\big]=\mathbf 1\otimes\mathbf 1 .
+\end{aligned}
+\end{equation}
+\step{4}{Value} $D_1=-4\times$total; $B_V:=Q_0(\xi)V^A_\mu\,Q_0(\xi')V^A_\mu$; $\sum_m$ vanishes for this pair (\ghkey{n4dr-q1}{evaluation}):
+\begin{equation}\label{s10:eq:D1}
+\begin{aligned}
+&\mathcal K:\ \xi_f-5+(-1-\xi_f)=-6\ \Rightarrow\ D_1\mathcal K=24a\,\mathcal K,\qquad \mathcal O_Y:\ \xi_f+1+(-1-\xi_f)=0\ \Rightarrow\ D_1\mathcal O_Y=0,\\
+&\text{(d)}:\ Q_1(\xi)Q_0(\xi')\mathcal K=a\big[6\textstyle\sum_\mu(\xi^{\mathsf T}\bar\sigma_\mu\lambda^A)(\xi'^{\mathsf T}\bar\sigma_\mu\lambda^A)+3\sum_m(\xi^{\mathsf T}\bar\sigma_m\lambda^A)(\xi'^{\mathsf T}\bar\sigma_m\lambda^A)\big]=6a\,B_V .
+\end{aligned}
+\end{equation}
+\origin{(a)--(c): $\oD$ along $\Delta$, $2(4-d)S_d|_{\mathrm{inv}}$ against the pole $R[\mathcal O]$; (d): $\oDs$, the Fierz defect $\mathcal F(\xi)$ through $\partial_d$.}
+\end{calculation}
+
+\begin{theorem}[One-loop $\mathfrak{psl}(4|4)$ data]\label{thm:n4}
+$\mathcal O\in\{\mathcal K,\mathcal O_Y\}$, $(\xi,\eta)=2\xi^{\mathsf T}\eta$, $D_0=2w$:
+\begin{resultbox}
+\begin{align}
+&D_1\mathcal O_Y=0,\qquad D_1\mathcal K=24a\,\mathcal K=2\gamma_{\mathcal K}\,\mathcal K,\qquad \gamma_{\mathcal K}=\frac{3g^2N}{4\pi^2},\label{s10:eq:thmD}\\
+&Q_1(\xi)Q_0(\xi')\mathcal K\equiv\frac{\gamma_{\mathcal K}}2\,B_V,\qquad Q_1(\xi)Q_0(\xi')\mathcal O_Y\equiv0\qquad\big(\mathrm{mod}\ \operatorname{im}Q_0(\xi)\big),\label{s10:eq:thmQ}\\
+&\{Q,S\}=D+M+R:\ \ S_1(\eta)Q_0(\xi)\mathcal O=\tfrac12(\xi,\eta)D_1\mathcal O,\qquad M_1=R_1=0,\label{s10:eq:thmrel}\\
+&\{Q,\bar Q\}=P:\ \ Q_1(\xi)Q_0(\xi')\mathcal O+Q_1(\xi')Q_0(\xi)\mathcal O=0,\qquad P_1=0.\label{s10:eq:thmrel2}
+\end{align}
+\end{resultbox}
+\origin{$2\gamma_{\mathcal K}$: $\oD$ along $\Delta$; lift $\frac{\gamma_{\mathcal K}}2$: $\oDs$ ($\mathcal F(\xi)$); $\{Q,S\}$: $\oD$ along $\eta$ ($\mathcal N(\eta)$).}
+\end{theorem}
+\begin{proof}
+\eqref{s10:eq:thmD}, \eqref{s10:eq:thmQ}: Calculation~\ref{s10:calc:konishi} (also at $\xi_f=0,1,3$, \ghkey{n4dr-d1}{evaluation}), $6a=\frac{\gamma_{\mathcal K}}2$, and
+\[
+B_V\notin Q_0(\xi)\operatorname{span}\{\phi^A_m\lambda^A_\beta\},\qquad \text{(d)}-6aB_V\in\operatorname{im}Q_0(\xi),\qquad \mathcal O_Y:\ B_V\text{-term}=c\,\tr Y=0 .
+\]
+\eqref{s10:eq:thmrel}: $S_0(\eta)Q_0(\xi)\mathcal K=\frac12(\xi,\eta)D_0\mathcal K$; $Q_1\mathcal O=0$ (no Fierz triangle reaches weight $\frac52$), $S_0\mathcal O=S_1\mathcal O=0$; the $\mathcal N(\eta)$ graphs give
+\[
+S_1(\eta)Q_0(\xi)\mathcal K=\tfrac12(\xi,\eta)\,24a\,\mathcal K,\qquad S_1(\eta)Q_0(\xi)\mathcal O_Y=0\qquad(\text{\ghkey{n4dr-s1}{special-supercharge graphs}});
+\]
+self-energies included; a restoring term $c\,S_0(\eta)$, $c\in\mathbb C$, shifts $S_1Q_0\mathcal O/S_0Q_0\mathcal O$ equally on $\mathcal K$, $\mathcal O_Y$; $24a$, $0$ fix the shift. \eqref{s10:eq:thmrel2}: $P_1=0$; the Fierz triangle is odd under $\xi\leftrightarrow\xi'$.
+\end{proof}
+
+\begin{equation}\label{s10:eq:scheme}
+\underbrace{\operatorname{spec}D_1=\{0,24a\},\ \ [Q_1Q_0\mathcal K]=6a\,B_V=-12u\,B_V,\ \ \{Q,S\},\ \{Q,\bar Q\}}_{\text{scheme independent }(=\text{heat kernel}):\ \text{mod }\operatorname{im}Q_0\text{ and letter-preserving finite parts}}\quad
+\underbrace{\mathcal K_E=\mathcal K+\textstyle\sum_{\eps}A_\eps^AA_\eps^A:\ 5a\,B_V}_{\oR:\ \xi_f,\text{ continuation; heat kernel: }\log\frac32}
+\end{equation}
+\noindent $\mathcal K_E-\mathcal K$: evanescent, finite $a\,B_V$ (\ghkey{n4dr-lift}{check}); \cite{DuganGrinstein} restores $6a$. $\mathcal N=1$ (Calculation~\ref{calc:konishi}), three adjoint chirals: $(t_C)^K{}_I(t_E)^J{}_K=\delta^J{}_I\times(\text{colour})$ lifts $\mathcal K$, protects the $\mathbf{20}'$.

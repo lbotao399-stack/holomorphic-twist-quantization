@@ -1,0 +1,262 @@
+\section{Every derivative pattern and every power of \texorpdfstring{$g$}{g}}\label{sec:allorders}
+
+Taylor coefficients of $\ft{}_A(x')\,\ft{}_B(x'')$ are the words $(\partial_+^I\ft{}_A)(\partial_+^J\ft{}_B)(x)$; one kernel on $R_1$ \eqref{eq:R1} carries them all.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[scale=0.88, lab/.style={font=\fontsize{6.6}{7.5}\selectfont}, tag/.style={font=\scriptsize\bfseries},
+  mixv/.style={circle, draw=BrickRed!85!black, fill=white, inner sep=1.3pt, line width=0.65pt}]
+  % (a) gaugino triangle
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.75,1.2) {(a)};
+    \node[fins] (O) at (0,0) {};
+    \node[lab, anchor=east, align=right] at (-0.13,-0.05) {$\ft{}_A(x')$\\$\ft{}_B(x'')$};
+    \fxi{O}{118}{0.42}
+    \node[fvtx] (v1) at (1.75,0.8) {};
+    \node[fvtx] (v2) at (1.75,-0.8) {};
+    \draw[ffer] (O) -- node[lab, above, sloped] {$\ell\,[r_1]$} (v1);
+    \draw[ffer] (v1) -- node[lab, right] {$\ell{+}p_1\,[r_2]$} (v2);
+    \draw[fglu] (v2) -- node[lab, below, sloped, yshift=-1pt] {$\ell{+}p_1{+}p_2\,[1{-}r_1{-}r_2]$} (O);
+    \draw[fglu] (v1) -- ++(0.62,0.3) node[lab, right] {$V^D(p_1)$};
+    \draw[ffer] ($(v2)+(0.62,-0.3)$) node[lab, right] {$\lambda^C(p_2)$} -- (v2);
+    \node[lab] at (0.9,-1.45) {$\Gamma_{\mathrm{tri},gg}$};
+  \end{scope}
+  % (b) three-gluon triangle
+  \begin{scope}[shift={(4.55,0)}]
+    \node[tag] at (-0.75,1.2) {(b)};
+    \node[fins] (O) at (0,0) {};
+    \node[lab, anchor=east, align=right] at (-0.13,-0.05) {$\ft{}_A(x')$\\$\ft{}_B(x'')$};
+    \fxi{O}{118}{0.42}
+    \node[fvtx] (v1) at (1.75,0.8) {};
+    \node[fvtx] (v2) at (1.75,-0.8) {};
+    \draw[ffer] (O) -- node[lab, above, sloped] {$\ell\,[r_1]$} (v1);
+    \draw[fglu] (v1) -- node[lab, right, xshift=1pt] {$\ell{+}p_1\,[r_2]$} (v2);
+    \draw[fglu] (v2) -- node[lab, below, sloped, yshift=-1pt] {$\ell{+}p_1{+}p_2\,[1{-}r_1{-}r_2]$} (O);
+    \draw[ffer] ($(v1)+(0.62,0.3)$) node[lab, right] {$\lambda^C(p_1)$} -- (v1);
+    \draw[fglu] (v2) -- ++(0.62,-0.3) node[lab, right] {$V^D(p_2)$};
+    \node[lab] at (0.9,-1.45) {$\Gamma_{\mathrm{tri},3g}$};
+  \end{scope}
+  % (c) ghost-mixing box
+  \begin{scope}[shift={(9.1,0)}]
+    \node[tag] at (-0.75,1.2) {(c)};
+    \node[fins] (O) at (0,0) {};
+    \node[lab, anchor=east, align=right] at (-0.13,-0.05) {$\ghc^A(x')$\\$\ft{}_B(x'')$};
+    \fxi{O}{235}{0.42}
+    \node[mixv] (m) at (0.62,0.8) {};
+    \fxi{m}{120}{0.38}
+    \node[fvtx] (v1) at (1.75,0.8) {};
+    \node[fvtx] (v2) at (1.75,-0.8) {};
+    \draw[fghoa] (O) -- node[lab, right, xshift=-1pt, yshift=-2pt] {$[x_3]$} (m);
+    \draw[ffer] (m) -- node[lab, above] {$\ell\,[x_4]$} (v1);
+    \draw[fglu] (v1) -- node[lab, right, xshift=1pt] {$\ell{+}p_1\,[r_2]$} (v2);
+    \draw[ffer] (v2) -- node[lab, below, sloped, yshift=-1pt] {$\ell{+}p_1{+}p_2\,[1{-}r_1{-}r_2]$} (O);
+    \draw[ffer] ($(v1)+(0.62,0.3)$) node[lab, right] {$\bar\lambda^C(p_1)$} -- (v1);
+    \draw[ffer] ($(v2)+(0.62,-0.3)$) node[lab, right] {$\bar\lambda^E(p_2)$} -- (v2);
+    \node[lab, text=BrickRed!85!black] at (0.42,1.15) {$S_{\lambda\ghc'}$};
+    \node[lab] at (0.9,-1.45) {$\Gamma_{\mathrm{box}},\ x_3{+}x_4=r_1$};
+  \end{scope}
+  % (d) the simplex
+  \begin{scope}[shift={(13.75,-0.9)}, scale=1.7]
+    \node[tag] at (-0.3,1.2) {(d)};
+    \fill[PineGreen!12] (0,0) -- (1,0) -- (0,1) -- cycle;
+    \draw[-{Stealth[length=1.2mm]}] (0,0) -- (1.17,0) node[lab, right] {$r_1$};
+    \draw[-{Stealth[length=1.2mm]}] (0,0) -- (0,1.15) node[lab, above] {$r_2$};
+    \draw[PineGreen!70!black, line width=0.7pt] (1,0) -- (0,1);
+    \foreach \p in {(0,0),(1,0),(0,1)} \node[fvtx] at \p {};
+    \node[lab, below] at (0.05,-0.02) {$(x',x')$};
+    \node[lab, below] at (0.95,-0.02) {$(x'',x'')$};
+    \node[lab, right] at (0.03,0.98) {$(x',x'')$};
+    \node[lab, PineGreen!60!black] at (0.3,0.3) {$R_1$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Order-$g^2$ graphs of $\oE$ with Feynman parameters $[\,\cdot\,]$, $\circ=S_{\lambda\ghc'}$; (d) the cell $R_1$ and the outputs $(x_1,x_2)$ at its corners.}
+\label{s08:fig:cell}
+\end{figure}
+
+\begin{lemma}[Feynman parameters are cell coordinates]\label{s08:lem:cell}
+(a) Order $g^2$, off-shell $p_1,p_2$: each contributing $\mathcal O(\xi)$ graph on $\ft\ft$, $\ghc\ft$ is a triangle with pole $\hat\ell^2$; its parameters
+$r_1,r_2,1{-}r_1{-}r_2$ give $(r_1,r_2)\in R_1$,
+\begin{equation}\label{s08:eq:cell}
+k'=(1-r_1)p_1+(1-r_1-r_2)p_2,\qquad k''=r_1p_1+(r_1+r_2)p_2,\qquad \ee^{\ii k'\cdot x'+\ii k''\cdot x''}=\ee^{\ii p_1\cdot x_1+\ii p_2\cdot x_2}.
+\end{equation}
+(b) In each $\mathcal O(\xi^2)$ box on $\ghc^A(x')\ft{}_B(x'')$ the ghost and the gaugino at $S_{\lambda\ghc'}$ carry equal momenta: $x_3+x_4=r_1$.
+\origin{$\oE$: the hat remainder of $\{S_0,\ft{}_A\}_d$, closed by bulk vertices and by $S_{\lambda\ghc'}$.}
+\end{lemma}
+
+\begin{proof}
+A three-line pole needs loop degree two: $\hat\ell^2$. The output charge $J_L=\tfrac32+\tfrac{m_1+m_2}{2}$ of $(\partial_+^{m_1}\ft)(\partial_+^{m_2}\ft)$ is attained
+by $V_{+\dot a}$, $p_{+\dot a}$, so $V_{-\dot a}$, $p_{-\dot a}$, $p_i\cdot p_j$, $\Delta_x$ drop out. Then
+\begin{equation*}
+\frac{1}{D_1D_{\rm m}D_2}=2\int_{R_1}\frac{\dd r_1\,\dd r_2}{(\ell^2+\Delta_x)^3},\qquad (k',k'')\big|_{(0,0),\,(1,0),\,(0,1)}=(p_1{+}p_2,0),\ (0,p_1{+}p_2),\ (p_1,p_2),
+\end{equation*}
+and affine interpolation gives \eqref{s08:eq:cell}; (b) is momentum conservation at the two-valent vertex $S_{\lambda\ghc'}$.
+\end{proof}
+
+\begin{calculation}[Triangles on $\ft{}_A(x')\ft{}_B(x'')$, order $g^2$]\label{s08:calc:tri}
+\step{1}{Graph} Figure~\ref{s08:fig:cell}(a), first curvature marked; inputs $k'=-\ell$, $k''=\ell+p_1+p_2$; symmetry factor $1$.
+\step{2}{Rules}
+\begin{equation*}
+\begin{aligned}
+\Gamma_{\mathrm{tri},gg}\big|_{A}={}&(-g)^2C_{ADH}\kappa^{HI}C_{IBC}\int\!\frac{\dd^d\ell}{(2\pi)^d}\,
+\frac{\ee^{-\ii\ell\cdot x'+\ii(\ell+p_1+p_2)\cdot x''}}{\ell^2(\ell+p_1)^2(\ell+p_1+p_2)^2}\,(-2\ii)(-\ii\hat\ell_m)\,\ii(\ell+p_1+p_2)_{+\dot c}\\
+&\times(\sigma^R)_+{}^{\dot c}\,V_M{}^D(p_1)\,\Gamma^m\big[(\ii\slashed\ell)\gamma^M\,\ii(\slashed\ell+\slashed p_1)\gamma_R\,\lambda^C(p_2)\big]_+ .
+\end{aligned}
+\end{equation*}
+\step{3}{Integral}
+\begin{equation*}
+\begin{gathered}
+l=\ell+(1-r_1)p_1+(1-r_1-r_2)p_2,\qquad \lim_{d\to4}\int\!\frac{\dd^dl}{(2\pi)^d}\frac{\hat l^2}{(l^2+\Delta)^3}=-\frac{1}{32\pi^2},\\
+k''_{+\dot a}p_{2,+}{}^{\dot a}\big|_{l=0}=r_1\,p_{1,+\dot a}p_{2,+}{}^{\dot a},\qquad p_{1,+\dot a}k'_+{}^{\dot a}\big|_{l=0}=(1-r_1-r_2)\,p_{1,+\dot a}p_{2,+}{}^{\dot a},\\
+\ft(p)\big|_{V}=\ii p_{+\dot a}V_+{}^{\dot a}(p),\qquad \bar\lambda_{\dot a}(p)\mapsto-\tfrac{\ii}{2}p_{+\dot a}\ghc(p)\quad\big(\eqref{eq:gaugino-equiv}\text{ at }V=0\big).
+\end{gathered}
+\end{equation*}
+\step{4}{Value}
+\begin{equation*}
+\begin{aligned}
+\Gamma_{\mathrm{tri},gg}=\frac{g^2}{8\pi^2}\!\int_{R_1}\!\!\dd r_1\dd r_2\Big[&r_1\,C^E{}_{AF}C^F{}_{BG}(\partial_{+\dot a}\ft{}_E)(x_1)(\partial_+{}^{\dot a}\ghc^G)(x_2)\\
+&-(1-r_1-r_2)\,C^F{}_{AE}C^G{}_{BF}(\partial_{+\dot a}\ghc^E)(x_1)(\partial_+{}^{\dot a}\ft{}_G)(x_2)\Big].
+\end{aligned}
+\end{equation*}
+Graph (b), $(-g)(\ii g)C_{AHC}\kappa^{HI}C_{IDB}$ and the three-gluon vertex, gives $1-r_1$, $r_1+r_2$; pointwise sum:
+\begin{equation}\label{s08:eq:merge}
+\rbox{\Gamma_{\mathrm{tri},gg}+\Gamma_{\mathrm{tri},3g}:\qquad r_1+(1-r_1)=1,\qquad (1-r_1-r_2)+(r_1+r_2)=1 .}
+\end{equation}
+\origin{$\oE$ (Lemma~\ref{s08:lem:cell}); the bulk defect $\oD$ needs a further cubic vertex and starts at $g^3$.}
+\end{calculation}
+
+\begin{theorem}[Every derivative pattern]\label{thm:alld}
+Compact $\fg$, $g^2$, mod $\im s_0$, $(\nabla_{+\dot a}X)^A|_{V=0}=\partial_{+\dot a}X^A$ on outputs: $s_1[\ghc\,\ghc]=0$ and
+\begin{resultbox}
+\begin{align}
+s_1\big[\ghc^A(x')\,\ft{}_B(x'')\big] &= -\frac{g^2}{8\pi^2}\,C^A{}_{FC}C^F{}_{BE}\int_{R_1}\dd r_1\,\dd r_2\,\big(\partial_{+\dot a}\ghc^C\big)(x_1)\big(\partial_+{}^{\dot a}\ghc^E\big)(x_2),\notag\\
+s_1\big[\ft{}_A(x')\,\ghc^B(x'')\big] &= -\frac{g^2}{8\pi^2}\,C^F{}_{AC}C^B{}_{FE}\int_{R_1}\dd r_1\,\dd r_2\,\big(\partial_{+\dot a}\ghc^C\big)(x_1)\big(\partial_+{}^{\dot a}\ghc^E\big)(x_2),\label{s08:eq:alld}\\
+s_1\big[\ft{}_A(x')\,\ft{}_B(x'')\big] &= \frac{g^2}{8\pi^2}\int_{R_1}\dd r_1\,\dd r_2\Big[C^E{}_{AF}C^F{}_{BG}\big(\partial_{+\dot a}\ft{}_E\big)(x_1)\big(\partial_+{}^{\dot a}\ghc^G\big)(x_2)\notag\\
+&\hspace{9.6em}- C^F{}_{AE}C^G{}_{BF}\big(\partial_{+\dot a}\ghc^E\big)(x_1)\big(\partial_+{}^{\dot a}\ft{}_G\big)(x_2)\Big].\notag
+\end{align}
+\end{resultbox}
+Slots $I$ ($m$) at $x'$, $J$ ($n$) at $x''$; $P,Q$ hit the first output $X_1$ of a colour term, $a=|P|$, $b=|Q|$; at $x'=x''$ and
+with $0\le h\le a$, $0\le l\le n-b$:
+\begin{equation}\label{s08:eq:pattern}
+\partial^I_{x',+}\partial^J_{x'',+}\big[X_1(x_1)X_2(x_2)\big]=\sum_{P,Q}(1-r_1)^a(1-r_1-r_2)^{m-a}r_1^b(r_1+r_2)^{n-b}\,
+(\partial_+^{I_P}\partial_+^{J_Q}X_1)(\partial_+^{I_{P^c}}\partial_+^{J_{Q^c}}X_2),
+\end{equation}
+\begin{equation}\label{s08:eq:weight}
+\rbox{\int_{R_1}\!(1-r_1)^a(1-r_1-r_2)^{m-a}r_1^b(r_1+r_2)^{n-b}=\sum_{h,l}\tbinom ah\tbinom{n-b}{l}\frac{(b+l)!\,(h+n-b-l)!\,(m-h)!}{(m+n+2)!}.}
+\end{equation}
+\origin{$\oE$: triangles (Calculation~\ref{s08:calc:tri}) and $S_{\lambda\ghc'}$ boxes; $\ghc\ghc$ has zero hat remainder.}
+\end{theorem}
+
+\begin{proof}
+Line three is \eqref{s08:eq:merge}. On $\ghc^A(x')\ft{}_B(x'')$ each box is $\tfrac12W\ee^N$, $N=\ii(p_1\cdot x_1+p_2\cdot x_2)$, $K=(1-r_1)p_1+(1-r_1-r_2)p_2$:
+\begin{equation}\label{s08:eq:ibp}
+W\ee^N=\tfrac12r_1\big(3-\ii(x''-x')\cdot K\big)\ee^N=\tfrac12\ee^N+\partial_{r_1}\big(-\tfrac12r_1(1-r_1)\ee^N\big)+\partial_{r_2}\big(\tfrac12r_1r_2\ee^N\big),
+\end{equation}
+\begin{equation*}
+r_1(1{-}r_1)\big|_{r_1=0}=r_1r_2\big|_{r_2=0}=\big[r_1r_2-r_1(1{-}r_1)\big]_{r_1+r_2=1}=0,\quad
+\Gamma^{(1)}_{\mathrm{tri},\ghc\lambda}+\Gamma^{(2)}_{\mathrm{tri},\ghc\lambda}+\Gamma^{(1)}_{\mathrm{box}}+\Gamma^{(2)}_{\mathrm{box}}=\tfrac14+\tfrac14+\tfrac14+\tfrac14=1 .
+\end{equation*}
+$x'\leftrightarrow x''$ gives line two; on $\ghc\ghc$, $\{S_0,\ghc\}_d=s_0\ghc$ and ghost number removes $\tfrac12\{S_0,S_0\}_d$. Then
+\begin{equation*}
+\begin{gathered}
+\partial_{x'}=(1-r_1)\partial_{x_1}+(1-r_1-r_2)\partial_{x_2},\qquad \partial_{x''}=r_1\partial_{x_1}+(r_1+r_2)\partial_{x_2},\\
+\int_{R_1}r_1^ir_2^j(1-r_1-r_2)^k=\frac{i!\,j!\,k!}{(i+j+k+2)!},\qquad
+\int_{R_1}\ee^{N}=\sum_{c\in\{\text{corners}\}}\frac{\ee^{N_c}}{\prod_{c'\neq c}(N_c-N_{c'})}
+\end{gathered}
+\end{equation*}
+give \eqref{s08:eq:pattern}, \eqref{s08:eq:weight} (by $1-r_1=r_2+(1-r_1-r_2)$) and the generating function. At $x'=x''$, $\int_{R_1}=\tfrac12$ and
+Proposition~\ref{prop:gaugino-equiv} give Theorem~\ref{thm:puresym-s1}.
+\end{proof}
+
+\begin{table}[!htb]
+\centering\small
+\begin{tabular}{@{}llccc@{}}
+\toprule
+derivative & graph & density & on $\ft(x_1)\,\ghc(x_2)$ & on $\ghc(x_1)\,\ft(x_2)$\\
+\midrule
+$\partial_{+\dot b}$ on $\ft{}_B(x'')$ & $\Gamma_{\mathrm{tri},gg}$ & $r_1\,;\ 1{-}r_1{-}r_2$ & $(\tfrac1{12},\tfrac18)$ & $(\tfrac1{24},\tfrac1{12})$\\
+ & $\Gamma_{\mathrm{tri},3g}$ & $1{-}r_1\,;\ r_1{+}r_2$ & $(\tfrac1{12},\tfrac5{24})$; sum $(\tfrac16,\tfrac13)$ & $(\tfrac18,\tfrac14)$; sum $(\tfrac16,\tfrac13)$\\
+$\partial_{+\dot b}$ on $\ghc^A(x')$ & $2\Gamma_{\mathrm{tri},\ghc\lambda}{+}2\Gamma_{\mathrm{box}}$ & $\tfrac14$ each & \multicolumn{2}{c}{$4\times(\tfrac1{12},\tfrac1{24})=(\tfrac13,\tfrac16)$ on $\ghc(x_1)\,\ghc(x_2)$}\\
+\bottomrule
+\end{tabular}
+\caption[Derivative weights per graph]{One input derivative per graph; its $l$-part gives $\Delta_r\bar g_{\mu\nu}/(64\pi^2)$, removed by the charge count; sums: flat
+moments of \eqref{s08:eq:weight} (\ghkey{dr-deriv}{glueball pair}, \ghkey{dr-cf-deriv}{ghost pair}, \ghkey{dr-split-density}{densities}, \ghkey{dr-alld}{all patterns}).}
+\label{s08:tab:deriv}
+\end{table}
+
+\begin{proposition}[Ordered connections and every power of $g$]\label{prop:covariant}
+$X$ in a finite-dimensional $(\mathcal V,\rho_{\mathcal V})$, $\nabla_\mu X=\partial_\mu X-\ii gV_\mu{}^A\rho_{\mathcal V}(t_A)X$, connections in the written order. (1) Adjacent exchange:
+\begin{equation}\label{s08:eq:comm}
+\big[\nabla_{+\dot a},\nabla_{+\dot b}\big]X=-\ii g\,\sigma^\mu{}_{+\dot a}\sigma^\nu{}_{+\dot b}f_{\mu\nu}{}^A\rho_{\mathcal V}(t_A)X=+\ii g\,\varepsilon_{\dot a\dot b}\,f_{++}{}^A\rho_{\mathcal V}(t_A)X .
+\end{equation}
+(2) On invariant pure-SYM words the two-letter part of $[s_1]$ is, to all orders in $g$, Theorem~\ref{thm:alld} read through
+\begin{equation}\label{s08:eq:lift}
+\partial_{+\dot a_1}\cdots\partial_{+\dot a_k}\ft{}_E\longmapsto\nabla_{+(\dot a_1}\cdots\nabla_{+\dot a_k)}\ft{}_E,\qquad
+\partial_{+\dot a_1}\cdots\partial_{+\dot a_k}\ghc^E\longmapsto-2\,\nabla_{+(\dot a_1}\cdots\nabla_{+\dot a_{k-1}}\bar\lambda_{\dot a_k)}{}^E .
+\end{equation}
+(3) $\theta'\cdot\partial_+=\theta'^{+\dot a}\partial_{+\dot a}$, $[g^h]=\partial_g^h/h!|_{g=0}$, $\partial_gX=0$, connections $A_1,\dots,A_h$ from left to right:
+\begin{equation}\label{s08:eq:ghcoef}
+\rbox{\begin{aligned}[g^h](\theta'\cdot\nabla_+)^rX={}&(-\ii)^h\!\!\sum_{\substack{a_1,\dots,a_h,b\ge0\\ h+b+a_1+\cdots+a_h=r}}\!\!
+\frac{r!}{b!\prod\nolimits_{s=1}^h\big[a_s!\,(s+a_1+\cdots+a_s)\big]}\\[-2pt]
+&\times\prod\nolimits_{s=1}^h\Big[\big((\theta'\cdot\partial_+)^{a_s}(\theta'\cdot V_+^{A_s})\big)\rho_{\mathcal V}(t_{A_s})\Big](\theta'\cdot\partial_+)^bX .\end{aligned}}
+\end{equation}
+(4) With $m+n$ input derivatives the two-site class carries the powers $g^j$ ($\ghc\,\ghc$ and $\bar\lambda\,\bar\lambda$: none)
+\begin{equation}\label{s08:eq:powers}
+\ghc\,\ft,\ \ft\,\ghc:\ 2\le j\le m{+}n{+}2;\quad \ft\,\bar\lambda,\ \bar\lambda\,\ft:\ j\le m{+}n{+}3;\quad \ft\,\ft:\ 2\le j\le m{+}n{+}4 .
+\end{equation}
+\origin{$\oE$ at $g^2$ (Theorem~\ref{thm:alld}); higher powers are its covariant completion, realized by the graphs of Calculation~\ref{s08:calc:extV}.}
+\end{proposition}
+
+\begin{proof}
+(1) $[\nabla_\mu,\nabla_\nu]X=-\ii gf_{\mu\nu}{}^A\rho_{\mathcal V}(t_A)X$, $\sigma\sigma f=-\varepsilon_{\dot a\dot b}f_{++}$ (Definition~\ref{def:letters}). (2) $s_1$ induces $d_1$ on $\BPS_1$
+(Definition~\ref{def:pages}); the two-field part fixes each symmetric two-letter coefficient; \eqref{eq:gaugino-equiv} converts ghosts.
+\begin{equation*}
+\text{(3)}\ \ \tbinom rb\prod\nolimits_{s=1}^h\tbinom{s-1+a_1+\cdots+a_s}{a_s}=\frac{r!}{b!\prod\nolimits_{s=1}^h\big[a_s!\,(s+a_1+\cdots+a_s)\big]},\quad
+\text{(4)}\ \ [g^1]\ft{}^A=\tfrac12C^A{}_{BC}V_{+\dot a}{}^BV_+{}^{\dot aC}.
+\end{equation*}
+(3): $b$ slots on $X$, then $A_h$ after its $a_h$ derivatives, \dots, $A_1$. (4): the kernel adds two slots, a ghost-to-gaugino conversion
+uses one, $[g^1]\ft$ adds one power. All loops: Paper~III, Proposition~\IIIref{prop:connection}.
+\end{proof}
+
+\begin{calculation}[One external gluon at order $g^3$]\label{s08:calc:extV}
+At order $\xi^k$, $\omega=\Delta_{\rm can}(\mathcal O)+\tfrac k2-\sum_i\Delta_{\rm can}(\Phi_i)$, $\Delta_{\rm can}(V,\lambda,\ghc,\ft,\xi)=(1,\tfrac32,0,2,-\tfrac12)$; a pole needs $\omega\ge0$.
+At orders $(\xi,g^{2+j})$, $(\xi^2,g^{2+j})$, $(\xi,g^{1+j})$:
+\begin{equation*}
+\omega\big(\ghc\ft\to\bar\lambda\,\ghc\,V^j\big)=m{+}n{+}1{-}j,\quad \omega\big(\ghc\ft\to\bar\lambda\bar\lambda V^j\big)=m{+}n{-}j,\quad \omega\big(\ft\ft\to\bar\lambda V^j\big)=m{+}n{+}3{-}j .
+\end{equation*}
+Units: $\frac{g^3C_2(\fg)}{16\pi^2}C_{BDE}V_{+\dot a}{}^E\bar\lambda^{\dot aD}$ for (a), $\frac{g^3}{16\pi^2}V_{+\dot a}{}^F\bar\lambda^{\dot aD}\ghc^E$ for (b) (\ghkey{dr-g3-letter}{graph by graph}).
+
+{\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+graph & $V_+$ attached to & contracted numerator & value\\
+\midrule
+$\ft{}_B$ (a1) & gaugino line & $-\tfrac12(d-4)\bar l^2$ & $1$\\
+$\ft{}_B$ (a2i), (a2ii) & gluon line, both orders & $-\tfrac12\hat l^2-\tfrac14(d-4)\bar l^2$ & $\tfrac34,\ \tfrac34$\\
+$\ghc^A\ft{}_B$ (b1) & gaugino line & $-2\hat l^2\bar l^2-2(\hat l^2)^2$ & $+C^A{}_{EG}C_{BFH}C_D{}^{GH}$\\
+$\ghc^A\ft{}_B$ (b2) & gluon line & $+2\hat l^2\bar l^2+2(\hat l^2)^2$ & $-C^A{}_{EG}C_{BDH}C_F{}^{GH}$\\
+$\ghc^A\ft{}_B$ (b3i), (b3ii) & ghost line, barred / hatted & $\mp\tfrac12\hat l^2\bar l^2$ & $\pm\tfrac16\,C^A{}_{FG}C_{BDH}C_E{}^{GH}$\\
+\bottomrule
+\end{tabular}\par}
+\begin{resultbox}
+\begin{align}
+(\mathrm{a1})+(\mathrm{a2i})+(\mathrm{a2ii})&=1+\tfrac34+\tfrac34=\tfrac52=2+\tfrac12,\label{s08:eq:a-sum}\\
+(\mathrm{b1})+(\mathrm{b2})+(\mathrm{b3i})+(\mathrm{b3ii})&=C^A{}_{EG}\big(C_{BFH}C_D{}^{GH}-C_{BDH}C_F{}^{GH}\big)+0=C^A{}_{EG}C_{BH}{}^GC^H{}_{FD}.\label{s08:eq:b-sum}
+\end{align}
+\end{resultbox}
+\noindent Here $2$ is the $g^3$ term of $-2g^2C_2(\fg)(\nabla_{+\dot a}\bar\lambda^{\dot a})_B$ and $\tfrac12$ the residual of $s_1(\ft{}_B)$ (Theorem~\ref{thm:puresym-s1}); by Jacobi,
+(b) completes $\partial_{+\dot a}\bar\lambda^{\dot aD}\mapsto(\nabla_{+\dot a}\bar\lambda^{\dot a})^D$ in the raw $\ghc\ft$ term of Section~\ref{sec:puresym}.
+\origin{$\oE$ with one external gluon, the last order with $\omega\ge0$ at $m=n=0$; the $g^3\xi^2$ boxes have $\omega=-1$.}
+\end{calculation}
+
+\begin{proposition}[Antiholomorphic derivatives and exact descendants]\label{s08:prop:antihol}
+$\mathcal O=s_0\mathcal W$: $\nabla_{-\dot a}\mathcal M=s_0(\tfrac{\ii}{2}\bar Q_{\dot a}\mathcal M)$ for $s_0\mathcal M=0$, or a doublet $(\phi^I,-\ii\sqrt2\psi_-{}^I)$, $(\bar\psi_{\dot aI},-2\ii(\nabla_{-\dot a}\bar\phi)_I)$:
+\begin{equation}\label{s08:eq:exact}
+\rbox{s_1(\mathcal O)=s_1(s_0\mathcal W)=-s_0\big(s_1\mathcal W\big)\in\im s_0,\qquad \mathcal O+\hbar\,s_1\mathcal W+\cdots=\shb\mathcal W;}
+\end{equation}
+so $d_1[\mathcal O]=0$, and $(\mathcal W,\shb\mathcal W)$ contracts in $(\BPS_r,d_r)_{r\ge1}$ at every order.
+\origin{$\oE+\oD+\oF+\oR$ together, through $\shb^2=0$; single non-BPS letters: Proposition~\ref{prop:nonbps}.}
+\end{proposition}
+
+\begin{proof}
+Apply $s_1s_0+s_0s_1=0$, the $\hbar$-part of $\shb^2=0$ (Definition~\ref{def:shbar}), to $\mathcal W$. Graph by graph: $\bar\phi_I(\nabla_{-\dot a}\phi)^I$, Section~\ref{sec:general}.
+\end{proof}

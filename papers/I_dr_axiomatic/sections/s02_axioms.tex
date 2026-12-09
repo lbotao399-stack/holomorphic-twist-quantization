@@ -1,0 +1,132 @@
+% s02_axioms: conventions, fields, the BMHV BV action of pure N=1 SYM, brackets, subtraction, two imported theorems.
+\section{Axioms}\label{sec:axioms}
+
+Conventions, the regularized BV action of pure $\mathcal N=1$ SYM with its master-equation defect, and two imported theorems.
+
+\begin{axiom}[Spinors]\label{ax:spinors}
+Euclidean $\RR^4$, $g_{\mu\nu}=\delta_{\mu\nu}$, $\mu\in\{0,1,2,3\}$; $a,b\in\{+,-\}$ on $S_+$, $\dot a,\dot b\in\{\dot+,\dot-\}$ on $S_-$ \cite[Ch.~26]{Weinberg}; bispinors as in \cite[App.~A]{LLC}:
+\begin{gather}
+\varepsilon^{+-}=-\varepsilon^{-+}=1=-\varepsilon_{+-}=\varepsilon_{-+},\qquad \varepsilon^{\dot+\dot-}=-\varepsilon^{\dot-\dot+}=1=-\varepsilon_{\dot+\dot-}=\varepsilon_{\dot-\dot+},\notag\\
+\psi^a=\varepsilon^{ab}\psi_b,\quad \psi_b=\varepsilon_{bc}\psi^c,\quad \bar\psi^{\dot a}=\varepsilon^{\dot a\dot b}\bar\psi_{\dot b},\quad \bar\psi_{\dot b}=\varepsilon_{\dot b\dot c}\bar\psi^{\dot c},\qquad (\sigma^\mu)_{a\dot b}=(-\ii\mathbf 1_2,\sigma_1,\sigma_2,\sigma_3)_{a\dot b},\notag\\
+(\bar\sigma^\mu)^{\dot ab}=\varepsilon^{\dot a\dot c}\varepsilon^{bd}(\sigma^\mu)_{d\dot c}=(-\ii\mathbf 1_2,-\sigma_1,-\sigma_2,-\sigma_3)^{\dot ab},\qquad
+(S_L^{\mu\nu})_a{}^b=\tfrac{\ii}{4}\big(\sigma^\mu\bar\sigma^\nu-\sigma^\nu\bar\sigma^\mu\big)_a{}^b,\notag\\
+(\sigma^\mu)_{a\dot c}(\bar\sigma^\nu)^{\dot cb}+(\sigma^\nu)_{a\dot c}(\bar\sigma^\mu)^{\dot cb}=-2\delta^{\mu\nu}\delta_a{}^b,\qquad
+(S_R^{\mu\nu})^{\dot a}{}_{\dot b}=\tfrac{\ii}{4}\big(\bar\sigma^\mu\sigma^\nu-\bar\sigma^\nu\sigma^\mu\big)^{\dot a}{}_{\dot b},\notag\\
+(\sigma^\mu)_{a\dot a}(\bar\sigma_\mu)^{\dot bb}=-2\delta_a{}^b\delta_{\dot a}{}^{\dot b},\qquad
+(\sigma^\mu)_{a\dot a}(\sigma_\mu)_{b\dot b}=-2\varepsilon_{ab}\varepsilon_{\dot a\dot b}.\label{s02:eq:fierz}
+\end{gather}
+Four-component Majorana spinors, $\alpha,\beta\in\{1,\dots,4\}$; every bilinear carries explicit indices:
+\begin{gather}
+\lambda_\alpha=(\lambda_a,\bar\lambda^{\dot a})_\alpha,\qquad C^{\alpha\beta}=\diag(\varepsilon^{ab},\varepsilon_{\dot a\dot b}),\qquad C_{\alpha\beta}=-C^{\alpha\beta},\qquad \bar\lambda^\alpha=\lambda_\beta C^{\beta\alpha},\notag\\
+\gamma^\mu=\begin{pmatrix}0&\ii(\sigma^\mu)_{a\dot b}\\ \ii(\bar\sigma^\mu)^{\dot ab}&0\end{pmatrix},\quad \gamma_5=\diag(\mathbf 1_2,-\mathbf 1_2),\notag\\ \{\gamma^\mu,\gamma^\nu\}=2g^{\mu\nu}\mathbf 1,\quad S^{\mu\nu}=-\tfrac{\ii}{4}[\gamma^\mu,\gamma^\nu]=\diag\big(S_L^{\mu\nu},S_R^{\mu\nu}\big).\notag
+\end{gather}
+Bispinor coordinates and derivatives; on $\ee^{\ii q\cdot x}$ the derivative $\partial_{a\dot a}$ acts by $k_{a\dot a}=\ii(\sigma^\mu)_{a\dot a}q_\mu$:
+\begin{gather}
+x^{a\dot a}=x^\mu(\bar\sigma_\mu)^{\dot aa},\qquad z^{\dot a}=x^{+\dot a},\qquad \partial_{a\dot a}=(\sigma^\mu)_{a\dot a}\partial_\mu=-2\frac{\partial}{\partial x^{a\dot a}},\qquad V_{a\dot a}{}^A=(\sigma^\mu)_{a\dot a}V_\mu{}^A,\notag\\
+V^{\ddagger a\dot a}{}_A=-\tfrac12(\bar\sigma_\mu)^{\dot aa}V^{\mu\ddagger}{}_A,\quad
+\partial_{+\dot+}=\partial_3-\ii\partial_0,\quad \partial_{+\dot-}=\partial_1-\ii\partial_2,\quad \partial_{-\dot+}=\partial_1+\ii\partial_2,\quad \partial_{-\dot-}=-\partial_3-\ii\partial_0.\label{s02:eq:bispinor}
+\end{gather}
+\end{axiom}
+
+\begin{axiom}[Gauge algebra]\label{ax:gauge}
+Compact $G$, complexified Lie algebra $\fg$, adjoint indices $A,B,C,E$, invariant $\kappa_{AB}$ (inverse $\kappa^{AB}$); generators on $\fg$ and on any representation $\cR$, $(t_A)^I{}_J$:
+\begin{gather}
+[t_B,t_C]=\ii C^A{}_{BC}t_A,\qquad T_A=-\ii t_A,\qquad [T_B,T_C]=C^A{}_{BC}T_A,\qquad C_{ABC}=\kappa_{AE}C^E{}_{BC},\notag\\
+C_2(\fg)\kappa_{AB}=C_{ACE}\kappa^{CF}\kappa^{EG}C_{BFG},\qquad f_{\mu\nu}{}^A=\partial_\mu V_\nu{}^A-\partial_\nu V_\mu{}^A+gC^A{}_{BC}V_\mu{}^BV_\nu{}^C,\notag\\
+(\nabla_\mu X)^A=\partial_\mu X^A+gC^A{}_{BC}V_\mu{}^BX^C,\qquad \nabla_{a\dot a}=\partial_{a\dot a}-\ii g[V_{a\dot a},-],\notag\\
+s_{\mathrm{BRST}}V_\mu{}^A=-(\nabla_\mu\ghc)^A,\qquad s_{\mathrm{BRST}}\ghc^A=+\tfrac g2C^A{}_{BC}\ghc^B\ghc^C,\qquad \delta_{\mathrm{gauge}}\lambda_a{}^A=+gC^A{}_{BC}\ghc^B\lambda_a{}^C,\label{s02:eq:brst}\\
+\begin{aligned}
+f_{++}{}^A&=+\ii(S_L^{\mu\nu})_+{}^-f_{\mu\nu}{}^A=\partial_{+\dot a}V_+{}^{\dot aA}+\tfrac g2C^A{}_{BC}V_{+\dot a}{}^BV_+{}^{\dot aC},\\
+f_{--}{}^A&=-\ii(S_L^{\mu\nu})_-{}^+f_{\mu\nu}{}^A=\partial_{-\dot a}V_-{}^{\dot aA}+\tfrac g2C^A{}_{BC}V_{-\dot a}{}^BV_-{}^{\dot aC},\\
+f_{+-}{}^A&=-\ii(S_L^{\mu\nu})_+{}^+f_{\mu\nu}{}^A=\tfrac12\big(\partial_{+\dot a}V_-{}^{\dot aA}+\partial_{-\dot a}V_+{}^{\dot aA}+gC^A{}_{BC}V_{+\dot a}{}^BV_-{}^{\dot aC}\big).
+\end{aligned}\label{s02:eq:fpp}
+\end{gather}
+\end{axiom}
+
+\begin{axiom}[Fields, ghosts, antifields]\label{ax:fields}
+Pure $\mathcal N=1$ SYM, Wess--Zumino gauge, Lorenz--Feynman gauge fixing; the ghosts $\xi$, $a^M$ are constant and carry no propagators.
+\begin{center}\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{l|cccccccc}
+$\Phi^\Lambda$ & $V_M{}^A$ & $\lambda_{\mathcal A}{}^A$ & $D^A$ & $\ghc^A$ & $\ghc'_A$ & $B'^A$ & $\xi_{\mathcal A}$ & $a^M$\\ \hline
+$\mathrm{gh}(\Phi^\Lambda)$ & $0$&$0$&$0$&$1$&$-1$&$0$&$1$&$1$\\
+parity $|\Phi^\Lambda|$ & even & odd & even & odd & odd & even & even & odd\\
+role & gluon & gaugino & auxiliary & FP ghost & antighost & multiplier & SUSY ghost & translation
+\end{tabular}
+\end{center}
+\begin{gather}
+\mathrm{gh}(\Phi^\ddagger_\Lambda)=-1-\mathrm{gh}(\Phi^\Lambda),\qquad |\Phi^\ddagger_\Lambda|=|\Phi^\Lambda|+1,\qquad \Phi^\ddagger_\Lambda\big|_{\mathcal L}=\frac{\delta_l\Psi_{\mathrm{LF}}}{\delta\Phi^\Lambda},\notag\\
+\Psi_{\mathrm{LF}}=-\int\dd^dx\,\ghc'_A\big(\partial^MV_M{}^A+\tfrac12B'^A\big),\qquad B'^A=-\partial^MV_M{}^A+\ghc'^{\ddagger A},\notag\\ \tilde V^{M\ddagger}{}_A:=V^{M\ddagger}{}_A+\partial^M\ghc'_A,\qquad \tilde{\mathcal N}_V:=\int\dd^4x\,V_\mu{}^A\tilde V^{\mu\ddagger}{}_A.\label{s02:eq:Vtilde}
+\end{gather}
+\end{axiom}
+
+\begin{axiom}[Antibracket and BV Laplacian]\label{ax:bracket}
+In $d$ dimensions, summed over fields and ghosts $\Lambda$, with $\{a^\ddagger_M,a^N\}_d=\delta_M{}^N$; at $d=4$ write $\{-,-\}$ and $\Delta_{\mathrm{BV}}$:
+\begin{gather}
+\{F,G\}_d:=\sum_\Lambda\int\dd^dx\Big(\frac{\delta_rF}{\delta\Phi^\ddagger_\Lambda}\frac{\delta_lG}{\delta\Phi^\Lambda}-\frac{\delta_rF}{\delta\Phi^\Lambda}\frac{\delta_lG}{\delta\Phi^\ddagger_\Lambda}\Big),\notag\\
+\Delta_d:=\sum_\Lambda(-1)^{|\Phi^\Lambda|+1}\!\int\dd^dx\,\frac{\delta_l}{\delta\Phi^\Lambda(x)}\frac{\delta_l}{\delta\Phi^\ddagger_\Lambda(x)},\label{eq:bracket}\\
+\Delta_d(FG)=(\Delta_dF)G+(-1)^{|F|}F\Delta_dG+(-1)^{|F|}\{F,G\}_d,\notag\\
+\partial_{M_1}\cdots\partial_{M_r}\delta^{(d)}(x)\big|_{x=0}=\int\frac{\dd^dk}{(2\pi)^d}\prod_{j=1}^r(\ii k_{M_j})=0.\label{s02:eq:delta0}
+\end{gather}
+By \eqref{s02:eq:delta0}, $\Delta_d$ annihilates every local functional.
+\end{axiom}
+
+\begin{axiom}[BMHV regularization]\label{ax:bmhv}
+$d=4-2\eps$; barred $\mu,\nu$ four-dimensional, hat $m,n$ evanescent; external momenta, fields and indices four-dimensional \cite{BM1977,BIKMS2021,BIKMSW2023}:
+\begin{gather}
+g^{MN}=\bar g^{\mu\nu}\oplus\hat g^{mn},\quad \bar g^\mu{}_\mu=4,\quad \hat g^m{}_m=d-4,\quad \ell=\bar\ell+\hat\ell,\quad \ell^2=\bar\ell^2+\hat\ell^2,\quad \hat p_{\mathrm{ext}}=0,\notag\\ \{\gamma_5,\bar\gamma^\mu\}=0,\quad [\gamma_5,\hat\gamma^m]=0,\qquad
+\gamma^M=\big(\bar\gamma^\mu\otimes\mathbf 1,\ \gamma_5\otimes\Gamma^m\big)\ \text{on}\ \C^4\otimes\widehat{\mathcal S}\ni\psi_{\mathcal A},\ \mathcal A=(\alpha,\hat\alpha),\notag\\ \Gamma^m\Gamma^n+\Gamma^n\Gamma^m=2\hat g^{mn}\mathbf 1,\qquad \hat\gamma^m=\gamma_5\otimes\Gamma^m,\label{eq:bmhv-clifford}\\
+C_d^{\mathcal A\mathcal B}=C^{\alpha\beta}\hat C^{\hat\alpha\hat\beta},\quad \hat C^{\hat\alpha\hat\beta}=\hat C^{\hat\beta\hat\alpha},\quad \hat C^{\hat\alpha\hat\gamma}(\Gamma^m)_{\hat\gamma}{}^{\hat\beta}=-\hat C^{\hat\beta\hat\gamma}(\Gamma^m)_{\hat\gamma}{}^{\hat\alpha},\quad \tr_{\widehat{\mathcal S}}\mathbf 1=1,\notag\\
+S^{MN}=-\tfrac{\ii}{4}[\gamma^M,\gamma^N],\quad \bar\lambda^{\mathcal AA}=\lambda_{\mathcal B}{}^AC_d^{\mathcal B\mathcal A},\quad \xi_{\mathcal A}=\xi_\alpha\otimes u_{\hat\alpha},\quad u_{\hat\alpha}\hat C^{\hat\alpha\hat\beta}u_{\hat\beta}=1,\quad \bar\xi^{\mathcal A}=\xi_{\mathcal B}C_d^{\mathcal B\mathcal A}.\label{s02:eq:xi}
+\end{gather}
+The supersymmetry ghost carries the fixed commuting unit spinor $u_{\hat\alpha}\in\widehat{\mathcal S}$ (the hat spinor factor).
+\end{axiom}
+
+\begin{axiom}[BV action of pure $\mathcal N=1$ SYM in $d$ dimensions]\label{ax:action}
+With $F_{MN}{}^A$, $\nabla_M$ the $d$-dimensional continuations of Axiom~\ref{ax:gauge} and the shifted antifield $\tilde V$ of \eqref{s02:eq:Vtilde}:
+\begin{equation}\label{eq:S0}
+\begin{aligned}
+S_d={}&\int\dd^dx\,\Big[\tfrac14F^A_{MN}F_A^{MN}+\tfrac12\bar\lambda_A\gamma^M(\nabla_M\lambda)^A-\tfrac12D^AD_A+\tfrac12\big(\partial^MV_M{}^A-\ghc'^{\ddagger A}\big)\big(\partial^NV_{NA}-\ghc'^{\ddagger}_A\big)\Big]\\
+&+\int\dd^dx\,\Big[-(\nabla_M\ghc)^A\tilde V^{M\ddagger}{}_A+\tfrac g2C^A{}_{BC}\ghc^B\ghc^C\ghc^\ddagger_A+gC^A{}_{BC}\ghc^B\lambda_{\mathcal A}{}^C\lambda^{\ddagger\mathcal A}{}_A+gC^A{}_{BC}\ghc^BD^CD^\ddagger_A\Big]\\
+&+\int\dd^dx\,\Big[-\ii(\bar\xi\gamma_M\lambda^A)\tilde V^{M\ddagger}{}_A+\big(-S^{MN}\xi F^A_{MN}+\gamma_5\xi D^A\big)_{\mathcal A}\lambda^{\ddagger\mathcal A}{}_A\\
+&\hspace{19mm}+\big(\bar\xi\gamma_5\gamma^M(\nabla_M\lambda)^A\big)D^\ddagger_A+(\bar\xi\gamma^N\xi)V_N{}^A\ghc^\ddagger_A\Big]\\
+&+\int\dd^dx\,a^N\Big[(\partial_NV_M{}^A)V^{M\ddagger}{}_A+(\partial_N\ghc'_A)\ghc'^{\ddagger A}+(\partial_N\ghc^A)\ghc^\ddagger_A+(\partial_N\lambda_{\mathcal A}{}^A)\lambda^{\ddagger\mathcal A}{}_A+(\partial_ND^A)D^\ddagger_A\Big]\\
+&+(\bar\xi\gamma^M\xi)\,a^\ddagger_M,
+\end{aligned}
+\end{equation}
+\begin{gather}
+S:=S_d\big|_{d=4},\qquad s_0:=\{S,-\},\qquad s_0\Phi^\Lambda=\frac{\delta_rS}{\delta\Phi^\ddagger_\Lambda},\qquad Q_\xi:=s_0\big|_{\xi^1}\ \text{on fields}:\notag\\
+Q_\xi V_\mu{}^A=-\ii\bar\xi^\alpha(\gamma_\mu)_\alpha{}^\beta\lambda_\beta{}^A,\qquad Q_\xi\lambda_\sigma{}^A=-(S^{\rho\tau})_\sigma{}^\delta\xi_\delta f_{\rho\tau}{}^A+(\gamma_5)_\sigma{}^\delta\xi_\delta D^A,\notag\\ Q_\xi D^A=\bar\xi^\alpha(\gamma_5\gamma^\mu)_\alpha{}^\beta(\nabla_\mu\lambda_\beta)^A.\label{s02:eq:Qxi}
+\end{gather}
+With $\Phi(x)=\int\frac{\dd^4p}{(2\pi)^4}\ee^{\ii p\cdot x}\Phi(p)$, the quadratic part of $\ee^{-S_d/\hbar}$ gives the propagators
+\begin{gather}
+\langle V_M{}^A(p)V_N{}^B(-p)\rangle_{0,d}=\frac{\hbar\kappa^{AB}g_{MN}}{p^2},\qquad \langle\ghc^A(p)\ghc'_B(-p)\rangle_{0,d}=\frac{\hbar\delta^A{}_B}{p^2},\notag\\
+\langle\lambda_{\mathcal A}{}^A(p)\lambda_{\mathcal B}{}^B(-p)\rangle_{0,d}=-\frac{\ii\hbar\kappa^{AB}\slashed p_{\mathcal A}{}^{\mathcal C}C_{d,\mathcal C\mathcal B}}{p^2}.\label{s02:eq:prop}
+\end{gather}
+\end{axiom}
+\begin{axiom}[Minimal subtraction and finite counterterms]\label{ax:ms}
+Divergent subgraphs $\gamma$ are subtracted inside out \cite{Zimmermann1973} by their poles, hat Clifford cycles in $\gamma$ at $d-4=-2\eps$:
+\begin{gather}
+\gamma\longmapsto\gamma-\operatorname{pole}_{\eps\to0}\Big[\gamma\big|_{\tr_{\widehat{\mathcal S}}\mathbf 1=1,\ \hat g^m{}_m=-2\eps}\Big],\qquad \alpha_\fg:=\frac{g^2C_2(\fg)}{16\pi^2},\notag\\
+S_{\mathrm{tot}}=S_d+\sum_{n\ge1}\hbar^n\big(S^{\mathrm{CT}}_{n,\mathrm{sing}}+\delta S_n\big),\qquad [\mathcal O](x)=\mathcal O(x)+\sum_{n\ge1}\hbar^n\big(\mathcal O^{\mathrm{CT}}_{n,\mathrm{sing}}(x)+(\mathcal O)_n(x)\big),\label{s02:eq:Stot}\\
+S^{\mathrm{CT}}_{1,\mathrm{sing}}=\tfrac1\eps\,\mathfrak s_1,\qquad \mathcal O^{\mathrm{CT}}_{1,\mathrm{sing}}=\tfrac1\eps\,\mathfrak o_1(\mathcal O),\qquad \partial_\eps\mathfrak s_1=\partial_\eps\mathfrak o_1(\mathcal O)=\partial_\eps\delta S_n=\partial_\eps(\mathcal O)_n=0.\notag
+\end{gather}
+$S^{\mathrm{CT}}_{n,\mathrm{sing}}$ renders elementary correlators finite, $\mathcal O^{\mathrm{CT}}_{n,\mathrm{sing}}$ the separated ones ($x_i\neq x$, $\Phi^\ddagger\neq0$); all counterterms are four-dimensional local.
+\end{axiom}
+
+\begin{axiom}[Quantum action principle; input \cite{BM1977,BDQAP,Stockinger2005}]\label{ax:qap}
+For sources $J^I$ of a local basis $\mathcal O_I$ and $S_J=S_{\mathrm{tot}}+\int\dd^dx\,[\mathcal O_I](x)J^I(x)+\mathcal O(J^2)$, the master defect is one renormalized local insertion:
+\begin{gather}
+\lim_{\eps\to0}\Big\langle\Phi_1(x_1)\cdots\Phi_m(x_m)\big(\tfrac12\{S_J,S_J\}_d-\hbar\Delta_dS_J\big)\Big\rangle_J=\Big\langle\Phi_1(x_1)\cdots\Phi_m(x_m)\,[D_{\mathrm{loc}}(S_J)]\Big\rangle_J,\label{s02:eq:qap}\\
+\mathrm{gh}\,D_{\mathrm{loc}}(S_J)=1,\qquad \lim_{\eps\to0}(d-4)\,\gamma=-2\operatorname{Res}_{\eps=0}\gamma\quad(\gamma\ \text{a one-loop graph}),\notag
+\end{gather}
+with $D_{\mathrm{loc}}(S_J)$ an integrated local functional and $\operatorname{Res}_{\eps=0}\gamma$ a polynomial in the external momenta.
+\end{axiom}
+
+\begin{axiom}[Scheme change; input \cite{Zimmermann1973,Bonneau1980a,Bonneau1980b}]\label{ax:scheme}
+Two renormalizations of one classical interaction $S_{\mathrm{int}}$, with renormalized time-ordered exponentials $\mathcal Z,\mathcal Z'$, differ by a finite local renormalization $T$:
+\begin{gather}
+\mathcal Z'(\mathcal V)=\mathcal Z\big(T(\mathcal V)\big),\qquad T(0)=0,\qquad T=\id+\mathcal O(\hbar),\label{eq:scheme-change}\\ T(S_{\mathrm{int}})=S_{\mathrm{int}}+\sum_{n\ge1}\hbar^n\delta S_n,\qquad dT_{S_{\mathrm{int}}}(A)=A+\sum_{n\ge1}\hbar^n(A)_n,\notag
+\end{gather}
+where every Taylor coefficient $T^{(k)}(A_1,\dots,A_k)$ is local, supported on the total diagonal.
+\end{axiom}
