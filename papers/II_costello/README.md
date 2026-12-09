@@ -46,6 +46,14 @@ No supplement: every long derivation that did not fit is a tracked repository fi
 `\ghlink{<path>}{<text>}` (URL prefix
 `https://github.com/lbotao399-stack/holomorphic-twist-quantization/blob/main/`) or `\ghkey`.
 
+## 2026-12-08: the cut-forest formula in the heat kernel
+
+Subsection 8.2 (`\label{subsec:cutforest-hk}`): Definition `def:cf-hk` (marks: cut $K_\varepsilon$, self-cut, $Q$-mark;
+cores; rescaled collision values with strata at infinity, the triangle value $\log(2/3)$), Theorem `thm:cf-hk` and its
+proof (Costello Ch. 2; Bogoliubov--Parasiuk, Hepp cited last). Equation `eq:s2-explicit` now subtracts the one-loop graphs on
+$s_1\mathcal O$ minus its counterterm terms (the previous version missed the one-loop flow of the tree counterterm terms).
+**main.pdf is 53 pages (cap 50)**: a trim is pending. Score 1000/1000 PASS.
+
 ## Build
 
 ```sh

@@ -13,6 +13,9 @@ def items(txt):
 pool = items(art)
 EXTRA = r"""\bibitem{Siegel1979} W.~Siegel, \emph{Supersymmetric dimensional regularization via dimensional reduction}, Phys.\ Lett.\ B \textbf{84} (1979), 193--196.
 \bibitem{DuganGrinstein} M.~J.~Dugan and B.~Grinstein, \emph{On the vanishing of evanescent operators}, Phys.\ Lett.\ B \textbf{256} (1991), 239--244.
+\bibitem{Zimmermann1973} W.~Zimmermann, \emph{Normal products and the short distance expansion in the perturbation theory of renormalizable interactions}, Annals Phys.\ \textbf{77} (1973), 570--601.
+\bibitem{Bonneau1980a} G.~Bonneau, \emph{Zimmermann identities and renormalization group equation in dimensional renormalization}, Nucl.\ Phys.\ B \textbf{167} (1980), 261--284.
+\bibitem{Bonneau1980b} G.~Bonneau, \emph{Trace and axial anomalies in dimensional renormalization through Zimmermann like identities}, Nucl.\ Phys.\ B \textbf{171} (1980), 477--508.
 """
 pool.update(items(EXTRA))
 pool.update({k: v.replace("in preparation.", "in preparation (2026).") for k, v in items(comp).items()})
@@ -25,7 +28,9 @@ for f in PAPER.glob("*.tex"):
     for m in re.finditer(r"\\cite(?:\[[^\]]*\])?\{([^}]*)\}", t):
         cited.update(k.strip() for k in m.group(1).split(",") if k.strip())
 missing = sorted(cited - set(pool))
-keys = [k for k in order if k in cited] + [k for k in items(EXTRA) if k in cited] + [k for k in ("PaperII", "PaperIII") if k in cited]
+LATE = ("Zimmermann1973", "Bonneau1980a", "Bonneau1980b")  # added after the split: kept last so earlier numbers stay
+keys = ([k for k in order if k in cited] + [k for k in items(EXTRA) if k in cited and k not in LATE]
+        + [k for k in ("PaperII", "PaperIII") if k in cited] + [k for k in LATE if k in cited])
 body = "\n".join(pool[k] for k in keys)
 out = ("\\begin{thebibliography}{99}\\footnotesize\\setlength{\\itemsep}{0.2pt}\\setlength{\\parskip}{0pt}\n"
        + body + "\n\\end{thebibliography}\n")

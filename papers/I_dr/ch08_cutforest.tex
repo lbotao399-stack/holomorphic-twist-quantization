@@ -1,0 +1,205 @@
+\section{Ordinary cuts: one graph formula for \texorpdfstring{$s_n$}{s\_n} at every loop order}\label{sec:cutforest}
+
+Theorem~\ref{thm:bmhv-s1} obtains $s_n\mathcal{O}$ by recursion: the correlator identity~\eqref{eq:bmhv-sn-allloop} subtracts the insertions $[s_k\mathcal{O}]$ of all lower orders, and the one-loop formula~\eqref{eq:bmhv-s1} splits the cut into its four-dimensional part $s_0\mathcal{O}$ and an evanescent remainder. This section reads the same identity graph by graph, with neither subtraction made by hand. The quantum variation $\hat{s}\mathcal{O}$ is the sum of all Feynman graphs with one \emph{ordinary} cut, the full $d$-dimensional antibracket. Each such graph shrinks, as $d \to 4$, onto the point where its cut sits, and the divergences met on the way are the counterterms of the theory: those of the action $S_{\mathrm{tot}}$, those of the operator $[\mathcal{O}]$, and those of the lower corrections $s_m\mathcal{O}$. The singular counterterms are necessary. The finite ones are necessary where they restore the master equation and optional otherwise. The resulting formula~\eqref{eq:cf-sum-rule} gives every $s_n\mathcal{O}$ directly from graphs of the original theory, as the operatope integrals give the higher brackets of the holomorphic twist~\cite{BGKWY,LLC}. Paper~II states it in the heat-kernel regularization (Theorem~\IIref{thm:cf-hk}), and Paper~III reads its higher brackets through it (Section~\IIIref{subsec:br-cutforest}).
+
+\subsection{Ordinary-cut graphs}\label{subsec:cf-graphs}
+
+\begin{definition}[Ordinary-cut graphs]\label{def:cf-graphs}
+Fix four-dimensional external fields and antifields $\Phi_1(x_1), \dots, \Phi_m(x_m)$ at points $x_i \neq x$. An \emph{ordinary-cut graph} $\Gamma$ is a connected Feynman graph of the regularized theory with
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+  \item one \emph{root} vertex at $x$, a term of $[\mathcal{O}](x)$;
+  \item further vertices from $S_{\mathrm{tot}}$;
+  \item exactly one \emph{cut}, a single field--antifield pairing by $\delta^{(d)}$. A \emph{root cut} joins the root to a vertex and a \emph{bulk cut} joins two vertices; they are the graphs of the two terms
+  \begin{equation*}
+  \{S_{\mathrm{tot}}, [\mathcal{O}](x)\}_d \qquad\text{and}\qquad -\frac{1}{\hbar}\Big(\frac{1}{2}\{S_{\mathrm{tot}}, S_{\mathrm{tot}}\}_d\Big)[\mathcal{O}](x);
+  \end{equation*}
+\end{enumerate}
+and $d$-dimensional propagators on all other lines. Its \emph{order} is its number of loops plus the loop orders of its counterterm vertices. Its value $A_\Gamma$ is the regularized value with the symmetry factor, the weight $-\frac{1}{\hbar}$ of a bulk cut and no further subtraction. A graph is \emph{classical} if none of its vertices is a singular counterterm; finite counterterms are allowed.
+\end{definition}
+
+The cut is \emph{ordinary} because it is the full $d$-dimensional antibracket. The split $\{S_d, \mathcal{O}\}_d = s_0\mathcal{O} + (\{S_d, \mathcal{O}\}_d - s_0\mathcal{O})$ used in~\eqref{eq:bmhv-s1} is not made; it reappears below as the first collision stratum.
+
+\begin{proposition}[The quantum variation is the sum of the ordinary-cut graphs]\label{prop:cf-sum}
+\begin{equation}\label{eq:cf-sum}
+\big\langle\Phi_1\cdots\Phi_m\,[\hat{s}\mathcal{O}](x)\big\rangle_{\mathrm{ren}} = \lim_{\eps\to0}\sum_{\substack{\Gamma\\\mathrm{ordinary\text{-}cut\ graphs}}}A_\Gamma .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Expand the right side of~\eqref{eq:bmhv-allloop-shat} in graphs. The graphs of $\{S_{\mathrm{tot}}, [\mathcal{O}](x)\}_d$ are the root cuts and those of $-\frac{1}{\hbar}(\frac{1}{2}\{S_{\mathrm{tot}}, S_{\mathrm{tot}}\}_d)[\mathcal{O}](x)$ the bulk cuts. A bulk cut in a component without the root multiplies a correlator of $\frac{1}{2}\{S_{\mathrm{tot}}, S_{\mathrm{tot}}\}_d$, which tends to zero by the bulk master equation of Definition~\ref{def:bmhv-composite}; vacuum components cancel against the normalization.
+\end{proof}
+
+The singular counterterm vertices of $S_{\mathrm{tot}}$ and $[\mathcal{O}]$ in~\eqref{eq:cf-sum} are the subtractions of the subgraphs that avoid the cut. Write $\bar{R}(\Gamma)$ for the Zimmermann forest formula of a classical graph $\Gamma$ over the divergent bridgeless subgraphs that avoid the cut, each subtracted by its $\overline{\mathrm{MS}}$ pole with the hat rule~(i) of Appendix~\ref{app:dr-higherloop}. Then the sum of all ordinary-cut graphs of a given order equals the sum of $\bar{R}(\Gamma)$ over the classical ones. A cut that ends on a counterterm vertex is the sum of the cuts on the vertices of the subgraph that the counterterm replaces, by the derivation property of $\{S_{\mathrm{tot}}, -\}_d$. A subgraph that contains both ends of the cut but not the cut itself would turn the cut into a self-contraction of a counterterm vertex, which vanishes because $\Delta^{(d)} \equiv 0$.
+
+\subsection{Cores and collision values}\label{subsec:cf-cores}
+
+In dimensional regularization the cut is a contact, and as $d \to 4$ the loops through the cut shrink onto its position. The subgraphs that shrink are the following.
+
+\begin{definition}[Cores, strata and collision values]\label{def:cf-cores}
+Let $\Gamma$ be a classical ordinary-cut graph with cut $c$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+  \item The \emph{tree core} $\gamma_c$ is the cut with its two end vertices. A \emph{core} of $\Gamma$ is a connected subgraph $\gamma \supseteq \gamma_c$ in which no propagator is a bridge; it is a \emph{root core} if it contains the root and a \emph{bulk core} otherwise. $\Gamma/\gamma$ denotes $\Gamma$ with $\gamma$ contracted to one vertex, the \emph{collision vertex}.
+  \item The \emph{collision value} of a core is the local operator at its collision vertex defined by induction on the number of lines,
+  \begin{equation}\label{eq:cf-loc}
+  \operatorname{Loc}(\gamma) := \Big[\bar{R}(\gamma) - \sum_{\substack{\gamma'\subsetneq\gamma\\\mathrm{proper\ cores}}}\operatorname{Loc}(\gamma')\star\bar{R}(\gamma/\gamma')\Big]_{\eps^{\le0}},
+  \end{equation}
+  where $\bar{R}(\gamma)$ is the amputated value of $\gamma$, $\operatorname{Loc}(\gamma')\star\bar{R}(\gamma/\gamma')$ is the value of $\gamma/\gamma'$ with the vertex $\operatorname{Loc}(\gamma')$ at the collision vertex, and $[X]_{\eps^{\le0}}$ is the Laurent part of $X$ through order $\eps^0$ on four-dimensional external states. For the tree core, $\operatorname{Loc}(\gamma_c)$ is the four-dimensional antibracket of its two end vertices.
+  \item The \emph{collision operators} of order $n$ are
+  \[
+  C_n := \sum_{\substack{\gamma\\\mathrm{root\ cores\ of\ order\ }n}}\operatorname{Loc}(\gamma),\qquad
+  B_n := \sum_{\substack{\gamma\\\mathrm{bulk\ cores\ of\ order\ }n}}\operatorname{Loc}(\gamma),
+  \]
+  each core counted once up to isomorphism, with its symmetry factor; in $B_n$ the bulk cut carries the weight $1$ of the graphs of $\frac{1}{2}\{S_{\mathrm{tot}}, S_{\mathrm{tot}}\}_d$.
+\end{enumerate}
+\end{definition}
+
+Each term subtracted in~\eqref{eq:cf-loc} is a \emph{collision stratum}: the proper core $\gamma'$ has already shrunk to its value, and the lines of $\gamma$ outside $\gamma'$ have not. The tree core is a stratum of every loop core. Since the cut is a contact, $\bar{R}(\gamma)$ is $\bar{R}(\gamma/\gamma_c)$ with the $d$-dimensional cut vertex at the collision vertex, so this stratum removes the four-dimensional part of the cut vertex:
+\begin{equation}\label{eq:cf-first-stratum}
+\bar{R}(\gamma) - \operatorname{Loc}(\gamma_c)\star\bar{R}(\gamma/\gamma_c) = \bar{R}(\gamma/\gamma_c)\big|_{\text{evanescent part of the cut vertex}} .
+\end{equation}
+On a root cut the evanescent part is the operator cut $\{S_d, \mathcal{O}\}_d - s_0\mathcal{O}$, with the hat remainder~\eqref{eq:bmhv-Ef} on each letter $\fhat$; on a bulk cut it is the defect $\Delta_0$~\eqref{eq:bmhv-cme-defect}. The proper loop cores remove the subloops through the cut, with the values already computed; at two loops this is rule~(ii) of Appendix~\ref{app:dr-higherloop}. Subloops that avoid the cut are not strata; they are cancelled inside $\bar{R}$ by the counterterm vertices. Figure~\ref{fig:cf-strata} draws the strata of a two-loop root core and one of its counterterm terms.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  ln/.style={line width=0.6pt, draw=black!85},
+  col/.style={rectangle, draw=BrickRed!85!black, fill=BrickRed!12, minimum size=2.8mm, inner sep=0pt, line width=0.65pt},
+  ctx/.style={circle, draw=RoyalBlue!85!black, fill=RoyalBlue!10, inner sep=1.8pt, line width=0.65pt, path picture={\draw[RoyalBlue!85!black, line width=0.55pt] (path picture bounding box.south west) -- (path picture bounding box.north east) (path picture bounding box.north west) -- (path picture bounding box.south east);}},
+  lab/.style={font=\scriptsize},
+  tag/.style={font=\scriptsize\bfseries}]
+  % (a) the two-loop root core
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.35,1.05) {(a)};
+    \node[fins] (O) at (0,0) {}; \node[fvtx] (v) at (1.05,0.62) {}; \node[fvtx] (w) at (1.05,-0.62) {}; \node[fvtx] (u) at (2.1,0) {};
+    \draw[fcut] (O) -- (v); \draw[ln] (O) -- (w); \draw[ln] (v) -- (w); \draw[ln] (v) -- (u); \draw[ln] (w) -- (u); \draw[ln] (u) -- (2.65,0);
+    \node[lab, left=1pt of O] {$\mathcal{O}$}; \node[lab, above=0pt of v] {$v$}; \node[lab, below=0pt of w] {$w$}; \node[lab, above=0pt of u] {$u$};
+    \node[lab] at (1.1,-1.25) {core $\gamma$};
+  \end{scope}
+  % (b) stratum gamma_c
+  \begin{scope}[shift={(3.55,0)}]
+    \node[tag] at (-0.35,1.05) {(b)};
+    \node[col] (C) at (0.3,0) {}; \node[fvtx] (w) at (1.2,-0.5) {}; \node[fvtx] (u) at (2.0,0.25) {};
+    \draw[ln] (C) to[bend left=22] (w); \draw[ln] (C) to[bend right=22] (w); \draw[ln] (C) -- (u); \draw[ln] (w) -- (u); \draw[ln] (u) -- (2.55,0.25);
+    \node[lab, above=1pt of C] {$\operatorname{Loc}(\gamma_c)$};
+    \node[lab] at (1.1,-1.25) {$-\operatorname{Loc}(\gamma_c)\star\bar{R}(\gamma/\gamma_c)$};
+  \end{scope}
+  % (c) stratum gamma_1
+  \begin{scope}[shift={(7.1,0)}]
+    \node[tag] at (-0.35,1.05) {(c)};
+    \node[col] (C) at (0.35,0) {}; \node[fvtx] (u) at (1.6,0) {};
+    \draw[ln] (C) to[bend left=35] (u); \draw[ln] (C) to[bend right=35] (u); \draw[ln] (u) -- (2.15,0);
+    \node[lab, above=1pt of C] {$\operatorname{Loc}(\gamma_1)$};
+    \node[lab] at (1.0,-1.25) {$-\operatorname{Loc}(\gamma_1)\star\bar{R}(\gamma/\gamma_1)$};
+  \end{scope}
+  % (d) forest term: subloop v w u avoiding the cut replaced by its counterterm
+  \begin{scope}[shift={(10.2,0)}]
+    \node[tag] at (-0.35,1.05) {(d)};
+    \node[fins] (O) at (0,0) {}; \node[ctx] (T) at (1.35,0) {};
+    \draw[fcut] (O) to[bend left=30] (T); \draw[ln] (O) to[bend right=30] (T); \draw[ln] (T) -- (1.95,0);
+    \node[lab, above=2pt of T] {$S^{\mathrm{CT}}_{1,\mathrm{sing}}$};
+    \node[lab] at (0.9,-1.25) {forest term of $\bar{R}(\gamma)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The strata of a two-loop root core ($\otimes$: the root $\mathcal{O}$; dots: vertices of $S_d$; crimson double rail: the ordinary cut; red square: a collision vertex; blue $\otimes$: a singular counterterm vertex). (a)~The core $\gamma$, with the cut between $\mathcal{O}$ and $v$. (b)~The tree core $\gamma_c$ shrunk to the four-dimensional bracket; (a) minus (b) is the graph with the evanescent part of the cut,~\eqref{eq:cf-first-stratum}. (c)~The one-loop core $\gamma_1 = \{\mathcal{O}, v, w\}$ shrunk to its collision value. The two other one-loop cores, the outer cycle $\mathcal{O}vuw$ and the cut with the triangle $vwu$, leave one line closing on the collision vertex, a massless tadpole, and vanish. (d)~The triangle $vwu$ avoids the cut, so $\bar{R}(\gamma)$ also replaces it by its singular counterterm vertex.}
+\label{fig:cf-strata}
+\end{figure}
+
+\subsection{The cut-forest formula}\label{subsec:cf-theorem}
+
+\begin{theorem}[Cut-forest formula in BMHV dimensional regularization]\label{thm:cf-dr}
+Let $S_{\mathrm{tot}}$ satisfy the bulk master equation, and renormalize every operator as in Definition~\ref{def:bmhv-composite}, the corrections $s_m\mathcal{O}$ included, with $(s_m\mathcal{O})^{\mathrm{CT}}_k = (s_m\mathcal{O})^{\mathrm{CT}}_{k,\mathrm{sing}} + (s_m\mathcal{O})_k$.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item \emph{Collision.} For every core $\gamma$ the bracket in~\eqref{eq:cf-loc} is $\operatorname{Loc}(\gamma) + \mathcal{O}(\eps)$ on four-dimensional external states, with $\operatorname{Loc}(\gamma)$ a local operator whose coefficients are Laurent polynomials in $\eps$.
+  \item \emph{Sum rule.} For every $n \ge 0$,
+  \begin{equation}\label{eq:cf-sum-rule}
+  s_n\mathcal{O} = C_n - \sum_{\substack{m\in\{0,\dots,n-1\}\\\mathrm{lower\ orders}}}(s_m\mathcal{O})^{\mathrm{CT}}_{n-m} .
+  \end{equation}
+  The poles lock, $\operatorname{pole}_\eps C_n = \sum_{\substack{m<n\\\mathrm{lower\ orders}}}(s_m\mathcal{O})^{\mathrm{CT}}_{n-m,\mathrm{sing}}$, and with $\overline{\mathrm{MS}}$ counterterms for the $s_m\mathcal{O}$ the correction $s_n\mathcal{O}$ is the finite part of $C_n$.
+  \item \emph{Bulk cores.} $B_n = 0$ for every $n$. At order $n$ this fixes $\delta S_n$ modulo $s_0$-closed terms: the tree bulk cores with one vertex $\delta S_n$ sum to $s_0\,\delta S_n$, which cancels the other bulk cores of order $n$.
+  \item \emph{Finite counterterms.} If the finite parts $\delta S_k$, $\mathcal{O}_k$, $(s_m\mathcal{O})_k$ change, first at order $n$, then the change of $C_n$ is the sum of its tree cores with one changed vertex, and~\eqref{eq:cf-sum-rule} gives~\eqref{eq:working-action-ambiguity}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(1).} On four-dimensional external states the evanescent part of a tree bracket vanishes (Lemma~\ref{lem:bmhv-pp}), so the tree core satisfies~(1). For a loop core, \eqref{eq:cf-first-stratum} leaves a graph with one evanescent vertex. Its subloops through that vertex are subtracted by local operators, by induction on the number of lines, and its other subloops are subtracted inside $\bar{R}$. A graph with every subdivergence so subtracted has, as $d \to 4$, an overall divergence that is a polynomial in the external momenta~\cite{BM1977}. The evanescent numerator turns a pole of order $k$ into local terms through order $\eps^0$ and leaves every nonlocal term of order $\eps$. This is the dimensional form of Zimmermann's identities~\cite{Zimmermann1973,Bonneau1980a,Bonneau1980b}, which Breitenlohner and Maison use in the same way for insertions with an evanescent factor~\cite{BM1977}.
+
+\emph{Expansion.} Write $\mathrm{rem}(\gamma)$ for the bracket of~\eqref{eq:cf-loc} minus $\operatorname{Loc}(\gamma)$, which is $\mathcal{O}(\eps)$ by~(1). Every classical graph $\Gamma$ has a largest core $\gamma_\Gamma$, the union of its cores, and the rest of $\Gamma$ hangs on the legs of $\gamma_\Gamma$ by bridges. Unfolding~\eqref{eq:cf-loc} gives
+\[
+\bar{R}(\Gamma) = \sum_{\substack{\gamma\subseteq\gamma_\Gamma\\\mathrm{cores}}}\operatorname{Loc}(\gamma)\star\bar{R}(\Gamma/\gamma) + \mathrm{rem}(\gamma_\Gamma)\star\bar{R}(\text{rest}).
+\]
+Summed over the rests, $\bar{R}(\text{rest})$ builds renormalized correlators of $S_{\mathrm{tot}}$, which are finite, so the last term is $\mathcal{O}(\eps)$. Summed over all $\Gamma$ with a given core $\gamma$, the graphs $\bar{R}(\Gamma/\gamma)$ build $\langle\Phi_1\cdots\Phi_m\,\operatorname{Loc}(\gamma)(x)\rangle_{\mathrm{bare}}$, the correlator of the local insertion in the renormalized theory without counterterms of its own. With Proposition~\ref{prop:cf-sum},
+\begin{equation}\label{eq:cf-expansion}
+\big\langle\Phi_1\cdots\Phi_m\,[\hat{s}\mathcal{O}](x)\big\rangle_{\mathrm{ren}} = \lim_{\eps\to0}\sum_{\substack{n\ge0\\\mathrm{orders}}}\hbar^n\Big(\big\langle\Phi_1\cdots\Phi_m\,C_n(x)\big\rangle_{\mathrm{bare}} - \tfrac{1}{\hbar}\big\langle\Phi_1\cdots\Phi_m\,B_n\,[\mathcal{O}](x)\big\rangle_{\mathrm{bare}}\Big).
+\end{equation}
+
+\emph{(3).} By the bulk master equation of Definition~\ref{def:bmhv-composite}, the correlators of $\frac{1}{2}\{S_{\mathrm{tot}}, S_{\mathrm{tot}}\}_d$ vanish as $d \to 4$. Their graphs are the bulk cuts without a root, and the same expansion turns the bulk master equation into
+\[
+\sum_{\substack{n\ge0\\\mathrm{orders}}}\hbar^n\big\langle\Phi_1\cdots\Phi_m\,B_n\big\rangle_{\mathrm{bare}} = \mathcal{O}(\eps) .
+\]
+At order $\hbar^n$ the loop terms carry the $B_k$ with $k < n$, which vanish by induction. The tree correlator of $B_n$ is then $\mathcal{O}(\eps)$, and a Laurent polynomial with local coefficients whose tree correlators are $\mathcal{O}(\eps)$ vanishes. The tree bulk cores with one vertex $\delta S_n$ are its brackets with $S_d$, which sum to $s_0\,\delta S_n$.
+
+\emph{(2).} By Definition~\ref{def:bmhv-composite}, $[s_m\mathcal{O}] = s_m\mathcal{O} + \sum_{\substack{k\ge1\\\mathrm{loop\ orders}}}\hbar^k(s_m\mathcal{O})^{\mathrm{CT}}_k$. The left side of~\eqref{eq:cf-expansion} is therefore
+\[
+\sum_{\substack{n\ge0\\\mathrm{orders}}}\hbar^n\big\langle\Phi_1\cdots\Phi_m\,D_n(x)\big\rangle_{\mathrm{bare}},\qquad D_n = s_n\mathcal{O} + \sum_{\substack{m<n\\\mathrm{lower\ orders}}}(s_m\mathcal{O})^{\mathrm{CT}}_{n-m} .
+\]
+With $B_n = 0$ the two expansions differ by the correlators of the $C_n - D_n$, which are $\mathcal{O}(\eps)$, and the induction of~(3) gives $C_n = D_n$, which is~\eqref{eq:cf-sum-rule}. Its pole part is the locking, and its finite part the last statement.
+
+\emph{(4).} A core of order $n$ with a changed vertex of order $n$ has no loops, so it is a tree core. Its tree cores add $\{\delta S_n, \mathcal{O}\} + s_0\mathcal{O}_n$ to $C_n$, and $D_n$ changes by the change of $s_n\mathcal{O}$ plus $(s_0\mathcal{O})_n$; equating the two is~\eqref{eq:working-action-ambiguity}.
+\end{proof}
+
+\subsection{The counterterms as subdivergences}\label{subsec:cf-counterterms}
+
+The counterterms enter the ordinary-cut graphs in the three places listed in Table~\ref{tab:cf-ct}.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Where each counterterm enters the cut-forest formula, and what fixes it.}
+\label{tab:cf-ct}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.4cm}}
+\toprule
+counterterm & place in the ordinary-cut graphs & fixed by \\
+\midrule
+$S^{\mathrm{CT}}_{k,\mathrm{sing}}$, $\mathcal{O}^{\mathrm{CT}}_{k,\mathrm{sing}}$ & forests of $\bar{R}$: subloops that avoid the cut & finiteness; necessary \\
+$(s_m\mathcal{O})^{\mathrm{CT}}_{k,\mathrm{sing}}$ & poles of the collision values $C_{m+k}$ & locking~\eqref{eq:cf-sum-rule}; generated, not chosen \\
+restoring part of $\delta S_k$ & tree bulk cores & $B_k = 0$; necessary and finite \\
+$s_0$-closed part of $\delta S_k$; $\mathcal{O}_k$; $(s_m\mathcal{O})_k$ & tree root cores with one finite vertex & free; change $s_n$ by~\eqref{eq:working-ambiguity} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The singular counterterms of the operators $s_m\mathcal{O}$ are not inserted by hand. They are the poles of the collision values, and~\eqref{eq:cf-sum-rule} subtracts them. Finite counterterms of the $s_m\mathcal{O}$ shift $s_n\mathcal{O}$ by $-(s_m\mathcal{O})_{n-m}$. By~\eqref{eq:working-ambiguity} this is a conjugation, which leaves every page $(\BPS_r, d_r)$ unchanged.
+
+\subsection{The first two orders}\label{subsec:cf-low}
+
+\emph{Order zero.} The root cores of order $0$ are the tree cores between the root $\mathcal{O}$ and a vertex of $S_d$; their four-dimensional brackets sum to $C_0 = \{S, \mathcal{O}\} = s_0\mathcal{O}$.
+
+\emph{Order one.} The root cores of order $1$ are of two kinds.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+  \item Tree cores with a finite vertex, $\{\delta S_1, \mathcal{O}\} + s_0\mathcal{O}_1$.
+  \item One-loop cores: the bridgeless one-loop graphs through the cut and the root. By~\eqref{eq:cf-first-stratum} each is the graph of $\{S_d, \mathcal{O}\}_d - s_0\mathcal{O}$ or of $-\frac{1}{\hbar}\Delta_0\,\mathcal{O}$, and $\bar{R}$ adds the forest terms in which the subloop beside the cut is replaced by $S^{\mathrm{CT}}_{1,\mathrm{sing}}$ or $\mathcal{O}^{\mathrm{CT}}_{1,\mathrm{sing}}$ (Figure~\ref{fig:bmhv-ct-insertions}).
+\end{enumerate}
+The evanescent graphs are finite and the forest terms carry the poles $\{S^{\mathrm{CT}}_{1,\mathrm{sing}}, \mathcal{O}\} + s_0\mathcal{O}^{\mathrm{CT}}_{1,\mathrm{sing}}$. The locking of Theorem~\ref{thm:cf-dr}(2) at $n = 1$ is~\eqref{eq:bmhv-sing-cancel}, and~\eqref{eq:cf-sum-rule} at $n = 1$ is the one-loop formula~\eqref{eq:bmhv-s1}. On the glueball, panels (a)--(c) of Figure~\ref{fig:bmhv-ct-insertions} are forest terms of one-loop cores, and Example~\ref{ex:glueball-ct} is the locking with $(s_0\mathcal{O})^{\mathrm{CT}}_1 = 0$.
+
+\emph{Order two.} The root cores of order two are the two-loop cores, the one-loop cores with one finite vertex, and the tree cores whose finite vertices have total order two. The strata of a two-loop core are its tree core and its one-loop subcores through the cut (Figure~\ref{fig:cf-strata}). On the cubic glueball of Appendix~\ref{app:dr-higherloop}, where $s_0\mathcal{O} = 0$, the sum rule at $n = 2$ is formula~\eqref{eq:bmhv-s2-formula}. Its rule~(i) is the forest formula $\bar{R}$, and its rule~(ii) is the collision subtraction of the one-loop subcores. Proposition~\ref{prop:bmhv-s2} is therefore a value of $C_2$. The genuine two-loop cores carry the whole $3 \to 2$ class, and the strata and the forest terms cancel the logarithms of the auxiliary mass, the $\zeta(2)$ terms and the double poles.
+
+\subsection{The same formula in the heat kernel and in the twist}\label{subsec:cf-compare}
+
+The ordinary-cut graphs, their cores and the sum rule~\eqref{eq:cf-sum-rule} are the same in every regularization; what changes is the cut and the way a core reaches its collision value (Table~\ref{tab:cf-compare}).
+
+\begin{table}[!htb]
+\centering\small
+\caption{The cut-forest formula in the three regularizations of Papers~I--III.}
+\label{tab:cf-compare}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+ & BMHV dimensional regularization & heat kernel (Paper~II) & holomorphic twist (Paper~III) \\
+\midrule
+ordinary cut & $\delta^{(d)}$, a contact & $K_\eps$, width $\sqrt{\eps}$ & $+\Khol_\eps$ \\
+tree stratum & evanescent split~\eqref{eq:cf-first-stratum} & $K_\eps \mapsto K_\eps - K_0$ & absent \\
+counterterm vertices & $\overline{\mathrm{MS}}$ poles, finite $\delta S_k$ & $\log\eps$, $\eps^{-k}$ and finite parts & none \\
+collision value & Laurent part through $\eps^0$ & proper-time integral over $[1,\infty)^E$ & operatope integral \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In the heat kernel the cut has width $\sqrt{\eps}$, and rescaling all proper times by $\eps$ turns the collision value of a core into an absolutely convergent integral over $[1,\infty)^E$, from which the strata are subtracted at infinity (Paper~II, Theorem~\IIref{thm:cf-hk}). Its tree stratum is the $-K_0$ of the subtracted cut of Paper~II, eq.~(\IIref{eq:check-Keps-def}). In the holomorphic twist the integrals are ultraviolet finite~\cite{LLC}, so there are no counterterm vertices, and the Laman bound kills every stratum. The cut-forest formula then reduces to $Q_n\mathcal{O} = \frac{1}{(n+1)!}\{\Ihol^{\,n+1}, \mathcal{O}\}$, the sum of the operatope integrals of the cores (Paper~III, Proposition~\IIIref{prop:br-cutforest}).

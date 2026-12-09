@@ -12,3 +12,4 @@ again before committing, snapshot the live folder and port every hunk since the 
 | source_live3/ | 2026-12-02 03:30 (sec4_diagrams 03:06; = GitHub 3b685d2) | C137 (Ch6–10 rewritten by the author, CT-trio lemma and −K_0 footnote to Ch4, colour-open Konishi) | ported; live re-checked 2026-12-02 04:45, unchanged |
 | (no snapshot) | 2026-12-05 04:17 | live folder unchanged since Dec 2 03:07; origin/main = 78765cb (author's lecture_monograph, pulled) | nothing to port (three-paper split round) |
 | (no snapshot) | 2026-12-05 08:38 | live folder unchanged since Dec 2 03:07; origin/main = d6e714a | nothing to port (reader tooling commit) |
+| (no snapshot) | 2026-12-08 20:32 | live folder unchanged since Dec 2 03:07; origin/main = 24705dd | nothing to port (ordinary-cut / cut-forest round: Papers I–III, readers spliced) |

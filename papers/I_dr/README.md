@@ -4,6 +4,16 @@ Split of `article_rewrite/` (commit 3dbdd6e) following `papers/SPLIT_PLAN.md` an
 (three core worked examples in full; every other diagram as figure + value + repository link; supplement optional;
 N=4 section). `main.pdf`: **50 pages including references** (follow-up of 2026-12-05: real N=4 section, cut from 52 pp).
 
+## 2026-12-08: ordinary cuts (Section 8, `ch08_cutforest.tex`)
+
+The author's request (reader block 810): every $s_n$ as the sum of ordinary-cut graphs whose subdivergences are the
+counterterms of the action, the operator and the lower corrections. Section 8 gives the ordinary-cut graphs
+(Prop. 8.2), cores and collision values (Def. 8.3, Fig. 8.1), and Theorem 8.4 (collision locality; the sum rule
+$s_n\mathcal O = C_n - \sum_{m<n}(s_m\mathcal O)^{\rm CT}_{n-m}$ with locked poles; bulk cores fix $\delta S_n$;
+finite counterterm changes = working-action ambiguity), with Zimmermann 1973 and Bonneau 1980 cited last so that
+earlier citation numbers are unchanged. The conclusion is now Section 9. **main.pdf is 55 pages (cap 50)**: a trim is
+pending. Score 975/1000 PASS (same B3 deduction as below), strict audit 100/100.
+
 ## Build
 
 ```sh

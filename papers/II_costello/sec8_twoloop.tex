@@ -48,6 +48,63 @@ By Proposition~\ref{prop:amwi_op} the bracket tends to $(\hat{s}\mathcal{O})_R[L
 
 Each loop order is therefore one pass: renormalize the action and absorb its defect when $[O_n] = 0 \in H^1(\Oloc, s_0)$, with the freedom $\delta S_n \in s_0(\Oloc^{-1}) \oplus H^0(\Oloc, s_0)$; renormalize $\mathcal{O}, s_0\mathcal{O}, \dots, s_{n-1}\mathcal{O}$; evaluate the cut graphs; read off the kernels of $s_n$ on at most $n+1$ letters; check $\sum_{\substack{k\in\{0,\dots,n\}\\\mathrm{loop\ orders}}} s_ks_{n-k} = 0$; and pass to the page $\BPS_{n+1}$.
 
+\subsection{Ordinary cuts and the cut-forest formula}\label{subsec:cutforest-hk}
+
+The subtraction $-K_0$ in~\eqref{eq:check-Keps-def} and the subtraction of the lower $s_m\mathcal{O}$ in~\eqref{eq:wf-recursion} are two cases of one operation. Keep every cut ordinary, $K_\eps$, as it comes out of Lemma~\ref{lem:one-source}. As $\eps \to 0^+$ the loops through the cut shrink onto it, and $s_n\mathcal{O}$ is the sum of the values at which they land. Paper~I proves this in dimensional regularization (\Iref{thm:cf-dr}{in its cut-forest theorem}); here is the heat-kernel version.
+
+\begin{definition}[Ordinary-cut graphs, cores and collision values in the heat kernel]\label{def:cf-hk}
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+  \item An \emph{ordinary-cut graph} is an $\mathcal{O}$-connected graph on the right of~\eqref{eq:check-Keps-derivation}: a root vertex from $\mathcal{O}^B$, vertices from $S^B$, lines $P(\eps,L)$, and exactly one \emph{mark}. The mark is a cut $K_\eps$ from $\{S^B, \mathcal{O}^B\}_\eps$ or from $-\frac{1}{\hbar}\frac{1}{2}\{S^B, S^B\}_\eps\,\mathcal{O}^B$, a self-cut $-\hbar\Delta_\eps$ of one vertex, or the free differential $\QBV$ on one vertex, with the weight $-\frac{1}{\hbar}$ on a non-root vertex. Its value $A_\Gamma$ is its weight, irreducible part, and its \emph{order} is its number of loops plus the orders of its counterterm vertices.
+  \item A \emph{core} is a connected subgraph $\gamma$ without bridges that contains the mark; it is a \emph{root core} if it contains $\mathcal{O}^B$ and a \emph{bulk core} otherwise. The \emph{minimal cores} are the cut with its two ends, the marked vertex, and the self-cut loop.
+  \item The \emph{collision value} of a core is
+  \begin{equation}\label{eq:cf-hk-loc}
+  \operatorname{Loc}(\gamma) := \Big[\bar{R}(\gamma) - \sum_{\substack{\gamma'\subsetneq\gamma\\\mathrm{proper\ cores}}}\operatorname{Loc}(\gamma')\star\bar{R}(\gamma/\gamma')\Big]_{\le0},
+  \end{equation}
+  where $\bar{R}$ adds the counterterm vertices of $S^B$ and $\mathcal{O}^B$ for the subgraphs that avoid the mark, $\gamma/\gamma'$ carries $\operatorname{Loc}(\gamma')$ at the contracted vertex, and $[X]_{\le0}$ keeps the terms $\eps^{-k}\log^j\eps$, $k, j \ge 0$, of the expansion of $X$ as $\eps \to 0^+$. For minimal cores, $\operatorname{Loc}$ is $\{A, B\}_0$, $\QBV A$ and $[-\hbar\Delta_\eps A]_{\le0}$.
+  \item $C_n$ and $B_n$ are the sums of the collision values of the root and of the bulk cores of order $n$.
+\end{enumerate}
+\end{definition}
+
+The tree stratum of a cut replaces $K_\eps$ by $K_0$, so a one-loop core has $\operatorname{Loc}(\gamma) = [\mathcal{I}_{\Gamma,c}(\check{K}_\eps; P(\eps,L))]_{\le0}$, the subtracted cut of~\eqref{eq:check-Keps-def}. Beyond one loop the one-loop subcores through the cut are further strata, shrunk to their own collision values. Rescaling every proper time by the width of the cut, $\tau_e = \eps u_e$, turns $\bar{R}(\gamma)$, on a monomial in the external momenta, into $\eps^{-k}\int_{[1,L/\eps]^{E}}f_\gamma(u)\,\dd^Eu$, with $f_\gamma$ homogeneous and $E$ the number of uncut lines. Each stratum removes the behaviour of $f_\gamma$ in the region where its lines stay of order $1$ while the others grow, so the strata are subtracted at infinity. In the scalar triangle core, the cut $\mathcal{O}$--$I_1$ of Figure~\ref{fig:ct-trio-locking}(a) at zero external momentum, the Gaussian loop integral gives $(4\pi)^{-2}(\sum_{\substack{e\\\mathrm{lines}}}\tau_e)^{-2}$, and
+\begin{equation}\label{eq:cf-hk-triangle}
+\begin{aligned}
+\operatorname{Loc}(\gamma) &= \frac{1}{16\pi^2}\int_{[1,\infty)^2}\Big[\frac{1}{(1+a+b)^2} - \frac{1}{(a+b)^2}\Big]\dd a\,\dd b\\
+&= \frac{1}{16\pi^2}\int_2^\infty(u-2)\Big[\frac{1}{(1+u)^2} - \frac{1}{u^2}\Big]\dd u = \frac{1}{16\pi^2}\log\frac{2}{3},
+\end{aligned}
+\end{equation}
+the value $-\log\frac{E}{E-1}$ of Lemma~\ref{lem:cut-scaling} at $E = 3$. Alone, the ordinary-cut integral grows like $\log\frac{L}{\eps}$; this is the subdivergence that the tree stratum, a graph of $s_0\mathcal{O}$, carries into the counterterm $(s_0\mathcal{O})^{\mathrm{CT}}_1$.
+
+\begin{theorem}[Cut-forest formula in the heat-kernel regularization]\label{thm:cf-hk}
+Under the hypotheses of Theorem~\ref{thm:wf-recursion}, with the counterterms of $\mathcal{O}$, $S_{\mathrm{int}}$ and the $s_m\mathcal{O}$ in $\C[\eps^{-1}, \log\eps]$:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item \emph{Collision.} For every core the bracket of~\eqref{eq:cf-hk-loc} is $\operatorname{Loc}(\gamma) + \mathcal{O}(\eps\log^j\eps)$, with $\operatorname{Loc}(\gamma)$ local, independent of $L$, and with coefficients in $\C[\eps^{-1}, \log\eps]$. If $\gamma$ has no counterterm vertex and no divergent subgraph avoiding the mark, then, with absolutely convergent integrals and no $\log\eps$,
+  \[
+  \operatorname{Loc}(\gamma) = \sum_{\substack{k\ge0\\\mathrm{pole\ orders}}}\eps^{-k}\int_{[1,\infty)^E}\big(f_{\gamma,k} - \text{strata}\big)\,\dd^Eu .
+  \]
+  \item \emph{Sum rule.} $s_n\mathcal{O} = C_n - \sum_{\substack{m\in\{0,\dots,n-1\}\\\mathrm{lower\ orders}}}(s_m\mathcal{O})^{\mathrm{CT}}_{n-m}(\eps)$. The singular parts of the two sides lock, and $s_n\mathcal{O}$ is the $\eps^0$ term of the right side.
+  \item \emph{Bulk cores.} $B_n = 0$, which fixes $\delta S_n$ modulo $s_0$-closed terms.
+  \item \emph{Low orders.} At $n = 0$, $C_0 = \QBV\mathcal{O} + \{S_{\mathrm{int}}, \mathcal{O}\}_0 = s_0\mathcal{O}$. At $n = 1$ the sum rule is~\eqref{eq:s1-master-workflow}, and Lemma~\ref{lem:cut-scaling} evaluates its one-loop collision values; the self-cut of $\mathcal{O}$, present when $\mathcal{O}$ carries antifields, is a pure power $\eps^{-2-j}$, which belongs to the locking.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(1).} After the rescaling, the regions in which $\bar{R}(\gamma)$ can grow as $L/\eps \to \infty$ are the sectors in which a set of lines grows while the rest stays of order $1$. The cut line has $u = 1$, so the short lines always contain the mark. Power counting in a sector is the ultraviolet degree of the graph of the long lines, with the short clusters contracted to vertices. If the short cluster containing the mark is a proper core $\gamma'$, the leading term of the sector is $\operatorname{Loc}(\gamma')\star\bar{R}(\gamma/\gamma')$, which~\eqref{eq:cf-hk-loc} subtracts. A short cluster avoiding the mark is a subgraph at the scale $\eps$, made finite by its counterterm vertices~\cite[Ch.~2]{Costello}. Cores contain the mark, so no two are disjoint, and~\eqref{eq:cf-hk-loc} is the Bogoliubov recursion for this family of subgraphs~\cite{BogoliubovParasiuk,Hepp1966}. Each subtraction lowers the degree of the integrand at infinity by one, so the remainder after $[\cdot]_{\le0}$, the tail of the subtracted integral beyond $L/\eps$, is an $\mathcal{O}(\eps\log^j\eps)$, and every $L$-dependence sits in it. On a monomial of external momenta the subtracted integrand is homogeneous, which gives the stated form. Without counterterm vertices or cut-free subdivergences, no $\log\eps$ is generated.
+
+\emph{(2), (3).} The argument of Paper~I (\Iref{thm:cf-dr}{in its cut-forest theorem}) applies with the scale-$L$ flow $\mathrm{Fl}_{\eps,L}$ in place of correlators. Every core lies in the bridgeless component $\gamma_\Gamma$ of the mark in $\Gamma$; unfolding~\eqref{eq:cf-hk-loc} on $\gamma_\Gamma$ gives
+\[
+\sum_{\substack{\Gamma\\\mathrm{ordinary\text{-}cut}}}A_\Gamma = \sum_{\substack{n\ge0\\\mathrm{orders}}}\hbar^n\Big[\mathrm{Fl}_{\eps,L}(C_n) - \tfrac{1}{\hbar}\mathrm{Fl}^{\mathrm{c}}_{\eps,L}(B_n;\,\mathcal{O}^B)\Big]_{\mathrm{irr}} + o(1),
+\]
+because the parts of $\Gamma$ outside $\gamma_\Gamma$ hang on bridges and are finite. By Lemma~\ref{lem:one-source} the left side tends to $(\hat{s}\mathcal{O})_R[L]$, the flow of
+\[
+\sum_{\substack{n\ge0\\\mathrm{orders}}}\hbar^n\Big(s_n\mathcal{O} + \sum_{\substack{m<n\\\mathrm{lower\ orders}}}(s_m\mathcal{O})^{\mathrm{CT}}_{n-m}\Big).
+\]
+The master equation at scale $L$ gives $B_n = o(1)$, and the same expansion gives, by induction on $n$, that $C_n$ minus the bracket of order $n$ is $o(1)$. A polynomial in $\eps^{-1}$ and $\log\eps$ that tends to zero vanishes, so $B_n = 0$ and the sum rule holds exactly.
+
+\emph{(4).} The minimal root cores of order $0$ are $\QBV\mathcal{O}$ and the brackets $\{I, \mathcal{O}\}_0$. At order $1$ the root cores are the one-loop cores, the self-cut of $\mathcal{O}$, and the minimal cores with one counterterm vertex, which give $s_0\mathcal{O}^{\mathrm{CT}}_1 + \{S^{\mathrm{CT}}_{\mathrm{int},1}, \mathcal{O}\}_0$.
+\end{proof}
+
+The counterterms enter in the three ways of Paper~I: singular counterterms of $S$ and $\mathcal{O}$ cancel subgraphs that avoid the cut; those of the $s_m\mathcal{O}$ are generated by the locking; and the finite $\delta S_n$ is fixed by $B_n = 0$ up to the freedoms of Section~\ref{sec:freedom}. At two loops with $s_0\mathcal{O} = 0$ the sum rule is~\eqref{eq:s2-explicit}. Its graphs with $\check{K}_\eps$ are the two-loop cores and the one-loop cores with a counterterm vertex, each with its tree stratum removed. Its graphs on $s_1\mathcal{O}$ without its counterterm terms remove the one-loop strata through the cut and the bridged two-loop graphs. Its last line collects the minimal cores of order $2$.
+
 \subsection{The two-loop supercharge from the standard gauge}
 
 In the standard gauge three classes of two-loop graphs absorb three letters: the fan, the bubbles in which two letters meet one cubic vertex, and the graphs with a quartic vertex (Figure~\ref{fig:q2-topologies}); every line of each graph can carry the cut.
