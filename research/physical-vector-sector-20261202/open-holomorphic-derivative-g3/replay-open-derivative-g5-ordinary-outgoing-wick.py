@@ -14,7 +14,7 @@ J=C.R.J
 S=C.S
 
 def worker(job):
-    family,g,flip,word,p,n=job
+    family,g,flip,word,p,n,fast=job
     tool=C.R if family=="rigid" else C.G
     vs,t=C.vertices_and_source(family)
     src=J.B.Vertex(t.name,[x for x in t.terms if x.order==p and len(x.slots)==n],0)
@@ -22,7 +22,12 @@ def worker(job):
     mom,pol,c=C.settings(g,flip)
     ext=[("L" if i==0 else "V",i,l) for i,l in enumerate("CDEFG"[:g])]
     raw,uv=tool.R(mom,pol,c,False),tool.R(mom,pol,c,True)
-    for engine in (raw,uv):engine.run(src,seq,ext,order=g)
+    if fast:
+        path=H/"shard-open-derivative-g5-gaugino-antifield.py"
+        prefix=SourceFileLoader("linear_prefix",str(path)).load_module().PrefixBarred.run
+        for engine in (raw,uv):prefix(engine,src,seq,ext,order=g)
+    else:
+        for engine in (raw,uv):engine.run(src,seq,ext,order=g)
     rows=[]
     for r in sorted(raw.rows.keys()|uv.rows.keys()):
         coeff={k:J.dyadic(z) for k,z in raw.rows[r].items() if z}
@@ -45,6 +50,7 @@ def main():
     ap.add_argument("--flip",action="store_true")
     ap.add_argument("--workers",type=int,default=2)
     ap.add_argument("--archive",type=Path)
+    ap.add_argument("--fast",action="store_true")
     a=ap.parse_args()
     vs,src=C.vertices_and_source(a.family)
     candidates=list(C.jobs(a.g,a.family))
@@ -60,7 +66,7 @@ def main():
             h,row=json.loads(line)
             assert h==sig and key(row) not in got
             got[key(row)]=row
-    todo=[q for q in selected if q[3:] not in got]
+    todo=[(*q,a.fast) for q in selected if q[3:] not in got]
     if todo:
         with Pool(a.workers) as pool,j.open("a",buffering=1) as fh:
             for row in pool.imap_unordered(worker,todo):
