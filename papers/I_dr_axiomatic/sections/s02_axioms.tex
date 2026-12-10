@@ -70,19 +70,91 @@ In $d$ dimensions, summed over fields and ghosts $\Lambda$, with $\{a^\ddagger_M
 \Delta_d(FG)=(\Delta_dF)G+(-1)^{|F|}F\Delta_dG+(-1)^{|F|}\{F,G\}_d,\notag\\
 \partial_{M_1}\cdots\partial_{M_r}\delta^{(d)}(x)\big|_{x=0}=\int\frac{\dd^dk}{(2\pi)^d}\prod_{j=1}^r(\ii k_{M_j})=0.\label{s02:eq:delta0}
 \end{gather}
-By \eqref{s02:eq:delta0}, $\Delta_d$ annihilates every local functional.
+By \eqref{s02:eq:delta0}, $\Delta_d$ annihilates every local functional (Figure~\ref{s02:fig:bracket}).
 \end{axiom}
 
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{blob/.style={circle, draw=black!70, fill=black!4, minimum size=6.5mm, inner sep=0pt, font=\small}}
+  \begin{scope}
+    \node[ftag] at (-0.6,0.75) {(a)};
+    \node[blob] (F) at (0,0) {$F$}; \node[blob] (G) at (2.2,0) {$G$};
+    \draw[fcut] (F) -- (G);
+    \node[flab, anchor=south] at (0.55,0.12) {$\Phi^\ddagger_\Lambda$}; \node[flab, anchor=south] at (1.65,0.12) {$\Phi^\Lambda$};
+    \node[flab, anchor=north] at (1.1,-0.42) {$\{F,G\}_d$: one pairing};
+  \end{scope}
+  \begin{scope}[shift={(4.6,0)}]
+    \node[ftag] at (-0.6,0.75) {(b)};
+    \node[blob] (F) at (0,0) {$F$};
+    \draw[fcut] (F.north east) .. controls (1.6,1.0) and (1.6,-1.0) .. (F.south east);
+    \node[flab, anchor=west] at (1.55,0) {$\partial^r\delta^{(d)}(0)=0$};
+    \node[flab, anchor=north] at (0.9,-0.42) {$\Delta_dF=0$, $F$ local};
+  \end{scope}
+  \begin{scope}[shift={(9.4,0)}]
+    \node[ftag] at (-0.6,0.75) {(c)};
+    \coordinate (x) at (0,0); \coordinate (v) at (1.6,0);
+    \draw[fcut] (x) to[out=55,in=125] (v);
+    \draw[ffer] (v) to[out=-125,in=-55] (x);
+    \draw[fglu] (v) -- ++(0.9,0.35); \draw[ffer] (v) -- ++(0.9,-0.35);
+    \node[fins] at (x) {}; \node[fvtx] at (v) {};
+    \node[flab, anchor=east] at (-0.2,0) {$\mathcal O^\sharp(x)$}; \node[flab, anchor=south] at (1.75,0.12) {$S_0$};
+    \node[flab, anchor=north] at (0.9,-0.42) {rail $+$ propagator: a loop at $x$};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) $\{F,G\}_d$ pairs one antifield with one field by $\delta^{(d)}$ (crimson rail); (b) for local $F$ the rail closes
+at a point, \eqref{s02:eq:delta0}; (c) in a correlator a rail and a propagator close a loop at $x$.}
+\label{s02:fig:bracket}
+\end{figure}
+
 \begin{axiom}[BMHV regularization]\label{ax:bmhv}
-$d=4-2\eps$; barred $\mu,\nu$ four-dimensional, hat $m,n$ evanescent; external momenta, fields and indices four-dimensional \cite{BM1977,BIKMS2021,BIKMSW2023}:
+$d=4-2\eps$; barred $\mu,\nu$ four-dimensional, hat $m,n$ evanescent; every field, momentum and index is $d$-dimensional, legs included \cite{BM1977,BIKMS2021,BIKMSW2023}:
 \begin{gather}
-g^{MN}=\bar g^{\mu\nu}\oplus\hat g^{mn},\quad \bar g^\mu{}_\mu=4,\quad \hat g^m{}_m=d-4,\quad \ell=\bar\ell+\hat\ell,\quad \ell^2=\bar\ell^2+\hat\ell^2,\quad \hat p_{\mathrm{ext}}=0,\notag\\ \{\gamma_5,\bar\gamma^\mu\}=0,\quad [\gamma_5,\hat\gamma^m]=0,\qquad
+g^{MN}=\bar g^{\mu\nu}\oplus\hat g^{mn},\quad \bar g^\mu{}_\mu=4,\quad \hat g^m{}_m=d-4,\quad \ell=\bar\ell+\hat\ell,\quad \ell^2=\bar\ell^2+\hat\ell^2,\quad p_i=\bar p_i+\hat p_i,\notag\\ \{\gamma_5,\bar\gamma^\mu\}=0,\quad [\gamma_5,\hat\gamma^m]=0,\qquad
 \gamma^M=\big(\bar\gamma^\mu\otimes\mathbf 1,\ \gamma_5\otimes\Gamma^m\big)\ \text{on}\ \C^4\otimes\widehat{\mathcal S}\ni\psi_{\mathcal A},\ \mathcal A=(\alpha,\hat\alpha),\notag\\ \Gamma^m\Gamma^n+\Gamma^n\Gamma^m=2\hat g^{mn}\mathbf 1,\qquad \hat\gamma^m=\gamma_5\otimes\Gamma^m,\label{eq:bmhv-clifford}\\
 C_d^{\mathcal A\mathcal B}=C^{\alpha\beta}\hat C^{\hat\alpha\hat\beta},\quad \hat C^{\hat\alpha\hat\beta}=\hat C^{\hat\beta\hat\alpha},\quad \hat C^{\hat\alpha\hat\gamma}(\Gamma^m)_{\hat\gamma}{}^{\hat\beta}=-\hat C^{\hat\beta\hat\gamma}(\Gamma^m)_{\hat\gamma}{}^{\hat\alpha},\quad \tr_{\widehat{\mathcal S}}\mathbf 1=1,\notag\\
 S^{MN}=-\tfrac{\ii}{4}[\gamma^M,\gamma^N],\quad \bar\lambda^{\mathcal AA}=\lambda_{\mathcal B}{}^AC_d^{\mathcal B\mathcal A},\quad \xi_{\mathcal A}=\xi_\alpha\otimes u_{\hat\alpha},\quad u_{\hat\alpha}\hat C^{\hat\alpha\hat\beta}u_{\hat\beta}=1,\quad \bar\xi^{\mathcal A}=\xi_{\mathcal B}C_d^{\mathcal B\mathcal A}.\label{s02:eq:xi}
 \end{gather}
-The supersymmetry ghost carries the fixed commuting unit spinor $u_{\hat\alpha}\in\widehat{\mathcal S}$ (the hat spinor factor).
+The supersymmetry ghost carries the fixed commuting unit spinor $u_{\hat\alpha}\in\widehat{\mathcal S}$; only the whole system goes to $d=4$ (Definition~\ref{def:limit}, Figure~\ref{s02:fig:bmhv}).
 \end{axiom}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[scale=0.92]
+  \begin{scope}
+    \node[ftag] at (-0.35,2.15) {(a)};
+    \fill[Orange!14] (1.5,0) rectangle (2,0.5);
+    \draw[line width=0.5pt] (0,0) rectangle (2,2); \draw[line width=0.4pt, black!50] (1.5,0) -- (1.5,2) (0,0.5) -- (2,0.5);
+    \node[font=\small] at (0.75,1.25) {$\bar g^{\mu\nu}$}; \node[font=\scriptsize] at (1.75,0.25) {$\hat g^{mn}$};
+    \node[font=\scriptsize, black!55] at (1.75,1.25) {$0$}; \node[font=\scriptsize, black!55] at (0.75,0.25) {$0$};
+    \node[flab, anchor=north] at (1,-0.08) {$g^{MN}$, $\ \bar g^\mu{}_\mu=4$, $\ \hat g^m{}_m=d-4$};
+  \end{scope}
+  \begin{scope}[shift={(4.0,1.0)}]
+    \node[ftag] at (-0.9,1.15) {(b)};
+    \coordinate (v1) at (0,0); \coordinate (v2) at (2,0);
+    \draw[fleg] (-0.85,0) -- (v1); \draw[fleg] (v2) -- (2.85,0);
+    \draw[fleg] (v1) to[out=70,in=110] (v2); \draw[fleg] (v1) to[out=-70,in=-110] (v2);
+    \draw[fhatl] (1,0) ellipse (0.6 and 0.27);
+    \node[fvtx] at (v1) {}; \node[fvtx] at (v2) {};
+    \node[flab, anchor=south] at (1,0.6) {$\ell=\bar\ell+\hat\ell$};
+    \node[flab, anchor=south] at (-0.5,0.03) {$p_1$}; \node[flab, anchor=south] at (2.5,0.03) {$p_2$};
+    \node[flab, anchor=north, text=Orange!80!black] at (1,-0.62) {closed: $\hat g^m{}_m=-2\eps$};
+  \end{scope}
+  \begin{scope}[shift={(8.75,1.0)}]
+    \node[ftag] at (-0.9,1.15) {(c)};
+    \coordinate (v1) at (0,0); \coordinate (v2) at (2,0);
+    \draw[fleg] (-0.85,0) -- (v1); \draw[fleg] (v2) -- (2.85,0);
+    \draw[fleg] (v1) to[out=70,in=110] (v2); \draw[fleg] (v1) to[out=-70,in=-110] (v2);
+    \draw[fhatl] (-0.85,0.09) -- (-0.05,0.09) to[out=62,in=118] (2.05,0.09) -- (2.85,0.09);
+    \node[fvtx] at (v1) {}; \node[fvtx] at (v2) {};
+    \node[flab, anchor=south] at (-0.5,0.12) {$p_1$}; \node[flab, anchor=south] at (2.5,0.12) {$p_2$};
+    \node[flab, anchor=north, text=Orange!80!black] at (1,-0.62) {open on legs: $\hat p_1\!\cdot\hat p_2\mapsto0$ at $d=4$};
+  \end{scope}
+\end{tikzpicture}
+\caption{BMHV: (a) $g^{MN}=\bar g\oplus\hat g$; (b) a hat index line (orange) closed in a loop gives $d-4$; (c) a hat index line
+on the $d$-dimensional legs vanishes when the whole correlator goes to $d=4$.}
+\label{s02:fig:bmhv}
+\end{figure}
 
 \begin{axiom}[BV action of pure $\mathcal N=1$ SYM in $d$ dimensions]\label{ax:action}
 With $F_{MN}{}^A$, $\nabla_M$ the $d$-dimensional continuations of Axiom~\ref{ax:gauge} and the shifted antifield $\tilde V$ of \eqref{s02:eq:Vtilde}:
@@ -100,17 +172,44 @@ S_0={}&\int\dd^dx\,\Big[\tfrac14F^A_{MN}F_A^{MN}+\tfrac12\bar\lambda_A\gamma^M(\
 S_{\rm cl}:=S_0\big|_{d=4},\qquad s_0:=\{S_{\rm cl},-\},\qquad s_0\Phi^\Lambda=\frac{\delta_rS_{\rm cl}}{\delta\Phi^\ddagger_\Lambda},\qquad Q_\xi:=s_0\big|_{\xi^1}\ \text{on fields}:\notag\\
 Q_\xi V_\mu{}^A=-\ii\bar\xi^\alpha(\gamma_\mu)_\alpha{}^\beta\lambda_\beta{}^A,\qquad Q_\xi\lambda_\sigma{}^A=-(S^{\rho\tau})_\sigma{}^\delta\xi_\delta f_{\rho\tau}{}^A+(\gamma_5)_\sigma{}^\delta\xi_\delta D^A,\notag\\ Q_\xi D^A=\bar\xi^\alpha(\gamma_5\gamma^\mu)_\alpha{}^\beta(\nabla_\mu\lambda_\beta)^A.\label{s02:eq:Qxi}
 \end{gather}
-With $\Phi(x)=\int\frac{\dd^4p}{(2\pi)^4}\ee^{\ii p\cdot x}\Phi(p)$, the quadratic part of $\ee^{-S_0/\hbar}$ gives the propagators
+With $\Phi(x)=\int\frac{\dd^4p}{(2\pi)^4}\ee^{\ii p\cdot x}\Phi(p)$, the quadratic part of $\ee^{-S_0/\hbar}$ gives the propagators (Figure~\ref{s02:fig:alphabet})
 \begin{gather}
 \langle V_M{}^A(p)V_N{}^B(-p)\rangle_{0,d}=\frac{\hbar\kappa^{AB}g_{MN}}{p^2},\qquad \langle\ghc^A(p)\ghc'_B(-p)\rangle_{0,d}=\frac{\hbar\delta^A{}_B}{p^2},\notag\\
 \langle\lambda_{\mathcal A}{}^A(p)\lambda_{\mathcal B}{}^B(-p)\rangle_{0,d}=-\frac{\ii\hbar\kappa^{AB}\slashed p_{\mathcal A}{}^{\mathcal C}C_{d,\mathcal C\mathcal B}}{p^2}.\label{s02:eq:prop}
 \end{gather}
 \end{axiom}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\gl#1#2#3{\node[flab, anchor=north, align=center] at (#1,{#2-0.28}) {#3};}
+  \draw[fglu] (0,0) -- (1.3,0); \gl{0.65}{0}{gluon $V_M{}^A$}
+  \draw[ffer] (2.3,0) -- (3.6,0); \gl{2.95}{0}{gaugino $\lambda_{\mathcal A}{}^A$}
+  \draw[fghoa] (4.6,0) -- (5.9,0); \gl{5.25}{0}{ghost $\ghc^A\to\ghc'_A$}
+  \coordinate (xi) at (7.45,-0.05); \fxi{xi}{90}{0.38} \node[fvtx] at (xi) {}; \gl{7.45}{0}{SUSY ghost leg $\xi_{\mathcal A}$}
+  \draw[fhatl] (9.1,0) -- (10.4,0); \gl{9.75}{0}{hat index $m$}
+  \draw[fcut] (11.4,0) -- (12.7,0); \gl{12.05}{0}{cut $\delta^{(d)}(x-y)$}
+  \node[fvtx] at (0.65,-1.05) {}; \gl{0.65}{-1.05}{vertex\\of $S_0$}
+  \node[fmix] at (2.95,-1.05) {}; \gl{2.95}{-1.05}{antifield\\vertex}
+  \node[fins] at (5.25,-1.05) {}; \gl{5.25}{-1.05}{insertion\\$\mathcal O^\sharp(x)$}
+  \node[fctx] at (7.45,-1.05) {}; \gl{7.45}{-1.05}{singular\\$\eps^{-1}\mathfrak s_1$, $\eps^{-1}\mathfrak o_1$}
+  \node[fctf] at (9.75,-1.05) {}; \gl{9.75}{-1.05}{finite\\$S_n^\sharp$, $(\delta_n\mathcal O)^\sharp$}
+  \node[floc] at (12.05,-1.05) {}; \gl{12.05}{-1.05}{local\\value}
+\end{tikzpicture}
+\caption{Graph alphabet: lines are the propagators~\eqref{s02:eq:prop}, vertices the terms of~\eqref{eq:S0} and of the
+counterterms of Axiom~\ref{ax:ms}; every line and leg is $d$-dimensional.}
+\label{s02:fig:alphabet}
+\end{figure}
+
 \begin{definition}[Lift to $d$ dimensions]\label{def:lift}
 $\mathcal F$, $\mathcal F_d$: local polynomials at a point in the four-dimensional fields, in the fields of~\eqref{eq:S0}; restriction $|_{d=4}:\mathcal F_d\to\mathcal F$:
 \begin{equation}\label{s02:eq:restrict}
-V_m,\ \hat\partial_m,\ d-4\ \mapsto\ 0,\qquad \psi_{(\alpha,\hat\alpha)}\mapsto\psi_\alpha u_{\hat\alpha},\qquad \psi^{\ddagger(\alpha,\hat\alpha)}\mapsto\psi^{\ddagger\alpha}\hat C^{\hat\alpha\hat\beta}u_{\hat\beta}\qquad(\psi^{\ddagger\mathcal A}\psi_{\mathcal A}\mapsto\psi^{\ddagger\alpha}\psi_\alpha).
+\begin{gathered}
+V_m,\ \hat\partial_m,\ \Gamma^m,\ d-4\ \mapsto\ 0,\qquad \psi_{(\alpha,\hat\alpha)}\mapsto\psi_\alpha u_{\hat\alpha},\qquad \psi^{\ddagger(\alpha,\hat\alpha)}\mapsto\psi^{\ddagger\alpha}\hat C^{\hat\alpha\hat\beta}u_{\hat\beta}\qquad(\psi^{\ddagger\mathcal A}\psi_{\mathcal A}\mapsto\psi^{\ddagger\alpha}\psi_\alpha),\\
+\{\mathcal X,\mathcal Y\}_d\big|_{d=4}=\big\{\mathcal X|_{d=4},\mathcal Y|_{d=4}\big\},\qquad S_0|_{d=4}=S_{\rm cl}.
+\end{gathered}
 \end{equation}
+The bracket keeps every hat index, free or contracted, so $|_{d=4}$ commutes with it (Figure~\ref{s02:fig:lift}).
 A lift: a linear $\sharp:\mathcal F\to\mathcal F_d$ with $\mathcal O^\sharp|_{d=4}=\mathcal O$. As $s_0$ acts on $\mathcal F$ only, $(s_0\mathcal O)^\sharp$ is a choice:
 \begin{gather}
 \rbox{E_\sharp(\mathcal O):=\{S_0,\mathcal O^\sharp\}_d-(s_0\mathcal O)^\sharp},\qquad E_\sharp(\mathcal O)\big|_{d=4}=\{S_{\rm cl},\mathcal O\}-s_0\mathcal O=0,\notag\\
@@ -123,21 +222,105 @@ The $u$-lift: multiplicative, $(\partial_\mu\mathcal X)^\sharp=\partial_\mu\math
 \end{gather}
 \end{definition}
 
+\begin{figure}[!htb]
+\centering
+\begin{tikzcd}[column sep=11mm, row sep=8mm]
+\mathcal F\times\mathcal F \arrow[r,"{\{-,-\}}"] \arrow[d,shift right=0.8ex,"\sharp\times\sharp"'] & \mathcal F \arrow[d,shift right=0.8ex,"\sharp"']\\
+\mathcal F_d\times\mathcal F_d \arrow[r,"{\{-,-\}_d}"'] \arrow[u,shift right=0.8ex,"|_{d=4}"'] & \mathcal F_d \arrow[u,shift right=0.8ex,"|_{d=4}"']
+\end{tikzcd}
+\qquad\qquad
+\begin{tikzcd}[column sep=14mm, row sep=8mm]
+\mathcal F \arrow[r,"s_0"] \arrow[d,"\sharp"'] & \mathcal F \arrow[d,"\sharp"] \\
+\mathcal F_d \arrow[r,"{\{S_0,-\}_d}"'] \arrow[ur, phantom, "\textcolor{BrickRed}{E_\sharp}" description] & \mathcal F_d \arrow[r,"|_{d=4}"] & \mathcal F
+\end{tikzcd}
+\caption{Left: $|_{d=4}$ commutes with the brackets, $\sharp$ is a section of it, and the $u$-lift commutes with the brackets.
+Right: the square with $s_0$ commutes up to the lift defect $E_\sharp$, and $E_\sharp|_{d=4}=0$.}
+\label{s02:fig:lift}
+\end{figure}
+
+\begin{definition}[The limit $d\to4$ of the whole system]\label{def:limit}
+$G=\sum_{k\ge-K}\eps^kG_k$: a regularized correlator, each $G_k$ a function of the $d$-dimensional legs; $|_{d=4}$ of~\eqref{s02:eq:restrict} acts on $G_0$, with $\hat p_i\mapsto0$:
+\begin{gather}
+\rbox{\lim_{d\to4}G:=G_0\big|_{d=4}\quad(G_k=0\ \text{for }k<0)},\qquad \operatorname{Fin}G:=G_0\big|_{d=4},\qquad G\doteq G'\ :\Longleftrightarrow\ \lim_{d\to4}(G-G')=0,\notag\\
+G=\textstyle\sum_iG_i\ \text{regular}\quad\Longrightarrow\quad \lim_{d\to4}G=\sum_i\operatorname{Fin}G_i,\qquad \operatorname{Fin}\big(\eps^{-k}G'\big)=0\ \ (k\ge1,\ \partial_\eps G'=0),\label{s02:eq:limit}\\
+Y=\textstyle\sum_k\eps^kY_k\in\mathcal F_d(\!(\eps)\!):\qquad \big\langle\Phi_1\cdots\Phi_m\,Y\big\rangle_{\rm tree}=\sum_k\eps^k\big\langle\Phi_1\cdots\Phi_m\,Y_k\big\rangle_{\rm tree},\notag\\
+\operatorname{Fin}\big\langle\Phi_1\cdots\Phi_m\,Y\big\rangle_{\rm tree}=\big\langle\Phi_1\cdots\Phi_m\,Y_0|_{d=4}\big\rangle_{\rm tree}.\notag
+\end{gather}
+A tree has no closed index line, so no explicit $d$; in this paper $\lim_{\eps\to0}$ means $\lim_{d\to4}$, and a piece of a regular sum enters by $\operatorname{Fin}$ (Figure~\ref{s02:fig:limit}).
+\end{definition}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\cw{1.35} \def\ch{0.5}
+  \foreach \c/\lab in {0/{\eps^{-2}},1/{\eps^{-1}},2/{\eps^{0}},3/{\eps^{1}}}{\node[font=\scriptsize] at ({(\c+0.5)*\cw},0.3) {$\lab$};}
+  \fill[Orange!10] ({2*\cw},-4*\ch-0.15) rectangle ({3*\cw},0.05);
+  \foreach \row/\name/\va/\vb/\vc/\vd in {1/{G_1}/{\bullet}/{\bullet}/{\bullet}/{\cdots},2/{G_2}/{\bullet}/{\bullet}/{\bullet}/{\cdots},3/{G_3}/{}/{\bullet}/{\bullet}/{\cdots}}{
+    \node[font=\scriptsize, anchor=east] at (-0.1,{-(\row-0.5)*\ch}) {$\name$};
+    \foreach \c/\v in {0/\va,1/\vb,2/\vc,3/\vd}{\draw[black!35, line width=0.3pt] ({\c*\cw},{-\row*\ch}) rectangle ({(\c+1)*\cw},{-(\row-1)*\ch}); \node[font=\scriptsize] at ({(\c+0.5)*\cw},{-(\row-0.5)*\ch}) {$\v$};}
+  }
+  \draw[line width=0.6pt] (-0.6,{-3*\ch-0.08}) -- ({4*\cw},{-3*\ch-0.08});
+  \node[font=\scriptsize, anchor=east] at (-0.1,{-3.5*\ch-0.15}) {$G=\sum_iG_i$};
+  \foreach \c/\v in {0/0,1/0,2/{G_0},3/{\cdots}}{\draw[black!35, line width=0.3pt] ({\c*\cw},{-4*\ch-0.15}) rectangle ({(\c+1)*\cw},{-3*\ch-0.15}); \node[font=\scriptsize] at ({(\c+0.5)*\cw},{-3.5*\ch-0.15}) {$\v$};}
+  \node[rblk, anchor=west] (L) at ({4*\cw+0.5},{-3.5*\ch-0.15}) {$\lim_{d\to4}G=G_0\big|_{d=4}=\sum_i\operatorname{Fin}G_i$};
+  \node[blk, anchor=west] (F) at ({4*\cw+0.5},{-1.5*\ch}) {$\operatorname{Fin}G_i=G_{i,0}\big|_{d=4}$\\[-1pt]{\scriptsize $\hat p_i,\ V_m,\ \hat\partial_m,\ \Gamma^m,\ d-4\mapsto0$}};
+  \draw[farr] ({3*\cw},{-3.5*\ch-0.15}) -- (L.west);
+  \draw[farr] ({3*\cw},{-1.5*\ch}) -- (F.west);
+  \node[flab, text=black!60] at ({\cw},{-4*\ch-0.42}) {poles cancel in the sum};
+\end{tikzpicture}
+\caption{The whole-system limit: each piece $G_i=\sum_k\eps^kG_{i,k}$ is a function of $d$-dimensional legs; the poles cancel in $G$,
+and the $\eps^0$ column (orange) is restricted to $d=4$ once, for the whole correlator.}
+\label{s02:fig:limit}
+\end{figure}
+
 \begin{axiom}[Minimal subtraction and finite counterterms]\label{ax:ms}
-Divergent subgraphs $\gamma$ are subtracted inside out \cite{Zimmermann1973} by their poles, hat Clifford cycles in $\gamma$ at $d-4=-2\eps$:
+Divergent subgraphs $\gamma$ are subtracted inside out \cite{Zimmermann1973} by their poles, hat Clifford cycles in $\gamma$ at $d-4=-2\eps$ (Figure~\ref{s02:fig:ms}):
 \begin{gather}
 \gamma\longmapsto\gamma-\operatorname{pole}_{\eps\to0}\Big[\gamma\big|_{\tr_{\widehat{\mathcal S}}\mathbf 1=1,\ \hat g^m{}_m=-2\eps}\Big],\qquad \rbox{\alpha_g:=\frac{g^2}{8\pi^2}},\notag\\
-S_{\mathrm{tot}}=S_0+\sum_{n\ge1}\hbar^n\big(S^{\mathrm{CT}}_{n,\mathrm{sing}}+S_n\big),\qquad [\mathcal O](x)=\mathcal O^\sharp(x)+\sum_{n\ge1}\hbar^n\big(\mathcal O^{\mathrm{CT}}_{n,\mathrm{sing}}+\delta_n\mathcal O\big)^\sharp(x),\label{s02:eq:Stot}\\
+S_{\mathrm{tot}}=S_0+\sum_{n\ge1}\hbar^n\big(S^{\mathrm{CT}}_{n,\mathrm{sing}}+S_n\big),\qquad [\mathcal O](x)=\mathcal O^\sharp(x)+\sum_{n\ge1}\hbar^n\big(\mathcal O^{\mathrm{CT}}_{n,\mathrm{sing}}(x)+(\delta_n\mathcal O)^\sharp(x)\big),\label{s02:eq:Stot}\\
 S^{\mathrm{CT}}_{1,\mathrm{sing}}=\tfrac1\eps\,\mathfrak s_1,\qquad \mathcal O^{\mathrm{CT}}_{1,\mathrm{sing}}=\tfrac1\eps\,\mathfrak o_1(\mathcal O),\qquad \partial_\eps\mathfrak s_1=\partial_\eps\mathfrak o_1(\mathcal O)=\partial_\eps S_n=\partial_\eps\delta_n\mathcal O=0.\notag
 \end{gather}
-$S^{\mathrm{CT}}_{n,\mathrm{sing}}$ renders elementary correlators finite, $\mathcal O^{\mathrm{CT}}_{n,\mathrm{sing}}$ the separated ones ($x_i\neq x$, $\Phi^\ddagger\neq0$); all counterterms are four-dimensional local.
+$S^{\mathrm{CT}}_{n,\mathrm{sing}}$, $\mathcal O^{\mathrm{CT}}_{n,\mathrm{sing}}$: $d$-dimensional local poles (evanescent parts included) making elementary, resp.\ separated ($x_i\neq x$, $\Phi^\ddagger\neq0$), correlators regular; $S_n$, $\delta_n\mathcal O$: four-dimensional local, entered by $\sharp$.
 \end{axiom}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}
+    \node[ftag] at (-0.65,0.75) {(a)};
+    \node[font=\small] at (-0.3,0) {$[\mathcal O]=$};
+    \node[fins] at (0.45,0) {}; \node[flab, anchor=north] at (0.45,-0.25) {$\mathcal O^\sharp$};
+    \node[font=\small] at (1.05,0) {$+\,\hbar$};
+    \node[fctx] at (1.65,0) {}; \node[flab, anchor=north] at (1.65,-0.25) {$\eps^{-1}\mathfrak o_1(\mathcal O)$};
+    \node[font=\small] at (2.35,0) {$+\,\hbar$};
+    \node[fctf] at (2.95,0) {}; \node[flab, anchor=north] at (2.95,-0.25) {$(\delta_1\mathcal O)^\sharp$};
+    \node[font=\small] at (3.75,0) {$+\,\mathcal O(\hbar^2)$};
+  \end{scope}
+  \begin{scope}[shift={(6.3,0)}]
+    \node[ftag] at (-0.65,0.75) {(b)};
+    \coordinate (x) at (0,0); \coordinate (v) at (1.3,0); \coordinate (w) at (2.3,0);
+    \draw[fglu] (x) to[out=60,in=120] (v); \draw[ffer] (v) to[out=-120,in=-60] (x);
+    \draw[fleg] (v) -- (w); \draw[fleg] (w) -- ++(0.6,0.35); \draw[fleg] (w) -- ++(0.6,-0.35);
+    \draw[black!50, densely dotted, line width=0.5pt] (0.65,0) ellipse (0.95 and 0.62);
+    \node[fins] at (x) {}; \node[fvtx] at (v) {}; \node[fvtx] at (w) {};
+    \node[flab] at (0.65,0.78) {$\gamma$};
+    \node[font=\small] at (3.4,0) {$-$};
+    \coordinate (y) at (4.0,0); \coordinate (u) at (5.0,0);
+    \draw[fleg] (y) -- (u); \draw[fleg] (u) -- ++(0.6,0.35); \draw[fleg] (u) -- ++(0.6,-0.35);
+    \node[fctx] at (y) {}; \node[fvtx] at (u) {};
+    \node[flab, anchor=north] at (4.1,-0.25) {$\operatorname{pole}_\eps\gamma$};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) The renormalized insertion~\eqref{s02:eq:Stot}; (b) a divergent subgraph $\gamma$ minus its pole, a $d$-dimensional local
+vertex (blue), hat cycles at $d-4=-2\eps$; subgraphs are subtracted inside out.}
+\label{s02:fig:ms}
+\end{figure}
 
 \begin{axiom}[Quantum action principle; input \cite{BM1977,BDQAP,Stockinger2005}]\label{ax:qap}
 For sources $J^I$ of a local basis $\mathcal O_I$ and $S_J=S_{\mathrm{tot}}+\int\dd^dx\,[\mathcal O_I](x)J^I(x)+\mathcal O(J^2)$, the master defect is one renormalized local insertion:
 \begin{gather}
 \lim_{\eps\to0}\Big\langle\Phi_1(x_1)\cdots\Phi_m(x_m)\big(\tfrac12\{S_J,S_J\}_d-\hbar\Delta_dS_J\big)\Big\rangle_J=\Big\langle\Phi_1(x_1)\cdots\Phi_m(x_m)\,[D_{\mathrm{loc}}(S_J)]\Big\rangle_J,\label{s02:eq:qap}\\
-\mathrm{gh}\,D_{\mathrm{loc}}(S_J)=1,\qquad \lim_{\eps\to0}(d-4)\,\gamma=-2\operatorname{Res}_{\eps=0}\gamma\quad(\gamma\ \text{a one-loop graph}),\notag
+\mathrm{gh}\,D_{\mathrm{loc}}(S_J)=1,\qquad \lim_{d\to4}(d-4)\,\gamma=-2\operatorname{Res}_{\eps=0}\gamma\big|_{d=4}\quad(\gamma\ \text{a one-loop graph}),\notag
 \end{gather}
 with $D_{\mathrm{loc}}(S_J)$ an integrated local functional and $\operatorname{Res}_{\eps=0}\gamma$ a polynomial in the external momenta.
 \end{axiom}

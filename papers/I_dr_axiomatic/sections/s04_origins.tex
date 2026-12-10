@@ -29,7 +29,7 @@ With the letters~\eqref{s04:eq:dletters}, test and supersymmetry spinors along $
 &\text{(a)}\quad \bar\zeta^{\mathcal A}(S^{MN})_{\mathcal A}{}^{\mathcal B}\xi_{\mathcal B}F^A_{MN}=\bar\zeta^{\mathcal A}(S^{\mu\nu})_{\mathcal A}{}^{\mathcal B}\xi_{\mathcal B}F^A_{\mu\nu},\\
 &\text{(b)}\quad E_\sharp(X)=0\quad\text{for }X\in\{\bar\lambda_{\dot a}{}^A,\lambda_a{}^A,\ghc^A,V_{-\dot a}{}^A\},\qquad
 E_\sharp(D^A)=\xi_\alpha C^{\alpha\beta}u_{\hat\alpha}(\hat C\Gamma^m)^{\hat\alpha\hat\beta}(\hat\nabla_m\lambda)_{(\beta,\hat\beta)}{}^A,\\
-&\phantom{\text{(b)}}\quad \big\langle\Phi_1\cdots\Phi_m\,E_\sharp(D^A)\big\rangle_{\rm tree}=0\ \ (\hat p_{\rm ext}=\hat V_{\rm ext}=0);\qquad (s_0D^A)^{\sharp'}:=\{S_0,D^A\}_d\ \Longrightarrow\ E_{\sharp'}(D^A)=0,\\
+&\phantom{\text{(b)}}\quad \lim_{d\to4}\big\langle\Phi_1\cdots\Phi_m\,E_\sharp(D^A)\big\rangle_{\rm tree}=0;\qquad (s_0D^A)^{\sharp'}:=\{S_0,D^A\}_d\ \Longrightarrow\ E_{\sharp'}(D^A)=0,\\
 &\text{(c)}\quad \rbox{E_\sharp(\ft{}_A)=\{S_0,\ft{}_A{}^\sharp\}_d-(s_0\ft{}_A)^\sharp=-2\ii\,\Gamma^m(\hat\nabla_m\lambda_+)_A}
 \end{aligned}
 \end{equation}
@@ -50,29 +50,64 @@ C^{-\beta}(\bar\gamma^\mu)_\beta{}^\delta(\nabla_\mu\lambda)_{\delta A}&=-\ii(\n
 \{S_0,\ft{}_A{}^\sharp\}_d&=\{S_0,\kappa_{AB}f_{++}{}^{B\sharp}\}_d+2\ii\{S_0,\lambda^{\ddagger-}{}_A{}^\sharp\}_d\\
 &=gC^C{}_{AB}\ghc^B\ft{}_C-2(\nabla_{+\dot a}\bar\lambda^{\dot a})_A+2(\nabla_{+\dot a}\bar\lambda^{\dot a})_A-2\ii\,\Gamma^m(\hat\nabla_m\lambda_+)_A,
 \end{align*}
-and $gC^C{}_{AB}\ghc^B\ft{}_C{}^\sharp=(s_0\ft{}_A)^\sharp$ (Definition~\ref{def:letters}, $\sharp$ multiplicative).
+and $gC^C{}_{AB}\ghc^B\ft{}_C{}^\sharp=(s_0\ft{}_A)^\sharp$ (Definition~\ref{def:letters}, $\sharp$ multiplicative); Figure~\ref{s04:fig:liftdefect}.
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}
+    \node[ftag] at (-0.7,0.85) {(a)};
+    \coordinate (x) at (0,0);
+    \draw[ffer] (x) -- (1.6,0); \draw[fhatl] (0.12,0.1) -- (1.6,0.1);
+    \node[fins] at (x) {};
+    \node[flab, anchor=south] at (0.85,0.16) {$\Gamma^m\hat\nabla_m\lambda_+$};
+    \node[flab, anchor=north] at (0.7,-0.25) {$E_\sharp(\ft)=-2\ii\,\Gamma^m(\hat\nabla_m\lambda_+)$};
+  \end{scope}
+  \begin{scope}[shift={(4.6,0)}]
+    \node[ftag] at (-0.7,0.85) {(b)};
+    \coordinate (x) at (0,0); \coordinate (v) at (1.3,0);
+    \draw[ffer] (x) -- (v); \draw[fhatl] (0.12,0.1) -- (2.15,0.1);
+    \draw[fleg] (v) -- (2.15,0); \draw[fglu] (v) -- ++(0.75,-0.5);
+    \node[fins] at (x) {}; \node[fvtx] at (v) {};
+    \node[flab, anchor=south] at (1.9,0.14) {$\hat p_1$};
+    \node[flab, anchor=north] at (0.9,-0.5) {tree: $\hat p_1\mapsto0$, zero limit};
+  \end{scope}
+  \begin{scope}[shift={(9.4,0)}]
+    \node[ftag] at (-0.9,0.85) {(c)};
+    \coordinate (x) at (0,0); \coordinate (v) at (1.5,0.5); \coordinate (w) at (1.5,-0.5);
+    \draw[ffer] (x) -- (v); \draw[fglu] (w) -- (x); \draw[ffer] (v) -- (w);
+    \draw[fleg] (v) -- ++(0.75,0.2); \draw[fleg] (w) -- ++(0.75,-0.2);
+    \draw[fhatl] (0.75,0.1) ellipse (0.5 and 0.2);
+    \node[fins] at (x) {}; \node[fvtx] at (v) {}; \node[fvtx] at (w) {};
+    \node[flab, anchor=north] at (1.0,-0.72) {loop: $\hat g^m{}_m=d-4$ against $\eps^{-1}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The lift defect of $\ft$ (Lemma~\ref{lem:pp}(c)): (a) its vertex, hat index (orange) on $\hat\nabla$; (b) in a tree the hat index
+lands on a leg and the limit vanishes; (c) in a loop it closes into $d-4$, the operator cut $\Cop$.}
+\label{s04:fig:liftdefect}
+\end{figure}
 
 \begin{definition}[BMHV composite renormalization and $\shb\mathcal O$]\label{s04:def:bmhv}
 Lift by the $u$-lift $\sharp$ (Definitions~\ref{def:lift}, \ref{def:dletters}); let $S_{\rm tot}$ obey Definition~\ref{def:rme}; $x_i\neq x$, $\Phi^\ddagger\neq0$:
 \begin{equation}\label{s04:eq:shat}
 \begin{aligned}
 S_{\rm tot}&=S_0+\sum_{n\ge1}\hbar^n\big(S^{\rm CT}_{n,\rm sing}+S_n\big),\qquad
-[\mathcal O]=\mathcal O^\sharp+\sum_{n\ge1}\hbar^n\big(\mathcal O^{\rm CT}_{n,\rm sing}+\delta_n\mathcal O\big)^\sharp,\\
+[\mathcal O]=\mathcal O^\sharp+\sum_{n\ge1}\hbar^n\big(\mathcal O^{\rm CT}_{n,\rm sing}+(\delta_n\mathcal O)^\sharp\big),\\
 \big\langle\Phi_1\cdots\Phi_m\,[\shb\mathcal O](x)\big\rangle_{\rm ren}&=\lim_{\eps\to0}\Big\langle\Phi_1\cdots\Phi_m\Big(\{S_{\rm tot},[\mathcal O](x)\}_d-\frac1\hbar\big(\tfrac12\{S_{\rm tot},S_{\rm tot}\}_d\big)[\mathcal O](x)\Big)\Big\rangle .
 \end{aligned}
 \end{equation}
-$\mathcal O^{\rm CT}_{n,\rm sing}$: four-dimensional MS pole; $\delta_n\mathcal O$: finite local; pure SYM: $S^{\rm CT}_{1,\rm sing}$, $\hbar\,S_1$ in~\eqref{eq:ct-full}.
+$\mathcal O^{\rm CT}_{n,\rm sing}$: $d$-dimensional MS pole; $\delta_n\mathcal O$: finite four-dimensional local; pure SYM: $S^{\rm CT}_{1,\rm sing}$, $\hbar\,S_1$ in~\eqref{eq:ct-full}.
 This is Definition~\ref{def:shbar} at $\Delta_d=0$: $\partial_{\mu_1}\cdots\partial_{\mu_r}\delta^{(d)}(x)|_{x=0}=\int\frac{\dd^dk}{(2\pi)^d}(\ii k_{\mu_1})\cdots(\ii k_{\mu_r})=0$.
 \end{definition}
 
 \begin{definition}[The four origins of $s_1$: two cuts, two finite counterterms]\label{s04:def:origins}
-$\Delta_0:=\tfrac12\{S_0,S_0\}_d$: master-equation defect; $\langle\cdots\rangle_x$: bridgeless one-loop subgraphs around $x$, legs $\Phi_1\cdots\Phi_m$ (Figure~\ref{s04:fig:cuts}).
+$\Delta_0:=\tfrac12\{S_0,S_0\}_d$; $\langle\cdots\rangle_x$: bridgeless one-loop subgraphs around $x$, legs $\Phi_1\cdots\Phi_m$; $\operatorname{Fin}$ of~\eqref{s02:eq:limit}:
 \begin{equation}\label{s04:eq:origins}
 \begin{gathered}
 \begin{aligned}
-&\text{operator cut:}&\big\langle\Cop(\mathcal O)(x)\big\rangle_{\rm tree}&:=\lim_{\eps\to0}\big\langle E_\sharp(\mathcal O)(x)\big\rangle_x=\lim_{\eps\to0}\big\langle\{S_0,\mathcal O^\sharp(x)\}_d-(s_0\mathcal O)^\sharp(x)\big\rangle_x,\\
-&\text{defect cut:}&\big\langle\Cdef(\mathcal O)(x)\big\rangle_{\rm tree}&:=-\lim_{\eps\to0}\big\langle\hbar^{-1}\Delta_0\,\mathcal O^\sharp(x)\big\rangle_x,\\
+&\text{operator cut:}&\big\langle\Cop(\mathcal O)(x)\big\rangle_{\rm tree}&:=\operatorname{Fin}\big\langle E_\sharp(\mathcal O)(x)\big\rangle_x,\\
+&\text{defect cut:}&\big\langle\Cdef(\mathcal O)(x)\big\rangle_{\rm tree}&:=-\operatorname{Fin}\big\langle\hbar^{-1}\Delta_0\,\mathcal O^\sharp(x)\big\rangle_x,\\
 &\text{action counterterm:}&\FS(\mathcal O)&:=\{S_1,\mathcal O\},\\
 &\text{operator counterterm:}&\FO(\mathcal O)&:=s_0\,\delta_1\mathcal O-\delta_1(s_0\mathcal O),
 \end{aligned}\\
@@ -125,19 +160,23 @@ S_1:\ \text{finite action counterterm},\qquad \delta_1:\ \text{finite operator c
 
 \subsection{The origin formula}
 
-\begin{proposition}[Singular counterterms cancel]\label{prop:sing-cancel}
-Let the poles be the MS poles of Axiom~\ref{ax:ms}, $\mathfrak o_1(0)=0$:
+\begin{proposition}[Singular counterterms cancel the evanescent poles]\label{prop:sing-cancel}
+Let the poles be the MS poles of Axiom~\ref{ax:ms}, $\mathfrak o_1(0)=0$, with $\mathfrak s_1,\mathfrak o_1(\mathcal O)\in\mathcal F_d$ independent of $\eps$:
 \begin{equation}\label{s04:eq:ms}
-S^{\rm CT}_{1,\rm sing}=\frac1\eps\,\mathfrak s_1,\qquad \mathcal O^{\rm CT}_{1,\rm sing}=\frac1\eps\,\mathfrak o_1(\mathcal O),\qquad (s_0\mathcal O)^{\rm CT}_{1,\rm sing}=\frac1\eps\,\mathfrak o_1(s_0\mathcal O).
+\begin{gathered}
+S^{\rm CT}_{1,\rm sing}=\frac1\eps\,\mathfrak s_1,\qquad \mathcal O^{\rm CT}_{1,\rm sing}=\frac1\eps\,\mathfrak o_1(\mathcal O),\qquad (s_0\mathcal O)^{\rm CT}_{1,\rm sing}=\frac1\eps\,\mathfrak o_1(s_0\mathcal O),\\
+\mathfrak t_1(\mathcal O):=\{\mathfrak s_1,\mathcal O^\sharp\}_d+\{S_0,\mathfrak o_1(\mathcal O)\}_d-\mathfrak o_1(s_0\mathcal O)\in\mathcal F_d .
+\end{gathered}
 \end{equation}
-Then, on separated four-dimensional fields and antifields,
+Then, on separated fields and antifields ($x_i\neq x$, $\Phi^\ddagger\neq0$), with $\langle\cdots\rangle_x$ of Definition~\ref{s04:def:origins},
 \begin{equation}\label{eq:sing-cancel}
 \rbox{\begin{gathered}
-\lim_{d\to4}\Big\langle\Phi_1\cdots\Phi_m\Big(\{S^{\rm CT}_{1,\rm sing},\mathcal O^\sharp\}_d+\{S_0,(\mathcal O^{\rm CT}_{1,\rm sing})^\sharp\}_d-\big((s_0\mathcal O)^{\rm CT}_{1,\rm sing}\big)^\sharp\Big)(x)\Big\rangle_{\rm tree}=0,\\
-\{\mathfrak s_1,\mathcal O\}+s_0\,\mathfrak o_1(\mathcal O)-\mathfrak o_1(s_0\mathcal O)=0
+\operatorname*{Res}_{\eps=0}\big\langle\Phi_1\cdots\Phi_m\big(E_\sharp(\mathcal O)-\hbar^{-1}\Delta_0\,\mathcal O^\sharp\big)(x)\big\rangle_x+\hbar\big\langle\Phi_1\cdots\Phi_m\,\mathfrak t_1(\mathcal O)(x)\big\rangle_{\rm tree}=0,\\
+\operatorname{Fin}\Big\langle\Phi_1\cdots\Phi_m\,\frac\hbar\eps\,\mathfrak t_1(\mathcal O)(x)\Big\rangle_{\rm tree}=0,\qquad
+\mathfrak t_1(\mathcal O)\big|_{d=4}=\{\mathfrak s_1|_{d=4},\mathcal O\}+s_0\,\mathfrak o_1(\mathcal O)|_{d=4}-\mathfrak o_1(s_0\mathcal O)|_{d=4}=0
 \end{gathered}}
 \end{equation}
-\origin{the poles of the action counterterm $\FS$ and operator counterterm $\FO$ sectors cancel among themselves; no singular term reaches $s_1$}
+\origin{the singular counterterms cancel the evanescent poles of the operator cut $\Cop$ and defect cut $\Cdef$, and have zero finite part}
 \end{proposition}
 
 \begin{proof}
@@ -145,32 +184,72 @@ Write $S^{\rm CT}_1:=S^{\rm CT}_{1,\rm sing}+S_1$. The order $\hbar$ of~\eqref{s
 \begin{equation}\label{s04:eq:expand}
 \begin{aligned}
 \hbar\big\langle\Phi_1\cdots\Phi_m(s_1\mathcal O)(x)\big\rangle_{\rm tree}
-&=\lim_{\eps\to0}\big\langle\Phi_1\cdots\Phi_m\big(E_\sharp(\mathcal O)-\hbar^{-1}\Delta_0\,\mathcal O^\sharp\big)(x)\big\rangle_{\text{1-loop, local }x}\\
-&\quad+\hbar\big\langle\Phi_1\cdots\Phi_m\big(\{S^{\rm CT}_{1,\rm sing},\mathcal O^\sharp\}_d+\{S_0,(\mathcal O^{\rm CT}_{1,\rm sing})^\sharp\}_d-((s_0\mathcal O)^{\rm CT}_{1,\rm sing})^\sharp\big)(x)\big\rangle_{\rm tree}\\
-&\quad+\hbar\big\langle\Phi_1\cdots\Phi_m\big(\{S_1,\mathcal O\}+s_0\delta_1\mathcal O-\delta_1(s_0\mathcal O)\big)(x)\big\rangle_{\rm tree},
+=\lim_{d\to4}\Big[&\underbrace{\big\langle\Phi_1\cdots\Phi_m\big(E_\sharp(\mathcal O)-\hbar^{-1}\Delta_0\,\mathcal O^\sharp\big)(x)\big\rangle_x}_{\rm (I)}+\underbrace{\Big\langle\Phi_1\cdots\Phi_m\,\frac\hbar\eps\,\mathfrak t_1(\mathcal O)(x)\Big\rangle_{\rm tree}}_{\rm (II)}\\
+&+\underbrace{\hbar\big\langle\Phi_1\cdots\Phi_m\big(\{S_1,\mathcal O^\sharp\}_d+\{S_0,(\delta_1\mathcal O)^\sharp\}_d-(\delta_1s_0\mathcal O)^\sharp\big)(x)\big\rangle_{\rm tree}}_{\rm (III)}\Big],
 \end{aligned}
 \end{equation}
-because the other terms of $-\frac1{2\hbar}\{S_{\rm tot},S_{\rm tot}\}_d[\mathcal O]=-\hbar^{-1}\Delta_0\mathcal O-\{S_0,S^{\rm CT}_1\}_d\mathcal O-\Delta_0(\mathcal O^{\rm CT}_{1,\rm sing}+\delta_1\mathcal O)+\mathcal O(\hbar)$ cancel in pairs:
+because the other terms of $-\frac1{2\hbar}\{S_{\rm tot},S_{\rm tot}\}_d[\mathcal O]=-\hbar^{-1}\Delta_0\mathcal O^\sharp-\{S_0,S^{\rm CT}_1\}_d\mathcal O^\sharp-\Delta_0\big(\mathcal O^{\rm CT}_{1,\rm sing}+(\delta_1\mathcal O)^\sharp\big)+\mathrm O(\hbar)$ and of $\{S_{\rm tot},[\mathcal O]\}_d$ form groups $\doteq0$:
 \begin{equation}\label{s04:eq:pairs}
 \begin{gathered}
 \big\langle(s_0\mathcal O)^\sharp\big\rangle_{\text{1-loop}}^{\{S_0,\mathcal O^\sharp\}_d}-\big\langle(s_0\mathcal O)^\sharp\big\rangle_{\text{1-loop}}^{[s_0\mathcal O]}\overset{\text{one lift}}{=}0,\qquad
-\{S_0,S^{\rm CT}_{1,\rm sing}\}_d\big|_{d=4\text{ legs}}=0,\\
-\big\langle\Delta_0\big(\mathcal O^{\rm CT}_{1,\rm sing}+\delta_1\mathcal O\big)\big\rangle_{\rm tree}\overset{\eqref{s04:eq:pp}}{=}0,\\
-\lim_{\eps\to0}\big\langle\big(\hbar^{-1}\Delta_0+\{S_0,S_1\}_d\big)_{\rm bulk}\,\mathcal O\big\rangle_{\rm bridge}=0\quad\text{(Proposition~\ref{prop:restoring})}.
+\big\langle E_\sharp(\mathcal O)\ \text{---}\ \cdots\big\rangle_{\rm br}\doteq0,\\
+\big\langle\hbar^{-1}D_\eps\big\rangle_{\hbar^k}\ \text{---}\ \big\langle[\mathcal O]\big\rangle_{\hbar^{1-k}}\doteq0\quad(k=0,1):\\
+\lim_{d\to4}\big\langle\hbar^{-1}D_\eps\big\rangle_{\hbar^0}=\big\langle\tfrac1{2\hbar}\{S_{\rm cl},S_{\rm cl}\}\big\rangle_{\rm tree}=0,\qquad \lim_{d\to4}\big\langle\hbar^{-1}D_\eps\big\rangle_{\hbar^1}\overset{\eqref{s03:eq:rme}}{=}0 .
 \end{gathered}
 \end{equation}
-Superscript: the inserted vertex; one lift: $(s_0\mathcal O)^\sharp$ in both; bulk: away from $x$; bridge: joined to $\mathcal O(x)$ by one line.
+Superscript: the inserted vertex; one lift: $(s_0\mathcal O)^\sharp$ in both; br: joined by one full propagator, each factor regular, the limit a product (Figure~\ref{s04:fig:groups}).
 
-Each cut vertex in the first line of~\eqref{s04:eq:expand} carries $\hat g^m{}_m=d-4$ against at most a simple pole:
+(I)$+$(II) is regular, as the left side and (III) are: the residues cancel. (II) is $\eps^{-1}$ times an $\eps$-independent tree: $\operatorname{Fin}$(II)$=0$.
+
+\noindent Each cut vertex in (I) is evanescent; its hat index closes into $\hat g^m{}_m=d-4$ against at most a simple pole, or stays on a leg:
 \begin{equation}\label{s04:eq:mech}
-\lim_{d\to4}(d-4)\big\langle\Phi_1\cdots\Phi_m\,X\big\rangle_{\text{1-loop}}=-2\lim_{\eps\to0}\eps\big\langle\Phi_1\cdots\Phi_m\,X\big\rangle_{\text{1-loop}}=-2\operatorname*{Res}_{\eps=0}\big\langle\Phi_1\cdots\Phi_m\,X\big\rangle_{\text{1-loop}} .
+\lim_{d\to4}(d-4)\big\langle\Phi_1\cdots\Phi_m\,X\big\rangle_{\text{1-loop}}=-2\operatorname*{Res}_{\eps=0}\big\langle\Phi_1\cdots\Phi_m\,X\big\rangle_{\text{1-loop}}\Big|_{d=4},\qquad
+\operatorname*{Res}_{\eps=0}\text{(I)}\big|_{d=4}=0 .
 \end{equation}
-By~\eqref{s02:eq:lift} and $\langle E_\sharp\rangle_{\rm tree}=0$ the second line equals $\frac\hbar\eps\langle\Phi_1\cdots\Phi_m(\{\mathfrak s_1,\mathcal O\}+s_0\mathfrak o_1(\mathcal O)-\mathfrak o_1(s_0\mathcal O))(x)\rangle_{\rm tree}$.
-The left side and the other two lines are finite, so this $\eps$-independent residue vanishes.
+So $\langle\Phi_1\cdots\Phi_m\,\mathfrak t_1(\mathcal O)\rangle_{\rm tree}|_{d=4}=0$; tree insertions fix elements of $\mathcal F$, and~\eqref{s02:eq:restrict} moves $|_{d=4}$ into the brackets.
 \end{proof}
 
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}
+    \node[ftag] at (-0.55,0.85) {(I)};
+    \coordinate (x) at (0,0); \coordinate (v) at (1.2,0.42); \coordinate (w) at (1.2,-0.42);
+    \draw[fcut] (x) -- (v); \draw[ffer] (v) -- (w); \draw[fglu] (w) -- (x);
+    \draw[fleg] (v) -- ++(0.6,0.15); \draw[fleg] (w) -- ++(0.6,-0.15);
+    \node[fins] at (x) {}; \node[fvtx] at (v) {}; \node[fvtx] at (w) {};
+    \node[flab, anchor=north] at (0.85,-0.65) {one loop at $x$, a rail};
+  \end{scope}
+  \begin{scope}[shift={(3.4,0)}]
+    \node[ftag] at (-0.55,0.85) {(II)};
+    \coordinate (x) at (0,0);
+    \draw[fleg] (x) -- ++(0.9,0.4); \draw[fleg] (x) -- ++(0.9,-0.4);
+    \node[fctx] at (x) {};
+    \node[flab, anchor=north] at (0.5,-0.65) {$\frac\hbar\eps\,\mathfrak t_1$: a tree};
+  \end{scope}
+  \begin{scope}[shift={(6.0,0)}]
+    \node[ftag] at (-0.55,0.85) {(III)};
+    \coordinate (x) at (0,0);
+    \draw[fleg] (x) -- ++(0.9,0.4); \draw[fleg] (x) -- ++(0.9,-0.4);
+    \node[fctf] at (x) {};
+    \node[flab, anchor=north] at (0.5,-0.65) {$S_1^\sharp$, $(\delta_1\mathcal O)^\sharp$: trees};
+  \end{scope}
+  \begin{scope}[shift={(9.3,0)}]
+    \node[ftag] at (-0.65,0.85) {(br)};
+    \tikzset{blob/.style={circle, draw=black!70, fill=black!4, minimum size=7mm, inner sep=0pt, font=\scriptsize}}
+    \node[blob] (A) at (0,0) {$E_\sharp$}; \node[blob] (B) at (2.0,0) {$\cdots$};
+    \draw[fleg] (A) -- node[flab, above] {one line} (B);
+    \draw[fleg] (A) -- ++(-0.2,-0.75); \draw[fleg] (B) -- ++(0.5,0.6); \draw[fleg] (B) -- ++(0.5,-0.6);
+    \node[flab, anchor=north] at (1.0,-0.65) {regular factors: $\doteq0$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The groups of~\eqref{s04:eq:expand}: (I) one-loop subgraphs with a rail; (II), (III) singular and finite counterterm trees;
+(br) bridged pairs~\eqref{s04:eq:pairs}, a product of regular factors with zero limit.}
+\label{s04:fig:groups}
+\end{figure}
+
 \begin{theorem}[Origin formula]\label{thm:origin}
-In Definition~\ref{s04:def:bmhv}, on separated four-dimensional fields and antifields ($x_i\neq x$, $\Phi^\ddagger\neq0$):
+In Definition~\ref{s04:def:bmhv}, on separated fields and antifields ($x_i\neq x$, $\Phi^\ddagger\neq0$):
 \begin{enumerate}[label=(\arabic*),leftmargin=*]
 \item all-loop recursion ($n\ge1$):
 \begin{equation}\label{s04:eq:recursion}
@@ -193,20 +272,44 @@ Setting $\Phi^\ddagger=\ghc=0$ last projects $\shb$ onto $Q_1$ (Definition~\ref{
 \[
 [\hbar^n]\big\langle\Phi_1\cdots\Phi_m[\shb\mathcal O]\big\rangle_{\rm ren}=\big\langle\Phi_1\cdots\Phi_m(s_n\mathcal O)\big\rangle_{\rm tree}+\sum_{k=0}^{n-1}[\hbar^{n-k}]\big\langle\Phi_1\cdots\Phi_m[s_k\mathcal O]\big\rangle_{\rm ren}.
 \]
-(2) In~\eqref{s04:eq:expand} the second line vanishes by~\eqref{eq:sing-cancel}; the first line is $\Cop+\Cdef$, the third $\hbar\FS+\hbar\FO$, by~\eqref{s04:eq:origins}.
+(2) In~\eqref{s04:eq:expand}, $\lim_{d\to4}=\operatorname{Fin}$(I)$+\operatorname{Fin}$(II)$+\operatorname{Fin}$(III) by~\eqref{s02:eq:limit}: $\Cop+\Cdef$, zero by~\eqref{eq:sing-cancel}, and $\hbar\FS+\hbar\FO$ by~\eqref{s04:eq:origins}; Figure~\ref{s04:fig:columns}.
 \end{proof}
 
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\cw{2.1} \def\ch{0.55}
+  \node[font=\scriptsize] at ({0.5*\cw},0.3) {$\operatorname{Res}_{\eps=0}$};
+  \node[font=\scriptsize] at ({1.5*\cw},0.3) {$\operatorname{Fin}$};
+  \foreach \row/\name/\va/\vb in {1/{\rm (I)}/{\text{evanescent}}/{\Cop+\Cdef},2/{\rm (II)}/{\hbar\langle\mathfrak t_1\rangle_{\rm tree}}/{0},3/{\rm (III)}/{0}/{\hbar\FS+\hbar\FO}}{
+    \node[font=\scriptsize, anchor=east] at (-0.1,{-(\row-0.5)*\ch}) {$\name$};
+    \draw[black!35, line width=0.3pt] (0,{-\row*\ch}) rectangle (\cw,{-(\row-1)*\ch}); \node[font=\scriptsize] at ({0.5*\cw},{-(\row-0.5)*\ch}) {$\va$};
+    \draw[black!35, line width=0.3pt] (\cw,{-\row*\ch}) rectangle ({2*\cw},{-(\row-1)*\ch}); \node[font=\scriptsize] at ({1.5*\cw},{-(\row-0.5)*\ch}) {$\vb$};
+  }
+  \draw[line width=0.6pt] (-0.7,{-3*\ch-0.08}) -- ({2*\cw},{-3*\ch-0.08});
+  \node[font=\scriptsize, anchor=east] at (-0.1,{-3.5*\ch-0.15}) {sum};
+  \draw[black!35, line width=0.3pt] (0,{-4*\ch-0.15}) rectangle (\cw,{-3*\ch-0.15}); \node[font=\scriptsize] at ({0.5*\cw},{-3.5*\ch-0.15}) {$0$};
+  \draw[black!35, line width=0.3pt] (\cw,{-4*\ch-0.15}) rectangle ({2*\cw},{-3*\ch-0.15});
+  \node[rblk, anchor=west] at ({2*\cw+0.4},{-3.5*\ch-0.15}) {$\hbar\,s_1\mathcal O=\Cop+\Cdef+\hbar\FS+\hbar\FO$};
+  \draw[farr] ({1.5*\cw},{-3.5*\ch-0.15}) -- ({2*\cw+0.4},{-3.5*\ch-0.15});
+  \node[blk, anchor=west] at ({2*\cw+0.4},{-1.3*\ch}) {residues: (I) evanescent, (II) $\hbar\langle\mathfrak t_1\rangle_{\rm tree}$\\[-1pt] sum $=0$\ \ $\Longrightarrow$\ \ $\mathfrak t_1|_{d=4}=0$};
+\end{tikzpicture}
+\caption{Proof of Theorem~\ref{thm:origin}: the residues of (I) and (II) cancel (Proposition~\ref{prop:sing-cancel}); the $\operatorname{Fin}$ column
+of~\eqref{s04:eq:expand} gives the four origins.}
+\label{s04:fig:columns}
+\end{figure}
+
 \begin{corollary}[Distinct subtraction constants]\label{s04:cor:scheme}
-For $S^{\rm CT}_{1,\rm sing}=(\frac1\eps+c_S)\tilde{\mathfrak s}_1$, $\mathcal O^{\rm CT}_{1,\rm sing}=(\frac1\eps+c_{\mathcal O})\tilde{\mathfrak o}_1(\mathcal O)$, $(s_0\mathcal O)^{\rm CT}_{1,\rm sing}=(\frac1\eps+c_{s_0\mathcal O})\tilde{\mathfrak o}_1(s_0\mathcal O)$, the left side of~\eqref{eq:sing-cancel} is
+For $S^{\rm CT}_{1,\rm sing}=(\frac1\eps+c_S)\tilde{\mathfrak s}_1$, $\mathcal O^{\rm CT}_{1,\rm sing}=(\frac1\eps+c_{\mathcal O})\tilde{\mathfrak o}_1(\mathcal O)$, $(s_0\mathcal O)^{\rm CT}_{1,\rm sing}=(\frac1\eps+c_{s_0\mathcal O})\tilde{\mathfrak o}_1(s_0\mathcal O)$, $\operatorname{Fin}$(II) of~\eqref{s04:eq:expand} is
 \begin{equation}\label{s04:eq:scheme}
-\rbox{(c_S-c_{s_0\mathcal O})\,\{\tilde{\mathfrak s}_1,\mathcal O\}+(c_{\mathcal O}-c_{s_0\mathcal O})\,s_0\tilde{\mathfrak o}_1(\mathcal O)}
+\rbox{(c_S-c_{s_0\mathcal O})\,\{\tilde{\mathfrak s}_1|_{d=4},\mathcal O\}+(c_{\mathcal O}-c_{s_0\mathcal O})\,s_0\tilde{\mathfrak o}_1(\mathcal O)|_{d=4}}
 \end{equation}
 a finite change of type~\eqref{eq:scheme-change}; it preserves $(\BPS_r,d_r)$ (Definition~\ref{def:pages}) when $\tilde{\mathfrak s}_1$ is $s_0$-exact.
 \origin{action counterterm $\FS$ and operator counterterm $\FO$: the constants $c$ shift the finite counterterms}
 \end{corollary}
 
 \begin{proof}
-Proposition~\ref{prop:sing-cancel} gives $\tilde{\mathfrak o}_1(s_0\mathcal O)=\{\tilde{\mathfrak s}_1,\mathcal O\}+s_0\tilde{\mathfrak o}_1(\mathcal O)$; insert it.
+$\operatorname{Fin}$ keeps the $c$ terms (Definition~\ref{def:limit}); Proposition~\ref{prop:sing-cancel} gives $\tilde{\mathfrak o}_1(s_0\mathcal O)|_{d=4}=\{\tilde{\mathfrak s}_1|_{d=4},\mathcal O\}+s_0\tilde{\mathfrak o}_1(\mathcal O)|_{d=4}$.
 \end{proof}
 
 \subsection{The defect cut of pure SYM}
@@ -241,6 +344,46 @@ At $d=4$ every term vanishes by the Fierz identities
 \begin{equation}\label{s04:eq:fierz}
 (C\bar\gamma^\mu)^{(\alpha\beta}(C\bar\gamma_\mu)^{\gamma)\delta}=0,\qquad 2\ii S^{\mu\nu}\xi\bar\xi\bar\gamma_\nu+\gamma_5\xi\bar\xi\gamma_5\bar\gamma^\mu=-(\bar\xi\bar\gamma^\mu\xi)\mathbf 1_4,\qquad(\bar\xi\bar\gamma_\mu)^{(\alpha}(\bar\xi\gamma_5\bar\gamma^\mu)^{\beta)}=0 .
 \end{equation}
-$\Delta_{\rm BRST}=0$: both chiralities of the real adjoint gaugino share one generator; the $V^\ddagger,\ghc^\ddagger,\ghc'^\ddagger,a^\ddagger$ parts vanish at every $d$.
+$\Delta_{\rm BRST}=0$: both chiralities of the real adjoint gaugino share one generator; the $V^\ddagger,\ghc^\ddagger,\ghc'^\ddagger,a^\ddagger$ parts vanish at every $d$ (Figure~\ref{s04:fig:defect}).
 \origin{SUSY defect cut $\CdefS$: the cubic gaugino Fierz defect; defect cut $\Cdef|_{\xi^2}$: the $\lambda^\ddagger$, $D^\ddagger$ closure defects; $\CdefB=0$ (matter: Section~\ref{sec:general})}
 \end{calculation}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}
+    \node[ftag] at (-0.9,0.9) {(a)};
+    \coordinate (a) at (0,0); \coordinate (b) at (1.4,0);
+    \draw[fcut] (a) -- node[flab, above] {$V$--$V^\ddagger$} (b);
+    \draw[ffer] (a) -- ++(-0.7,0.45); \draw[ffer] (a) -- ++(-0.7,-0.45);
+    \draw[ffer] (b) -- ++(0.75,-0.4); \fxi{b}{60}{0.45}
+    \node[fvtx] at (a) {}; \node[fmix] at (b) {};
+    \node[flab, anchor=north] at (0.7,-0.5) {$\bar\lambda\gamma^M\lambda\,V_M$\ \ and\ \ $(\bar\xi\gamma_M\lambda)V^{M\ddagger}$};
+  \end{scope}
+  \node[font=\small] at (3.1,0) {$\longmapsto$};
+  \begin{scope}[shift={(4.6,0)}]
+    \node[ftag] at (-0.6,0.9) {(b)};
+    \coordinate (y) at (0,0);
+    \draw[ffer] (y) -- ++(-0.6,0.45); \draw[ffer] (y) -- ++(-0.6,-0.45); \draw[ffer] (y) -- ++(0.75,-0.3); \fxi{y}{70}{0.45}
+    \node[floc] at (y) {};
+    \node[flab, anchor=north] at (0.1,-0.5) {$\Delta_{\rm SUSY}$: Fierz~\eqref{s04:eq:fierz}};
+  \end{scope}
+  \begin{scope}[shift={(8.3,0)}]
+    \node[ftag] at (-0.7,0.9) {(c)};
+    \coordinate (y) at (0,0);
+    \draw[ffer] (y) -- ++(0.8,0); \draw[fleg, densely dashed] (y) -- ++(-0.7,0) node[fmix] {};
+    \fxi{y}{60}{0.45} \fxi{y}{120}{0.45}
+    \node[floc] at (y) {};
+    \node[flab, anchor=north] at (0.05,-0.25) {$\lambda^\ddagger\,\xi\xi\,\nabla\lambda$};
+    \coordinate (z) at (2.5,0);
+    \draw[ffer] (z) -- ++(0.7,0.3); \draw[ffer] (z) -- ++(0.7,-0.3); \draw[fleg, densely dashed] (z) -- ++(-0.7,0) node[fmix] {};
+    \fxi{z}{60}{0.45} \fxi{z}{120}{0.45}
+    \node[floc] at (z) {};
+    \node[flab, anchor=north] at (2.55,-0.35) {$D^\ddagger\,\xi\xi\,\lambda\lambda$};
+    \node[flab, anchor=north] at (1.25,-0.75) {$\Delta_0|_{\xi^2}$: zero at $d=4$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The BMHV defect~\eqref{s04:eq:dsusy}: (a) $\Delta_0$ pairs a gauge vertex with $Q_\xi V$; (b) the cubic gaugino vertex $\Delta_{\rm SUSY}$;
+(c) the $\xi^2$ closure vertices; each vanishes at $d=4$ and enters loops as the defect cut $\Cdef$.}
+\label{s04:fig:defect}
+\end{figure}

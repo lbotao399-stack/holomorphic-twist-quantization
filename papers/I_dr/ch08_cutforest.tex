@@ -5,7 +5,7 @@ Theorem~\ref{thm:bmhv-s1} obtains $s_n\mathcal{O}$ by recursion: the correlator 
 \subsection{Ordinary-cut graphs}\label{subsec:cf-graphs}
 
 \begin{definition}[Ordinary-cut graphs]\label{def:cf-graphs}
-Fix four-dimensional external fields and antifields $\Phi_1(x_1), \dots, \Phi_m(x_m)$ at points $x_i \neq x$. An \emph{ordinary-cut graph} $\Gamma$ is a connected Feynman graph of the regularized theory with
+Fix external fields and antifields $\Phi_1(x_1), \dots, \Phi_m(x_m)$ at points $x_i \neq x$. An \emph{ordinary-cut graph} $\Gamma$ is a connected Feynman graph of the regularized theory with
 \begin{enumerate}[label=(\alph*),leftmargin=*]
   \item one \emph{root} vertex at $x$, a term of $[\mathcal{O}](x)$;
   \item further vertices from $S_{\mathrm{tot}}$;
@@ -43,7 +43,7 @@ Let $\Gamma$ be a classical ordinary-cut graph with cut $c$.
   \begin{equation}\label{eq:cf-loc}
   \operatorname{Loc}(\gamma) := \Big[\bar{R}(\gamma) - \sum_{\substack{\gamma'\subsetneq\gamma\\\mathrm{proper\ cores}}}\operatorname{Loc}(\gamma')\star\bar{R}(\gamma/\gamma')\Big]_{\eps^{\le0}},
   \end{equation}
-  where $\bar{R}(\gamma)$ is the amputated value of $\gamma$, $\operatorname{Loc}(\gamma')\star\bar{R}(\gamma/\gamma')$ is the value of $\gamma/\gamma'$ with the vertex $\operatorname{Loc}(\gamma')$ at the collision vertex, and $[X]_{\eps^{\le0}}$ is the Laurent part of $X$ through order $\eps^0$ on four-dimensional external states. For the tree core, $\operatorname{Loc}(\gamma_c)$ is the four-dimensional antibracket of its two end vertices.
+  where $\bar{R}(\gamma)$ is the amputated value of $\gamma$, $\operatorname{Loc}(\gamma')\star\bar{R}(\gamma/\gamma')$ is the value of $\gamma/\gamma'$ with the vertex $\operatorname{Loc}(\gamma')$ at the collision vertex, and $[X]_{\eps^{\le0}}$ is the Laurent part of $X$ through order $\eps^0$ in the $d$-dimensional momenta of the legs of $\gamma$. For the tree core, $\operatorname{Loc}(\gamma_c)$ is the lift of the four-dimensional antibracket of its two end vertices.
   \item The \emph{collision operators} of order $n$ are
   \[
   C_n := \sum_{\substack{\gamma\\\mathrm{root\ cores\ of\ order\ }n}}\operatorname{Loc}(\gamma),\qquad
@@ -109,19 +109,19 @@ On a root cut the evanescent part is the operator cut $\{S_d, \mathcal{O}\}_d - 
 \begin{theorem}[Cut-forest formula in BMHV dimensional regularization]\label{thm:cf-dr}
 Let $S_{\mathrm{tot}}$ satisfy the bulk master equation, and renormalize every operator as in Definition~\ref{def:bmhv-composite}, the corrections $s_m\mathcal{O}$ included, with $(s_m\mathcal{O})^{\mathrm{CT}}_k = (s_m\mathcal{O})^{\mathrm{CT}}_{k,\mathrm{sing}} + (s_m\mathcal{O})_k$.
 \begin{enumerate}[label=(\arabic*),leftmargin=*]
-  \item \emph{Collision.} For every core $\gamma$ the bracket in~\eqref{eq:cf-loc} is $\operatorname{Loc}(\gamma) + \mathcal{O}(\eps)$ on four-dimensional external states, with $\operatorname{Loc}(\gamma)$ a local operator whose coefficients are Laurent polynomials in $\eps$.
+  \item \emph{Collision.} For every core $\gamma$ the bracket in~\eqref{eq:cf-loc} is $\operatorname{Loc}(\gamma) + \mathcal{O}(\eps)$, with $\operatorname{Loc}(\gamma)$ local up to an evanescent $\eps^0$ term and coefficients Laurent polynomials in $\eps$.
   \item \emph{Sum rule.} For every $n \ge 0$,
   \begin{equation}\label{eq:cf-sum-rule}
-  s_n\mathcal{O} = C_n - \sum_{\substack{m\in\{0,\dots,n-1\}\\\mathrm{lower\ orders}}}(s_m\mathcal{O})^{\mathrm{CT}}_{n-m} .
+  s_n\mathcal{O} = \lim_{d\to4}\Big(C_n - \sum_{\substack{m\in\{0,\dots,n-1\}\\\mathrm{lower\ orders}}}(s_m\mathcal{O})^{\mathrm{CT}}_{n-m}\Big) .
   \end{equation}
-  The poles lock, $\operatorname{pole}_\eps C_n = \sum_{\substack{m<n\\\mathrm{lower\ orders}}}(s_m\mathcal{O})^{\mathrm{CT}}_{n-m,\mathrm{sing}}$, and with $\overline{\mathrm{MS}}$ counterterms for the $s_m\mathcal{O}$ the correction $s_n\mathcal{O}$ is the finite part of $C_n$.
-  \item \emph{Bulk cores.} $B_n = 0$ for every $n$. At order $n$ this fixes $\delta S_n$ modulo $s_0$-closed terms: the tree bulk cores with one vertex $\delta S_n$ sum to $s_0\,\delta S_n$, which cancels the other bulk cores of order $n$.
+  The poles lock, $\operatorname{pole}_\eps C_n = \sum_{\substack{m<n\\\mathrm{lower\ orders}}}(s_m\mathcal{O})^{\mathrm{CT}}_{n-m,\mathrm{sing}}$, and with $\overline{\mathrm{MS}}$ counterterms for the $s_m\mathcal{O}$ the correction is $s_n\mathcal{O} = \operatorname{Fin}C_n$.
+  \item \emph{Bulk cores.} $\lim_{d\to4}B_n = 0$ for every $n$: $B_n$ has no poles and an evanescent $\eps^0$ part. At order $n$ this fixes $\delta S_n$ modulo $s_0$-closed terms: the tree bulk cores with one vertex $\delta S_n$ sum to $s_0\,\delta S_n$, which cancels the other bulk cores of order $n$.
   \item \emph{Finite counterterms.} If the finite parts $\delta S_k$, $\mathcal{O}_k$, $(s_m\mathcal{O})_k$ change, first at order $n$, then the change of $C_n$ is the sum of its tree cores with one changed vertex, and~\eqref{eq:cf-sum-rule} gives~\eqref{eq:working-action-ambiguity}.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-\emph{(1).} On four-dimensional external states the evanescent part of a tree bracket vanishes (Lemma~\ref{lem:bmhv-pp}), so the tree core satisfies~(1). For a loop core, \eqref{eq:cf-first-stratum} leaves a graph with one evanescent vertex. Its subloops through that vertex are subtracted by local operators, by induction on the number of lines, and its other subloops are subtracted inside $\bar{R}$. A graph with every subdivergence so subtracted has, as $d \to 4$, an overall divergence that is a polynomial in the external momenta~\cite{BM1977}. The evanescent numerator turns a pole of order $k$ into local terms through order $\eps^0$ and leaves every nonlocal term of order $\eps$. This is the dimensional form of Zimmermann's identities~\cite{Zimmermann1973,Bonneau1980a,Bonneau1980b}, which Breitenlohner and Maison use in the same way for insertions with an evanescent factor~\cite{BM1977}.
+\emph{(1).} The evanescent part of a tree bracket is a local evanescent term (Lemma~\ref{lem:bmhv-pp}), so the tree core satisfies~(1). For a loop core, \eqref{eq:cf-first-stratum} leaves a graph with one evanescent vertex. Its subloops through that vertex are subtracted by local operators, by induction on the number of lines, and its other subloops are subtracted inside $\bar{R}$. A graph with every subdivergence so subtracted has, as $d \to 4$, an overall divergence that is a polynomial in the external momenta~\cite{BM1977}. The evanescent numerator turns a pole of order $k$ into local terms through order $\eps^0$ and leaves every nonlocal term of order $\eps$; a hat index left on a leg of $\gamma$ gives an evanescent term. This is the dimensional form of Zimmermann's identities~\cite{Zimmermann1973,Bonneau1980a,Bonneau1980b}, which Breitenlohner and Maison use in the same way for insertions with an evanescent factor~\cite{BM1977}.
 
 \emph{Expansion.} Write $\mathrm{rem}(\gamma)$ for the bracket of~\eqref{eq:cf-loc} minus $\operatorname{Loc}(\gamma)$, which is $\mathcal{O}(\eps)$ by~(1). Every classical graph $\Gamma$ has a largest core $\gamma_\Gamma$, the union of its cores, and the rest of $\Gamma$ hangs on the legs of $\gamma_\Gamma$ by bridges. Unfolding~\eqref{eq:cf-loc} gives
 \[
@@ -134,15 +134,15 @@ Summed over the rests, $\bar{R}(\text{rest})$ builds renormalized correlators of
 
 \emph{(3).} By the bulk master equation of Definition~\ref{def:bmhv-composite}, the correlators of $\frac{1}{2}\{S_{\mathrm{tot}}, S_{\mathrm{tot}}\}_d$ vanish as $d \to 4$. Their graphs are the bulk cuts without a root, and the same expansion turns the bulk master equation into
 \[
-\sum_{\substack{n\ge0\\\mathrm{orders}}}\hbar^n\big\langle\Phi_1\cdots\Phi_m\,B_n\big\rangle_{\mathrm{bare}} = \mathcal{O}(\eps) .
+\sum_{\substack{n\ge0\\\mathrm{orders}}}\hbar^n\big\langle\Phi_1\cdots\Phi_m\,B_n\big\rangle_{\mathrm{bare}} \xrightarrow{\ d\to4\ } 0 .
 \]
-At order $\hbar^n$ the loop terms carry the $B_k$ with $k < n$, which vanish by induction. The tree correlator of $B_n$ is then $\mathcal{O}(\eps)$, and a Laurent polynomial with local coefficients whose tree correlators are $\mathcal{O}(\eps)$ vanishes. The tree bulk cores with one vertex $\delta S_n$ are its brackets with $S_d$, which sum to $s_0\,\delta S_n$.
+At order $\hbar^n$ the loop terms carry the $B_k$ with $k < n$, whose correlators have zero limit by induction. The tree correlator of $B_n$ then has zero limit, and a tree has no explicit $d$, so the Laurent coefficients of $B_n$ have no poles and an evanescent $\eps^0$ part. The tree bulk cores with one vertex $\delta S_n$ are its brackets with $S_d$, which sum to $s_0\,\delta S_n$.
 
 \emph{(2).} By Definition~\ref{def:bmhv-composite}, $[s_m\mathcal{O}] = s_m\mathcal{O} + \sum_{\substack{k\ge1\\\mathrm{loop\ orders}}}\hbar^k(s_m\mathcal{O})^{\mathrm{CT}}_k$. The left side of~\eqref{eq:cf-expansion} is therefore
 \[
 \sum_{\substack{n\ge0\\\mathrm{orders}}}\hbar^n\big\langle\Phi_1\cdots\Phi_m\,D_n(x)\big\rangle_{\mathrm{bare}},\qquad D_n = s_n\mathcal{O} + \sum_{\substack{m<n\\\mathrm{lower\ orders}}}(s_m\mathcal{O})^{\mathrm{CT}}_{n-m} .
 \]
-With $B_n = 0$ the two expansions differ by the correlators of the $C_n - D_n$, which are $\mathcal{O}(\eps)$, and the induction of~(3) gives $C_n = D_n$, which is~\eqref{eq:cf-sum-rule}. Its pole part is the locking, and its finite part the last statement.
+With $\lim_{d\to4}B_n = 0$ the two expansions differ by the correlators of the $C_n - D_n$, which have zero limit, and the induction of~(3) gives $\lim_{d\to4}(C_n - D_n) = 0$, which is~\eqref{eq:cf-sum-rule}. Its pole part is the locking, and its finite part the last statement.
 
 \emph{(4).} A core of order $n$ with a changed vertex of order $n$ has no loops, so it is a tree core. Its tree cores add $\{\delta S_n, \mathcal{O}\} + s_0\mathcal{O}_n$ to $C_n$, and $D_n$ changes by the change of $s_n\mathcal{O}$ plus $(s_0\mathcal{O})_n$; equating the two is~\eqref{eq:working-action-ambiguity}.
 \end{proof}

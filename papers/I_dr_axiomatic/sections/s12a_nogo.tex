@@ -17,13 +17,24 @@ For $\eps\in(0,\eps_0)$ and a ring $\sNogoR$ of functions of $\eps$: a BV algebr
 \begin{gather}
 S_{\rm tot}=S_0+\sum_{n\ge1}\hbar^nS^{\rm tot}_n,\qquad [\mathcal O]=\mathcal O^\sharp+\sum_{n\ge1}\hbar^n(Z_n\mathcal O)^\sharp,\qquad Z_n\in\operatorname{End}(\mathcal F)\otimes\sNogoR,\notag\\
 \sigma_\eps:=\{S_{\rm tot},-\}_\eps-\hbar\Delta_\eps,\qquad D_\eps:=\tfrac12\{S_{\rm tot},S_{\rm tot}\}_\eps-\hbar\Delta_\eps S_{\rm tot},\qquad \shb\ \text{by \eqref{s03:eq:shbar-sigma}},\label{s12a:eq:reg}\\
-\langle\Phi_1\cdots\Phi_m\,Y(x)\rangle_{\eps,\rm tree}=\langle\Phi_1\cdots\Phi_m\,(\rho_\eps Y)(x)\rangle_{\rm tree},\qquad \rho_\eps(\mathcal O^\sharp)=\mathcal O,\qquad \rho_\eps\{A,\mathcal O^\sharp\}_\eps=\{\rho_\eps A,\mathcal O\},\notag
+\lim_{\eps\to0}\langle\Phi_1\cdots\Phi_m\,Y(x)\rangle_{\eps,\rm tree}=\lim_{\eps\to0}\langle\Phi_1\cdots\Phi_m\,(\rho_\eps Y)(x)\rangle_{\rm tree},\notag\\ \rho_\eps(\mathcal O^\sharp)=\mathcal O,\qquad \rho_\eps\{A,\mathcal O^\sharp\}_\eps=\{\rho_\eps A,\mathcal O\},\notag
 \end{gather}
-$\rho_\eps$: tree reduction on four-dimensional legs, $\rho_\eps S_0=S_{\rm cl}$, $\rho_\eps S^{\rm tot}_n\in\Oloc\otimes\sNogoR$ finite sums;
+$\rho_\eps$: tree reduction, for every $Y$ with a limit on the left (the whole tree system); $\rho_\eps S_0=S_{\rm cl}$, $\rho_\eps S^{\rm tot}_n\in\Oloc\otimes\sNogoR$ finite sums;
 the limit $\eps\to0$ is a renormalization of $S_{\rm int}$ (Axiom~\ref{ax:scheme}) obeying~\eqref{s03:eq:ward}.
 \end{definition}
 
-BMHV is one: $\mathcal F_\eps=\mathcal F_d$, $\Delta_\eps=\Delta_d$, $\sharp$ the $u$-lift, $\rho_\eps$ sets hat components to zero and spinor legs along $u$ (Lemma~\ref{lem:pp}).
+BMHV is one: $\mathcal F_\eps=\mathcal F_d$, $\Delta_\eps=\Delta_d$, $\sharp$ the $u$-lift, $\rho_\eps$ is $|_{d=4}$ on each Laurent coefficient (Figure~\ref{s12a:fig:reg}).
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzcd}[column sep=15mm, row sep=8mm]
+\mathcal F \arrow[r,"\sharp"] \arrow[dr,"\id"'] & \mathcal F_\eps \arrow[d,"\rho_\eps"] \arrow[r,"{\lim\langle\Phi_1\cdots\Phi_m\,\cdot\,\rangle_{\eps,\rm tree}}"] &[14mm] \text{tree correlators}\\
+ & \mathcal F\otimes\sNogoR \arrow[ur,"{\lim\langle\Phi_1\cdots\Phi_m\,\cdot\,\rangle_{\rm tree}}"'] &
+\end{tikzcd}
+\caption{Definition~\ref{def:reg}: the tree reduction $\rho_\eps$ is a left inverse of the lift and reproduces the limits of the whole tree system;
+in BMHV, $\rho_\eps$ restricts each Laurent coefficient to $d=4$.}
+\label{s12a:fig:reg}
+\end{figure}
 
 \begin{definition}[Symmetric regularization]\label{def:sym}
 A regularization of Definition~\ref{def:reg} is symmetric if, at every $\eps$ and on every $\mathcal O\in\mathcal F$,
@@ -63,7 +74,7 @@ For a symmetric regularization, with $\Sigma_1:=\rho_\eps S^{\rm tot}_1\in\Oloc\
 \end{theorem}
 
 \begin{proof}
-A graph with $L$ loops through a vertex of order $\hbar^k$, or through an inserted $\hbar^{-1}D_\eps|_{\hbar^k}$ joined to $\mathcal O^\sharp$, is of order $\hbar^{L+k}$.
+Figure~\ref{s12a:fig:sym}. A graph with $L$ loops through a vertex of order $\hbar^k$, or through $\hbar^{-1}D_\eps|_{\hbar^k}$ joined to $\mathcal O^\sharp$, is of order $\hbar^{L+k}$.
 With $[\mathcal O]$ of~\eqref{s12a:eq:reg}, the inserted operator of~\eqref{s03:eq:shbar-sigma} minus $[s_0\mathcal O]$ is
 \begin{equation*}
 \begin{aligned}
@@ -78,6 +89,29 @@ since $E_\sharp(Z_1\mathcal O)=0$ and $\hbar^{-1}D_\eps=\mathrm O(\hbar)$ joined
 \end{equation*}
 Tree insertions fix elements of $\mathcal F$ (Definition~\ref{def:shbar}); the bracket is a finite sum over $\sNogoR$, so the limit is taken coefficientwise.
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\Xc#1#2{\begin{scope}[shift={(#1,0)}]#2\draw[red!80!black, line width=1.1pt] (-0.35,-0.55) -- (2.0,0.55) (-0.35,0.55) -- (2.0,-0.55);\end{scope}}
+  \Xc{0}{\node[ftag] at (-0.5,0.85) {(a)}; \coordinate (x) at (0,0); \coordinate (v) at (1.3,0.45); \coordinate (w) at (1.3,-0.45);
+    \draw[fcut] (x) -- (v); \draw[ffer] (v) -- (w); \draw[fglu] (w) -- (x); \node[fins] at (x) {}; \node[fvtx] at (v) {}; \node[fvtx] at (w) {};
+    \node[flab, anchor=north] at (0.8,-0.7) {$E_\sharp=0$};}
+  \Xc{3.6}{\node[ftag] at (-0.5,0.85) {(b)}; \coordinate (x) at (0,0); \coordinate (v) at (1.3,0.45); \coordinate (w) at (1.3,-0.45);
+    \draw[ffer] (x) -- (v); \draw[fcut] (v) -- (w); \draw[fglu] (w) -- (x); \node[fins] at (x) {}; \node[fvtx] at (v) {}; \node[fvtx] at (w) {};
+    \node[flab, anchor=north] at (0.8,-0.7) {$D_\eps=\mathrm O(\hbar^2)$};}
+  \Xc{7.2}{\node[ftag] at (-0.5,0.85) {(c)}; \node[fins] (x) at (0.4,0) {}; \draw[fcut] (x.north east) .. controls (1.6,0.9) and (1.6,-0.9) .. (x.south east);
+    \node[flab, anchor=north] at (0.8,-0.7) {$\Delta_\eps\circ\sharp=0$};}
+  \begin{scope}[shift={(10.9,0)}]
+    \node[ftag] at (-0.5,0.85) {(d)};
+    \node[fins] (x) at (0,0) {}; \node[fctf] (y) at (1.2,0) {}; \draw[fcut] (x) -- (y); \draw[fleg] (y) -- ++(0.6,0.3); \draw[fleg] (y) -- ++(0.6,-0.3);
+    \node[flab, anchor=north] at (0.7,-0.7) {$\{\Sigma_1,\mathcal O\}+s_0Z_1\mathcal O-Z_1s_0\mathcal O$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Theorem~\ref{thm:sym-freedom}: in a symmetric regularization the operator cut (a), the defect cut (b) and the self-contraction (c)
+vanish at every $\eps$; the trees (d) of the finite counterterms remain, a freedom.}
+\label{s12a:fig:sym}
+\end{figure}
 
 \begin{definition}[Konishi operator, matter ideal, BPS point]\label{def:bps-point}
 Definition~\ref{def:general} with
@@ -167,8 +201,26 @@ Theorem~\ref{thm:origin}: $\Cop(\sNogoK)=0$ ($E_\sharp(\bar\phi_I\psit{}^I)=0$, 
 &=\frac{\ii\sqrt2g^2}{32\pi^2}\operatorname{tr}_\cR(t_ht_h)\cdot\tfrac12\cdot(-2\theta_{\dot a})(-2\theta^{\dot a})=\frac{\ii\sqrt2g^2}{32\pi^2}\operatorname{tr}_\cR(t_ht_h)\cdot4\,\theta_{\dot+}\theta_{\dot-},
 \end{aligned}
 \end{equation*}
-by $\sOninepair XY|_{x'=x''}=\tfrac12(\partial_{+\dot a}X)(\partial_+{}^{\dot a}Y)$ ($\int_{R_1}=\tfrac12$) and $\sNogoev(\partial_{+\dot a}\ghc^C)=-2h^C\theta_{\dot a}$; the gaugino form of~\eqref{s09:eq:konishi} with Lemma~\ref{lem:bps-point} gives the same value.
+by $\sOninepair XY|_{x'=x''}=\tfrac12(\partial_{+\dot a}X)(\partial_+{}^{\dot a}Y)$ ($\int_{R_1}=\tfrac12$) and $\sNogoev(\partial_{+\dot a}\ghc^C)=-2h^C\theta_{\dot a}$; the gaugino form of~\eqref{s09:eq:konishi} with Lemma~\ref{lem:bps-point} gives the same value; Figure~\ref{s12a:fig:bps}.
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[line width=0.6pt, rounded corners=4pt, fill=black!2] (0,0) rectangle (6.4,2.6); \node[font=\small, anchor=north west] at (0.1,2.55) {$\mathcal F$};
+  \draw[line width=0.6pt, rounded corners=4pt, fill=PineGreen!8] (0.5,0.25) rectangle (4.2,2.05); \node[font=\small, anchor=north west] at (0.6,2.0) {$\sNogoI$};
+  \draw[line width=0.6pt, rounded corners=4pt, fill=PineGreen!20] (1.0,0.45) rectangle (3.4,1.4); \node[font=\small, anchor=north west] at (1.05,1.38) {$\sNogoI\cdot\sNogoI\ni\sNogoK$};
+  \node[font=\scriptsize, align=center] at (5.3,1.3) {$\bar\lambda=h\theta$\\$\ghc=-2h\,\ell\!\cdot\!\theta$};
+  \node[blk] (L) at (10.4,2.3) {$\Lambda=\Lambda[\theta_{\dot+},\theta_{\dot-}]$};
+  \node[gblk] (z) at (10.4,0.55) {$0$};
+  \draw[farr] (6.4,2.3) -- node[flab, above] {$\sNogoev$, even homomorphism} (L);
+  \draw[farr] (4.2,0.7) to[out=-10,in=180] node[flab, below, pos=0.6] {$\sNogoev(\sNogoI)=0$} (z);
+  \node[rblk, anchor=north] at (10.4,-0.05) {$\mathfrak K=\sNogoev(s_1\sNogoK)\neq0$};
+\end{tikzpicture}
+\caption{The BPS point (Definition~\ref{def:bps-point}): $\sNogoev$ kills the matter ideal; a change of prescription is a derivation mapping
+$\sNogoI\cdot\sNogoI$ into $\sNogoI$, so $\mathfrak K$ is the same in every scheme.}
+\label{s12a:fig:bps}
+\end{figure}
 
 \begin{theorem}[No symmetric regulator]\label{thm:nogo}
 Under~\eqref{s12a:eq:H}: every regularization of Definition~\ref{def:reg} has $\sNogoev(s_1\sNogoK)=\mathfrak K\neq0$, and every symmetric one has $\sNogoev(s_1\sNogoK)=0$. Hence

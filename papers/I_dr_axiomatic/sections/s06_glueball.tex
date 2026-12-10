@@ -66,11 +66,11 @@ Slots $q_j=-k_j$, $q_{L+j}=k_j$, $q_{2L+i}=p_{\sigma(i)}$; $\mathsf V_3(a,b,c)$,
 \end{equation}
 
 \step{3}{Integral}
-Expand through quadratic external momentum on two gluons and linear momentum on three; average over $S^3$:
+Expand through quadratic external momentum on two gluons and linear momentum on three; average over $S^{d-1}$, pole at $d=4$:
 \begin{equation}\label{s06:eq:int}
 \begin{gathered}
 \frac1{(k+p)^2}\bigg|_{\deg p\le2}=\frac1{k^2}-\frac{2k\cdot p+p^2}{(k^2)^2}+\frac{4(k\cdot p)^2}{(k^2)^3},\qquad
-\Big\langle\frac{k^{\mu_1}\cdots k^{\mu_{2j}}}{(k^2)^j}\Big\rangle_{S^3}=\frac{\sum_{\text{pairings of }1,\dots,2j}\prod_{\{u,v\}}g^{\mu_u\mu_v}}{4\cdot6\cdots(2j+2)},\\
+\Big\langle\frac{k^{M_1}\cdots k^{M_{2j}}}{(k^2)^j}\Big\rangle_{S^{d-1}}=\frac{\sum_{\rm pairings}\prod_{\{u,v\}}g^{M_uM_v}}{d(d+2)\cdots(d+2j-2)},\\
 \mu^{2\eps}\!\!\int_{|k|>\mu}\!\frac{\dd^dk}{(2\pi)^d(k^2)^2}\bigg|_{\rm pole}=\frac1{2^d\pi^{d/2}\Gamma(\frac d2)\,\eps}\bigg|_{\rm pole}=\frac1{16\pi^2\eps} .
 \end{gathered}
 \end{equation}
@@ -175,8 +175,8 @@ singular counterterms & (a)--(d) & sum $0$ (Proposition~\ref{s06:prop:glueball})
 \end{table}
 
 \begin{proposition}[Glueball counterterms, origin by origin]\label{s06:prop:glueball}
-In pure $\mathcal N=1$ SYM at one loop, Feynman gauge, four-dimensional external states and counterterms \eqref{eq:ct-full},
-the representative fixed by the $V^2$ and $V^3$ poles and the singular part of \eqref{eq:sing-cancel} are
+In pure $\mathcal N=1$ SYM at one loop, Feynman gauge and counterterms \eqref{eq:ct-full}, restricted to $d=4$ (Definition~\ref{def:limit}),
+the representative fixed by the $V^2$ and $V^3$ poles and the identity $\mathfrak t_1(\mathcal O)|_{d=4}=0$ of \eqref{eq:sing-cancel} are
 \begin{resultbox}
 \begin{equation}\label{eq:glueball-ct}
 \begin{aligned}
@@ -193,7 +193,7 @@ action counterterm $\FS$: (e); operator counterterm $\FO$: $s_0\delta_1\mathcal 
 \end{proposition}
 
 \begin{proof}
-By $g\partial_g\ft{}^A=\frac g2C^A{}_{BC}V_{+\dot a}{}^BV_+{}^{\dot aC}$, Lemma~\ref{lem:pp} ($\langle E_\sharp\rangle_{\rm tree}=0$ on four-dimensional legs) and \eqref{s06:eq:d},
+By $g\partial_g\ft{}^A=\frac g2C^A{}_{BC}V_{+\dot a}{}^BV_+{}^{\dot aC}$, $E_\sharp|_{d=4}=0$ (Definition~\ref{def:lift}) and \eqref{s06:eq:d},
 \begin{equation}\label{s06:eq:proof}
 \begin{aligned}
 \mathcal O^{\rm CT}_{1,\rm sing}\big|_{\rm rep}&=\frac{C_2(\fg)\alpha_g}{2\eps}\big(4\mathcal O-g\partial_g\mathcal O\big),\qquad
@@ -203,5 +203,36 @@ By $g\partial_g\ft{}^A=\frac g2C^A{}_{BC}V_{+\dot a}{}^BV_+{}^{\dot aC}$, Lemma~
 \hbar\,\FO(\mathcal O)&=\hbar\big(s_0\delta_1\mathcal O-\delta_1(s_0\mathcal O)\big)=\hbar\,s_0\delta_1\mathcal O,
 \end{aligned}
 \end{equation}
-which give \eqref{eq:glueball-ct}; \eqref{s06:eq:e} gives $\hbar\,\FS(\mathcal O)\in\operatorname{im}s_0$.
+which give \eqref{eq:glueball-ct} (Figure~\ref{s06:fig:trees}); \eqref{s06:eq:e} gives $\hbar\,\FS(\mathcal O)\in\operatorname{im}s_0$.
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}
+    \node[ftag] at (-0.9,0.8) {(a)};
+    \node[fins] (x) at (0,0) {}; \node[fctx] (y) at (1.4,0) {};
+    \draw[fcut] (x) -- (y); \draw[fglu] (y) -- ++(0.7,0.35); \draw[fglu] (y) -- ++(0.7,-0.35);
+    \node[flab, anchor=east] at (-0.2,0) {$\mathcal O$};
+    \node[flab, anchor=north, align=center] at (0.8,-0.45) {$\{S^{\rm CT}_{1,\rm sing},\mathcal O\}$\\$\tfrac{C_2\alpha_g}{2\eps}\,s_0(g\partial_g\mathcal O)$};
+  \end{scope}
+  \node[font=\small] at (3.05,0) {$+$};
+  \begin{scope}[shift={(4.6,0)}]
+    \node[ftag] at (-0.9,0.8) {(b)};
+    \node[fctx] (x) at (0,0) {}; \node[fvtx] (y) at (1.4,0) {};
+    \draw[fcut] (x) -- (y); \draw[fglu] (y) -- ++(0.7,0.35); \draw[fglu] (y) -- ++(0.7,-0.35);
+    \node[flab, anchor=east] at (-0.2,0) {$\mathcal O^{\rm CT}_{1,\rm sing}$};
+    \node[flab, anchor=north, align=center] at (0.8,-0.45) {$s_0\mathcal O^{\rm CT}_{1,\rm sing}$\\$\tfrac{C_2\alpha_g}{2\eps}\,s_0(4\mathcal O-g\partial_g\mathcal O)$};
+  \end{scope}
+  \node[font=\small] at (7.75,0) {$-$};
+  \begin{scope}[shift={(8.6,0)}]
+    \node[ftag] at (-0.4,0.8) {(c)};
+    \node[fctx] (x) at (0.3,0) {}; \draw[fglu] (x) -- ++(0.8,0.35); \draw[fglu] (x) -- ++(0.8,-0.35);
+    \node[flab, anchor=north, align=center] at (0.6,-0.45) {$(s_0\mathcal O)^{\rm CT}_{1,\rm sing}$\\$=0$};
+  \end{scope}
+  \node[rblk, anchor=west] at (10.4,0) {$(1-1)\,g\partial_g\mathcal O$\ \ $+\ 4\,s_0\mathcal O=0$};
+\end{tikzpicture}
+\caption{Proposition~\ref{s06:prop:glueball}: the singular counterterm trees on $\mathcal O=\kappa^{AB}\ft{}_A\ft{}_B$; the $g\partial_g\mathcal O$ parts of (a) and (b) cancel,
+and $s_0\mathcal O=0$; $C_2=C_2(\fg)$.}
+\label{s06:fig:trees}
+\end{figure}

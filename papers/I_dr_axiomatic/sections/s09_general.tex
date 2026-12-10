@@ -56,7 +56,7 @@ E_\sharp(\psit{}^I)=0,\qquad \bar\lambda_{\dot a}{}^A\equiv-\tfrac12(\nabla_{+\d
 \end{definition}
 
 \begin{lemma}[The BRST defect of the matter fermion]\label{lem:brst-general}
-In Definition~\ref{def:general}, with $\Delta_{\rm BRST}=\Delta_0|_{\xi^0}$ (Definition~\ref{s04:def:dsplit}),
+In Definition~\ref{def:general}, with $\Delta_{\rm BRST}=\Delta_0|_{\xi^0}$ (Definition~\ref{s04:def:dsplit}; Figure~\ref{s09:fig:brst}),
 \begin{equation}\label{s09:eq:dbrst}
 \rbox{\Delta_{\rm BRST}=\frac{\ii g}2\int\dd^dx\,\ghc^C\big(\delta_{IL}(t_C)^L{}_J+\delta_{JL}(t_C)^L{}_I\big)\,\bar\Psi^I\hat\gamma^m\gamma_5(\hat\nabla_m\Psi)^J}
 \end{equation}
@@ -74,6 +74,33 @@ $P_L^{\mathsf T}C_d=C_dP_L$, $\bar\gamma^\mu P_L=P_R\bar\gamma^\mu$, $\hat\gamma
 \end{align*}
 \end{proof}
 
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}
+    \node[ftag] at (-0.9,0.85) {(a)};
+    \coordinate (y) at (0,0);
+    \draw[fghoa] (-0.9,0.45) -- (y); \draw[ffer] (y) -- (1.0,0.45); \draw[ffer] (y) -- (1.0,-0.45);
+    \draw[fhatl] (0.1,-0.12) -- (1.0,-0.57);
+    \node[floc] at (y) {};
+    \node[flab, anchor=east] at (-0.92,0.45) {$\ghc^C$}; \node[flab, anchor=west] at (1.05,0.45) {$\Psi^I$}; \node[flab, anchor=west] at (1.05,-0.5) {$\hat\nabla_m\Psi^J$};
+    \node[flab, anchor=north] at (0.1,-0.7) {$\big(\delta t_C+t_C^{\mathsf T}\delta\big)_{IJ}\,\hat\gamma^m\gamma_5$};
+  \end{scope}
+  \begin{scope}[shift={(4.4,0)}]
+    \node[ftag] at (-0.9,0.85) {(b)};
+    \coordinate (x) at (0,0); \coordinate (v) at (1.5,0.5); \coordinate (w) at (1.5,-0.5);
+    \draw[ffer] (x) -- (v); \draw[fcut] (v) -- (w); \draw[fleg, densely dashed] (w) -- (x);
+    \draw[fghoa] (v) -- ++(0.75,0.25); \draw[ffer] (w) -- ++(0.75,-0.25);
+    \node[fins] at (x) {}; \node[fvtx] at (v) {}; \node[fvtx] at (w) {};
+    \node[flab, anchor=north] at (0.9,-0.75) {BRST defect cut $\CdefB$};
+  \end{scope}
+  \node[blk, anchor=west] at (8.6,0) {real basis of a real $\cR$:\\[-1pt] $\delta t_C+t_C^{\mathsf T}\delta=0$,\ \ $\Delta_{\rm BRST}=\CdefB=0$};
+\end{tikzpicture}
+\caption{Lemma~\ref{lem:brst-general}: (a) the matter BRST defect, symmetric generator times a hat index; (b) it closes a loop at $x$ as $\CdefB$;
+Corollary~\ref{s09:cor:real}: zero for real representations.}
+\label{s09:fig:brst}
+\end{figure}
+
 \begin{corollary}[Real representations]\label{s09:cor:real}
 In a real basis of a real $\cR$, $\delta t_C+t_C^{\mathsf T}\delta=0$: $\Delta_{\rm BRST}=0$ and $\CdefB=0$, as for the gaugino (Calculation~\ref{s04:calc:defect}).
 \end{corollary}
@@ -89,8 +116,19 @@ $S^{\rm A}$: $S_0$ with $\mathcal L_d-\mathcal L_{\hat V}$ (continuation A); bot
 \origin{weights move on $\psit\ft$: operator cut $\Cop$ $1-r_1\to1-\frac34r_1$, SUSY defect cut $\CdefS$ $0\to\frac14r_1$, BRST defect cut $\CdefB$ $\frac12r_1+\frac12r_1\to\frac14r_1+\frac14r_1$; equal classes on 16/16 pairs and equal $g^3$ weights (\ghlink{stage36/ch3_1_4/README.md}{both continuations}).}
 
 \begin{proof}
-$\hat\gamma^m|_{d=4}=0$, so $S^{\rm A}$, $S_0$ renormalize one interaction and Axiom~\ref{ax:scheme} gives $s^{\rm A}_\hbar=Ts_\hbar T^{-1}$; $s_{\rm BRST}\hat V_m=-\hat\nabla_m\ghc$ by \eqref{eq:S0} in $-s_{\rm BRST}\!\int\!\mathcal L_{\hat V}$.
+$\hat\gamma^m|_{d=4}=0$, so $S^{\rm A}$, $S_0$ renormalize one interaction and Axiom~\ref{ax:scheme} gives $s^{\rm A}_\hbar=Ts_\hbar T^{-1}$; $s_{\rm BRST}\hat V_m=-\hat\nabla_m\ghc$ by \eqref{eq:S0} in $-s_{\rm BRST}\!\int\!\mathcal L_{\hat V}$; Figure~\ref{s09:fig:scheme}.
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzcd}[column sep=16mm, row sep=8mm]
+S_0 \arrow[r,"-\int\mathcal L_{\hat V}"] \arrow[dr,"|_{d=4}"'] & S^{\rm A} \arrow[d,"|_{d=4}"] & \shb \arrow[r,"T(\cdot)T^{-1}"] & \shb^{\rm A}=\shb+\hbar\,(T_1s_0-s_0T_1)+\cdots\\
+ & S_{\rm cl} & &
+\end{tikzcd}
+\caption{Proposition~\ref{s09:prop:scheme}: the continuations differ by $\mathcal L_{\hat V}$, zero at $d=4$; their differentials are conjugate by $T$,
+so the classes agree.}
+\label{s09:fig:scheme}
+\end{figure}
 
 \begin{figure}[!htb]
 \centering
@@ -242,8 +280,24 @@ P_L\,\frac{\ii\hbar\delta^{IJ}\bar{\slashed\ell}C_d}{\ell^2}\,P_L^{\mathsf T}=\f
 
 \begin{proof}
 A $y$ vertex sees the matter line through $\hat{\slashed\ell}$ alone and gives no $\hat\ell^2$; a coupling of mass dimension $k\in\{1,2\}$ lowers $\omega=0$ to $-k$.
-Census: no $y_{IJK}$ network in any graph (\ghkey{dr-majorana-compare}{all graphs}).
+Census: no $y_{IJK}$ network in any graph (\ghkey{dr-majorana-compare}{all graphs}); Figure~\ref{s09:fig:W}.
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \coordinate (y) at (0,0); \coordinate (v) at (2.0,0);
+  \draw[fleg, densely dashed] (-0.8,0) -- (y);
+  \draw[ffer] (y) to[out=60,in=120] node[flab, above] {$P_L$} (v); \draw[ffer] (y) to[out=-60,in=-120] node[flab, below] {$P_L$} (v);
+  \node[rectangle, draw=black!80, fill=black!10, minimum size=2.6mm, inner sep=0pt] at (y) {}; \node[fvtx] at (v) {};
+  \node[flab, anchor=east] at (-0.85,0) {$\phi^I$}; \node[flab, anchor=south] at (-0.05,0.2) {$y_{IJK}$};
+  \node[blk, anchor=west] at (3.0,0.35) {$P_L\,\bar{\slashed\ell}\,P_L^{\mathsf T}\to\bar{\slashed\ell}P_RP_L=0$:\ \ the $y$ vertex sees $\hat{\slashed\ell}$ alone};
+  \node[gblk, anchor=west] at (3.0,-0.5) {no $\hat\ell^2$, no pole;\ \ mass or linear couplings:\ $\omega\mapsto\omega-k<0$};
+\end{tikzpicture}
+\caption{Proposition~\ref{s09:prop:W}: the chiral projections at a $y_{IJK}$ vertex keep only the hat part of the matter propagator,
+so no graph with a $y$, mass or linear vertex has a pole.}
+\label{s09:fig:W}
+\end{figure}
 
 \begin{figure}[!htb]
 \centering

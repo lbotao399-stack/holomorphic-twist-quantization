@@ -25,7 +25,7 @@ S_\lambda:=\tfrac12\!\int\!\kappa_{AB}\,\bar\lambda^{\alpha A}(\bar\gamma^\mu)_\
 \end{definition}
 
 \begin{calculation}[Self-energies, BRST]\label{calc:selfenergies}
-Input: Axiom~\ref{ax:action}, Feynman gauge. Output: \eqref{s05:eq:table34}--\eqref{s05:eq:brst}.
+Input: Axiom~\ref{ax:action}, Feynman gauge, the graphs of Figure~\ref{s05:fig:selfenergies}. Output: \eqref{s05:eq:table34}--\eqref{s05:eq:brst}.
 
 \noindent\begin{minipage}[c]{0.33\linewidth}
 \step{1}{Graph}
@@ -91,6 +91,62 @@ A finite gluon counterterm keeps \eqref{s05:eq:brst} iff $p^N(p^2g_{MN}-p_Mp_N)=
 \origin{singular counterterms (cancel, Proposition~\ref{prop:sing-cancel}); $\CdefB=0$: $\{S_0,S_0\}_d|_{\xi=0}=0$ for every $d$.}
 \end{calculation}
 
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[ftag] at (0.05,0.75) {(a1)};
+  \draw[fglu] (0.15,0.00) -- (0.80,0.00);
+  \draw[fglu] (2.10,0.00) -- (2.75,0.00);
+  \draw[fglu] (0.80,0.00) to[out=65,in=115] (2.10,0.00);
+  \draw[fglu] (2.10,0.00) to[out=-115,in=-65] (0.80,0.00);
+  \node[fvtx] at (0.80,0.00) {}; \node[fvtx] at (2.10,0.00) {};
+  \node[flab, anchor=east] at (0.10,0.00) {$V_M$};
+  \node[flab, anchor=west] at (2.80,0.00) {$V_N$};
+  \node[flab, anchor=north] at (1.45,-0.50) {gluon loop, $\tfrac12$};
+  \node[ftag] at (3.75,0.75) {(a2)};
+  \draw[fglu] (3.85,0.00) -- (4.50,0.00);
+  \draw[fglu] (5.80,0.00) -- (6.45,0.00);
+  \draw[fghoa] (4.50,0.00) to[out=65,in=115] (5.80,0.00);
+  \draw[fghoa] (5.80,0.00) to[out=-115,in=-65] (4.50,0.00);
+  \node[fvtx] at (4.50,0.00) {}; \node[fvtx] at (5.80,0.00) {};
+  \node[flab, anchor=east] at (3.80,0.00) {$V_M$};
+  \node[flab, anchor=west] at (6.50,0.00) {$V_N$};
+  \node[flab, anchor=north] at (5.15,-0.50) {ghost loop};
+  \node[ftag] at (7.45,0.75) {(a3)};
+  \draw[fglu] (7.55,0.00) -- (8.20,0.00);
+  \draw[fglu] (9.50,0.00) -- (10.15,0.00);
+  \draw[ffer] (8.20,0.00) to[out=65,in=115] (9.50,0.00);
+  \draw[ffer] (9.50,0.00) to[out=-115,in=-65] (8.20,0.00);
+  \node[fvtx] at (8.20,0.00) {}; \node[fvtx] at (9.50,0.00) {};
+  \node[flab, anchor=east] at (7.50,0.00) {$V_M$};
+  \node[flab, anchor=west] at (10.20,0.00) {$V_N$};
+  \node[flab, anchor=north] at (8.85,-0.50) {Majorana loop};
+  \node[ftag] at (11.15,0.75) {(a4)}; \draw[fglu] (11.25,0) -- (13.85,0); \draw[fglu] (12.55,0.38) circle (0.36); \node[fvtx] at (12.55,0.02) {};
+  \node[flab, anchor=north] at (12.55,-0.5) {scaleless: $0$};
+  \node[ftag] at (0.05,-1.25) {(b1)};
+  \draw[ffer] (0.15,-2.00) -- (0.80,-2.00);
+  \draw[ffer] (2.10,-2.00) -- (2.75,-2.00);
+  \draw[fglu] (0.80,-2.00) to[out=65,in=115] (2.10,-2.00);
+  \draw[ffer] (2.10,-2.00) to[out=-115,in=-65] (0.80,-2.00);
+  \node[fvtx] at (0.80,-2.00) {}; \node[fvtx] at (2.10,-2.00) {};
+  \node[flab, anchor=east] at (0.10,-2.00) {$\lambda$};
+  \node[flab, anchor=west] at (2.80,-2.00) {$\lambda$};
+  \node[flab, anchor=north] at (1.45,-2.50) {gaugino};
+  \node[ftag] at (3.75,-1.25) {(b2)};
+  \draw[fghoa] (3.85,-2.00) -- (4.50,-2.00);
+  \draw[fghoa] (5.80,-2.00) -- (6.45,-2.00);
+  \draw[fglu] (4.50,-2.00) to[out=65,in=115] (5.80,-2.00);
+  \draw[fghoa] (5.80,-2.00) to[out=-115,in=-65] (4.50,-2.00);
+  \node[fvtx] at (4.50,-2.00) {}; \node[fvtx] at (5.80,-2.00) {};
+  \node[flab, anchor=east] at (3.80,-2.00) {$\ghc$};
+  \node[flab, anchor=west] at (6.50,-2.00) {$\ghc'$};
+  \node[flab, anchor=north] at (5.15,-2.50) {ghost};
+  \node[flab, anchor=west, align=left] at (8.4,-2.00) {sum (a1)--(a4): \eqref{s05:eq:Pisum}, transverse;\\(b1), (b2): \eqref{s05:eq:table34}; all legs $d$-dimensional};
+\end{tikzpicture}
+\caption{The one-loop two-point graphs of Calculation~\ref{calc:selfenergies}, Feynman gauge: (a1)--(a4) gluon, (b1) gaugino, (b2) ghost.}
+\label{s05:fig:selfenergies}
+\end{figure}
+
 \begin{proposition}[Supersymmetry Ward identity and the restoring counterterm]\label{prop:restoring}
 Let $K_i=K_i^{(0)}+\hbar K_i^{(1)}+O(\hbar^2)$ be the form factors of the $O(\xi)$ gluon--gaugino Ward function
 \begin{equation}\label{s05:eq:ward}
@@ -100,7 +156,7 @@ Let $K_i=K_i^{(0)}+\hbar K_i^{(1)}+O(\hbar^2)$ be the form factors of the $O(\xi
 \begin{equation}\label{s05:eq:K}
 K_1^{(0)}=K_2^{(0)}=0,\qquad K_1^{(1)}(d)=K_2^{(1)}(d)=\frac{g^2C_2(\fg)\mathcal N_{\rm loop}}{p^2}\,\frac{(d-2)(d-4)}{2(d-1)}\,I_0\;\xrightarrow{\;\eps\to0\;}\;-\frac{g^2C_2(\fg)}{24\pi^2p^2}.
 \end{equation}
-On four-dimensional legs the finite counterterm $\hbar(aS_V+bS_\lambda)$ restores the one-loop identity if and only if
+The finite counterterm $\hbar(aS_V+bS_\lambda)$ restores the limit $d\to4$ of the one-loop identity (Definition~\ref{def:limit}) if and only if
 \begin{equation}\label{eq:restoring}
 \rbox{\hbar\big(a\,S_V+b\,S_\lambda\big),\qquad a-b=-\frac{g^2C_2(\fg)}{24\pi^2}.}
 \end{equation}
@@ -108,7 +164,7 @@ On four-dimensional legs the finite counterterm $\hbar(aS_V+bS_\lambda)$ restore
 \end{proposition}
 
 \begin{proof}
-Trees: $Q_\xi V$, $Q_\xi\lambda$, mixing vertex $-\ii\!\int\!\bar\xi\gamma_\nu\lambda^A\partial^\nu\ghc'_A$ in $\tilde V^{\nu\ddagger}{}_A$. Loops (T: five graphs with a $Q_\xi$ vertex; G: seven graphs with a BRST or mixing vertex), units $\frac{g^2C_2(\fg)\mathcal N_{\rm loop}I_0}{p^2}$:
+Trees: $Q_\xi V$, $Q_\xi\lambda$, mixing vertex $-\ii\!\int\!\bar\xi\gamma_\nu\lambda^A\partial^\nu\ghc'_A$ in $\tilde V^{\nu\ddagger}{}_A$. Loops (Figure~\ref{s05:fig:ward}; T: five graphs with a $Q_\xi$ vertex; G: seven with a BRST or mixing vertex), units $\frac{g^2C_2(\fg)\mathcal N_{\rm loop}I_0}{p^2}$:
 \begin{equation}\label{s05:eq:TG}
 \begin{aligned}
 \text{trees}:&\ \tfrac{\hbar\kappa^{AB}}{p^2}\big[(-2p_\mu+\gamma_\mu\slashed p)+(p_\mu-\gamma_\mu\slashed p)+p_\mu\big]\xi=0,\\
@@ -149,9 +205,58 @@ gaugino bubble: one trace, two equal open chains; (R2) the restoring counterterm
 (R1) equals \eqref{s05:eq:TG} for every $d$, locally $+\tfrac{\hbar g^2C_2(\fg)}{24\pi^2}\!\int\!(\nabla^\mu F_{\mu\nu})_A(\ii\bar\xi\bar\gamma^\nu\lambda^A)$; gauge-invariant $S_V,S_\lambda$ keep \eqref{s05:eq:brst}.
 \end{proof}
 
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,scale=0.92]
+  \node[ftag] at (0.25,0.75) {(T1)};
+  \draw[ffer] (0.35,0.00) -- (1.00,0.00);
+  \draw[ffer] (2.30,0.00) -- (2.95,0.00);
+  \draw[fglu] (1.00,0.00) to[out=65,in=115] (2.30,0.00);
+  \draw[ffer] (2.30,0.00) to[out=-115,in=-65] (1.00,0.00);
+  \node[fins] at (1.00,0.00) {}; \node[fvtx] at (2.30,0.00) {};
+  \node[flab, anchor=east] at (0.30,0.00) {$Q_\xi V_\mu$};
+  \node[flab, anchor=west] at (3.00,0.00) {$\lambda_\sigma$};
+  \node[flab, anchor=north] at (1.65,-0.50) {$Q_\xi$ vertex on $V$};
+  \fxi{1.0,0}{100}{0.45}
+  \node[ftag] at (4.25,0.75) {(T2)};
+  \draw[fglu] (4.35,0.00) -- (5.00,0.00);
+  \draw[ffer] (6.30,0.00) -- (6.95,0.00);
+  \draw[fghoa] (5.00,0.00) to[out=65,in=115] (6.30,0.00);
+  \draw[fghoa] (6.30,0.00) to[out=-115,in=-65] (5.00,0.00);
+  \node[fvtx] at (5.00,0.00) {}; \node[fins] at (6.30,0.00) {};
+  \node[flab, anchor=east] at (4.30,0.00) {$V_\mu$};
+  \node[flab, anchor=west] at (7.00,0.00) {$Q_\xi\lambda_\sigma$};
+  \node[flab, anchor=north] at (5.65,-0.50) {loops of (a1)--(a3)};
+  \fxi{6.3,0}{80}{0.45}
+  \node[ftag] at (8.65,0.75) {(G1)};
+  \draw[fghoa] (8.75,0.00) -- (9.40,0.00);
+  \draw[ffer] (10.70,0.00) -- (11.35,0.00);
+  \draw[fghoa] (9.40,0.00) to[out=65,in=115] (10.70,0.00);
+  \draw[fglu] (10.70,0.00) to[out=-115,in=-65] (9.40,0.00);
+  \node[fins] at (9.40,0.00) {}; \node[fmix] at (10.70,0.00) {};
+  \node[flab, anchor=east] at (8.70,0.00) {$-\partial_\mu\ghc$};
+  \node[flab, anchor=west] at (11.40,0.00) {$\lambda_\sigma$};
+  \node[flab, anchor=north] at (10.05,-0.50) {ghost line, $S_{\lambda\ghc'}$};
+  \fxi{10.7,0}{80}{0.45}
+  \node[ftag] at (12.55,0.75) {(G3)};
+  \draw[fglu] (12.65,0.00) -- (13.30,0.00);
+  \draw[fleg] (14.60,0.00) -- (15.25,0.00);
+  \draw[fghoa] (13.30,0.00) to[out=65,in=115] (14.60,0.00);
+  \draw[ffer] (14.60,0.00) to[out=-115,in=-65] (13.30,0.00);
+  \node[fvtx] at (13.30,0.00) {}; \node[fins] at (14.60,0.00) {};
+  \node[flab, anchor=east] at (12.60,0.00) {$V_\mu$};
+  \node[flab, anchor=west] at (15.30,0.00) {$[\ghc,\lambda_\sigma]$};
+  \node[flab, anchor=north] at (13.95,-0.50) {$S_{\lambda\ghc'}$ in the loop};
+  \node[fmix] at (13.95,0.36) {}; \fxi{13.95,0.36}{90}{0.4}
+\end{tikzpicture}
+\caption{Representatives of the Ward-function graphs~\eqref{s05:eq:TG}: (T) a $Q_\xi$ vertex ($\otimes$) and a self-energy loop; (G) a BRST
+or mixing vertex, $\circ=S_{\lambda\ghc'}$; five T and seven G graphs in all.}
+\label{s05:fig:ward}
+\end{figure}
+
 \begin{calculation}[Master-equation subgraphs]\label{s05:calc:subgraphs}
-$S_{\rm tot}=S_0+\hbar S^{\rm CT}_{1,\rm sing}+\hbar\,S_1$ (Axiom~\ref{ax:ms}), $\{S_{\rm cl},S^{\rm CT}_{1,\rm sing}\}=0$ (Proposition~\ref{s05:prop:ct}); $(d-4)\times\tfrac1\eps\to-2$ per
-divergent bridgeless subgraph (\ghkey{ext-dr}{each subgraph}):
+Axiom~\ref{ax:ms}: $S_{\rm tot}=S_0+\hbar S^{\rm CT}_{1,\rm sing}+\hbar S_1$; Proposition~\ref{s05:prop:ct}: $\{S_{\rm cl},S^{\rm CT}_{1,\rm sing}|_{d=4}\}=0$;
+$(d-4)\eps^{-1}\to-2$ per divergent bridgeless subgraph (\ghkey{ext-dr}{each subgraph}):
 \begin{equation}\label{s05:eq:subgraphs}
 \text{\small$
 \begin{array}{c|l|l}
@@ -167,7 +272,7 @@ divergent bridgeless subgraph (\ghkey{ext-dr}{each subgraph}):
 \end{array}$}
 \end{equation}
 \begin{equation}\label{s05:eq:qmesum}
-\begin{aligned}-\hbar\{S_{\rm cl},S_1\}&=\lim_{\eps\to0}\tfrac12\{S_0,S_0\}_d\big|_{\text{1-loop}}\!
+\begin{aligned}-\hbar\{S_{\rm cl},S_1\}&=\operatorname{Fin}\tfrac12\{S_0,S_0\}_d\big|_{\text{1-loop}}\!
 =\hbar\tfrac{g^2C_2(\fg)}{24\pi^2}\{S_{\rm cl},S_V\}\\
 &\quad-\Big\{S_{\rm cl},\tfrac{\hbar g^2C_2(\fg)}{32\pi^2}\!\int\!\kappa^{AB}\big((\gamma_5\xi)_\alpha\lambda^{\ddagger\alpha}{}_A\big)\big((\gamma_5\xi)_\beta\lambda^{\ddagger\beta}{}_B\big)\Big\}.\end{aligned}
 \end{equation}
@@ -175,10 +280,10 @@ divergent bridgeless subgraph (\ghkey{ext-dr}{each subgraph}):
 \end{calculation}
 
 \begin{proposition}[Full one-loop counterterm]\label{s05:prop:ct}
-Fixed Feynman gauge, four-dimensional external states:
+Fixed Feynman gauge; the singular counterterm restricted to $d=4$ (Definition~\ref{def:limit}), the finite one four-dimensional:
 \begin{resultbox}
 \begin{align}
-S^{\rm CT}_{1,\rm sing}&=\frac{C_2(\fg)\alpha_g}{2\eps}\Big[-\tfrac32\,g\frac{\partial S_{\rm cl}}{\partial g}
+S^{\rm CT}_{1,\rm sing}\big|_{d=4}&=\frac{C_2(\fg)\alpha_g}{2\eps}\Big[-\tfrac32\,g\frac{\partial S_{\rm cl}}{\partial g}
 +\Big\{S_{\rm cl},\,-\tfrac12\tilde{\mathcal N}_V+\tfrac12\mathcal N_\lambda-\mathcal N_\ghc-\tfrac12\mathcal F_{D^\ddagger\lambda^\ddagger}\Big\}\Big],\label{s05:eq:ct-sing}\\
 \hbar\,S_1&=S_1^{\rm susy}+\delta Z^{\rm fin}_g\,g\,\partial_gS_{\rm cl}+\{S_{\rm cl},\mathcal F_{\rm fin}\},\label{eq:ct-full}\\
 S_1^{\rm susy}&=-\frac{\hbar g^2C_2(\fg)}{24\pi^2}\,S_V
@@ -188,7 +293,7 @@ S_1^{\rm susy}&=-\frac{\hbar g^2C_2(\fg)}{24\pi^2}\,S_V
 -\delta Z^{\rm fin}_{D^\ddagger\lambda^\ddagger}\mathcal F_{D^\ddagger\lambda^\ddagger}+\delta\xi_f\,\mathcal F_{\rm gf}.\notag
 \end{align}
 \end{resultbox}
-$\{S_{\rm cl},\mathcal F_{\rm fin}\}$: $s_0$-exact redefinitions; $g\partial_gS_{\rm cl}\in H^0(\Oloc,s_0)$: $g\mapsto(1+\delta Z^{\rm fin}_g)g$; $\delta\xi_f=0$ at fixed gauge.
+$\{S_{\rm cl},\mathcal F_{\rm fin}\}$: $s_0$-exact redefinitions; $g\partial_gS_{\rm cl}\in H^0(\Oloc,s_0)$: $g\mapsto(1+\delta Z^{\rm fin}_g)g$; $\delta\xi_f=0$ (Figure~\ref{s05:fig:ctsplit}).
 \begin{equation}\label{s05:eq:ab}
 \hbar a=\delta Z_3^{\rm fin}-\tfrac{\hbar g^2C_2(\fg)}{24\pi^2},\qquad \hbar b=\delta Z_2^{\rm fin},\qquad
 \delta Z_3^{\rm fin}=\delta Z_2^{\rm fin}=-2\delta Z_g^{\rm fin}\ \Longrightarrow\ \hbar(a+b)=-\tfrac{\hbar g^2C_2(\fg)}{24\pi^2}-4\delta Z_g^{\rm fin}.
@@ -214,6 +319,21 @@ Finite part: \eqref{s05:eq:qmesum} gives $\hbar\{S_{\rm cl},S_1\}=\{S_{\rm cl},S
 \end{equation}
 \end{proof}
 
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[blk] (S) at (0,0) {$\hbar S_1$ of~\eqref{eq:ct-full}};
+  \node[rblk] (a) at (-5.0,-1.25) {$S_1^{\rm susy}$: restoring\\[-1pt]{\scriptsize from the defect subgraphs~\eqref{s05:eq:qmesum}; necessary}};
+  \node[gblk] (b) at (0,-1.25) {$\delta Z^{\rm fin}_g\,g\partial_gS_{\rm cl}$\\[-1pt]{\scriptsize coupling shift, $H^0(\Oloc,s_0)$}};
+  \node[gblk] (c) at (4.9,-1.25) {$\{S_{\rm cl},\mathcal F_{\rm fin}\}$\\[-1pt]{\scriptsize field redefinitions, $s_0$-exact}};
+  \draw[farr] (S) -- (a); \draw[farr] (S) -- (b); \draw[farr] (S) -- (c);
+  \node[flab, anchor=north] at (0,-1.85) {optional freedoms (Definition~\ref{s03:def:freedoms})};
+  \draw[fdarr] (-0.9,-2.05) -- (-0.5,-1.62); \draw[fdarr] (0.9,-2.05) -- (3.8,-1.62);
+\end{tikzpicture}
+\caption{The three parts of the finite counterterm $S_1$: the restoring part fixed by the defect cut, and the two classes of freedom.}
+\label{s05:fig:ctsplit}
+\end{figure}
+
 \subsection{Three fates of an evanescent defect}
 
 Scale, $R$-symmetry and supersymmetry ghosts meet the same evanescent defect; only the supersymmetric one is absorbed by $S_1$.
@@ -236,7 +356,7 @@ On $\langle V_\mu{}^A(p)\lambda_\sigma{}^B(-p)\rangle_0$ at order $\xi^1$ (Figur
 \end{figure}
 
 \begin{calculation}[Three fates of an evanescent defect]\label{calc:fates}
-Couple a ghost to a classical symmetry. At $d=4-2\eps$ the defect $\frac12\{S_0,S_0\}_d|_{\text{ghost}^1}$ is evanescent, and~\eqref{s04:eq:mech} leaves a finite local term:
+Couple a ghost to a classical symmetry. At $d=4-2\eps$ the defect $\frac12\{S_0,S_0\}_d|_{\text{ghost}^1}$ is evanescent, and~\eqref{s04:eq:mech} leaves a finite local term (Figure~\ref{s05:fig:fates}):
 \begin{center}\small
 \setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.25}
 \begin{tabularx}{\textwidth}{@{}l l l >{\raggedright\arraybackslash}X l@{}}
@@ -277,3 +397,25 @@ S_{\rm ct}:=S^{\rm CT}_{1,\rm sing}\big|_{\xi^0}=\tfrac{C_2(\fg)\alpha_g}{2\eps}
 $b=0$ in~\eqref{eq:restoring}; on composites the SUSY fate is the action counterterm $\FS$ of Theorem~\ref{thm:origin}.
 \origin{defect cut through $\frac12\{S_0,S_0\}_d$ for the ghosts $\vartheta,\vartheta_R,\xi$; for $\xi$ the exact part $-\hbar\{S_{\rm cl},S_1\}$ reaches composites as action counterterm $\FS$}
 \end{calculation}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \coordinate (y) at (0,0); \coordinate (v) at (1.5,0);
+  \draw[fleg] (y) to[out=60,in=120] (v); \draw[fleg] (y) to[out=-60,in=-120] (v);
+  \draw[fhatl] (0.75,0) ellipse (0.45 and 0.17);
+  \draw[fleg] (v) -- ++(0.6,0.3); \draw[fleg] (v) -- ++(0.6,-0.3);
+  \draw[fleg, densely dashed, Violet!85!black] (y) -- ++(-0.6,0.35) node[circle, fill=Violet!85!black, inner sep=0.9pt] {};
+  \draw[fleg] (y) -- ++(-0.6,-0.35);
+  \node[floc] at (y) {}; \node[fvtx] at (v) {};
+  \node[flab, anchor=south] at (-0.6,0.42) {ghost};
+  \node[flab, anchor=north, align=center] at (0.75,-0.5) {evanescent defect:\\$(d-4)\,\eps^{-1}\to-2$};
+  \node[blk] (scale) at (6.3,1.05) {scale $\vartheta$:\ \ $\mathcal D_{\rm dil,1}$ exact\ \ $+$\ \ trace anomaly};
+  \node[blk] (R) at (6.3,0) {$\mathrm U(1)_R$:\ \ current factor exact\ \ $+$\ \ ABJ anomaly};
+  \node[rblk] (susy) at (6.3,-1.05) {SUSY $\xi$:\ \ $-\hbar\{S_{\rm cl},S_1\}$, absorbed;\ \ $\shb^2=0$};
+  \foreach \b in {scale,R,susy}{\draw[farr] (2.3,0) -- (\b.west);}
+\end{tikzpicture}
+\caption{Three fates (Calculation~\ref{calc:fates}): the finite local term of an evanescent defect closes a hat index in a loop;
+it splits into an exact part and an anomaly, and for supersymmetry the anomaly part is zero.}
+\label{s05:fig:fates}
+\end{figure}

@@ -16,9 +16,44 @@ the QME, the product rule of Axiom~\ref{ax:bracket} on $\ee^{-S/\hbar}$, and the
 $S_{\mathrm{tot}}$ of \eqref{s02:eq:Stot} obeys the renormalized master equation (Slavnov--Taylor identity) if, on elementary fields and external antifields,
 \begin{equation}\label{s03:eq:rme}
 \begin{gathered}\operatorname{Ren}\lim_{\eps\to0}\Big\langle\Phi_1(x_1)\cdots\Phi_m(x_m)\big(\tfrac12\{S_{\mathrm{tot}},S_{\mathrm{tot}}\}_d-\hbar\Delta_dS_{\mathrm{tot}}\big)\Big\rangle=0,\\
-\operatorname{Ren}:\ \text{the subtraction of Axiom~\ref{ax:ms}},\qquad \Delta_dS_{\mathrm{tot}}=0,\qquad \tfrac12\{S_0,S_0\}_d=\Delta_0.\end{gathered}
+\operatorname{Ren}:\ \text{the subtraction of Axiom~\ref{ax:ms}},\qquad \Delta_dS_{\mathrm{tot}}=0,\qquad \tfrac12\{S_0,S_0\}_d=\Delta_0\quad\text{(Figure~\ref{s03:fig:rme})}.\end{gathered}
 \end{equation}
 \end{definition}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}
+    \node[ftag] at (-0.5,0.8) {(a)};
+    \coordinate (a) at (0,0); \coordinate (b) at (1.4,0);
+    \draw[fcut] (a) -- (b);
+    \draw[fglu] (a) -- ++(-0.6,0.45); \draw[ffer] (a) -- ++(-0.6,-0.45);
+    \draw[ffer] (b) -- ++(0.6,0.45); \draw[fglu] (b) -- ++(0.6,-0.45);
+    \node[fvtx] at (a) {}; \node[fvtx] at (b) {};
+    \node[flab, anchor=north] at (0.7,-0.5) {$D_\eps=\tfrac12\{S_{\rm tot},S_{\rm tot}\}_d$};
+    \node[flab, anchor=north] at (0.7,-0.85) {$D_\eps|_{\hbar^0}=\Delta_0$, evanescent};
+  \end{scope}
+  \begin{scope}[shift={(4.6,0)}]
+    \node[ftag] at (-0.9,0.8) {(b)};
+    \coordinate (a) at (0,0.35); \coordinate (b) at (0,-0.35); \coordinate (c) at (1.2,0);
+    \draw[fcut] (a) -- (b);
+    \draw[ffer] (a) -- (c); \draw[fglu] (c) -- (b);
+    \draw[fleg] (a) -- ++(-0.7,0.2); \draw[fleg] (b) -- ++(-0.7,-0.2); \draw[fleg] (c) -- ++(0.7,0);
+    \node[fvtx] at (a) {}; \node[fvtx] at (b) {}; \node[fvtx] at (c) {};
+    \node[flab, anchor=east] at (-0.72,0.55) {$\Phi_1$}; \node[flab, anchor=east] at (-0.72,-0.55) {$\Phi_2$}; \node[flab, anchor=west] at (1.92,0) {$\Phi_3$};
+    \node[font=\small] at (2.55,0) {$+$};
+    \coordinate (u) at (3.2,0); \coordinate (w) at (4.2,0);
+    \draw[fcut] (u) -- (w);
+    \draw[fleg] (u) -- ++(-0.5,0.35); \draw[fleg] (u) -- ++(-0.5,-0.35); \draw[fleg] (w) -- ++(0.6,0);
+    \node[fvtx] at (u) {}; \node[fctx] at (w) {};
+    \node[flab, anchor=north] at (3.75,-0.3) {$\hbar\{S_0,S^{\rm CT}_{1,\rm sing}+S_1^\sharp\}_d$};
+    \node[font=\small] at (5.3,0) {$+\cdots\ \doteq\ 0$};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) The master defect, one rail between two vertices of $S_{\rm tot}$; (b) the renormalized master equation~\eqref{s03:eq:rme}:
+the loops through $\Delta_0$ and the counterterm brackets sum to a correlator with zero limit $d\to4$.}
+\label{s03:fig:rme}
+\end{figure}
 
 \begin{definition}[Quantum BV differential]\label{def:shbar}
 For $S_{\mathrm{tot}}$ obeying \eqref{s03:eq:rme}, $[\shb\mathcal O](x)=\sum_{n\ge0}\hbar^n[s_n\mathcal O](x)$ is the $J^1$ coefficient of $[D_{\mathrm{loc}}(S_J)]$ in \eqref{s02:eq:qap}; at $x_i\neq x$, $\Phi^\ddagger\neq0$:
@@ -26,11 +61,40 @@ For $S_{\mathrm{tot}}$ obeying \eqref{s03:eq:rme}, $[\shb\mathcal O](x)=\sum_{n\
 \big\langle\Phi_1(x_1)\cdots\Phi_m(x_m)\,[\shb\mathcal O](x)\big\rangle_{\mathrm{ren}}=\lim_{\eps\to0}\Big\langle\Phi_1\cdots\Phi_m\Big(\{S_{\mathrm{tot}},[\mathcal O](x)\}_d-\frac1\hbar\big(\tfrac12\{S_{\mathrm{tot}},S_{\mathrm{tot}}\}_d\big)[\mathcal O](x)\Big)\Big\rangle,\label{eq:shbar}\\
 \begin{aligned}\hbar^n\langle\Phi_1\cdots\Phi_m\,(s_n\mathcal O)(x)\rangle_{\mathrm{tree}}=\lim_{\eps\to0}\Big\langle\Phi_1\cdots\Phi_m\Big(&\{S_{\mathrm{tot}},[\mathcal O](x)\}_d-\frac1\hbar\big(\tfrac12\{S_{\mathrm{tot}},S_{\mathrm{tot}}\}_d\big)[\mathcal O](x)\\&-\sum_{k=0}^{n-1}\hbar^k[s_k\mathcal O](x)\Big)\Big\rangle\Big|_{\hbar^n}\qquad(n\ge1).\end{aligned}\label{s03:eq:sn}
 \end{gather}
-At pairwise distinct points this is the Ward identity; \eqref{s03:eq:rme} gives $\shb^2=0$ \cite{PaperIII}: $s_0^2=0$, $s_0s_1+s_1s_0=0$, $s_0s_2+s_1^2+s_2s_0=0$,
+Figure~\ref{s03:fig:shbar} draws the two terms. At pairwise distinct points this is the Ward identity; \eqref{s03:eq:rme} gives $\shb^2=0$ \cite{PaperIII}: $s_0^2=0$, $s_0s_1+s_1s_0=0$, $s_0s_2+s_1^2+s_2s_0=0$,
 \begin{equation}\label{s03:eq:ward}
 \sum_{r=1}^m(-1)^{|\mathcal O_1|+\cdots+|\mathcal O_{r-1}|}\big\langle[\mathcal O_1](x_1)\cdots[\shb\mathcal O_r](x_r)\cdots[\mathcal O_m](x_m)\big\rangle=0,\qquad \shb=s_0+\hbar s_1+\hbar^2s_2+\cdots.
 \end{equation}
 \end{definition}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}
+    \node[ftag] at (-1.1,0.9) {(a)};
+    \coordinate (x) at (0,0); \coordinate (v) at (1.3,0.45); \coordinate (w) at (1.3,-0.45);
+    \draw[fcut] (x) -- (v); \draw[ffer] (v) -- (w); \draw[fglu] (w) -- (x);
+    \draw[fleg] (v) -- ++(0.8,0.2); \draw[fleg] (w) -- ++(0.8,-0.2);
+    \node[fins] at (x) {}; \node[fvtx] at (v) {}; \node[fvtx] at (w) {};
+    \node[flab, anchor=east] at (-0.2,0) {$[\mathcal O](x)$};
+    \node[flab, anchor=west] at (2.15,0.68) {$\Phi_1(x_1)$}; \node[flab, anchor=west] at (2.15,-0.68) {$\Phi_2(x_2)$};
+    \node[flab, anchor=north] at (0.9,-0.75) {root cut: $\{S_{\rm tot},[\mathcal O](x)\}_d$};
+  \end{scope}
+  \begin{scope}[shift={(6.3,0)}]
+    \node[ftag] at (-1.1,0.9) {(b)};
+    \coordinate (x) at (0,0); \coordinate (v) at (1.3,0.45); \coordinate (w) at (1.3,-0.45);
+    \draw[ffer] (x) -- (v); \draw[fcut] (v) -- (w); \draw[fglu] (w) -- (x);
+    \draw[fleg] (v) -- ++(0.8,0.2); \draw[fleg] (w) -- ++(0.8,-0.2);
+    \node[fins] at (x) {}; \node[fvtx] at (v) {}; \node[fvtx] at (w) {};
+    \node[flab, anchor=east] at (-0.2,0) {$[\mathcal O](x)$};
+    \node[flab, anchor=west] at (2.15,0.68) {$\Phi_1(x_1)$}; \node[flab, anchor=west] at (2.15,-0.68) {$\Phi_2(x_2)$};
+    \node[flab, anchor=north] at (0.9,-0.75) {bulk cut: $-\hbar^{-1}D_\eps\,[\mathcal O](x)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The two terms of~\eqref{eq:shbar} at one loop: (a) the rail ends on $[\mathcal O](x)$; (b) the rail joins two vertices of $S_{\rm tot}$,
+the master defect, with $[\mathcal O](x)$ elsewhere; legs at $x_i\neq x$, all $d$-dimensional.}
+\label{s03:fig:shbar}
+\end{figure}
 
 \begin{proposition}[Regularized Bianchi identity]\label{s03:prop:bianchi}
 At every $\eps$ and for every $S_{\mathrm{tot}}$ of the form~\eqref{s02:eq:Stot}, master equation assumed or not, with the operations~\eqref{eq:bracket},
@@ -50,8 +114,29 @@ With $S:=S_{\mathrm{tot}}$ even and $X$ arbitrary, Axiom~\ref{ax:bracket} (produ
 \sigma_\eps^2X=\tfrac12\{\{S,S\}_d,X\}_d-\hbar\{S,\Delta_dX\}_d-\hbar\big(\{\Delta_dS,X\}_d-\{S,\Delta_dX\}_d\big)+\hbar^2\Delta_d^2X=\{D_\eps,X\}_d,\\
 \sigma_\eps D_\eps=\tfrac12\{S,\{S,S\}_d\}_d-\hbar\{S,\Delta_dS\}_d-\tfrac\hbar2\big(\{\Delta_dS,S\}_d-\{S,\Delta_dS\}_d\big)+\hbar^2\Delta_d^2S=0.
 \end{gather*}
-\eqref{s03:eq:shbar-sigma} is~\eqref{eq:shbar} with $\Delta_d[\mathcal O](x)=0$ (Axiom~\ref{ax:bracket}).
+\eqref{s03:eq:shbar-sigma} is~\eqref{eq:shbar} with $\Delta_d[\mathcal O](x)=0$ (Axiom~\ref{ax:bracket}); Figure~\ref{s03:fig:bianchi}.
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[fins] (X) at (0,0) {}; \node[flab, anchor=east] at (-0.2,0) {$X$};
+  \node[fvtx] (a) at (1.3,0) {}; \node[fvtx] (b) at (2.6,0) {};
+  \draw[fcut] (X) -- (a); \draw[fcut] (a) -- (b);
+  \node[flab, anchor=south] at (1.3,0.1) {$S$}; \node[flab, anchor=south] at (2.6,0.1) {$S$};
+  \node[flab, anchor=north] at (1.3,-0.2) {$\{S,\{S,X\}_d\}_d$};
+  \node[font=\small] at (3.6,0) {$=$};
+  \node[fins] (X3) at (4.4,0) {}; \node[flab, anchor=east] at (4.2,0) {$X$};
+  \node[fvtx] (c) at (5.7,0.0) {}; \node[fvtx] (e) at (7.0,0) {};
+  \draw[fcut] (X3) -- (c); \draw[fcut] (c) -- (e);
+  \draw[red, line width=0.7pt, rounded corners=2pt] (5.45,-0.3) rectangle (7.25,0.3);
+  \node[flab, text=red, anchor=north] at (6.35,-0.32) {$D_\eps=\tfrac12\{S,S\}_d$};
+  \node[flab, anchor=west] at (7.6,0) {$\hbar\Delta_d$ terms cancel: $\sigma_\eps^2X=\{D_\eps,X\}_d$};
+\end{tikzpicture}
+\caption{Proposition~\ref{s03:prop:bianchi}: two successive rails on $X$ equal one rail from $X$ to the master defect $D_\eps$ (red frame);
+in BMHV $D_\eps|_{\hbar^0}=\Delta_0\neq0$ at $\eps\neq0$.}
+\label{s03:fig:bianchi}
+\end{figure}
 
 \begin{definition}[Quantum supercharge]\label{def:Qn}
 $\shb|_{\xi^k}$: the order-$\xi^k$ part. At $a^M=0$, with $s_{\mathrm{KT}}\Phi^\Lambda=0$, $s_{\mathrm{KT}}\Phi^\ddagger_\Lambda=-\delta_rS_{\mathrm{phys}}/\delta\Phi^\Lambda$ ($S_{\rm phys}:=S_{\rm cl}|_{\Phi^\ddagger=0}$), and $Q_\hbar$ the action of $\shb|_{\xi^1}$ on $H^0(\shb|_{\xi^0})$:
@@ -70,9 +155,38 @@ The letters are $\ghc^A$ and the antifield-completed curvature ($\lambda^{\ddagg
 \begin{gather}
 \ft{}^A:=f_{++}{}^A+2\ii\kappa^{AB}\lambda^{\ddagger-}{}_B,\qquad \ft{}_A:=\kappa_{AB}\ft{}^B,\qquad s_0\ghc^A=\tfrac g2C^A{}_{BC}\ghc^B\ghc^C,\label{eq:ft}\\
 s_0\ft{}^A=gC^A{}_{BC}\ghc^B\ft{}^C,\qquad s_0\ft{}_A=gC^C{}_{AB}\ghc^B\ft{}_C,\qquad s_0V_{+\dot a}{}^A=-(\nabla_{+\dot a}\ghc)^A-2\bar\lambda_{\dot a}{}^A,\notag\\
-(\nabla_{+\dot a}\ghc)^A\big|_{V=0}=\partial_{+\dot a}\ghc^A.\notag
+(\nabla_{+\dot a}\ghc)^A\big|_{V=0}=\partial_{+\dot a}\ghc^A\qquad\text{(Figure~\ref{s03:fig:letters})}.\notag
 \end{gather}
 \end{definition}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}
+    \node[ftag] at (-0.4,1.35) {(a)};
+    \node[blk] (f) at (0.6,1.0) {$f_{++}{}^A$};
+    \node[blk] (l) at (4.6,1.0) {$2\ii\kappa^{AB}\lambda^{\ddagger-}{}_B$};
+    \node[gblk] (t) at (2.6,-0.2) {$(\nabla_{+\dot a}\bar\lambda^{\dot a})^A$};
+    \draw[farr] (f) -- node[flab, left, xshift=-2pt] {$Q_-:\ -2$} (t);
+    \draw[farr] (l) -- node[flab, right, xshift=2pt] {$s_{\rm KT}:\ +2$} (t);
+    \node[flab, anchor=north] at (2.6,-0.58) {$s_0\ft{}^A=gC^A{}_{BC}\ghc^B\ft{}^C$};
+  \end{scope}
+  \begin{scope}[shift={(8.2,0)}]
+    \node[ftag] at (-1.4,1.35) {(b)};
+    \node[blk] (V) at (0,1.0) {$V_{+\dot a}{}^A$};
+    \node[gblk] (lb) at (-1.0,-0.2) {$-2\bar\lambda_{\dot a}{}^A$};
+    \node[gblk] (dc) at (1.25,-0.2) {$-(\nabla_{+\dot a}\ghc)^A$};
+    \draw[farr] (V) -- node[flab, left] {$Q_-$} (lb);
+    \draw[farr] (V) -- node[flab, right] {$s_{\rm BRST}$} (dc);
+    \node[blk] (c) at (3.6,1.0) {$\ghc^A$};
+    \node[gblk] (cc) at (3.6,-0.2) {$\tfrac g2C^A{}_{BC}\ghc^B\ghc^C$};
+    \draw[farr] (c) -- node[flab, right] {$s_0$} (cc);
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) $Q_-f_{++}$ and $s_{\rm KT}$ of the antifield term cancel, so $\ft$ is $s_0$-closed up to a ghost rotation; (b) $s_0V_{+\dot a}$,
+the $Q_-$ partner $\bar\lambda_{\dot a}$, and the ghost letter.}
+\label{s03:fig:letters}
+\end{figure}
 
 \begin{definition}[BPS pages]\label{def:pages}
 $\mathcal F$: local polynomials at a point. $\mathcal O\in\mathcal F$ is an $r$-cycle if \eqref{s03:eq:cycle} holds for some $\mathcal O_k\in\mathcal F$; $\mathcal B$ is an $r$-boundary if $\shb\mathcal W\in\hbar^k\mathcal B+\hbar^{k+1}\mathcal F[[\hbar]]$, $\mathcal W\in\mathcal F[[\hbar]]$, $0\le k<r$:
@@ -81,8 +195,29 @@ $\mathcal F$: local polynomials at a point. $\mathcal O\in\mathcal F$ is an $r$-
 \BPS_r:=\frac{\{r\text{-cycles}\}}{\{r\text{-boundaries}\}},\qquad d_r[\mathcal O]:=\big[s_r\mathcal O+s_{r-1}\mathcal O_1+\cdots+s_1\mathcal O_{r-1}\big]\in\BPS_r,\notag\\
 \BPS_1=H^\bullet(\mathcal F,s_0),\qquad d_1=[s_1],\qquad d_r^2=0,\qquad \BPS_{r+1}=H(\BPS_r,d_r)\quad\text{\cite[\S5.4]{Weibel}}.\label{s03:eq:pages}
 \end{gather}
-The physical part of $\BPS_1$, on-shell gauge invariants modulo $Q_-$-exact ones, is the classical semi-chiral ring \cite{CDSW,BGKWWY}.
+The physical part of $\BPS_1$, on-shell gauge invariants modulo $Q_-$-exact ones, is the classical semi-chiral ring \cite{CDSW,BGKWWY}; Figure~\ref{s03:fig:pages}.
 \end{definition}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \k/\lab in {0/{\mathcal O},1/{\hbar\mathcal O_1},2/{\hbar^2\mathcal O_2}}{\node[blk] (o\k) at ({3.3*\k},1.4) {$\lab$};}
+  \foreach \j/\lab in {1/{\hbar^1:\ 0},2/{\hbar^2:\ 0}}{\node[gblk] (t\j) at ({3.3*\j-1.65},-0.4) {$\lab$};}
+  \node[rblk] (t3) at (8.25,-0.4) {$\hbar^3:\ d_3[\mathcal O]$};
+  \draw[farr] (o0) -- node[flab, left] {$s_1$} (t1); \draw[farr] (o1) -- node[flab, pos=0.3, right] {$s_0$} (t1);
+  \draw[farr] (o0) -- node[flab, pos=0.12, above] {$s_2$} (t2); \draw[farr] (o1) -- node[flab, pos=0.3, left] {$s_1$} (t2); \draw[farr] (o2) -- node[flab, pos=0.3, right] {$s_0$} (t2);
+  \draw[farr] (o0.south) .. controls (-0.1,-2.1) and (7.2,-2.0) .. node[flab, pos=0.5, below] {$s_3$} (t3.south west); \draw[farr] (o1) -- node[flab, pos=0.12, above] {$s_2$} (t3); \draw[farr] (o2) -- node[flab, pos=0.3, right] {$s_1$} (t3);
+  \node[flab, anchor=east] at (-0.55,1.4) {$s_0\mathcal O=0$};
+  \begin{scope}[shift={(11.6,0.5)}]
+    \node (b1) at (0,0.5) {$\BPS_1$}; \node (b2) at (0,-0.4) {$\BPS_2$}; \node (b3) at (0,-1.3) {$\BPS_3$};
+    \draw[farr] (b1) -- node[flab, right] {$H(-,d_1)$} (b2); \draw[farr] (b2) -- node[flab, right] {$H(-,d_2)$} (b3);
+    \node[flab, anchor=south] at (0,0.75) {$H(\mathcal F,s_0)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The zig-zag of~\eqref{s03:eq:cycle} for $r=3$: each order $\hbar^j<\hbar^3$ cancels, and order $\hbar^3$ is $d_3[\mathcal O]$ (red);
+right, the pages~\eqref{s03:eq:pages}.}
+\label{s03:fig:pages}
+\end{figure}
 
 \begin{definition}[Freedoms]\label{s03:def:freedoms}
 A prescription is a choice of the finite counterterms $S_n$, $\delta_n$ of~\eqref{s02:eq:Stot}, of any size, with~\eqref{s03:eq:rme}. Two prescriptions $(S_n,\delta_n)$, $(S'_n,\delta'_n)$:
@@ -104,8 +239,8 @@ With $\sigma_\eps$, $D_\eps$ of Proposition~\ref{s03:prop:bianchi} for $S_{\math
 Expand $D'_\eps$ in $X$. Poles of order $k\le n$ are fixed by the finite parts below $n$: $S'^{\rm CT}_{k,\rm sing}=S^{\rm CT}_{k,\rm sing}$, and
 \begin{gather*}
 X=\hbar^n(S'_n-S_n)+\mathrm O(\hbar^{n+1}),\qquad \tfrac12\{X,X\}_d=\mathrm O(\hbar^{2n}),\\
-\text{trees, }d=4\text{ legs}:\quad \sigma_\eps X\big|_{\hbar^n}=\{S_0,S'_n-S_n\}_d\to s_0(S'_n-S_n),\quad D_\eps\big|_{\hbar^0}=\Delta_0\to\tfrac12\{S_{\rm cl},S_{\rm cl}\}=0,\\
-\eqref{s03:eq:rme}'-\eqref{s03:eq:rme}\big|_{\hbar^n,\ \text{tree}}:\qquad \big\langle\Phi_1\cdots\Phi_m\,s_0(S'_n-S_n)\big\rangle=0\quad\text{for all legs}.
+\sigma_\eps X\big|_{\hbar^n}=\{S_0,(S'_n-S_n)^\sharp\}_d\ \text{(a tree)},\\ \lim_{d\to4}\big\langle\Phi_1\cdots\Phi_m\,\{S_0,(S'_n-S_n)^\sharp\}_d\big\rangle_{\rm tree}\overset{\eqref{s02:eq:limit}}{=}\big\langle\Phi_1\cdots\Phi_m\,s_0(S'_n-S_n)\big\rangle_{\rm tree},\\
+\eqref{s03:eq:rme}'-\eqref{s03:eq:rme}\big|_{\hbar^n}:\qquad \big\langle\Phi_1\cdots\Phi_m\,s_0(S'_n-S_n)\big\rangle_{\rm tree}=0\quad\text{for all }\Phi_1,\dots,\Phi_m.
 \end{gather*}
 \end{proof}
 
@@ -123,8 +258,26 @@ s_n'\mathcal O=s_n\mathcal O+\sum_{k=1}^n\big(s_{n-k}(\mathcal O)_k-(s'_{n-k}\ma
 \begin{equation*}
 \hbar^n:\ \sum_{j+k=n}\big(s_j'\mathcal O\big)_k=\sum_{j+k=n}s_j(\mathcal O)_k,\quad (j,k)=(n,0)\ \Rightarrow\ \eqref{s03:eq:ambiguity};\quad s_0\mathcal O=0\ \Rightarrow\ s_1'\mathcal O-s_1\mathcal O=s_0(\mathcal O)_1.
 \end{equation*}
-Graded Jacobi with $|F_n|=1$ gives the second line of \eqref{s03:eq:ambiguity}.
+Graded Jacobi with $|F_n|=1$ gives the second line of \eqref{s03:eq:ambiguity}; Figure~\ref{s03:fig:freedoms}.
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzcd}[column sep=16mm, row sep=9mm]
+\mathcal F[[\hbar]] \arrow[r,"\shb'"] \arrow[d,"R"'] & \mathcal F[[\hbar]] \arrow[d,"R"] \\
+\mathcal F[[\hbar]] \arrow[r,"\shb"'] & \mathcal F[[\hbar]]
+\end{tikzcd}
+\qquad
+\begin{tikzpicture}[x=1cm,y=1cm, baseline=(top.base)]
+  \node[blk] (top) at (0,0.55) {$S'_n-S_n$,\ \ $s_0(S'_n-S_n)=0$ \eqref{s03:eq:mc}};
+  \node[gblk] (fr) at (-2.0,-0.75) {$=s_0F_n$: field redefinition\\[-1pt]{\scriptsize $\shb'$ conjugate to $\shb$; $d_1$ unchanged}};
+  \node[gblk] (cs) at (2.35,-0.75) {$\neq0$ in $H^0(\Oloc,s_0)$\\[-1pt]{\scriptsize coupling shift}};
+  \draw[farr] (top) -- (fr); \draw[farr] (top) -- (cs);
+\end{tikzpicture}
+\caption{Left: an operator redefinition $R=\id+\sum_k\hbar^k(\cdot)_k$ intertwines $\shb'$ and $\shb$, \eqref{s03:eq:ambiguity}. Right: the two
+classes of a change of prescription at its first order $n$ (Definition~\ref{s03:def:freedoms}).}
+\label{s03:fig:freedoms}
+\end{figure}
 
 \begin{definition}[The one-loop cell $R_1$]\label{def:R1}
 For a bilocal $\mathcal O'(x')\mathcal O''(x'')$, the triangle lines to the first output, the middle and to the second output carry Feynman parameters $r_1$, $r_2$, $1-r_1-r_2$:

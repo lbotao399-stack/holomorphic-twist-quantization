@@ -216,9 +216,30 @@ $X$ in a finite-dimensional $(\mathcal V,\rho_{\mathcal V})$, $\nabla_\mu X=\par
 \text{(3)}\ \ \tbinom rb\prod\nolimits_{s=1}^h\tbinom{s-1+a_1+\cdots+a_s}{a_s}=\frac{r!}{b!\prod\nolimits_{s=1}^h\big[a_s!\,(s+a_1+\cdots+a_s)\big]},\quad
 \text{(4)}\ \ [g^1]\ft{}^A=\tfrac12C^A{}_{BC}V_{+\dot a}{}^BV_+{}^{\dot aC}.
 \end{equation*}
-(3): $b$ slots on $X$, then $A_h$ after its $a_h$ derivatives, \dots, $A_1$. (4): the kernel adds two slots, a ghost-to-gaugino conversion
-uses one, $[g^1]\ft$ adds one power. All loops: Paper~III, Proposition~\IIIref{prop:connection}.
+(3), Figure~\ref{s08:fig:ordered}: $b$ slots on $X$, then $A_h$ after $a_h$ derivatives, \dots, $A_1$. (4): the kernel adds two slots, a ghost-to-gaugino step
+uses one, $[g^1]\ft$ one power. All loops: Paper~III, Proposition~\IIIref{prop:connection}.
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[line width=0.8pt] (0,0) -- (10.2,0);
+  \foreach \x/\l in {0/{},2.2/{},4.4/{},6.8/{}}{\draw[line width=0.5pt] (\x,-0.12) -- (\x,0.12);}
+  \draw[decorate, decoration={brace, mirror, amplitude=3pt}] (0.05,-0.2) -- (2.15,-0.2) node[midway, below=3pt, font=\scriptsize] {$a_1$ slots};
+  \draw[decorate, decoration={brace, mirror, amplitude=3pt}] (2.25,-0.2) -- (4.35,-0.2) node[midway, below=3pt, font=\scriptsize] {$a_2$ slots};
+  \node[font=\small] at (5.6,-0.45) {$\cdots$};
+  \draw[decorate, decoration={brace, mirror, amplitude=3pt}] (6.85,-0.2) -- (10.15,-0.2) node[midway, below=3pt, font=\scriptsize] {$b$ slots on $X$};
+  \draw[fglu] (2.2,0) -- (2.2,0.95); \draw[fglu] (4.4,0) -- (4.4,0.95); \draw[fglu] (6.8,0) -- (6.8,0.95);
+  \node[flab, anchor=south] at (2.2,1.0) {$V_+^{A_1}\rho(t_{A_1})$}; \node[flab, anchor=south] at (4.4,1.0) {$V_+^{A_2}\rho(t_{A_2})$}; \node[flab, anchor=south] at (6.8,1.0) {$V_+^{A_h}\rho(t_{A_h})$};
+  \node[fvtx] at (2.2,0) {}; \node[fvtx] at (4.4,0) {}; \node[fvtx] at (6.8,0) {};
+  \node[fins] at (10.2,0) {}; \node[flab, anchor=west] at (10.38,0) {$X$};
+  \node[flab, anchor=east] at (-0.1,0) {$(\theta'\!\cdot\nabla_+)^r$};
+  \node[flab, align=left, anchor=west] at (11.0,0.55) {weight $\displaystyle\frac{r!}{b!\prod_s a_s!\,(s+a_1+\cdots+a_s)}$};
+\end{tikzpicture}
+\caption{A term of~\eqref{s08:eq:ghcoef}: of the $r=h+b+\sum a_s$ slots, $b$ act on $X$, and the connection $A_s$ enters after its $a_s$ derivatives;
+connections in the written order, adjacent exchange by~\eqref{s08:eq:comm}.}
+\label{s08:fig:ordered}
+\end{figure}
 
 \begin{calculation}[One external gluon at order $g^3$]\label{s08:calc:extV}
 At order $\xi^k$, $\omega=\Delta_{\rm can}(\mathcal O)+\tfrac k2-\sum_i\Delta_{\rm can}(\Phi_i)$, $\Delta_{\rm can}(V,\lambda,\ghc,\ft,\xi)=(1,\tfrac32,0,2,-\tfrac12)$; a pole needs $\omega\ge0$.
@@ -226,7 +247,7 @@ At orders $(\xi,g^{2+j})$, $(\xi^2,g^{2+j})$, $(\xi,g^{1+j})$:
 \begin{equation*}
 \omega\big(\ghc\ft\to\bar\lambda\,\ghc\,V^j\big)=m{+}n{+}1{-}j,\quad \omega\big(\ghc\ft\to\bar\lambda\bar\lambda V^j\big)=m{+}n{-}j,\quad \omega\big(\ft\ft\to\bar\lambda V^j\big)=m{+}n{+}3{-}j .
 \end{equation*}
-Units: $\frac{g^3C_2(\fg)}{16\pi^2}C_{BDE}V_{+\dot a}{}^E\bar\lambda^{\dot aD}$ for (a), $\frac{g^3}{16\pi^2}V_{+\dot a}{}^F\bar\lambda^{\dot aD}\ghc^E$ for (b) (\ghkey{dr-g3-letter}{graph by graph}).
+Units: $\frac{g^3C_2(\fg)}{16\pi^2}C_{BDE}V_{+\dot a}{}^E\bar\lambda^{\dot aD}$ for (a), $\frac{g^3}{16\pi^2}V_{+\dot a}{}^F\bar\lambda^{\dot aD}\ghc^E$ for (b) (\ghkey{dr-g3-letter}{graph by graph}); Figure~\ref{s08:fig:extV}.
 
 {\centering\small
 \begin{tabular}{@{}llll@{}}
@@ -250,6 +271,37 @@ $\ghc^A\ft{}_B$ (b3i), (b3ii) & ghost line, barred / hatted & $\mp\tfrac12\hat l
 (b) completes $\partial_{+\dot a}\bar\lambda^{\dot aD}\mapsto(\nabla_{+\dot a}\bar\lambda^{\dot a})^D$ in the raw $\ghc\ft$ term of Section~\ref{sec:puresym}.
 \origin{operator cut $\Cop$ with one external gluon, the last order with $\omega\ge0$ at $m=n=0$; the $g^3\xi^2$ boxes have $\omega=-1$.}
 \end{calculation}
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}[shift={(0,0)}]
+  \node[ftag] at (-0.35,0.95) {(a1)};
+  \coordinate (O) at (0,0); \coordinate (v) at (1.5,0.55); \coordinate (w) at (1.5,-0.55);
+  \draw[fcut] (O) -- (0.45,0.165); \draw[ffer] (0.45,0.165) -- (v);
+  \fxi{0.45,0.165}{110}{0.36}
+  \draw[ffer] (v) -- (1.5,0); \draw[ffer] (1.5,0) -- (w); \draw[fglu] (1.5,0) -- (2.2,0); \node[fvtx] at (1.5,0) {};
+  \draw[fglu] (w) -- (O);
+  \draw[fleg] (v) -- ++(0.65,0.2); \draw[fleg] (w) -- ++(0.65,-0.2);
+  \node[fins] at (O) {}; \node[fvtx] at (v) {}; \node[fvtx] at (w) {};
+  \node[flab, anchor=north] at (1.0,-0.95) {$V_+$ on the gaugino line};
+  \end{scope}
+  \begin{scope}[shift={(4.2,0)}]
+  \node[ftag] at (-0.35,0.95) {(a2)};
+  \coordinate (O) at (0,0); \coordinate (v) at (1.5,0.55); \coordinate (w) at (1.5,-0.55);
+  \draw[fcut] (O) -- (0.45,0.165); \draw[ffer] (0.45,0.165) -- (v);
+  \fxi{0.45,0.165}{110}{0.36}
+  \draw[ffer] (v) -- (w);
+  \draw[fglu] (w) -- (0.75,-0.275); \draw[fglu] (0.75,-0.275) -- (O); \draw[fglu] (0.75,-0.275) -- (0.75,-0.95); \node[fvtx] at (0.75,-0.275) {};
+  \draw[fleg] (v) -- ++(0.65,0.2); \draw[fleg] (w) -- ++(0.65,-0.2);
+  \node[fins] at (O) {}; \node[fvtx] at (v) {}; \node[fvtx] at (w) {};
+  \node[flab, anchor=north] at (1.0,-0.95) {$V_+$ on the gluon line};
+  \end{scope}
+  \node[blk, anchor=west] at (8.6,0.1) {$\omega=\Delta_{\rm can}(\mathcal O)+\tfrac k2-\sum_i\Delta_{\rm can}(\Phi_i)\ge0$\\[-1pt]{\scriptsize one external gluon: the last order with a pole at $m=n=0$}};
+\end{tikzpicture}
+\caption{Calculation~\ref{s08:calc:extV} on $\ft{}_B$: one external gluon $V_+$ on the gaugino (a1) or gluon (a2) line of the operator cut;
+values $1,\tfrac34,\tfrac34$, sum~\eqref{s08:eq:a-sum}.}
+\label{s08:fig:extV}
+\end{figure}
 
 \begin{proposition}[Antiholomorphic derivatives and exact descendants]\label{s08:prop:antihol}
 $\mathcal O=s_0\mathcal W$: $\nabla_{-\dot a}\mathcal M=s_0(\tfrac{\ii}{2}\bar Q_{\dot a}\mathcal M)$ for $s_0\mathcal M=0$ ($\bar Q_{\dot a}$: the $\bar\xi^{\dot a}$-part of $Q_\xi$), or a matter doublet (Section~\ref{sec:general}):
@@ -261,5 +313,16 @@ so $d_1[\mathcal O]=0$, and $(\mathcal W,\shb\mathcal W)$ contracts in $(\BPS_r,
 \end{proposition}
 
 \begin{proof}
-Apply $s_1s_0+s_0s_1=0$, the $\hbar$-part of $\shb^2=0$ (Definition~\ref{def:shbar}), to $\mathcal W$. Graph by graph: $\bar\phi_I(\nabla_{-\dot a}\phi)^I$, Section~\ref{sec:general}.
+Apply $s_1s_0+s_0s_1=0$, the $\hbar$-part of $\shb^2=0$ (Definition~\ref{def:shbar}), to $\mathcal W$. Graph by graph: $\bar\phi_I(\nabla_{-\dot a}\phi)^I$, Section~\ref{sec:general}; Figure~\ref{s08:fig:exact}.
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzcd}[column sep=14mm, row sep=7mm]
+ & \mathcal W \arrow[dl,"s_0"'] \arrow[dr,"s_1"] & \\
+\mathcal O=s_0\mathcal W \arrow[dr,"s_1"'] & & s_1\mathcal W \arrow[dl,"-s_0"] \\
+ & s_1\mathcal O=-s_0(s_1\mathcal W)\in\im s_0 &
+\end{tikzcd}
+\caption{Proposition~\ref{s08:prop:antihol}: on an exact $\mathcal O$ the square is $s_0s_1+s_1s_0=0$, so $d_1[\mathcal O]=0$ and $(\mathcal W,\shb\mathcal W)$ contracts.}
+\label{s08:fig:exact}
+\end{figure}
