@@ -21,11 +21,13 @@ def main():
     p=ArgumentParser()
     for n in ("grouped","masters_numeric","journal","output"):p.add_argument(n,type=Path)
     p.add_argument("--orders",type=int,nargs="+",default=(12,18,22))
+    p.add_argument('--expected-routes',type=int,default=68)
+    p.add_argument('--channels',nargs='+',default=('rigid-minus','rigid-plus'))
     a=p.parse_args()
     B=a.grouped.read_bytes()
     rows=json.loads(B)["groups"]
-    assert len(rows)==68 and len({(ch,tuple(map(tuple,r))) for ch,r,_,_ in rows})==68
-    assert {ch for ch,*_ in rows}=={"rigid-minus","rigid-plus"}
+    assert len(rows)==a.expected_routes and len({(ch,tuple(map(tuple,r))) for ch,r,_,_ in rows})==a.expected_routes
+    assert {ch for ch,*_ in rows}==set(a.channels)
     sig=sha256(B+repr(a.orders).encode()).hexdigest()
     done={}
     if a.journal.exists():
@@ -48,7 +50,7 @@ def main():
             done[k]=v
             if len(done)%10==0:print("direct routed integrals",len(done),flush=True)
     ref=json.loads(a.masters_numeric.read_text())["results"]
-    families={"rigid-minus","rigid-plus"}
+    families=set(a.channels)
     out={}
     for ch in sorted(families|{"finite_channel_total"}):
         s=[v for (f,_),v in sorted(done.items()) if f==ch or ch=="finite_channel_total"]
