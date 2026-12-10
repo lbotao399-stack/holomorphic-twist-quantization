@@ -28,3 +28,12 @@ literal normalization. The exact combined coefficient list
 and the direct checks are in the summary. The other original
 routes were checked by their exact cuts, not by numerical direct
 integration.
+
+Adding this eight-packet contribution to the prior lower-packet
+Ward assembly changes its total finite value to
+`-3.080017047163735 + 23.399957141072015i` at unit scale.
+Its pole and explicit hatted term stay unchanged. All 55 box and
+14 triangle coefficients with genuine full insertion transfer
+remain present, as required by the independent route-support
+exclusion for these sewn bulk packets. The updated exact basis
+is recorded without identifying a local differential.
