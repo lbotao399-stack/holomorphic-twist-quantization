@@ -19,3 +19,4 @@ again before committing, snapshot the live folder and port every hunk since the 
 | (no snapshot) | 2026-12-09 07:48 | live folder unchanged since Dec 2 03:07; origin/main = 4cf65b3 | nothing to port (Paper I axiomatic round 2: origin names, leak audit, alpha_g) |
 | (no snapshot) | 2026-12-09 09:11 | live folder unchanged since Dec 2 03:07; origin/main = 5b8f4f9 | nothing to port (Papers II and III axiomatic editions, papers/II_costello_axiomatic, papers/III_twist_axiomatic) |
 | (no snapshot) | 2026-12-09 15:57 | live folder unchanged since Dec 2 03:07; origin/main = 71e1f13 | nothing to port (Paper I sign corrections in papers/I_dr via src/assemble.py SIGN_FIXES; Figure 3.2 label) |
+| (no snapshot) | 2026-12-09 18:05 | live folder unchanged since Dec 2 03:07; origin/main = 7f6021e | nothing to port (Paper I axiomatic notation: S_0, S_cl, s_0={S_cl,-}, finite S_n, regularized Bianchi, change-of-prescription master equation; Paper II ghost-number phrase) |
