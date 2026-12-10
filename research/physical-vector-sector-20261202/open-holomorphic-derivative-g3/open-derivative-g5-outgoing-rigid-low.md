@@ -24,3 +24,16 @@ using orders 26 and 32 agree to better than $10^{-14}$; the exact
 coefficients are in the accompanying summary. Neither the higher rigid
 outgoing words nor the gauge outgoing, incoming, bulk, and
 counterterm contributions are included.
+
+## Independent direct integration
+
+The unreduced numerators of all 68 original routes were also integrated by
+expanding the shifted Gaussian numerator and integrating the Laurent
+coefficients over ordered simplex sectors, without scalar reduction or
+using the marked result. The explicit hatted local term is a separate
+input from the exact residue audit (zero for this packet). At order 104,
+the independently integrated literal finite value is
+`-5.685299117108704+5.442385294144527i`, within
+`9.27e-8` of the value assembled from scalar masters.
+The largest routewise pole discrepancy is `6.41e-15`; the finite
+discrepancy decreases from `9.91e-6` at order 32 to `6.39e-7` at order 64.
