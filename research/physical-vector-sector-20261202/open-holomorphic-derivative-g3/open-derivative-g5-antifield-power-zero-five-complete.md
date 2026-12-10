@@ -35,3 +35,10 @@ triangles. This is an exact coefficient comparison, not a
 conclusion about the full Ward identity. The pending six-denominator
 ordinary linear diagrams can still carry full transfer, as may
 other sectors not included in the partial sum.
+
+Direct quadrature of the 68 unreduced original pentagon numerators
+also reproduces the total. At order 22 the direct literal value is
+`-4.066465004575361 - 6.315228163062828 i`, within `1.21e-12` of
+the scalar-basis value. The two spin channels are also separately
+within `9.57e-13` and `2.43e-13`, respectively. The direct replay
+uses ordered Feynman-parameter sectors and the original denominators.
