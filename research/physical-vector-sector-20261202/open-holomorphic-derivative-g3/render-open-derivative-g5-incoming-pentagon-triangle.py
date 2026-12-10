@@ -38,7 +38,7 @@ def pentagon(ax):
     leg(ax,d,(-.72,-1.78),r'$s_0 V_\mu\vert_{\bar\lambda}$',kind='fermion',offset=(-.08,-.15),ha='right')
     for x,y,ha in ((-.52,1.46,'left'),(.93,.78,'left'),(1.11,-.59,'left'),(-.64,-1.4,'left')):
         ax.text(x,y,r'$V\lambda\lambda$',color=gray,fontsize=11,ha=ha)
-    ax.text(-2.53,.62,r'order-$g$ insertion',color=blue,fontsize=10,ha='left')
+    ax.text(-2.53,.66,'order-$g$\ninsertion',color=blue,fontsize=10,ha='left')
 def triangle(ax):
     s=(-1.22,.11); v=(.72,1.05); a=(.77,-.95)
     wave(ax,s,v,waves=9);wave(ax,v,a,waves=8);wave(ax,a,s,waves=8)
@@ -48,8 +48,8 @@ def triangle(ax):
         leg(ax,s,b,r'$V_\mu$',offset=o,ha='right')
     leg(ax,v,(1.19,1.64),r'$V_\mu$',offset=(.08,.06),ha='left')
     leg(ax,a,(1.25,-1.57),r'$\lambda^{\ddagger+}$',kind='antifield',offset=(.12,-.08),ha='left')
-    ax.text(-.51,.03,'order-$g^3$\nconnection at insertion',color=blue,fontsize=9.5,ha='left',va='center')
-    ax.text(.84,1.08,'cubic Yang–Mills',color=gray,fontsize=10.5,ha='left')
+    ax.text(.07,.03,'insertion\n(order-$g^3$\nconnection)',color=blue,fontsize=9.5,ha='center',va='center')
+    ax.text(1.03,.98,'cubic Yang–Mills',color=gray,fontsize=10.5,ha='left')
     ax.text(.91,-.95,r'rigid $\lambda^{\ddagger+}VV$ vertex',color=gray,fontsize=10.5,ha='left')
 def expr(z):
     return rf'$\frac{{g^5}}{{(4\pi)^2}}\left({z.real:.8f}{z.imag:+.8f}i\right)$'
