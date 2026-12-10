@@ -44,13 +44,18 @@ def main():
     assert set(by_key)==expected,(len(by_key),len(expected))
     ind={}
     den=1
+    evanescent_terms=0
     for k,r in sorted(by_key.items()):
         for rr,terms in r[6]:
             route=tuple(map(tuple,rr))
             assert len(route)==p.propagators
             C.pinch_check(route)
+            for e,h,ev,z in terms:
+                assert (h==ev==0 or (ev>=1 and h%2==0)) and sum(e)+h<=2*len(route)-5
+                evanescent_terms+=int(ev>0)
             val={tuple(e):C.J.parts(z) for e,h,ev,z in terms if h==ev==0}
-            assert len(terms)==len(val) and max(map(sum,val))<=2*len(route)-5
+            assert len(val)==sum(h==ev==0 for e,h,ev,z in terms)
+            if not val:continue
             assert (k,route) not in ind
             den=lcm(den,*(u.denominator for xy in val.values() for u in xy))
             ind[k,route]=val
@@ -91,7 +96,7 @@ def main():
     keys={(tuple(map(tuple,r)),d,tuple((tuple(e),x,y) for e,x,y in pr),tuple(p.orders))
           for _,r,d,pr in groups}
     receipt=dict(channel=p.channel,propagators=p.propagators,input_journal_prefix_sha256=sha256(raw).hexdigest(),
-                 typed_jobs=len(by_key),exact_reversals=len(ind),total=calc(keys),
+                 typed_jobs=len(by_key),exact_reversals=len(ind),evanescent_terms_checked=evanescent_terms,total=calc(keys),
                  classes=[dict(source=k[0],source_order=k[1],quartic_vertices=k[2],**calc(x))
                           for k,x in sorted(split.items())],
                  dim_reduced_rows=[[r,f,rep] for t in sorted(keys) for r,f,rep,*_ in [data[t]]])

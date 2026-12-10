@@ -67,7 +67,8 @@ def main():
             k=tuple(r[:5])
             assert s==sig and k in todo and k not in done
             done[k]=r
-    work=[j for j in todo if j not in done]
+    # Scheduling does not change the signed job list or journal identity.
+    work=sorted((j for j in todo if j not in done),key=lambda j:(len(j[3]),j))
     if work:
         with Pool(a.workers) as pool,a.journal.open('a',buffering=1) as fh:
             for r in pool.imap_unordered(assemble,work):
@@ -84,7 +85,7 @@ def main():
     for r in done.values():
         for route,ts in r[6]:
             assert len(set(map(tuple,route)))==len(route)
-            assert all(h==k==0 and sum(e)<=2*len(route)-(5 if a.order==5 else 4)
+            assert all((h==k==0 or (k>=1 and h%2==0)) and sum(e)+h<=2*len(route)-(5 if a.order==5 else 4)
                        for e,h,k,_ in ts),r[:5]
     a.out.write_text(json.dumps([done[j] for j in sorted(todo)],separators=(',',':'))+'\n')
 

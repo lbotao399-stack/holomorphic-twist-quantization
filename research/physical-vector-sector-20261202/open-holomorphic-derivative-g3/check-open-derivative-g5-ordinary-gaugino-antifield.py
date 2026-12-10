@@ -53,32 +53,38 @@ def main():
     assert len(records)==len(expected)==128
     assert {tuple(r[:5]) for r in records}==expected
     ind={}
+    rank_counts=Counter()
     den=1
     for row in records:
         key=tuple(row[:5])
         for r,terms in row[6]:
             route=tuple(map(tuple,r))
             assert len(route)==len(key[3])+1
-            val={tuple(e):J.parts(z) for e,h,k,z in terms if h==k==0}
-            assert len(terms)==len(val) and max(map(sum,val))<=2*len(route)-5
-            assert (key,route) not in ind
             pinch_check(route)
-            den=lcm(den,*(u.denominator for xy in val.values() for u in xy))
-            ind[key,route]=val
+            for e,h,k,z in terms:
+                assert (h==k==0 or (k>=1 and h%2==0)) and sum(e)+h<=2*len(route)-5
+                rank_counts[h,k]+=1
+                val=ind.setdefault((key,route,h,k),{})
+                ee=tuple(e)
+                assert ee not in val
+                xy=J.parts(z)
+                den=lcm(den,*(u.denominator for u in xy))
+                val[ee]=xy
     assert not den&(den-1)
     rows=[]
-    for (key,r),x in sorted(ind.items()):
+    for (key,r,h,k),x in sorted(ind.items()):
         ij={e:tuple(int(den*u) for u in xy) for e,xy in x.items()}
         s,rev=J.orient(r,ij)
-        k=(*key[:3],key[3][::-1],key[4])
-        assert {e:tuple(int(den*u) for u in xy) for e,xy in ind[k,s].items()}==rev
+        reverse_key=(*key[:3],key[3][::-1],key[4])
+        assert {e:tuple(int(den*u) for u in xy) for e,xy in ind[reverse_key,s,h,k].items()}==rev
+        if h or k:continue
         ch=key[1].split('/')[0]
         rows.append([ch,0,r,[[e,*xy] for e,xy in sorted(ij.items())]])
     inp={'denominator':den,'groups':rows}
     original,grouped=G.produce(inp)
     meta=dict(lower_sha256=sha256(lb).hexdigest(),upper_sha256=sha256(ub).hexdigest(),
               typed_jobs=len(records),nonzero_jobs=sum(bool(x[6]) for x in records),
-              routed_rank_and_reversal_checks=len(ind),
+              routed_rank_and_reversal_checks=len(ind),rank_and_hat_trace_counts=[[*k,v] for k,v in sorted(rank_counts.items())],
               original_classes=sorted(Counter((ch,len(r)) for (ch,r),x in original.items() if x).items()),
               integrated_classes=sorted(Counter((ch,len(r)) for ch,r,_,_ in grouped).items()))
     for path,d in ((p.audit,meta),(p.unpinned,inp),(p.grouped,{'groups':grouped})):
