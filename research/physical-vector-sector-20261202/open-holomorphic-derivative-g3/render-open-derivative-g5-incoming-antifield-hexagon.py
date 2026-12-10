@@ -52,9 +52,16 @@ def main():
     F.text(.552,.246,'between barred cuts and Laurent reduction.',color=A.gray,fontsize=11.8)
     if a.witness:
         witness=json.loads(a.witness.read_text())
-        assert witness['signed_remaining_with_this_channel']=='0'
-        F.text(.552,.184,'One full-transfer box cancels after both rigid-minus end placements.',
-               color=A.blue,fontsize=10.4)
+        if 'masters' in witness:
+            assert len(witness['masters'])==5 and all(x['signed_residual']=='0' for x in witness['masters'].values())
+            statement='All five targeted full-transfer boxes cancel in the included sum.'
+        elif 'residual_signed_curvature_coefficients' in witness:
+            assert list(witness['residual_signed_curvature_coefficients'].values()).count('0')==4
+            statement='Four targeted full-transfer boxes cancel in the included sum.'
+        else:
+            assert witness['signed_remaining_with_this_channel']=='0'
+            statement='One full-transfer box cancels after both rigid-minus end placements.'
+        F.text(.552,.184,statement,color=A.blue,fontsize=10.4)
     F.add_artist(plt.Line2D([.057,.944],[.146,.146],transform=F.transFigure,color=A.line,lw=.7))
     F.text(.057,.101,r'Literal insertion normalization, $\mu^2=1$. Shown before the full Ward sum; this amplitude is not $s_1$.',color=A.gray,fontsize=10.7)
     F.savefig(a.dest,dpi=200,facecolor='white')

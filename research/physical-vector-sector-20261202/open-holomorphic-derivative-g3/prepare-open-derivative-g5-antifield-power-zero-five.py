@@ -16,11 +16,19 @@ def main():
     for n in ('journal','grouped','metadata'):a.add_argument(n,type=Path)
     a.add_argument('--denominators',type=int,default=5,choices=(5,6))
     a.add_argument('--channel',choices=('rigid-plus','rigid-minus'))
+    a.add_argument('--unpinched',type=Path,help='Write the original barred numerator rows for independent integration')
+    a.add_argument('--words',nargs='+',help='Select only a reversal-closed set of words for a scoped check')
     p=a.parse_args()
     m=p.denominators
     expected={j for j in C.census() if not j[2] and len(j[3])+1==m
               and (p.channel is None or j[1].startswith(p.channel+"/"))}
     assert len(expected)==(24 if m==5 else 10)//(1 if p.channel is None else 2)
+    if p.words:
+        words=set(p.words)
+        assert all(w[::-1] in words for w in words)
+        expected={key for key in expected if key[3] in words}
+        assert {key[3] for key in expected}==words
+
     data=p.journal.read_bytes()
     data=b'\n'.join(data.split(b'\n')[:-1])
     inp={tuple(r[:5]):r for line in data.splitlines() for _,r in [json.loads(line)] if tuple(r[:5]) in expected}
@@ -50,7 +58,10 @@ def main():
         assert w==encode(seen[(*key[:3],key[3][::-1],key[4]),q,h,k])
         if h==k==0:
             raw.append([key[1].split('/')[0],0,r,[[e,*a] for e,a in sorted(pol.items())]])
-    orig,g=C.G.produce({"denominator":den,"groups":raw})
+    original={"denominator":den,"groups":raw}
+    if p.unpinched:
+        p.unpinched.write_text(json.dumps(original,separators=(',',':'))+'\n')
+    orig,g=C.G.produce(original)
     d={"source_prefix_sha256":sha256(data+b'\n').hexdigest(),"word_count":len(inp),
        "rank_and_reversal_checks":len(seen),"raw_hat_ranks":[[h,k,n] for (h,k),n in sorted(hats.items())],
        "canonical_five_routes_by_channel":dict(Counter(c for c,*_ in g))}
