@@ -26,7 +26,7 @@ def integrate(route,poly,order):
     r=np.array(tuple(cn),float)
     pw=tuple(cn.values())
     m=len(pw);total=sum(pw)
-    assert m in (2,3) and sum(k==2 for k in pw)<=1 and max(pw)<=2
+    assert m in (2,3,4) and sum(k==2 for k in pw)<=1 and max(pw)<=2
     p,f=[],[]
     x,w=P.nodes(order,m-1)
     heat=P.heat_powers({e:complex(z) for e,z in poly.items() if z})

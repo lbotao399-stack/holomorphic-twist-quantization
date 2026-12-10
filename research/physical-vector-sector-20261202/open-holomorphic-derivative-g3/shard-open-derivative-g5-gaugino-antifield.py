@@ -40,7 +40,9 @@ class PrefixBarred(A.Barred):
                     if d<=1:yield t,a,b,q,d
         vertices=tuple(tuple(choices(v)) for v in seq)
         res=defaultdict(lambda:defaultdict(dict))
-        exterior_vectors=tuple(permutations(range(1,len(ext))))
+        m,k=getattr(self,"exterior_partition",(1,0))
+        assert m>=1 and 0<=k<m
+        exterior_vectors=tuple(q for q in permutations(range(1,len(ext))) if (q[0]-1)%m==k)
         def visit(ts,path,links,ex,ds,term_order,tail):
             i=len(ts)
             if i==n:
@@ -64,7 +66,7 @@ class PrefixBarred(A.Barred):
         return res
 
 def work(k):
-    j,i,fast=k
+    j,i,fast,parts,part=k
     g,f,p,w,m=j
     assert m=="raw" and g==5
     ch,kind=f.split("/")
@@ -77,25 +79,28 @@ def work(k):
     m=V.W.G.P.F.R.R
     vs={"c":m.g3,"q":m.g4,"r":G.A.U.jrigid(spin)}
     ring=(PrefixBarred if fast else A.Barred)(mom,pol,colors,False,factor)
+    ring.exterior_partition=(parts,part)
     ring.run(src,tuple(vs[z] for z in w),ext,g)
     F=V.R.M.R.dyadic
     rows=[[r,[[e,h,t,str(F(z))] for (e,h,t),z in sorted(p.items()) if z]]
           for r,p in sorted(ring.rows.items()) if any(p.values())]
     ring.color_key.cache_clear()
-    return [j,i,ring.counts,rows]
+    return [j,i,part,ring.counts,rows]
 
-def merge(j,by):
+def accumulate(by):
     val=defaultdict(lambda:defaultdict(lambda:S.QQ_I.zero))
     n=0
-    assert len(by)==len(source(j)[1])
-    for i,(_,ii,c,rs) in enumerate(by):
-        assert i==ii
+    for c,rs in by:
         n+=c
         for r,values in rs:
             for e,h,k,z in values:val[tuple(map(tuple,r))][tuple(e),h,k]+=S.QQ_I.from_sympy(S.sympify(z))
     rows=[[r,[[e,h,k,str(S.QQ_I.to_sympy(z))] for (e,h,k),z in sorted(p.items()) if z]]
           for r,p in sorted(val.items()) if any(p.values())]
-    return [*j,n,rows]
+    return n,rows
+
+def merge(j,by):
+    assert len(by)==len(source(j)[1]) and all(i==r[1] for i,r in enumerate(by))
+    return [*j,*accumulate((r[2],r[3]) for r in by)]
 
 def main():
     p=ArgumentParser()
@@ -108,7 +113,10 @@ def main():
     p.add_argument("--recheck",action="store_true")
     p.add_argument("--fast",action="store_true",help="Prune partial Wick paths before tensor contractions")
     p.add_argument("--workers",type=int,default=3)
+    p.add_argument("--parts",type=int,choices=(1,2,4),default=1,
+                   help="Persist disjoint assignments of the first vector leg inside a source term")
     a=p.parse_args()
+    assert a.parts==1 or a.fast
     todo=A.jobs(5,a.top)
     sig=sha256(repr(todo).encode()).hexdigest()
     whole={}
@@ -132,8 +140,19 @@ def main():
             shard[j,i]=r
     needed=[j for j in selected if a.recheck or j not in whole]
     if a.recheck:assert set(needed)<=whole.keys()
-    bits=[(j,i,a.fast) for j in needed for i in range(nfrag[j]) if (j,i) not in shard]
-    print("Source fragments",len(bits),"pending for",len(needed),"words",flush=True)
+    bits=[(j,i) for j in needed for i in range(nfrag[j]) if (j,i) not in shard]
+    partial={}
+    part_path=a.fragments.with_suffix(f".parts-{a.parts}.jsonl")
+    sig3=sha256(repr((sig2,a.parts,"first-vector-replay-v1")).encode()).hexdigest()
+    if a.parts>1 and part_path.exists():
+        for line in part_path.read_text().splitlines():
+            h,r=json.loads(line)
+            j,i,q=tuple(r[0]),r[1],r[2]
+            assert h==sig3 and j in nfrag and 0<=i<nfrag[j] and 0<=q<a.parts
+            assert (j,i,q) not in partial
+            partial[j,i,q]=r
+    todo_parts=[(j,i,a.fast,a.parts,q) for j,i in bits for q in range(a.parts) if (j,i,q) not in partial]
+    print("Source fragments",len(bits),"pending for",len(needed),"words;",len(todo_parts),"subparts pending",flush=True)
     def done(j,out):
         if j not in needed or any((j,i) not in shard for i in range(nfrag[j])):return
         row=merge(j,[shard[j,i] for i in range(nfrag[j])])
@@ -146,17 +165,33 @@ def main():
             whole[j]=json.loads(rr)
         needed.remove(j)
         print("Whole Wick word",*j,row[5],len(row[6]),flush=True)
-    with a.whole.open("a",buffering=1) as f:
+    with a.whole.open("a",buffering=1) as f,a.fragments.open("a",buffering=1) as z:
+        def finish_fragment(j,i):
+            if (j,i) in shard:return
+            if any((j,i,q) not in partial for q in range(a.parts)):return
+            c,rs=accumulate((partial[j,i,q][3],partial[j,i,q][4]) for q in range(a.parts))
+            rr=json.dumps([j,i,c,rs],separators=(",",":"))
+            z.write("["+json.dumps(sig2)+","+rr+"]\n")
+            shard[j,i]=json.loads(rr)
+            print(*j[1:4],"source term",i,c,flush=True)
+            done(j,f)
         for j in needed[:]:done(j,f)
-        if bits:
-            with Pool(a.workers) as workers,a.fragments.open("a",buffering=1) as z:
-                for row in workers.imap_unordered(work,bits,chunksize=1):
-                    j,i=tuple(row[0]),row[1]
-                    rr=json.dumps(row,separators=(",",":"))
-                    z.write("["+json.dumps(sig2)+","+rr+"]\n")
-                    shard[j,i]=json.loads(rr)
-                    print(*j[1:4],"source term",i,row[2],flush=True)
-                    done(j,f)
+        for j,i in bits:finish_fragment(j,i)
+        if todo_parts:
+            zparts=part_path.open("a",buffering=1) if a.parts>1 else None
+            try:
+                with Pool(a.workers) as workers:
+                    for row in workers.imap_unordered(work,todo_parts,chunksize=1):
+                        j,i,q=tuple(row[0]),row[1],row[2]
+                        rr=json.dumps(row,separators=(",",":"))
+                        assert (j,i,q) not in partial
+                        partial[j,i,q]=json.loads(rr)
+                        if zparts:
+                            zparts.write("["+json.dumps(sig3)+","+rr+"]\n")
+                            print(*j[1:4],"source term",i,"subpart",q,row[3],flush=True)
+                        finish_fragment(j,i)
+            finally:
+                if zparts:zparts.close()
     assert not needed
 
 if __name__=="__main__":main()

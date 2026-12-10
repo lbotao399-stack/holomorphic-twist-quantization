@@ -29,3 +29,13 @@ and local pole checks word by word. The controls do not use a marked
 differential as input. The six-denominator quintic amplitudes are
 not thereby established; the replay only records directly computed
 fragments.
+
+For especially long words the optional \`--parts 4\` divides the
+external vector permutations according to the exterior label
+assigned to the first available vector position. These partition
+classes are disjoint and exhaust the permutations; a monomial is
+emitted only once its four partitions have finished. Its exact
+coefficients are unchanged, including compared with archives
+already journaled without this option. A two-monomial quintic
+control reproduced the four routed rows and all 1,728 sites from
+eight separately computed partition receipts.

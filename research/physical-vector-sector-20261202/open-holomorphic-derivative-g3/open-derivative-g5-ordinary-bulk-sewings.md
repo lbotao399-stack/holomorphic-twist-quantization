@@ -19,11 +19,10 @@ cycle has a fixed vector-antifield root and one zero-degree
 ghost–gluino mixing vertex. For the five-field endpoints, the
 coupling census includes both cubic-only and one-quartic words.
 The necessary internal-species check leaves 28 candidate words
-for each channel from 42 Euler and 385 rigid raw words. No
-The filter retains all 41 previously nonzero order-four word entries
-and 32 checked order-five lower-endpoint word entries.
-assertion about cancellation after color or Lorentz contraction
-is made at this stage.
+for each channel from 42 Euler and 385 rigid raw words. The filter
+retains all 41 previously nonzero order-four word entries and all 32
+nonzero order-five lower-endpoint word entries. The filter does not
+assume any cancellations after color or Lorentz contraction.
 
 Any route difference within such a loop is the signed sum of
 a nonempty subset of its active external legs, after replacing the
