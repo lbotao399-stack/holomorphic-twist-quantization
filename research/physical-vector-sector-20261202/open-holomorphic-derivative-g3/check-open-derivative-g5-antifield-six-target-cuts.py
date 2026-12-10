@@ -70,6 +70,7 @@ def main():
     p.add_argument('journal',type=Path)
     p.add_argument('baseline',type=Path)
     p.add_argument('receipt',type=Path)
+    p.add_argument('--target-journal',type=Path,help='Optional disjoint targeted Wick words, checked against every available whole word')
     a=p.parse_args()
     reference=json.loads(a.baseline.read_text())
     prior=reference['box']['unreachable_signed_curvature_coefficients']
@@ -97,8 +98,23 @@ def main():
     rows=[]
     coefficients=defaultdict(lambda:S.S.Zero)
     words=[]
+    whole={}
     for line in raw.splitlines():
-        _,(g,ch,ext,word,kind,count,ws)=json.loads(line)
+        _,r=json.loads(line)
+        key=tuple(r[:5])
+        assert key not in whole
+        whole[key]=r
+    if a.target_journal:
+        prefix=a.target_journal.read_bytes()
+        assert prefix.endswith(b'\n')
+        for line in prefix.splitlines():
+            _,r=json.loads(line)
+            j=tuple(r[:5])
+            if j in whole:
+                assert r[6]==[v for v in whole[j][6] if tuple(map(tuple,v[0])) in supports],j
+            else:
+                whole[j]=r
+    for (g,ch,ext,word,kind),(_,_,_,_,_,count,ws) in sorted(whole.items()):
         assert g==5 and not ext and len(word)==5 and kind=='raw'
         words.append((ch,word))
         for r,ts in ws:
@@ -112,6 +128,7 @@ def main():
          'primary_and_control_exact_route_matches':sum(map(len,primary.values())),'baseline_path':a.baseline.name}
     out['residual_with_present_words']={k:str(S.expand(S.sympify(prior[k])+sum(z for (ch,l),z in coefficients.items() if l==k))) for k in targets}
     out['control_labels']=names
+    if a.target_journal:out['target_journal_sha256']=sha256(prefix).hexdigest()
     out['minus_status']='complete' if sum(ch.startswith('rigid-minus/') for ch,_ in words)==5 else 'incomplete'
     a.receipt.write_text(json.dumps(out,indent=2)+'\n')
     print('words',len(words),'cuts',len(rows),out['signed_barred_coefficients'],flush=True)
