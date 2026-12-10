@@ -48,8 +48,8 @@ def geometry_census():
     assert [tuple(row[0]) for row in exceptions]==[(0,2,4,1,3),(3,1,4,2,0)]
     return exceptions
 
-def verify(b):
-    z=json.loads(b)
+def verify(raw_bytes):
+    z=json.loads(raw_bytes)
     keys={(j,w,'barred') for w in U.words(5) for j in range(1,5)}
     assert len(z)==len(keys)==104 and keys=={tuple(x[:3]) for x in z}
     d=1
@@ -90,7 +90,7 @@ def verify(b):
            for (j,r),f in sorted(exceptional.items()) if f]
     exceptions=geometry_census()
     assert not extra,('a homogeneous route unexpectedly survives endpoint color',len(extra))
-    receipt={"raw_sha256":sha256(b).hexdigest(),"all_typed_rows":len(z),
+    receipt={"raw_sha256":sha256(raw_bytes).hexdigest(),"all_typed_rows":len(z),
         "species_compatible":sum(U.admissible(w) for j,w,*_ in z),
         "nonzero_words":sum(bool(r[4]) for r in z),"integer_denominator":d,
         "ordered_reversal_and_degree_checks":len(seen),"exact_affine_cofactor_checks":len(rseen),
