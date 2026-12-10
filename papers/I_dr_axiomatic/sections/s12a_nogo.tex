@@ -1,0 +1,192 @@
+% ============================================================================================
+% s12a_nogo: no symmetric regulator. A regularization that keeps lift, measure and master equation
+% at eps != 0 gives a freedom for s_1; the Konishi invariant is scheme independent and nonzero.
+% Local macros carry the prefix sNogo.
+% ============================================================================================
+\providecommand{\sNogoev}{\mathrm{ev}_\theta}
+\providecommand{\sNogoK}{\mathcal K}
+\providecommand{\sNogoI}{\mathcal I_{\rm m}}
+\providecommand{\sNogoR}{\mathsf R}
+
+\section{No symmetric regulator}\label{sec:nogo}
+
+\storyline{Can a regulator keep supersymmetry and gauge invariance at $\eps\neq0$ and give the Konishi anomaly?}{no, Theorem~\ref{thm:nogo}: the anomaly needs a lift, measure or master defect}
+
+\begin{definition}[Perturbative regularization]\label{def:reg}
+For $\eps\in(0,\eps_0)$ and a ring $\sNogoR$ of functions of $\eps$: a BV algebra $(\mathcal F_\eps,\{\cdot,\cdot\}_\eps,\Delta_\eps)$ with the rules of Axiom~\ref{ax:bracket}, a lift $\sharp:\mathcal F\to\mathcal F_\eps$ (Definition~\ref{def:lift}), and
+\begin{gather}
+S_{\rm tot}=S_0+\sum_{n\ge1}\hbar^nS^{\rm tot}_n,\qquad [\mathcal O]=\mathcal O^\sharp+\sum_{n\ge1}\hbar^n(Z_n\mathcal O)^\sharp,\qquad Z_n\in\operatorname{End}(\mathcal F)\otimes\sNogoR,\notag\\
+\sigma_\eps:=\{S_{\rm tot},-\}_\eps-\hbar\Delta_\eps,\qquad D_\eps:=\tfrac12\{S_{\rm tot},S_{\rm tot}\}_\eps-\hbar\Delta_\eps S_{\rm tot},\qquad \shb\ \text{by \eqref{s03:eq:shbar-sigma}},\label{s12a:eq:reg}\\
+\langle\Phi_1\cdots\Phi_m\,Y(x)\rangle_{\eps,\rm tree}=\langle\Phi_1\cdots\Phi_m\,(\rho_\eps Y)(x)\rangle_{\rm tree},\qquad \rho_\eps(\mathcal O^\sharp)=\mathcal O,\qquad \rho_\eps\{A,\mathcal O^\sharp\}_\eps=\{\rho_\eps A,\mathcal O\},\notag
+\end{gather}
+$\rho_\eps$: tree reduction on four-dimensional legs, $\rho_\eps S_0=S_{\rm cl}$, $\rho_\eps S^{\rm tot}_n\in\Oloc\otimes\sNogoR$ finite sums;
+the limit $\eps\to0$ is a renormalization of $S_{\rm int}$ (Axiom~\ref{ax:scheme}) obeying~\eqref{s03:eq:ward}.
+\end{definition}
+
+BMHV is one: $\mathcal F_\eps=\mathcal F_d$, $\Delta_\eps=\Delta_d$, $\sharp$ the $u$-lift, $\rho_\eps$ sets hat components to zero and spinor legs along $u$ (Lemma~\ref{lem:pp}).
+
+\begin{definition}[Symmetric regularization]\label{def:sym}
+A regularization of Definition~\ref{def:reg} is symmetric if, at every $\eps$ and on every $\mathcal O\in\mathcal F$,
+\begin{gather}
+\sigma_\eps(\mathcal O^\sharp)=(s_0\mathcal O)^\sharp+\hbar\{S^{\rm tot}_1,\mathcal O^\sharp\}_\eps+\mathrm O(\hbar^2),\qquad D_\eps=\mathrm O(\hbar^2),\label{s12a:eq:sym}\\
+\Longleftrightarrow\qquad \underbrace{E_\sharp=0}_{\text{lift defect}},\qquad \underbrace{\Delta_\eps\circ\sharp=0}_{\text{measure defect}},\qquad \underbrace{D_\eps\big|_{\hbar^0}=D_\eps\big|_{\hbar^1}=0}_{\text{master defect}}.\notag
+\end{gather}
+Supersymmetry and gauge invariance of operators, measure and action at $\eps\neq0$; Figure~\ref{s12a:fig:defects}.
+BMHV: $E_\sharp(\ft{}_A)\neq0$ (Lemma~\ref{lem:pp}(c)), $D_\eps|_{\hbar^0}=\Delta_0\neq0$ (Definition~\ref{s04:def:dsplit}), $\Delta_d\circ\sharp=0$.
+\end{definition}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small, >=Stealth,
+  dfc/.style={draw=RoyalBlue!80!black, line width=0.6pt, fill=RoyalBlue!5, rounded corners=1.5pt, text width=4.1cm, align=center, inner sep=3pt},
+  res/.style={draw=red, line width=0.7pt, rounded corners=1.5pt, text width=4.6cm, align=center, inner sep=3pt},
+  arr/.style={->, line width=0.55pt, draw=RoyalBlue!70!black}]
+\node[dfc] (L) at (0,1.15)  {lift defect $E_\sharp$\\[-1pt]{\scriptsize one-loop graphs at $x$: $\Cop$}};
+\node[dfc] (M) at (0,0)     {measure defect $\Delta_\eps\circ\sharp$\\[-1pt]{\scriptsize self-contraction at $x$}};
+\node[dfc] (D) at (0,-1.15) {master defect $D_\eps|_{\hbar^0,\hbar^1}$\\[-1pt]{\scriptsize loops through $D_\eps$: $\Cdef$}};
+\node[res] (K) at (6.4,0)   {Konishi invariant $\mathfrak K=\sNogoev(s_1\sNogoK)\neq0$\\[-1pt]{\scriptsize same in every scheme, Prop.~\ref{prop:konishi-inv}}};
+\node[dfc, text width=5.4cm] (S) at (6.4,-1.75) {symmetric (all three zero): $\mathfrak K=0$\\[-1pt]{\scriptsize Thm.~\ref{thm:sym-freedom}}};
+\foreach \a in {L,M,D}{\draw[arr] (\a.east) -- (K.west);}
+\draw[<->, dashed, line width=0.5pt, draw=black!50] (S.north) -- node[right, font=\scriptsize, xshift=2pt]{contradiction} (K.south);
+\end{tikzpicture}
+\caption{The three defects of a regularization at $\eps\neq0$ and the Konishi invariant. BMHV: $E_\sharp(\sNogoK)=0$,
+$\Delta_d\circ\sharp=0$, and $\mathfrak K$ comes from the master defect $\Delta_0$ through the defect cut $\Cdef$.}
+\label{s12a:fig:defects}
+\end{figure}
+
+\begin{theorem}[A symmetric regularization gives a freedom]\label{thm:sym-freedom}
+For a symmetric regularization, with $\Sigma_1:=\rho_\eps S^{\rm tot}_1\in\Oloc\otimes\sNogoR$ and every $\mathcal O\in\mathcal F$,
+\begin{equation}\label{s12a:eq:sym-freedom}
+\rbox{s_1\mathcal O=\lim_{\eps\to0}\Big(\{\Sigma_1,\mathcal O\}+s_0Z_1\mathcal O-Z_1s_0\mathcal O\Big)}
+\end{equation}
+\origin{action counterterm and operator counterterm; the operator cut, the defect cut and the self-contraction are zero}
+\end{theorem}
+
+\begin{proof}
+A graph with $L$ loops through a vertex of order $\hbar^k$, or through an inserted $\hbar^{-1}D_\eps|_{\hbar^k}$ joined to $\mathcal O^\sharp$, is of order $\hbar^{L+k}$.
+With $[\mathcal O]$ of~\eqref{s12a:eq:reg}, the inserted operator of~\eqref{s03:eq:shbar-sigma} minus $[s_0\mathcal O]$ is
+\begin{equation*}
+\begin{aligned}
+(\sigma_\eps-\hbar^{-1}D_\eps)[\mathcal O]-[s_0\mathcal O]={}&E_\sharp(\mathcal O)-\hbar^{-1}D_\eps\,[\mathcal O]\\
+&+\hbar\Big(\{S^{\rm tot}_1,\mathcal O^\sharp\}_\eps-\Delta_\eps\mathcal O^\sharp+\{S_0,(Z_1\mathcal O)^\sharp\}_\eps-(Z_1s_0\mathcal O)^\sharp\Big)+\mathrm O(\hbar^2)\\
+\overset{\eqref{s12a:eq:sym}}{=}{}&\hbar\Big(\{S^{\rm tot}_1,\mathcal O^\sharp\}_\eps+(s_0Z_1\mathcal O)^\sharp-(Z_1s_0\mathcal O)^\sharp\Big)+\big(\text{insertions of order }\hbar^2\big),
+\end{aligned}
+\end{equation*}
+since $E_\sharp(Z_1\mathcal O)=0$ and $\hbar^{-1}D_\eps=\mathrm O(\hbar)$ joined to $[\mathcal O]$ is of order $\hbar^{2}$. At $\hbar^1$ only trees remain; by~\eqref{s03:eq:sn} and $\rho_\eps$,
+\begin{equation*}
+\big\langle\Phi_1\cdots\Phi_m\,s_1\mathcal O\big\rangle_{\rm tree}=\lim_{\eps\to0}\Big\langle\Phi_1\cdots\Phi_m\big(\{\Sigma_1,\mathcal O\}+s_0Z_1\mathcal O-Z_1s_0\mathcal O\big)\Big\rangle_{\rm tree}.
+\end{equation*}
+Tree insertions fix elements of $\mathcal F$ (Definition~\ref{def:shbar}); the bracket is a finite sum over $\sNogoR$, so the limit is taken coefficientwise.
+\end{proof}
+
+\begin{definition}[Konishi operator, matter ideal, BPS point]\label{def:bps-point}
+Definition~\ref{def:general} with
+\begin{equation}\label{s12a:eq:H}
+\Wb=0,\qquad \partial_IW\big|_{\phi=0}=0,\qquad h\in\fg,\quad h^A\in\RR,\quad t_h:=h^At_A\neq0 .
+\end{equation}
+Konishi operator (the pair of Calculation~\ref{calc:konishi} at $x'=x''$, $J=I$ summed), matter ideal, Grassmann algebra, BPS configuration:
+\begin{gather}
+\sNogoK:=\bar\phi_I\psit{}^I,\qquad \sNogoI:=\big(\phi,\bar\phi,\Psi,F,\bar F,\text{their antifields}\big)\subset\mathcal F,\qquad \Lambda:=\Lambda[\theta_{\dot+},\theta_{\dot-}],\notag\\
+\bar\lambda_{\dot a}{}^A=h^A\theta_{\dot a},\qquad \ghc^A=-2h^A\ell^{\dot a}\theta_{\dot a}\ \ \big(\partial_{+\dot a}\ell^{\dot b}=\delta_{\dot a}{}^{\dot b},\ \partial_{-\dot a}\ell^{\dot b}=0,\ \ell(0)=0\big),\label{s12a:eq:point}\\
+\text{every other field and antifield}=0;\qquad \sNogoev(\mathcal O):=\mathcal O\big|_{\eqref{s12a:eq:point}}(0)\in\Lambda .\notag
+\end{gather}
+$(\cdots)$: the ideal of the listed letters and their derivatives.
+\end{definition}
+
+\begin{lemma}[The BPS point]\label{lem:bps-point}
+Under~\eqref{s12a:eq:H}, $\sNogoev:\mathcal F\to\Lambda$ is an even algebra homomorphism and
+\begin{resultbox}
+\begin{equation}\label{s12a:eq:bps-point}
+\begin{gathered}
+\sNogoev\circ s_0=0,\qquad \sNogoev(\sNogoI)=0,\qquad \sNogoK\in\sNogoI\cdot\sNogoI,\qquad s_0\sNogoK=0,\\
+\sNogoev\big(\operatorname{tr}_\cR(t_Ct_E)\,\bar\lambda_{\dot a}{}^C\bar\lambda^{\dot aE}\big)=2\operatorname{tr}_\cR(t_ht_h)\,\theta_{\dot+}\theta_{\dot-}\neq0 .
+\end{gathered}
+\end{equation}
+\end{resultbox}
+Hence $\operatorname{tr}_\cR(t_Ct_E)\bar\lambda_{\dot a}{}^C\bar\lambda^{\dot aE}\notin\im s_0$: its class in $\BPS_1$ is nonzero.
+\end{lemma}
+
+\begin{proof}
+$s_0$ is a derivation of the free algebra $\mathcal F$ of jets with $s_0\partial=\partial s_0$, and $\sNogoev$ is an algebra map:
+\begin{equation*}
+\sNogoev(s_0Y)=\sum_u\sNogoev(s_0u)\,\sNogoev\Big(\frac{\partial Y}{\partial u}\Big),\qquad\text{so it suffices that}\quad s_0u\big|_{\eqref{s12a:eq:point}}\equiv0\quad\text{for every letter }u .
+\end{equation*}
+On~\eqref{s12a:eq:point}, $C^A{}_{BC}h^Bh^C=0$ and $\partial\bar\lambda=\partial\partial\ghc=0$; by \eqref{eq:ft}, \eqref{s03:eq:Qminus}, \eqref{s02:eq:Qxi}, \eqref{s09:eq:var}:
+\begin{equation*}
+\begin{gathered}
+s_0\ghc^A=\tfrac g2C^A{}_{BC}\ghc^B\ghc^C\mapsto0,\qquad s_0\bar\lambda_{\dot a}{}^A=gC^A{}_{BC}\ghc^B\bar\lambda_{\dot a}{}^C\mapsto0,\qquad s_0V_{-\dot a}{}^A=-(\nabla_{-\dot a}\ghc)^A\mapsto0,\\
+s_0V_{+\dot a}{}^A=-(\nabla_{+\dot a}\ghc)^A-2\bar\lambda_{\dot a}{}^A\mapsto2h^A\theta_{\dot a}-2h^A\theta_{\dot a}=0,\qquad s_0\lambda_\pm{}^A,\ s_0D^A\in(V,\lambda,D,\partial\bar\lambda),\\
+s_0\ghc'\in(V,\ghc'^\ddagger),\qquad s_0(\sNogoI)\subset\sNogoI,\qquad s_0\Phi^\ddagger=\pm\frac{\delta S_{\rm cl}}{\delta\Phi}\in\big(V,\lambda,D,\ghc',\partial\bar\lambda,\partial\partial\ghc,\text{antifields}\big),\\
+\text{up to }\sNogoI+\C\,\partial_IW(0)+\C\,\partial^I\Wb(0),\qquad \partial_IW(0)=\partial^I\Wb(0)=0\quad\text{by~\eqref{s12a:eq:H}} .
+\end{gathered}
+\end{equation*}
+Matter: $\sNogoev(\sNogoI)=0$ and $\bar\phi_I,\psit{}^I\in\sNogoI$; with $Q_\xi\bar\phi=0$, \eqref{s09:eq:letters} and the invariant pairing $\bar\phi_I\psit{}^I$,
+\begin{equation*}
+s_0\sNogoK=-\ii\sqrt2\,\bar\phi_I\,\partial^I\Wb(\bar\phi)=0,\qquad
+\sNogoev\big(\operatorname{tr}_\cR(t_Ct_E)\bar\lambda_{\dot a}{}^C\bar\lambda^{\dot aE}\big)=\operatorname{tr}_\cR(t_ht_h)\,\theta_{\dot a}\varepsilon^{\dot a\dot b}\theta_{\dot b}=2\operatorname{tr}_\cR(t_ht_h)\,\theta_{\dot+}\theta_{\dot-},
+\end{equation*}
+and $\operatorname{tr}_\cR(t_ht_h)>0$ for the Hermitian $t_h\neq0$. An $s_0$-exact $X$ has $\sNogoev(X)=0$.
+\end{proof}
+
+\begin{proposition}[Every regularization is a prescription]\label{prop:reg-presc}
+A regularization of Definition~\ref{def:reg} has the renormalized correlators of a prescription $(S'_n,\delta'_n)$ of Definition~\ref{s03:def:freedoms}, and
+\begin{equation}\label{s12a:eq:reg-presc}
+\shb^{\rm reg}=\shb',\qquad s_1'\mathcal O=s_1\mathcal O+\{S'_1-S_1,\mathcal O\}+s_0(\delta'_1-\delta_1)\mathcal O-(\delta'_1-\delta_1)s_0\mathcal O .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Axiom~\ref{ax:scheme} on the interaction with antifields and the sources $J$ of Axiom~\ref{ax:qap}:
+\begin{equation*}
+\mathcal Z^{\rm reg}=\mathcal Z\circ T,\qquad S'_n-S_n\ \text{from}\ T_n(S_{\rm int}),\qquad \delta'_n-\delta_n\ \text{from}\ dT_{S_{\rm int}}.
+\end{equation*}
+Both obey~\eqref{s03:eq:ward}; at $\mathcal O_r=\Phi_r$ it gives $\langle\Phi_1\cdots\Phi_m[\shb\mathcal O](x)\rangle$ from $[\mathcal O]$ and $[\shb\Phi_r]$:
+\begin{equation*}
+\big\langle\cdots[\shb\Phi](y)\cdots\big\rangle=\big\langle\cdots\big[\{S_{\rm tot},\Phi\}\big](y)\cdots\big\rangle=\pm\hbar\,\frac{\delta}{\delta\Phi^\ddagger(y)}\big\langle\cdots\big\rangle,
+\end{equation*}
+antifield derivatives of one generating functional: $\shb^{\rm reg}=\shb'$. In Theorem~\ref{thm:origin}, $\Cop,\Cdef$ hold $S_0$, $\sharp$ only; $\FS$, $\FO$ give~\eqref{s12a:eq:reg-presc}.
+\end{proof}
+
+\begin{proposition}[The Konishi invariant]\label{prop:konishi-inv}
+Under~\eqref{s12a:eq:H}, $\sNogoev(s_1\sNogoK)$ is the same for every prescription and every regularization of Definition~\ref{def:reg}:
+\begin{equation}\label{s12a:eq:frakK}
+\rbox{\mathfrak K:=\sNogoev\big(s_1\sNogoK\big)=\frac{\ii\sqrt2\,g^2}{8\pi^2}\operatorname{tr}_\cR(t_ht_h)\,\theta_{\dot+}\theta_{\dot-}=\ii\sqrt2\,\alpha_g\operatorname{tr}_\cR(t_ht_h)\,\theta_{\dot+}\theta_{\dot-}\neq0}
+\end{equation}
+\origin{defect cut $\Cdef$; the operator cut is zero on $\sNogoK$, and $\FS$, $\FO$ and every change of prescription vanish under $\sNogoev$}
+\end{proposition}
+
+\begin{proof}
+By~\eqref{s12a:eq:reg-presc} and Lemma~\ref{lem:bps-point}, a derivation mapping $\sNogoI\cdot\sNogoI$ into $\sNogoI$:
+\begin{equation*}
+\sNogoev\{S'_1-S_1,\sNogoK\}=0,\qquad \sNogoev\big(s_0(\delta'_1-\delta_1)\sNogoK\big)=0,\qquad (\delta'_1-\delta_1)s_0\sNogoK=0 .
+\end{equation*}
+Theorem~\ref{thm:origin}: $\Cop(\sNogoK)=0$ ($E_\sharp(\bar\phi_I\psit{}^I)=0$, \eqref{s09:eq:letters}), $\FS(\sNogoK),\FO(\sNogoK)\in\sNogoI+\im s_0$; $\Cdef$ is Calculation~\ref{calc:konishi}:
+\begin{equation*}
+\begin{aligned}
+\sNogoev\big(s_1\sNogoK\big)&=\sNogoev\big(\hbar^{-1}\Cdef(\sNogoK)\big)\overset{\eqref{s09:eq:konishi}}{=}\frac{\ii\sqrt2g^2}{32\pi^2}\operatorname{tr}_\cR(t_Ct_E)\,\sNogoev\big(\sOninepair{\ghc^C}{\ghc^E}\big|_{x'=x''}\big),\\
+&=\frac{\ii\sqrt2g^2}{32\pi^2}\operatorname{tr}_\cR(t_ht_h)\cdot\tfrac12\cdot(-2\theta_{\dot a})(-2\theta^{\dot a})=\frac{\ii\sqrt2g^2}{32\pi^2}\operatorname{tr}_\cR(t_ht_h)\cdot4\,\theta_{\dot+}\theta_{\dot-},
+\end{aligned}
+\end{equation*}
+by $\sOninepair XY|_{x'=x''}=\tfrac12(\partial_{+\dot a}X)(\partial_+{}^{\dot a}Y)$ ($\int_{R_1}=\tfrac12$) and $\sNogoev(\partial_{+\dot a}\ghc^C)=-2h^C\theta_{\dot a}$; the gaugino form of~\eqref{s09:eq:konishi} with Lemma~\ref{lem:bps-point} gives the same value.
+\end{proof}
+
+\begin{theorem}[No symmetric regulator]\label{thm:nogo}
+Under~\eqref{s12a:eq:H}: every regularization of Definition~\ref{def:reg} has $\sNogoev(s_1\sNogoK)=\mathfrak K\neq0$, and every symmetric one has $\sNogoev(s_1\sNogoK)=0$. Hence
+\begin{resultbox}
+\begin{equation}\label{s12a:eq:nogo}
+\begin{gathered}
+\text{no regularization of Definition~\ref{def:reg} is symmetric:}\qquad E_\sharp\neq0\quad\text{or}\quad\Delta_\eps\circ\sharp\neq0\quad\text{or}\quad D_\eps\neq\mathrm O(\hbar^2);\\
+\text{BMHV:}\qquad \mathfrak K=\sNogoev\big(\hbar^{-1}\Cdef(\sNogoK)\big),\qquad \sNogoev\big(\hbar^{-1}\Cop(\sNogoK)\big)=0 .
+\end{gathered}
+\end{equation}
+\end{resultbox}
+\origin{the Konishi anomaly is carried by a defect at $\eps\neq0$; in BMHV by the master defect $\Delta_0$}
+\end{theorem}
+
+\begin{proof}
+First claim: Propositions~\ref{prop:reg-presc} and~\ref{prop:konishi-inv}. Second: Theorem~\ref{thm:sym-freedom} at $\mathcal O=\sNogoK$ and Lemma~\ref{lem:bps-point},
+\begin{equation*}
+\sNogoev\big(s_1\sNogoK\big)=\lim_{\eps\to0}\Big(\underbrace{\sNogoev\{\Sigma_1,\sNogoK\}}_{\{\Sigma_1,\sNogoK\}\in\sNogoI}+\underbrace{\sNogoev\big(s_0Z_1\sNogoK\big)}_{\sNogoev\circ s_0=0}-\underbrace{\sNogoev\big(Z_1s_0\sNogoK\big)}_{s_0\sNogoK=0}\Big)=0,
+\end{equation*}
+$\sNogoev$ linear on the finite sums over $\sNogoR$. A symmetric regularization would give $\mathfrak K=0$, against~\eqref{s12a:eq:frakK}. BMHV: proof of Proposition~\ref{prop:konishi-inv}.
+\end{proof}

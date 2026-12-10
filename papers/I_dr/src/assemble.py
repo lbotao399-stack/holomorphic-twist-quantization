@@ -135,6 +135,14 @@ SIGN_FIXES = [
      r"a = -2z_V - \frac{g^2 C_2(\fg)}{24\pi^2},"),
     (r"a + b = -4z_g + \frac{g^2 C_2(\fg)}{24\pi^2}",
      r"a + b = -4z_g - \frac{g^2 C_2(\fg)}{24\pi^2}"),
+    # BMHV lift (author comment 2026-12-09): s_0 lives at d = 4; its d-dimensional representative is a choice of lift,
+    # and {S_d, D^A}_d differs from the lift of s_0 D^A by an evanescent hat term (zero on four-dimensional legs)
+    (r"Projecting external spinors along a fixed unit vector $s_{0,\hat{\alpha}} \in \widehat{\mathcal{S}}$ makes every local operator unambiguous and fixes the $d$-dimensional bracket on each letter.",
+     r"Projecting external spinors along a fixed unit vector $s_{0,\hat{\alpha}} \in \widehat{\mathcal{S}}$ chooses a $d$-dimensional lift $\mathcal{O}\mapsto\mathcal{O}^\sharp$ of every local operator. The differential $s_0$ acts on four-dimensional operators only, so the representative $(s_0\mathcal{O})^\sharp$ is part of the choice, and the lemma lists the lift defects $\{S_d,\mathcal{O}^\sharp\}_d-(s_0\mathcal{O})^\sharp$; below, $s_0X$ on the right of a $d$-dimensional bracket stands for $(s_0X)^\sharp$."),
+    (r"$\{S_d, V_{-\dot{a}}{}^A\}_d = s_0V_{-\dot{a}}{}^A$ and $\{S_d, D^A\}_d = s_0D^A$;",
+     r"$\{S_d, V_{-\dot{a}}{}^A\}_d = s_0V_{-\dot{a}}{}^A$, while $\{S_d, D^A\}_d - s_0D^A = \bar{\xi}\gamma_5\hat{\gamma}^m(\hat{\nabla}_m\lambda)^A$ is evanescent, with vanishing tree insertions on four-dimensional legs (the lift $(s_0D^A)^\sharp := \{S_d, D^A\}_d$ removes it);"),
+    (r"has the same product form, which gives~(b).",
+     r"has the same product form, which gives~(b) for the first four letters; for $D^A$ the hat part $\bar{\xi}\gamma_5\hat{\gamma}^m(\hat{\nabla}_m\lambda)^A$ of the $D^\ddagger$ vertex remains, and it carries $\hat{p}$ or $\hat{V}$, both zero on external legs."),
 ]
 FIX_HITS = [0] * len(SIGN_FIXES)
 
