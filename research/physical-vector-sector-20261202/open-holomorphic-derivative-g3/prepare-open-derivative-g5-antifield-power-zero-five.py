@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract the completed endpoint-free five-denominator linear antifield subtotal."""
+"""Extract a reversal-closed endpoint-free linear antifield subtotal."""
 from argparse import ArgumentParser
 from collections import Counter
 from hashlib import sha256
@@ -14,22 +14,27 @@ C=SourceFileLoader('af_audit',str(H/'check-open-derivative-g5-ordinary-gaugino-a
 def main():
     a=ArgumentParser()
     for n in ('journal','grouped','metadata'):a.add_argument(n,type=Path)
+    a.add_argument('--denominators',type=int,default=5,choices=(5,6))
+    a.add_argument('--channel',choices=('rigid-plus','rigid-minus'))
     p=a.parse_args()
-    expected={j for j in C.census() if not j[2] and len(j[3])==4}
+    m=p.denominators
+    expected={j for j in C.census() if not j[2] and len(j[3])+1==m
+              and (p.channel is None or j[1].startswith(p.channel+"/"))}
+    assert len(expected)==(24 if m==5 else 10)//(1 if p.channel is None else 2)
     data=p.journal.read_bytes()
     data=b'\n'.join(data.split(b'\n')[:-1])
     inp={tuple(r[:5]):r for line in data.splitlines() for _,r in [json.loads(line)] if tuple(r[:5]) in expected}
-    assert set(inp)==expected and len(inp)==24
+    assert set(inp)==expected,("missing endpoint-free words",sorted(expected-set(inp)))
     den=1
     seen={}
     hats=Counter()
     for key,r in sorted(inp.items()):
         for q,ts in r[6]:
             r=tuple(map(tuple,q))
-            assert len(r)==5
+            assert len(r)==m
             C.pinch_check(r)
             for e,h,k,z in ts:
-                assert (h==k==0 or (k>=1 and h%2==0)) and sum(e)+h<=5
+                assert (h==k==0 or (k>=1 and h%2==0)) and sum(e)+h<=2*m-5
                 hats[h,k]+=1
                 a=C.J.parts(z)
                 den=lcm(den,*(x.denominator for x in a))

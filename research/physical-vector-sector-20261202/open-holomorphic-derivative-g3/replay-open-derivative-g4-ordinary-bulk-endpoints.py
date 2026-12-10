@@ -128,6 +128,11 @@ def compute(job):
             for key,z in row.items():arows[r][key]+=factor*J.dyadic(z)
         for r,row in uv.rows.items():
             for t,z in row.items():lrows[r][t]+=factor*J.dyadic(z)*(1 if t==0 else -2)/J.M.P.D.ANGULAR_SCALE
+    return reduce_bulk_rows(job,arows,lrows,records)
+
+def reduce_bulk_rows(job,arows,lrows,records):
+    g,which,j,item=job
+    mom,pol,ext,cs,w=item
     out=[]
     tot=[ZERO,ZERO,ZERO]
     for r in sorted(arows.keys()|lrows.keys()):

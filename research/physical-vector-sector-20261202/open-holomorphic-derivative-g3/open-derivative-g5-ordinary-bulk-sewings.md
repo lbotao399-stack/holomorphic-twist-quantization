@@ -56,3 +56,22 @@ with the reduced subtotal within \`3.28e-8\`. This is a partial
 bulk contribution, not a full Ward subtraction or a determination
 of the renormalized differential. The four- and five-field bulk
 loops are not included.
+
+## Word-level restart of the high-valence calculation
+
+The ordinary bulk replay can now journal each actual vertex word
+before reduction instead of requiring an entire Euler or rigid
+packet to finish in one run. The journal retains the exact routed
+barred and evanescent numerators and independent Cartesian UV
+residues. A packet is reduced only after every word has been
+assembled, so repeated-denominator soft conditions are tested on
+the full packet rather than asserted term by term. The refactored
+packet reducer agrees exactly with archived Euler and rigid
+valence-three spectator-123 receipts, including all routed
+numerators, pole, finite and hatted terms.
+
+For the upper bulk calculation:
+```sh
+python replay-open-derivative-g5-bulk-word-journal.py out/bulk-upper.json \
+  --journal out/bulk-upper.words.jsonl --valence 5 --fast
+```
