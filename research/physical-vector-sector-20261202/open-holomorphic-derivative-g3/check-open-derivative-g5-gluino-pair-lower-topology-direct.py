@@ -15,6 +15,7 @@ A=load("fast-open-derivative-g5-mixed-upper-laurent")
 P=load("check-open-derivative-g5-ordinary-vector-pentagon-parameter")
 A.install()
 F=A.F
+RADIAL=None
 
 def calc(t):
     r,d,num,orders=t
@@ -27,7 +28,7 @@ def calc(t):
     inp={e:complex(z) for e,z in pol.items()}
     values=[]
     for order in orders:
-        pole,xi=P.simplex(r,inp,order)
+        pole,xi=RADIAL.rule(P,r,inp,order,radial=True) if RADIAL else P.simplex(r,inp,order)
         assert abs(pole)<1e-12
         values.append(xi)
     return r,str(f),{str(s):q for s,q in reps.items()},reduced,values
@@ -38,7 +39,13 @@ def main():
     a.add_argument("--factors",type=int,choices=(4,5),default=4)
     a.add_argument("--orders",type=int,nargs='+',default=(12,18,24))
     a.add_argument("--workers",type=int,default=4)
+    a.add_argument("--radial",action="store_true",help="Use the two-largest-coordinate compiled radial quadrature")
+    a.add_argument("--resume",type=Path,help="Persistent journal for completed canonical geometries")
     x=a.parse_args()
+    global RADIAL
+    if x.radial:
+        RADIAL=load("finite-ordinary-simplex-sector")
+        RADIAL.library()
     keys={k for k in L.checklist() if len(k[3])+1==x.factors}
     b=x.journal.read_bytes()
     if not b.endswith(b'\n'):b=b[:b.rfind(b'\n')+1]
@@ -63,8 +70,39 @@ def main():
         inp["groups"].append(["gluino-pair",0,r,terms])
     _,g=L.G.produce(inp)
     print('factors',x.factors,'jobs',len(rows),'routes',len(raw),'canonical',len(g),flush=True)
-    with Pool(x.workers) as pool:
-        ret=pool.map(calc,[(tuple(map(tuple,r)),d,ps,x.orders) for _,r,d,ps in g],chunksize=1)
+    tasks=[(tuple(map(tuple,r)),d,ps,tuple(x.orders)) for _,r,d,ps in g]
+    order=[row[0] for row in tasks]
+    assert len(set(order))==len(order)
+    signature=sha256(repr(("compiled-two-largest",tasks) if x.radial else tasks).encode()).hexdigest()
+    seen={}
+    if x.resume is not None and x.resume.exists():
+        with x.resume.open('rb+') as f:
+            old=f.read()
+            if old and not old.endswith(b'\n'):
+                # An interrupted final write cannot identify a completed row.
+                old=old[:old.rfind(b'\n')+1]
+                f.truncate(len(old))
+            for line in old.splitlines():
+                sig,rr,expr,rep,reduced,values=json.loads(line)
+                route=tuple(map(tuple,rr))
+                assert sig==signature and route in order and route not in seen
+                assert len(values)==len(x.orders)
+                seen[route]=(route,expr,rep,complex(reduced),list(map(complex,values)))
+    pending=[task for task in tasks if task[0] not in seen]
+    print('journal completed',len(seen),'remaining',len(pending),flush=True)
+    if pending:
+        fh=x.resume.open('a',buffering=1) if x.resume is not None else None
+        try:
+            with Pool(x.workers) as pool:
+                for route,expr,rep,reduced,values in pool.imap_unordered(calc,pending,chunksize=1):
+                    assert route not in seen
+                    if fh is not None:
+                        fh.write(json.dumps([signature,route,expr,rep,str(reduced),list(map(str,values))],separators=(',',':'))+'\n')
+                    seen[route]=(route,expr,rep,reduced,values)
+                    print('direct geometry',len(seen),'of',len(order),flush=True)
+        finally:
+            if fh is not None:fh.close()
+    ret=[seen[r] for r in order]
     def add(y):return complex(fsum(z.real for z in y),fsum(z.imag for z in y))
     m=add([mr for r,f,rep,mr,v in ret])
     co=[]
@@ -72,7 +110,7 @@ def main():
         dd=add([v[i] for r,f,rep,mr,v in ret])
         co.append({"order":order,"literal_direct":str(-dd/4),"absolute_difference":abs(m-dd)/4})
     assert co[-1]["absolute_difference"]<1e-7,co[-1]
-    d={"journal_prefix_sha256":sha256(b).hexdigest(),"factors":x.factors,"jobs":len(rows),
+    d={"journal_prefix_sha256":sha256(b).hexdigest(),"factors":x.factors,"rule":"two-largest-coordinate radial" if x.radial else "fully ordered coordinates","jobs":len(rows),
        "ordered_reversal_checks":len(raw),"canonical_groups":len(g),"literal_reduced":str(-m/4),
        "comparisons":co,"rows":[[r,f,p] for r,f,p,mr,v in ret]}
     x.dest.write_text(json.dumps(d,separators=(',',':'))+'\n')

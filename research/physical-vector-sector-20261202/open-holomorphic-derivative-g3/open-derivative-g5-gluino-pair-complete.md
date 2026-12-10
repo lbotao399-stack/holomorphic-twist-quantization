@@ -14,7 +14,7 @@ All finite values below are in literal units of `g^5/(4 pi)^2`.
 | 6 | `-0.915086107853 - 1.435884540895 i` |
 | Complete intrinsic two-gluino sum | `-4.951080440658 + 4.183630071965 i` |
 
-The pentagon entry is the audited lower dimensional reduction minus the separately integrated triangle and box packets. The lower aggregate changes by less than `4.2e-11` between quadrature orders 23 and 29. The [direct sum of the original 16 hexagon geometries](open-derivative-g5-gluino-pair-upper-direct-comparison.json) independently agrees to 9.04e-8 without an affine pinch. The independent direct pentagon check is separate from the dimensional result.
+The pentagon entry is the audited lower dimensional reduction minus the separately integrated triangle and box packets. The lower aggregate changes by less than `4.2e-11` between quadrature orders 23 and 29. The [direct sum of the original 16 hexagon geometries](open-derivative-g5-gluino-pair-upper-direct-comparison.json) independently agrees to 9.04e-8 without an affine pinch. The [direct pentagon sum](open-derivative-g5-gluino-pair-lower-five-radial.json) covers all 51 unpinched geometries and agrees with the separately integrated dimensional result to 3.07e-12. All four original-propagator families therefore have a direct integration check.
 
 Adding the [three prior linear channels](open-derivative-g5-mixed-complete-finite.md), namely the ordinary pure-vector, vector-antifield and shifted-antighost contributions, gives a partial incoming sum. With the dimensional regulator `d=4-2 epsilon` and renormalization scale squared set to one, it is
 `7/(3 epsilon) - 10.504247011045 + 9.431686136454 i`
