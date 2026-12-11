@@ -3,6 +3,7 @@
 from argparse import ArgumentParser
 from collections import Counter
 from importlib.machinery import SourceFileLoader
+from hashlib import sha256
 from math import prod
 from multiprocessing import Pool
 from pathlib import Path
@@ -46,6 +47,7 @@ def main():
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--workers",type=int,default=1)
     p.add_argument("--archive",type=Path)
+    p.add_argument("--journal",type=Path,help="Checkpoint exact reduced routes with an input signature")
     a=p.parse_args()
     inp=[json.loads(path.read_text()) for path in a.paths]
     x=inp[0]
@@ -56,8 +58,33 @@ def main():
     by_count=Counter(len(r[0])+1 for r in rows)
     vals=(R if family=="rigid" else G).grouped(rows)
     tasks=[(family,(r,dict(t[0]),t[1],t[2],*map(dict,t[3:]))) for r,t in sorted(vals.items()) if any(t)]
-    with Pool(a.workers) as pool:
-        got=list(pool.imap(work,tasks))
+    sig=sha256(b"ordinary-outgoing-master-checkpoint-v1\0"+b"\0".join(
+        sha256(q.read_bytes()).digest() for q in a.paths)).hexdigest()
+    tag=lambda r:tuple(map(tuple,r))
+    expected={tag(t[1][0]) for t in tasks}
+    seen={}
+    if a.journal and a.journal.exists():
+        for line in a.journal.read_text().splitlines():
+            signature,row=json.loads(line)
+            k=tag(row[0])
+            assert signature==sig and k in expected and k not in seen
+            seen[k]=row
+    active=[t for t in tasks if tag(t[1][0]) not in seen]
+    if active:
+        outstream=a.journal.open("a",buffering=1) if a.journal else None
+        try:
+            with Pool(a.workers) as pool:
+                for row in pool.imap_unordered(work,active,chunksize=1):
+                    k=tag(row[0])
+                    assert k in expected and k not in seen
+                    seen[k]=row
+                    if outstream:
+                        outstream.write(json.dumps([sig,row],separators=(",",":"))+"\n")
+                        print("Reduced outgoing",family,len(seen),len(expected),k,flush=True)
+        finally:
+            if outstream:outstream.close()
+    assert seen.keys()==expected
+    got=[seen[tag(t[1][0])] for t in tasks]
     factor=-S.Rational(1,4)
     ss=[S.expand(sum(S.sympify(r[k]) for r in got)) for k in (1,2,3)]
     if a.archive:
