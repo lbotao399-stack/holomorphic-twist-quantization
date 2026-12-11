@@ -73,3 +73,16 @@ again before committing, snapshot the live folder and port every hunk since the 
   term 1.000000000000, residual ≤ 7e-15; not removable by covariant F/δ-coloured P, Z, W pair terms (0.58–0.74).
 - Not in the PDF (open): covariant word (∇f̃)_A f̃_B not run; Φ‡ ≠ 0 and ξ² channels; δ₁ on letters + pairs only; d-tensor δ₁; ḃ = 0.
 - §7 equations after (7.11) renumber by +1 (new (7.12)).
+
+## 2026-12-11 (fan kernel in DR) — Paper I axiomatic §10.1: every loop order in dimensional regularization
+- Live author folder checked before commit: no files newer than this log (newest content 2026-12-02); origin/main = 06a3782.
+- New blue subsection §10.1 (s11:sec:drfan): Axiom 10.11 (split gauge, fans, heat-kernel value, cited II, III, LLC, BGKWY),
+  Def 10.12 (Dolbeault lines with d-dim denominators, hat cut −q̂²/q², contact line), Lemma 10.13 (hat Gaussian
+  εU^ε∂_c log U, Euler Σ_c t_c∂_c log U = L), Lemma 10.14 (Ohm's law: every cut = t_c × one common factor; chain
+  saturation; contact line 0; all-n form of II (5.21)), Prop 10.15 (red box 10.23: lim_{d→4} of every fan = fan kernel
+  on R_n, via Kirchhoff map and Γ(1+nε)), Calc 10.16 (Γ_2, eight cotrees, 1/24), Cor 10.17 (HK vs DR partitions of unity;
+  Feynman parameters at n = 1), Cor 10.18 (Paper I's scheme: n = 1, 2 exact; every n under III Prop S.5.6(2)).
+- Figures 10.5 (fan, cuts, saturation), 10.6 (cotrees), 10.7 (R_1 chambers vs DR weights). Results-table row added.
+- Checks stage39/dr_fan (closed_form, cramer, forms, flat: exact, n ≤ 4; weights_n Monte Carlo). main.pdf 60 pages.
+- Not in the PDF (open): Feynman-gauge BMHV graphs at n ≥ 3; d-dim acZ lines; hat-odd remainder of the Feynman-gauge cut;
+  a local d-dim action producing split-gauge lines; III grading item (2) status (Remark S.5.7).

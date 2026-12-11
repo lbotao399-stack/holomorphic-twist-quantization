@@ -377,3 +377,302 @@ Q_n\mathcal O & \text{Theorem~II.\IIref{thm:q2-general} at }n=2 & \frac1{(n+1)!}
 \end{array}
 \end{equation}
 \end{axiom}
+
+% -----------------------------------------------------------------------------------------------
+% Every loop order in dimensional regularization: the fan kernel (stage39/dr_fan). All new text in blue.
+\subsection{{\color{blue}The fan kernel at every loop order in dimensional regularization}}\label{s11:sec:drfan}
+
+{\color{blue}Split-gauge lines with $d$-dimensional denominators obey Ohm's law; each fan of $\shb\mathcal O$ then integrates to the flat kernel on $R_n$ (Figure~\ref{s11:fig:drfan}).}
+
+\begin{axiom}[{\color{blue}Input: split gauge, fans, heat kernel~\cite{PaperII,PaperIII,LLC,BGKWY}}]\label{s11:ax:fan}
+\color{blue}(1) Split gauge (Lemma~II.\IIref{lem:gauges}); a Dolbeault line $f$ carries a one-form, letters sit at $\dd x=0$, a vertex $v$ integrates $\dd^2x_v^-$:
+\begin{equation}\label{s11:eq:splitgauge}
+\begin{gathered}
+\Qsplit=\iota\dbar^*\pi+(-\nabla^2)\PacZ,\qquad [\QBV+\dsusy,\Qsplit]=(-\nabla^2)\mathbf 1,\\
+P^{\rm split}(\eps,L)=(\iota\otimes\iota)\Phol(\eps,L)+\Delta_{\eps,L}\PacZ,\\
+\Phol:\ q_{f,+\dot a}\dd x_f^{-\dot a},\qquad \dd x_f=\dd x_{\rm head}-\dd x_{\rm tail},\qquad \dd^2x_v^-=\dd x_v^{-\dot+}\dd x_v^{-\dot-}.
+\end{gathered}
+\end{equation}
+(2) Fans $\Gamma_n$ (Proposition~III.\IIIref{prop:sn-fan}): spokes $t_r$ (letters to $v_r$), chain lines $u_r$ ($v_{r-1}$ to $v_r$), outputs $E(p_1)$ at $v_0$, $E'(p_2)$ at $v_n$:
+\begin{equation}\label{s11:eq:kirchhoff}
+\begin{gathered}
+a_r=\textstyle\sum_{j\ge r}\alpha_j,\quad b_r=\sum_{j<r}\beta_j,\quad \mu_r=\alpha_{r-1}\beta_r-\alpha_r\beta_{r-1},\quad \nu_r=a_rb_{r+1}-b_ra_{r+1},\quad (\alpha,\beta)\in R_n,\\
+q_{t_r}=\alpha_rp_1+\beta_rp_2,\qquad q_{u_r}=-a_rp_1+b_rp_2,\qquad t_r=\frac{\tau}{\nu_r},\qquad u_r=\frac{\tau\mu_r}{\nu_{r-1}\nu_r},\\
+U=\frac{\tau^n}{\prod_{r=0}^n\nu_r},\quad \Big|\frac{\partial(t,u)}{\partial(\tau,\alpha,\beta)}\Big|=\frac{\tau^{2n}}{\prod_{r=0}^n\nu_r^3},\quad \vol R_n=\frac1{(n!)^2(n+1)!}.
+\end{gathered}
+\end{equation}
+(3) Heat kernel (HK): $\Khol_\eps$ cuts line $c$ of $\Gamma_n^c$, $t_c=\eps\le t_f$; the chambers $R_n\cap\{t_c=\min_ft_f\}$ tile $R_n$ (Lemma~III.\IIISref{supp:lem-cut-integrals}):
+\begin{equation}\label{s11:eq:hk-fan}
+\begin{aligned}
+\lim_{\eps\to0}\sum_c(-1)^{c-1}A^{\rm HK}_{\Gamma_n^c}=\frac{1}{(32\pi^2)^n}\,&(\shol X_0)_{EU_0}\{U_0,V_1\}(\shol X_1)_{V_1U_1}\cdots\{U_{n-1},V_n\}(\shol X_n)_{V_nE'}\\
+&\times\int_{R_n}\!\dd^n\alpha\,\dd^n\beta\,\big(\partial_{+\dot a}\otimes\partial_+{}^{\dot a}\big)^nE\big(x(\alpha)\big)\,E'\big(x(\beta)\big),\qquad x(\alpha)=\textstyle\sum_r\alpha_rx_r,
+\end{aligned}
+\end{equation}
+the summand of~(III.\IIISref{supp:eq-sum-fan}) for one fan; letters by Lemma~III.\IIISref{supp:lem-hol-fan}(2)~\cite[Theorem~5.1]{LLC}.
+\end{axiom}
+
+\begin{definition}[{\color{blue}Dimensionally regularized Dolbeault lines; the hat cut}]\label{s11:def:drline}
+\color{blue}$q=\bar q+\hat q$, $q^2=\bar q^2+\hat q^2$; the numerator of~\eqref{s11:eq:splitgauge} stays four-dimensional, the denominator is $d$-dimensional (BMHV):
+\begin{equation}\label{s11:eq:drline}
+P^{\rm split}_d(q):=\frac{\Qsplit(\bar q)}{q^2}=\int_0^\infty\!\dd t\,\Qsplit(\bar q)\,\ee^{-tq^2},\qquad \big[\QBV+\dsusy,P^{\rm split}_d(q)\big]=\frac{\bar q^2}{q^2}\,\mathbf 1=\Big(1-\frac{\hat q^2}{q^2}\Big)\mathbf 1 .
+\end{equation}
+Lines of $\Gamma_n$ in vertex order $(t_0;t_1,u_1;\dots;t_n,u_n)$; on Dolbeault line $c$ the unit $\mathbf 1$ is the form $\dd^2x_c^-$:
+\begin{equation}\label{s11:eq:leibniz}
+\Big[\QBV+\dsusy,\ \prod_fP^{\rm split}_d(q_f)\Big]=\sum_c(-1)^{c-1}\prod_{f<c}P^{\rm split}_d(q_f)\,\Big(1-\frac{\hat q_c^2}{q_c^2}\Big)\dd^2x_c^-\prod_{f>c}P^{\rm split}_d(q_f);
+\end{equation}
+$\Gamma_n^c$: line $c$ carries the hat cut $-\hat q_c^2/q_c^2$, value $A_{\Gamma_n^c}$; the term $1$ is the contact line $t_c=0$.
+\end{definition}
+
+\begin{figure}[!htb]
+\centering\color{blue}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  lab/.style={font=\scriptsize, inner sep=1pt}, tag/.style={font=\scriptsize\bfseries},
+  outa/.style={-{Stealth[length=1.5mm,width=1.1mm]}, line width=0.6pt, draw=teal!65!black},
+  sat/.style={draw=RoyalBlue!80!black, densely dashed, line width=0.5pt}]
+  \begin{scope}
+    \node[tag] at (-1.25,0.1) {(a)};
+    \node[fins] (O) at (1.3,0) {}; \node[lab, below=2pt of O] {$X_0X_1X_2(x)$};
+    \node[fvtx] (v0) at (0,1.5) {}; \node[fvtx] (v1) at (1.3,1.5) {}; \node[fvtx] (v2) at (2.6,1.5) {};
+    \draw[fhol] (O) -- node[lab, below left, pos=0.4] {$t_0$} (v0);
+    \draw[fhol] (O) -- node[lab, right, pos=0.6] {$t_1$} (v1);
+    \draw[fhol] (O) -- node[lab, below right, pos=0.4] {$t_2$} (v2);
+    \draw[fhol] (v0) -- node[lab, above] {$u_1$} (v1);
+    \draw[fhol] (v1) -- node[lab, above] {$u_2$} (v2);
+    \draw[outa] (v0) -- ++(-0.45,0.4) node[lab, above] {$E(p_1)$};
+    \draw[outa] (v2) -- ++(0.45,0.4) node[lab, above] {$E'(p_2)$};
+    \node[lab] at (1.3,-0.75) {$q_{t_r}=\alpha_rp_1+\beta_rp_2,\ \ q_{u_r}=-a_rp_1+b_rp_2$};
+  \end{scope}
+  \begin{scope}[shift={(4.9,0.25)}]
+    \node[tag] at (-0.45,-0.15) {(b)};
+    \begin{scope}
+      \draw[fhol] (0.8,0) -- (0,1.1); \draw[fcut] (0.8,0) -- (0.8,1.1); \draw[fhol] (0.8,0) -- (1.6,1.1); \draw[fhol] (0,1.1) -- (0.8,1.1); \draw[fhol] (0.8,1.1) -- (1.6,1.1);
+      \node[fins] at (0.8,0) {}; \foreach \p in {(0,1.1),(0.8,1.1),(1.6,1.1)} \node[fvtx] at \p {};
+      \node[lab] at (0.8,1.5) {$c=t_1$};
+    \end{scope}
+    \begin{scope}[shift={(2.3,0)}]
+      \draw[fhol] (0.8,0) -- (0,1.1); \draw[fhol] (0.8,0) -- (0.8,1.1); \draw[fhol] (0.8,0) -- (1.6,1.1); \draw[fhol] (0,1.1) -- (0.8,1.1); \draw[fcut] (0.8,1.1) -- (1.6,1.1);
+      \node[fins] at (0.8,0) {}; \foreach \p in {(0,1.1),(0.8,1.1),(1.6,1.1)} \node[fvtx] at \p {};
+      \node[lab] at (0.8,1.5) {$c=u_2$};
+    \end{scope}
+    \node[lab] at (1.95,-0.6) {$(-1)^{c-1}\big[\cdots\big]_{\rm top}=t_c\,\dfrac{t_0t_1t_2}{U^2}\big(p_{1,+\dot a}p_{2,+}{}^{\dot a}\big)^2$};
+  \end{scope}
+  \begin{scope}[shift={(10.7,0)}]
+    \node[tag] at (-0.6,0.1) {(c)};
+    \node[fins] (O) at (1.3,0) {};
+    \node[fvtx] (v0) at (0,1.5) {}; \node[fvtx] (v1) at (1.3,1.5) {}; \node[fvtx] (v2) at (2.6,1.5) {};
+    \draw[fcut] (O) -- (v0); \draw[fhol] (O) -- (v1); \draw[fhol] (O) -- (v2); \draw[fhol] (v0) -- (v1); \draw[fhol] (v1) -- (v2);
+    \draw[sat] (v0) circle (0.27); \draw[sat] (v1) circle (0.27); \draw[sat] (v2) circle (0.27);
+    \node[lab] at (0,1.95) {$\dd^2x^-_{v_0}$}; \node[lab] at (1.3,1.95) {$\nu_1$}; \node[lab] at (2.6,1.95) {$\nu_2$};
+    \node[lab, align=center] at (1.3,-0.65) {$q_{t_r,+\dot a}q_{u_r,+}{}^{\dot a}=\nu_r\,p_{1,+\dot a}p_{2,+}{}^{\dot a}$\\[-1pt]$v_2$ by $(t_2,u_2)$, then $v_1$ by $(t_1,u_1)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{{\color{blue}The fan $\Gamma_2$: (a) Dolbeault lines and currents; (b) a hat cut (red) on any line gives $t_c$ times one factor (Lemma~\ref{s11:lem:ohm});
+(c) cut on $t_0$: each pair $(t_r,u_r)$ saturates $v_r$.}}
+\label{s11:fig:drfan}
+\end{figure}
+
+\begin{lemma}[{\color{blue}Hat Gaussian; spanning trees}]\label{s11:lem:hat}
+\color{blue}$L$ loops, hat currents $\hat q_f$ linear in $\hat\ell_i$ ($\hat p_i\mapsto0$, Definition~\ref{def:limit}), $U=\sum_T\prod_{f\notin T}t_f$ over spanning trees $T$:
+\begin{equation}\label{s11:eq:hat}
+\begin{gathered}
+\int\prod_{i=1}^L\frac{\dd^{d-4}\hat\ell_i}{\pi^{(d-4)/2}}\big(-\hat q_c^2\big)\ee^{-\sum_ft_f\hat q_f^2}=\eps\,U^{\eps}\,\partial_{t_c}\log U,\\
+t_c\partial_{t_c}\log U=\frac{\sum_{T\not\ni c}\prod_{f\notin T}t_f}{\sum_T\prod_{f\notin T}t_f}\in[0,1],\qquad \sum_ct_c\partial_{t_c}\log U=L .
+\end{gathered}
+\end{equation}
+\origin{the hat cut of Definition~\ref{s11:def:drline} on line $c$, $d-4=-2\eps$.}
+\end{lemma}
+\begin{proof}
+\color{blue}Matrix-tree theorem (determinant $U$), $\partial_{t_c}$, and the cotrees of $L$ lines (Figure~\ref{s11:fig:cotrees}):
+\begin{equation*}
+\int\prod_i\frac{\dd^{d-4}\hat\ell_i}{\pi^{(d-4)/2}}\ee^{-\sum_ft_f\hat q_f^2}=U^{-\frac{d-4}2}=U^{\eps},\qquad -\hat q_c^2\ee^{-\sum_ft_f\hat q_f^2}=\partial_{t_c}\ee^{-\sum_ft_f\hat q_f^2},\qquad \sum_ct_c\partial_{t_c}U=L\,U .
+\end{equation*}
+\end{proof}
+
+\begin{figure}[!htb]
+\centering\color{blue}
+\begin{tikzpicture}[x=1cm,y=1cm, lab/.style={font=\scriptsize, inner sep=1pt},
+  tr/.style={line width=0.7pt, draw=PineGreen!85!black}, co/.style={fhatl}]
+  \def\cotreefan#1#2#3#4#5#6#7{\begin{scope}[shift={(#1,0)}]
+    \draw[#2] (0.6,0) -- (0,0.8); \draw[#3] (0.6,0) -- (0.6,0.8); \draw[#4] (0,0.8) -- (0.6,0.8); \draw[#5] (0.6,0) -- (1.2,0.8); \draw[#6] (0.6,0.8) -- (1.2,0.8);
+    \node[fins, minimum size=2.3mm] at (0.6,0) {}; \foreach \p in {(0,0.8),(0.6,0.8),(1.2,0.8)} \node[fvtx, inner sep=0.95pt] at \p {};
+    \node[lab] at (0.6,-0.38) {$#7$};\end{scope}}
+  \cotreefan{0}{co}{co}{tr}{tr}{tr}{t_0t_1}
+  \cotreefan{1.75}{co}{tr}{tr}{co}{tr}{t_0t_2}
+  \cotreefan{3.5}{co}{tr}{tr}{tr}{co}{t_0u_2}
+  \cotreefan{5.25}{tr}{co}{tr}{co}{tr}{t_1t_2}
+  \cotreefan{7.0}{tr}{co}{co}{tr}{tr}{t_1u_1}
+  \cotreefan{8.75}{tr}{co}{tr}{tr}{co}{t_1u_2}
+  \cotreefan{10.5}{tr}{tr}{co}{co}{tr}{t_2u_1}
+  \cotreefan{12.25}{tr}{tr}{co}{tr}{co}{u_1u_2}
+\end{tikzpicture}
+\caption{{\color{blue}The eight spanning trees of $\Gamma_2$ (green) and their cotrees (dashed): $U$ sums the cotree monomials;
+$t_c\partial_{t_c}\log U$ is the share of cotrees through $c$, and each cotree has two lines.}}
+\label{s11:fig:cotrees}
+\end{figure}
+
+\begin{lemma}[{\color{blue}Ohm's law on the fan}]\label{s11:lem:ohm}
+\color{blue}Currents~\eqref{s11:eq:kirchhoff}, lines in vertex order, $[\,\cdot\,]_{\rm top}$ the coefficient of $\dd^2x_{v_0}^-\cdots\dd^2x_{v_n}^-$; for every line $c$ of $\Gamma_n$,
+\begin{equation}\label{s11:eq:ohm}
+\begin{aligned}
+(-1)^{c-1}\Big[\prod_{f<c}q_{f,+\dot a}\dd x_f^{-\dot a}\ \dd^2x_c^-\prod_{f>c}q_{f,+\dot a}\dd x_f^{-\dot a}\Big]_{\rm top}
+&=t_c\,\frac{\prod_{r=0}^n\nu_r}{\tau}\big(p_{1,+\dot a}p_{2,+}{}^{\dot a}\big)^n\\
+&=t_c\,\frac{(t_0t_1\cdots t_n)^{n-1}}{U^n}\big(p_{1,+\dot a}p_{2,+}{}^{\dot a}\big)^n .
+\end{aligned}
+\end{equation}
+At $c=t_0$ the chain saturates vertex by vertex to $\prod_{r=1}^nq_{t_r,+\dot a}q_{u_r,+}{}^{\dot a}$; the contact line $t_c=0$ gives $0$.
+\origin{Dolbeault numerators of the uncut lines and the cut form $\dd^2x_c^-$ of~\eqref{s11:eq:leibniz}; the all-$n$ form of~(II.\IIref{eq:wedge-tau-cancel}).}
+\end{lemma}
+\begin{proof}
+\color{blue}Ohm: a potential $\varphi_v^{\dot a}$, $\varphi=0$ at the letters; the odd derivation $\iota_\varphi\dd x_v^{-\dot a}:=\varphi_v^{\dot a}$ kills every line form:
+\begin{equation*}
+\begin{gathered}
+t_fq_{f,+}{}^{\dot a}=\varphi_{\rm head}^{\dot a}-\varphi_{\rm tail}^{\dot a},\qquad \iota_\varphi\big(q_{f,+\dot a}\dd x_f^{-\dot a}\big)=t_f\,q_{f,+\dot a}q_{f,+}{}^{\dot a}=0,\qquad \dd x_c^{-\dot a}\,q_{c,+\dot b}\dd x_c^{-\dot b}=q_{c,+}{}^{\dot a}\,\dd^2x_c^-,\\
+\textstyle\prod_fq_{f,+\dot a}\dd x_f^{-\dot a}\in{\bigwedge}^{2n+1}\ker\iota_\varphi:\qquad \prod_fq_{f,+\dot a}\dd x_f^{-\dot a}=h\,\iota_\varphi\big(\dd^2x^-_{v_0}\cdots\dd^2x^-_{v_n}\big)\ \ (h\ \text{scalar}),\\
+q_{c,+}{}^{\dot a}\cdot\big(\text{left side of~\eqref{s11:eq:ohm}}\big)=\Big[\dd x_c^{-\dot a}\textstyle\prod_fq_{f,+\dot b}\dd x_f^{-\dot b}\Big]_{\rm top}=h\,\iota_\varphi\big(\dd x_c^{-\dot a}\big)=h\,t_c\,q_{c,+}{}^{\dot a}.
+\end{gathered}
+\end{equation*}
+Chain ($c=t_0$, $\dd^2x_{t_0}^-=\dd^2x_{v_0}^-$): for $r=n,\dots,1$ the lines $t_r,u_r$ alone reach $v_r$ once $u_{r+1}$ is spent; $\nu_r=a_r\beta_r+b_r\alpha_r$:
+\begin{equation*}
+\begin{gathered}
+q_{t_r,+\dot a}q_{u_r,+}{}^{\dot a}=(\alpha_rb_r+\beta_ra_r)\,p_{1,+\dot a}p_{2,+}{}^{\dot a}=\nu_r\,p_{1,+\dot a}p_{2,+}{}^{\dot a},\\
+h=\frac1{t_0}\prod_{r=1}^n\nu_r\big(p_{1,+\dot a}p_{2,+}{}^{\dot a}\big)^n=\frac{\prod_{r=0}^n\nu_r}{\tau}\big(p_{1,+\dot a}p_{2,+}{}^{\dot a}\big)^n .
+\end{gathered}
+\end{equation*}
+$t_r\nu_r=\tau$, $U=\tau^n/\prod\nu_r$ give the second form; at $t_c=0$, $U>0$ (\ghkey{dr-fan-closed}{exact check, $n\le4$}; \ghkey{dr-fan-ohm}{other graphs}).
+\end{proof}
+
+\begin{proposition}[{\color{blue}The fan kernel in dimensional regularization}]\label{s11:prop:drfan}
+\color{blue}$n\ge1$, $\Gamma_n$ with lines~\eqref{s11:eq:drline}, $\partial_{+\dot a}$-strings, outputs in momentum space: each sum is the right side of~\eqref{s11:eq:hk-fan} with
+\begin{equation}\label{s11:eq:drfan-int}
+\begin{aligned}
+\textstyle\sum_c(-1)^{c-1}A_{\Gamma_n^c}:&\quad \dd^n\alpha\,\dd^n\beta\ \longmapsto\ \Gamma(1+n\eps)\,(4\pi)^{n\eps}\prod_{r=0}^n\nu_r^{-\eps}\Big(\frac1\tau\sum_ft_fq_f^2\Big)^{-n\eps}\dd^n\alpha\,\dd^n\beta,\\
+\textstyle\sum_c(-1)^{c-1}A^{\rm HK}_{\Gamma_n^c}:&\quad \dd^n\alpha\,\dd^n\beta\ \longmapsto\ \sum_c\mathbf 1\big\{t_c=\min_ft_f\big\}\,\exp\Big(-\eps\sum_f\frac{t_f}{t_c}\,q_f^2\Big)\,\dd^n\alpha\,\dd^n\beta,
+\end{aligned}
+\end{equation}
+\begin{equation}\label{s11:eq:drfan}
+\rbox{\begin{aligned}\lim_{d\to4}\sum_c(-1)^{c-1}A_{\Gamma_n^c}&=\frac{(\shol X_0)_{EU_0}\{U_0,V_1\}(\shol X_1)_{V_1U_1}\cdots\{U_{n-1},V_n\}(\shol X_n)_{V_nE'}}{(32\pi^2)^n}\\
+&\quad\times\int_{R_n}\!\dd^n\alpha\,\dd^n\beta\,\big(\partial_{+\dot a}\otimes\partial_+{}^{\dot a}\big)^nE\big(x(\alpha)\big)\,E'\big(x(\beta)\big)\end{aligned}}
+\end{equation}
+\origin{hat cut $-\hat q_c^2/q_c^2$ on one line (Definition~\ref{s11:def:drline}) against the overall pole $\Gamma(n\eps)$; a finite fan, $\operatorname{Fin}=\lim$.}
+\end{proposition}
+\begin{proof}
+\color{blue}Schwinger form~\eqref{s11:eq:drline}, $\ell=\bar\ell+\hat\ell$; Lemmas~\ref{s11:lem:hat}, \ref{s11:lem:ohm}, Jacobian~\eqref{s11:eq:kirchhoff}, per unit of the common factor:
+\begin{equation*}
+\begin{aligned}
+\text{common}:&\ \ \text{vertices, letters, strings},\ \ (4\pi)^{-2n}U^{-2}\ee^{-\sum_ft_fq_f^2}\ \ (\bar\ell\text{-Gaussian}),\ \ \langle\bar\ell_{+\dot a}\bar\ell_{+\dot b}\rangle=0,\\
+\text{DR}:&\ \ \prod_f\dd t_f\;U^{-2}\,\frac{\prod\nu_r}{\tau}\sum_ct_c\,\eps\,(4\pi)^{n\eps}U^{\eps}\partial_{t_c}\log U\\
+&\qquad=\frac{\tau^{2n}}{\prod\nu_r^3}\,\frac{\prod\nu_r^2}{\tau^{2n}}\,\frac{\prod\nu_r}{\tau}\,n\eps\,(4\pi)^{n\eps}\,\frac{\tau^{n\eps}}{\prod\nu_r^{\eps}}\,\dd\tau\,\dd^n\alpha\,\dd^n\beta,\\
+&\ \ \int_0^\infty\!\dd\tau\,n\eps\,\tau^{n\eps-1}\ee^{-\sum_ft_fq_f^2}=\Gamma(1+n\eps)\Big(\frac1\tau\sum_ft_fq_f^2\Big)^{-n\eps},\\
+\text{HK}:&\ \ t_c\prod_{f\neq c}\dd t_f\Big|_{t_c=\eps}U^{-2}\,\frac{\prod\nu_r}{\tau}\\
+&\qquad=\frac{\tau^{2n}}{\prod\nu_r^3}\,\tau\,\frac{\prod\nu_r^2}{\tau^{2n}}\,\frac{\prod\nu_r}{\tau}\,\dd^n\alpha\,\dd^n\beta=\dd^n\alpha\,\dd^n\beta .
+\end{aligned}
+\end{equation*}
+Limit: $\nu_r\le1$ gives $\frac1\tau\sum_ft_fq_f^2\ge\sum_rq_{t_r}^2\ge\frac{(p_1+p_2)^2}{n+1}$; $\prod\nu_r^{-\eps}$ is integrable on $R_n$; dominated convergence; Axiom~\ref{s11:ax:fan}(3).
+\end{proof}
+
+\begin{calculation}[{\color{blue}The two-loop fan $\Gamma_2$ in dimensional regularization}]\label{s11:calc:fan2}
+\color{blue}Letters $X_0X_1X_2$ at $x$, outputs $E(p_1)$, $E'(p_2)$, five Dolbeault lines in vertex order $(t_0;t_1,u_1;t_2,u_2)$, order $\hbar^2$.
+\step{1}{Graph} Figure~\ref{s11:fig:drfan}(a); $q_{u_1}=-(\alpha_1+\alpha_2)p_1+\beta_0p_2$, $q_{u_2}=-\alpha_2p_1+(\beta_0+\beta_1)p_2$; one cut line $c$ per graph $\Gamma_2^c$.
+\step{2}{Rules} Lines~\eqref{s11:eq:drline}; on line $c$ the hat cut $-\hat q_c^2/q_c^2$ times $\dd^2x_c^-$, sign $(-1)^{c-1}$; vertices and letters of~\eqref{s11:eq:hk-fan}.
+\step{3}{Integral} The eight cotrees of Figure~\ref{s11:fig:cotrees}; Lemmas~\ref{s11:lem:hat}, \ref{s11:lem:ohm}:
+\begin{equation}\label{s11:eq:fan2}
+\begin{gathered}
+U=t_0t_1+t_0t_2+t_0u_2+t_1t_2+t_1u_1+t_1u_2+t_2u_1+u_1u_2,\\
+(-1)^{c-1}\big[\cdots\big]_{\rm top}=t_c\,\frac{t_0t_1t_2}{U^2}\big(p_{1,+\dot a}p_{2,+}{}^{\dot a}\big)^2,\\
+U\,t_c\partial_{t_c}\log U\Big|_{c=t_0,\,t_1,\,u_1}=t_0(t_1{+}t_2{+}u_2),\ \ t_1(t_0{+}t_2{+}u_1{+}u_2),\ \ u_1(t_1{+}t_2{+}u_2),\\
+U\,t_c\partial_{t_c}\log U\Big|_{c=t_2,\,u_2}=t_2(t_0{+}t_1{+}u_1),\ \ u_2(t_0{+}t_1{+}u_1).
+\end{gathered}
+\end{equation}
+\step{4}{Value} The five numerators sum to $2U$ (Euler, $L=2$), and $\int_0^\infty\dd\tau\,2\eps\,\tau^{2\eps-1}\ee^{-\sum_ft_fq_f^2}=\Gamma(1+2\eps)\big(\frac1\tau\sum_ft_fq_f^2\big)^{-2\eps}$; at $x_r=x$:
+\begin{equation}\label{s11:eq:fan2sum}
+\begin{aligned}
+\big(t_0\big)+\big(t_1\big)+\big(u_1\big)+\big(t_2\big)+\big(u_2\big)\ \xrightarrow{\,d\to4\,}\ &\frac{(\shol X_0)_{EU_0}\{U_0,V_1\}(\shol X_1)_{V_1U_1}\{U_1,V_2\}(\shol X_2)_{V_2E'}}{(32\pi^2)^2}\\
+&\times\frac1{24}\,\big(\partial_{+\dot a}\partial_{+\dot b}E\big)\big(\partial_+{}^{\dot a}\partial_+{}^{\dot b}E'\big)(x),
+\end{aligned}
+\end{equation}
+$\frac1{24}=\vol R_2$, the cell of Theorem~II.\IIref{thm:q2-general} and Proposition~\ref{prop:s2-fff}; each $(c)$ is finite (\ghkey{dr-fan-flat}{flatness, $n\le4$}).
+\origin{hat cut on each of the five lines, against the overall pole $\Gamma(2\eps)$ of $\Gamma_2$.}
+\end{calculation}
+
+
+\begin{corollary}[{\color{blue}Two partitions of unity; Feynman parameters at one loop}]\label{s11:cor:pu}
+\color{blue}Line $c$ receives the common density of Proposition~\ref{s11:prop:drfan} with the weight, as $\eps\to0$,
+\begin{equation}\label{s11:eq:pu}
+\text{HK}:\ \mathbf 1\big\{t_c=\min_ft_f\big\},\qquad \text{DR}:\ \frac1n\,t_c\partial_{t_c}\log U,\qquad \sum_c\big(\text{each weight}\big)=1\ \ \text{on }R_n .
+\end{equation}
+At $n=1$ the cell coordinates of Lemma~\ref{s08:lem:cell} are Feynman parameters, each weight gives each line $\frac16$, and~\eqref{s08:eq:merge} regroups the lines:
+\begin{equation}\label{s11:eq:pu1}
+\begin{gathered}
+\Big(\frac{t_0}U,\frac{u_1}U,\frac{t_1}U\Big)=(\alpha_1,\mu_1,\beta_0)=(r_1,r_2,1-r_1-r_2),\\
+\begin{array}{@{}r@{\ \ }l@{}}
+\Gamma_{\rm tri,gg}+\Gamma_{\rm tri,3g}\ \text{on }\ft\,\ghc:& r_1+(1-r_1)=\dfrac{t_0}U+\dfrac{t_1+u_1}U,\\[6pt]
+\text{on }\ghc\,\ft:& (1-r_1-r_2)+(r_1+r_2)=\dfrac{t_1}U+\dfrac{t_0+u_1}U .
+\end{array}
+\end{gathered}
+\end{equation}
+\origin{heat-kernel cut $\Khol_\eps$ and hat cut on the same fan; at $n=1$ the triangles of Calculation~\ref{s08:calc:tri} (operator cut $\Cop$).}
+\end{corollary}
+\begin{proof}
+\color{blue}Proof of Proposition~\ref{s11:prop:drfan}: the cut numerator is $t_c$ times a factor common to all $c$; then Lemma~\ref{s11:lem:hat}. At $n=1$:
+\begin{equation*}
+\begin{gathered}
+U=t_0+t_1+u_1,\qquad (\nu_0,\nu_1)=(\beta_0,\alpha_1),\qquad \frac{t_c}U=t_c\partial_{t_c}\log U,\\
+\int_{R_1}w\,\dd r_1\dd r_2=\frac16=\vol\big(R_1\cap\{w=\min\}\big),\qquad w\in\{r_1,r_2,1-r_1-r_2\}.
+\end{gathered}
+\end{equation*}
+Figure~\ref{s11:fig:pu}.
+\end{proof}
+
+\begin{figure}[!htb]
+\centering\color{blue}
+\begin{tikzpicture}[x=1.75cm,y=1.75cm, lab/.style={font=\scriptsize, inner sep=1pt}, tag/.style={font=\scriptsize\bfseries},
+  lev/.style={line width=0.45pt, draw=black!55}]
+  \begin{scope}
+    \node[tag] at (-0.3,1.12) {(a)};
+    \fill[RoyalBlue!14] (1/3,1/3) -- (0,0) -- (0,1) -- cycle;
+    \fill[Orange!18] (1/3,1/3) -- (0,0) -- (1,0) -- cycle;
+    \fill[PineGreen!14] (1/3,1/3) -- (1,0) -- (0,1) -- cycle;
+    \draw[line width=0.4pt, black!55] (1/3,1/3) -- (0,0) (1/3,1/3) -- (1,0) (1/3,1/3) -- (0,1);
+    \draw[line width=0.6pt] (0,0) -- (1,0) -- (0,1) -- cycle;
+    \node[lab] at (0.1,0.46) {$t_0$}; \node[lab] at (0.46,0.1) {$u_1$}; \node[lab] at (0.44,0.44) {$t_1$};
+    \node[lab, below=1.5pt] at (1,0) {$r_1$}; \node[lab, left=1.5pt] at (0,1) {$r_2$};
+    \node[lab] at (0.5,-0.3) {heat kernel: $t_c$ smallest};
+  \end{scope}
+  \foreach \i/\lnm/\wt/\col in {0/t_0/r_1/RoyalBlue, 1/u_1/r_2/Orange, 2/t_1/1-r_1-r_2/PineGreen}{
+    \begin{scope}[shift={(1.75+\i*1.5,0)}, scale=0.95]
+      \fill[\col!10] (0,0) -- (1,0) -- (0,1) -- cycle;
+      \ifnum\i=0 \foreach \w in {0.25,0.5,0.75} \draw[lev] (\w,0) -- (\w,1-\w); \fi
+      \ifnum\i=1 \foreach \w in {0.25,0.5,0.75} \draw[lev] (0,\w) -- (1-\w,\w); \fi
+      \ifnum\i=2 \foreach \w in {0.25,0.5,0.75} \draw[lev] (\w,0) -- (0,\w); \fi
+      \draw[line width=0.6pt] (0,0) -- (1,0) -- (0,1) -- cycle;
+      \node[lab] at (0.5,-0.3) {$\lnm$: weight $\wt$};
+    \end{scope}}
+  \node[tag] at (1.5,1.12) {(b)};
+\end{tikzpicture}
+\caption{{\color{blue}$R_1$ in the coordinates $(r_1,r_2)$ of Lemma~\ref{s08:lem:cell}: (a) heat-kernel chambers; (b) dimensional-regularization weights, level lines $\frac14,\frac12,\frac34$;
+each line receives $\frac16$ in both (Corollary~\ref{s11:cor:pu}).}}
+\label{s11:fig:pu}
+\end{figure}
+
+\begin{corollary}[{\color{blue}Paper I's scheme: the minimal-letter part}]\label{s11:cor:scheme}
+\color{blue}Words in $\ghc^A,\ft{}_A,\bar\phi_I,\psit{}^I$ with $\partial_{+\dot a}$-strings; $|_{n+1\to2}$: the part of $Q_n\mathcal O$ replacing $n+1$ letters by two:
+\begin{equation}\label{s11:eq:scheme}
+\begin{array}{@{}l@{\quad}l@{}}
+n=1: & \text{Theorems~\ref{thm:alld}, \ref{thm:general-s1}}\ =\ \eqref{s11:eq:drfan}\ \text{summed over fans};\qquad n=2:\ \ \text{Proposition~\ref{prop:s2-fff}}\ =\ \eqref{s11:eq:fan2sum};\\[3pt]
+\text{every }n: & \tau_{\rm BPS}\big(\nabla_{+(\dot a_1}\cdots\nabla_{+\dot a_k)}Z\big)=1,\ \ \tau_{\rm BPS}(Z_1\cdots Z_m)\ge m\\[2pt]
+&\qquad\Longrightarrow\quad Q_n\mathcal O\big|_{n+1\to2}=\sum_{\Gamma_n}\lim_{d\to4}\sum_c(-1)^{c-1}A_{\Gamma_n^c}=\text{(III.\IIIref{eq:qn-matrix-chain})},
+\end{array}
+\end{equation}
+with $\tau_{\rm BPS}$, $Z$, $Z_i$ the collinear twist and letters of Proposition~III.\IIISref{supp:prop-letter-grading}(2).
+\origin{$n=1$: operator cut $\Cop$, defect cuts $\CdefS$, $\CdefB$; $n=2$: operator cut $\Cop$ at two loops; every $n$: the fan value~\eqref{s11:eq:drfan}.}
+\end{corollary}
+\begin{proof}
+\color{blue}Each row is a chain of equal values; for every $n$ the grading makes the fan part one value in all gauges and regulators:
+\begin{equation*}
+\begin{aligned}
+n=1:&\ \ \text{Theorem~\ref{thm:general-s1}}=\text{Corollary~III.\IIIref{cor:physn}}\big|_{n=1}=\eqref{s11:eq:drfan}\big|_{n=1}\qquad(\text{Corollary~\ref{s11:cor:pu}}),\\
+n=2:&\ \ \text{Proposition~\ref{prop:s2-fff}}=\text{Theorem~II.\IIref{thm:q2-general}}=\eqref{s11:eq:fan2sum},\\
+\text{every }n:&\ \ Q_n\mathcal O\big|_{n+1\to2}\overset{\text{III.\IIISref{supp:prop-letter-grading}(3)}}{=}\sum_{\Gamma_n}\lim_{\eps\to0}\sum_c(-1)^{c-1}A^{\rm HK}_{\Gamma_n^c}\overset{\eqref{s11:eq:drfan}}{=}\sum_{\Gamma_n}\lim_{d\to4}\sum_c(-1)^{c-1}A_{\Gamma_n^c}.
+\end{aligned}
+\end{equation*}
+\end{proof}
