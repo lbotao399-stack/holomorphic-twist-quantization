@@ -63,12 +63,18 @@ def main():
     if a.marked:
         x=json.loads(a.marked.read_text())
         assert x["probes"]==data["7"]["probes"]
-        basis7=S.Matrix(data["7"]["inverse"])
+        basis7=S.Matrix([[S.sympify(y) for y in row] for row in data["7"]["inverse"]])
         antisym_index=[address[(w[1],w[0],*w[2:])] for w in zz]
+        sym=V+V[antisym_index]
         checks=0
+        def integers(v):
+            d=S.ilcm(*[y.q for y in v],1)
+            q=[int(z*d) for z in v]
+            assert len(q)*max(map(abs,q),default=0)*2<2**62
+            return np.array(q,dtype=np.int64)
         for word,vals,_ in x["rows"]:
             coeff=basis7*S.Matrix([S.sympify(y) for y in vals])
-            assert all(y==0 for y in S.Matrix((V+V[antisym_index]).tolist())*coeff),word
+            assert not any(np.any(sym@integers(v)) for v in (S.re(coeff),S.im(coeff))),word
             checks+=len(zz)
         out["checked_marked_words"]=len(x["rows"])
         out["exact_marked_antisymmetry_components"]=checks

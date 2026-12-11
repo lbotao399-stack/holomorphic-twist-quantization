@@ -64,12 +64,15 @@ def ordered_color_network(terms,links,assign,externals):
 
 class VectorRing(P.Fast):
     leading=True
-    def __init__(self,eng,pol,colors,points,method,raw_color,leading_only):
+    def __init__(self,eng,pol,colors,points,method,raw_color,leading_only,partition):
         super().__init__(eng,pol,colors)
         self.points=points
         self.method=method
         self.raw_color=raw_color
         self.leading_only=leading_only
+        i,n=partition
+        assert 0<=i<n and 24%n==0
+        self.exterior_orders=tuple(q for j,q in enumerate(permutations(range(1,5))) if j%n==i)
         self.active_color=None
         self.census=np.zeros(len(points),dtype=np.int64)
         self.re=np.zeros((2,len(points)),dtype=np.int64)
@@ -87,7 +90,8 @@ class VectorRing(P.Fast):
               for i in range(len(legs)-1))+(((len(legs)-1,legs[-1][1]),(0,legs[0][1])),)
         lf=next((v,j) for v,j,f in remaining if f=="L")
         vs=tuple((v,j) for v,j,f in remaining if f=="V")
-        for perm in permutations(range(1,len(ext))):
+        assert len(ext)==5
+        for perm in self.exterior_orders:
             assign={lf:0}|dict(zip(vs,perm))
             subleading=any((v,j) in assign for v,t in enumerate(ts) for j in t.mom_slots)
             if self.leading_only and subleading:continue
@@ -135,7 +139,8 @@ class VectorRing(P.Fast):
         return [list(map(S.expand,q)) for q in self.rational]
 
 def work(data):
-    row,points,method,idx,reference,raw_color,leading_only=data
+    row,points,method,idx,reference,raw_color,leading_only,*splits=data
+    partition=splits[0] if splits else (0,1)
     kind,src,names=row
     mom,pol,colors=P.settings(5)
     assert tuple(colors)==points[idx]
@@ -143,11 +148,16 @@ def work(data):
     verts={x.name:x for x in P.M.D.R.ORD}
     seq=tuple(verts[x] for x in names)
     eng=P.LeadingTaylor(mom,0) if method=="taylor" else P.LeadingSimplex(mom)
-    o=VectorRing(eng,pol,colors,points,method,raw_color,leading_only)
+    o=VectorRing(eng,pol,colors,points,method,raw_color,leading_only,partition)
     o.run(P.M.source(kind,src),seq,ext,order=5)
     bar,hat=o.coefficients()
-    assert not any(bar),(row,bar)
     vals=[S.expand(-2*a) for a in hat]
+    if splits:
+        result=[P.key(row),list(partition),list(map(str,bar)),list(map(str,vals)),list(map(int,o.census))]
+        o.color_key.cache_clear()
+        C.all_colors.cache_clear()
+        return result
+    assert not any(bar),(row,bar)
     assert vals[idx]==S.sympify(reference["finite"]),(row,vals[idx],reference)
     if not leading_only:assert int(o.census[idx])==reference["assignments"],(row,o.census[idx],reference)
     out=[P.key(row),[str(x) for x in vals],list(map(int,o.census))]
