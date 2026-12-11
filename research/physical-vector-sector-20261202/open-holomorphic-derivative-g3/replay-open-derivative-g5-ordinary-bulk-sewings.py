@@ -82,8 +82,12 @@ def candidate_configs(n,ch):
     for label,t,v,w in configs(n,ch):
         if permitted(t,v,fields):yield label,t,v,w
 
-def jobs(g,n):
+def jobs(g,n,colors=None,channels=('Euler','rigid')):
     p,v,c=C.settings(g,False)
+    if colors is not None:
+        assert len(colors)==g+2
+        c=tuple(colors)
+    tree_sources={ch:A.A.N.G.P.F.relative_sources(ch=='Euler') for ch in channels}
     for spect in combinations(range(1,g),g-n+1):
         active=[j for j in range(g) if j not in spect]
         q=sum(p[j] for j in active)
@@ -93,13 +97,13 @@ def jobs(g,n):
         for adj in (1,2,3):
             sc=(adj,*tuple(c[j+2] for j in spect))
             bc=(1,1,adj,*tuple(c[j+2] for j in active))
-            for ch in ('Euler','rigid'):
+            for ch in channels:
                 anti=ch=='Euler'
                 kinds=('D' if anti else 'V',)+('V',)*len(spect)
                 ff=('L' if anti else 'Vd','L')+('V',)*(n-2)
                 ext=tuple((f,i,s) for i,(f,s) in enumerate(zip(ff,'CDEFG')))
                 def tree(z):
-                    vals=A.A.tree(anti,tm,(z,*v[list(spect)]),sc,kinds,len(spect)-1,c[:2])
+                    vals=A.A.tree(anti,tm,(z,*v[list(spect)]),sc,kinds,len(spect)-1,c[:2],source=tree_sources[ch])
                     return S.expand(sum(vals.values()))
                 if anti:
                     weight=tree(1)
