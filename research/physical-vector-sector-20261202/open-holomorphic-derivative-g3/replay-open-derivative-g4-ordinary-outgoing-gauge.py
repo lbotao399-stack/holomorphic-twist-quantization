@@ -107,7 +107,7 @@ def main():
     a.add_argument("--workers",type=int,default=8)
     args=a.parse_args()
     todo=list(jobs(args.g,args.flip))
-    sig=hashlib.sha256(repr(todo).encode()).hexdigest()
+    sig=hashlib.sha256(repr(("all-exterior-colors-pinned-v1",todo)).encode()).hexdigest()
     journal=args.out.with_suffix(".wick.jsonl")
     got={}
     key=lambda r:(tuple(r[0]),r[1],r[2])

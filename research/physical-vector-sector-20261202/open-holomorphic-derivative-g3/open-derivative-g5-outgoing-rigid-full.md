@@ -1,5 +1,7 @@
 # Complete ordinary rigid outgoing family in the fixed order-five projection
 
+> **Projection correction:** the old higher-valence outgoing code summed physical exterior colors. The resulting numbers in this note are superseded. See the [fixed-color audit](open-derivative-outgoing-exterior-color-correction.md).
+
 For the literal relative insertion
 \((\nabla_{+\dot1}b)_1b_2-b_1(\nabla_{+\dot1}b)_2\), with
 \(b_A=-(\bar f_{++,A}+2i\lambda_A^{\ddagger-})/4\), the ordinary rigid

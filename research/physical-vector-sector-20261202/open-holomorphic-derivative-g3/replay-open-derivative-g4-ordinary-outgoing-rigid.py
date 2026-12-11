@@ -27,6 +27,14 @@ def settings(g,flip=False):
     p=[0,2,1] + list(range(3,g)) if flip else list(range(g))
     return np.array(mom)[p],np.array(pol)[p],tuple(cs[:2])+tuple(cs[j+2] for j in p)
 
+def outgoing_weight(key, colors):
+    """Pin each physical exterior color; never sum an omitted exterior leg."""
+    assert 5<=len(colors)<=7
+    if colors[:2] == (0,0):
+        return sum(V.R.col(key,(a,a,*colors[2:])) for a in (1,2,3))
+    return V.R.col(key,colors)
+
+
 class R(V.R.Fast):
     run=J.M.P.Q.T.Ring.run
     def __init__(self,mom,pol,colors,isuv):
@@ -39,7 +47,7 @@ class R(V.R.Fast):
         ck=self.color_key(tuple(terms),tuple(lines),tuple(assign.items()),tuple(ext))
         if ck is None:return
         key=ck[1]
-        w=C.weight(key,self.ct)
+        w=outgoing_weight(key,self.ct)
         if not w:return
         r=np.zeros((len(terms),4),dtype=int)
         for (i,_),j in assign.items():
@@ -146,7 +154,7 @@ def main():
     a.add_argument("--workers",type=int,default=8)
     args=a.parse_args()
     todo=list(jobs(args.g,args.flip))
-    sig=hashlib.sha256(repr(todo).encode()).hexdigest()
+    sig=hashlib.sha256(repr(("all-exterior-colors-pinned-v1",todo)).encode()).hexdigest()
     journal=args.out.with_suffix(".wick.jsonl")
     got={}
     key=lambda r:(tuple(r[0]),r[1],r[2])

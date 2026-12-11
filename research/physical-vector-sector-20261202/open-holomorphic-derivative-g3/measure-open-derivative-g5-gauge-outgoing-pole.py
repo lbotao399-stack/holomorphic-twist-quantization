@@ -63,7 +63,7 @@ def main():
     active=[(FAMILY,G,False,*q) for q in C.jobs(G,FAMILY) if len(q[0])+1 in (5,6)
             and C.species_paths(vs,src,*q,G,1)]
     assert len(active)==40
-    rawsig=sha256(repr(active).encode()).hexdigest()
+    rawsig=sha256(repr(("all-exterior-colors-pinned-v1",active)).encode()).hexdigest()
     fragsig=sha256(repr((rawsig,PARTS,'first-vector-partition-v1')).encode()).hexdigest()
     uvsig=sha256((fragsig+'-cartesian-uv-only-v1').encode()).hexdigest()
     words={q[3:] for q in active}; complete={}; bank={}; fresh={}

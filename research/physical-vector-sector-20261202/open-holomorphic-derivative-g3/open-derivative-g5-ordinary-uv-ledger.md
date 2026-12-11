@@ -1,5 +1,7 @@
 # Direct order-five outgoing gauge pole and ordinary UV ledger
 
+> **Projection correction:** the old higher-valence outgoing code summed physical exterior colors. The resulting numbers in this note are superseded. See the [fixed-color audit](open-derivative-outgoing-exterior-color-correction.md).
+
 This is the original fixed SU(2) component of the relative operator
 `(∇_{+dot1} b)_1 b_2 − b_1 (∇_{+dot1} b)_2`,
 with `b_A=−(bar f_{++,A}+2i λ_A^{‡−})/4`. The external projection

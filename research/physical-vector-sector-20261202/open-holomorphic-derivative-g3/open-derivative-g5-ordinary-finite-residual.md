@@ -1,5 +1,7 @@
 # Finite outgoing gauge result and the order-five Ward residual
 
+> **Projection correction:** the old higher-valence outgoing code summed physical exterior colors. The resulting numbers in this note are superseded. See the [fixed-color audit](open-derivative-outgoing-exterior-color-correction.md).
+
 The operator is the original open-color relative holomorphic
 covariant derivative
 `(∇_{+dot1} b)_1 b_2 − b_1 (∇_{+dot1} b)_2`, with
