@@ -45,3 +45,8 @@ again before committing, snapshot the live folder and port every hunk since the 
 - [O]'|_{ħ⁰} = [O]|_{ħ⁰} = O^♯ (one lift); S'_tot = S_tot ⇒ id + Σħ^k(·)_k = Z_δ^{-1}Z_δ'.
 - Prop 3.9 written with ½{S'_tot,S'_tot}_d, {S_tot, S'_tot − S_tot}_d; no σ_ε, no X.
 - 2026-12-10 (later): live folder unchanged. Paper I Prop 3.9 rows merged (s_0(S'_k−S_k)=R_k−R'_k for k≥n; k=n: R'_n=R_n ⇒ s_0(S'_n−S_n)=0); one-loop announcement before Prop 4.5.
+
+## 2026-12-11 — Paper I axiomatic: BPS_r preservation kinds, Z derivation, complete §5 graph lists, §6 to appendix
+- Live author folder checked before commit: no files newer than the axiomatic Paper I sources.
+- Def 3.8 / Prop 3.10: exact vs weak preservation of (BPS_r, d_r); Cor 4.7 split into coupling relabeling (weak) + s_0-commutator (exact).
+- §5: four-step derivation of (5.10) Z factors with vertex graphs (c1),(c2); BRST graphs (t1),(t2),(u1)-(u5); all 12 Ward graphs; subgraphs (m1)-(m7). Glueball example moved to Appendix A.
