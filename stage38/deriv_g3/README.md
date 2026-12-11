@@ -161,3 +161,120 @@ rerun at 0.68 GB (`out/quotA0_c.*`, `out/quotB0_c.*`).
 `chk_00.py`, `basis38.py`, `chk_basis.py`, `ana38.py`, `ana38_sub.py`, `chk_qexact.py`, `chk_quot.py`, `chk_joint.py`,
 `chk_curl.py`; outputs in `out/` (`g{2,3}_{dA}_{dB}.json` engine data, `fit_*.json`, `sub_*.json`, `qexact_*.json`,
 `quot_*.json`, `joint_*.json`, `curl_0.json`, `basis_ranks.json`, `chk_00.json`, logs, `/usr/bin/time -l` files).
+
+## Ghost channels and redefinitions (follow-up, folder `ghost/`)
+
+Question: is the open-colour g³ remainder of the Verdict above (items 3–5) a new class, or removable by a redefinition
+δ₁ in the sense of Paper I s07:def:pair, s₁′O = s₁O + s₀δ₁O − δ₁(s₀O)? Fixed (paper): δ₁c = δ₁(cc) = 0,
+δ₁f̃_B = (ig²C₂/8π²)λ‡⁻_B, δ₁(c^A f̃_B) = c^A δ₁f̃_B − (g²/16π²)C^A_{EG}κ^{GH}C_{BDH}(V₊ȧ^E λ̄^{ȧD} + iλ‡⁻^D c^E), no
+(f̃, f̃) pair term. Free: Z = pair term of δ₁(c^U ∂₊ḃ f̃_X) (δ₁ commutes with ∂, δ₁((∂c)f̃) = ∂δ₁(cf̃) − δ₁(c∂f̃)), and
+Y = δ₁O, any local polynomial, non-covariant allowed. One common δ₁ for g² and g³ and for every channel.
+
+**Channels at Φ‡ = 0.** Twisted degree (c, λ̄: 1; V₊, ∂₊, λ‡⁻: 0) of s₁O is 1; J_L saturation excludes λ, V₋, ∂₋;
+each extra external field costs one g; charge conjugation (fixes C, κ, s₁; reverses d_xyz) excludes d-tensors, so
+the colour basis is generic (C, κ only).
+
+| order | channel | s₁O | enters through |
+|---|---|---|---|
+| g² | (λ̄, V) | engine data | target |
+| g² | (c, V) | 0 | (s₀ − rot)Y₂: kernel = linear-gauge-invariant ff types (dim 2 at m = 0, 6 at m = 1, = rank of the ff types), so Y = Y_cov + Y₃′ |
+| g³ | (λ̄, V, V) | engine data | target |
+| g³ | (c, V, V) | 0 | (s₀ − rot)Y₃′ (V₀ → −ip₀c₀) and c-type Z; must cancel |
+| g³ | (c, λ̄, V), (c, λ̄, λ̄), (λ̄, λ̄, V) | — | excluded: degree 2, 3, 2 |
+
+s₁O has no ghost channel: an external c needs a c̄ line ending on an antifield vertex, absent at Φ‡ = 0. Engine
+(`run_ghost.py`, external c, orders 2 and 3, m = n = 0, A, B): **0 graphs** in all six runs; positive control of the
+external-ghost path: Stage 36 c𝔣 in (Λ, c) at g² reproduced, 5 graphs, identical (`out/gh_machinery_control.json`).
+
+**Method** (`ghost38.py`). Target y = two-site data − lift (s08:eq:lift) − ¼ Pairs_P, three blocks g² (λ̄,V),
+g³ (λ̄,V,V), g³ (c,V,V). Generators: E-terms X₁ (g² and g³ tied) and X₂E_lin, covariant-exact Q(T f∇f), Y₃′ (three V's,
+608), Z of λ̄V∂ type (6 Lorentz × 5 colours = 30), Z of cV∂∂ type (45), the natural Z (∂ₖ on V or on λ̄ in the paper
+colour, 2). TSQR compression (`chk_qexact.compress`) gives exact least squares and ranks of the joint system over 150 su(3)
+colour tuples. Engine units as above (dictionary: Paper I coefficient = −(g^k/4π²) × engine, F → C).
+
+**Control m = n = 0** (`ghost/out/ghost_00.json`): E-terms + the paper's pair term solve every channel, residual 6.5e-14
+(target 15.9), with κ_P = **1/4** exactly, i.e. −(g²/4π²)·¼ = **−g²/16π²**, the paper's coefficient. Without the
+pair term: 2.15 (Y₃′ free).
+
+**Words A and B** (`ghost/out/min_{A,B}0.json`, `../out/ghost_verdict.json`; target norms 17.20 / 17.40; 1177 columns):
+
+| allowed δ₁ | resid A | resid B |
+|---|---|---|
+| no Z (E, covexact, Y₃′) | 5.05 | 5.12 |
+| natural Z (α, β free) + Y₃′ | 4.90 | 4.99 |
+| λ̄-type Z + Y₃′ | 4.418 | 4.511 |
+| **all: E, covexact, Y₃′, λ̄-type Z, c-type Z** | **4.418** (g² 0.36, g³ 3.94, c 1.96) | **4.511** (0.28, 4.28, 1.40) |
+| all + pair term P free | 4.38 | 4.50 |
+| all + (∂c)f pair not tied to ∂P − Z | 4.416 | 4.508 |
+| λ̄ channels only (ghost channel dropped) | 3.81 | 4.21 |
+| all + (e) λ̄_ḃff (16) | 4.418 | 4.511 |
+| all + Wch′ L8 (6 chains) | 1e-13 | 1e-13 |
+
+Rank of the image 872, with the target **873**, for both words: **the residual has rank 1**. Of the 16 (e) structures
+only one direction lies outside the image, and the target does not use it. Of the nine Wch′ Lorentz types alone, only
+L8 = V_ḃ λ̄_a ∂^a f closes the system (every other type alone leaves ≥ 2.9). Representative, unique mod image:
+A: ½Wch′[xyz] L8 + ½Wch′[xzy] L8; B: −½Wch′[yxz] L8 − ½Wch′[zxy] L8.
+
+**Identification** (`ghost_cov.py`, `verdict.py`). With lift0 = the m = n = 0 two-letter kernel (engine):
+- rep_A = −C_A, C_A := F_{AXu}V₊ḃ^X lift0_{uB}, as polynomials (|rep_A + C_A| = 4.7e-14, |C_A| = 6.46); rep_B = −C_B,
+  C_B := F_{BXv}V₊ḃ^X lift0_{Av} (4.5e-14). y_A + C_A and y_B + C_B lie in the image (1.3e-13, 1.2e-13).
+- Engine ∇ = ∂ + [V, ·], so (∇₊ḃ f)_A − (∂₊ḃ f)_A = F_{AXu}V₊ḃ^X f^u: **C_A is the connection term of the
+  differentiated open index carried through the m = n = 0 class.** s08:eq:lift puts ∇ on the open-colour letter too.
+- Total derivative: raw data D_A + D_B = i P_tot D₀ exactly (`chk_total.py`). Then y_A + y_B = ∂Y₀ − Δ (2.3e-13), where
+  ∂Y₀ is the derivative of the solved m = n = 0 problem, in the image (1.6e-13), and Δ = lift_A + lift_B − ∂lift0 ≡ C_A + C_B
+  mod image (7.6e-14; Δ itself 7.35 outside). So the lift fails to commute with ∂ on open colour by exactly the rotation
+  of both open indices, consistently.
+
+**Verdict.** (b) **Not removable** by any δ₁ of the allowed form: natural or general Z, general non-covariant Y,
+jointly in all channels at g² and g³ (rank 872 → 873, residual 4.418 / 4.511 of 17.2 / 17.4). The natural pair choice
+does not suffice, not even for the removable part. **But the obstruction is not new data.** In Paper I normalisation,
+with K_AB := the m = n = 0 two-letter class
+K_AB = (g²/8π²)(C_{AEU}C^U_{BG} + C_{AGU}C^U_{BE})(∇₊ȧ f₊₊^E) λ̄^{ȧG} (thm:alld line 3 at x′ = x″, contraction of thm:alld):
+
+  s₁′[(∂₊ḃ f̃)_A f̃_B] = Lift_A + (E-terms) − g C_{AXU} V₊ḃ^X K^U_B,
+  s₁′[f̃_A (∂₊ḃ f̃)_B] = Lift_B + (E-terms) − g C_{BXV} V₊ḃ^X K_A^V,
+
+  i.e. the obstruction is −(g³/8π²) C_{AXU}(C^U_{EW}C^W_{BG} + C^U_{GW}C^W_{BE}) V₊ḃ^X (∂₊ȧ f₊₊^E) λ̄^{ȧG} for word A.
+  It is −g[V₊ḃ, ·] on the differentiated open index applied to K. Equivalently, the lift of an open-colour ∂-word keeps
+  ∂ = ∇ − g ad V on the open index. There is no λ̄_ḃ f₊₊ f₊₊ class: the phase-1 (e) content is removable.
+
+The rest is removed by δ₁(c ∂f̃) = α(∂V)λ̄ + βV∂λ̄ + γ(∂·V)λ̄_ḃ, with (α, β, γ) determined (rank 3 mod E-terms and
+covariant-exact terms; no Y₃′ needed; the g² block and the ghost channel are solved by the same choice; other
+representatives exist only modulo the 305-dimensional null space of the full system):
+
+  δ₁(c^U ∂₊ḃ f̃_X) − c^U δ₁(∂₊ḃ f̃_X) = −(g²/48π²) C^U_{EG} C_{XD}^G [(∂₊ḃ V₊ȧ^E) λ̄^{ȧD} + 2 V₊ȧ^E ∂₊ḃ λ̄^{ȧD} + 6 (∂₊ȧ V₊^{ȧE}) λ̄_ḃ^D],
+
+  engine (1/12, 1/6, 1/2). It is not the natural choice: α ≠ β, and it carries the divergence term
+  (∂₊ȧV₊^ȧ = f₊₊ at this order).
+
+**Not settled.**
+- (i) The covariant word (∇₊ḃ f̃)_A f̃_B was not run. The identification predicts that its remainder vanishes iff the
+  (V, f̃) pair parts of s₁′ of the connection word g C_{AXU}V^X f̃^U f̃_B vanish mod image. Its V-spectator part is
+  exactly C_A; the rest was not computed.
+- (ii) Only Φ‡ = 0 and O(ξ): antifield channels and ξ² channels are untested.
+- (iii) δ₁ is restricted to letters + pairs (no triple terms), the (f̃, f̃) pair term is kept 0, Z only at its g² (two-field) order.
+- (iv) Colour basis generic: d-tensor redefinitions excluded, by charge conjugation for s₁ but not proved for δ₁.
+- (v) ḃ = 0 only.
+
+**Resources** (`memrun.sh`, `/usr/bin/time -l`, 3 GB RSS kill, one process at a time): engine ghost runs ≤ 0.08 GB;
+ghost38 0: 0.32 GB, A: 1.93 GB; ghost_obs A/B: 1.91 / 1.90 GB; ghost_cov: 1.68 GB; verdict: 1.17 GB; ghost_min A/B:
+**2.85 / 2.89 GB** (earlier identical runs 2.47 / 2.50 GB; under the guard, small margin). No run was killed.
+
+**Files** (`ghost/`): `run_ghost.py` (engine, external c), `ghost38.py` (joint system, control, variants), `ghost_obs.py`
+(localisation: λ̄-only, (e), d_all), `ghost_min.py` (minimal Lorentz types, representative, removable part), `ghost_cov.py`
+(identification columns), `chk_total.py` (A + B = ∂(ff) on raw data), **`verdict.py` (standalone checker, numpy only,
+22 checks; 26 with the comparison against the stored JSON)**; outputs `ghost/out/` (`gh*.json`, `ghost_*.json`, `obs_*.json`, `min_*.json`, `system_*.npz`) and
+`out/ghost_verdict.json`. Check: `python3 ghost/verdict.py` → "all checks PASS".
+
+**Independent check** (`ghost/jet_check.py`, exact jet algebra of `stage38/s0_algebra/jet.py`, su(3), no TSQR, no
+engine-side analysis code; shares only the raw graph values). Dictionary engine → jets fitted once on the m = n = 0 g²
+two-site data against Paper I (6.15) (λ̄_a → −¼ Lb_{ā}, V and ∂ indices swapped, ∂ → +ip; residual 3.7e-16), then
+parameter-free. Units 1/16π² = 1, c = Φ‡ = 0; im s₀ there = Q(V-polynomials) + E·X, tested via Q(R − Σ aᵢ E·Xᵢ) = 0.
+Results for (A, B) = (0,1), (2,5), (3,6), (3,3), (0,7), (6,4) (`ghost/out/jet_check.json`, 18 s, 1.09 GB):
+- controls, all exact (< 1e-13 per coefficient): m = n = 0 g² = (6.15), g³ = (6.16); word A one-site = (6.19);
+  word-B data at (B, A) = word-A data at (A, B).
+- word A, g² and g³ jointly: data − pairs(P paper, Z stated, W = ∂P − Z) − lift + g C_{AXU} V₊ḃ^X K^U_B ∈ im s₀,
+  relative residual ≤ 6.6e-15; with the coefficient of g C V K free it comes out **1.000000000000** in all six.
+- without the g C V K term: relative residual 0.56–0.62 (stated Z); 0.58–0.74 with every Lorentz-covariant
+  F/δ-coloured Z and W free (48 columns), 0.58–0.68 with P free too; adding g C V K brings each to ≤ 7e-15.
+- other Z: Z = 0, ∂P, ∂P/2 leave 0.42–0.58, 0.34–0.42, 0.05–0.09 (0 at (0,7)); for A = B the Z-dependence cancels.

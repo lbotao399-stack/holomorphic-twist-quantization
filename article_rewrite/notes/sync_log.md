@@ -62,3 +62,14 @@ again before committing, snapshot the live folder and port every hunk since the 
 - §5 Calc 5.4: ξ² census of all rings with ω ≥ 0 (stage38/xi2_classes): (m8) Δ_SUSY–S_{λc'}–gCcλλ‡ = 0 (collapse + Fierz), with a gluon
   on the ghost line = 0, on λ = +⅛ħC₂α_g W; (m9), (m10) λλD‡ = 0; (m11) λ‡λ‡c = 0; ext. c' convergent. New eq (5.24):
   −¼ − ⅜ + ⅛ = −½ = V part of ∇_μλ in (m5). Values of (5.23), (5.25), S_1^susy unchanged.
+
+## 2026-12-11 (ghost channels) — Paper I axiomatic: m+n=1 open-colour row after redefinitions
+- Live author folder checked before commit: no files newer than this log (newest content 2026-12-02); origin/main = 78ba71e.
+- §7 Prop 7.4(5), m+n=1 open colour (g², g³, Φ‡ = 0): s₁′[(∂₊ḃf̃)_A f̃_B] ≡ lift (7.9) − gC_{AXU}V₊ḃ^X × (6.15)|_{A→U},
+  the connection term of ∇₊ḃ on A; A ↔ B for f̃_A(∂₊ḃf̃)_B. New eq (7.12): [∂₊ḃ, δ₁] = 0 and the (𝔠, ∂f̃) pair term
+  −(g²/48π²)C^U_{EG}κ^{GH}C_{XDH}[(∂₊ḃV₊ȧ^E)λ̄^{ȧD} + 2V₊ȧ^E∂₊ḃλ̄^{ȧD} + 6(∂₊ȧV₊^{ȧE})λ̄_ḃ^D] at Φ‡ = 0, which removes every
+  λ̄_ḃf₊₊f₊₊ term. Proof (5): exact on su(3), every Φ‡ = 0 channel (key dr-ghost → stage38/deriv_g3/ghost/verdict.py, 26 PASS).
+- Independent check stage38/deriv_g3/ghost/jet_check.py (exact jets, c = 0, six colour pairs): coefficient of the connection
+  term 1.000000000000, residual ≤ 7e-15; not removable by covariant F/δ-coloured P, Z, W pair terms (0.58–0.74).
+- Not in the PDF (open): covariant word (∇f̃)_A f̃_B not run; Φ‡ ≠ 0 and ξ² channels; δ₁ on letters + pairs only; d-tensor δ₁; ḃ = 0.
+- §7 equations after (7.11) renumber by +1 (new (7.12)).
