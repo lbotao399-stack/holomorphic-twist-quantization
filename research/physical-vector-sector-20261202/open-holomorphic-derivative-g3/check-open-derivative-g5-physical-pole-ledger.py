@@ -12,15 +12,19 @@ def main():
     gauge=p.add_mutually_exclusive_group()
     gauge.add_argument('--full-gauge',type=Path)
     gauge.add_argument('--gauge-uv-only',type=Path)
+    p.add_argument('--full-rigid',type=Path,help='Use the specified full rigid replay and verify its already-recorded hash')
     p.add_argument('--bulk4-packet-summary',type=Path,help='Remaining valence-five spectator slot 4')
     a=p.parse_args()
     d=json.loads(a.ward.read_text())
     hashes=d['source_sha256']; used={}
     def read(name,slot=None):
-        r=(a.directory/name).read_bytes()
+        q=Path(name)
+        if not q.is_absolute() and q.parent==Path('.'):
+            q=a.directory/q
+        r=q.read_bytes()
         actual=sha256(r).hexdigest()
-        assert hashes[name if slot is None else slot]==actual,name
-        used[name]=actual
+        assert hashes[q.name if slot is None else slot]==actual,q
+        used[q.name]=actual
         return json.loads(r)
     def lit(x):return list(map(S.sympify,[x['literal_pole'],x['literal_explicit_hat_finite']]))
     incoming=[lit(read('g5-verified-partial-ward-plus-p0-five-and-04.json','incoming')),
@@ -42,7 +46,8 @@ def main():
         rows=read(a.bulk4_packet_summary.name)['packets']
         assert {(r['channel'],r['spectator']) for r in rows}=={('Euler','4'),('rigid','4')}
         assert all(lit(r)==[0,0] for r in rows)
-    f=read('g5-outgoing-rigid-full-summary.json','rigid_outgoing')
+    f=read(a.full_rigid if a.full_rigid else 'g5-outgoing-rigid-full-summary.json','rigid_outgoing')
+    assert f['family']=='rigid' and max(x[0] for x in f['candidate_live_words'])==5
     R,HR=map(S.sympify,(f['pole'],f['explicit_hat_finite']))
     action_data=json.loads(a.action.read_text())
     C=S.sympify(action_data['literal_action_pole'])
@@ -52,7 +57,7 @@ def main():
     G,HG=map(S.sympify,[0,0])
     measured=False
     if a.full_gauge:
-        q=read(a.full_gauge.name,'gauge_outgoing')
+        q=read(a.full_gauge,'gauge_outgoing')
         assert q['family']=='gauge' and {v[0] for v in q['candidate_live_words']}=={3,4,5,6}
         measured=True
     else:q=read('g5-outgoing-gauge-low-summary.json','gauge_outgoing')

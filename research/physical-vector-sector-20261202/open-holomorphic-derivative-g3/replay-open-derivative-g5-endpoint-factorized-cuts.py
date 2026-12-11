@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Factorized barred cycle replay preserving the marked external source leg."""
+from argparse import ArgumentParser
 from collections import defaultdict
 from functools import lru_cache
 from importlib.machinery import SourceFileLoader
 from itertools import combinations,permutations,product
 from pathlib import Path
+from math import prod
 import json
-import sys
 import numpy as np
 import sympy as S
 H=Path(__file__).resolve().parent
@@ -15,8 +16,9 @@ F=E.load("replay-open-derivative-g5-ordinary-vector-lower-local")
 Z=F.Z
 
 class Endpoint(F.Payload):
-    def __init__(self):
+    def __init__(self,hats=False):
         super().__init__(5)
+        self.hats=hats
         self.mom,self.pol,self.ct=E.W.C.settings(5,False)
     @lru_cache(None)
     def colour(self,t,a,b,other,es):
@@ -30,12 +32,14 @@ class Endpoint(F.Payload):
     def local(self,ts,es,pin,pout,source):
         # All polarizations, colors and momenta are exact Gaussian dyadics.
         # Four-dimensional maximal cuts need only the all-barred numerator.
-        out=defaultdict(lambda:np.zeros((12,12),complex))
+        dim=5 if self.hats else 4
+        out=defaultdict(lambda:np.zeros((3*dim,3*dim),complex))
         for t in ts:
-            if t.hat_mom or any(s.hat for s in t.slots):continue
+            if not self.hats and (t.hat_mom or any(s.hat for s in t.slots)):continue
             for a,b in permutations(range(len(t.slots)),2):
                 if t.slots[a].f!="V" or t.slots[b].f!="V":continue
                 other=tuple(j for j in range(len(t.slots)) if j not in (a,b))
+                if any(t.slots[j].hat for j in other) or any(j in other for j,_ in t.hat_mom):continue
                 for ext in permutations(es):
                     if tuple(t.slots[j].f for j in other)!=tuple("L" if k==0 else "V" for k in ext):continue
                     color=self.colour(t,a,b,other,ext)
@@ -49,16 +53,33 @@ class Endpoint(F.Payload):
                         s,p=momenta[j]
                         choices.append([(Z,p)]+[(F.E[i],s*np.eye(4,dtype=int)[i]) for i in range(4) if s])
                     for v in product(*choices):
-                        ex=tuple(sum(t[0][i] for t in v) for i in range(5))
+                        hatted=[momenta[j][0] for j,_ in t.hat_mom]
+                        assert all(hatted)
+                        ex=tuple(sum(t[0][i] for t in v)+(len(hatted) if i==4 else 0) for i in range(5))
                         z=packed
                         for _,p in reversed(v):z=np.tensordot(z,p,axes=(-1,0))
-                        if np.any(z):out[ex]+=np.kron(color,z)
+                        if np.any(z):
+                            if self.hats:
+                                mat=np.zeros((5,5),complex)
+                                ia=4 if t.slots[a].hat else slice(0,4)
+                                ib=4 if t.slots[b].hat else slice(0,4)
+                                mat[ia,ib]=z*prod(hatted)
+                            else:
+                                mat=z
+                            out[ex]+=np.kron(color,mat)
         return {e:x.T if source else x for e,x in out.items() if np.any(x)}
 
 def main():
-    folder=Path(sys.argv[1]);output=Path(sys.argv[2])
+    parser=ArgumentParser()
+    parser.add_argument('folder',type=Path)
+    parser.add_argument('output',type=Path)
+    parser.add_argument('--swap-last-two-colors',action='store_true')
+    args=parser.parse_args()
+    folder=args.folder;output=args.output
     targets=json.loads((folder/"g5-rigid-only-box-routing.json").read_text())
     P=Endpoint()
+    if args.swap_last_two_colors:
+        P.ct=(*P.ct[:-2],P.ct[-1],P.ct[-2])
     sources={"linear-vector":tuple(E.linear_source("linear-vector").terms),
              "Euler-linear":tuple(E.linear_source("Euler-linear").terms),
              "Euler-cubic":tuple(E.explicit_source().terms),
@@ -95,7 +116,8 @@ def main():
         report[k]={**{f:str(z) for f,z in got.items()},
                    "legacy_rigid_outgoing":str(archived),
                    "legacy_matches_fixed_color":bool(got["rigid"]==archived)}
-    output.write_text(json.dumps({"denominator_routes":denominator_routes,"cases":report,"rows":rows},indent=1)+"\n")
+    output.write_text(json.dumps({"external_color_tuple":P.ct,
+                                  "denominator_routes":denominator_routes,"cases":report,"rows":rows},indent=1)+"\n")
     print(report,flush=True)
 
 if __name__=="__main__":main()

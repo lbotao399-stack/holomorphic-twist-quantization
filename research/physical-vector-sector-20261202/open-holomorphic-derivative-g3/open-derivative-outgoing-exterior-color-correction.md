@@ -41,11 +41,36 @@ values as negative controls. This box test covers that source
 endpoint class; it does not prove the full corrected ordinary Ward
 sum or a complete one-loop differential.
 
-**Superseded:** do not use the earlier fixed-projection outgoing rigid
-or gauge numbers at orders four and five, or any assembled Ward
-values that used them, as physical values. Reductions of the old
-integrands remain reproducible arithmetic tests, not checks of that
-physical projection. This correction does not change the independent
-primitive marked calculation or the support-based separation of genuine
-full insertion transfer from norm aliases. The corrected outgoing
-integrals and the revised remainder are still being evaluated.
+## Why the previous order-four probe survives
+
+Each ordinary SU(2) color contraction is assembled from the invariant
+Kronecker tensor and structure constants. Flipping the signs of any
+two of the three adjoint axes is an automorphism. Internal color
+indices occur twice, so the contraction vanishes unless the three
+external color multiplicities have the same parity. In this count,
+both input colors are included among the exterior color indices.
+
+The already-fixed colors `A B C D E = 1 2 1 2 3` have multiplicities
+`(2,2,1)`. With six color indices, all three multiplicities must be
+even. The only supported value of the last color is `F=3`, which is
+precisely the original order-four probe. Summing that last index
+therefore did not change this particular probe. This does not protect
+arbitrary order-four color assignments.
+
+With seven color indices the multiplicities must instead all be odd.
+Both `(F,G)=(1,2)` and `(F,G)=(2,1)` are supported. Hence the old
+order-five projection added a second color component to the one
+requested. The [elementary selection-rule check](su2-exterior-color-support.json)
+verifies both statements directly from the elementary invariant tensors.
+For the four endpoint boxes, a [second independent cut replay](g5-endpoint-factorized-cuts-swapped.json)
+fixes the reversed pair `(F,G)=(2,1)` without permuting momenta and
+polarizations. It reproduces all four formerly nonzero coefficients
+exactly. The originally requested component `(1,2)` is zero and the
+entire legacy contribution is in the reversed color component.
+
+**Superseded:** do not use the old order-five outgoing rigid or gauge
+numbers, or an assembled Ward result that used them, for the
+requested fixed colors. Old integrals remain reproducible arithmetic
+tests on the summed projection. The correction does not change the
+independent primitive marked calculation or the support-based
+separation of genuine full insertion transfer from norm aliases.
