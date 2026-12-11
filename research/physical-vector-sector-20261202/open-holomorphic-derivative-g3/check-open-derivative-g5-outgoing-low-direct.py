@@ -20,13 +20,13 @@ def sumc(x):
     x=list(x)
     return complex(fsum(z.real for z in x),fsum(z.imag for z in x))
 
-def integrate(route,poly,order):
+def integrate(route,poly,order,*,max_distinct=4):
     """No inverse-propagator algebra, no scalar recurrence, no counterterm fit."""
     cn=Counter(route)
     r=np.array(tuple(cn),float)
     pw=tuple(cn.values())
     m=len(pw);total=sum(pw)
-    assert m in (2,3,4) and sum(k==2 for k in pw)<=1 and max(pw)<=2
+    assert 2<=m<=max_distinct<=5 and sum(k==2 for k in pw)<=1 and max(pw)<=2
     p,f=[],[]
     x,w=P.nodes(order,m-1)
     heat=P.heat_powers({e:complex(z) for e,z in poly.items() if z})
