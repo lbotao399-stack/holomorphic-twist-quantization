@@ -59,8 +59,43 @@ Summed over fields $\Lambda$; the odd pairing $\omega_{\mathrm{BV}}$ is $\{\Phi^
 \Delta_{\mathrm{BV}}:=\sum_\Lambda(-1)^{|\Phi^\Lambda|+1}\int\dd^4x\,\frac{\delta_l}{\delta\Phi^\Lambda(x)}\frac{\delta_l}{\delta\Phi^\ddagger_\Lambda(x)},\notag\\
 \Delta_{\mathrm{BV}}(FG)=(\Delta_{\mathrm{BV}}F)G+(-1)^{|F|}F\Delta_{\mathrm{BV}}G+(-1)^{|F|}\{F,G\}.\label{eq:bracket}
 \end{gather}
-$\Oloc(\sE)$: integrals of polynomials in fields, antifields and finitely many of their derivatives.
+$\Oloc(\sE)$: integrals of polynomials in fields, antifields and finitely many of their derivatives; Figure~\ref{s02:fig:bracket}.
 \end{axiom}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, blob/.style={circle, draw=black!70, fill=black!5, minimum size=6.2mm, inner sep=0pt, font=\scriptsize}]
+  \begin{scope}
+    \node[ftag] at (-0.6,0.75) {(a)};
+    \node[blob] (F) at (0,0) {$F$}; \node[blob] (G) at (2.0,0) {$G$};
+    \draw[fcon, line width=0.7pt] (F) -- node[flab, above] {$\delta^{(4)}(x-y)$} (G);
+    \node[fmix] at (0.42,0) {};
+    \node[flab, anchor=north] at (1.0,-0.42) {$\{F,G\}$: $\Phi^\ddagger_\Lambda$ of $F$ to $\Phi^\Lambda$ of $G$};
+  \end{scope}
+  \begin{scope}[shift={(4.6,0)}]
+    \node[ftag] at (-0.6,0.75) {(b)};
+    \node[blob] (F) at (0,0) {$F$};
+    \draw[fcon, line width=0.7pt] (F.north east) .. controls (1.1,0.9) and (1.1,-0.9) .. (F.south east);
+    \node[fmix] at (F.north east) {};
+    \node[flab, anchor=north] at (0.3,-0.42) {$\Delta_{\rm BV}F$: one functional};
+  \end{scope}
+  \begin{scope}[shift={(7.6,0)}]
+    \node[ftag] at (-0.6,0.75) {(c)};
+    \node[blob] (F) at (0,0) {$F$}; \node[blob] (G) at (0.75,0) {$G$};
+    \draw[fcon, line width=0.7pt] (F.north) .. controls (0.1,0.95) and (0.65,0.95) .. (G.north);
+    \node[font=\small] at (1.45,0) {$=$};
+    \node[blob] (F1) at (2.1,0) {$F$}; \draw[fcon, line width=0.7pt] (F1.north east) .. controls (2.9,0.8) and (2.9,-0.8) .. (F1.south east);
+    \node[flab] at (3.05,0) {$G$};
+    \node[font=\small] at (3.45,0) {$\pm$};
+    \node[flab] at (3.8,0) {$F$}; \node[blob] (G1) at (4.35,0) {$G$}; \draw[fcon, line width=0.7pt] (G1.north east) .. controls (5.15,0.8) and (5.15,-0.8) .. (G1.south east);
+    \node[font=\small] at (5.45,0) {$\pm$};
+    \node[blob] (F2) at (6.0,0) {$F$}; \node[blob] (G2) at (7.0,0) {$G$}; \draw[fcon, line width=0.7pt] (F2) -- (G2);
+    \node[flab, anchor=north] at (3.5,-0.42) {product rule~\eqref{eq:bracket}; a kernel $X$ in place of $\delta^{(4)}$ gives $\Delta_X$, $\{-,-\}_X$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Axiom~\ref{ax:bracket}: blue lines pair an antifield (open circle) with its field; (a) the antibracket, (b) the BV Laplacian, (c) the product rule; Axiom~\ref{ax:heat} replaces $\delta^{(4)}$ by $K_\tau$ or $\check K_\eps$.}
+\label{s02:fig:bracket}
+\end{figure}
 
 \begin{axiom}[Off-shell BV action of the $\mathcal N=1$ theory $(\fg,\cR,W,\Wb)$; \cite{Weinberg,LLC}]\label{ax:action}
 For constant $\xi^a\in\mathbb S_+$, $S(\xi)$ obeys $\{S(\xi),S(\xi)\}=0$, with
@@ -88,8 +123,57 @@ S_{\mathrm{int}}=\SsusyBV+\big(\text{terms of order}\ g,\ W,\ \Wb\big),\qquad \Q
 \QBV^2=\QBV\dsusy+\dsusy\QBV=\dsusy^2=0,\qquad s_0=\QBV+\{S_{\mathrm{int}},-\},\notag\\
 \mathrm{tdeg}(S)=0,\qquad \mathrm{wt}\big(\text{density of}\ S\big)=4.\label{s02:eq:split}
 \end{gather}
-The two-valent part $\SsusyBV$ of $S_{\mathrm{int}}$ has vertices $-\hbar^{-1}(\dsusy\varphi^\Lambda)\varphi^\ddagger_\Lambda$: one field leg, one antifield leg.
+The two-valent part $\SsusyBV$ of $S_{\mathrm{int}}$ has vertices $-\hbar^{-1}(\dsusy\varphi^\Lambda)\varphi^\ddagger_\Lambda$: one field leg, one antifield leg (Figure~\ref{s02:fig:vertices}).
 \end{axiom}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}
+    \node[ftag] at (-1.0,0.75) {(a)};
+    \coordinate (v) at (0,0);
+    \draw[ffer] (-0.95,0) -- (v); \draw[fleg] (v) -- (0.95,0); \node[fmix] at (0.95,0) {};
+    \node[fvtx] at (v) {};
+    \node[flab, anchor=south] at (-0.55,0.06) {$\bar\lambda_{\dot c}{}^A$}; \node[flab, anchor=south] at (0.62,0.06) {$V^{\mu\ddagger}{}_A$};
+    \node[flab, anchor=north] at (0,-0.22) {$-\hbar^{-1}(\dsusy\varphi^\Lambda)\varphi^\ddagger_\Lambda$};
+    \node[flab, anchor=north] at (0,-0.68) {one field, one antifield leg};
+  \end{scope}
+  \begin{scope}[shift={(3.4,0)}]
+    \node[ftag] at (-0.8,0.75) {(b)};
+    \coordinate (v) at (0,0);
+    \draw[fglu] (-0.85,0) -- (v); \draw[ffer] (v) -- (0.65,0.45); \draw[ffer] (0.65,-0.45) -- (v);
+    \node[fvtx] at (v) {};
+    \node[flab, anchor=east] at (-0.87,0) {$V_\mu$}; \node[flab, anchor=west] at (0.67,0.45) {$\lambda$}; \node[flab, anchor=west] at (0.67,-0.45) {$\bar\lambda$};
+    \node[flab, anchor=north] at (0,-0.58) {order $g$};
+  \end{scope}
+  \begin{scope}[shift={(6.1,0)}]
+    \node[ftag] at (-0.8,0.75) {(c)};
+    \coordinate (v) at (0,0);
+    \draw[fbos] (-0.85,0) -- (v); \draw[ffer] (v) -- (0.65,0.45); \draw[ffer] (0.65,-0.45) -- (v);
+    \node[fvtx] at (v) {};
+    \node[flab, anchor=east] at (-0.87,0) {$\bar\phi_J$}; \node[flab, anchor=west] at (0.67,0.45) {$\psi_a{}^I$}; \node[flab, anchor=west] at (0.67,-0.45) {$\lambda^{aA}$};
+    \node[flab, anchor=north] at (0,-0.58) {$\ii\sqrt2\,g\,(t_A)^J{}_I$};
+  \end{scope}
+  \begin{scope}[shift={(9.1,0)}]
+    \node[ftag] at (-0.8,0.75) {(d)};
+    \coordinate (v) at (0,0);
+    \draw[fghoa] (-0.85,0) -- (v); \draw[fglu] (v) -- (0.7,0.45); \draw[fleg] (v) -- (0.7,-0.45); \node[fmix] at (0.7,-0.45) {};
+    \node[fvtx] at (v) {};
+    \node[flab, anchor=east] at (-0.87,0) {$\ghc^B$}; \node[flab, anchor=west] at (0.74,0.45) {$V_\mu{}^C$}; \node[flab, anchor=west] at (0.8,-0.45) {$V^{\mu\ddagger}{}_A$};
+    \node[flab, anchor=north] at (0,-0.58) {$gC^A{}_{BC}$};
+  \end{scope}
+  \begin{scope}[shift={(12.1,0)}]
+    \node[ftag] at (-0.8,0.75) {(e)};
+    \coordinate (v) at (0,0);
+    \draw[fbos] (-0.85,0) -- (v); \draw[ffer] (v) -- (0.65,0.45); \draw[ffer] (v) -- (0.65,-0.45);
+    \node[fvtx] at (v) {};
+    \node[flab, anchor=east] at (-0.87,0) {$\phi^K$}; \node[flab, anchor=west] at (0.67,0.45) {$\psi^{aI}$}; \node[flab, anchor=west] at (0.67,-0.45) {$\psi_a{}^J$};
+    \node[flab, anchor=north] at (0,-0.58) {$\tfrac12\partial_I\partial_J\partial_KW$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Axiom~\ref{ax:action}: (a) a two-valent vertex of $\SsusyBV$, open circle on the antifield leg; (b)--(e) cubic vertices of $S_{\rm int}$ of orders $g$ and $W$; coil: $V$, arrow: fermion, dashed: scalar, dotted: ghost.}
+\label{s02:fig:vertices}
+\end{figure}
 
 \begin{axiom}[Heat-kernel regularization \cite{Costello,CG2}]\label{ax:heat}
 $H:=-\nabla^2$, $0<\eps<L<\infty$; $\QGF$ odd, $\mathrm{gh}\,\QGF=-1$; gauge fermion $\Psi$, slice $\mathcal L_\Psi=\{\varphi^\ddagger_\Lambda=\delta_l\Psi/\delta\varphi^\Lambda\}$, kinetic operator $H_\Psi$ of $\SfreeBV|_{\mathcal L_\Psi}$:
@@ -139,8 +223,44 @@ For a propagator $P$ with components $P^{\mathsf{AB}}(x,y)$, $\mathsf A,\mathsf 
 \dP{P}F:=\frac12\int\dd^4x\,\dd^4y\,P^{\mathsf{AB}}(x,y)\frac{\delta_l}{\delta\Phi^{\mathsf B}(y)}\frac{\delta_lF}{\delta\Phi^{\mathsf A}(x)},\qquad \dP{P}^{\mathrm{tree}}(F,G):=\dP{P}(FG)-(\dP{P}F)G-F\dP{P}G,\notag\\
 \hbar\dP{P}\ee^{-F/\hbar}=\Big(\frac1{2\hbar}\dP{P}^{\mathrm{tree}}(F,F)-\dP{P}F\Big)\ee^{-F/\hbar}\ \ (F\ \text{even}),\qquad \mathcal W(P,\mathcal V):=-\hbar\log\big(\ee^{\hbar\dP{P}}\ee^{-\mathcal V/\hbar}\big).\label{s02:eq:wick}
 \end{gather}
-$\mathcal W(P,\mathcal V)$ is the sum of connected graphs: vertices $-\mathcal V$, internal lines $P$, weight $\hbar^\ell$ at $\ell$ loops.
+$\mathcal W(P,\mathcal V)$ is the sum of connected graphs: vertices $-\mathcal V$, internal lines $P$, weight $\hbar^\ell$ at $\ell$ loops (Figure~\ref{s02:fig:wick}).
 \end{axiom}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[font=\small] at (-0.4,0) {$\mathcal W(P,\mathcal V)=$};
+  \begin{scope}[shift={(1.0,0)}]
+    \coordinate (v) at (0,0); \draw[fleg] (v) -- ++(150:0.5); \draw[fleg] (v) -- ++(210:0.5); \draw[fleg] (v) -- ++(0:0.5);
+    \node[fvtx] at (v) {}; \node[flab, anchor=north] at (0,-0.55) {$\hbar^0$};
+  \end{scope}
+  \node[font=\small] at (1.95,0) {$+$};
+  \begin{scope}[shift={(2.8,0)}]
+    \coordinate (a) at (0,0); \coordinate (b) at (1.0,0);
+    \draw[fleg] (a) -- node[flab, above] {$P$} (b);
+    \draw[fleg] (a) -- ++(150:0.45); \draw[fleg] (a) -- ++(210:0.45); \draw[fleg] (b) -- ++(30:0.45); \draw[fleg] (b) -- ++(-30:0.45);
+    \node[fvtx] at (a) {}; \node[fvtx] at (b) {}; \node[flab, anchor=north] at (0.5,-0.55) {$\hbar^0$: tree};
+  \end{scope}
+  \node[font=\small] at (4.75,0) {$+$};
+  \begin{scope}[shift={(5.4,0)}]
+    \coordinate (a) at (0,0);
+    \draw[fleg] (a) .. controls (0.9,0.75) and (0.9,-0.75) .. node[flab, right] {$P$} (a);
+    \draw[fleg] (a) -- ++(160:0.45); \draw[fleg] (a) -- ++(200:0.45);
+    \node[fvtx] at (a) {}; \node[flab, anchor=north] at (0.25,-0.55) {$\hbar^1$};
+  \end{scope}
+  \node[font=\small] at (6.75,0) {$+$};
+  \begin{scope}[shift={(7.4,0)}]
+    \coordinate (a) at (0,0); \coordinate (b) at (1.1,0);
+    \draw[fleg] (a) to[bend left=45] node[flab, above] {$P$} (b); \draw[fleg] (a) to[bend right=45] node[flab, below] {$P$} (b);
+    \draw[fleg] (a) -- ++(180:0.45); \draw[fleg] (b) -- ++(0:0.45);
+    \node[fvtx] at (a) {}; \node[fvtx] at (b) {}; \node[flab, anchor=north] at (0.55,-0.55) {$\hbar^1$};
+  \end{scope}
+  \node[font=\small] at (9.6,0) {$+\ \cdots$};
+  \node[flab, anchor=west] at (10.2,0) {vertices $-\mathcal V$, lines $P$};
+\end{tikzpicture}
+\caption{Axiom~\ref{s02:ax:wick}: $\mathcal W(P,\mathcal V)=-\hbar\log(\ee^{\hbar\dP{P}}\ee^{-\mathcal V/\hbar})$ is the sum of connected graphs, $\hbar^\ell$ at $\ell$ loops.}
+\label{s02:fig:wick}
+\end{figure}
 
 \begin{axiom}[Local counterterms and obstructions; input {\cite[Chs.~2,~5]{Costello}, \cite[\S7.2, \S8.2]{CG2}}]\label{ax:costello}\leavevmode
 \begin{enumerate}[label=(\arabic*),leftmargin=*]

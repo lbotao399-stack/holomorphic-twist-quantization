@@ -11,9 +11,12 @@ for n, t in src.items():
     for l in re.findall(r'\\label\{([^}]+)\}', t):
         defs.setdefault(l, []).append(n)
 contract = re.findall(r'`((?:ax|def|thm|prop|lem|calc|eq|cor):[a-z0-9-]+)`', (here / 'CONTRACT.md').read_text())
+# Labels the contract names as pointers into Paper I resolve against Paper I's aux file.
+paper1_aux = here.parent / 'I_dr_axiomatic' / 'main.aux'
+paper1 = set(re.findall(r'\\newlabel\{([^}]+)\}', paper1_aux.read_text())) if paper1_aux.exists() else set()
 bad = 0
 for l in sorted(set(contract)):
-    if l not in defs:
+    if l not in defs and l not in paper1:
         print('MISSING contract label', l); bad += 1
 for l, w in defs.items():
     if len(w) > 1:

@@ -18,7 +18,7 @@ $[X]_{\hbar^n,\rm irr}$: $\hbar^n$ part of graphs $X$ less classical trees on ex
 \end{definition}
 
 \begin{lemma}[Intertwining identity with one composite source]\label{lem:one-source}
-For $0<\eps<L$, local $\mathcal O$, $\mathcal O^B:=\mathcal O^B_\eps$ and $\mathcal E_\tau$ of~\eqref{s03:eq:Etau},
+For $0<\eps<L$, local $\mathcal O$, $\mathcal O^B:=\mathcal O^B_\eps$ and $\mathcal E_\tau$ of~\eqref{s03:eq:Etau} (Figure~\ref{s04:fig:onesource}),
 \begin{equation}\label{s04:eq:one-source}
 s_{\hbar,L,\eps}\,\mathcal O_\eps[L]=\Big[\mathrm{Fl}_{\eps,L}\Big(\QBV\mathcal O^B+\{S^B,\mathcal O^B\}_\eps-\hbar\Delta_\eps\mathcal O^B-\tfrac1\hbar \mathcal E_\eps(S^B)\,\mathcal O^B\Big)\Big]_{\mathcal O\text{-conn}}\ \xrightarrow[\eps\to0^+]{}\ (\shb\mathcal O)_R[L].
 \end{equation}
@@ -38,6 +38,48 @@ s_{\hbar,L,\eps}\,\mathcal O_\eps[L]&=\ee^{I/\hbar}\big(\QBV-\hbar\Delta_L\big)\
 \end{equation}
 \end{proof}
 
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}
+    \node[ftag] at (-0.6,0.95) {(a)};
+    \coordinate (x) at (0,0); \coordinate (v) at (1.3,0.5); \coordinate (w) at (1.3,-0.5);
+    \draw[fcut] (x) -- node[flab, above, text=BrickRed!85!black] {$K_\eps$} (v); \draw[fleg] (v) -- (w); \draw[fleg] (w) -- (x);
+    \draw[fleg] (v) -- ++(0.55,0.2); \draw[fleg] (w) -- ++(0.55,-0.2);
+    \node[fins] at (x) {}; \node[fvtx] at (v) {}; \node[fvtx] at (w) {};
+    \node[flab, anchor=north] at (0.75,-0.75) {$\{S^B,\mathcal O^B\}_\eps$};
+  \end{scope}
+  \begin{scope}[shift={(3.3,0)}]
+    \node[ftag] at (-0.6,0.95) {(b)};
+    \coordinate (x) at (0,0); \coordinate (v) at (1.3,0);
+    \draw[fcut] (x) .. controls (0.5,1.0) and (-0.5,1.0) .. (x);
+    \draw[fleg] (x) -- (v); \draw[fleg] (v) -- ++(0.5,0.3); \draw[fleg] (v) -- ++(0.5,-0.3);
+    \node[fins] at (x) {}; \node[fvtx] at (v) {};
+    \node[flab, anchor=north] at (0.6,-0.75) {$-\hbar\Delta_\eps\mathcal O^B$};
+  \end{scope}
+  \begin{scope}[shift={(6.3,0)}]
+    \node[ftag] at (-0.6,0.95) {(c)};
+    \coordinate (x) at (0,0); \coordinate (v) at (1.3,0.5); \coordinate (w) at (1.3,-0.5);
+    \draw[fleg] (x) -- (v); \draw[fcut] (v) -- node[flab, right, text=BrickRed!85!black] {$K_\eps$} (w); \draw[fleg] (w) -- (x);
+    \draw[fleg] (v) -- ++(0.55,0.2); \draw[fleg] (w) -- ++(0.55,-0.2);
+    \node[fins] at (x) {}; \node[fvtx] at (v) {}; \node[fvtx] at (w) {};
+    \node[flab, anchor=north] at (0.75,-0.75) {$-\tfrac1\hbar\mathcal E_\eps(S^B)\,\mathcal O^B$, joined};
+  \end{scope}
+  \begin{scope}[shift={(9.6,0)}]
+    \node[ftag] at (-0.6,0.95) {(d)};
+    \coordinate (v) at (0,0.45); \coordinate (w) at (0,-0.45);
+    \draw[fcut] (v) -- (w); \draw[fleg] (v) to[bend left=50] (w);
+    \draw[fleg] (v) -- ++(-0.5,0.2); \draw[fleg] (w) -- ++(-0.5,-0.2);
+    \node[fvtx] at (v) {}; \node[fvtx] at (w) {};
+    \coordinate (x) at (1.3,0); \draw[fleg] (x) -- ++(0.55,0.3); \draw[fleg] (x) -- ++(0.55,-0.3); \node[fins] at (x) {};
+    \node[gblk, anchor=west] at (2.3,0) {cancels\\[-1pt]{\scriptsize $+\tfrac1\hbar\mathcal E_L(I)\,\mathcal O_\eps[L]$}};
+    \node[flab, anchor=north] at (0.7,-0.75) {disconnected part};
+  \end{scope}
+\end{tikzpicture}
+\caption{Lemma~\ref{lem:one-source}: the insertions at scale $\eps$, dressed by lines $P(\eps,L)$: (a) the cut at $\mathcal O^B$, (b) the self-cut, (c) a cut between two vertices joined to $\mathcal O^B$; (d) the disconnected part cancels the scale-$L$ defect.}
+\label{s04:fig:onesource}
+\end{figure}
+
 \begin{lemma}[The ultraviolet cut loses its contact part]\label{s04:lem:split}
 Let $\Delta_\tau\mathcal O=0$ (no monomial of $\mathcal O$ holds a field with its own antifield) and $s_0=\QBV+\{S_{\rm int},-\}_0$. Then
 \begin{equation}\label{s04:eq:split}
@@ -56,8 +98,29 @@ Let $\Delta_\tau\mathcal O=0$ (no monomial of $\mathcal O$ holds a field with it
 \begin{equation}\label{s04:eq:pf-split}
 \tfrac12\{S^B,S^B\}_0=\tfrac12\{S_{\rm int},S_{\rm int}\}_0+\{S_{\rm int},S^B-S_{\rm int}\}_0+\tfrac12\{S^B-S_{\rm int},S^B-S_{\rm int}\}_0,\qquad \Delta_\eps\mathcal O^B=\Delta_\eps(\mathcal O^B-\mathcal O).
 \end{equation}
-$\Delta_\eps S_{\rm int}$ sums multiples of $C^B{}_{BA}K_\eps(0)\ghc^A$, $C^B{}_{BA}=\tr\ad(e_A)=0$, and of $\tr_\cR(t_A)K_\eps(0)\ghc^A$, cancelling between conjugate fields and between bosons and fermions.
+$\Delta_\eps S_{\rm int}$ sums multiples of $C^B{}_{BA}K_\eps(0)\ghc^A$, $C^B{}_{BA}=\tr\ad(e_A)=0$, and of $\tr_\cR(t_A)K_\eps(0)\ghc^A$, cancelling between conjugate fields and between bosons and fermions; Figure~\ref{s04:fig:kcheck}.
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1.35cm,y=1.05cm]
+  \draw[->, >=Stealth, line width=0.5pt] (0,0) -- (4.3,0) node[right, font=\scriptsize] {$\eps k^2$};
+  \draw[->, >=Stealth, line width=0.5pt] (0,-1.25) -- (0,1.3);
+  \foreach \t in {1,2,3,4}{\draw (\t,0.05) -- (\t,-0.05) node[below, font=\scriptsize] {$\t$};}
+  \draw (0.05,1) -- (-0.05,1) node[left, font=\scriptsize] {$1$}; \draw (0.05,-1) -- (-0.05,-1) node[left, font=\scriptsize] {$-1$};
+  \draw[black!45, dashed, line width=0.6pt] (0,1) -- (4.1,1) node[right, font=\scriptsize, text=black!60] {$K_0(k)=1$: contact};
+  \draw[RoyalBlue!85!black, line width=0.8pt, domain=0:4.1, samples=60] plot (\x,{exp(-\x)});
+  \node[font=\scriptsize, text=RoyalBlue!85!black, anchor=south west] at (0.75,0.48) {$K_\eps(k)=\ee^{-\eps k^2}$};
+  \draw[BrickRed!85!black, line width=0.9pt, domain=0:4.1, samples=60] plot (\x,{exp(-\x)-1});
+  \node[font=\scriptsize, text=BrickRed!85!black, anchor=west] at (2.4,-0.72) {$\check K_\eps(k)=\ee^{-\eps k^2}-1$};
+  \draw[black!70, densely dotted, line width=0.7pt] (0,0) -- (1,-1) -- (4.1,-1);
+  \node[font=\scriptsize, anchor=north west, text=black!70] at (1.05,-1.02) {$-\min(1,\eps k^2)$};
+  \node[blk, anchor=west] at (4.9,0.35) {$-K_0$: spent on $s_0\mathcal O$ (operator cuts)\\[-1pt] and on the classical master equation (bulk cuts)};
+  \node[gblk, anchor=west] at (4.9,-0.6) {on a bridge: $\check K_\eps(p)=-\eps p^2+\mathrm O(\eps^2p^4)$};
+\end{tikzpicture}
+\caption{Lemma~\ref{s04:lem:split}: in momentum space $\check K_\eps=K_\eps-K_0$ (red) lies between $-\min(1,\eps k^2)$ and $0$; the contact $K_0$ is spent on $s_0\mathcal O$ and on the classical master equation.}
+\label{s04:fig:kcheck}
+\end{figure}
 
 \subsection{The origin formula}
 
@@ -175,7 +238,7 @@ With $\operatorname{div}$ the $\eps^{-k}$, $\log\eps$ part, $\operatorname{fin}$
 \begin{equation}\label{s04:eq:div-lock}
 (s_0\mathcal O)^{\rm CT}_{1,\rm div}(\eps)-s_0\big(\mathcal O^{\rm CT}_{1,\rm div}(\eps)\big)-\big\{S^{\rm CT}_{{\rm int},1,\rm div}(\eps),\mathcal O\big\}_0=\operatorname{div}_{\eps\to0^+}\sum_{\Gamma,c}\mathcal I_{\Gamma,c}\big(\check K_\eps;P(\eps,L)\big).
 \end{equation}
-\item Finite parts: $s_1\mathcal O=\operatorname{fin}_{\eps\to0^+}\sum_{\Gamma,c}\mathcal I_{\Gamma,c}+s_0\delta_1\mathcal O+\{S_1,\mathcal O\}_0-\delta_1(s_0\mathcal O)$.
+\item Finite parts: $s_1\mathcal O=\operatorname{fin}_{\eps\to0^+}\sum_{\Gamma,c}\mathcal I_{\Gamma,c}+s_0\delta_1\mathcal O+\{S_1,\mathcal O\}_0-\delta_1(s_0\mathcal O)$ (Figure~\ref{s04:fig:trio}).
 \item Two-letter $\mathcal O$, $s_0=\QBV+\dsusy+s^{(1)}+\cdots$ ($s^{(1)}$ adds one field), scale $\mu_0>0$, two- and one-letter logarithms $A_{\mathcal O}$, $A_1$:
 \begin{equation}\label{s04:eq:trio-log}
 \begin{gathered}
@@ -198,6 +261,26 @@ A_P-(\QBV+\dsusy)A_{\mathcal O}-s^{(1)}(A_1)+\{A_S,\mathcal O\}_0=\Big[\operator
 \end{equation}
 \end{proof}
 
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \matrix (m) [matrix of math nodes, nodes={font=\scriptsize, inner sep=2.6pt, anchor=center}, column sep=5mm, row sep=1.6mm]{
+     & \text{singular: }\eps^{-k},\ \log\eps & \text{finite: }\eps^0\\
+    \Cop+\Cbulk & \textstyle\sum_{k\ge1}\eps^{-k}\mathsf c_k\ \ (\text{no }\log\eps) & \operatorname{fin}\sum_{\Gamma,c}\mathcal I_{\Gamma,c},\ \ \mathsf c_0\in\mathbb Q+\mathbb Q\log\tfrac{e_\Gamma+1}{e_\Gamma}\\
+    \FS & \{S^{\rm CT}_{{\rm int},1,\rm div},\mathcal O\}_0 & \{S_1,\mathcal O\}_0\\
+    \FO & s_0\mathcal O^{\rm CT}_{1,\rm div}-(s_0\mathcal O)^{\rm CT}_{1,\rm div} & s_0\delta_1\mathcal O-\delta_1(s_0\mathcal O)\\
+    \text{sum} & 0\ \ \text{by (1)} & s_1\mathcal O\ \ \text{by (2)}\\
+  };
+  \draw[black!40, line width=0.5pt] ([yshift=-1pt]m-1-2.south -| m-2-1.west) -- ([yshift=-1pt]m-1-2.south -| m-2-3.east);
+  \draw[black!40, line width=0.5pt] ([yshift=1pt]m-5-2.north -| m-2-1.west) -- ([yshift=1pt]m-5-2.north -| m-2-3.east);
+  \node[draw=red, line width=0.75pt, rounded corners=1.5pt, fit=(m-5-3), inner sep=1pt] {};
+  \node[draw=RoyalBlue!80!black, line width=0.6pt, rounded corners=1.5pt, fit=(m-3-2)(m-4-2), inner sep=1.5pt] (ct) {};
+  \node[flab, anchor=north, text=RoyalBlue!80!black] at (ct.south |- m-5-2.south) [yshift=-2pt] {$\log(\eps\mu_0^2)$ parts lock on two letters: (3)};
+\end{tikzpicture}
+\caption{Lemma~\ref{lem:ct-trio}: the four origins split into singular and finite parts; the cuts carry no $\log\eps$ (Lemma~\ref{lem:nolog}), the singular column sums to zero, the finite column is $s_1\mathcal O$ (red).}
+\label{s04:fig:trio}
+\end{figure}
+
 \subsection{From \texorpdfstring{$s_n$}{s\_n} to the supercharge}
 
 \begin{proposition}[Readout of $Q_n$]\label{prop:Qn-from-sn}
@@ -210,10 +293,31 @@ For finite operator counterterms $\delta_k\mathcal O$ (Definition~\ref{def:freed
 \end{proposition}
 
 \begin{proof}
-Linearity of $\shb=\sum_m\hbar^ms_m$, the soldering~\eqref{s03:eq:solder} times a cofactor $X$, and Lemma~\ref{s03:lem:letters}:
+Linearity of $\shb=\sum_m\hbar^ms_m$, the soldering~\eqref{s03:eq:solder} times a cofactor $X$, and Lemma~\ref{s03:lem:letters} (Figure~\ref{s04:fig:readout}):
 \begin{equation}\label{s04:eq:pf-Qn}
 \begin{gathered}\big(\shb\widetilde{\mathcal O}\big)_{\hbar^n}=s_n\mathcal O+\sum_{k=1}^ns_{n-k}\delta_k\mathcal O,\qquad s_0\varphi^\ddagger_\Lambda=-\frac{\delta_rS}{\delta\varphi^\Lambda},\\
 (\nabla_{+\dot a}\ghc)^A\,X=-2\bar\lambda_{\dot a}{}^AX-s_0\big(V_{+\dot a}{}^AX\big)+V_{+\dot a}{}^A\,s_0X.\end{gathered}
 \end{equation}
 The exact middle term enters $\delta_k\mathcal O$; bare ghosts span $\shb|_{\xi^0}$ and antifield terms are field equations, so $\ghc=\varphi^\ddagger=0$ leaves $\shb|_{\xi^1}=Q_\hbar$ on $H^0(\shb|_{\xi^0})$.
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[blk] (top) at (0,1.3) {$\big(\shb\widetilde{\mathcal O}\big)_{\hbar^n}=s_n\mathcal O+\sum_{k=1}^ns_{n-k}\delta_k\mathcal O$};
+  \node[gblk] (g) at (-4.2,0) {$(\nabla_{+\dot a}\ghc)^A\,X$};
+  \node[font=\small] at (-3.0,0) {$=$};
+  \node[gblk] (a) at (-1.75,0) {$-2\bar\lambda_{\dot a}{}^A X$};
+  \node[font=\small] at (-0.55,0) {$-$};
+  \node[gblk] (b) at (0.85,0) {$s_0\big(V_{+\dot a}{}^AX\big)$};
+  \node[font=\small] at (2.2,0) {$+$};
+  \node[gblk] (c) at (3.45,0) {$V_{+\dot a}{}^A\,s_0X$};
+  \draw[farr] (top.south) -- (g.north);
+  \node[blk] (d) at (0.85,-1.3) {into $\delta_k\mathcal O$};
+  \draw[farr] (b) -- (d);
+  \node[rblk] (q) at (-2.6,-1.4) {$Q_n\mathcal O$ at $\ghc=\varphi^\ddagger=0$\\[-1pt]{\scriptsize modulo equations of motion}};
+  \draw[farr] (a.south) -- (q.north -| a.south);
+\end{tikzpicture}
+\caption{Proposition~\ref{prop:Qn-from-sn}: a ghost leg $\nabla_{+\dot a}\ghc$ of the output is soldered to $-2\bar\lambda_{\dot a}$; the $s_0$-exact remainder goes into the finite operator counterterms, and $\ghc=\varphi^\ddagger=0$ reads off $Q_n$.}
+\label{s04:fig:readout}
+\end{figure}

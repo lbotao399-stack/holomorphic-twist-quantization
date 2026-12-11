@@ -35,7 +35,7 @@ $\delta S_0\in\Oloc^0(\sE)$, $s\,\delta S_0=0$. (0) Deformation classes are $H^0
 \begin{equation}\label{s09:eq:hierarchy}
 s\,\delta S_k=-\textstyle\sum_{m=1}^{k}s_m\,\delta S_{k-m}\qquad(k\ge1).
 \end{equation}
-(1) \eqref{s09:eq:hierarchy} is solvable through $\hbar^N$ exactly for $(N+1)$-cycles, re-choosing lower coefficients:
+(1) \eqref{s09:eq:hierarchy} is solvable through $\hbar^N$ exactly for $(N+1)$-cycles, re-choosing lower coefficients (Figure~\ref{s09:fig:hierarchy}):
 \begin{equation}\label{s09:eq:obstruction}
 \rbox{\text{obstruction to }\delta S_0:\ r\text{-cycle}\to(r+1)\text{-cycle}\ =\ d_r[\delta S_0]\in\BPS^{{\rm loc},1}_r}
 \end{equation}
@@ -50,10 +50,28 @@ s\,\delta S_r=-\big(s_r\,\delta S_0+\cdots+s_1\,\delta S_{r-1}\big)\ \text{solva
 (3) $\mathcal D_{N+1}\to\mathcal D_N$ is onto~\cite[\S3.5]{Weibel}. \sOnineSupp{deformations}{Supplement, \S\S S.6.1--S.6.2}.
 \end{proof}
 
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[gblk] (A) at (0,0) {$r$-cycle $\delta S_0,\dots,\delta S_{r-1}$};
+  \node[rblk] (B) at (5.6,0) {$d_r[\delta S_0]\in\BPS^{{\rm loc},1}_r$};
+  \node[flab, anchor=west] (N) at (9.6,0) {$\neq0$: obstructed};
+  \node[blk] (C) at (5.6,-1.55) {$s\,\delta S_r=-\big(s_r\,\delta S_0+s_{r-1}\,\delta S_1+\cdots+s_1\,\delta S_{r-1}\big)$};
+  \node[gblk] (D) at (0,-1.55) {$(r+1)$-cycle};
+  \draw[farr] (A) -- (B); \draw[farr] (B) -- (N);
+  \draw[farr] (B) -- node[flab, right] {$=0$} (C);
+  \draw[farr] (C) -- node[flab, above] {solve} (D);
+  \draw[farr] (D) -- node[flab, left] {$r\mapsto r+1$} (A);
+  \node[flab, text=black!60, anchor=north] at (0,-2.0) {lower coefficients re-chosen modulo $r$-boundaries};
+\end{tikzpicture}
+\caption{Theorem~\ref{thm:obstructions}: an $r$-cycle extends to an $(r+1)$-cycle exactly when the page differential $d_r[\delta S_0]$ vanishes.}
+\label{s09:fig:hierarchy}
+\end{figure}
+
 \begin{theorem}[Classical deformations and $Q_-$-exactness]\label{thm:classical-def}
 $\fg$ compact, matter linear; $\xi$ formal ($\xi=1$: Proposition~\ref{prop:restriction}); \eqref{eq:S0}, \eqref{s02:eq:split}, \cite[\S9(a)]{Brandt}, \cite{BBH,MPW}:
 \[\xi^a=\xi\,\delta^a{}_-,\qquad s_\xi=s_{\rm BRST}+\xi Q_-,\qquad \text{$\xi$-torsion: }\ \xi^k[X]=0,\ k\ge1 .\]
-\par\noindent(1) $K$ gauge invariant in $\Phi$, $\bar\Phi\ee^{+2gV}$, $\mathcal W_a$, $\bar{\mathcal W}_{\dot a}$, $D_a$, $\bar D_{\dot a}$; $\mathcal Z$ gauge-invariant chiral:
+\par\noindent(1) $K$ gauge invariant in $\Phi$, $\bar\Phi\ee^{+2gV}$, $\mathcal W_a$, $\bar{\mathcal W}_{\dot a}$, $D_a$, $\bar D_{\dot a}$; $\mathcal Z$ gauge-invariant chiral (Figure~\ref{s09:fig:classical}):
 \[\delta S=\int\dd^4x\Big(\int\dd^4\theta\,K+\int\dd^2\theta\,\mathcal Z\Big):\]
 \begin{equation}\label{s09:eq:torsion}
 \xi\,\delta S=s_\xi\big(-\Psi_{K,\mathcal Z}\big),\qquad \Psi_{K,\mathcal Z}:=\int_{\RR^4}\dd^4x\Big[\int\dd\theta^+\dd^2\bar\theta\,K+\int\dd\theta^+\mathcal Z\Big]_{\theta^-=0,\,\mathrm{WZ}} .
@@ -72,8 +90,27 @@ $\fg$ compact, matter linear; $\xi$ formal ($\xi=1$: Proposition~\ref{prop:restr
 \noindent(3) (1), (2) on~\cite[\S\S7, 10]{Brandt}. \sOnineSupp{deformations}{Supplement, \S S.6.3}.
 \end{proof}
 
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[gblk, anchor=east] (K) at (3.6,0.75) {$\int\dd^4x\int\dd^4\theta\,K$};
+  \node[gblk, anchor=east] (Z) at (3.6,0) {$\int\dd^4x\int\dd^2\theta\,\mathcal Z$};
+  \node[gblk, anchor=east] (P) at (3.6,-1.15) {$\int\dd^4x\int\dd^2\bar\theta\,\mathcal P(\bar\Phi,\bar{\mathcal W}_{\dot a})$};
+  \node[blk] (T) at (7.6,0.38) {$\xi\,\delta S=s_\xi\big(-\Psi_{K,\mathcal Z}\big)$: $\xi$-torsion};
+  \node[font=\small] (O) at (12.3,0.38) {$0$};
+  \node[rblk, anchor=west] (H) at (6.0,-1.15) {$-\int_{\C^2}\Omega\wedge\big[\mathcal P\big(\gamma,-\tfrac12\partial_+\ghc\big)\big]_{(0,2)}$};
+  \draw[farr] (K.east) -- (T.west); \draw[farr] (Z.east) -- (T.west);
+  \draw[farr] (T) -- node[flab, above] {$\pi_\infty$, $\xi=1$} (O);
+  \draw[farr] (P) -- node[flab, above] {$\pi_\infty$, $\xi=1$} (H);
+  \node[flab, anchor=north] at (6.0,-1.55) {$\bar\phi_I\mapsto\gamma_I$,\ \ $\bar\lambda_{\dot a}{}^A\mapsto-\tfrac12\partial_{+\dot a}\ghc^A$};
+\end{tikzpicture}
+\caption{Theorem~\ref{thm:classical-def}: $D$-terms and chiral $F$-terms are $\xi$-torsion and twist to $0$; antichiral $F$-terms twist to
+holomorphic potentials.}
+\label{s09:fig:classical}
+\end{figure}
+
 \begin{theorem}[Deformation complexes of the physical and holomorphic theories]\label{thm:def-complexes}
-$\sOnineS$ matched at $\Wb(\hbar)$ (Theorem~\ref{thm:coupling}); $\mathcal P$, $\mathcal P_1$ potentials. (0) Potential vertices sit on trees:
+$\sOnineS$ matched at $\Wb(\hbar)$ (Theorem~\ref{thm:coupling}); $\mathcal P$, $\mathcal P_1$ potentials. (0) Potential vertices sit on trees (Figure~\ref{s09:fig:nonren}):
 \begin{equation}\label{s09:eq:nonren}
 \begin{gathered}
 S_{\rm hol}[\mathcal P],\ \shb^{\rm hol}[\mathcal P]:\ \eqref{eq:Shol}\text{ and its }\shb\text{ with }\mathcal P\big(\gamma,-\tfrac12\partial_+\ghc\big)\text{ for }\Wb(\gamma),\\
@@ -99,6 +136,34 @@ X_0-\delta S_0=s\Psi_0,\qquad \shb^{\rm phys}\big(X-\shb^{\rm phys}\Psi_0\big)=0
 \sOnineSupp{deformations}{Supplement, \S\S S.6.3--S.6.6}.
 \end{proof}
 
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}
+    \node[ftag] at (-1.3,1.25) {(a)};
+    \node[floc] (P) at (1.3,0) {}; \node[flab, below] at (1.3,-0.12) {$\mathcal P$, out $0$};
+    \node[fvtx] (v1) at (0,0.8) {}; \node[fvtx] (v2) at (0,-0.8) {};
+    \draw[fhol] (v1) -- (P); \draw[fhol] (v2) -- (P);
+    \draw[fleg] (v1) -- (-0.8,1.2); \draw[fleg] (v1) -- (-0.8,0.45);
+    \draw[fleg] (v2) -- (-0.8,-0.45); \draw[fleg] (v2) -- (-0.8,-1.2);
+    \draw[fleg] (P) -- (2.1,0);
+    \node[flab, right] at (0.08,0.95) {out $1$};
+    \node[flab] at (0.7,-1.5) {$\#V_{\mathcal P}=1$:\ tree};
+  \end{scope}
+  \begin{scope}[shift={(5.0,0)}]
+    \node[ftag] at (-1.6,1.25) {(b)};
+    \node[fvtx] (a) at (90:0.75) {}; \node[fvtx] (b) at (210:0.75) {}; \node[fvtx] (c) at (330:0.75) {};
+    \draw[fhol] (a) -- (b); \draw[fhol] (b) -- (c); \draw[fhol] (c) -- (a);
+    \draw[fleg] (a) -- (90:1.4); \draw[fleg] (b) -- (210:1.4); \draw[fleg] (c) -- (330:1.4);
+    \node[flab] at (0,-1.5) {$\#V_{\mathcal P}=0$:\ $b_1\le1$};
+  \end{scope}
+  \node[blk] at (10.6,0) {lines from $(\ghb,\beta)$ to $(\ghc,\gamma)$\\[1pt]$\#E(\Gamma)\le\#V(\Gamma)-\#V_{\mathcal P}(\Gamma)$\\[1pt]$b_1(\Gamma)\le1-\#V_{\mathcal P}(\Gamma)$};
+\end{tikzpicture}
+\caption{Theorem~\ref{thm:def-complexes}(0): a potential vertex (red) has out-degree $0$, every other vertex out-degree $1$; a graph with a
+potential vertex is a tree.}
+\label{s09:fig:nonren}
+\end{figure}
+
 \begin{proposition}[Field redefinitions, Fayet--Iliopoulos terms, kinetic mixing]\label{prop:fi}
 (1) $\mathcal M(u):=-\int_{\C^2}\Omega\wedge[u_I(\gamma)\beta^I]_{(0,2)}$ generates $\gamma_I\mapsto\gamma_I+u_I(\gamma)$; $m\in\ff$, $\Wb(\hbar)\in\Wb+\hbar\mathrm{Marg}[[\hbar]]$ (Definition~\ref{s05:def:flavour}):
 \begin{equation}\label{s09:eq:flavour-exact}
@@ -108,7 +173,7 @@ X_0-\delta S_0=s\Psi_0,\qquad \shb^{\rm phys}\big(X-\shb^{\rm phys}\Psi_0\big)=0
 \begin{equation}\label{s09:eq:fi}
 \xi\,\zeta_{\mathsf a}\int\dd^4x\,D^{\mathsf a}=s_\xi\Big(-\zeta_{\mathsf a}\int\dd^4x\,\lambda_+{}^{\mathsf a}\Big)\ \ \text{mod total derivatives},\qquad \xi=1:\ \ \lambda^{\ddagger+}{}_{\mathsf a}\mapsto\lambda^{\ddagger+}{}_{\mathsf a}-\zeta_{\mathsf a} ;
 \end{equation}
-FI terms and $\chi_{\mathsf a\mathsf b}$ are $\xi$-torsion, with twisted image $0$; the twist keeps $t_{\mathsf a}$.
+FI terms and $\chi_{\mathsf a\mathsf b}$ are $\xi$-torsion, with twisted image $0$; the twist keeps $t_{\mathsf a}$; Figure~\ref{s09:fig:marg}.
 \origin{matched coupling $\Wb(\hbar)$, defined modulo $\exp(\hbar\ff[[\hbar]])$ (Theorem~\ref{thm:ct-independence}); Gaussian pushforward $\pi$: $(\lambda_+{}^{\mathsf a},D^{\mathsf a})$ is contractible.}
 \end{proposition}
 \begin{proof}
@@ -122,6 +187,32 @@ s_\xi\lambda_+{}^{\mathsf a}=\xi\big(-D^{\mathsf a}+\ii f_{+-}{}^{\mathsf a}\big
 \]
 $\chi_{\mathsf a\mathsf b}$: antichiral and chiral $F$-terms differ by the topological density. \sOnineSupp{deformations}{Supplement, \S S.6.7}, \ghkey{fi-check}{check}.
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}
+    \node[ftag] at (-0.4,2.1) {(a)};
+    \fill[black!6, draw=black!35] (0,0) -- (4.2,0) -- (5.0,1.9) -- (0.8,1.9) -- cycle;
+    \node[flab, text=black!60] at (3.75,0.22) {$\mathrm{Marg}$};
+    \draw[RoyalBlue!70!black, line width=0.7pt] (0.4,0.35) .. controls (1.6,0.6) and (2.4,0.85) .. (4.3,1.55);
+    \node[flab, text=RoyalBlue!70!black, anchor=west] at (4.35,1.6) {$\exp(\hbar\ff)\cdot\Wb$};
+    \node[fvtx] (w) at (2.2,0.8) {}; \node[flab, below right] at (2.15,0.72) {$\Wb$};
+    \draw[farr, RoyalBlue!70!black] (w) -- ++(1.0,0.32) node[flab, below right] {$m\cdot\Wb$};
+    \draw[farr, BrickRed] (w) -- ++(-0.55,0.95) node[flab, left] {$\mathrm{Marg}/(\ff\cdot\Wb)$};
+  \end{scope}
+  \begin{scope}[shift={(6.6,1.0)}]
+    \node[ftag] at (-0.6,1.1) {(b)};
+    \node[gblk] (l) at (0.9,0.35) {$\lambda_+{}^{\mathsf a}$};
+    \node[gblk] (d) at (4.4,0.35) {$-D^{\mathsf a}+\ii f_{+-}{}^{\mathsf a}$};
+    \draw[farr] (l) -- node[flab, above] {$s_\xi/\xi$} (d);
+    \node[blk, anchor=north] at (2.9,-0.35) {FI terms $\zeta_{\mathsf a}D^{\mathsf a}$, kinetic mixing $\chi_{\mathsf a\mathsf b}$: $\xi$-torsion, image $0$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Proposition~\ref{prop:fi}: (a) flavour rotations $m\cdot\Wb$ are $\shb^{\rm hol}$-exact, the transverse directions are deformations;
+(b) the Abelian pair $(\lambda_+{}^{\mathsf a},D^{\mathsf a})$ is contractible.}
+\label{s09:fig:marg}
+\end{figure}
 
 \begin{theorem}[Admissible deformation cohomology for reductive $\fg$]\label{thm:admissible}
 $\fg=\fg_{\rm ss}\oplus\mathfrak a$ compact, $r_I\in(0,2)$, $\Hom(\mathfrak a,\ff)^{\Wb}:=\{\tau:\tau(e_{\mathsf a})\cdot\Wb=0\ \forall\mathsf a\}$, $H^k:=H^k(\Oloc^{\rm adm}(\Ehol),\shol)$, $k\le0$:
@@ -153,7 +244,7 @@ $\sOnineS$ solves the QME (over a pro-nilpotent dg base $(\mathbb B,\dd_{\mathbb
 \begin{equation}\label{s09:eq:local-defect}
 \rbox{\dd_{\mathbb B}\sOnineS[L;\mathcal V]+D_L\big(\sOnineS[L;\mathcal V]\big)=D_{\rm loc}(\mathcal V)_R[L;\mathcal V]\qquad\forall L>0}
 \end{equation}
-(1) $D_{{\rm loc},\mathcal I}$ is $L$-independent, multilinear, zero if $\bigcap_{i\in\mathcal I}\Supp f_i=\emptyset$; (2), (3):
+(1) $D_{{\rm loc},\mathcal I}$ is $L$-independent, multilinear, zero if $\bigcap_{i\in\mathcal I}\Supp f_i=\emptyset$ (Figure~\ref{s09:fig:defect}); (2), (3):
 \[
 \text{(2)}\ \ D_{\rm loc}(\mathcal V)=Q_{\rm BV}\mathcal V+\tfrac12\{\mathcal V,\mathcal V\}+\mathrm O(\hbar),\qquad \text{(3)}\ \ D_{\rm loc}(\sOnineS+\sOninet\mathcal O)=(-1)^{|\mathcal O|}\sOninet\,\shb\mathcal O;
 \]
@@ -166,6 +257,27 @@ D_L\big(S_\varepsilon[L;\sOninet]\big)=\ee^{S_\varepsilon[L;\sOninet]/\hbar}\,\e
 \]
 (3): Proposition~\ref{prop:ward} over $\mathbb B$; induction on $k$ with $\sOnineS+\sOninet_k\mathcal O_k+\sOninet_k'\shb\mathcal O_k$, $\dd\sOninet_k'=(-1)^{|\mathcal O_k|+1}\sOninet_k$; $L\to0^+$: uniqueness. \sOnineSupp{brackets}{Supplement, \S\S S.8.1--S.8.2}.
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{sp/.style={draw=black!60, fill=#1, fill opacity=0.18, line width=0.5pt}}
+  \fill[sp=RoyalBlue] (0,0) circle (0.9); \fill[sp=PineGreen] (1.25,0) circle (0.9); \fill[sp=BrickRed] (0.62,1.0) circle (0.9);
+  \draw[black!60] (0,0) circle (0.9) (1.25,0) circle (0.9) (0.62,1.0) circle (0.9);
+  \node[flab] at (-0.45,-0.25) {$\Supp f_1$}; \node[flab] at (1.6,-0.42) {$\Supp f_2$}; \node[flab] at (0.62,1.55) {$\Supp f_3$};
+  \fill[sp=Goldenrod] (4.2,0.4) circle (0.7); \draw[black!60] (4.2,0.4) circle (0.7); \node[flab] at (4.2,0.4) {$\Supp f_4$};
+  \node[fvtx] (t) at (0.62,0.36) {};
+  \draw[black!60, line width=0.4pt] (t) -- (2.6,1.7) node[flab, right] {$D_{{\rm loc},\{1,2,3\}}$};
+  \node[fvtx] (p) at (0.62,-0.38) {};
+  \draw[black!60, line width=0.4pt] (p) -- (0.62,-1.15) node[flab, below] {$D_{{\rm loc},\{1,2\}}$};
+  \node[flab] at (4.2,-0.55) {$D_{{\rm loc},\{1,4\}}=0$};
+  \node[blk] at (9.9,0.3) {$D_{\rm loc}(\mathcal V)=\sum_{\mathcal I\neq\emptyset}\sOninet_{\mathcal I}D_{{\rm loc},\mathcal I}$,\ \ $L$-independent\\[2pt]
+   $D_{\rm loc}(\sOnineS+\sOninet\mathcal O)=(-1)^{|\mathcal O|}\sOninet\,\shb\mathcal O$};
+\end{tikzpicture}
+\caption{Theorem~\ref{thm:local-defect}: the local defect has one component per source set, supported on the common support of
+the smearing functions.}
+\label{s09:fig:defect}
+\end{figure}
 
 \begin{definition}[Higher brackets]\label{def:brackets}
 $\mathcal V$ even local; sources $\sOninet_i$ of parity $|X_i|$; $\{X_1,\dots,X_k\}_{\mathcal V}$ graded symmetric, of parity $1+\sum_i|X_i|$; $\{\ \}^{{\rm hol}(n)}$: the same for $S_{\rm hol}$:
@@ -186,8 +298,40 @@ $\shb\mathcal O=\{\mathcal O\}_{\sOnineS}$; with $\sOnineS=\sum_{j\ge0}\hbar^jS_
 \origin{finite counterterms enter the entries $S_{{\rm int},j}$, seen through the matched coupling $\Wb(\hbar)$; in the twist: holomorphic fan graphs $s^{\rm hol}_n$ (Proposition~\ref{prop:fan}).}
 \end{theorem}
 \begin{proof}
-Theorem~\ref{thm:local-defect}(3), \eqref{s09:eq:brackets} at $k=1$, expanded in $\hbar$; $\ell$ loops, $m$ entries $S_{\rm cl}$, valence $v_{\mathcal O}$ leave $\ge m+v_{\mathcal O}-2\ell$ legs.
+Theorem~\ref{thm:local-defect}(3), \eqref{s09:eq:brackets} at $k=1$, expanded in $\hbar$; $\ell$ loops, $m$ entries $S_{\rm cl}$, valence $v_{\mathcal O}$ leave $\ge m+v_{\mathcal O}-2\ell$ legs (Figure~\ref{s09:fig:brackets}).
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{bl/.style={circle, draw=black!70, fill=black!10, minimum size=11mm, inner sep=0pt, font=\scriptsize},
+           sOut/.style={-{Stealth[length=1.7mm,width=1.2mm]}, teal!65!black, line width=0.65pt}}
+  \begin{scope}
+    \node[ftag] at (-2.0,1.2) {(a)};
+    \node[bl] (B) at (0,0) {$\ell$ loops};
+    \node[fins] (O) at (0,-1.35) {}; \node[flab, right] at (0.15,-1.35) {$\mathcal O$};
+    \draw[fleg] (O) -- (B);
+    \foreach \a/\l in {150/{S_{{\rm int},j_1}},120/{S_{{\rm int},j_2}},60/{S_{{\rm int},j_m}}} {
+      \node[fvtx] (e) at (\a:1.3) {}; \draw[fleg] (e) -- (B); \node[flab, anchor=south] at (\a:1.38) {$\l$};}
+    \node[flab] at (90:1.25) {$\cdots$};
+    \foreach \a in {-10,10,30} {\draw[sOut] (B) -- (\a:1.35);}
+    \node[flab, anchor=west] at (1.45,0.1) {$\ge m+v_{\mathcal O}-2\ell$};
+    \node[flab] at (0,-2.0) {$\ell+j_1+\cdots+j_m=n$,\ \ weight $\frac1{m!}$};
+  \end{scope}
+  \begin{scope}[shift={(7.6,0.2)}]
+    \node[ftag] at (-2.4,1.0) {(b)};
+    \node[fins] (O2) at (0,-1.3) {}; \node[flab, below] at (0,-1.42) {$\mathcal O$};
+    \foreach \i/\x in {0/-1.6,1/0,2/1.6} {\node[fvtx] (u\i) at (\x,0.3) {}; \node[flab, above] at (\x,0.36) {$\Ihol$}; \draw[fleg] (O2) -- (u\i);}
+    \draw[fleg] (u0) -- (u1) -- (u2);
+    \draw[sOut] (u0) -- ++(-0.7,0);
+    \draw[sOut] (u2) -- ++(0.7,0);
+    \node[flab, anchor=west] at (2.5,-0.4) {$\dfrac{\{\Ihol^{\,n+1},\mathcal O\}^{{\rm hol}(n)}}{(n+1)!}$, $n=2$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Theorem~\ref{thm:bracket-formula}: (a) a bracket term of $s_n\mathcal O$, its loops and counterterm orders adding to $n$;
+(b) in the twist, $n+1$ copies of $\Ihol$ on $\mathcal O$ form a fan.}
+\label{s09:fig:brackets}
+\end{figure}
 
 \begin{proposition}[Brackets as collision values]\label{prop:collision}
 \emph{Core} $\Gamma$: connected bridgeless subgraph through the defect (cut $K_\varepsilon$, cut self-loop, $Q_{\rm BV}$); $\bar R$ adds defect-free counterterms; $\Gamma'\to Y$ contracts $\Gamma'$ to a vertex $Y$:
@@ -252,7 +396,7 @@ Cut-forest theorems (Paper~I, Theorem~\Iref{thm:cutforest}; \cite{PaperII}), eve
 \end{proof}
 
 \begin{theorem}[Quadratic identities]\label{thm:quadratic}
-$\mathcal V$ even local, $D'_{\rm loc}(\mathcal V)[Y]=\{Y\}_{\mathcal V}$, $\epsilon(\sigma;X)$ the Koszul sign of the unshuffle $\sigma$; \eqref{s09:eq:linf} holds order by order in $\hbar$:
+$\mathcal V$ even local, $D'_{\rm loc}(\mathcal V)[Y]=\{Y\}_{\mathcal V}$, $\epsilon(\sigma;X)$ the Koszul sign of the unshuffle $\sigma$; \eqref{s09:eq:linf} holds order by order in $\hbar$ (Figure~\ref{s09:fig:linf}):
 \begin{resultbox}
 \begin{align}
 &D'_{\rm loc}(\mathcal V)\big[D_{\rm loc}(\mathcal V)\big]=0,\qquad \shb\{X,Y\}_{\sOnineS}+\{\shb X,Y\}_{\sOnineS}+(-1)^{|X|}\{X,\shb Y\}_{\sOnineS}=0,\label{s09:eq:quadratic}\\
@@ -274,6 +418,37 @@ $s_F:=Q_{\rm BV}+\{F,-\}_L-\hbar\Delta_L$ at $F=\sOnineS[L;\mathcal V]$, $\sOnin
 \]
 Theorem~\ref{thm:local-defect}(4), injectivity; $\sOninet_1\cdots\sOninet_N$ at $\mathcal V=\sum\sOninet_iX_i$; consequences: $\sOninet_j\mathcal O_j+\sOninet_j'\shb\mathcal O_j$, $X=\mathcal J$. \sOnineSupp{brackets}{Supplement, \S\S S.8.5, S.8.8}.
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{bl/.style={circle, draw=black!70, fill=black!10, minimum size=7mm, inner sep=0pt, font=\scriptsize}}
+  \begin{scope}
+    \node[ftag] at (-0.6,1.25) {(a)};
+    \node[bl] (I) at (1.2,0.2) {$\{\ \}_\hbar$};
+    \node[bl] (E) at (3.2,0.2) {$\{\ \}_\hbar$};
+    \foreach \y/\l in {0.95/{\sigma(1)},-0.55/{\sigma(i)}} {\node[flab] (x) at (0,\y) {$X_{\l}$}; \draw[fleg] (x) -- (I);}
+    \node[flab] at (0.1,0.25) {$\vdots$};
+    \foreach \y/\l in {1.0/{\sigma(i+1)},-0.6/{\sigma(N)}} {\node[flab] (x) at (2.6,\y+0.3) {$X_{\l}$}; \draw[fleg] (x) -- (E);}
+    \draw[fleg] (I) -- (E); \draw[farr] (E) -- (4.2,0.2);
+    \node[flab] at (2.2,-1.0) {$\sum_{i}\sum_{\sigma\in{\rm Sh}(i,N-i)}\epsilon(\sigma;X)\,(\cdots)=0$};
+  \end{scope}
+  \begin{scope}[shift={(7.2,0.2)}]
+    \node[ftag] at (-2.3,1.05) {(b)};
+    \foreach \i/\x in {1/-0.9,2/0,3/0.9} {\node[fins] (o\i) at (\x,0) {}; \node[flab, below] at (\x,-0.12) {$\mathcal O_\i$};}
+    \node[font=\small] at (-1.55,0) {$s_{\hbar,L}\Big($}; \node[font=\small] at (1.4,0) {$\Big)_R$};
+    \node at (1.95,0) {$=$};
+    \node[flab] at (2.5,0) {$\sum_j\pm$};
+    \foreach \i/\x in {1/3.3,3/5.1} {\node[fins] at (\x,0) {}; \node[flab, below] at (\x,-0.12) {$\mathcal O_\i$};}
+    \node[fmix, minimum size=5mm] at (4.2,0) {}; \node[flab, text=BrickRed] at (4.2,0) {$\shb$};
+    \node[flab, below] at (4.2,-0.2) {$\mathcal O_2$};
+    \node[flab] at (2.1,-1.0) {disjoint supports;\ \ $\textstyle\sum_{a+b=n}s_as_b=0$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Theorem~\ref{thm:quadratic}: (a) the nested brackets of the $L_\infty$ relation~\eqref{s09:eq:linf}; (b) on separated insertions
+$s_{\hbar,L}$ acts on one factor at a time.}
+\label{s09:fig:linf}
+\end{figure}
 
 \begin{theorem}[Finite renormalizations act by isomorphisms of the brackets]\label{thm:finite-ren}
 $Z(\mathcal V)=\mathcal V+\mathrm O(\hbar)$: finite counterterms as one prescription map (Proposition~\ref{prop:prescription}); $\widetilde D_{\rm loc}$: local defect of $\sOnineS[L;Z(\mathcal V)]$:

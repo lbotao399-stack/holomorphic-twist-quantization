@@ -31,7 +31,7 @@ Triangle with routing \eqref{s06:eq:route} and proper times of \eqref{s06:eq:shi
 \origin{operator cut $\Cop$ and bulk cut $\Cbulk$: the cut line picks the sector $\Sigma_m$; no counterterm enters.}
 
 \begin{proof}
-(1) Jacobian and sectors; (2) \eqref{s06:eq:shift}, $q'_{+\dot b}q'_+{}^{\dot b}=0$, so $q'\to0$ in the numerator; Euler beta integrals; areas: \eqref{s06:eq:master}:
+(1) Jacobian and sectors; (2) \eqref{s06:eq:shift}, $q'_{+\dot b}q'_+{}^{\dot b}=0$, so $q'\to0$ in the numerator; Euler beta integrals; areas: \eqref{s06:eq:master}; Figure~\ref{s07:fig:simplex}:
 \begin{equation}\label{s07:eq:pf-simplex}
 \begin{gathered}
 r_m=\tfrac1{1+u+v},\quad r_a=\tfrac u{1+u+v},\quad r_b=\tfrac v{1+u+v},\qquad u,v\ge1\iff r_m\ \text{smallest},\\ \frac{\partial(r_a,r_b)}{\partial(u,v)}=\frac{(1+u)(1+v)-uv}{(1+u+v)^4}=\frac1{(1+u+v)^3},\\
@@ -39,6 +39,37 @@ k_1^*=(1-r_1)p_1+(1-r_1-r_2)p_2,\qquad -k_3^*=r_1p_1+(r_1+r_2)p_2,\qquad \ee^{\i
 \end{gathered}
 \end{equation}
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}[x=3.0cm, y=3.0cm]
+    \node[ftag] at (-0.18,1.05) {(a)};
+    \fill[RoyalBlue!22] (0,0) -- (0,1) -- (1/3,1/3) -- cycle;
+    \fill[Orange!28] (0,0) -- (1,0) -- (1/3,1/3) -- cycle;
+    \fill[PineGreen!20] (1,0) -- (0,1) -- (1/3,1/3) -- cycle;
+    \draw[black!70, line width=0.5pt] (0,0) -- (1,0) -- (0,1) -- cycle;
+    \draw[black!55, line width=0.4pt] (0,0) -- (1/3,1/3) (1,0) -- (1/3,1/3) (0,1) -- (1/3,1/3);
+    \draw[->, >=Stealth, line width=0.5pt] (0,0) -- (1.15,0) node[right, font=\scriptsize] {$r_1$};
+    \draw[->, >=Stealth, line width=0.5pt] (0,0) -- (0,1.12) node[above, font=\scriptsize] {$r_2$};
+    \node[font=\scriptsize] at (0.1,0.47) {$\Sigma_1$}; \node[font=\scriptsize] at (0.47,0.1) {$\Sigma_2$}; \node[font=\scriptsize] at (0.45,0.45) {$\Sigma_3$};
+    \fill (1/3,1/3) circle (1.1pt); \node[font=\scriptsize, anchor=north east] at (0.3,0.3) {$\tfrac13$};
+    \node[flab, anchor=west, align=left] at (0.62,0.78) {$R_1=\Sigma_1\cup\Sigma_2\cup\Sigma_3$\\ $\operatorname{area}\Sigma_m=\tfrac16$};
+  \end{scope}
+  \begin{scope}[shift={(6.3,1.3)}]
+    \node[ftag] at (-0.4,1.0) {(b)};
+    \draw[line width=0.7pt, black!80] (0,0) -- (8.0,0);
+    \foreach \x/\l in {0/{x'},2.4/{x_1},5.2/{x_2},8.0/{x''}}{\fill (\x,0) circle (1.6pt); \node[font=\scriptsize, anchor=north] at (\x,-0.08) {$\l$};}
+    \draw[decorate, decoration={brace, amplitude=3pt}] (0.05,0.12) -- (2.35,0.12) node[midway, above=2pt, font=\scriptsize] {$r_1$};
+    \draw[decorate, decoration={brace, amplitude=3pt}] (2.45,0.12) -- (5.15,0.12) node[midway, above=2pt, font=\scriptsize] {$r_2$};
+    \draw[decorate, decoration={brace, amplitude=3pt}] (5.25,0.12) -- (7.95,0.12) node[midway, above=2pt, font=\scriptsize] {$r_3=1-r_1-r_2$};
+    \node[font=\scriptsize, anchor=south] at (2.4,-0.95) {$\partial_{+\dot a}X$}; \node[font=\scriptsize, anchor=south] at (5.2,-0.95) {$\partial_+{}^{\dot a}Y$};
+    \node[flab, anchor=north] at (4.0,-1.05) {$\displaystyle\int_{R_1}\!r_1^a\,r_2^b\,r_3^c=\frac{a!\,b!\,c!}{(a+b+c+2)!}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Lemma~\ref{lem:simplex}: (a) the cut line $m$ selects the sector $\Sigma_m$ ($r_m$ smallest), and the three sectors tile $R_1$; (b) the output letters sit at $x_1,x_2$ on the segment $[x',x'']$.}
+\label{s07:fig:simplex}
+\end{figure}
 
 \subsection{The one-loop supercharge on all pairs}
 
@@ -48,7 +79,7 @@ $\fg$ compact, $\cR$ unitary, $(W,\Wb)$ renormalizable; gauges $\Qstd$, $\Qsplit
 \sOsevenpair XY:=\int_{R_1}\!\dd r_1\dd r_2\,\big(\partial_{+\dot a}X\big)(x_1)\,\big(\partial_+{}^{\dot a}Y\big)(x_2),\qquad x_1,x_2\ \text{of \eqref{eq:simplex}}.
 \end{equation}
 
-\noindent The class is zero on $(\ghc,\ghc)$, $(\ghc,\bar\phi)$, $(\bar\phi,\ghc)$, $(\ghc,\psit)$, $(\psit,\ghc)$, $(\bar\phi,\bar\phi)$; on the other pairs:
+\noindent The class is zero on $(\ghc,\ghc)$, $(\ghc,\bar\phi)$, $(\bar\phi,\ghc)$, $(\ghc,\psit)$, $(\psit,\ghc)$, $(\bar\phi,\bar\phi)$; on the other pairs (Figure~\ref{s07:fig:grid}):
 \begin{resultbox}
 \begin{equation}\label{eq:pairs}
 \begin{aligned}
@@ -82,6 +113,40 @@ $\Qstd$: master integrals \eqref{s06:eq:master}; $\pi$ of \eqref{s05:eq:Pac} giv
 
 Units $\frac{g^2}{32\pi^2}=\frac14\alphag$; every graph in both gauges: \ghkey{pairs}{table of every pair}, \ghkey{pairs-std}{standard-gauge record}, \ghkey{ch-oneloop}{one-loop chapter}.
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+    \node[font=\small] at (1.00,0.55) {$\ghc$};
+    \node[font=\small] at (3.15,0.55) {$\bar\phi$};
+    \node[font=\small] at (5.30,0.55) {$\psit$};
+    \node[font=\small] at (7.45,0.55) {$\ft$};
+    \node[font=\small, anchor=east] at (-0.15,-0.00) {$\ghc$};
+    \node[font=\small, anchor=east] at (-0.15,-0.62) {$\bar\phi$};
+    \node[font=\small, anchor=east] at (-0.15,-1.24) {$\psit$};
+    \node[font=\small, anchor=east] at (-0.15,-1.86) {$\ft$};
+    \node[draw=black!30, fill=black!6, minimum width=2.05cm, minimum height=0.56cm, font=\scriptsize, text=black!55] at (1.00,-0.00) {$0$};
+    \node[draw=black!30, fill=black!6, minimum width=2.05cm, minimum height=0.56cm, font=\scriptsize, text=black!55] at (3.15,-0.00) {$0$};
+    \node[draw=black!30, fill=black!6, minimum width=2.05cm, minimum height=0.56cm, font=\scriptsize, text=black!55] at (5.30,-0.00) {$0$};
+    \node[draw=RoyalBlue!80!black, fill=RoyalBlue!8, minimum width=2.05cm, minimum height=0.56cm, font=\scriptsize] at (7.45,-0.00) {$\ghc|\ghc$};
+    \node[draw=black!30, fill=black!6, minimum width=2.05cm, minimum height=0.56cm, font=\scriptsize, text=black!55] at (1.00,-0.62) {$0$};
+    \node[draw=black!30, fill=black!6, minimum width=2.05cm, minimum height=0.56cm, font=\scriptsize, text=black!55] at (3.15,-0.62) {$0$};
+    \node[draw=RoyalBlue!80!black, fill=RoyalBlue!8, minimum width=2.05cm, minimum height=0.56cm, font=\scriptsize] at (5.30,-0.62) {$\ghc|\ghc$};
+    \node[draw=RoyalBlue!80!black, fill=RoyalBlue!8, minimum width=2.05cm, minimum height=0.56cm, font=\scriptsize] at (7.45,-0.62) {$\ghc|\bar\phi$};
+    \node[draw=black!30, fill=black!6, minimum width=2.05cm, minimum height=0.56cm, font=\scriptsize, text=black!55] at (1.00,-1.24) {$0$};
+    \node[draw=RoyalBlue!80!black, fill=RoyalBlue!8, minimum width=2.05cm, minimum height=0.56cm, font=\scriptsize] at (3.15,-1.24) {$\ghc|\ghc$};
+    \node[draw=Orange!70!black, fill=Orange!10, minimum width=2.05cm, minimum height=0.56cm, font=\scriptsize] at (5.30,-1.24) {$\ghc|\bar\phi$};
+    \node[draw=Orange!70!black, fill=Orange!10, minimum width=2.05cm, minimum height=0.56cm, font=\scriptsize] at (7.45,-1.24) {$\ghc|\psit,\ \bar\phi|\bar\phi$};
+    \node[draw=RoyalBlue!80!black, fill=RoyalBlue!8, minimum width=2.05cm, minimum height=0.56cm, font=\scriptsize] at (1.00,-1.86) {$\ghc|\ghc$};
+    \node[draw=RoyalBlue!80!black, fill=RoyalBlue!8, minimum width=2.05cm, minimum height=0.56cm, font=\scriptsize] at (3.15,-1.86) {$\ghc|\bar\phi$};
+    \node[draw=Orange!70!black, fill=Orange!10, minimum width=2.05cm, minimum height=0.56cm, font=\scriptsize] at (5.30,-1.86) {$\ghc|\psit,\ \bar\phi|\bar\phi$};
+    \node[draw=RoyalBlue!80!black, fill=RoyalBlue!8, minimum width=2.05cm, minimum height=0.56cm, font=\scriptsize] at (7.45,-1.86) {$\ft|\ghc,\ \psit|\bar\phi$};
+    \node[font=\scriptsize, anchor=east] at (-0.15,0.55) {$X\backslash Y$};
+    \node[flab, anchor=west, align=left] at (8.6,-0.3) {cell: $\partial A|\partial B$ in $\sOsevenpair AB$\\ blue: order $g^2$\\ \textcolor{Orange!70!black}{orange: carries $\Wb$}\\ grey: zero class};
+\end{tikzpicture}
+\caption{Proposition~\ref{prop:pairs}: the output pairs of $s_1[XY]$ on the sixteen ordered pairs of letters; six pairs have zero class.}
+\label{s07:fig:grid}
+\end{figure}
 
 \begin{table}[!htb]
 \centering\scriptsize
@@ -302,7 +367,7 @@ R^{(3)}_\diamond:\ \text{raw order-}g^3\text{ output},\qquad U^{(2)}:=U_{\ghc\ft
 \end{gathered}}
 \end{equation}
 $S^{(3)}$: cubic vertices of $S$; ${\rm Cov}^{(3)}$: order-$g^3$ part of $s_0\mathcal H(V_+,\mathsf J)$;
-gaps: the slots between cyclically adjacent letters of the closed word, where the external $V_+$ attaches.
+gaps: the slots between cyclically adjacent letters of the closed word, where the external $V_+$ attaches (Figure~\ref{s07:fig:gaps}).
 \end{corollary}
 \origin{operator cut $\Cop$ $+$ bulk cut $\Cbulk$ at order $g^3$; gauge transport: $\{S^{(3)},U^{(2)}\}_0$; operator counterterm $\FO$: $a\,{\rm Cov}^{(3)}$.}
 
@@ -311,6 +376,26 @@ No split line ends on $V_+$ and the quartic vertex drops out, \eqref{s05:eq:deco
 
 Konishi pair: the boxes $\pm\frac{\ii\sqrt2}8g\,\alphag\log\frac43\,V_+{}^{\dot aE}\bar\lambda_{\dot a}{}^B\ghc^A$ cancel between adjacent cut placements. Records: \ghkey{cutscaling}{order-$g^3$ graphs}.
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \sx/\A/\B/\aval/\tg in {0/{\ghc}/{\ft}/{a=\tfrac14-\sOsevenL}/(a),6.2/{\bar\phi}/{\psit}/{a=\tfrac12}/(b)}{
+  \begin{scope}[shift={(\sx,0)}]
+    \node[ftag] at (-1.4,1.05) {\tg};
+    \draw[black!70, line width=0.6pt] (0,0) circle (0.75);
+    \fill[RoyalBlue!80!black] (180:0.75) circle (2pt); \fill[RoyalBlue!80!black] (0:0.75) circle (2pt);
+    \node[font=\small, anchor=east] at (180:0.85) {$\A$}; \node[font=\small, anchor=west] at (0:0.85) {$\B$};
+    \node[fmix] at (90:0.75) {}; \node[fmix] at (270:0.75) {};
+    \draw[fglu] (90:0.8) -- (90:1.45); \node[flab, anchor=west] at (90:1.3) {$V_{+\dot a}$};
+    \node[flab, anchor=north] at (270:0.95) {gap};
+    \node[flab, anchor=west] at (1.6,0.35) {$\tr(\A\,\B)$};
+    \node[flab, anchor=west] at (1.6,-0.15) {$\aval$};
+  \end{scope}}
+\end{tikzpicture}
+\caption{Corollary~\ref{s07:cor:g3}: the closed words with their two gaps (open circles); an external $V_{+\dot a}$ attaches at a gap, and the sum over gaps fixes $a$.}
+\label{s07:fig:gaps}
+\end{figure}
 
 \subsection{Derivative towers and the decoupling of \texorpdfstring{$W$}{W}}
 

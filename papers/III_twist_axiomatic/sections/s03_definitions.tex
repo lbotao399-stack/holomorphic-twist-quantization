@@ -1,13 +1,13 @@
 % s03_definitions (writer A): the renormalized BV foundations, in dependency order.
 % Sources: reader 02_2_renormalized_bv_foundations (Section 2); LaTeX ch08_foundations; proofs supp_foundations (S.1.1-S.1.6).
-% Notation changes against the sources: \hat s -> s_hbar (series rule); \hat s_L -> s_{hbar,L}; \hat\psi_+ -> \tilde\psi_+;
+% Notation changes against the sources: hat-s -> s_hbar (series rule); hat-s_L -> s_{hbar,L}; \hat\psi_+ -> \tilde\psi_+;
 % dressed cut \widetilde K_L -> K^G_L (the tilde K is the gauge-family kernel of Section 4); D = {dS_1,-} written out;
 % insertion map R_L -> \rho_L (R is the R-charge); the CDSW glueball \bar S is kept inside the proof as S_CDSW.
 \section{Definitions}\label{sec:definitions}
 \storyline{Which renormalized structures does the twist carry, and how do they change with the quantization?}{\eqref{eq:shbar} and \eqref{eq:bracket-law}}
 
 \begin{lemma}[BV--RG intertwining]\label{lem:bvrg}
-For $0<\eps<L$, with $\QBV+\dsusy$ for $\QBV$ when $[\dsusy,\QGF]=0$ (Axiom~\ref{s02:ax:heat}):
+For $0<\eps<L$, with $\QBV+\dsusy$ for $\QBV$ when $[\dsusy,\QGF]=0$ (Axiom~\ref{s02:ax:heat}; Figure~\ref{s03:fig:bvrg}):
 \begin{equation}\label{s03:eq:bvrg}
 [\QBV,\dP{P(\eps,L)}]=-(\Delta_\eps-\Delta_L),\qquad (\QBV-\hbar\Delta_L)\,\ee^{\hbar\dP{P(\eps,L)}}=\ee^{\hbar\dP{P(\eps,L)}}\,(\QBV-\hbar\Delta_\eps).
 \end{equation}
@@ -16,6 +16,26 @@ For $0<\eps<L$, with $\QBV+\dsusy$ for $\QBV$ when $[\dsusy,\QGF]=0$ (Axiom~\ref
 \begin{proof}
 $\dP{P(\eps,L)}=\frac12\int_\eps^L[\QGF,\Delta_\tau]\,\dd\tau$; $[\QBV,\QGF]=H$, $[\QBV,\Delta_\tau]=0$, $[H,\Delta_\tau]=2\partial_\tau\Delta_\tau$; $[\Delta_\tau,\dP{P}]=0$ stops the exponential series after one commutator. \ghlink{papers/III_twist/supp_foundations.tex}{Supplement, \S S.1.1}.
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=(cur.base)]
+  \coordinate (cur) at (0,-0.4);
+  \draw[->, >=Stealth, line width=0.5pt] (0,0) -- (4.7,0) node[right, flab] {$\tau$};
+  \fill[RoyalBlue!15] (0.9,-0.12) rectangle (3.7,0.12);
+  \foreach \x/\l in {0/0,0.9/\eps,3.7/L} {\draw (\x,-0.1) -- (\x,0.1); \node[flab, below] at (\x,-0.12) {$\l$};}
+  \node[flab, above] at (2.3,0.15) {$\dP{P(\eps,L)}=\tfrac12\int_\eps^L[\QGF,\Delta_\tau]\,\dd\tau$};
+  \node[flab, text=BrickRed!85!black] at (0.9,-0.62) {$\Delta_\eps$}; \node[flab, text=BrickRed!85!black] at (3.7,-0.62) {$\Delta_L$};
+  \node[flab] at (2.3,-1.05) {$[\QBV,\dP{P(\eps,L)}]=-(\Delta_\eps-\Delta_L)$};
+\end{tikzpicture}\hspace{1.4cm}
+\begin{tikzcd}[column sep=24mm, row sep=9mm]
+\sO(\sE)[[\hbar]] \arrow[r,"{\ee^{\hbar\dP{P(\eps,L)}}}"] \arrow[d,"{\QBV-\hbar\Delta_\eps}"'] & \sO(\sE)[[\hbar]] \arrow[d,"{\QBV-\hbar\Delta_L}"]\\
+\sO(\sE)[[\hbar]] \arrow[r,"{\ee^{\hbar\dP{P(\eps,L)}}}"'] & \sO(\sE)[[\hbar]]
+\end{tikzcd}
+\caption{Lemma~\ref{lem:bvrg}: the commutator of $\QBV$ with $\dP{P(\eps,L)}$ is the difference of the BV Laplacians at the two ends;
+conjugation by $\ee^{\hbar\dP{P(\eps,L)}}$ carries $\QBV-\hbar\Delta_\eps$ to $\QBV-\hbar\Delta_L$.}
+\label{s03:fig:bvrg}
+\end{figure}
 
 \begin{definition}[Effective interaction family, prescription, renormalized insertion]\label{def:effective}
 $\{S_{\rm int}[L]\}_{L>0}\subset\sO(\sE)[[\hbar]]$: no constant or linear terms modulo $\hbar$; local as $L\to0^+$ at each order in $\hbar$ and arity;
@@ -30,12 +50,33 @@ s_{\hbar,L}:=\QBV+\{S_{\rm int}[L],-\}_L-\hbar\Delta_L\quad(\text{scale-$L$ diff
 \end{definition}
 
 \begin{definition}[Quantum BV differential, quantum supercharge]\label{def:shbar}
-A quantum BV differential $\shb=\shb^{\mathcal S}[S]$ of the prescription $\mathcal S$ at action $S$: a local operator on $\Oloc(\sE)[[\hbar]]$ with
+A quantum BV differential $\shb=\shb^{\mathcal S}[S]$ of the prescription $\mathcal S$ at action $S$: a local operator on $\Oloc(\sE)[[\hbar]]$ with (Figure~\ref{s03:fig:shbar})
 \begin{equation}\label{eq:shbar}
 \rbox{s_{\hbar,L}\big(\mathcal O_R[L]\big)=\big(\shb\,\mathcal O\big)_R[L]\quad\text{for all}\ L>0,\qquad \shb=s+\sum_{n\ge1}\hbar^n s_n .}
 \end{equation}
 $Q_\hbar=\sum_{n\ge0}\hbar^nQ_n$: the $\xi$-linear part of $\shb$ for $S(\xi)$ of \eqref{eq:S0}, the quantum supercharge; a position-dependent source gives $\shb$ on $\mathcal F[[\hbar]]$.
 \end{definition}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=(cur.base)]
+  \coordinate (cur) at (0,-0.1);
+  \node[ftag] at (-1.0,0.95) {(a)};
+  \coordinate (o) at (0,0); \coordinate (a) at (1.2,0.55); \coordinate (b) at (1.2,-0.55); \coordinate (c) at (2.3,0);
+  \draw[fleg] (o) -- (a); \draw[fleg] (o) -- (b); \draw[fleg] (a) -- (b); \draw[fleg] (a) -- (c); \draw[fleg] (b) -- (c);
+  \draw[fleg] (o) -- ++(-0.6,0.3); \draw[fleg] (o) -- ++(-0.6,-0.3); \draw[fleg] (c) -- ++(0.6,0.3); \draw[fleg] (c) -- ++(0.6,-0.3);
+  \node[fins] at (o) {}; \foreach \p in {a,b,c} {\node[fvtx] at (\p) {};}
+  \node[flab, anchor=north] at (0.9,-0.75) {$\mathcal O_R[L]=\partial_JS_{\rm int}[L;S_{\rm int}+J\mathcal O]$};
+  \node[flab, anchor=north] at (0.9,-1.1) {one vertex $\mathcal O$, vertices $-S_{\rm int}$, lines $P(0,L)$};
+\end{tikzpicture}\hspace{1.2cm}
+\begin{tikzcd}[column sep=20mm, row sep=9mm]
+\Oloc(\sE)[[\hbar]] \arrow[r,"{(\cdot)_R[L]}"] \arrow[d,"\shb"'] & \sO(\sE)[[\hbar]] \arrow[d,"{s_{\hbar,L}}"]\\
+\Oloc(\sE)[[\hbar]] \arrow[r,"{(\cdot)_R[L]}"'] & \sO(\sE)[[\hbar]]
+\end{tikzcd}
+\caption{(a) A renormalized insertion (Definition~\ref{def:effective}); (b) $\shb$ is the local operator intertwined with the
+scale-$L$ differential $s_{\hbar,L}$ at every $L>0$ (Definition~\ref{def:shbar}).}
+\label{s03:fig:shbar}
+\end{figure}
 
 \begin{proposition}[Source-linear anomalous Master Ward identity {\cite{PaperII}}]\label{prop:ward}
 In every prescription, $\shb$ of Definition~\ref{def:shbar} exists, is unique, and
@@ -54,8 +95,30 @@ Pages $(\BPS_r,d_r)$ of the $\hbar$-adic filtration of $(\mathcal F[[\hbar]],\sh
 \begin{equation}\label{s03:eq:pages}
 \BPS_1:=H^\bullet(\mathcal F,s),\qquad \BPS_{r+1}:=H(\BPS_r,d_r),\qquad d_r[\mathcal O]:=\big[s_r\mathcal O+s_{r-1}\mathcal O_1+\cdots+s_1\mathcal O_{r-1}\big];
 \end{equation}
-$d_1=[s_1]$; $d_r[\mathcal O]=[\mathcal B]\neq0$ lifts the pair $([\mathcal O],[\mathcal B])$ at $r$ loops.
+$d_1=[s_1]$; $d_r[\mathcal O]=[\mathcal B]\neq0$ lifts the pair $([\mathcal O],[\mathcal B])$ at $r$ loops; Figure~\ref{s03:fig:pages}.
 \end{definition}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \j/\l in {0/\mathcal O,1/\mathcal O_1,2/\mathcal O_2} {\node[font=\small] at ({1.6+2.0*\j},0.6) {$\l$};}
+  \foreach \k in {0,1,2,3} {\node[flab, anchor=east] at (0.5,{-0.72*\k}) {$\hbar^{\k}$};}
+  \foreach \j in {0,1,2} {\foreach \k in {0,1,2,3} {
+     \pgfmathtruncatemacro{\d}{\k-\j}
+     \ifnum\d<0\else
+       \ifnum\d=0 \node[gblk, minimum width=1.5cm] at ({1.6+2.0*\j},{-0.72*\k}) {$s\mathcal O_{\j}$};
+       \else \node[blk, minimum width=1.5cm] at ({1.6+2.0*\j},{-0.72*\k}) {$s_{\d}\mathcal O\ifnum\j>0_{\j}\fi$};\fi
+     \fi}}
+  \node[gblk, minimum width=1.5cm, fill=white] at (1.6,0) {$s\mathcal O$};
+  \foreach \k in {0,1,2} {\node[font=\small] at (7.3,{-0.72*\k}) {$=0$};}
+  \node[rblk, anchor=west] at (6.95,-2.16) {$\in d_3[\mathcal O]=[\mathcal B]$};
+  \draw[black!40, line width=0.4pt] (0.6,-2.52) -- (6.75,-2.52);
+  \node[flab] at (3.6,-2.8) {row $\hbar^k$: the terms $s_{k-j}\mathcal O_j$ ($\mathcal O_0=\mathcal O$, $s_0=s$)};
+\end{tikzpicture}
+\caption{Definition~\ref{def:pages} at $r=3$: the rows $\hbar^0,\hbar^1,\hbar^2$ of $\shb(\mathcal O+\hbar\mathcal O_1+\hbar^2\mathcal O_2)$ vanish;
+the row $\hbar^3$ represents $d_3[\mathcal O]$.}
+\label{s03:fig:pages}
+\end{figure}
 
 \begin{axiom}[Main theorem of renormalization {\cite{SP,BDF,PS,HW}}, {\cite{Keller,DFKR}}]\label{s03:ax:spg}
 $\SPG$ (Stückelberg--Petermann): formal $Z(\mathcal V)=\mathcal V+\mathrm O(\hbar)$ on $\Oloc(\sE)[[\hbar]]$, $Z(0)=0$, diagonal Taylor coefficients:
@@ -84,8 +147,39 @@ $K_L$: $K_\tau$ of Axiom~\ref{s02:ax:heat} at $\tau=L$; $S_{{\rm int},n}[L]$: th
 K^G_L:=\big((G_L\otimes G_L)K_L\big)\circ\Phi_L^{-1},\qquad \Delta_{K^G_L}\mathcal O:=\tfrac12\big\langle K^G_L,\partial^2\mathcal O\big\rangle,\qquad S_1^{(0)}:=S_{{\rm int},1}[L]\circ\Phi_L^{-1},\label{s03:eq:tree}\\
 \langle\mathcal X,\mathcal Y\rangle_1:=s_1(\mathcal X\mathcal Y)-(s_1\mathcal X)\,\mathcal Y-(-1)^{|\mathcal X|}\mathcal X\,(s_1\mathcal Y).\notag
 \end{gather}
-$K^G_L$: the dressed cut; letters: fields, antifields and their derivatives.
+$K^G_L$: the dressed cut (Figure~\ref{s03:fig:tree}); letters: fields, antifields and their derivatives.
 \end{definition}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{leaf/.style={circle, draw=black!85, fill=white, inner sep=1.1pt, line width=0.55pt}}
+  \begin{scope}
+    \node[ftag] at (-0.9,0.9) {(a)};
+    \coordinate (r) at (-0.5,0); \coordinate (v) at (0.6,0); \coordinate (u) at (1.6,-0.45);
+    \draw[fleg] (r) -- node[flab, above] {$P(0,L)$} (v); \draw[fleg] (v) -- (1.6,0.55); \draw[fleg] (v) -- (u); \draw[fleg] (u) -- (2.5,-0.1); \draw[fleg] (u) -- (2.5,-0.85);
+    \node[fvtx] at (v) {}; \node[fvtx] at (u) {};
+    \foreach \p in {(1.6,0.55),(2.5,-0.1),(2.5,-0.85)} {\node[leaf] at \p {};}
+    \node[flab, anchor=east] at (-0.55,0) {$\Phi_L$}; \node[flab, anchor=west] at (1.7,0.55) {$\Phi$}; \node[flab, anchor=west] at (2.6,-0.1) {$\Phi$}; \node[flab, anchor=west] at (2.6,-0.85) {$\Phi$};
+    \node[flab, anchor=north] at (0.9,-1.05) {$\Phi_L=\Phi+P(0,L)\,\partial S_{\rm int}(\Phi_L)$};
+  \end{scope}
+  \begin{scope}[shift={(5.4,0)}]
+    \node[ftag] at (-0.6,0.9) {(b)};
+    \coordinate (a) at (0,0); \coordinate (u) at (1.0,0); \coordinate (w) at (2.8,0); \coordinate (b) at (3.8,0);
+    \draw[fleg] (a) -- (u); \draw[fcut] (u) -- node[flab, above=2pt] {$K_L$} (w); \draw[fleg] (w) -- (b);
+    \draw[fleg] (0.5,0) -- (0.5,0.55); \draw[fleg] (3.3,0) -- (3.3,0.55); \node[fvtx] at (0.5,0) {}; \node[fvtx] at (3.3,0) {};
+    \node[leaf] at (0.5,0.55) {}; \node[leaf] at (3.3,0.55) {};
+    \node[flab, anchor=east] at (-0.05,0) {$\partial$}; \node[flab, anchor=west] at (3.85,0) {$\partial$};
+    \draw[decorate, decoration={brace, mirror, amplitude=3pt}] (0,-0.2) -- (1.0,-0.2) node[midway, below=3pt, flab] {$G_L$};
+    \draw[decorate, decoration={brace, mirror, amplitude=3pt}] (2.8,-0.2) -- (3.8,-0.2) node[midway, below=3pt, flab] {$G_L$};
+    \node[flab, anchor=north] at (1.9,-0.75) {$K^G_L=\big((G_L\otimes G_L)K_L\big)\circ\Phi_L^{-1}$};
+  \end{scope}
+  \node[blk, anchor=west] at (10.2,0) {$G_L=\big(\id-P(0,L)\,\partial^2S_{\rm int}(\Phi_L)\big)^{-1}$\\[-1pt]{\scriptsize chains of $P(0,L)$ with trees}};
+\end{tikzpicture}
+\caption{Definition~\ref{s03:def:tree}: (a) the tree map, trees of $P(0,L)$ with leaves $\Phi$; (b) the dressed cut, the cut $K_L$
+with the chains $G_L$ at both ends, acting on two derivatives of an operator.}
+\label{s03:fig:tree}
+\end{figure}
 
 \begin{proposition}[Exact one-loop decomposition]\label{s03:prop:s1}
 Every choice of counterterm vertices compatible with \eqref{s03:eq:effective}, every $L>0$; $\rho_L(\mathcal O):=\mathcal O_R[L]=\sum_n\hbar^n\rho_{L,n}(\mathcal O)$, $Y_A(\mathcal O):=\langle\partial\mathcal O(\Phi_L),P(0,L)\,\partial_\Phi A\rangle$:
@@ -230,8 +324,38 @@ s_1(\mathcal X_1\cdots\mathcal X_m)=\sum_{i=1}^m\pm\,\mathcal X_1\cdots s_1(\mat
 for $s$-closed polynomials $w$ in the letters. At orders $g^2$, $g\Wb$ on $\mathcal X(x')\,\mathcal Y(x'')$: single-letter terms are spectator graphs, and $\langle\mathcal X,\mathcal Y\rangle_1$ is the two-site kernel of Paper~I, Theorem~\Iref{thm:general-s1}.
 \end{lemma}
 \begin{proof}
-$s_1$ has order at most two (Paper~II): $\langle\mathcal X,-\rangle_1$ is a derivation; \eqref{s03:eq:tree} and induction on $m$.
+$s_1$ has order at most two (Paper~II): $\langle\mathcal X,-\rangle_1$ is a derivation; \eqref{s03:eq:tree} and induction on $m$; Figure~\ref{s03:fig:words}.
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{let/.style={circle, fill=black!85, inner sep=1.4pt}, spec/.style={circle, fill=black!30, inner sep=1.4pt}}
+  \begin{scope}
+    \node[ftag] at (-0.5,1.0) {(a)};
+    \draw[black!40, line width=0.4pt] (-0.2,0) -- (3.8,0);
+    \foreach \i in {1,3,4} {\node[spec] at ({1.2*(\i-1)},0) {}; \node[flab, below] at ({1.2*(\i-1)},-0.08) {$\mathcal X_{\i}$};}
+    \node[let] (x2) at (1.2,0) {}; \node[flab, below] at (1.2,-0.08) {$\mathcal X_2$};
+    \draw[fleg] (1.2,0) .. controls (0.6,0.95) and (1.8,0.95) .. (1.2,0);
+    \node[flab, anchor=south] at (1.2,0.75) {$s_1\mathcal X_2$};
+    \node[flab, anchor=north] at (1.8,-0.45) {single letter; $\mathcal X_1,\mathcal X_3,\mathcal X_4$ spectators};
+  \end{scope}
+  \begin{scope}[shift={(6.0,0)}]
+    \node[ftag] at (-0.5,1.0) {(b)};
+    \draw[black!40, line width=0.4pt] (-0.2,0) -- (3.8,0);
+    \foreach \i in {2,4} {\node[spec] at ({1.2*(\i-1)},0) {}; \node[flab, below] at ({1.2*(\i-1)},-0.08) {$\mathcal X_{\i}$};}
+    \node[let] (x1) at (0,0) {}; \node[let] (x3) at (2.4,0) {};
+    \node[flab, below] at (0,-0.08) {$\mathcal X_1$}; \node[flab, below] at (2.4,-0.08) {$\mathcal X_3$};
+    \draw[fcut] (0,0) .. controls (0.6,1.0) and (1.8,1.0) .. (2.4,0);
+    \node[flab, anchor=south] at (1.2,0.78) {$\langle\mathcal X_1,\mathcal X_3\rangle_1$};
+    \node[flab, anchor=north] at (1.8,-0.45) {pair of letters: the two-site kernel};
+  \end{scope}
+  \node[blk, anchor=west] at (10.6,0.25) {$s$-closed word $w$:\\[-1pt] $d_1[w]=[s_1w]$};
+\end{tikzpicture}
+\caption{Lemma~\ref{lem:words}: $s_1$ on a word of letters is a sum of (a) single-letter graphs and (b) the one-loop Koszul bracket
+on each pair of letters; $s_1$ has order at most two.}
+\label{s03:fig:words}
+\end{figure}
 
 \begin{definition}[Konishi descendant, antichiral gauge-kinetic density]\label{s03:def:konishi}
 \begin{equation}\label{s03:eq:konishi-def}
@@ -247,7 +371,7 @@ $S(\xi_0)$ of \eqref{eq:S0}; $\tr_\cR(t_At_B)=T(\cR)\kappa_{AB}$; $\hbar\,\mathr
 \big[\bar\Phi_I\,\partial^I\Wb(\bar\Phi)\big]=-2T(\cR)\,\hbar\alphag\,[\bar{\mathcal L}_{\rm kin}]=\tfrac12\hbar\alphag\,\big[\tr_\cR\big(\bar{\mathcal W}_{\dot a}\bar{\mathcal W}^{\dot a}\big)\big]\qquad\text{in $\shb$-cohomology}.\label{s03:eq:konishi-superfield}
 \end{gather}
 \end{resultbox}
-Unit coefficient: the Adler--Bell--Jackiw Jacobian of one Weyl fermion \cite{Konishi,KonishiShizuya,CDSW}.
+Unit coefficient: the Adler--Bell--Jackiw Jacobian of one Weyl fermion \cite{Konishi,KonishiShizuya,CDSW}; Figure~\ref{s03:fig:konishi}.
 \origin{ghost--gaugino soldering (Lemma~\ref{s02:lem:soldering}) in the two-site kernel; the class by Theorem~\ref{thm:bracket-law}}
 \end{proposition}
 \begin{proof}
@@ -259,3 +383,26 @@ s_1\big(\bar\phi_I\psit{}^I\big)\big|_{\ghc\ghc}=\tfrac14\alphag\cdot\tfrac12\cd
 Superfield: conjugate $[\Phi\,\partial W]=2T(\cR)[S_{\rm CDSW}]$ \cite[eq.~(3.4)]{CDSW}, $S_{\rm CDSW}:=-\frac1{32\pi^2}\operatorname{Tr}_F\mathcal W_a\mathcal W^a$, tree term $2\pi\ii\tau S_{\rm CDSW}$, $\tau:=\frac{\theta_{\rm YM}}{2\pi}+\frac{4\pi\ii}{g^2}$;
 \par\noindent at $\theta_{\rm YM}=0$, $-2\pi\ii\bar\tau=-1/\alphag$. \ghlink{papers/III_twist/supp_foundations.tex}{Supplement, \S S.1.6}; \ghkey{konishi-norm}{normalization computation}.
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[fins] (p) at (0,0.45) {}; \node[fins] (q) at (0,-0.45) {};
+  \node[flab, anchor=east] at (-0.2,0.45) {$\bar\phi_I(x')$}; \node[flab, anchor=east] at (-0.2,-0.45) {$\psit{}^I(x'')$};
+  \node[draw=black!60, fill=black!6, ellipse, minimum width=1.6cm, minimum height=1.05cm, font=\scriptsize, align=center] (k) at (1.65,0) {two-site\\[-2pt]kernel};
+  \draw[fleg] (p) -- (k); \draw[fleg] (q) -- (k);
+  \draw[fghoa] (k.20) -- ++(1.2,0.35) node[right, flab] {$\partial_{+\dot a}\ghc$};
+  \draw[fghoa] (k.-20) -- ++(1.2,-0.35) node[right, flab] {$\partial_+{}^{\dot a}\ghc$};
+  \node[flab, anchor=north] at (1.65,-0.65) {$x'=x''$: chamber volume $\tfrac12$};
+  \draw[farr] (4.7,0) -- node[flab, above] {soldering} node[flab, below] {$\partial_{+\dot a}\ghc\mapsto-2\bar\lambda_{\dot a}$} (6.6,0);
+  \begin{scope}[shift={(7.4,0)}]
+    \node[draw=black!60, fill=black!6, ellipse, minimum width=1.1cm, minimum height=0.8cm] (k2) at (0,0) {};
+    \draw[ffer] (k2.20) -- ++(1.0,0.35) node[right, flab] {$\bar\lambda_{\dot a}$};
+    \draw[ffer] (k2.-20) -- ++(1.0,-0.35) node[right, flab] {$\bar\lambda^{\dot a}$};
+  \end{scope}
+  \node[rblk, anchor=west] at (9.8,0) {$\tfrac14\alphag\cdot\tfrac12\cdot4=\tfrac12\alphag$:\\[1pt] $\hbar s_1(\bar\phi_I\psit{}^I)\ni\tfrac{\ii\sqrt2}2\hbar\alphag\tr_\cR(\bar\lambda_{\dot a}\bar\lambda^{\dot a})$};
+\end{tikzpicture}
+\caption{Proposition~\ref{prop:konishi-norm}: the two-site kernel on the Konishi descendant at coincident points has two ghost legs;
+soldering on both legs gives the gaugino bilinear with coefficient $\tfrac12\alphag$.}
+\label{s03:fig:konishi}
+\end{figure}

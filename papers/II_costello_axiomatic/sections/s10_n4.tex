@@ -44,7 +44,7 @@ $S^{[2]}$: the on-shell closure; $O_1$, $S_1$: Axiom~\ref{ax:costello}, on two-f
 \end{definition}
 
 \begin{definition}[One-loop superconformal components]\label{def:sc-components}
-$\shb^{(0)}$: the ghost-free part of $\shb$; $\mathbb V=\bigoplus_w\mathbb V_w$: $s^{(0)}_{\rm ext}$-cohomology of local operators at the origin, $w$ the classical dimension:
+$\shb^{(0)}$: the ghost-free part of $\shb$; $\mathbb V=\bigoplus_w\mathbb V_w$: $s^{(0)}_{\rm ext}$-cohomology of local operators at the origin, $w$ the classical dimension (Figure~\ref{s10:fig:ladder}):
 \begin{equation}\label{s10:eq:components}
 \begin{gathered}
 \shb\mathcal O=\shb^{(0)}\mathcal O+\sum_{\mathsf x}c^{\mathsf x}X_\hbar(\mathsf x)\mathcal O+\mathrm O(c^2),\qquad X_\hbar=X_0+\hbar X_1,\qquad Q_\hbar(\xi):=X_\hbar(\xi),\quad \mathsf S_\hbar(\eta):=X_\hbar(\eta),\\
@@ -56,6 +56,21 @@ B\big|_{\mathbb S_\pm\otimes\mathbf4}=+1,\quad B\big|_{\mathbb S_\pm\otimes\bar{
 \end{equation}
 $B$: the outer hypercharge derivation, $G_B$ its functional; $Q_\hbar,\bar Q_\hbar$ on $\mathbb S_+\otimes\mathbf4$, $\mathbb S_-\otimes\bar{\mathbf4}$, $\mathsf S_\hbar,\bar{\mathsf S}_\hbar$ likewise on $\Sigma^*$.
 \end{definition}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, vw/.style={draw=black!55, fill=black!4, rounded corners=1.5pt, minimum width=1.35cm, minimum height=0.6cm, font=\small}]
+  \foreach \k/\l in {0/{w-1},1/{w-\frac12},2/{w},3/{w+\frac12},4/{w+1}}{\node[vw] (v\k) at ({3.3*\k},0) {$\mathbb V_{\l}$};}
+  \draw[farr] (v2.east) -- node[flab, above] {$Q$:\ $Q_0+\hbar\hchg{Q_1}$} (v3.west);
+  \draw[farr] (v2.west) -- node[flab, below] {$\mathsf S$:\ $\mathsf S_0+\hbar\hchg{\mathsf S_1}$} (v1.east);
+  \draw[farr] (v2.north east) to[out=60, in=120] node[flab, above, pos=0.5] {$P$:\ $\rho_0(P)$} (v4.north);
+  \draw[farr] (v2.south west) to[out=-120, in=-60] node[flab, below, pos=0.5] {$K$:\ $K_0+\hbar\hchg{K_1}$} (v0.south);
+  \draw[farr] ([xshift=-2mm]v2.north) .. controls (6.5,1.1) and (5.8,1.0) .. (v2.north west);
+  \node[flab, anchor=east] at (5.9,1.0) {$M,R$;\ \ $\mathsf D$:\ $D_0+\hbar\hchg{D_1}$};
+\end{tikzpicture}
+\caption{Definition~\ref{def:sc-components}: the generators shift the classical weight $w$ by $1,\tfrac12,0,-\tfrac12,-1$; one-loop parts (red) on $Q,\mathsf S,\mathsf D,K$ only.}
+\label{s10:fig:ladder}
+\end{figure}
 
 \begin{proposition}[What the one-loop components determine]\label{prop:determine}
 For a one-loop equivariant quantization, $\xi,\xi'\in\Sigma$, $\eta\in\Sigma^*$, $b,b'\in\C^4$, $e,e_{\mathbb M}$ weight-preserving, $a,\gamma\in\C$, $c_0\in\mathbb V$:
@@ -80,8 +95,25 @@ $\shb^2=0$ at arity two in the $c^{\mathsf x}$, with $s^{(0)}_1$ removed on $\ma
 \[
 \rho_1([\mathsf x,\mathsf y])=[\rho_1(\mathsf x),\rho_0(\mathsf y)\}+[\rho_0(\mathsf x),\rho_1(\mathsf y)\}\ \ \Longrightarrow\ \ \text{(1) at}\ (\xi,\eta),\,(\xi,\xi'),\,(K_b,P_{b'}),\,(\mathsf D,\xi),\,(\mathsf D,\eta).
 \]
-(2): Theorem~\ref{thm:scheme}, closed $S'_1-S_1\in\C\,G_B$. (3): (1) on $c_0$. (4): \eqref{s10:eq:algebra} (Whitehead) and PBW (\ghlink{n4/theory/freedom/freedom.pdf}{record}).
+(2): Theorem~\ref{thm:scheme}, closed $S'_1-S_1\in\C\,G_B$. (3): (1) on $c_0$ (Figure~\ref{s10:fig:lift}). (4): \eqref{s10:eq:algebra} (Whitehead) and PBW (\ghlink{n4/theory/freedom/freedom.pdf}{record}).
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[blk] (c) at (0,0) {$c_0\in\mathbb V_w$};
+  \node[blk] (q) at (4.4,1.1) {$Q_1(\xi)c_0\in\mathbb V_{w+\frac12}$};
+  \node[gblk] (z) at (4.4,-1.1) {$Q_0(\xi)c_0=0$};
+  \node[rblk] (g) at (9.4,0) {$-\gamma\,(\xi,\eta)\,c_0$};
+  \draw[farr, draw=BrickRed!85!black] (c) -- node[flab, above left] {$\hbar Q_1(\xi)$} (q);
+  \draw[fdarr] (c) -- node[flab, below left] {$Q_0(\xi)$} (z);
+  \draw[farr] (q) -- node[flab, above right] {$\mathsf S_0(\eta)$} (g);
+  \draw[farr] (z) -- node[flab, below right] {$\mathsf S_1(\eta)$} (g);
+  \node[flab, anchor=north, align=center] at (9.4,-1.35) {$\gamma(\xi,\eta)\neq0\Rightarrow Q_1(\xi)c_0\neq0$};
+\end{tikzpicture}
+\caption{Proposition~\ref{prop:determine}(3): with $\mathsf S$-closed $c_0$ of anomalous dimension $\gamma$, the two paths add to $-\gamma(\xi,\eta)c_0$; so $Q_1(\xi)$ lifts a tree-level $Q_0(\xi)$-closed $c_0$.}
+\label{s10:fig:lift}
+\end{figure}
 
 \begin{proposition}[$Q^\dagger=S$ at one loop]\label{prop:qdagger}
 Sources $J_1,J_2$, $J_i^2=0$, disjoint supports; $\langle a,b\rangle_{\rm rad}=\bar a_j(\mathrm{Gram}_0+\hbar\mathrm{Gram}_1)_{jk}b_k$: the reflection pairing conjugated by $\ee^{\frac\pi4(\rho_\hbar(P_n)-\rho_\hbar(K_n))}$; $Z:=\phi_5+\ii\phi_6$, $n$ null:
@@ -99,8 +131,35 @@ $(\bar Q,\bar{\mathsf S})$: opposite sign of the adjoint. Checks: $\mathrm{Gram}
 \end{proposition}
 
 \begin{proof}
-Differentiate the two-source master equation along $c^{\mathsf x}$ (\ghlink{n4/inner_product/ward_identity.md}{record}); radial pairing: $Q(\xi)^\dagger=-\mathsf S(\bar\xi)$, $P_b^\dagger=-K_{\bar b}$, $\mathsf D^\dagger=\mathsf D$. Tests: \ghlink{n4/inner_product/gram1_graphs.md}{graphs}.
+Differentiate the two-source master equation along $c^{\mathsf x}$ (\ghlink{n4/inner_product/ward_identity.md}{record}); radial pairing: $Q(\xi)^\dagger=-\mathsf S(\bar\xi)$, $P_b^\dagger=-K_{\bar b}$, $\mathsf D^\dagger=\mathsf D$. Tests: \ghlink{n4/inner_product/gram1_graphs.md}{graphs}; Figure~\ref{s10:fig:gram}.
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}
+    \node[ftag] at (-0.5,0.9) {(a)};
+    \node[fins] (a) at (0,0) {}; \node[fins] (b) at (2.4,0) {};
+    \draw[fbos] (a) to[bend left=35] (b); \draw[fbos] (a) to[bend right=35] (b);
+    \node[flab, anchor=east] at (-0.18,0) {$J_1\mathcal O_1$}; \node[flab, anchor=west] at (2.58,0) {$J_2\mathcal O_2$};
+    \node[flab, anchor=north] at (1.2,-0.55) {$\mathrm{Gram}_0$: tree};
+  \end{scope}
+  \begin{scope}[shift={(4.6,0)}]
+    \node[ftag] at (-0.5,0.9) {(b)};
+    \node[fins] (a) at (0,0) {}; \node[fins] (b) at (2.4,0) {};
+    \draw[fbos] (a) to[bend left=35] coordinate[pos=0.5] (u) (b); \draw[fbos] (a) to[bend right=35] coordinate[pos=0.5] (d) (b);
+    \draw[fglu] (u) -- (d); \fill (u) circle (1.2pt); \fill (d) circle (1.2pt);
+    \node[flab, anchor=north] at (1.2,-0.55) {$\mathrm{Gram}_1$: one loop of $\mathcal C_L$};
+  \end{scope}
+  \begin{scope}[shift={(9.6,0)}]
+    \node[ftag] at (-0.3,0.9) {(c)};
+    \node[gblk, anchor=west] (x) at (0,0.25) {$\langle X_\hbar(\mathsf x)\mathcal O_1,\mathcal O_2\rangle\pm\langle\mathcal O_1,X_\hbar(\mathsf x)\mathcal O_2\rangle=\mathrm O(\hbar^2)$};
+    \node[flab, anchor=north west] at (0.1,-0.25) {pairing $\mathrm{Gram}_0+\hbar\,\mathrm{Gram}_1$; $Q(\xi)^\dagger=-\mathsf S(\bar\xi)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Proposition~\ref{prop:qdagger}: the $J_1J_2$ term $\mathcal C_L(\mathcal O_1,\mathcal O_2)$ at (a) tree and (b) one loop; (c) the generators are anti-self-adjoint for $\mathrm{Gram}_0+\hbar\mathrm{Gram}_1$.}
+\label{s10:fig:gram}
+\end{figure}
 
 \begin{definition}[Konishi descendant, spin chains]\label{s10:def:BV}
 $\mathbb S_+=\langle u_+,u_-\rangle$, $\mathsf w$ a weight of $\mathbf4$; $[\cdot]$ modulo $(s^{(0)}_{\rm ext}+Q_0(\xi))$-exact; sites $k,k+1$: $P$ permutation, $K$ $\mathfrak{so}(6)$ trace, $\Pi$ graded permutation:

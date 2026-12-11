@@ -112,7 +112,7 @@ Then the matched couplings of Theorem~\ref{thm:coupling}(2) satisfy
 \end{aligned}
 \end{equation}
 $\fg=\bigoplus_u\fg_u$ (ideals), $\kappa^{AB}_{(u)}$: $\kappa^{-1}$ on $\fg_u$; $a_u,c$ numbers; mult.\ one: of the irreducible summand of $\mathrm{Marg}$ containing $\Wb$;
-$m$ acts as $\gamma\mapsto(1+\hbar^nm)\gamma$.
+$m$ acts as $\gamma\mapsto(1+\hbar^nm)\gamma$; Figure~\ref{s07:fig:fates}.
 \origin{matched coupling $\Wb(\hbar)$: the $\gamma^3$ class of the Gaussian pushforward $\pi_\infty(S'_n-S_n)$; one $\Wb$ vertex per graph.}
 \end{proposition}
 
@@ -132,6 +132,31 @@ on $W,\Wb$, $-3$ on $\gamma^3$; $t^{(i)}_A$ on leg $i$; Schur's lemma (\ssevenSu
 \end{gathered}\qedhere
 \]
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{pl/.style={circle, fill=PineGreen!85!black, inner sep=1.3pt}}
+  \begin{scope}[shift={(0,-1.3)}]
+    \node[ftag] at (-1.0,1.3) {(a)};
+    \node[fctf] (v) at (0,0) {};
+    \foreach \a/\l in {90/1,210/2,330/3} {\draw[fhol] ($(v)+(\a:0.85)$) -- (v); \node[pl] at ($(v)+(\a:0.85)$) {};}
+    \node[flab, anchor=west] at (0.15,0.75) {$\gamma$}; \node[flab, anchor=north] at (0,-0.6) {$\pi_\infty(S'_n-S_n)$};
+    \node[flab, anchor=north] at (0,-0.95) {the $\gamma^3$ class};
+  \end{scope}
+  \foreach \y/\t/\r in {0/{$S'_n-S_n\in\im s_0$}/{$0$}, -0.65/{gauge-coupling shift}/{$0$}, -1.3/{$S'_n-S_n\in\ssevenOchi$ (all $W$ terms)}/{$0$}, -1.95/{$\Wb\mapsto\Wb+\hbar^n\delta\Wb$}/{$\delta\Wb$}, -2.6/{graphs of $S(\xi_0)$, $n=1$}/{$\big(\textstyle\sum_ua_u\kappa^{AB}_{(u)}t_At_B\big)\cdot\Wb$}} {
+    \node[gblk, anchor=east, minimum width=5.2cm] (L) at (8.0,\y) {\t};
+    \node[anchor=west, font=\small] (R) at (9.1,\y) {\r};
+    \draw[farr] (L.east) -- (R.west);}
+  \node[ftag] at (2.6,0.4) {(b)};
+  \node[flab] at (10.4,0.55) {$\Delta\Wb$ in~\eqref{s07:eq:delta-s}};
+  \draw[RoyalBlue!60!black, rounded corners=2pt, dashed, line width=0.5pt] (9.0,-2.9) rectangle (13.6,0.3);
+  \node[flab, anchor=north, text=RoyalBlue!70!black] at (11.3,-2.95) {$m\cdot\Wb$, $m\in\ff^F$: a flavour rotation, homotopic twist};
+\end{tikzpicture}
+\caption{Proposition~\ref{prop:sees-Wbar}: (a) the twist reads a change of finite counterterm through the $\gamma^3$ class of its Gaussian pushforward;
+(b) the values of $\Delta\Wb$ for the kinds of change; the one-loop value is a flavour rotation.}
+\label{s07:fig:fates}
+\end{figure}
 
 \begin{lemma}[Homotopies of quantizations act on local operators]\label{lem:homotopy-ops}
 A homotopy $S_{\rm int}(t)+\dd t\,\Psi(t)$, constant modulo $\hbar^n$; $s^{t}_{\hbar,L}:=\QBV+\{S_{\rm int}(t)[L],-\}_L-\hbar\Delta_L$. Then
@@ -177,8 +202,23 @@ reach $\Wb(\hbar)=\Wb$; then pages and $Q_n$ on $Q_-$-cohomology are those of th
 (2)\ \ (\shb'-\shb)\mathcal O=\hbar^n\big(\{S'_n-S_n,\mathcal O\}+s_0\mathcal O_n-(s_0\mathcal O)_n\big)+\mathrm O(\hbar^{n+1}),\qquad \{s_0\Psi,-\}=\big[s_0,\{\Psi,-\}\big];
 \end{gathered}
 \] (3) $s_0$-closed, unobstructed (Theorem~\ref{thm:anomaly});
-Proposition~\ref{prop:sees-Wbar} with $\Delta\Wb=-\Wb_n$. Full proof: \ssevenSupp{15}.
+Proposition~\ref{prop:sees-Wbar} with $\Delta\Wb=-\Wb_n$; Figure~\ref{s07:fig:ctindep}. Full proof: \ssevenSupp{15}.
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzcd}[column sep=22mm, row sep=10mm]
+S_{\rm int} \arrow[r,"\Ttwist"] \arrow[d,"{\simeq\ \circ\ \exp(\hbar m)}"'] & \Ihol\big(\Wb(\hbar)\big) \arrow[d,"{\gamma\mapsto\ee^{\hbar m}\gamma}"]\\
+S'_{\rm int} \arrow[r,"\Ttwist"] & \Ihol\big(\Wb'(\hbar)\big)
+\end{tikzcd}\hspace{1cm}
+\begin{tikzpicture}[baseline=(b.base)]
+  \node[blk] (b) {$\shb'T=T\shb$,\ \ $T=\id+\mathrm O(\hbar)$,\ \ $(\BPS'_r,d'_r)\cong(\BPS_r,d_r)$\\[2pt]
+   $S_{\rm int}\mapsto S_{\rm int}-\hbar^n\!\int\!\dd^2\bar\theta\,\Wb_n(\bar\Phi)$:\ \ $\Wb(\hbar)\to\Wb$};
+\end{tikzpicture}
+\caption{Theorem~\ref{thm:ct-independence}: quantizations with matched couplings related by a flavour rotation are homotopic,
+so their pages agree; orderwise antichiral counterterms bring $\Wb(\hbar)$ to $\Wb$.}
+\label{s07:fig:ctindep}
+\end{figure}
 
 \begin{definition}[Subtraction-scale rescaling]\label{s07:def:scale}
 $\mathrm{wt}$, $r_I$ of Axiom~\ref{ax:fields}; $\lambda>0$; $S^{(\mu)}_{\rm int}$: a quantization at subtraction scale $\mu>0$; following~\cite[Ch.~4]{Costello},
@@ -221,7 +261,7 @@ $S^{(\mu)}_{\rm int}$ as $S_{\rm int}$ in Proposition~\ref{prop:sees-Wbar}, any 
 \rbox{\beta_{\Wb}=\gamma_{\bar\Phi}\cdot\Wb,\qquad \gamma_{\bar\Phi}:=\hbar\,\partial_{\log\lambda}m_\lambda\big|_{\lambda=1}\in\ff^F[[\hbar]]}
 \end{gathered}
 \end{equation}
-for every $(\fg,\cR,\Wb)$ at every loop order. (4) $\Wb_\mu(\hbar)-\Wb$ modulo $\exp(\hbar\ff^F)$ is scale independent.
+for every $(\fg,\cR,\Wb)$ at every loop order. (4) $\Wb_\mu(\hbar)-\Wb$ modulo $\exp(\hbar\ff^F)$ is scale independent; Figure~\ref{s07:fig:rg}.
 \origin{matched coupling $\Wb(\hbar)$: its running is a flavour rotation; the holomorphic quantization is scale free.}
 \end{theorem}
 
@@ -232,4 +272,18 @@ Lemma~\ref{lem:scale}(2)--(3) and Theorem~\ref{thm:coupling}(2):
 \]
 uniqueness, Theorem~\ref{thm:anomaly}(1): \eqref{s07:eq:rg}; Lemma~\ref{lem:homotopy-ops}, Theorem~\ref{thm:ct-independence}(1), $m_1=0$ (\ssevenSupp{16}).
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzcd}[column sep=20mm, row sep=10mm]
+S^{(\mu)}_{\rm int}[\lambda^2L] \arrow[r,"D^*_\lambda"] \arrow[d,"\Ttwist"'] & S^{(\lambda\mu)}_{\rm int}[L] \arrow[d,"\Ttwist"]\\
+\Ihol\big(\Wb_\mu(\hbar)\big)[\lambda^2L] \arrow[r,"D^*_\lambda","\text{scale free}"'] & \Ihol\big(\Wb_\mu(\hbar)\big)[L]
+\end{tikzcd}\hspace{1cm}
+\begin{tikzpicture}[baseline=(b.base)]
+  \node[rblk] (b) {$\Wb_{\lambda\mu}(\hbar)\in\exp\big(\hbar\ff^F[[\hbar]]\big)\cdot\Wb_\mu(\hbar)$\\[2pt]$\beta_{\Wb}=\gamma_{\bar\Phi}\cdot\Wb$};
+\end{tikzpicture}
+\caption{Theorem~\ref{thm:rg}: the twist commutes with the rescaling (Lemma~\ref{lem:scale}) and the holomorphic quantization has no scale,
+so a change of subtraction scale moves $\Wb(\hbar)$ by a flavour rotation.}
+\label{s07:fig:rg}
+\end{figure}
 

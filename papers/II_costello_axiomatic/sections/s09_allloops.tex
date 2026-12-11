@@ -20,7 +20,7 @@ $\mathrm{Fl}_{\eps,L}$, $s_{\hbar,L,\eps}$, $S^B$, $A^B_\eps$, $[X]_{\hbar^n,\rm
 \end{definition}
 
 \begin{proposition}[One-source master identity]\label{prop:one-source}
-For $0<\eps<L$, local $\mathcal O$, $\mathcal O^B:=\mathcal O^B_\eps$, the two arguments split into five insertions:
+For $0<\eps<L$, local $\mathcal O$, $\mathcal O^B:=\mathcal O^B_\eps$, the two arguments split into five insertions (Figure~\ref{s09:fig:five}):
 \begin{equation}\label{s09:eq:master}
 s_{\hbar,L,\eps}\,\mathcal O_\eps[L]=\mathrm{Fl}_{\eps,L}\big(\QBV\mathcal O^B+\{S^B,\mathcal O^B\}_\eps-\hbar\Delta_\eps\mathcal O^B\big)-\tfrac1\hbar\,\mathrm{Fl}^{\rm c}_{\eps,L}\big(\mathcal E_\eps(S^B);\mathcal O^B\big),
 \end{equation}
@@ -36,6 +36,47 @@ s_{\hbar,L,\eps}\,\mathcal O_\eps[L]=\mathrm{Fl}_{\eps,L}\big(\QBV\mathcal O^B+\
 Lemma~\ref{lem:one-source}, $[\mathrm{Fl}_{\eps,L}(\mathcal E_\eps(S^B)\,\mathcal O^B)]_{\mathcal O\text{-conn}}=\mathrm{Fl}^{\rm c}_{\eps,L}(\mathcal E_\eps(S^B);\mathcal O^B)$; the split of Lemma~\ref{s04:lem:split}, self-cut kept.
 \end{proof}
 
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, flw/.style={draw=black!35, dashed, rounded corners=6pt, line width=0.5pt}]
+  \foreach \sx/\tg/\nm/\org in {0/(I)/{cut at $\mathcal O$}/{$\Cop$},3.1/(II)/{self-cut}/{},6.2/(III)/{cut between vertices}/{$\Cbulk$},9.3/(IV)/{bulk tadpole}/{},12.4/(V)/{counterterm vertices}/{$\FS$, $\FO$}}{
+    \node[ftag] at (\sx-0.85,1.0) {\tg};
+    \draw[flw] (\sx-0.75,-0.75) rectangle (\sx+1.75,0.85);
+    \node[flab, anchor=north] at (\sx+0.5,-0.8) {\nm};
+    \node[flab, anchor=north, text=RoyalBlue!80!black] at (\sx+0.5,-1.12) {\org};}
+  % (I)
+  \coordinate (o) at (0,0); \coordinate (a) at (1.2,0.45); \coordinate (b) at (1.2,-0.45);
+  \draw[fcut] (o) -- (a); \draw[fleg] (a) -- (b); \draw[fleg] (b) -- (o); \draw[fleg] (a) -- ++(0.45,0.2); \draw[fleg] (b) -- ++(0.45,-0.2);
+  \node[fins] at (o) {}; \node[fvtx] at (a) {}; \node[fvtx] at (b) {};
+  % (II)
+  \begin{scope}[shift={(3.1,0)}]
+    \coordinate (o) at (0,0); \coordinate (a) at (1.2,0);
+    \draw[fcut] (o) .. controls (0.45,0.75) and (-0.45,0.75) .. (o); \draw[fleg] (o) -- (a); \draw[fleg] (a) -- ++(0.45,0.25); \draw[fleg] (a) -- ++(0.45,-0.25);
+    \node[fins] at (o) {}; \node[fvtx] at (a) {};
+  \end{scope}
+  % (III)
+  \begin{scope}[shift={(6.2,0)}]
+    \coordinate (o) at (0,0); \coordinate (a) at (1.2,0.45); \coordinate (b) at (1.2,-0.45);
+    \draw[fleg] (o) -- (a); \draw[fcut] (a) -- (b); \draw[fleg] (b) -- (o); \draw[fleg] (a) -- ++(0.45,0.2); \draw[fleg] (b) -- ++(0.45,-0.2);
+    \node[fins] at (o) {}; \node[fvtx] at (a) {}; \node[fvtx] at (b) {};
+  \end{scope}
+  % (IV)
+  \begin{scope}[shift={(9.3,0)}]
+    \coordinate (o) at (0,0); \coordinate (a) at (1.0,0);
+    \draw[fleg] (o) -- (a); \draw[fcut] (a) .. controls (1.55,0.7) and (1.55,-0.7) .. (a); \draw[fleg] (o) -- ++(-0.45,0.3);
+    \node[fins] at (o) {}; \node[fvtx] at (a) {};
+  \end{scope}
+  % (V)
+  \begin{scope}[shift={(12.4,0)}]
+    \coordinate (o) at (0,0); \coordinate (a) at (1.2,0.4); \coordinate (b) at (1.2,-0.4);
+    \draw[fleg] (o) -- (a); \draw[fleg] (o) -- (b); \draw[fleg] (a) -- ++(0.45,0.2); \draw[fleg] (b) -- ++(0.45,-0.2);
+    \node[floc] at (o) {}; \node[floc] at (a) {}; \node[fvtx] at (b) {};
+  \end{scope}
+\end{tikzpicture}
+\caption{Proposition~\ref{prop:one-source}: the five insertions of~\eqref{s09:eq:five}, each dressed by $\mathrm{Fl}_{\eps,L}$ (dashed frame); double rail: $\check K_\eps$, squares: counterterm vertices, $\otimes$: $\mathcal O^B$.}
+\label{s09:fig:five}
+\end{figure}
+
 \begin{theorem}[Recursion for the loop corrections]\label{thm:recursion}
 Let the master equation hold at scale $L$ modulo $\hbar^{n+1}$ (Definition~\ref{def:qme}), $s_0,\dots,s_{n-1}$ be known with counterterms $(s_m\mathcal O)^{\rm CT}_k(\eps)$, $k\le n-m$. Then
 \begin{equation}\label{eq:recursion}
@@ -45,7 +86,7 @@ exists; $s_n\mathcal O$ is local, $L$-independent; $s_n$ has order $n+1$ on $\ma
 \origin{the five insertions of Proposition~\ref{prop:one-source}, minus the lower $s_m\mathcal O$ flowed to $L$.}
 \end{theorem}
 \begin{proof}
-Proposition~\ref{prop:ward}; $\Gamma$ a graph of~\eqref{s09:eq:master}, $G$ its component at the insertion with $\mathcal O$ removed, $k$ lines from $G$ to $\mathcal O$:
+Proposition~\ref{prop:ward}; $\Gamma$ a graph of~\eqref{s09:eq:master}, $G$ its component at the insertion with $\mathcal O$ removed, $k$ lines from $G$ to $\mathcal O$ (Figure~\ref{s09:fig:order}):
 \[
 \begin{gathered}
 \lim_{\eps\to0^+}[\cdots]=(\shb\mathcal O)_R[L]-\sum_{m<n}\hbar^m(s_m\mathcal O)_R[L]=\hbar^n(s_n\mathcal O)_R[L]+\mathrm O(\hbar^{n+1}),\\
@@ -53,6 +94,23 @@ Proposition~\ref{prop:ward}; $\Gamma$ a graph of~\eqref{s09:eq:master}, $G$ its 
 \end{gathered}
 \]
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \i in {1,...,7}{\node[fins] (x\i) at ({0.85*\i},0) {};}
+  \node[flab, anchor=north] at (0.85,-0.2) {$X_1$}; \node[flab, anchor=north] at (5.95,-0.2) {$X_m$};
+  \node[circle, draw=black!70, fill=black!6, minimum size=10mm, font=\scriptsize] (G) at (2.55,1.55) {$G$};
+  \foreach \i in {1,2,3,4}{\draw[fleg] (G) -- (x\i);}
+  \draw[decorate, decoration={brace, mirror, amplitude=3pt}] (0.7,-0.55) -- (3.55,-0.55) node[midway, below=3pt, font=\scriptsize] {$k$ letters joined to $G$};
+  \foreach \i in {5,6,7}{\draw[fdarr, -] (x\i) -- ++(0,0.75);}
+  \node[flab, anchor=south] at (5.1,0.8) {spectators: flows of $s_m\mathcal O$, $m<n$};
+  \node[gblk, anchor=west] at (7.2,1.0) {$\ell(\Gamma)=\ell(G)+k-1\le n$};
+  \node[rblk, anchor=west] at (7.2,0.05) {$k\le n+1$:\ \ $s_n$ has order $n+1$};
+\end{tikzpicture}
+\caption{Theorem~\ref{thm:recursion}: at order $\hbar^n$ the component $G$ reaches at most $n+1$ letters of $\mathcal O=X_1\cdots X_m$; the other letters are spectators, subtracted with the lower $s_m\mathcal O$.}
+\label{s09:fig:order}
+\end{figure}
 
 \subsection{Ordinary cuts and the cut-forest formula}
 
@@ -230,11 +288,45 @@ $\tau_c$ cancels the contact $-K_0$; the slice $\tau_c=\eps$ is the flat measure
 \begin{gathered}
 \lim_{\eps\to0^+}\int\!\frac{\dd^4q_1\,\dd^4q_2}{(2\pi)^8}\,N_c\,\check K_\eps(c)\!\prod_{e\neq c}\!\mathcal D_{\eps,L}(e)=\frac{(p_1p_2)^2}{(16\pi^2)^2}\,I_c[1],\qquad
 \rbox{\textstyle\sum_{c}I_c[1]=\tfrac{3}{72}=\tfrac1{24}=\vol R_2}\\
-I_{k_0}[1]=I_{k_2}[1]=\tfrac{27\log3-41\log2-1}{72},\qquad I_{k_1}[1]=\tfrac{24\log3-36\log2-1}{72},\qquad I_{q_1}[1]=I_{q_2}[1]=\tfrac{3+59\log2-39\log3}{72}
+I_{k_0}[1]=I_{k_2}[1]=\tfrac{27\log3-41\log2-1}{72},\qquad I_{k_1}[1]=\tfrac{24\log3-36\log2-1}{72},\\ I_{q_1}[1]=I_{q_2}[1]=\tfrac{3+59\log2-39\log3}{72}\qquad(\text{Figure~\ref{s09:fig:fancuts}})
 \end{gathered}
 \end{equation}
 \origin{operator cut $\Cop$ on the spokes $k_0,k_1,k_2$, bulk cut $\Cbulk$ on the rails $q_1,q_2$: root cores of order $2$.}
 \end{calculation}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}
+    \node[ftag] at (-0.75,3.2) {(a)};
+    \draw[->, >=Stealth, line width=0.5pt] (-0.15,0) -- (5.0,0);
+    \draw[->, >=Stealth, line width=0.5pt] (-0.15,0) -- (-0.15,3.0) node[above, font=\scriptsize] {$I_c[1]$};
+    \fill[RoyalBlue!55] (0.00,0) rectangle (0.60,0.609); \draw[black!60, line width=0.4pt] (0.00,0) rectangle (0.60,0.609);
+    \node[font=\scriptsize, anchor=north] at (0.30,-0.02) {$k_0$}; \node[font=\scriptsize, anchor=south] at (0.30,0.609) {$.0034$};
+    \fill[RoyalBlue!75] (1.00,0) rectangle (1.60,1.033); \draw[black!60, line width=0.4pt] (1.00,0) rectangle (1.60,1.033);
+    \node[font=\scriptsize, anchor=north] at (1.30,-0.02) {$k_1$}; \node[font=\scriptsize, anchor=south] at (1.30,1.033) {$.0057$};
+    \fill[RoyalBlue!55] (2.00,0) rectangle (2.60,0.609); \draw[black!60, line width=0.4pt] (2.00,0) rectangle (2.60,0.609);
+    \node[font=\scriptsize, anchor=north] at (2.30,-0.02) {$k_2$}; \node[font=\scriptsize, anchor=south] at (2.30,0.609) {$.0034$};
+    \fill[Orange!55] (3.00,0) rectangle (3.60,2.625); \draw[black!60, line width=0.4pt] (3.00,0) rectangle (3.60,2.625);
+    \node[font=\scriptsize, anchor=north] at (3.30,-0.02) {$q_1$}; \node[font=\scriptsize, anchor=south] at (3.30,2.625) {$.0146$};
+    \fill[Orange!55] (4.00,0) rectangle (4.60,2.625); \draw[black!60, line width=0.4pt] (4.00,0) rectangle (4.60,2.625);
+    \node[font=\scriptsize, anchor=north] at (4.30,-0.02) {$q_2$}; \node[font=\scriptsize, anchor=south] at (4.30,2.625) {$.0146$};
+    \node[flab, text=RoyalBlue!80!black, anchor=north] at (1.3,-0.35) {spokes: $\Cop$}; \node[flab, text=Orange!80!black, anchor=north] at (3.8,-0.35) {rails: $\Cbulk$};
+  \end{scope}
+  \begin{scope}[shift={(6.6,1.0)}]
+    \node[ftag] at (-0.4,1.3) {(b)};
+    \fill[RoyalBlue!55] (0.000,0) rectangle (0.507,0.55); \draw[black!60, line width=0.4pt] (0.000,0) rectangle (0.507,0.55); \node[font=\scriptsize] at (0.254,0.275) {$k_0$};
+    \fill[RoyalBlue!75] (0.507,0) rectangle (1.369,0.55); \draw[black!60, line width=0.4pt] (0.507,0) rectangle (1.369,0.55); \node[font=\scriptsize] at (0.938,0.275) {$k_1$};
+    \fill[RoyalBlue!55] (1.369,0) rectangle (1.876,0.55); \draw[black!60, line width=0.4pt] (1.369,0) rectangle (1.876,0.55); \node[font=\scriptsize] at (1.622,0.275) {$k_2$};
+    \fill[Orange!55] (1.876,0) rectangle (4.063,0.55); \draw[black!60, line width=0.4pt] (1.876,0) rectangle (4.063,0.55); \node[font=\scriptsize] at (2.969,0.275) {$q_1$};
+    \fill[Orange!55] (4.063,0) rectangle (6.250,0.55); \draw[black!60, line width=0.4pt] (4.063,0) rectangle (6.250,0.55); \node[font=\scriptsize] at (5.156,0.275) {$q_2$};
+    \draw[decorate, decoration={brace, amplitude=4pt}] (0,0.65) -- (6.250,0.65) node[midway, above=4pt, font=\scriptsize] {$\sum_cI_c[1]=\tfrac1{24}=\vol R_2$};
+    \node[flab, anchor=north west] at (0,-0.1) {$R_2=\bigcup_cR_2^{(c)}$: the cut line has the smallest proper time};
+  \end{scope}
+\end{tikzpicture}
+\caption{Calculation~\ref{s09:calc:fan}: (a) the five values $I_c[1]$ of~\eqref{s09:eq:fansum}; (b) they tile the cell $R_2$, sectors by the cut line.}
+\label{s09:fig:fancuts}
+\end{figure}
 
 \begin{theorem}[Two-loop supercharge of a general $\mathcal N=1$ theory]\label{thm:twoloop}
 Minimal subtraction in $\Qstd$; $\fg$ compact, $\cR$ unitary, $\tr_\cR(t_{(A}t_Bt_{C)})=0$, $\deg\Wb\le3$; order $g^3$, $g^2\Wb$, letters $\ghc,\ft,\bar\phi,\psit$:

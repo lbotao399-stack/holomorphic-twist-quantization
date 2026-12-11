@@ -16,7 +16,7 @@
 \subsection{Quantization with every super-Poincar\'e Ward identity}
 
 \begin{definition}[Rigid ghosts and the extended action]\label{s05:def:rigid}
-Constant ghosts of ghost number one; Chevalley--Eilenberg differential of Axiom~\ref{ax:spinors}~\cite{MPW,Brandt}; $S(\xi)$ of~\eqref{eq:S0}:
+Constant ghosts of ghost number one; Chevalley--Eilenberg differential of Axiom~\ref{ax:spinors}~\cite{MPW,Brandt} (Figure~\ref{s05:fig:rigid}); $S(\xi)$ of~\eqref{eq:S0}:
 \begin{equation}\label{s05:eq:dA}
 \begin{gathered}
 \sOfiveA:=\C\big[\xi^a,\bar\xi^{\dot a},c^\mu,\omega^{\mu\nu}\big],\qquad \xi,\bar\xi\ \text{even},\quad c,\omega\ \text{odd},\qquad \Delta_{\rm can}(\xi,\bar\xi,c,\omega)=\big(-\tfrac12,-\tfrac12,-1,0\big),\\
@@ -30,6 +30,25 @@ s_{\rm ext}:=\QBV+\sOfivedA+\{S_{\rm ext}-\SfreeBV,-\},\qquad s_{\rm ext}^2=0 .
 \end{gathered}
 \end{equation}
 \end{definition}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[blk] (xi) at (0,0.6) {$\xi^a$}; \node[blk] (xb) at (0,-0.6) {$\bar\xi^{\dot a}$};
+  \node[blk] (c) at (3.6,0) {$c^\mu$}; \node[blk] (w) at (7.0,0) {$\omega^{\mu\nu}$};
+  \draw[farr] (xi) -- (c); \draw[farr] (xb) -- (c);
+  \node[flab] at (1.85,0.62) {$2\ii\,\xi^a(\sigma^\mu)_{a\dot b}\bar\xi^{\dot b}$};
+  \draw[fdarr] (w) -- node[flab, above] {$-\omega^\mu{}_\nu c^\nu$} (c);
+  \draw[fdarr] (w.north) .. controls (6.2,1.5) and (1.4,1.5) .. node[flab, above] {$\tfrac\ii2\omega_{\mu\nu}S_L^{\mu\nu}$, $-\tfrac\ii2\omega_{\mu\nu}S_R^{\mu\nu}$} (xi.north);
+  \draw[fdarr] (w.east) .. controls (7.9,0.8) and (7.9,-0.8) .. node[flab, right] {$-\omega\omega$} (w.south east);
+  \foreach \n/\d in {xi/{-\tfrac12},c/{-1},w/0} {\node[flab, anchor=north, text=black!60] at ([yshift=-1pt]\n.south) {$\Delta_{\rm can}=\d$};}
+  \node[flab, anchor=north, text=black!60] at ([yshift=-1pt]xb.south) {$\Delta_{\rm can}=-\tfrac12$};
+  \node[rblk, anchor=west] at (9.2,0) {$s_{\rm ext}=\QBV+\sOfivedA+\{S_{\rm ext}-\SfreeBV,-\}$\\[1pt]$s_{\rm ext}^2=0$};
+\end{tikzpicture}
+\caption{Definition~\ref{s05:def:rigid}: the differential $\sOfivedA$ on the rigid ghosts; two supersymmetry ghosts produce a translation ghost,
+the rotation ghost acts on all (dashed).}
+\label{s05:fig:rigid}
+\end{figure}
 
 \begin{definition}[Cubic anomaly]\label{s05:def:cubic}
 $\fg=\fg_{\rm ss}\oplus\mathfrak a$ compact reductive, $\cR$ finite dimensional, Hermitian $t_A$, basis $e_{\mathsf a}$ of $\mathfrak a$, diagonal Abelian charges $q_{\mathsf a,I}$, free factors $\mathfrak a_0$:
@@ -78,8 +97,36 @@ gD^{\mathsf a}(0)\,\tr_\cR(t_{\mathsf a})\int\!\frac{\dd^4q}{(2\pi)^4}\,\mathcal
 \end{gathered}
 \end{equation*}
 $P(\eps,L)$, $\SsusyBV$ at zero momentum are free of $D^{\mathsf a},D^\ddagger_{\mathsf a}$; freedom: closed ghost-number-zero functionals~\cite{MPW,Brandt}.
-Full proof: \sOfivesupp{1}; repository: \ghkey{fi-check}{computation}.
+Full proof: \sOfivesupp{1}; repository: \ghkey{fi-check}{computation}; Figure~\ref{s05:fig:existence}.
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}
+    \node[ftag] at (-1.1,1.0) {(a)};
+    \coordinate (a) at (0,0.65); \coordinate (b) at (-0.65,-0.45); \coordinate (c) at (0.65,-0.45);
+    \draw[ffer] (a) -- (b); \draw[ffer] (b) -- (c); \draw[ffer] (c) -- (a);
+    \draw[fglu] (a) -- ++(0,0.6); \draw[fglu] (b) -- ++(-0.55,-0.35); \draw[fglu] (c) -- ++(0.55,-0.35);
+    \foreach \p in {a,b,c} {\node[fvtx] at (\p) {};}
+    \node[flab] at (0.25,1.2) {$A$}; \node[flab] at (-1.3,-0.8) {$B$}; \node[flab] at (1.3,-0.8) {$C$};
+    \node[flab, anchor=north] at (0,-0.95) {$\sOfivekap{ABC}=\tfrac12\tr_\cR\big(t_A\{t_B,t_C\}\big)$};
+  \end{scope}
+  \begin{scope}[shift={(4.1,0)}]
+    \node[ftag] at (-1.0,1.0) {(b)};
+    \coordinate (v) at (0,-0.1);
+    \draw[fbos] (v) .. controls (-0.9,1.1) and (0.9,1.1) .. (v);
+    \draw[fleg, densely dotted] (v) -- ++(0,-0.6); \node[floc] at (v) {};
+    \node[flab, anchor=north] at (0,-0.75) {$D^{\mathsf a}$};
+    \node[flab, anchor=west] at (0.55,0.55) {$\phi$ loop, $\tr_\cR(t_{\mathsf a})$};
+  \end{scope}
+  \node[blk, anchor=west] at (6.6,0.45) {cubic anomaly: $\sOfivekap{ABC}=0$ at one loop $\Rightarrow$ at all loops};
+  \node[blk, anchor=west] at (6.6,-0.45) {$gD^{\mathsf a}\tr_\cR(t_{\mathsf a})\!\int\!\mathcal D_{\eps,L}=\tfrac{\alphag\tr_\cR(t_{\mathsf a})}{2g}\big(\tfrac1\eps-\tfrac1L\big)D^{\mathsf a}$};
+\end{tikzpicture}
+\caption{Theorem~\ref{thm:existence}: (a) the one-loop triangle of matter fermions carries the cubic anomaly; (b) the scalar tadpole on $D^{\mathsf a}$
+gives the one-loop singular Fayet--Iliopoulos counterterm.}
+\label{s05:fig:existence}
+\end{figure}
 
 \begin{corollary}[Poincar\'e-supercharge existence for $\mathcal N=4$ super Yang--Mills]\label{cor:n4-existence}
 At the $\mathcal N=4$ couplings each compact reductive $\fg$ has an all-order quantization with the Poincar\'e supersymmetry of $\mathfrak{psu}(2,2|4)$~\cite{BBS2006,BB2006}:
@@ -102,7 +149,7 @@ Transport a quantization of Theorem~\ref{thm:existence} along $\QGF_{\rm cov}(\h
 \begin{equation}\label{s05:eq:restrict}
 \xi^+=\bar\xi^{\dot a}=c^\mu=\omega^{\mu\nu}=0\qquad\Longrightarrow\qquad \sOfiveA\to\C[\xi^-],\qquad \sOfivedA\to0 .
 \end{equation}
-This commutes with Wick contraction, counterterms, $\Delta_L$ and sources; at fixed arity it is polynomial in $\xi^-$; at $\xi^-=1$ it quantizes $S(\xi_0)$.
+This commutes with Wick contraction, counterterms, $\Delta_L$ and sources; at fixed arity it is polynomial in $\xi^-$; at $\xi^-=1$ it quantizes $S(\xi_0)$; Figure~\ref{s05:fig:restrict}.
 \end{proposition}
 
 \begin{proof}
@@ -112,6 +159,16 @@ monomial in fields $\varphi_1,\dots,\varphi_m$, ${\rm gh}(\varphi_j)\ge{\rm gh}(
 \sOfivedA\mathbb I\subset\mathbb I,\qquad \sOfiveA/\mathbb I=\C[\xi^-],\qquad 0=k+\textstyle\sum_{j=1}^m{\rm gh}(\varphi_j)\ge k-2m\ \Longrightarrow\ k\le2m .\qedhere
 \end{equation*}
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzcd}[column sep=11mm]
+\text{over }\sOfiveA,\ \QLF \arrow[r,"{\QGF_{\rm cov}(\sigma)}","{0\to1}"'] & \text{over }\sOfiveA,\ \Qstd \arrow[r,"{\mathrm{mod}\ \mathbb I}"] & \text{over }\C[\xi^-],\ \sOfivedA=0 \arrow[r,"{\xi^-=1}"] & \text{quantization of }S(\xi_0)
+\end{tikzcd}
+\caption{Proposition~\ref{prop:restriction}: transport to $\Qstd$, then restriction modulo $\mathbb I=(\xi^+,\bar\xi^{\dot a},c^\mu,\omega^{\mu\nu})$, an ideal stable
+under $\sOfivedA$; the result is polynomial in $\xi^-$ at fixed arity.}
+\label{s05:fig:restrict}
+\end{figure}
 
 \subsection{The anomaly criterion and the matched coupling}
 
@@ -240,8 +297,20 @@ commute with truncation and intertwine $\QBV+\dsusy-\hbar\Delta_L$ with $\dbar-\
 \end{gathered}
 \end{equation*}
 Fibres: $H^0$-torsors, symmetries $H^{-1}$, acted on by $\pi_\infty$; Axiom~\ref{s05:ax:towers}. (2) $b_1=n\le1$ at $\hbar^n$ by~\eqref{s05:eq:outdeg};
-obstruction~\eqref{s05:eq:wheel-class}. Full proof: \sOfivesupp{3}.
+obstruction~\eqref{s05:eq:wheel-class}; Figure~\ref{s05:fig:towers}. Full proof: \sOfivesupp{3}.
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzcd}[column sep=26mm, row sep=8mm]
+\sT^{(n+1)}_{\Qstd}\big(\sE,\SsusyBV+S_{\rm int}\big) \arrow[r,"\Ttwist"] \arrow[d,"\text{truncation}"'] & \sT^{(n+1)}_{\dbar^*}\big(\Ehol,\Ihol\big) \arrow[d,"\text{truncation}"]\\
+\sT^{(n)}_{\Qstd}\big(\sE,\SsusyBV+S_{\rm int}\big) \arrow[r,"\Ttwist","\text{w.e.}"'] \arrow[d,"{[O_{n+1}]}"'] & \sT^{(n)}_{\dbar^*}\big(\Ehol,\Ihol\big) \arrow[d,"{[O^{\rm hol}_{n+1}]}"]\\
+H^1\big(\Oloc(\sE),s_0\big) \arrow[r,"\pi_\infty","\cong"'] & H^1\big(\Oloc(\Ehol),\shol\big)
+\end{tikzcd}
+\caption{Theorem~\ref{thm:anomaly}(1): the twist commutes with truncation and maps obstruction classes by $\pi_\infty$; with the fibres
+this gives a weak equivalence at every order (Axiom~\ref{s05:ax:towers}).}
+\label{s05:fig:towers}
+\end{figure}
 
 \begin{definition}[Flavour data]\label{s05:def:flavour}
 $F\subset{\rm Aut}_\fg(\cR)^R$ a preserved compact flavour group; $\mu\in\End_\fg(\fg)$; $m\in\ff$; $\Ihol(\Wb')[L]$: the quantization of Axiom~\ref{ax:hol} at $\Wb'$:
@@ -286,5 +355,33 @@ j_n:=\text{order-}\hbar^n\text{ discrepancy class}\in H^0\big(\sOfiveadm,\shol\b
 \hbar^n\Wb_n\ \text{adds}\ -\hbar^n\Big[\textstyle\int_{\C^2}\Omega\wedge\big[\Wb_n(\gamma)\big]_{(0,2)}\Big]\ \text{at order}\ \hbar^n .
 \end{gathered}
 \end{equation*}
-Uniqueness: flavour rotations $\gamma\mapsto\ee^{\hbar m}\gamma$, generated by $\mathcal M(m)$, free of loop corrections. Full proof: \sOfivesupp{5}.
+Uniqueness: flavour rotations $\gamma\mapsto\ee^{\hbar m}\gamma$, generated by $\mathcal M(m)$, free of loop corrections. Full proof: \sOfivesupp{5}; Figure~\ref{s05:fig:matched}.
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{hv/.style={circle, fill=PineGreen!85!black, inner sep=1.3pt}}
+  \begin{scope}
+    \node[ftag] at (-0.6,1.25) {(a)};
+    \coordinate (w) at (1.4,-0.3); \coordinate (a) at (0.3,0.6); \coordinate (b) at (1.4,0.95); \coordinate (c) at (2.5,0.6);
+    \draw[fhol] (a) -- (w); \draw[fhol] (b) -- (w); \draw[fhol] (c) -- (w);
+    \draw[fhol] (-0.4,1.1) -- (a); \draw[fhol] (2.1,1.25) -- (c);
+    \foreach \p in {a,b,c} {\node[hv] at (\p) {};} \node[floc] at (w) {};
+    \node[flab, anchor=north] at (1.4,-0.45) {$\Wb$: out-degree $0$};
+    \node[flab, anchor=north] at (1.4,-0.8) {one $\Wb$ vertex per tree};
+  \end{scope}
+  \begin{scope}[shift={(4.3,0.3)}]
+    \node[ftag] at (-0.2,0.95) {(b)};
+    \node[gblk] (j) at (1.3,0) {$j_n\in\big(\mathrm{Marg}/\ff\cdot\Wb\big)^F$};
+    \node[blk] (w) at (4.6,0) {$[\Wb_n]:=-j_n$};
+    \node[gblk] (n) at (7.3,0) {order $n+1$};
+    \draw[farr] (j) -- (w); \draw[farr] (w) -- (n);
+    \draw[fdarr] (n.south) .. controls (7.3,-0.75) and (1.3,-0.75) .. (j.south);
+    \node[rblk] at (4.2,-1.25) {$\Wb(\hbar)=\Wb+\sum_{n\ge1}\hbar^n\Wb_n$,\ \ unique modulo $\exp(\hbar\ff^F[[\hbar]])$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Theorem~\ref{thm:coupling}: (a) edges point from $(\ghb,\beta)$ to $(\ghc,\gamma)$ and $\Wb$ has out-degree zero, so it enters trees alone;
+(b) each order-$\hbar^n$ discrepancy is absorbed by a marginal antichiral coupling.}
+\label{s05:fig:matched}
+\end{figure}

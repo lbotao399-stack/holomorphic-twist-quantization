@@ -34,13 +34,24 @@ give an SDR $(\iota',\pi',h')$:
 \iota'=(\id+h_0\delta')^{-1}\iota_0,\qquad \pi'=\pi_0(\id+\delta'h_0)^{-1},\qquad h'=h_0(\id+\delta'h_0)^{-1},\qquad d'=\pi'(\delta_0+\delta')\iota' .
 \end{gathered}
 \end{equation}
-Symplectic SDR ($\ker\pi_0=(\im\iota_0)^\perp$, $\iota_0$ and $h_0$ compatible with the pairing) stay symplectic under pairing-preserving $\delta'$.
+Symplectic SDR ($\ker\pi_0=(\im\iota_0)^\perp$, $\iota_0$ and $h_0$ compatible with the pairing) stay symplectic under pairing-preserving $\delta'$; Figure~\ref{s04:fig:sdr}.
 
 (2) \cite{Mnev}, \cite[Ch.~2]{Costello}: a symplectic SDR $(\iota_0,\pi_0,h_0)$ of $(\mathcal E,Q)$ onto $(\mathcal E_{\rm red},Q_{\rm red})$, $P_{h_0}$ the propagator of $h_0$:
 \begin{equation}\label{s04:eq:gauss}
 \pi_0\,\ee^{\hbar\dP{P_{h_0}}}\big(Q-\hbar\Delta\big)=\big(Q_{\rm red}-\hbar\Delta_{\rm red}\big)\,\pi_0\,\ee^{\hbar\dP{P_{h_0}}} .
 \end{equation}
 \end{axiom}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzcd}[column sep=15mm]
+(\mathcal E,\delta_0) \arrow[loop above, distance=6mm, "h_0"] \arrow[r, shift left=1.2, "\pi_0"] & (\mathcal E',d_0) \arrow[l, shift left=1.2, "\iota_0"] \arrow[r, Rightarrow, "{\delta'h_0\ \text{nilpotent}}"] &[14mm]
+(\mathcal E,\delta_0+\delta') \arrow[loop above, distance=6mm, "h'"] \arrow[r, shift left=1.2, "\pi'"] & (\mathcal E',d') \arrow[l, shift left=1.2, "\iota'"]
+\end{tikzcd}
+\caption{Axiom~\ref{s04:ax:inputs}(1): the perturbation lemma transfers a strong deformation retraction along $\delta'$;
+(2) integrates out $\ker\pi_0$ with the propagator $P_{h_0}$ of the homotopy.}
+\label{s04:fig:sdr}
+\end{figure}
 
 \begin{proposition}[Classical twist~{\cite[\S3.1--3.2]{LLC}}]\label{prop:classical-twist}
 On $\sE|_{\ghc'=B'=0}$, with the superfields of Axiom~\ref{ax:action}, modulo the topological term $\int\kappa_{AB}\varepsilon^{\mu\nu\rho\sigma}f_{\mu\nu}{}^Af_{\rho\sigma}{}^B$,
@@ -190,8 +201,40 @@ $\pi_\infty(\Phi)=\pi(\Phi)-\pi_\infty\big(\{S_{\rm int},\PacZ\Phi\}\big)$.
 \nabla_{+\dot a}X=\partial_{+\dot a}X-\ii gV_{+\dot a}{}^A(t_A\cdot X),
 \end{gathered}
 \end{equation}
-and $\pi_\infty(V_+)=\pi_\infty(\phi)=0$ remove every tail (\ghlink{papers/III_twist/supp_twist.tex}{Supplement, \S S.2.4}).
+and $\pi_\infty(V_+)=\pi_\infty(\phi)=0$ remove every tail (Figure~\ref{s04:fig:tree}; \ghlink{papers/III_twist/supp_twist.tex}{Supplement, \S S.2.4}).
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{pl/.style={circle, fill=PineGreen!85!black, inner sep=1.3pt}}
+  \begin{scope}
+    \node[ftag] at (-1.4,1.55) {(a)};
+    \node[floc] (r) at (0,-0.4) {}; \node[flab, anchor=north] at (0,-0.55) {$\Phi$};
+    \coordinate (v) at (0,0.55); \coordinate (w) at (1.0,1.1);
+    \draw[fcon] (r) -- node[flab, right] {$\PacZ$} (v);
+    \draw[fleg] (v) -- (-0.8,1.2); \draw[fleg] (v) -- (0.1,1.35); \draw[fcon] (v) -- node[flab, below right] {$\PacZ$} (w);
+    \draw[fleg] (w) -- (0.7,1.75); \draw[fleg] (w) -- (1.6,1.6);
+    \node[fvtx] at (v) {}; \node[fvtx] at (w) {};
+    \foreach \p in {(-0.8,1.2),(0.1,1.35),(0.7,1.75),(1.6,1.6)} {\node[pl] at \p {};}
+    \node[flab, anchor=west] at (1.75,1.6) {$\pi$}; \node[flab, anchor=east] at (-0.15,0.6) {$S_{\rm int}$};
+    \node[flab, anchor=north] at (0.3,-0.95) {$\pi_\infty(\Phi)=\pi(\Phi)-\pi_\infty\big(\{S_{\rm int},\PacZ\Phi\}\big)$};
+  \end{scope}
+  \begin{scope}[shift={(4.7,0)}]
+    \node[ftag] at (-0.9,1.55) {(b)};
+    \node[floc] (x) at (0,0.4) {}; \node[flab, anchor=north] at (0,0.22) {$X$};
+    \draw[fglu] (x) -- (1.1,1.15); \node[flab, anchor=west] at (1.15,1.2) {$V_{+\dot a}$};
+    \draw[red!75!black, line width=1pt] (0.45,0.6) -- (0.75,0.95) (0.45,0.95) -- (0.75,0.6);
+    \node[flab, anchor=north] at (0.6,-0.25) {$\pi_\infty(V_{+\dot a})=\pi_\infty(\phi)=0$};
+    \node[flab, anchor=north] at (0.6,-0.6) {$\pi_\infty(\nabla_{+\dot a}X)=\partial_{+\dot a}\pi_\infty(X)$};
+  \end{scope}
+  \node[blk, anchor=west] at (7.5,0.55) {$\pi_\infty(\bar\phi_I)=\gamma^{(0)}_I,\quad \pi_\infty(\psit{}^I)=\ii\sqrt2\,\beta^{(0)I}$\\[1pt]
+     $\pi_\infty(\ft{}^A)=-4\kappa^{AB}\ghb^{(0)}_B,\quad \pi_\infty(\bar\lambda_{\dot a}{}^A)=-\tfrac12\partial_{+\dot a}\ghc^{(0)A}$};
+\end{tikzpicture}
+\caption{Proposition~\ref{prop:letters}: (a) $\pi_\infty$ as rooted trees of $S_{\rm int}$ with contact edges $\PacZ$ (dashed) and leaves projected by $\pi$;
+(b) the tails $V_{+\dot a}$ and $\phi$ project to zero, so the tilde letters map to holomorphic letters.}
+\label{s04:fig:tree}
+\end{figure}
 
 \subsection{The gauge path}
 
@@ -312,8 +355,24 @@ By \eqref{s04:eq:std}, $\dsusy\mathcal D_{0,L}\dsusy\Qstd=\mathcal D_{0,L}\dsusy
 \end{equation}
 so at $0<\eps<L$, $\Xi_L$ turns the graphs of $\SsusyBV+\mathcal V^B(\eps)$ into those of $\Xi_\eps(\mathcal V^B(\eps))$.
 
-$\SsusyBV$: one field, one antifield leg; the $\eps^{-1}$ pole of $\mathcal D_{0,\eps}$ cancels against $-\mathcal V^{\rm CT}(\eps)$ (\ghlink{papers/III_twist/supp_twist.tex}{Supplement, \S S.2.7}).
+$\SsusyBV$: one field, one antifield leg (Figure~\ref{s04:fig:dressing}); the $\eps^{-1}$ pole of $\mathcal D_{0,\eps}$ cancels against $-\mathcal V^{\rm CT}(\eps)$ (\ghlink{papers/III_twist/supp_twist.tex}{Supplement, \S S.2.7}).
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \coordinate (a) at (0,0); \coordinate (m) at (2.2,0); \coordinate (b) at (3.6,0);
+  \draw[ffer] (a) -- node[flab, above] {$\mathcal D_{0,L}\Qstd$} (m); \draw[fleg, densely dashed] (m) -- (b);
+  \node[fmix] at (m) {}; \node[flab, anchor=south] at (2.2,0.12) {$\dsusy$};
+  \node[flab, anchor=east] at (-0.05,0) {$\psi_+{}^I$}; \node[flab, anchor=west] at (3.65,0) {$\bar F^{\ddagger I}$};
+  \node[flab, anchor=north] at (1.8,-0.3) {one field leg, one antifield leg of $\SsusyBV$};
+  \node[blk, anchor=west] at (5.2,0.3) {$\Xi_L\psi_+{}^I=\psi_+{}^I-\ii\sqrt2\big(\id-\ee^{L\nabla^2}\big)\bar F^{\ddagger I}$\\[1pt]$\Xi_\infty\psi_+{}^I=\psit{}^I,\quad \Xi_\infty f^{(1)}_{++}{}^A=f^{(1)}_{++}{}^A+2\ii\kappa^{AB}\lambda^{\ddagger-}{}_B$};
+  \node[gblk, anchor=west] at (5.2,-0.75) {minimal subtraction: $Z^{\rm min}_{\rm dress}=\id$};
+\end{tikzpicture}
+\caption{Proposition~\ref{prop:dressing}: $\Xi_L=\id+\mathcal D_{0,L}\dsusy\Qstd$ shifts a field leg by an antifield leg through the
+two-point vertex $\SsusyBV$; at $L=\infty$ it completes the letters.}
+\label{s04:fig:dressing}
+\end{figure}
 
 \begin{theorem}[Gauge-interval homotopy lifting along $\Qstd\xrightarrow{t}\Qmid\xrightarrow{t'}\Qsplit$]\label{thm:gauge-lift}
 $\QGF_{(t)}:=(1-t)\QGF_{(0)}+t\QGF_{(1)}$, $t\in[0,1]$: either segment of Definition~\ref{s04:def:gauges}; $\dd G:=\QGF_{(1)}-\QGF_{(0)}$, $P_t(\eps,L):=\int_\eps^L\QGF_{(t)}K_\ell\,\dd\ell$.
@@ -336,7 +395,7 @@ s_{\hbar,\rm fam}:=\dd t\,\partial_t+\shb^{t}+\dd t\,u_t,\quad \partial_t\shb^{t
 \rbox{\shb^{t=1}\,\sOfourTpath=\sOfourTpath\,\shb^{t=0},\qquad s^{t=1}_2-s^{t=0}_2=\int_0^1\big[s^{t}_1,u_{1,t}\big]\dd t+\big[s_0,U_2\big].}
 \end{gathered}
 \end{equation}
-Along $\Qstd\to\Qmid\to\Qsplit$: $\sOfourTpath:=\mathcal T^{(t')}_{\rm path}\mathcal T^{(t)}_{\rm path}$.
+Along $\Qstd\to\Qmid\to\Qsplit$: $\sOfourTpath:=\mathcal T^{(t')}_{\rm path}\mathcal T^{(t)}_{\rm path}$; Figure~\ref{s04:fig:ut}.
 \origin{gauge transport $(t,t')$: $u_t$ is a sum of graphs with one marked edge $P'_t$, one cut $-R_t(\eps)$, or one local $\dd t$-vertex}
 \end{theorem}
 
@@ -355,6 +414,30 @@ cancel the defect order by order (Axiom~\ref{ax:costello}).
 \end{equation}
 \end{proof}
 
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{mk/.style={line width=1.6pt, draw=Orange!90!black}}
+  \foreach \X/\tg/\lab in {0/(a)/{one marked edge $P'_t$}, 4.2/(b)/{one cut $-R_t(\eps)$}, 8.4/(c)/{one local $\dd t$-vertex}} {
+    \begin{scope}[shift={(\X,0)}]
+      \node[ftag] at (-0.6,0.85) {\tg};
+      \coordinate (x) at (0,0); \coordinate (u) at (1.3,0.5); \coordinate (w) at (1.3,-0.5);
+      \draw[fleg] (x) -- ++(-0.5,0) ; \draw[fleg] (u) -- ++(0.55,0.2); \draw[fleg] (w) -- ++(0.55,-0.2);
+      \node[flab, anchor=north] at (0.7,-0.75) {\lab};
+    \end{scope}}
+  \draw[fleg] (0,0) -- (1.3,0.5); \draw[mk] (1.3,0.5) -- (1.3,-0.5); \draw[fleg] (1.3,-0.5) -- (0,0);
+  \foreach \p in {(0,0),(1.3,0.5),(1.3,-0.5)} {\node[fvtx] at \p {};}
+  \draw[fleg] (4.2,0) -- (5.5,0.5); \draw[fcut] (5.5,0.5) -- (5.5,-0.5); \draw[fleg] (5.5,-0.5) -- (4.2,0);
+  \foreach \p in {(4.2,0),(5.5,0.5),(5.5,-0.5)} {\node[fvtx] at \p {};}
+  \draw[fleg] (8.4,0) .. controls (9.0,0.75) and (9.7,0.6) .. (9.7,0.5); \draw[fleg] (9.7,0.5) -- (9.7,-0.5); \draw[fleg] (9.7,-0.5) -- (8.4,0);
+  \node[fctf] at (8.4,0) {}; \node[fvtx] at (9.7,0.5) {}; \node[fvtx] at (9.7,-0.5) {};
+  \node[rblk, anchor=west] at (11.4,0) {$\sOfourTpath=\mathrm P\exp\Big(-\!\int_0^1u_v\,\dd v\Big)$\\[1pt]$\shb^{t=1}\sOfourTpath=\sOfourTpath\shb^{t=0}$};
+\end{tikzpicture}
+\caption{Theorem~\ref{thm:gauge-lift}(3): the graphs of $u_t$ have (a) one marked edge $P'_t$ (orange), (b) one cut $-R_t(\eps)$, or (c) one local
+$\dd t$-vertex; their path-ordered exponential transports $\shb$ between the gauges.}
+\label{s04:fig:ut}
+\end{figure}
+
 \begin{proposition}[Gaussian pushforward $\pi$ over $\Eac$]\label{prop:pushforward}
 In the gauge $\Qsplit$, with $\Pac(\eps,\infty)(x,y)=K_\eps(x,y)\PacZ$ and $\Pac(L,\infty)=K_L\PacZ$:
 \begin{equation}\label{s04:eq:pushprop}
@@ -363,7 +446,7 @@ In the gauge $\Qsplit$, with $\Pac(\eps,\infty)(x,y)=K_\eps(x,y)\PacZ$ and $\Pac
 \sOfourTpush(S_{\rm int})[L]:=-\hbar\log\Big(\pi\,\ee^{\hbar\dP{\Pac(L,\infty)}}\ee^{-S_{\rm int}[L]/\hbar}\Big).
 \end{gathered}
 \end{equation}
-$\sOfourTpush$ commutes with the flow from $L$ to $L'$, $0<L<L'$, and needs no counterterms beyond those of $S_{\rm int}$:
+$\sOfourTpush$ commutes with the flow from $L$ to $L'$, $0<L<L'$, and needs no counterterms beyond those of $S_{\rm int}$ (Figure~\ref{s04:fig:push}):
 \begin{equation}\label{s04:eq:push}
 \rbox{\begin{gathered}
 \pi\,\ee^{\hbar\dP{\Pac(L,\infty)}}\big(\QBV+\dsusy-\hbar\Delta_L\big)=\big(\dbar-\hbar\Dhol_L\big)\,\pi\,\ee^{\hbar\dP{\Pac(L,\infty)}},\\
@@ -377,6 +460,28 @@ $\sOfourTpush$ commutes with the flow from $L$ to $L'$, $0<L<L'$, and needs no c
 \eqref{s04:eq:pushprop} at $(L,L')$ exchanges pushforward and flow; Axiom~\ref{s04:ax:inputs}(2) for Theorem~\ref{thm:contraction} intertwines;
 \eqref{s02:eq:counterterm} with $P^{\rm split}$ gives the bare formula (\ghlink{papers/III_twist/supp_twist.tex}{Supplement, \S S.2.10}).
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{hb/.style={fill=PineGreen!35, draw=PineGreen!70!black, line width=0.4pt}, ab/.style={fill=RoyalBlue!30, draw=RoyalBlue!70!black, line width=0.4pt}}
+  \def\ax#1{\begin{scope}[shift={(#1,0)}]
+    \node[flab, anchor=east] at (-0.05,0.45) {$\iota(\Ehol)$}; \node[flab, anchor=east] at (-0.05,-0.15) {$\Eac$};
+    \draw[->, >=Stealth, line width=0.45pt] (0,-0.55) -- (5.1,-0.55) node[right, flab] {$\tau$};
+    \foreach \x/\l in {0/0,0.8/\eps,2.8/L,4.8/\infty} {\draw (\x,-0.62) -- (\x,-0.48); \node[flab, below] at (\x,-0.6) {$\l$};}
+    \end{scope}}
+  \ax{0}
+  \fill[hb] (0.8,0.33) rectangle (2.8,0.57); \fill[ab] (0.8,-0.27) rectangle (2.8,-0.03); \fill[ab] (2.8,-0.27) rectangle (4.8,-0.03);
+  \node[flab] at (1.8,0.82) {$P^{\rm split}(\eps,L)$}; \node[flab] at (3.8,0.2) {$\Pac(L,\infty)$};
+  \node[font=\small] at (6.2,0.15) {$=$};
+  \ax{7.6}
+  \fill[hb] (8.4,0.33) rectangle (10.4,0.57); \fill[ab] (8.4,-0.27) rectangle (12.4,-0.03);
+  \node[flab] at (9.4,0.82) {$(\iota\otimes\iota)\Phol(\eps,L)$}; \node[flab] at (10.4,0.2) {$\Pac(\eps,\infty)$};
+\end{tikzpicture}
+\caption{Proposition~\ref{prop:pushforward}: in the gauge $\Qsplit$ the acyclic part of the propagator runs from $\eps$ to $\infty$;
+integrating it out with $\pi$ leaves the holomorphic propagator from $\eps$ to $L$.}
+\label{s04:fig:push}
+\end{figure}
 
 \begin{definition}[The regularized quantum twist map]\label{def:twist}
 $S_{\rm int}$: a quantization in the gauge $\Qstd$ from bare cutoffs $\eps$; $\sT^{(n)}_{Q}(\mathcal E,S)$: quantizations of $S$ modulo $\hbar^{n+1}$ in the gauge $Q$

@@ -113,13 +113,48 @@ $\Psi_\sigma$ is quadratic: $\ee^{\{-,\Psi_\sigma\}}=\id+\{-,\Psi_\sigma\}$, and
 (\dsusy\Qstd)^2=\dsusy\big([\dsusy,\Qstd]-\dsusy\Qstd\big)\Qstd=-\dsusy^2(\Qstd)^2=0 .
 \end{gathered}
 \end{equation}
-The other rows of~\eqref{s05:eq:dsusyQ} follow coordinate by coordinate (\ghkey{ch-gauges}{repository}).
+The other rows of~\eqref{s05:eq:dsusyQ} follow coordinate by coordinate (\ghkey{ch-gauges}{repository}); Figure~\ref{s05:fig:sigma}.
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}
+    \node[ftag] at (-1.3,1.05) {(a)};
+    \coordinate (m) at (0,0);
+    \draw[ffer] (-1.2,0) -- (m); \draw[fgho] (m) -- (1.2,0);
+    \node[fmix] at (m) {};
+    \node[flab, anchor=south] at (-0.75,0.08) {$\bar\lambda^{\dot cA}$}; \node[flab, anchor=south] at (0.8,0.08) {$\ghc'_A$};
+    \node[flab, anchor=north] at (0,-0.22) {$\hchg{(1-\sigma)}\,\partial_{-\dot c}$};
+    \node[flab, anchor=north] at (0,-0.62) {$\SsusyBV\big|_{\mathcal L_{\Psi_\sigma}}$};
+  \end{scope}
+  \begin{scope}[shift={(3.4,0)}]
+    \node[ftag] at (-0.5,1.05) {(b)};
+    \foreach \y/\a/\b/\cf in {0.75/{V_\mu{}^A}/{\partial_\mu\lambda^{\ddagger+}{}_B}/{\ii\kappa^{AB}},0.25/{\lambda_+{}^A}/{\partial_\mu V^{\mu\ddagger}{}_B}/{\ii\kappa^{AB}},-0.25/{\ghc^A}/{\partial_{-\dot c}\bar\lambda^{\dot cA}}/{},-0.75/{\bar\lambda^{\ddagger\dot a}{}_A}/{\partial_-{}^{\dot a}\ghc^\ddagger_A}/{}}{
+      \node[flab, anchor=east] (l) at (0.6,\y) {$\a$}; \node[flab, anchor=west] (r) at (2.6,\y) {$\cf\,\b$};
+      \draw[farr] (0.65,\y) -- node[flab, above, text=BrickRed!85!black, pos=0.5] {$\sigma-1$} (2.55,\y);}
+    \node[flab, anchor=north] at (1.6,-1.0) {$[\dsusy,\QGF_{\rm cov}(\sigma)]$ on four species};
+  \end{scope}
+  \begin{scope}[shift={(9.3,-0.55)}, x=2.4cm, y=1.15cm]
+    \node[ftag] at (-0.25,1.38) {(c)};
+    \draw[->, >=Stealth, line width=0.5pt] (0,0) -- (1.15,0) node[right, font=\scriptsize] {$\sigma$};
+    \draw[->, >=Stealth, line width=0.5pt] (0,0) -- (0,1.25);
+    \draw (1,0.04) -- (1,-0.04) node[below, font=\scriptsize] {$1$}; \node[font=\scriptsize, anchor=north] at (0,-0.02) {$0$};
+    \draw[BrickRed!85!black, line width=0.85pt] (0,1) -- (1,0);
+    \node[font=\scriptsize, text=BrickRed!85!black, anchor=south west] at (0.42,0.55) {$1-\sigma$};
+    \node[font=\scriptsize, anchor=east] at (0,1) {$1$};
+    \node[font=\scriptsize, anchor=south, align=center] at (0.05,1.3) {$\QLF$}; \node[font=\scriptsize, anchor=south] at (1.0,0.12) {$\Qstd$};
+    \fill[BrickRed!85!black] (1,0) circle (1.4pt);
+  \end{scope}
+\end{tikzpicture}
+\caption{Proposition~\ref{prop:std-gauge}: (a) the mixing vertex of~\eqref{s05:eq:Sgf}; (b) the four entries of~\eqref{s05:eq:dsusyQ}; (c) all carry $1-\sigma$, which vanishes at the standard gauge.}
+\label{s05:fig:sigma}
+\end{figure}
 
 \subsection{The homotopy to the split gauge and the Feynman rules}
 
 \begin{axiom}[Contact homotopy, input from~\cite{PaperIII,LLC}]\label{s05:ax:contact}
-Dolbeault fields $\Ehol$ on $\C^2$, with $(0,0)$-forms $\ghc^{(0)A}$, $\gamma^{(0)}_I$, carry $\dbar$, $\dbar^*$, $\Khol_\tau$; at every momentum there are $\iota:\Ehol\hookrightarrow\sE$, $\pi$, a constant $\PacZ$:
+Dolbeault fields $\Ehol$ on $\C^2$, with $(0,0)$-forms $\ghc^{(0)A}$, $\gamma^{(0)}_I$, carry $\dbar$, $\dbar^*$, $\Khol_\tau$; at each momentum: $\iota:\Ehol\hookrightarrow\sE$, $\pi$, a constant $\PacZ$ (Figure~\ref{s05:fig:contact}):
 \begin{equation}\label{s05:eq:contact}
 \begin{gathered}
 [\dbar,\dbar^*]=-\nabla^2,\qquad \Phol(\eps,L):=\int_\eps^L(\dbar^*\otimes\id)\Khol_\tau\,\dd\tau,\qquad \iota\pi\,\Qstd\,\iota\pi=\iota\dbar^*\pi,\\
@@ -137,8 +172,25 @@ nonzero exclusively on
 \end{equation}
 \end{axiom}
 
+\begin{figure}[!htb]
+\centering
+\begin{tikzcd}[column sep=18mm]
+\Ehol \arrow[r, shift left=1.1, "\iota"] \arrow[loop left, distance=9mm, "\dbar^*"] & \sE \arrow[l, shift left=1.1, "\pi"] \arrow[loop right, distance=9mm, "\PacZ"]
+\end{tikzcd}
+\qquad
+\begin{tikzpicture}[x=1cm,y=1cm, baseline=(c.base)]
+  \foreach \y/\a/\b/\cf in {0.9/{\psi_-{}^I}/{\phi^I}/{\tfrac{\ii}{\sqrt2}},0.3/{F^I}/{\tfrac13\bar F^{\ddagger I}-\tfrac{\ii\sqrt2}{3}\psi_+{}^I}/{},-0.3/{\bar\lambda_{\dot a}{}^A}/{V_{+\dot a}{}^A}/{-\tfrac12},-0.9/{D^A}/{\lambda_+{}^A}/{-}}{
+    \node[flab, anchor=east] at (0,\y) {$\a$}; \node[flab, anchor=west] at (1.25,\y) {$\cf\b$};
+    \draw[fcon, ->, >=Stealth] (0.05,\y) -- (1.2,\y);}
+  \node[flab] (c) at (0.6,0) {};
+  \node[flab, anchor=north west] at (-0.5,-1.15) {$B'_A\mapsto\ghc'_A$, and the antifields of~\eqref{s05:eq:Pac}};
+\end{tikzpicture}
+\caption{Axiom~\ref{s05:ax:contact}: left, $\Ehol$ is a deformation retract of $\sE$ for $\QBV+\dsusy$, with homotopy $\PacZ$; right, the contacts $\PacZ$ on fields.}
+\label{s05:fig:contact}
+\end{figure}
+
 \begin{definition}[Block, intermediate and split gauges]\label{s05:def:split}
-With $\Pi:=\iota\pi$, $\Pi^\perp:=\id_{\sE}-\iota\pi$, cut $\Qstd$ along $\sE=\iota(\Ehol)\oplus\ker\pi$ and join the blocks affinely:
+With $\Pi:=\iota\pi$, $\Pi^\perp:=\id_{\sE}-\iota\pi$, cut $\Qstd$ along $\sE=\iota(\Ehol)\oplus\ker\pi$ and join the blocks affinely (Figure~\ref{s05:fig:blocks}):
 \begin{equation}\label{s05:eq:blocks}
 \begin{gathered}
 \Qholb:=\Pi\Qstd\Pi,\quad \Qinb:=\Pi\Qstd\Pi^\perp,\quad \Qoutb:=\Pi^\perp\Qstd\Pi,\quad \Qacb:=\Pi^\perp\Qstd\Pi^\perp,\\
@@ -150,6 +202,23 @@ P_t:=\int_\eps^L\QGF_{t,0}K_\tau\dd\tau,\qquad P_{1,t'}:=\int_\eps^L\QGF_{1,t'}K
 \end{gathered}
 \end{equation}
 \end{definition}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[font=\small] (A) at (0,0) {$\Qstd=\begin{pmatrix}\Qholb & \Qinb\\ \Qoutb & \Qacb\end{pmatrix}$};
+  \node[font=\small] (B) at (5.4,0) {$\Qmid=\begin{pmatrix}\Qholb & 0\\ 0 & \Qacb\end{pmatrix}$};
+  \node[font=\small] (C) at (11.1,0) {$\Qsplit=\begin{pmatrix}\iota\dbar^*\pi & 0\\ 0 & (-\nabla^2)\PacZ\end{pmatrix}$};
+  \draw[farr] (A.east) -- node[flab, above] {$t$} (B.west);
+  \draw[farr] (B.east) -- node[flab, above] {$t'$} (C.west);
+  \node[flab, anchor=north] at (2.75,-0.75) {$\hchg{(1-t)}(\Qinb+\Qoutb)$ switched off};
+  \node[flab, anchor=north] at (8.2,-0.75) {$\hchg{(1-t')}\Qacb+\hchg{t'}(-\nabla^2)\PacZ$};
+  \node[flab, anchor=north, text=black!65] at (0,-1.2) {rows, columns: $\Pi=\iota\pi$, $\Pi^\perp$};
+  \node[flab, anchor=north, text=black!65] at (8.2,-1.2) {equal on matter: $\Qacb=(-\nabla^2)\PacZ$};
+\end{tikzpicture}
+\caption{Definition~\ref{s05:def:split}: the blocks of $\Qstd$ along $\sE=\iota(\Ehol)\oplus\ker\pi$; $t$ switches off the mixing blocks, $t'$ trades the acyclic block for the contact.}
+\label{s05:fig:blocks}
+\end{figure}
 
 \begin{table}[!t]
 \centering
@@ -214,8 +283,34 @@ $\Qstd$ maps the antiholomorphic components of $\iota(\Ehol)$ into themselves, s
 [\QBV+\dsusy,\Qholb]=(-\nabla^2)\Pi,\qquad [\QBV+\dsusy,\Qacb]=[\QBV+\dsusy,(-\nabla^2)\PacZ]=(-\nabla^2)\Pi^\perp,
 \end{gathered}
 \end{equation}
-with $((1-u)X_0+uX_1)^2=u(1-u)[X_0,X_1]$ for $X_0^2=X_1^2=0$ and $\int_\eps^Lk^2\ee^{-\tau k^2}\dd\tau=\chi_{\eps,L}(k)$.
+with $((1-u)X_0+uX_1)^2=u(1-u)[X_0,X_1]$ for $X_0^2=X_1^2=0$ and $\int_\eps^Lk^2\ee^{-\tau k^2}\dd\tau=\chi_{\eps,L}(k)$; Figure~\ref{s05:fig:split}.
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}
+    \node[ftag] at (-0.4,0.95) {(a)};
+    \draw[fhol] (0,0.45) -- node[flab, above] {$(\iota\otimes\iota)\Phol(\eps,L)$} (3.0,0.45);
+    \node[flab, anchor=east] at (0,0.45) {$\ghc^A$}; \node[flab, anchor=west] at (3.0,0.45) {$\bar\lambda_{\dot a}{}^B,\ \bar\phi_J$};
+    \draw[fcon] (0,-0.45) -- node[flab, above, text=RoyalBlue!85!black] {$\chi_{\eps,L}\,\PacZ$} (3.0,-0.45);
+    \node[flab, anchor=east] at (0,-0.45) {$F^I$}; \node[flab, anchor=west] at (3.0,-0.45) {$\bar F_J:\ -\tfrac13\chi$};
+    \draw[fleg] (0.6,-1.15) -- (2.4,-1.15); \node[font=\small, text=BrickRed!85!black] at (1.5,-1.15) {$\boldsymbol\times$};
+    \node[flab, anchor=east] at (0.6,-1.15) {$V_{+\dot a},\ \phi$}; \node[flab, anchor=west] at (2.4,-1.15) {no split line};
+  \end{scope}
+  \begin{scope}[shift={(7.6,-0.5)}, x=0.85cm, y=1.5cm]
+    \node[ftag] at (-0.3,1.45) {(b)};
+    \draw[->, >=Stealth, line width=0.5pt] (0,0) -- (5.6,0) node[right, font=\scriptsize] {$k^2$};
+    \draw[->, >=Stealth, line width=0.5pt] (0,0) -- (0,1.25);
+    \draw[RoyalBlue!85!black, line width=0.85pt, domain=0:5.4, samples=80] plot (\x,{exp(-0.12*\x)-exp(-2.5*\x)});
+    \draw[black!45, densely dashed] (0,1) -- (5.4,1); \node[font=\scriptsize, anchor=east] at (0,1) {$1$};
+    \node[font=\scriptsize, text=RoyalBlue!85!black, anchor=north west] at (1.3,0.42) {$\chi_{\eps,L}(k)=\ee^{-\eps k^2}-\ee^{-Lk^2}$};
+    \node[font=\scriptsize, anchor=west, text=black!70] at (3.4,0.81) {no $1/k^2$ pole};
+  \end{scope}
+\end{tikzpicture}
+\caption{Lemma~\ref{lem:homotopy}: (a) the split lines~\eqref{s05:eq:Psplit}, Dolbeault (green) and contact (blue), none on $V_+$ or $\phi$; (b) the contact factor $\chi_{\eps,L}$ is bounded and pole-free.}
+\label{s05:fig:split}
+\end{figure}
 
 \begin{proposition}[Feynman rules in the three gauges]\label{s05:prop:rules}
 The vertices are gauge independent; with momenta incoming, $\sum_rp_r=0$, $\partial_\mu\mapsto\ii p_\mu$, the factors $n!$ included,

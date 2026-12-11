@@ -88,7 +88,7 @@ with external momenta $k,k'$ at $v_0,v_n$, spoke and chain Schwinger parameters 
 \vol R_n=\frac1{(n!)^2(n+1)!};
 \end{gathered}
 \end{equation}
-$\mathcal U$ cancels the Jacobian: flat measure $\dd^n\alpha\,\dd^n\beta$ on $R_n$. (2) $p$: a chain contraction pattern, end letters $\mathsf E_p,\mathsf E'_p$ at $v_0,v_n$:
+$\mathcal U$ cancels the Jacobian: flat measure $\dd^n\alpha\,\dd^n\beta$ on $R_n$. (2) $p$: a chain contraction pattern, end letters $\mathsf E_p,\mathsf E'_p$ at $v_0,v_n$ (Figure~\ref{s08:fig:chain}):
 \begin{equation}\label{eq:fan}
 \rbox{\begin{aligned}
 s^{\rm hol}_n\big[X_0(x_0)\cdots X_n(x_n)\big]&=\Big(\frac{\alphag}{4g^2}\Big)^n\sum_{p}B^{(p)}_n\int_{R_n}\dd^n\alpha\,\dd^n\beta\,\big(\partial_{+\dot a}\otimes\partial_+{}^{\dot a}\big)^n\mathsf E_p\big(x(\alpha)\big)\,\mathsf E'_p\big(x(\beta)\big),\\
@@ -114,6 +114,40 @@ edge $v_{r-1}v_r$ contracts $U_{r-1}$ with $V_r$:
 the $\varsigma$-integral and $\Phol$ give $(\alphag/4g^2)^n(\partial_{+\dot a}\otimes\partial_+{}^{\dot a})^n$~\cite[Theorem~5.1]{LLC}. Full proof: \seightSupp{2}.
 \end{proof}
 
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{sOut/.style={-{Stealth[length=1.7mm,width=1.2mm]}, teal!65!black, line width=0.65pt}}
+  \begin{scope}
+    \node[ftag] at (-1.0,0.75) {(a)};
+    \foreach \i/\x in {0/0,1/2.3,2/4.6} {
+      \node[fvtx] (a\i) at (\x,0) {}; \node[flab, above] at (\x,0.06) {$v_\i$};
+      \node[flab] (aX\i) at (\x,-1.45) {$X_\i(x_\i)$}; \draw[fleg] (aX\i) -- (a\i);
+      \node[flab, right] at (\x,-0.68) {$\alpha_\i k+\beta_\i k'$};}
+    \draw[fleg] (a0) -- node[flab, above] {$-a_1k+b_1k'$} (a1);
+    \draw[fleg] (a1) -- node[flab, above] {$-a_2k+b_2k'$} (a2);
+    \draw[fleg] (-0.75,0) node[flab, left] {$k$} -- (a0);
+    \draw[fleg] (a2) -- (5.35,0) node[flab, right] {$k'$};
+  \end{scope}
+  \begin{scope}[shift={(8.6,0)}]
+    \node[ftag] at (-1.75,0.75) {(b)};
+    \foreach \i/\x in {0/0,1/2.6,2/5.2} {
+      \node[fvtx] (b\i) at (\x,0) {};
+      \node[flab] (bX\i) at (\x,-1.45) {$X_\i(x_\i)$}; \draw[fleg] (bX\i) -- (b\i);}
+    \node[flab, above] at (0,0.08) {$(\shol X_0)_{\mathsf E_pU_0}$};
+    \node[flab, above] at (2.6,0.08) {$(\shol X_1)_{V_1U_1}$};
+    \node[flab, above] at (5.2,0.08) {$(\shol X_2)_{V_2\mathsf E'_p}$};
+    \draw[fleg] (b0) -- node[flab, below] {$\{U_0,V_1\}$} (b1);
+    \draw[fleg] (b1) -- node[flab, below] {$\{U_1,V_2\}$} (b2);
+    \draw[sOut] (b0) -- ++(-0.6,-0.45) node[flab, left] {$\mathsf E_p(x(\alpha))$};
+    \draw[sOut] (b2) -- ++(0.6,-0.45) node[flab, right] {$\mathsf E'_p(x(\beta))$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Proposition~\ref{prop:fan} at $n=2$: (a) the currents of the spokes and chain edges,~\eqref{s08:eq:laman}; (b) a chain contraction
+pattern $p$, whose coefficient $B^{(p)}_2$ is read from $v_0$ to $v_2$.}
+\label{s08:fig:chain}
+\end{figure}
+
 \begin{definition}[Twist-adapted scheme, chain tensors]\label{s08:def:adapted}
 \emph{Twist-adapted scheme}: Proposition~\ref{prop:collapse} for operators,~\eqref{s07:eq:fix} with $\Wb(\hbar)=\Wb$; dictionary of Proposition~\ref{prop:letters}:
 \begin{equation}\label{s08:eq:tensors}
@@ -137,7 +171,7 @@ Q_n\,\mathcal O=\frac12\Big(\frac{\alphag}{4g^2}\Big)^n\sum_{r}\epsilon_{\rm K}(
 &\times\int_{R_n}\dd^n\alpha\,\dd^n\beta\,\big(\nabla_{+\dot a}\otimes\nabla_+{}^{\dot a}\big)^n\mathsf E\big(x(\alpha)\big)\,\mathsf E'\big(x(\beta)\big)\,\mathcal O_{\widehat r},
 \end{aligned}}
 \end{equation}
-$x(\alpha)=\sum_k\alpha_kx_{r_k}$, $x(\beta)$ likewise; $n=1$: the one-loop kernel of Table~\ref{s08:tab:imported}; $n=2$: Theorem~\ref{thm:twoloop}.
+$x(\alpha)=\sum_k\alpha_kx_{r_k}$, $x(\beta)$ likewise; $n=1$: the one-loop kernel of Table~\ref{s08:tab:imported}; $n=2$: Theorem~\ref{thm:twoloop}; Figure~\ref{s08:fig:word}.
 \origin{holomorphic fan graphs $s^{\rm hol}_n$ at matched coupling $\Wb(\hbar)=\Wb$; Gaussian pushforward $\pi$ through~\eqref{s08:eq:tensors}.}
 \end{corollary}
 
@@ -150,6 +184,42 @@ $\sum_pB^{(p)}_n$ with fixed ends is the matrix product (constants fixed at $n=1
 Full proof: \seightSupp{2}.
 \end{proof}
 
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{sx/.style={draw=black!80, rounded corners=1pt, inner sep=2pt, font=\scriptsize, fill=white},
+           mm/.style={circle, draw=RoyalBlue!70!black, inner sep=0.6pt, font=\scriptsize, text=RoyalBlue!70!black},
+           sOut/.style={-{Stealth[length=1.7mm,width=1.2mm]}, teal!65!black, line width=0.65pt}}
+  \begin{scope}
+    \node[ftag] at (-1.4,0.7) {(a)};
+    \node[sx] (s0) at (0,0) {$S_{X_2}$}; \node[mm] (m1) at (1.0,0) {$\mathsf M$};
+    \node[sx] (s1) at (2.0,0) {$S_{X_5}$}; \node[mm] (m2) at (3.0,0) {$\mathsf M$};
+    \node[sx] (s2) at (4.0,0) {$S_{X_3}$};
+    \draw[fleg] (s0) -- (m1) -- (s1) -- (m2) -- (s2);
+    \draw[sOut] (s0) -- (-0.95,0) node[flab, above] {$\mathsf E$};
+    \draw[sOut] (s2) -- (4.95,0) node[flab, above] {$\mathsf E'$};
+    \foreach \j in {1,...,6} {\node[flab] (w\j) at (\j*0.75-0.6,-1.65) {$X_\j$};}
+    \foreach \j in {1,4,6} {\node[flab, text=black!45] at (\j*0.75-0.6,-1.65) {$X_\j$};}
+    \draw[farr] (w2) -- (s0); \draw[farr] (w5) -- (s1); \draw[farr] (w3) -- (s2);
+    \node[flab, anchor=west] at (4.3,-0.85) {$\epsilon_{\rm K}(r)$, $r=(2,5,3)$};
+    \node[flab, anchor=west, text=black!55] at (4.3,-1.65) {$\mathcal O_{\widehat r}=X_1X_4X_6$};
+  \end{scope}
+  \begin{scope}[shift={(9.0,0)}]
+    \node[ftag] at (-1.3,0.7) {(b)};
+    \foreach \i/\x/\l in {0/0/0,1/1.6/1,2/3.2/{n-1},3/4.8/n} {\node[fvtx] (v\i) at (\x,0) {};
+      \draw[fleg] (v\i) -- ++(0,-0.75) node[flab, below] {$(\alpha_{\l},\beta_{\l})$};}
+    \draw[fleg] (v0) -- (v1); \draw[fleg, dotted] (v1) -- (v2); \draw[fleg] (v2) -- (v3);
+    \draw[sOut] (v0) -- ++(-0.7,0) node[flab, left] {$\mathsf E$};
+    \draw[sOut] (v3) -- ++(0.7,0) node[flab, right] {$\mathsf E'$};
+    \draw[fdarr, <->] (v0) to[bend left=38] node[flab, above] {$(\alpha_r,\beta_r)\mapsto(\beta_{n-r},\alpha_{n-r})$} (v3);
+    \node[rblk, anchor=north] at (2.4,-1.3) {$R_n\to R_n$:\ \ factor $\tfrac12$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Corollary~\ref{cor:fan-all}: (a) $n+1$ letters of the word, at positions $r$, feed the chain $S\mathsf MS\cdots\mathsf MS$ with sign
+$\epsilon_{\rm K}(r)$; (b) the reversal of the chain maps $R_n$ to itself.}
+\label{s08:fig:word}
+\end{figure}
+
 \begin{theorem}[Two-loop supercharge of a general $\mathcal N=1$ theory]\label{thm:twoloop}
 $\fg$ compact, $\cR$ unitary, no cubic anomaly, $\Wb=\frac16\Wb^{IJK}\bar\phi_I\bar\phi_J\bar\phi_K+(\text{mass, linear})$; twist-adapted scheme; $\vol R_2=\frac1{24}$:
 \begin{gather}
@@ -159,7 +229,7 @@ Q_2\,\mathcal O=\frac12\Big(\frac{\alphag}{4g^2}\Big)^2\sum_r\epsilon_{\rm K}(r)
 \end{aligned}}\label{s08:eq:q2}\\
 \rbox{B_2(X,Y,Z)=S_X\mathsf MS_Y\mathsf MS_Z,\qquad \mathsf M\ \text{of}~\eqref{s08:eq:tensors},}\label{s08:eq:B2}
 \end{gather}
-on words in the letters of~\eqref{s08:eq:tensors} with symmetrized $\nabla_{+\dot a}$-strings; orders $g^3$ and $g^2\Wb$, one $\Wb$; $W$, mass and linear terms drop out:
+on words in the letters of~\eqref{s08:eq:tensors} with symmetrized $\nabla_{+\dot a}$-strings; orders $g^3$ and $g^2\Wb$, one $\Wb$; $W$, mass and linear terms drop out (Figure~\ref{s08:fig:twoloop}):
 \begin{equation}\label{s08:eq:B2-sample}
 \begin{gathered}
 \nabla_{+\dot a}\ \text{on the input at chain position }k\ \mapsto\ \alpha_k\nabla_{+\dot a}\mathsf E+\beta_k\nabla_{+\dot a}\mathsf E',\qquad\text{all nonzero }B_2:\ \text{\seightSupp{5}};\\
@@ -181,6 +251,34 @@ B_2(\ft{}_A,\ft{}_B,\psit{}^K)_{\bar\phi_L\bar\phi_M}=16\sqrt2\,\ii g^2\,\Wb^{KM
 \]
 Repository table: \ghkey{q2-table}{q2general}. Full proof: \seightSupp{4}.
 \end{proof}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{sOut/.style={-{Stealth[length=1.7mm,width=1.2mm]}, teal!65!black, line width=0.65pt}}
+  \foreach \sh/\tg/\ia/\ib/\ic/\oa/\ob/\ta/\tb/\tc/\ea/\eb in {
+     0/(a)/{\ghc^A}/{\ft{}_B}/{\ft{}_C}/{\ghc^D}/{\ghc^E}/{C^A{}_{DF}}/{C^F{}_{BG}}/{C^G{}_{CE}}/F/G,
+     8.6/(b)/{\ft{}_A}/{\ft{}_B}/{\psit{}^K}/{\bar\phi_L}/{\bar\phi_M}/{(t_A)^L{}_P}/{(t_B)^P{}_N}/{\Wb^{KMN}}/P/N} {
+  \begin{scope}[shift={(\sh,0)}]
+    \node[ftag] at (-1.3,0.75) {\tg};
+    \node[fvtx] (u0) at (0,0) {}; \node[fvtx] (u1) at (1.9,0) {}; \node[fvtx] (u2) at (3.8,0) {};
+    \draw[fleg] (u0) -- node[flab, below] {$\ea$} (u1); \draw[fleg] (u1) -- node[flab, below] {$\eb$} (u2);
+    \node[flab, above] at (0,0.06) {$\ta$}; \node[flab, above] at (1.9,0.06) {$\tb$}; \node[flab, above] at (3.8,0.06) {$\tc$};
+    \draw[fleg] (0,-1.0) node[flab, below] {$\ia$} -- (u0);
+    \draw[fleg] (1.9,-1.0) node[flab, below] {$\ib$} -- (u1);
+    \draw[fleg] (3.8,-1.0) node[flab, below] {$\ic$} -- (u2);
+    \draw[sOut] (u0) -- ++(-0.75,0) node[flab, left] {$\nabla\nabla\oa$};
+    \draw[sOut] (u2) -- ++(0.75,0) node[flab, right] {$\nabla\nabla\ob$};
+  \end{scope}}
+  \node[floc] at (12.4,0) {};
+  \node[flab] at (1.9,-1.9) {$B_2=16g^3\,C^A{}_{DF}C^F{}_{BG}C^G{}_{CE}$};
+  \node[flab] at (10.5,-1.9) {$B_2=16\sqrt2\,\ii g^2\,\Wb^{KMN}(t_A)^L{}_P(t_B)^P{}_N$};
+  \node[blk] at (6.2,-2.85) {$\nabla_{+\dot a}$ on input $k$\ $\mapsto\ \alpha_k\nabla_{+\dot a}\mathsf E+\beta_k\nabla_{+\dot a}\mathsf E'$;\qquad charge$(\bar\phi,\psit)=(+1,-1)$:\ \ $\#\Wb\le1$};
+\end{tikzpicture}
+\caption{Theorem~\ref{thm:twoloop}: two of the coefficients $B_2$ of~\eqref{s08:eq:B2-sample}, read along the chain; the matter one carries
+its single $\Wb$ vertex (red square).}
+\label{s08:fig:twoloop}
+\end{figure}
 
 \begin{table}[!htb]
 \centering\footnotesize
