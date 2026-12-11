@@ -18,10 +18,12 @@ def main():
     for k in ('journal','output'):p.add_argument(k,type=Path)
     p.add_argument('--orders',type=int,nargs='+',default=(18,24,32))
     p.add_argument('--direct-repeated',action='store_true')
+    p.add_argument('--spectators',nargs='+',choices=('1','3','4'))
     a=p.parse_args()
     rows=[json.loads(l)[2] for l in a.journal.read_text().splitlines()]
+    if a.spectators:rows=[x for x in rows if x['spectator'] in a.spectators]
     keys={(x['which'],x['spectator']) for x in rows}
-    assert len(rows)==len(keys) and all(x['bulk_valence']==5 for x in rows)
+    assert rows and len(rows)==len(keys) and all(x['bulk_valence']==5 for x in rows)
     support=A.T.census(A.T.PRIMARY)['scalar_labels']
     banned=set().union(*(set(t['true_only']) for t in support.values()))
     mu=S.Symbol('log_mu2')
