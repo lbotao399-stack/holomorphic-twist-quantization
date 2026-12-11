@@ -31,6 +31,11 @@ checked coefficient-by-coefficient for every SU(2) input and exterior
 color, every polarization component, and every degree-two momentum
 monomial. The [tensor receipt](g5-source-endpoint-full-tensor.json)
 covers 1,213,056 exact Gaussian-dyadic coefficients.
+The [symbolic-color tensor replay](g5-source-endpoint-universal-color.json)
+also verifies the same identity coefficient by coefficient in the ten
+formal delta-times-structure-constant tensors, with no SU(2)-specific
+relations. It checks 49,920 Gaussian-dyadic coefficients at this
+cubic source vertex, not the full loop at general color.
 
 In the original fixed kinematic probe, the [barred cut replay](g5-endpoint-factorized-cuts.json)
 uses independently factorized color and Lorentz slot tensors, with the
