@@ -15,6 +15,8 @@ def main():
     p=ArgumentParser()
     for k in ("dir","ward","targets","output"):p.add_argument(k,type=Path)
     p.add_argument("--full-gauge",action="store_true")
+    p.add_argument("--fixed-exterior-colors",action="store_true",
+                   help="Require both corrected full outgoing packets and trace the corrected residual basis")
     a=p.parse_args()
     ward=json.loads(a.ward.read_text())
     roots=ward["source_sha256"]
@@ -43,26 +45,47 @@ def main():
         filename=f"g5-bulk-{name}.json"
         for i,packet in enumerate(json.loads((a.dir/filename).read_text())["packets"]):
             add(f"bulk_slot_{slot}_"+packet["channel"],filename,path=("packets",i),hash_key=filename)
-    add("rigid_outgoing","g5-outgoing-rigid-full-summary.json",sign=-1,hash_key="rigid_outgoing")
-    gauge="full" if a.full_gauge else "low"
-    add("gauge_outgoing",f"g5-outgoing-gauge-{gauge}-summary.json",sign=-1,hash_key="gauge_outgoing")
+    if a.fixed_exterior_colors:
+        add("rigid_outgoing","g5-color-fixed-rigid-summary.json",sign=-1,hash_key="rigid_outgoing")
+        add("gauge_outgoing","g5-color-fixed-gauge-summary.json",sign=-1,hash_key="gauge_outgoing")
+        gauge="full_fixed_exterior_colors"
+    else:
+        add("rigid_outgoing","g5-outgoing-rigid-full-summary.json",sign=-1,hash_key="rigid_outgoing")
+        gauge="full" if a.full_gauge else "low"
+        add("gauge_outgoing",f"g5-outgoing-gauge-{gauge}-summary.json",sign=-1,hash_key="gauge_outgoing")
     expected=-F.decode(ward["signed_exact_mu2_1_including_hat"])[0]/4
     total=S.expand(sum(terms.values()))
     assert S.expand(total-expected)==0
     target=json.loads(a.targets.read_text())
     trace={}
-    for label in sorted(target["targets"].keys()|target["unsupported_by_nonzero_high_gauge_polynomials"].keys()):
-        key=S.Symbol(label)
+    if a.fixed_exterior_colors:
+        labels={x.name for x in total.free_symbols}
+        primes={x.args[0] for x in total.atoms(S.log)}
+        assert all(x.is_Integer and S.isprime(int(x)) for x in primes)
+        labels.update("log_"+str(x) for x in primes)
+        labels.update(target["literal_rigid_outgoing_box_coefficients"])
+        assert all(label.startswith(("box_","triangle_","log_")) for label in labels)
+    else:
+        labels=target["targets"].keys()|target["unsupported_by_nonzero_high_gauge_polynomials"].keys()
+    for label in sorted(labels):
+        key=S.log(int(label[4:])) if label.startswith("log_") else S.Symbol(label)
         t={k:str(v.coeff(key)) for k,v in terms.items() if v.coeff(key)}
         assert S.expand(sum(map(S.sympify,t.values()))-total.coeff(key))==0
-        data=target["targets"].get(label)
-        if data is None:
-            independent=S.sympify(target["unsupported_by_nonzero_high_gauge_polynomials"][label])
+        if a.fixed_exterior_colors:
+            independent=target["literal_rigid_outgoing_box_coefficients"].get(label)
+            if independent is not None:
+                assert terms["rigid_outgoing"].coeff(key)==-S.sympify(independent),(label,t,independent)
         else:
-            independent=S.sympify(data["literal_ordinary_after_high" if a.full_gauge else "literal_ordinary_before_high"])
-        assert total.coeff(key)==independent,(label,total.coeff(key),independent)
+            data=target["targets"].get(label)
+            if data is None:
+                independent=S.sympify(target["unsupported_by_nonzero_high_gauge_polynomials"][label])
+            else:
+                independent=S.sympify(data["literal_ordinary_after_high" if a.full_gauge else "literal_ordinary_before_high"])
+            assert total.coeff(key)==independent,(label,total.coeff(key),independent)
         trace[label]={"literal_sum":str(total.coeff(key)),"packet_coefficients":t}
     counts=dict(Counter(tag.split("_")[0] for s in total.free_symbols if (tag:=s.name)))
+    if a.fixed_exterior_colors:
+        counts["bubble_log"]=len(primes)
     a.output.write_text(json.dumps({"gauge":gauge,"verified_family_count":len(terms),"residual_symbol_counts":counts,
                                    "trace":trace},indent=1)+"\n")
     print("Exact sum agrees for",len(terms),"packets and",len(trace),"independent target labels",counts,flush=True)
