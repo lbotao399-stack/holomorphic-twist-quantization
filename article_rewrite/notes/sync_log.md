@@ -24,3 +24,9 @@ again before committing, snapshot the live folder and port every hunk since the 
 | (no snapshot) | 2026-12-09 21:40 | live folder unchanged since Dec 2 03:07 (only .DS_Store); origin/main = 3f89804 | nothing to port (Paper I: d-dimensional lift and lift defect E_sharp, d-dimensional letters, no-symmetric-regulator section; papers/I_dr Lemma bmhv-pp D clause via assemble.py) |
 | (no snapshot) | 2026-12-10 07:08 | live folder unchanged since Dec 2 03:07 (only .DS_Store); origin/main = 23d5de7 | nothing to port (Paper I both editions: whole-system d->4 limit, no four-dimensional external legs; 51 figures in the axiomatic edition) |
 | (no snapshot) | 2026-12-10 18:55 | live folder unchanged since Dec 2 03:07 (only .DS_Store); origin/main = 17adee0 | nothing to port (Papers II and III axiomatic editions: figure density about one per two blocks) |
+
+## 2026-12-10 — Paper I axiomatic: author corrections in blue
+- Live author folder checked: no files newer than the previous entry.
+- Paper I: σ⁰=i, γ=−iσ, γ₅=−γ⁰γ¹γ²γ³, λ=(λ,−λ̄) (ABJ sign follows); κ normalization, f_ab and f̄; no T_A; Ψ_LF/B′ elimination;
+  𝔈_♯; 𝒪,𝒪′; F_d((ε)); ε^{−k}; RG-flow figure; Z_δ graded basis change; graded RME; Prop. 3.11 (continuations = finite renormalizations);
+  abstract Q_1 sentence; one equation per map block. Papers II, III rebuilt for cross-references.
