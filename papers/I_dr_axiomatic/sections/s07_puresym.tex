@@ -2,7 +2,6 @@
 % s07_puresym: pure N=1 SYM, the one-loop supercharge on the letters (c, f~) (Paper I, ch. 5.1-5.4)
 % Local macros carry the prefix s07.
 % ============================================================================================
-\providecommand{\sOsevenpair}{\big|_{\mathrm{pair}}}
 \providecommand{\sOsevenEOM}[1]{(\nabla_{+\dot c}\bar\lambda^{\dot c})#1}
 
 \section{Pure super Yang--Mills: the one-loop differential on letters}\label{sec:puresym}
@@ -116,16 +115,15 @@ $\hbar\,S_1=S_1^{\rm susy}$ (Proposition~\ref{s05:prop:ct}); graphs in Figure~\r
 \label{s07:fig:graphs}
 \end{figure}
 
-\begin{definition}[Pair part, redefined $s_1'$, glueball structures]\label{s07:def:pair}
-$s_1(XY)\sOsevenpair$: the graphs attached to both letters of $XY$; $s_1'\mathcal O:=s_1\mathcal O+\FO(\mathcal O)=s_1\mathcal O+s_0\delta_1\mathcal O-\delta_1(s_0\mathcal O)$; with $f_{++}$ of \eqref{eq:ft},
-\begin{equation}\label{s07:eq:theta}
-\begin{aligned}
-\Theta_1&:=\kappa_{AB}(\nabla_{+\dot a}f_{++})^A\bar\lambda^{\dot aB}, &
-\Theta_2&:=\kappa_{AB}f_{++}{}^A\sOsevenEOM{^B},\\
-\Theta_3&:=V_{+\dot a}{}^B\nabla_+{}^{\dot a}\sOsevenEOM{_B}, &
-\Theta_4&:=gC^E{}_{CD}V_{+\dot a}{}^CV_+{}^{\dot aD}\sOsevenEOM{_E}.
-\end{aligned}
+\begin{definition}[Redefined $s_1'$]\label{s07:def:pair}
+{\color{blue}Definition~\ref{s03:def:freedoms}: $\mathcal O\mapsto\mathcal O+\hbar\delta_1\mathcal O$ for every local $\mathcal O$; on words, $\delta_1$ acts on each letter and on each pair of letters:}
+\begin{equation}\label{s07:eq:d1words}
+{\color{blue}\begin{gathered}
+s_1'\mathcal O:=s_1\mathcal O+s_0\delta_1\mathcal O-\delta_1(s_0\mathcal O),\\
+\delta_1(X_1\cdots X_n)=\sum_i\pm X_1\cdots\delta_1(X_i)\cdots X_n+\sum_{i<j}\pm X_1\cdots\big[\delta_1(X_iX_j)-\delta_1(X_i)X_j-X_i\delta_1(X_j)\big]_{(i)}\cdots X_n,
+\end{gathered}}
 \end{equation}
+{\color{blue}$[\,\cdot\,]_{(i)}$ in the place of $X_i$, Koszul signs; the two-site part of $s_1(XY)$ is $s_1(XY)-s_1(X)Y-(-1)^{|X|}X\,s_1(Y)$.}
 \end{definition}
 
 \begin{calculation}[Panel (b1): operator-cut mechanism]\label{s07:calc:b1}
@@ -160,10 +158,15 @@ in (b2); \ghkey{dr-g3-letter}{graphs}, \ghkey{dr-g2split}{split}), $s_1(\ghc^A\f
 \ft{}_B\big|_{g^3}&=C_2(\fg)\,C_{BDE}\big[\big(1+\tfrac34+\tfrac34\big)V_{+\dot a}{}^E\bar\lambda^{\dot aD}-\tfrac{\ii}{2}\ghc^D\lambda^{\ddagger-E}\big],\qquad 1+\tfrac34+\tfrac34=2+\tfrac12,\label{s07:eq:fam-f}\\
 (\mathrm{a1})+(\mathrm{a2})&=\Big(2\!\int_{R_1}\!r_1\,\dd^2r+2\!\int_{R_1}\!(1-r_1)\,\dd^2r\Big)\times\text{class}=\big(\tfrac13+\tfrac23\big)\times\text{class},\label{s07:eq:fam-a12}\\
 (\mathrm{a3})+(\mathrm{a4})&=C^A{}_{EG}\kappa^{GH}C_{BDH}\big[\partial_{+\dot a}(\bar\lambda^{\dot aD}\ghc^E)+2\bar\lambda_{\dot a}{}^D\bar\lambda^{\dot aE}\big],\label{s07:eq:fam-a34}\\
-(\mathrm{b2})&=C^A{}_{EG}\big(C_{BFH}C_D{}^{GH}-C_{BDH}C_F{}^{GH}\big)+\big(\tfrac16-\tfrac16\big)_{\rm gh}=C^A{}_{EG}C_{BH}{}^GC^H{}_{FD},\label{s07:eq:fam-b2}\\
-s_1(\ghc^A\ft{}_B)&=-\ghc^A s_1(\ft{}_B)+\frac{\ii g^3}{16\pi^2}C^A{}_{EG}C_{BDH}C^{GH}{}_F\,\lambda^{\ddagger-D}\ghc^E\ghc^F\notag\\
-&\quad+\frac{g^2}{16\pi^2}C^A{}_{EG}\kappa^{GH}C_{BDH}\big[(\nabla_{+\dot a}\bar\lambda^{\dot a})^D\ghc^E+\bar\lambda^{\dot aD}\partial_{+\dot a}\ghc^E+2\bar\lambda_{\dot a}{}^D\bar\lambda^{\dot aE}\big].\label{s07:eq:raw}
+(\mathrm{b2})&=C^A{}_{EG}\big(C_{BFH}C_D{}^{GH}-C_{BDH}C_F{}^{GH}\big)+\big(\tfrac16-\tfrac16\big)_{\rm gh}=C^A{}_{EG}C_{BH}{}^GC^H{}_{FD}.\label{s07:eq:fam-b2}
 \end{align}
+{\color{blue}Sum of all graphs, open colour, every order in $g$ (Calculation~\ref{s07:calc:orders}):}
+\begin{equation}\label{s07:eq:raw}
+\rbox{\begin{aligned}
+s_1(\ghc^A\ft{}_B)&=-\ghc^A s_1(\ft{}_B)+\frac{\ii g^3}{16\pi^2}C^A{}_{EG}C_{BDH}C^{GH}{}_F\,\lambda^{\ddagger-D}\ghc^E\ghc^F\\
+&\quad+\frac{g^2}{16\pi^2}C^A{}_{EG}\kappa^{GH}C_{BDH}\big[(\nabla_{+\dot a}\bar\lambda^{\dot a})^D\ghc^E+\bar\lambda^{\dot aD}\partial_{+\dot a}\ghc^E+2\bar\lambda_{\dot a}{}^D\bar\lambda^{\dot aE}\big]
+\end{aligned}}
+\end{equation}
 \end{calculation}
 \origin{operator cut $\Cop$: (a1)--(a3), (b2), gaugino, three-gluon, ghost--antifield triangles at $O(\xi)$, (a4) with $S_{\lambda\ghc'}$ at $O(\xi^2)$; $\CdefS=0$ (ghost number); sixteen defect cut $\Cdef|_{\xi^2}$ terms cancel.}
 
@@ -190,7 +193,7 @@ s_1(\ghc^A\ft{}_B)&=-\ghc^A s_1(\ft{}_B)+\frac{\ii g^3}{16\pi^2}C^A{}_{EG}C_{BDH
     \node[flab, anchor=south] at (0.8,0.45) {numerator $\hat\ell^2$, $\hat\ell^2\bar\ell_\mu\bar\ell_\nu$};
     \node[flab, anchor=north] at (0.8,-0.5) {$\hat\ell^2\to\tfrac{d-4}{d}\,\ell^2$ against $\eps^{-1}$};
   \end{scope}
-  \node[rblk, anchor=west] at (8.0,0) {$\lim_{d\to4}\displaystyle\int\frac{\dd^d\ell}{(2\pi)^d}\frac{\hat\ell^2}{(\ell^2+\Delta)^3}=-\frac1{32\pi^2}$};
+  \node[blk, anchor=west] at (8.0,0) {$\lim_{d\to4}\displaystyle\int\frac{\dd^d\ell}{(2\pi)^d}\frac{\hat\ell^2}{(\ell^2+\Delta)^3}=-\frac1{32\pi^2}$};
 \end{tikzpicture}
 \caption{The masters~\eqref{s07:eq:masters}: (a) the hat gluon of the lift defect opens the loop; (b) the hat numerator closes into $d-4$
 against the pole and leaves a finite value, independent of $\Delta$.}
@@ -200,8 +203,8 @@ against the pole and leaves a finite value, independent of $\Delta$.}
 \begin{proposition}[Gaugino--ghost equivalence: $\nabla$ is the statement, $\partial$ its restriction to $V=0$]\label{prop:gaugino-equiv}
 With $s_0V_{+\dot b}{}^B=-(\nabla_{+\dot b}\ghc)^B-2\bar\lambda_{\dot b}{}^B$ and $(\nabla_{+\dot b}\ghc)^B=\partial_{+\dot b}\ghc^B+gC^B{}_{DE}V_{+\dot b}{}^D\ghc^E$, to all orders in $g$:
 \begin{equation}\label{eq:gaugino-equiv}
-\rbox{\bar\lambda_{\dot b}{}^B=-\tfrac12(\nabla_{+\dot b}\ghc)^B-\tfrac12\,s_0V_{+\dot b}{}^B\equiv-\tfrac12(\nabla_{+\dot b}\ghc)^B\ \ (\mathrm{mod}\ \im s_0),\qquad
-(\nabla_{+\dot b}\ghc)^B\big|_{V=0}=\partial_{+\dot b}\ghc^B}
+\bar\lambda_{\dot b}{}^B=-\tfrac12(\nabla_{+\dot b}\ghc)^B-\tfrac12\,s_0V_{+\dot b}{}^B\equiv-\tfrac12(\nabla_{+\dot b}\ghc)^B\ \ (\mathrm{mod}\ \im s_0),\qquad
+(\nabla_{+\dot b}\ghc)^B\big|_{V=0}=\partial_{+\dot b}\ghc^B
 \end{equation}
 \begin{equation}\label{s07:eq:J}
 s_0\bar\lambda_{\dot b}{}^B=-\tfrac12s_0(\nabla_{+\dot b}\ghc)^B=gC^B{}_{DE}\ghc^D\bar\lambda_{\dot b}{}^E,\qquad
@@ -218,43 +221,119 @@ On $\ft{}_A\bar\lambda_{\dot b}{}^B$, (e) $+$ (f) in units $\frac{g^2}{16\pi^2}C
 \begin{equation}\label{s07:eq:check}
 \begin{aligned}
 &\big(\tfrac16,\tfrac5{12}\big)+\big(0,-\tfrac1{12}\big)=\big(\tfrac16,\tfrac13\big)=\Big(\int_{R_1}\!r_1\,\dd^2r,\int_{R_1}\!(r_1+r_2)\,\dd^2r\Big),\\
-&s_1\big(\ft{}_A\bar\lambda_{\dot b}{}^B\big)\sOsevenpair\equiv\tfrac{g^2C^F{}_{AC}C^B{}_{FE}}{32\pi^2}\big[\tfrac13(\nabla_{+\dot b}\nabla_{+\dot a}\ghc)^C(\nabla_+{}^{\dot a}\ghc)^E+\tfrac23(\nabla_{+\dot a}\ghc)^C(\nabla_{+\dot b}\nabla_+{}^{\dot a}\ghc)^E\big]=-\tfrac12\,s_1\big[\ft{}_A(\nabla_{+\dot b}\ghc)^B\big].
+&{\color{blue}\text{two-site part of }}s_1\big(\ft{}_A\bar\lambda_{\dot b}{}^B\big)\\
+&\quad\equiv\tfrac{g^2C^F{}_{AC}C^B{}_{FE}}{32\pi^2}\big[\tfrac13(\nabla_{+\dot b}\nabla_{+\dot a}\ghc)^C(\nabla_+{}^{\dot a}\ghc)^E+\tfrac23(\nabla_{+\dot a}\ghc)^C(\nabla_{+\dot b}\nabla_+{}^{\dot a}\ghc)^E\big]=-\tfrac12\,s_1\big[\ft{}_A(\nabla_{+\dot b}\ghc)^B\big].
 \end{aligned}
 \end{equation}
 \end{proof}
 
+\begin{calculation}[{\color{blue}Every power of $g$, finitely many fields}]\label{s07:calc:orders}
+{\color{blue}$k$ output fields: $g^{k+1}$ (letter), $g^k$ (pair); $s_1$ keeps the dimension, raises the degree, vanishes at $\xi^0$
+($\Delta_{\rm BRST}=0$, ${\mathfrak E}_\sharp|_{\xi^0}=0$, $\FS=0$):}
+\begin{equation}\label{s07:eq:dims}
+{\color{blue}\begin{array}{c|cccccc}
+ & \ghc & \bar\lambda_{\dot a} & V_{+\dot a} & \partial_{+\dot a} & \lambda^{\ddagger-} & \ft\\\hline
+\text{dim.} & 0&1&1&1&2&2\\
+\text{deg.} & 1&1&0&0&0&0
+\end{array}\qquad
+\begin{array}{c|c|c}
+\text{input} & s_1\text{: dim., deg.} & \text{last order}\\\hline
+\ft{}_B & 2,\ 1 & g^3\\
+\ghc^A\ft{}_B & 2,\ 2 & g^3\\
+\ft{}_A\ft{}_B & 4,\ 1 & g^4
+\end{array}}
+\end{equation}
+{\color{blue}Every allowed output and its graphs; one more field exceeds the dimension ($VV\bar\lambda$: $3>2$; $VVVV\bar\lambda$: $5>4$):}
+\par\smallskip
+{\color{blue}\footnotesize\centering
+\begin{tabular}{@{}l@{\hspace{5pt}}l@{\hspace{5pt}}p{6.3cm}@{\hspace{5pt}}l@{}}
+\toprule
+input, order & outputs & graphs & value\\
+\midrule
+$\ft{}_B$, $g^2$ & $\partial_{+\dot a}\bar\lambda^{\dot a}$ & (b1) & \eqref{s07:eq:b1}\\
+$\ft{}_B$, $g^3$ & $V_{+\dot a}\bar\lambda^{\dot a}$, $\ghc\lambda^{\ddagger-}$ & (a1), (a2i), (a2ii) of Calculation~\ref{s08:calc:extV}; BRST--$\lambda^{\ddagger-}$ triangle & \eqref{s07:eq:fam-f}\\
+$\ghc^A\ft{}_B$, $g^2$ & $\ghc\,\partial\bar\lambda$, $\bar\lambda\,\partial\ghc$, $\bar\lambda\bar\lambda$ & (a1)--(a4) & \eqref{s07:eq:fam-a12}, \eqref{s07:eq:fam-a34}\\
+$\ghc^A\ft{}_B$, $g^3$ & $\ghc V\bar\lambda$, $\ghc\ghc\lambda^{\ddagger-}$ & (b1)--(b3ii) of Calculation~\ref{s08:calc:extV}; ghost--antifield triangle & \eqref{s07:eq:fam-b2}, \eqref{s07:eq:raw}\\
+$\ft{}_A\ft{}_B$, $g^2$ & $\partial^2V\bar\lambda$, $\partial V\partial\bar\lambda$, $V\partial^2\bar\lambda$ & (a1), (a2); (b1) on each letter & \eqref{s07:eq:ffg2}\\
+$\ft{}_A\ft{}_B$, $g^3$ & $\partial V\,V\bar\lambda$, $VV\partial\bar\lambda$ & 110: boxes, quartic, curvature, hat-gluon triangles, bubbles & \eqref{s07:eq:ffg3}\\
+$\ft{}_A\ft{}_B$, $g^4$ & $VVV\bar\lambda$ & 588: pentagons, boxes, triangles & \eqref{s07:eq:ffg4}\\
+\bottomrule
+\end{tabular}\par}
+\smallskip
+{\color{blue}Two-site part of $s_1(\ft{}_A\ft{}_B)$ at $\ghc=\Phi^\ddagger=0$, open colour (\ghkey{dr-offshell}{graphs}, \ghkey{dr-open}{$g^2,g^3$}, \ghkey{dr-open4}{$g^4$}):}
+\begin{align}
+{\color{blue}g^2:}&\ {\color{blue}\tfrac{g^2}{16\pi^2}\big(C_{AXU}C^U{}_{BY}+C_{AYU}C^U{}_{BX}\big)\big[2(\partial_{+\dot a}f_{++})^X\bar\lambda^{\dot aY}+\tfrac83f_{++}{}^X\sOsevenEOM{^Y}-\tfrac13V_{+\dot a}{}^X\partial_+{}^{\dot a}\sOsevenEOM{^Y}\big],}\label{s07:eq:ffg2}\\
+{\color{blue}g^3:}&\ {\color{blue}\text{the $g^3$ part of \eqref{s07:eq:ffg2} with }\partial\to\nabla\text{ and }f_{++}=\partial V+\tfrac g2[V,V]}\notag\\
+&\ {\color{blue}-\tfrac{g^3}{32\pi^2}\big(C_{AXU}C_Y{}^{UV}C_{BZV}-C_{AZU}C_Y{}^{UV}C_{BXV}\big)V_{+\dot a}{}^XV_+{}^{\dot aY}\sOsevenEOM{^Z}}\notag\\
+&\ {\color{blue}-\tfrac{g^3}{16\pi^2}\big(C_{AZU}C_X{}^{UV}C_{BYV}-C_{AYU}C_X{}^{UV}C_{BZV}\big)V_{+\dot a}{}^X\bar\lambda^{\dot aY}f_{++}{}^Z,}\label{s07:eq:ffg3}\\
+{\color{blue}g^4:}&\ {\color{blue}\text{the $g^4$ parts of the same expressions (residual $10^{-14}$, 672 colour entries).}}\label{s07:eq:ffg4}
+\end{align}
+\end{calculation}
+
 \begin{theorem}[One-loop $s_1$ on $(\ghc,\ft)$, all orders in $g$]\label{thm:puresym-s1}
-Let $\fg$ be compact, $\hbar\,S_1=S_1^{\rm susy}$, $\delta_1\mathcal O=0$. Then $s_1\ghc^A=s_1(\ghc^A\ghc^B)=0$ and, with
-$C^M{}_{BN}\kappa^{NV}C_{MVC}=-C_2(\fg)\kappa_{BC}$ and pairs modulo $\im s_0$,
+Let $\fg$ be compact, $\hbar\,S_1=S_1^{\rm susy}$, {\color{blue}$\delta_1$ of \eqref{s07:eq:d1words} with}
+\begin{equation}\label{s07:eq:O1}
+\begin{gathered}
+{\color{blue}\delta_1\ghc^A=\delta_1(\ghc^A\ghc^B)=0,\quad \delta_1(\ft{}_A\ft{}_B)=\delta_1(\ft{}_A)\ft{}_B+\ft{}_A\delta_1(\ft{}_B),\quad \delta_1\ft{}_B=\frac{\ii g^2C_2(\fg)}{8\pi^2}\lambda^{\ddagger-}{}_B,}\\
+\delta_1(\ghc^A\ft{}_B)=\ghc^A\delta_1(\ft{}_B)-\frac{g^2}{16\pi^2}C^A{}_{EG}\kappa^{GH}C_{BDH}\big(V_{+\dot a}{}^E\bar\lambda^{\dot aD}+\ii\lambda^{\ddagger-D}\ghc^E\big).
+\end{gathered}
+\end{equation}
+Then $s_1\ghc^A=s_1(\ghc^A\ghc^B)=0$ and, with $C^M{}_{BN}\kappa^{NV}C_{MVC}=-C_2(\fg)\kappa_{BC}$, at every order in $g$:
 \begin{resultbox}
 \begin{align}
 s_1(\ft{}_B)&=-\frac{g^2C_2(\fg)}{8\pi^2}(\nabla_{+\dot a}\bar\lambda^{\dot a})_B+\frac{g^3C_2(\fg)}{32\pi^2}\,C_{BDE}\big(V_{+\dot a}{}^E\bar\lambda^{\dot aD}-\ii\,\ghc^D\lambda^{\ddagger-E}\big),\label{s07:eq:s1f}\\
+{\color{blue}s_1'(\ft{}_B)}&{\color{blue}=0,}\label{s07:eq:s1pf}\\
 s_1'(\ghc^A\ft{}_B)&=-\frac{g^2}{4\pi^2}C^A{}_{FC}C^F{}_{BE}\,\bar\lambda_{\dot a}{}^C\bar\lambda^{\dot aE}
-\equiv-\frac{g^2}{8\pi^2}C^A{}_{FC}C^F{}_{BE}\int_{R_1}\!\dd^2r\,(\nabla_{+\dot a}\ghc)^C(\nabla_+{}^{\dot a}\ghc)^E,\label{s07:eq:cf}\\
-s_1(\ft{}_A\ft{}_B)\sOsevenpair&\equiv\frac{g^2}{8\pi^2}\!\int_{R_1}\!\dd^2r\big[C^E{}_{AF}C^F{}_{BG}(\nabla_{+\dot a}\ft)_E(\nabla_+{}^{\dot a}\ghc)^G-C^F{}_{AE}C^G{}_{BF}(\nabla_{+\dot a}\ghc)^E(\nabla_+{}^{\dot a}\ft)_G\big]\notag\\
-&\equiv-\frac{g^2}{8\pi^2}\big[C^E{}_{AF}C^F{}_{BG}(\nabla_{+\dot a}\ft)_E\bar\lambda^{\dot aG}+C^F{}_{AE}C^G{}_{BF}\bar\lambda^{\dot aE}(\nabla_{+\dot a}\ft)_G\big],\label{s07:eq:ff}
+\equiv-\frac{g^2}{8\pi^2}C^A{}_{FC}C^F{}_{BE}\int_{R_1}\!\dd^2r\,(\nabla_{+\dot a}\ghc)^C(\nabla_+{}^{\dot a}\ghc)^E,\label{s07:eq:cf}
 \end{align}
 \end{resultbox}
-\begin{equation}\label{s07:eq:O1}
-\delta_1(\ghc^A\ft{}_B)=\ghc^A\delta_1(\ft{}_B)-\frac{g^2}{16\pi^2}C^A{}_{EG}\kappa^{GH}C_{BDH}\big(V_{+\dot a}{}^E\bar\lambda^{\dot aD}+\ii\lambda^{\ddagger-D}\ghc^E\big)
+{\color{blue}and at $\ghc=\Phi^\ddagger=0$, modulo $\im s_0$, at every order in $g$:}
+\begin{resultbox}
+\begin{equation}\label{s07:eq:ff}
+\begin{aligned}
+s_1'(\ft{}_A\ft{}_B)&\equiv\frac{g^2}{8\pi^2}\!\int_{R_1}\!\dd^2r\big[C^E{}_{AF}C^F{}_{BG}(\nabla_{+\dot a}\ft)_E(\nabla_+{}^{\dot a}\ghc)^G-C^F{}_{AE}C^G{}_{BF}(\nabla_{+\dot a}\ghc)^E(\nabla_+{}^{\dot a}\ft)_G\big]\\
+&\equiv-\frac{g^2}{8\pi^2}\big[C^E{}_{AF}C^F{}_{BG}(\nabla_{+\dot a}\ft)_E\bar\lambda^{\dot aG}+C^F{}_{AE}C^G{}_{BF}\bar\lambda^{\dot aE}(\nabla_{+\dot a}\ft)_G\big].
+\end{aligned}
 \end{equation}
-and $\delta_1(\ft{}_B)=\frac{\ii g^2C_2(\fg)}{8\pi^2}\lambda^{\ddagger-}{}_B$ in $s_1'$. The first term of \eqref{s07:eq:s1f} is $s_0$-exact; $s_0(s_1\ft{}_B)+s_1(s_0\ft{}_B)=0$; $\ft{}_A\ghc^B=\ghc^B\ft{}_A$.
+\end{resultbox}
 \end{theorem}
-\origin{operator cut $\Cop$: (b1), (a1)--(a3), (b2), and (a4) with $S_{\lambda\ghc'}$; $\Cdef=0$; $\FS=0$; operator counterterm $\FO$: \eqref{s07:eq:O1} removes the field equation.}
+\origin{operator cut $\Cop$: (b1), (a1)--(a3), (b2), and (a4) with $S_{\lambda\ghc'}$; $\Cdef=0$; $\FS=0$; operator counterterm $\FO$: \eqref{s07:eq:O1}, {\color{blue}the $\lambda^{\ddagger-}$ part of $\ft$ times $1+\frac12C_2(\fg)\alpha_g\hbar$, plus the pair term}.}
 
 \begin{proof}
-$\FS=0$: $S_1^{\rm susy}$ holds $V_\mu,\lambda^{\ddagger+}$ (Proposition~\ref{s05:prop:ct}); $s_1\ghc=s_1(\ghc\ghc)=0$ (Lemma~\ref{lem:pp}(b), ghost number);
-superficial degree $\omega\le-1$ at $g^{\ge4}$ on $\ft{}_B$, $g^3\xi^2$ and $g^{\ge4}$ on $\ghc\ft$, $g^{\ge5}$ on $\ft\ft$:
-\begin{equation*}
-\begin{gathered}
-\eqref{s07:eq:s1f}=\eqref{s07:eq:b1}+\eqref{s07:eq:fam-f},\qquad
-\eqref{s07:eq:cf}=\eqref{s07:eq:raw}+\FO+\eqref{eq:gaugino-equiv},\qquad
-\eqref{s07:eq:ff}=\eqref{s07:eq:fam-a12}+\eqref{eq:gaugino-equiv},\\
-\textstyle\int_{R_1}\dd^2r=\frac12\ \text{(Definition~\ref{def:R1})},\qquad X_{\dot a}Y^{\dot a}=-X^{\dot a}Y_{\dot a}.
-\end{gathered}
-\end{equation*}
-At $g^3$ the two-site graphs give the $\nabla$-completion of \eqref{s07:eq:ff}, an $s_0$-exact term and the two-site partner of the residual $\frac12$
-in \eqref{s07:eq:s1f} (\ghkey{dr-open}{open-index evaluation}); Figure~\ref{s07:fig:cell}.
+$\FS=0$: $S_1^{\rm susy}$ holds $V_\mu,\lambda^{\ddagger+}$ (Proposition~\ref{s05:prop:ct}); $s_1\ghc=s_1(\ghc\ghc)=0$ (Lemma~\ref{lem:pp}(b), ghost number).
+{\color{blue}\eqref{s07:eq:s1f}$=$\eqref{s07:eq:b1}$+$\eqref{s07:eq:fam-f} (Calculation~\ref{s07:calc:orders}); letter (\ghkey{dr-s1pf}{su(3)}):}
+\begin{equation}\label{s07:eq:s1pfproof}
+{\color{blue}\begin{gathered}
+s_0\ft{}_A=gC^C{}_{AB}\ghc^B\ft{}_C,\qquad s_0\lambda^{\ddagger-}{}_A=-\ii(\nabla_{+\dot a}\bar\lambda^{\dot a})_A+gC^C{}_{AB}\ghc^B\lambda^{\ddagger-}{}_C,\\
+C^C{}_{AB}C^B{}_{EG}\kappa^{GH}C_{CDH}=\tfrac12C_2(\fg)C_{AED},\qquad
+s_0\delta_1\ft{}_A-gC^C{}_{AB}\ghc^B\delta_1\ft{}_C=\tfrac{g^2C_2(\fg)}{8\pi^2}(\nabla_{+\dot a}\bar\lambda^{\dot a})_A,\\
+gC^C{}_{AB}\big[\delta_1(\ghc^B\ft{}_C)-\ghc^B\delta_1\ft{}_C\big]=\tfrac{g^3C_2(\fg)}{32\pi^2}C_{ADE}\big(V_{+\dot a}{}^E\bar\lambda^{\dot aD}-\ii\ghc^D\lambda^{\ddagger-E}\big),\\
+s_1'(\ft{}_A)=s_1(\ft{}_A)+\big[s_0\delta_1\ft{}_A-gC^C{}_{AB}\ghc^B\delta_1\ft{}_C\big]-gC^C{}_{AB}\big[\delta_1(\ghc^B\ft{}_C)-\ghc^B\delta_1\ft{}_C\big]\overset{\eqref{s07:eq:s1f}}{=}0
+.
+\end{gathered}}
+\end{equation}
+{\color{blue}Pair $\ghc\ft$: by \eqref{s07:eq:d1words}, \eqref{s07:eq:s1pf}, $s_1'(\ghc^A\ft{}_B)$ is the two-site part of \eqref{s07:eq:raw} plus $s_0$ of the pair term of \eqref{s07:eq:O1}
+minus its rotation on $A,B$, which by invariance acts on $E,D$:}
+\begin{equation}\label{s07:eq:cfproof}
+{\color{blue}\begin{aligned}
+&(s_0-\text{rotation})\big(V_{+\dot a}{}^E\bar\lambda^{\dot aD}+\ii\lambda^{\ddagger-D}\ghc^E\big)\\
+&\qquad=-\partial_{+\dot a}\ghc^E\bar\lambda^{\dot aD}-2\bar\lambda_{\dot a}{}^E\bar\lambda^{\dot aD}+(\nabla_{+\dot a}\bar\lambda^{\dot a})^D\ghc^E-\tfrac{\ii g}2C^E{}_{XY}\lambda^{\ddagger-D}\ghc^X\ghc^Y,\\
+&s_1'(\ghc^A\ft{}_B)=\tfrac{g^2}{16\pi^2}C^A{}_{EG}\kappa^{GH}C_{BDH}\big[(1-1)(\nabla_{+\dot a}\bar\lambda^{\dot a})^D\ghc^E+(1-1)\bar\lambda^{\dot aD}\partial_{+\dot a}\ghc^E+(2+2)\bar\lambda_{\dot a}{}^D\bar\lambda^{\dot aE}\big]\\
+&\hphantom{s_1'(\ghc^A\ft{}_B)=}+\tfrac{\ii g^3}{16\pi^2}\big[C^A{}_{XG}C_{BDH}C^{GH}{}_Y+\tfrac12C^A{}_{EG}C_{BD}{}^GC^E{}_{XY}\big]\lambda^{\ddagger-D}\ghc^X\ghc^Y,\\
+&C^A{}_{EG}C_{BD}{}^G\bar\lambda_{\dot a}{}^D\bar\lambda^{\dot aE}=-C^A{}_{FC}C^F{}_{BE}\bar\lambda_{\dot a}{}^C\bar\lambda^{\dot aE};
+\end{aligned}}
+\end{equation}
+{\color{blue}the $g^3$ bracket vanishes by Jacobi: \eqref{s07:eq:cf} at every order (\ghkey{dr-cf-exact}{su(3), every colour component}); second form by \eqref{eq:gaugino-equiv}, $\int_{R_1}\dd^2r=\tfrac12$.
+Pair $\ft\ft$: \eqref{s07:eq:d1words}, \eqref{s07:eq:s1pf} and the rule on $\ghc\ft\ft$ give}
+\begin{equation}\label{s07:eq:ffproof}
+{\color{blue}\begin{aligned}
+s_1'(\ft{}_A\ft{}_B)&=\big[s_1(\ft{}_A\ft{}_B)-s_1(\ft{}_A)\ft{}_B-\ft{}_As_1(\ft{}_B)\big]\\
+&\quad-gC^C{}_{AD}\big[\delta_1(\ghc^D\ft{}_B)-\ghc^D\delta_1\ft{}_B\big]\ft{}_C-gC^C{}_{BD}\big[\delta_1(\ghc^D\ft{}_A)-\ghc^D\delta_1\ft{}_A\big]\ft{}_C,\\
+&\text{second line}\big|_{\ghc=\Phi^\ddagger=0}=\tfrac{g^3}{16\pi^2}\big(C_{AZU}C_X{}^{UV}C_{BYV}-C_{AYU}C_X{}^{UV}C_{BZV}\big)V_{+\dot a}{}^X\bar\lambda^{\dot aY}f_{++}{}^Z,
+\end{aligned}}
+\end{equation}
+{\color{blue}minus the last line of \eqref{s07:eq:ffg3}, at $g^3$ and $g^4$ (\ghkey{dr-wch}{su(3)}). At $\ghc=\Phi^\ddagger=0$, $\sOsevenEOM{}=\ii s_0\lambda^{\ddagger-}$ and $s_0V_{+\dot a}=-2\bar\lambda_{\dot a}$ put
+$f_{++}\sOsevenEOM{}$, $V\nabla\sOsevenEOM{}$, $VV\sOsevenEOM{}$ in $\im s_0$; \eqref{s07:eq:ffg2}--\eqref{s07:eq:ffg4} leave \eqref{s07:eq:ff}.} Figure~\ref{s07:fig:cell}.
 \end{proof}
 
 \begin{figure}[!htb]
@@ -267,61 +346,11 @@ in \eqref{s07:eq:s1f} (\ghkey{dr-open}{open-index evaluation}); Figure~\ref{s07:
   \fill[RoyalBlue] (4.1,0) circle (1.4pt) node[below=2pt, font=\scriptsize] {$(\nabla_+{}^{\dot a}\ghc)^E(x_2)$};
   \draw[decorate, decoration={brace, amplitude=3pt}] (0.03,0.42) -- (1.77,0.42) node[midway, above=3pt, font=\scriptsize] {$r_1$};
   \draw[decorate, decoration={brace, amplitude=3pt}] (1.83,0.42) -- (4.07,0.42) node[midway, above=3pt, font=\scriptsize] {$r_2$};
-  \node[rblk, anchor=west] at (7.0,0) {$\displaystyle s_1'(\ghc^A\ft{}_B)\equiv-\frac{g^2}{8\pi^2}C^A{}_{FC}C^F{}_{BE}\int_{R_1}\!\dd^2r\,(\nabla_{+\dot a}\ghc)^C(\nabla_+{}^{\dot a}\ghc)^E$};
+  \node[blk, anchor=west] at (7.0,0) {$\displaystyle s_1'(\ghc^A\ft{}_B)\equiv-\frac{g^2}{8\pi^2}C^A{}_{FC}C^F{}_{BE}\int_{R_1}\!\dd^2r\,(\nabla_{+\dot a}\ghc)^C(\nabla_+{}^{\dot a}\ghc)^E$};
 \end{tikzpicture}
 \caption{Theorem~\ref{thm:puresym-s1}, \eqref{s07:eq:cf}: the bilocal $\ghc^A(x')\ft{}_B(x'')$ outputs two covariant ghost derivatives at $x_1,x_2$
 on the segment, averaged over the cell $R_1$ (Definition~\ref{def:R1}).}
 \label{s07:fig:cell}
-\end{figure}
-
-\begin{corollary}[Glueball to all orders in $g$; Casimirs enter here]\label{s07:cor:glueball}
-With $\kappa^{AB}C^E{}_{AF}C^F{}_{BG}=\kappa^{AB}C^F{}_{AG}C^E{}_{BF}=-C_2(\fg)\delta^E{}_G$:
-\begin{resultbox}
-\begin{align}
-s_1\big(\kappa^{AB}\ft{}_A\ft{}_B\big)&=2C_2(\fg)\alpha_g\,\kappa_{AB}(\nabla_{+\dot a}\ft)^A\bar\lambda^{\dot aB}+s_0\mathcal B^{(1)}_{\rm glue},\\
-Q_1\big(\kappa_{AB}f_{++}{}^Af_{++}{}^B\big)&=2C_2(\fg)\alpha_g\,\Theta_1,\label{s07:eq:glue}\\
-\mathcal B^{(1)}_{\rm glue}&=\tfrac{\ii}{2}C_2(\fg)\alpha_g\Big[\tfrac43f_{++}{}^B\lambda^{\ddagger-}{}_B-\tfrac23V_{+\dot a}{}^B(\nabla_+{}^{\dot a}\lambda^{\ddagger-})_B+\tfrac g2C^E{}_{CD}V_{+\dot a}{}^CV_+{}^{\dot aD}\lambda^{\ddagger-}{}_E\Big].\label{s07:eq:bglue}
-\end{align}
-\end{resultbox}
-\end{corollary}
-\origin{operator cut $\Cop$: (a1)+(a2)+(b1) at $g^2$, five families at $g^3$, pentagons at $g^4$; $\Cdef=0$;
-operator counterterm $\FO$: $\delta_1(\kappa^{AB}\ft{}_A\ft{}_B)=-\mathcal B^{(1)}_{\rm glue}$.}
-
-\begin{proof}
-At $\ghc=\Phi^\ddagger=0$, $s_0\lambda^{\ddagger-}{}_B=-\ii\sOsevenEOM{_B}$, so the right side is
-\[
-\tfrac12C_2(\fg)\alpha_g\big(4\Theta_1+\tfrac43\Theta_2-\tfrac23\Theta_3+\tfrac12\Theta_4\big);
-\]
-Leibniz, invariance of $\kappa$ and $X^{\dot a}Y^{\dot b}-X^{\dot b}Y^{\dot a}=\varepsilon^{\dot a\dot b}X_{\dot c}Y^{\dot c}$ give, to all orders in $g$,
-\begin{equation}\label{s07:eq:tdrel}
-\Theta_1+2\Theta_2-\Theta_3+\tfrac12\Theta_4=\partial_{+\dot a}\big(\kappa_{AB}(\partial_{+\dot b}V_+{}^{\dot bA})\bar\lambda^{\dot aB}+V_+{}^{\dot aB}(\partial_{+\dot b}\bar\lambda^{\dot b})_B\big).
-\end{equation}
-On $(\Theta_1,\Theta_2,\Theta_3)$, independent at two and three fields (\ghkey{dr-fierz}{check}); boxes, quartic, curvature, hat-gluon triangles, bubbles at $g^3$:
-\begin{equation}\label{s07:eq:gluesum}
-\begin{aligned}
-g^2&:\ (\mathrm{a1})+(\mathrm{a2})+(\mathrm{b1})=\big(\tfrac43,\tfrac83,0\big)+\big(\tfrac83,\tfrac83,-\tfrac23\big)+(0,-4,0)=\big(4,\tfrac43,-\tfrac23\big),\\
-g^3&:\ \big(\tfrac43,3,-\tfrac23\big)+(3,4,-1)+\big(-\tfrac13,-\tfrac23,1\big)+(-5,-15,5)+(4,8,-4)=\big(3,-\tfrac23,\tfrac13\big)\overset{\eqref{s07:eq:tdrel}}{\equiv}\big(4,\tfrac43,-\tfrac23\big),\\
-g^4&:\ \text{lin}\cdot\text{lin}+\text{lin}\cdot\text{nl}+\text{nl}\cdot\text{nl}=-\tfrac7{48}+\tfrac{19}{48}-\tfrac{30}{48}=-\tfrac38=-\tfrac12+\big(\tfrac16-\tfrac16\big)+\tfrac18\ \text{ on }VVV\bar\lambda,\\
-&\phantom{g^4:}\ \ \text{lin, nl: the parts of each }\ft\text{ linear, quadratic in }V .
-\end{aligned}
-\end{equation}
-The ghost--$\lambda^{\ddagger-}$ graphs give $\ii\big[\tfrac23(\partial_{+\dot a}\ghc)^B(\partial_+{}^{\dot a}\lambda^{\ddagger-})_B+(\tfrac23-2\cdot\tfrac12)gC^E{}_{CD}(\partial_{+\dot a}\ghc^C)V_+{}^{\dot aD}\lambda^{\ddagger-}{}_E\big]$,
-the ghost part of $s_0\mathcal B^{(1)}_{\rm glue}$; $V_{-\dot a},\lambda_a,\partial_{-\dot a}$ cancel (\ghkey{dr-offshell}{off-shell graphs}, \ghkey{dr-glue4}{$g^4$}); Figure~\ref{s07:fig:orders}.
-\end{proof}
-
-\begin{figure}[!htb]
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm]
-  \node[blk] (g2) at (0,1.0) {$g^2$:\ \ $(4,\tfrac43,-\tfrac23)$};
-  \node[blk] (g3) at (0,0) {$g^3$:\ \ $(3,-\tfrac23,\tfrac13)\overset{\eqref{s07:eq:tdrel}}{\equiv}(4,\tfrac43,-\tfrac23)$};
-  \node[blk] (g4) at (0,-1.0) {$g^4$:\ \ $-\tfrac38$ on $VVV\bar\lambda$, the $\nabla$-completion};
-  \node[gblk] (th) at (7.4,0) {$\tfrac12C_2(\fg)\alpha_g\big(4\Theta_1+\tfrac43\Theta_2-\tfrac23\Theta_3+\tfrac12\Theta_4\big)$};
-  \node[rblk] (res) at (7.4,-1.3) {$Q_1(\kappa_{AB}f_{++}{}^Af_{++}{}^B)=2C_2(\fg)\alpha_g\,\Theta_1$};
-  \foreach \n in {g2,g3,g4}{\draw[farr] (\n.east) -- (th.west);}
-  \draw[farr] (th) -- node[flab, right] {mod $\im s_0$, \eqref{s07:eq:tdrel}} (res);
-\end{tikzpicture}
-\caption{Corollary~\ref{s07:cor:glueball}: the coefficients on $(\Theta_1,\Theta_2,\Theta_3)$ order by order in $g$, \eqref{s07:eq:gluesum}, are one covariant class.}
-\label{s07:fig:orders}
 \end{figure}
 
 \begin{proposition}[Elementary non-BPS letters]\label{prop:nonbps}
@@ -331,8 +360,12 @@ Under the hypotheses of Theorem~\ref{thm:puresym-s1}, for every local $\mathcal 
 s_1V_{-\dot a}{}^A=s_1\lambda_\pm{}^A=s_1D^A=s_1(\nabla_{-\dot a}\ghc)^A=s_1\big({-D^A}+\ii f_{\bar+\bar-}{}^A\big)=s_1\big(\ii f_{\bar-\bar-}{}^A\big)=0,\\
 s_1\big(\ghc^AV_{-\dot b}{}^B\big)=s_1\big(\ghc^A(\nabla_{-\dot b}\ghc)^B\big)=s_1\big(\ghc^A\lambda_-{}^B\big)=0,\qquad
 s_1(s_0\mathcal W)=-s_0(s_1\mathcal W),\\
-\rbox{s_1\big(\ghc^A\lambda_+{}^B\big)=-\frac{\ii g^2}{32\pi^2}\,C^A{}_{DG}\kappa^{GH}C^B{}_{CH}\,\bar\lambda^{\dot aC}V_{-\dot a}{}^D}
+s_1\big(\ghc^A\lambda_+{}^B\big)=-\frac{\ii g^2}{32\pi^2}\,C^A{}_{DG}\kappa^{GH}C^B{}_{CH}\,\bar\lambda^{\dot aC}V_{-\dot a}{}^D
 \end{gathered}
+\end{equation}
+{\color{blue}and with $\delta_1(\ghc^A\lambda_+{}^B)=0$ and $\delta_1$ on the pair $\ghc^A\big(s_0\lambda_+{}^B-gC^B{}_{DE}\ghc^D\lambda_+{}^E\big)$ fixed by $\delta_1\big(s_0(\ghc^A\lambda_+{}^B)\big)=s_1(\ghc^A\lambda_+{}^B)$:}
+\begin{equation}\label{s07:eq:nonbps-abs}
+{\color{blue}\rbox{s_1'\big(\ghc^A\lambda_+{}^B\big)=0,\qquad s_1'\big(s_0(\ghc^A\lambda_+{}^B)\big)=0 .}}
 \end{equation}
 \end{proposition}
 \origin{$\Cop=0$; on $\lambda_+$: $\Cdef|_{\xi^2}+\hbar\FS=0$; on $\ghc^A\lambda_+{}^B$: SUSY defect cut $\CdefS$ with $S_{\lambda\ghc'}$ at $O(\xi^2)$; descendants: $\shb^2=0$.}
@@ -345,4 +378,12 @@ Lemma~\ref{lem:pp}(b): ${\color{blue}\mathfrak E}_\sharp(\Phi)=0$ on non-BPS let
 \end{equation*}
 (antifield bubble, restoring counterterm); $s_1(s_0\mathcal W)$ is order $\hbar$ of $\shb^2=0$. Ghost number kills $\Delta_0(\ghc\Phi)$ at $O(\xi)$, chirality the
 $S_{\lambda\ghc'}$--$\Delta_0$ box on $\ghc^AV_{-\dot b}{}^B$, $\ghc^A\lambda_-{}^B$; its two orientations on $\ghc^A\lambda_+{}^B$ give the value.
+\begin{equation}\label{s07:eq:nonbps-proof}
+{\color{blue}\begin{gathered}
+\mathcal W=\ghc^A\lambda_+{}^B:\quad s_0\mathcal W=-\ghc^A\big(-D^B+\ii f_{+-}{}^B\big)+(\ghc\ghc\lambda_+\text{ terms})\ \ \eqref{s03:eq:Qminus},\\
+D\text{ appears in no word where }\delta_1\text{ is fixed above},\\
+s_1'\mathcal W=s_1\mathcal W+s_0(0)-s_1\mathcal W=0,\\
+s_1'(s_0\mathcal W)=s_1(s_0\mathcal W)+s_0\delta_1(s_0\mathcal W)-\delta_1(s_0^2\mathcal W)=-s_0s_1\mathcal W+s_0s_1\mathcal W=0 .
+\end{gathered}}
+\end{equation}
 \end{proof}

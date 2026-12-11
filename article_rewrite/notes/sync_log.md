@@ -50,3 +50,15 @@ again before committing, snapshot the live folder and port every hunk since the 
 - Live author folder checked before commit: no files newer than the axiomatic Paper I sources.
 - Def 3.8 / Prop 3.10: exact vs weak preservation of (BPS_r, d_r); Cor 4.7 split into coupling relabeling (weak) + s_0-commutator (exact).
 - §5: four-step derivation of (5.10) Z factors with vertex graphs (c1),(c2); BRST graphs (t1),(t2),(u1)-(u5); all 12 Ward graphs; subgraphs (m1)-(m7). Glueball example moved to Appendix A.
+
+## 2026-12-11 (later) — Paper I axiomatic: absorbing redefinitions, open-colour orders, §7 scope, no new notation
+- Live author folder checked before commit: no files newer than the axiomatic Paper I sources; origin/main = 05ac396.
+- §6: s_1(c^A f̃_B) red-boxed (6.10); order-by-order table (finitely many fields per letter/pair); δ_1 on words (one-site + pair);
+  δ_1 f̃ = (ig²C₂/8π²)λ‡⁻ (λ‡ part of f̃ rescaled by 1+½C₂α_għ) ⇒ s_1'(f̃)=0 exactly; s_1'(c f̃) = −(g²/4π²)CCλ̄λ̄ exactly;
+  s_1'(f̃f̃) via the Wch cancellation at g³, g⁴ (stage38/s0_algebra, stage38/ff_g4_open: 588 graphs, residual 1e-14).
+- Prop 6.7: δ_1(s_0(cλ_+)) := s_1(cλ_+) ⇒ s_1'(cλ_+) = s_1'(s_0(cλ_+)) = 0.
+- Glueball corollaries (old 6.6, 9.7) to Appendix A, Θ_i written out; θ′ → w; §9 without 𝔐, N_δ, N_c, (·|·), 𝓜, 𝓤.
+- §7: k-letter decomposition; two-letter part at all g proved; k≥3 parts as graph data (m+n=1 from stage38/deriv_g3).
+- §5 Calc 5.4: ξ² census of all rings with ω ≥ 0 (stage38/xi2_classes): (m8) Δ_SUSY–S_{λc'}–gCcλλ‡ = 0 (collapse + Fierz), with a gluon
+  on the ghost line = 0, on λ = +⅛ħC₂α_g W; (m9), (m10) λλD‡ = 0; (m11) λ‡λ‡c = 0; ext. c' convergent. New eq (5.24):
+  −¼ − ⅜ + ⅛ = −½ = V part of ∇_μλ in (m5). Values of (5.23), (5.25), S_1^susy unchanged.

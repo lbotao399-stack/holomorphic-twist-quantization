@@ -3,9 +3,8 @@
 % Continuation: fully covariant matter-fermion kinetic term (stage36/ch3_1_4 variant H), author comment 3.
 % Local macros carry the prefix sOnine.
 % ============================================================================================
-\providecommand{\sOninepair}[2]{\big(#1\big|#2\big)}
-\providecommand{\sOnineM}{\mathcal M}
-\providecommand{\sOnineU}{\mathcal U}
+\providecommand{\sOninepair}[2]{{\color{blue}\partial_{+\dot a}#1(x_1)\,\partial_+{}^{\dot a}#2(x_2)}}
+\providecommand{\sOnineR}{{\color{blue}\int_{R_1}\!\dd r_1\dd r_2\,}}
 
 \section{General \texorpdfstring{$\mathcal N=1$}{N=1} gauge theories}\label{sec:general}
 
@@ -64,12 +63,13 @@ In Definition~\ref{def:general}, with $\Delta_{\rm BRST}=\Delta_0|_{\xi^0}$ (Def
 \origin{BRST defect cut $\CdefB$ of every matter graph; the antisymmetric generator $\delta t_C-t_C^{\mathsf T}\delta$ enters $\Delta_{\rm BRST}$ with coefficient $0$.}
 
 \begin{proof}
-$\mathfrak M:=\delta\otimes C_d\gamma^M$; $s_{\rm BRST}\nabla_M\Psi=-\ii g\ghc^C\mathcal T_C\nabla_M\Psi$ for every $M$; scalar, Yukawa, $W$, $\Wb$ terms are invariant at every $d$;
+$s_{\rm BRST}\nabla_M\Psi=-\ii g\ghc^C\mathcal T_C\nabla_M\Psi$ for every $M$; scalar, Yukawa, $W$, $\Wb$ terms are invariant at every $d$;
 $P_L^{\mathsf T}C_d=C_dP_L$, $\bar\gamma^\mu P_L=P_R\bar\gamma^\mu$, $\hat\gamma^m\gamma_5=\gamma_5\hat\gamma^m$:
 \begin{align*}
-\Delta_{\rm BRST}&=-\tfrac12s_{\rm BRST}\!\int\!\Psi^{\mathsf T}\mathfrak M\nabla_M\Psi=\tfrac{\ii g}2\!\int\!\ghc^C\Psi^{\mathsf T}{\color{blue}\big(\mathcal T_C^{\mathsf T}\mathfrak M+\mathfrak M\mathcal T_C\big)}\nabla_M\Psi,\\
-\mathcal T_C^{\mathsf T}\mathfrak M+\mathfrak M\mathcal T_C&=t_C^{\mathsf T}\delta\otimes C_d(P_L\gamma^M-\gamma^MP_R)+\delta t_C\otimes C_d(\gamma^MP_L-P_R\gamma^M)
-\\
+\Delta_{\rm BRST}&=-\tfrac12s_{\rm BRST}\!\int\!\Psi^{\mathsf T}{\color{blue}(\delta\otimes C_d\gamma^M)}\nabla_M\Psi\\
+&=\tfrac{\ii g}2\!\int\!\ghc^C\Psi^{\mathsf T}{\color{blue}\big(\mathcal T_C^{\mathsf T}(\delta\otimes C_d\gamma^M)+(\delta\otimes C_d\gamma^M)\mathcal T_C\big)}\nabla_M\Psi,\\
+{\color{blue}\mathcal T_C^{\mathsf T}(\delta\otimes C_d\gamma^M)+(\delta\otimes C_d\gamma^M)\mathcal T_C}&=t_C^{\mathsf T}\delta\otimes C_d(P_L\gamma^M-\gamma^MP_R)\\
+&\quad+\delta t_C\otimes C_d(\gamma^MP_L-P_R\gamma^M)\\
 &=0\ \ (M=\mu),\qquad \big(\delta t_C+t_C^{\mathsf T}\delta\big)\otimes C_d\hat\gamma^m\gamma_5\ \ (M=m).\qedhere
 \end{align*}
 \end{proof}
@@ -183,42 +183,43 @@ Y_2=\sqrt2g\,\phi^I(\delta t_E)_{KI}\,\bar\lambda^EP_R\Psi^K,\qquad \langle\phi^
 \step{3}{Integral}
 One evanescent numerator $\hat\ell^2$ per triangle; Feynman parameters are the coordinates of $R_1$, $x_{1,2}$ of \eqref{eq:R1}, phases \eqref{s03:eq:R1-phase}:
 \begin{equation}\label{s09:eq:konint}
-\lim_{d\to4}\int\!\frac{\dd^d\ell}{(2\pi)^d}\,\frac{\hat\ell^2}{(\ell^2+\Delta_r)^3}=-\frac1{32\pi^2},\qquad
-\sOninepair XY:=\int_{R_1}\!\dd r_1\dd r_2\,(\partial_{+\dot a}X)(x_1)\,(\partial_+{}^{\dot a}Y)(x_2).
+\lim_{d\to4}\int\!\frac{\dd^d\ell}{(2\pi)^d}\,\frac{\hat\ell^2}{(\ell^2+\Delta_r)^3}=-\frac1{32\pi^2}.
 \end{equation}
 \step{4}{Value}
-With $N_\delta:=\delta^{JM}\delta_{KL}(t_C)^K{}_I(t_E)^L{}_M$, $N_{\rm c}:=(t_C)^K{}_I(t_E)^J{}_K$; each vertex order of $\Delta_{\rm BRST}Y_2$ contributes $\frac12$:
+Each vertex order of $\Delta_{\rm BRST}Y_2$ contributes $\frac12$:
 \begin{equation}\label{s09:eq:konpanels}
-(\mathrm{a1})=-\frac{\ii\sqrt2g^2}{32\pi^2}\,N_\delta\,\sOninepair{\ghc^C}{\ghc^E},\qquad
-(\mathrm{a2})+(\mathrm{a3})=\frac{\ii\sqrt2g^2}{32\pi^2}\,\big(N_\delta+N_{\rm c}\big)\sOninepair{\ghc^C}{\ghc^E},
+\begin{aligned}
+(\mathrm{a1})&=-\frac{\ii\sqrt2g^2}{32\pi^2}\,{\color{blue}\delta^{JM}\delta_{KL}(t_C)^K{}_I(t_E)^L{}_M}\sOnineR\sOninepair{\ghc^C}{\ghc^E},\\
+(\mathrm{a2})+(\mathrm{a3})&=\frac{\ii\sqrt2g^2}{32\pi^2}\,{\color{blue}\big(\delta^{JM}\delta_{KL}(t_C)^K{}_I(t_E)^L{}_M+(t_C)^K{}_I(t_E)^J{}_K\big)}\sOnineR\sOninepair{\ghc^C}{\ghc^E},
+\end{aligned}
 \end{equation}
 \begin{equation}\label{s09:eq:konishi}
-\rbox{(\mathrm{a1})+(\mathrm{a2})+(\mathrm{a3})=s_1\big(\bar\phi_I\psit{}^J\big)=\frac{\ii\sqrt2g^2}{32\pi^2}(t_C)^K{}_I(t_E)^J{}_K\,\sOninepair{\ghc^C}{\ghc^E}
-\equiv\frac{\ii\sqrt2g^2}{16\pi^2}(t_C)^K{}_I(t_E)^J{}_K\,\bar\lambda_{\dot a}{}^C\bar\lambda^{\dot aE}}
+\rbox{\begin{aligned}(\mathrm{a1})+(\mathrm{a2})+(\mathrm{a3})=s_1\big(\bar\phi_I\psit{}^J\big)&=\frac{\ii\sqrt2g^2}{32\pi^2}(t_C)^K{}_I(t_E)^J{}_K\,\sOnineR\sOninepair{\ghc^C}{\ghc^E}\\
+&\equiv\frac{\ii\sqrt2g^2}{16\pi^2}(t_C)^K{}_I(t_E)^J{}_K\,\bar\lambda_{\dot a}{}^C\bar\lambda^{\dot aE}\end{aligned}}
 \end{equation}
-Real basis: $N_\delta=-N_{\rm c}$, (a1) $=$ total, (a2) $+$ (a3) $=0$. Derivative weights $\int_{R_1}(1-r_1)=\frac13$, $\int_{R_1}(1-r_1-r_2)=\frac16$:
+Real basis: {\color{blue}$\delta^{JM}\delta_{KL}(t_C)^K{}_I(t_E)^L{}_M=-(t_C)^K{}_I(t_E)^J{}_K$}, (a1) $=$ total, (a2) $+$ (a3) $=0$. Derivative weights $\int_{R_1}(1-r_1)=\frac13$, $\int_{R_1}(1-r_1-r_2)=\frac16$:
 \begin{equation}\label{s09:eq:kond}
-s_1\big(\partial_{+\dot b}\bar\phi_I\,\psit{}^J\big)=\frac{\ii\sqrt2g^2}{32\pi^2}\,N_{\rm c}\Big[\tfrac13\big(\partial_{+\dot b}\partial_{+\dot a}\ghc^C\big)\big(\partial_+{}^{\dot a}\ghc^E\big)+\tfrac16\big(\partial_{+\dot a}\ghc^C\big)\big(\partial_{+\dot b}\partial_+{}^{\dot a}\ghc^E\big)\Big].
+s_1\big(\partial_{+\dot b}\bar\phi_I\,\psit{}^J\big)=\frac{\ii\sqrt2g^2}{32\pi^2}\,{\color{blue}(t_C)^K{}_I(t_E)^J{}_K}\Big[\tfrac13\big(\partial_{+\dot b}\partial_{+\dot a}\ghc^C\big)\big(\partial_+{}^{\dot a}\ghc^E\big)+\tfrac16\big(\partial_{+\dot a}\ghc^C\big)\big(\partial_{+\dot b}\partial_+{}^{\dot a}\ghc^E\big)\Big].
 \end{equation}
 \end{calculation}
 \origin{SUSY defect cut $\CdefS$ (a1) $+\,\CdefB$ (a2), (a3); real $\cR$: SUSY defect cut $\CdefS$ alone; $\Cop=\FS=\FO=0$. Trace $I=J$: the Konishi coefficient \cite{Konishi,CDSW}.}
 
 \begin{theorem}[One-loop $s_1$ on the 16 matter pairs]\label{thm:general-s1}
-Definition~\ref{def:general} at orders $g^2$, $g\Wb$, $gy$; $X,Y\in\{\ghc^A,\bar\phi_I,\psit{}^I,\ft{}_A\}$; $\sOninepair\cdot\cdot$ of \eqref{s09:eq:konint}. Then $32\pi^2s_1\big[X(x')Y(x'')\big]=K_{XY}$:
+Definition~\ref{def:general} at orders $g^2$, $g\Wb$, $gy$; $X,Y\in\{\ghc^A,\bar\phi_I,\psit{}^I,\ft{}_A\}$; $x_1,x_2$ of \eqref{eq:R1}. Then {\color{blue}$32\pi^2s_1\big[X(x')Y(x'')\big]=\int_{R_1}\dd r_1\dd r_2\,K_{XY}$}:
 \begin{resultbox}
 \begin{equation}\label{eq:all16}
 \begin{aligned}
-K_{\bar\phi_I\psit{}^J}&=\ii\sqrt2g^2(t_C)^K{}_I(t_E)^J{}_K\sOninepair{\ghc^C}{\ghc^E},\qquad
-K_{\psit{}^I\bar\phi_J}=\ii\sqrt2g^2(t_C)^I{}_K(t_E)^K{}_J\sOninepair{\ghc^C}{\ghc^E},\\
-K_{\ghc^A\ft{}_B}&=-4g^2C^A{}_{FC}C^F{}_{BE}\sOninepair{\ghc^C}{\ghc^E},\qquad
-K_{\ft{}_A\ghc^B}=-4g^2C^F{}_{AC}C^B{}_{FE}\sOninepair{\ghc^C}{\ghc^E},\\
-K_{\bar\phi_I\ft{}_B}&=-4g^2(t_E)^L{}_I(t_B)^K{}_L\sOninepair{\ghc^E}{\bar\phi_K}+4\ii g^2(t_F)^K{}_IC^F{}_{BE}\sOninepair{\bar\phi_K}{\ghc^E},\\
-K_{\ft{}_A\bar\phi_J}&=-4\ii g^2C^F{}_{AE}(t_F)^K{}_J\sOninepair{\ghc^E}{\bar\phi_K}+4g^2(t_A)^K{}_L(t_E)^L{}_J\sOninepair{\bar\phi_K}{\ghc^E},\\
-K_{\psit{}^I\ft{}_B}&=-4g^2(t_E)^I{}_L(t_B)^L{}_K\sOninepair{\ghc^E}{\psit{}^K}+4\ii g^2(t_F)^I{}_KC^F{}_{BE}\sOninepair{\psit{}^K}{\ghc^E}+4\sqrt2g\,\bar y^{IKM}(t_B)^L{}_M\sOninepair{\bar\phi_K}{\bar\phi_L},\\
-K_{\ft{}_A\psit{}^J}&=4\ii g^2C^F{}_{AE}(t_F)^J{}_K\sOninepair{\ghc^E}{\psit{}^K}-4g^2(t_A)^L{}_K(t_E)^J{}_L\sOninepair{\psit{}^K}{\ghc^E}-4\sqrt2g\,(t_A)^K{}_M\bar y^{MJL}\sOninepair{\bar\phi_K}{\bar\phi_L},\\
-K_{\psit{}^I\psit{}^J}&=-2\ii g\,(t_E)^I{}_M\bar y^{MJK}\sOninepair{\ghc^E}{\bar\phi_K}-2\ii g\,\bar y^{IKM}(t_E)^J{}_M\sOninepair{\bar\phi_K}{\ghc^E},\\
-K_{\ft{}_A\ft{}_B}&=4g^2\big(C^E{}_{AF}C^F{}_{BG}\sOninepair{\ft{}_E}{\ghc^G}-C^F{}_{AE}C^G{}_{BF}\sOninepair{\ghc^E}{\ft{}_G}\big)\\
-&\quad-8\sqrt2\,\ii g^2\big((t_A)^M{}_K(t_B)^L{}_M\sOninepair{\psit{}^K}{\bar\phi_L}-(t_A)^K{}_M(t_B)^M{}_L\sOninepair{\bar\phi_K}{\psit{}^L}\big),\\
+K_{\bar\phi_I\psit{}^J}&=\ii\sqrt2g^2(t_C)^K{}_I(t_E)^J{}_K\sOninepair{\ghc^C}{\ghc^E},\\
+K_{\psit{}^I\bar\phi_J}&=\ii\sqrt2g^2(t_C)^I{}_K(t_E)^K{}_J\sOninepair{\ghc^C}{\ghc^E},\\
+K_{\ghc^A\ft{}_B}&=-4g^2C^A{}_{FC}C^F{}_{BE}\sOninepair{\ghc^C}{\ghc^E},\\
+K_{\ft{}_A\ghc^B}&=-4g^2C^F{}_{AC}C^B{}_{FE}\sOninepair{\ghc^C}{\ghc^E},\\
+K_{\bar\phi_I\ft{}_B}&=-4g^2(t_E)^L{}_I(t_B)^K{}_L\sOninepair{\ghc^E}{\bar\phi_K}\\&\quad+4\ii g^2(t_F)^K{}_IC^F{}_{BE}\sOninepair{\bar\phi_K}{\ghc^E},\\
+K_{\ft{}_A\bar\phi_J}&=-4\ii g^2C^F{}_{AE}(t_F)^K{}_J\sOninepair{\ghc^E}{\bar\phi_K}\\&\quad+4g^2(t_A)^K{}_L(t_E)^L{}_J\sOninepair{\bar\phi_K}{\ghc^E},\\
+K_{\psit{}^I\ft{}_B}&=-4g^2(t_E)^I{}_L(t_B)^L{}_K\sOninepair{\ghc^E}{\psit{}^K}\\&\quad+4\ii g^2(t_F)^I{}_KC^F{}_{BE}\sOninepair{\psit{}^K}{\ghc^E}\\&\quad+4\sqrt2g\,\bar y^{IKM}(t_B)^L{}_M\sOninepair{\bar\phi_K}{\bar\phi_L},\\
+K_{\ft{}_A\psit{}^J}&=4\ii g^2C^F{}_{AE}(t_F)^J{}_K\sOninepair{\ghc^E}{\psit{}^K}\\&\quad-4g^2(t_A)^L{}_K(t_E)^J{}_L\sOninepair{\psit{}^K}{\ghc^E}\\&\quad-4\sqrt2g\,(t_A)^K{}_M\bar y^{MJL}\sOninepair{\bar\phi_K}{\bar\phi_L},\\
+K_{\psit{}^I\psit{}^J}&=-2\ii g\,(t_E)^I{}_M\bar y^{MJK}\sOninepair{\ghc^E}{\bar\phi_K}\\&\quad-2\ii g\,\bar y^{IKM}(t_E)^J{}_M\sOninepair{\bar\phi_K}{\ghc^E},\\
+K_{\ft{}_A\ft{}_B}&=4g^2\big(C^E{}_{AF}C^F{}_{BG}\sOninepair{\ft{}_E}{\ghc^G}\\&\quad-C^F{}_{AE}C^G{}_{BF}\sOninepair{\ghc^E}{\ft{}_G}\big)\\
+&\quad-8\sqrt2\,\ii g^2\big((t_A)^M{}_K(t_B)^L{}_M\sOninepair{\psit{}^K}{\bar\phi_L}\\&\quad-(t_A)^K{}_M(t_B)^M{}_L\sOninepair{\bar\phi_K}{\psit{}^L}\big),\\
 K_{XY}&=0\ \ \text{on}\ \ (\ghc,\ghc),\ (\ghc,\bar\phi),\ (\bar\phi,\ghc),\ (\ghc,\psit),\ (\psit,\ghc),\ (\bar\phi,\bar\phi);\qquad \partial K_{XY}/\partial y_{IJK}=0 .
 \end{aligned}
 \end{equation}
@@ -235,7 +236,7 @@ Theorem~\ref{thm:origin}; pushforward to $R_1$ (Lemma~\ref{s08:lem:cell}); densi
 \toprule
 pair, network & density on $R_1$ by origin (vertices) & sum\\
 \midrule
-$\bar\phi\psit$, $N_{\rm c}$;\ \ $N_\delta$ & Calculation~\ref{calc:konishi} & $1$;\ $0$\\
+$\bar\phi\psit$, {\color{blue}$(t_C)^K{}_I(t_E)^J{}_K$;\ \ $\delta$-paired} & Calculation~\ref{calc:konishi} & $1$;\ $0$\\
 $\psit\psit$, $(t_E)^I{}_M\bar y^{MJK}$ & $\CdefS$ ($\Delta_{\rm SUSY}[\Wb]$, $Y_2$): $1-r_1-r_2$;\ \ $\CdefB$ ($\Wb$): $r_1+r_2$ & $1$\\
 \quad $\bar y^{IKM}(t_E)^J{}_M$ & $\CdefS$: $r_1$;\ \ $\CdefB$: $1-r_1$ & $1$\\
 \quad $\delta$-paired networks & $\CdefS$ ($\Delta_{\rm SUSY}[g]$, $\Wb$): $-(r_1+r_2)$, $-(1-r_1)$;\ \ $\CdefB$: $r_1+r_2$, $1-r_1$ & $0$\\
@@ -255,18 +256,6 @@ $\psit\ft$, $\bar y^{IKM}(t_B)^L{}_M$ & $\Cop$ ($Y_1$, $\Wb$): $1-r_1-r_2$;\ \ $
 \smallskip
 $\equiv$: integration by parts on $R_1$ (\ghkey{dr-box-ibp}{box}); $\ghc\ft$, $\ft\ft$ gauge part: Theorem~\ref{thm:puresym-s1}; $y_{IJK}$: Proposition~\ref{s09:prop:W}.
 Zero pairs and every pattern of order $\le4$: \ghkey{dr-majorana-compare}{16/16 pairs}, \ghkey{dr-taylor}{Taylor check}.
-\end{proof}
-
-\begin{corollary}[Glueball $Q_1$ with matter; Casimirs enter here]\label{s09:cor:glueball}
-$C_2(\cR):=\kappa^{AB}t_At_B$, $\kappa^{AB}C^E{}_{AF}C^F{}_{BG}=-C_2(\fg)\delta^E{}_G$; modulo $\im s_0$ and field equations:
-\begin{equation}\label{eq:glueball-q1}
-\rbox{\begin{aligned}Q_1\big(\kappa_{AB}f_{++}{}^Af_{++}{}^B\big)&=\frac{g^2C_2(\fg)}{4\pi^2}\,\kappa_{AB}(\nabla_{+\dot a}f_{++})^A\bar\lambda^{\dot aB}\\&\quad-\frac{\ii\sqrt2\,g^2}{4\pi^2}\,C_2(\cR)^L{}_K(\nabla_{+\dot a}\psi_+)^K(\nabla_+{}^{\dot a}\bar\phi)_L\end{aligned}}
-\end{equation}
-\end{corollary}
-\origin{first term: operator cut $\Cop$ (Corollary~\ref{s07:cor:glueball}); second: operator cut $\Cop$ ($Pg$, $Y_1$; $sg$, $Y_1$) $+\,\CdefS$ ($Pg$) on $\ft\ft\to\psit\bar\phi$.}
-
-\begin{proof}
-$\kappa^{AB}(t_A)^M{}_K(t_B)^L{}_M=\kappa^{AB}(t_A)^K{}_M(t_B)^M{}_L\big|_{K\leftrightarrow L}=C_2(\cR)^L{}_K$ in $K_{\ft\ft}$; $X_{\dot a}Y^{\dot a}=-X^{\dot a}Y_{\dot a}$; $\int_{R_1}=\frac12$; \eqref{s08:eq:lift}; $\Phi^\ddagger=0$.
 \end{proof}
 
 \begin{proposition}[$W(\phi)$, masses and linear terms drop out]\label{s09:prop:W}
@@ -452,7 +441,7 @@ so no graph with a $y$, mass or linear vertex has a pole.}
   \node[s09w] at (1.0,-1.2) {$\CdefS$:\ $\tfrac14$};
 \end{scope}
 \end{tikzpicture}
-\caption{Order-$g^3$ graphs on $\eta^{IB}\bar\phi_I\ft{}_B$ ($\otimes$); indices $J,D,E$ open, $\bar\phi_I$ a spectator in (b1); weights: units of $\sOnineU$ \eqref{s09:eq:U}.
+\caption{Order-$g^3$ graphs on $\eta^{IB}\bar\phi_I\ft{}_B$ ($\otimes$); indices $J,D,E$ open, $\bar\phi_I$ a spectator in (b1); weights: units of \eqref{s09:eq:U}.
 Red rail at $\otimes$: operator cut; in the bulk: $\Delta_{\rm SUSY}$; wavy gluon, dashed scalar.}
 \label{s09:fig:fullg}
 \end{figure}
@@ -460,37 +449,35 @@ Red rail at $\otimes$: operator cut; in the bulk: $\Delta_{\rm SUSY}$; wavy gluo
 \begin{proposition}[Matter covariantization to all orders in $g$]\label{prop:matter-fullg}
 $\cR$ arbitrary; operator $\eta^{IB}\bar\phi_I\ft{}_B$, $\eta$ invariant; real basis of $\cR$, or block basis $\cR=\fg^{\oplus n}\oplus\cR'$ with \eqref{s09:eq:N} for complex blocks:
 \begin{equation}\label{s09:eq:hyp}
-\ii\eta^{IC}(t_A)^J{}_I+\eta^{JB}C^C{}_{BA}=0,\qquad \sOnineM^K{}_E:=\eta^{IB}(t_Bt_E)^K{}_I,\qquad \mathrm{tr}_{\cR'}\big(t_A\{t_B,t_C\}\big)=0,\qquad \ghc=\Phi^\ddagger=0 .
+\ii\eta^{IC}(t_A)^J{}_I+\eta^{JB}C^C{}_{BA}=0,\qquad \mathrm{tr}_{\cR'}\big(t_A\{t_B,t_C\}\big)=0,\qquad \ghc=\Phi^\ddagger=0 .
 \end{equation}
 To all orders in $g$ (complex blocks: modulo $(\nabla_{+\dot a}\bar\lambda^{\dot a})^E$),
 \begin{equation}\label{s09:eq:fullg}
-\rbox{s_1\big(\eta^{IB}\bar\phi_I\ft{}_B\big)=-\frac{g^2}{4\pi^2}\,\sOnineM^K{}_E\Big[(\nabla_{+\dot a}\bar\phi)_K\,\bar\lambda^{\dot aE}-\tfrac14\,\bar\phi_K\,(\nabla_{+\dot a}\bar\lambda^{\dot a})^E\Big]}
+\rbox{s_1\big(\eta^{IB}\bar\phi_I\ft{}_B\big)=-\frac{g^2}{4\pi^2}\,{\color{blue}\eta^{IB}(t_Bt_E)^K{}_I}\Big[(\nabla_{+\dot a}\bar\phi)_K\,\bar\lambda^{\dot aE}-\tfrac14\,\bar\phi_K\,(\nabla_{+\dot a}\bar\lambda^{\dot a})^E\Big]}
 \end{equation}
-$\cR=\fg$, $\eta=\kappa$ (Casimirs enter here): $\sOnineM^K{}_E=-C_2(\fg)\delta^K{}_E$, the second term lies in $\im s_0$, $s_1(\kappa^{AB}\bar\phi_A\ft{}_B)\equiv\frac{g^2C_2(\fg)}{4\pi^2}\kappa_{CD}(\nabla_{+\dot a}\bar\phi)^C\bar\lambda^{\dot aD}$.
+$\cR=\fg$, $\eta=\kappa$ (Casimirs enter here): {\color{blue}$\kappa^{IB}(t_Bt_E)^K{}_I=-C_2(\fg)\delta^K{}_E$}, the second term lies in $\im s_0$, $s_1(\kappa^{AB}\bar\phi_A\ft{}_B)\equiv\frac{g^2C_2(\fg)}{4\pi^2}\kappa_{CD}(\nabla_{+\dot a}\bar\phi)^C\bar\lambda^{\dot aD}$.
 \end{proposition}
 \origin{$g^2$: $\Cop+\CdefS$ (Theorem~\ref{thm:general-s1}); $g^3$: operator cut $\Cop$ (a1)--(b1) $+\,\CdefS$ (b2), (b3); complex blocks: $+\,\FS$ of \eqref{s09:eq:N}; $g^{\ge4}$: $0$.}
 
 \begin{proof}
 $g^2$: invariance gives $\eta^{IB}C^F{}_{BE}=-\ii\eta^{KF}(t_E)^I{}_K$, hence in \eqref{eq:all16}
 \begin{equation*}
-\eta^{IB}K_{\bar\phi_I\ft{}_B}=4g^2\sOnineM^K{}_E\big[\sOninepair{\bar\phi_K}{\ghc^E}-\sOninepair{\ghc^E}{\bar\phi_K}\big],
+\eta^{IB}K_{\bar\phi_I\ft{}_B}=4g^2{\color{blue}\eta^{IB}(t_Bt_E)^K{}_I}\big[\sOninepair{\bar\phi_K}{\ghc^E}-\sOninepair{\ghc^E}{\bar\phi_K}\big],
 \end{equation*}
 and $\int_{R_1}=\frac12$, $\partial_{+\dot a}\ghc\mapsto-2\bar\lambda_{\dot a}$ give the first term; at $\ghc=0$ the field-equation part of $\bar\lambda\equiv-\frac12\nabla\ghc$ (Proposition~\ref{prop:gaugino-equiv}) gives the second.
 
-$g^3$: Figure~\ref{s09:fig:fullg}, both vertex orders, in units of the $g^3$ part of the first term; $(\mathrm ak):=(\mathrm ak\text{-i})+(\mathrm ak\text{-ii})$, likewise $(\mathrm bk)$:
+$g^3$: Figure~\ref{s09:fig:fullg}, {\color{blue}each graph summed over its two vertex orders, in units of the $g^3$ part of the first term,}
 \begin{equation}\label{s09:eq:U}
-\sOnineU:=-\frac{\ii g^3}{4\pi^2}\,\eta^{IB}(t_Et_Bt_D)^J{}_I\,\bar\phi_J\,V_{+\dot a}{}^E\bar\lambda^{\dot aD},
+{\color{blue}-\frac{\ii g^3}{4\pi^2}\,\eta^{IB}(t_Et_Bt_D)^J{}_I\,\bar\phi_J\,V_{+\dot a}{}^E\bar\lambda^{\dot aD}:}\qquad
+(\mathrm{a1})+(\mathrm{a2})+(\mathrm{a3})+(\mathrm{a4})+(\mathrm{b1})+(\mathrm{b2})+(\mathrm{b3})=\tfrac{11}{24}+\tfrac58+\tfrac16=\tfrac54=1+\tfrac14 ;
 \end{equation}
-\begin{equation}\label{s09:eq:g3sum}
-\rbox{(\mathrm{a1})+(\mathrm{a2})+(\mathrm{a3})+(\mathrm{a4})+(\mathrm{b1})+(\mathrm{b2})+(\mathrm{b3})=\Big(\tfrac{11}{24}+\tfrac58+\tfrac16\Big)\sOnineU=\tfrac54\,\sOnineU=\big(1+\tfrac14\big)\sOnineU}
-\end{equation}
-$1$ completes $\partial\bar\phi\to\nabla\bar\phi$; $\frac14$ completes $\partial\bar\lambda\to\nabla\bar\lambda$ by invariance, $(t_F)^J{}_K\sOnineM^K{}_E=\ii\sOnineM^J{}_GC^G{}_{FE}$.
+$1$ completes $\partial\bar\phi\to\nabla\bar\phi$; $\frac14$ completes $\partial\bar\lambda\to\nabla\bar\lambda$ by invariance, {\color{blue}$(t_F)^J{}_K\eta^{IB}(t_Bt_E)^K{}_I=\ii\eta^{IB}(t_Bt_G)^J{}_IC^G{}_{FE}$}.
 
 $g^{\ge4}$: $\omega=1-N_{V,\rm ext}\le-1$ (Calculation~\ref{s08:calc:extV}). Complex blocks: $\Delta_{\rm BRST}\neq0$ needs, with $\FS(\cdot)\ni2\ii\eta^{IB}\bar\phi_I\{\hbar S_1,\lambda^{\ddagger-}{}_B\}$,
 \begin{equation}\label{s09:eq:N}
 \hbar\,S_1\ni\int\dd^4x\,N_{ABE}\lambda_-{}^A\bar\lambda^BV_+{}^E,\qquad s_{\rm BRST}\big(N_{ABE}\lambda_-{}^A\bar\lambda^BV_+{}^E\big)=-\big\langle\Delta_{\rm BRST}\big\rangle_{\ghc\lambda\bar\lambda},
 \end{equation}
-which closes \eqref{s09:eq:g3sum} for the adjoint in a complex basis (\ghkey{dr-g3-restoring}{ratio $1.000000$}); $N_{ABE}=0$ in a real basis.
+which closes \eqref{s09:eq:U} for the adjoint in a complex basis (\ghkey{dr-g3-restoring}{ratio $1.000000$}); $N_{ABE}=0$ in a real basis.
 \end{proof}
 
 \begin{corollary}[Assembled covariant classes]\label{s09:cor:classes}
