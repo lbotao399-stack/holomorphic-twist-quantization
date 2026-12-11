@@ -37,3 +37,10 @@ again before committing, snapshot the live folder and port every hunk since the 
 - III orientation: Ω∧d²x⁻=+8dx⁰∧dx¹∧dx²∧dx³ in the new labels; C² keeps the orientation of −Ω∧d²x⁻, so ∫_{C²}Ω∧d²x⁻f=−8∫d⁴x f,
   S_hol, the twist map and ∫_{S³}Ω∧ω_BM=1 are unchanged (checked numerically); d(Ω∧ω_BM)=−⅛δ⁽⁴⁾Ω∧d²x⁻.
 - II, III: κ normalization line (C₂=h^∨; su_N: κ=2tr_N=δ); II §8: T_A^{(𝒳)} → t_A^{(𝒳)}.
+
+## 2026-12-10 — Paper I axiomatic: f_ab lowering, explicit R_1, lift at hbar^0, change-of-prescription identity
+- Live author folder checked: no files newer than the previous entry; origin/main = 2564d20.
+- f_ab := −i(S_L)_a^c ε_{bc} f (indices lowered with the latter index of ε; value and right side unchanged, checked numerically).
+- R_1 (pure SYM, Feynman gauge) = C₂α_g{S_cl, ⅓S_V − ¼∫κ((γ5ξ)λ‡)((γ5ξ)λ‡)} from s05:eq:qmesum; s_0S_1 = −R_1.
+- [O]'|_{ħ⁰} = [O]|_{ħ⁰} = O^♯ (one lift); S'_tot = S_tot ⇒ id + Σħ^k(·)_k = Z_δ^{-1}Z_δ'.
+- Prop 3.9 written with ½{S'_tot,S'_tot}_d, {S_tot, S'_tot − S_tot}_d; no σ_ε, no X.
