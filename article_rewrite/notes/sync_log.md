@@ -30,3 +30,10 @@ again before committing, snapshot the live folder and port every hunk since the 
 - Paper I: σ⁰=i, γ=−iσ, γ₅=−γ⁰γ¹γ²γ³, λ=(λ,−λ̄) (ABJ sign follows); κ normalization, f_ab and f̄; no T_A; Ψ_LF/B′ elimination;
   𝔈_♯; 𝒪,𝒪′; F_d((ε)); ε^{−k}; RG-flow figure; Z_δ graded basis change; graded RME; Prop. 3.11 (continuations = finite renormalizations);
   abstract Q_1 sentence; one equation per map block. Papers II, III rebuilt for cross-references.
+
+## 2026-12-10 — Papers II and III axiomatic: spinor convention of Paper I, in blue
+- Live author folder checked: no files newer than the previous entry; origin/main = e66b2e4.
+- II, III: σ⁰=i, σ̄=(i,−σ_j), ∂_{+\dot+}=∂₃+i∂₀, ∂_{−\dot−}=−∂₃+i∂₀; III: γ=−i(0 σ; σ̄ 0), x^{+\dot+}=−(x³−ix⁰), x^{−\dot−}=x³+ix⁰.
+- III orientation: Ω∧d²x⁻=+8dx⁰∧dx¹∧dx²∧dx³ in the new labels; C² keeps the orientation of −Ω∧d²x⁻, so ∫_{C²}Ω∧d²x⁻f=−8∫d⁴x f,
+  S_hol, the twist map and ∫_{S³}Ω∧ω_BM=1 are unchanged (checked numerically); d(Ω∧ω_BM)=−⅛δ⁽⁴⁾Ω∧d²x⁻.
+- II, III: κ normalization line (C₂=h^∨; su_N: κ=2tr_N=δ); II §8: T_A^{(𝒳)} → t_A^{(𝒳)}.
