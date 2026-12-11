@@ -44,3 +44,4 @@ again before committing, snapshot the live folder and port every hunk since the 
 - R_1 (pure SYM, Feynman gauge) = C₂α_g{S_cl, ⅓S_V − ¼∫κ((γ5ξ)λ‡)((γ5ξ)λ‡)} from s05:eq:qmesum; s_0S_1 = −R_1.
 - [O]'|_{ħ⁰} = [O]|_{ħ⁰} = O^♯ (one lift); S'_tot = S_tot ⇒ id + Σħ^k(·)_k = Z_δ^{-1}Z_δ'.
 - Prop 3.9 written with ½{S'_tot,S'_tot}_d, {S_tot, S'_tot − S_tot}_d; no σ_ε, no X.
+- 2026-12-10 (later): live folder unchanged. Paper I Prop 3.9 rows merged (s_0(S'_k−S_k)=R_k−R'_k for k≥n; k=n: R'_n=R_n ⇒ s_0(S'_n−S_n)=0); one-loop announcement before Prop 4.5.
