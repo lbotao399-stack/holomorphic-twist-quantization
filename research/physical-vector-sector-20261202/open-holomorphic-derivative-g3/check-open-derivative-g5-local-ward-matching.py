@@ -52,7 +52,8 @@ def main():
         assert S.sympify(poles["literal_strict_barred_MSbar_constant_coefficient"]) == S.sympify(strict_pole)
     output = {
         "scope": "Original fixed SU(2) relative derivative probe, literal g^5/(4 pi)^2",
-        "ordinary_packets_complete_in_this_probe": complete,
+        "current_catalogued_ordinary_packets_assembled": complete,
+        "physical_ward_completeness_proven": False,
         "literal_ordinary_pole": str(ordinary_pole),
         "literal_strict_barred_counterterm_pole": strict_pole,
         "literal_ordinary_exact_rational_piece_including_hat": str(regular),
@@ -66,7 +67,7 @@ def main():
                                                         if complete and basis_zero else None,
         "source_sha256": {key: sha256(value).hexdigest() for key, value in payload.items()},
         "qualification": "This is a coefficient-by-coefficient test in the implemented scalar basis. "
-                         "A nonzero residual does not establish master independence. "
+                         "Assembling this catalogue does not prove that no Ward partners were omitted. A nonzero residual does not establish master independence. "
                          "At unit scale the strict barred pole subtracts no finite term after removal of "
                          "the common MSbar constant. Other finite source conventions are not fixed here.",
     }
