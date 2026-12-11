@@ -25,14 +25,14 @@ def kinematic(geos):
     for n in (2,3,4):
         for r in geos:
             for v in combinations(tuple(sorted(set(r))),n):
-                if n==2:out[n].add(T.dist(*v))
+                if n==2:out[n].update(S.factorint(T.dist(*v)))
                 else:out[n].add(T.label(v))
     return out
 
 def main():
     p=ArgumentParser()
     for k in ('ward','ordinary_outgoing_census','bulk_census','out'):p.add_argument(k,type=Path)
-    p.add_argument('--bulk-slots',nargs='+',choices=('1','3','4'),default=('3','4'))
+    p.add_argument('--bulk-slots',nargs='*',choices=('1','3','4'),default=('3','4'))
     a=p.parse_args()
     w=json.loads(a.ward.read_text())['signed_exact_mu2_1_including_hat']
     oc=json.loads(a.ordinary_outgoing_census.read_text())
@@ -54,7 +54,7 @@ def main():
             by['+'.join(supported) or 'uncovered'].append(label)
         data[k]={'counts':{k:len(v) for k,v in sorted(by.items())},
                  'by_candidate_family':dict(sorted(by.items()))}
-    a.out.write_text(json.dumps({'scope':'kinematic upper bound, not a numerator or a completeness claim',
+    a.out.write_text(json.dumps({'scope':'kinematic upper bound, not a numerator or a completeness claim; bubble scales are prime-factored',
                                  'remaining_bulk_slots':a.bulk_slots,'residual':data},indent=2)+'\n')
     print({k:r['counts'] for k,r in data.items()},flush=True)
 
