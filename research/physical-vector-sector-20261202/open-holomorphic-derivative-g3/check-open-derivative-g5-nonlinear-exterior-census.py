@@ -10,9 +10,12 @@ import numpy as np
 
 H=Path(__file__).resolve().parent
 M=SourceFileLoader('nonlinear4',str(H/'replay-open-derivative-g4-nonlinear-incoming.py')).load_module()
-def sewings(order):
+def sewings(order,colors=None):
     assert order in (4,5)
     p,v,c=M.V.R.settings(order)
+    if colors is not None:
+        assert len(colors)==order+2
+        c=tuple(colors)
     A,B,*colors=c
     assert len(p)==len(v)==len(colors)==order
     total=p.sum(axis=0)
