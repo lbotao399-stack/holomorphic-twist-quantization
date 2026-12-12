@@ -37,7 +37,7 @@ $$
 V_{+\dot-}{}^B\bar\lambda_{\dot+}{}^C\big).
 $$
 
-Every remaining connection coordinate is paired with its $-2\bar\lambda$ jet. The curvature jets are inert. On a monomial with $N>0$ paired factors let $h$ be the odd replacement of one $\bar\lambda$ jet by the same $V_+$ jet, summed over positions with the signs of the preceding odd factors, multiplied by $-1/(2N)$. It is zero for $N=0$. The same-slot contributions in $Q_-h+hQ_-$ are $N$ copies of $1/N$. Distinct slots cancel in pairs with opposite signs. Thus a polynomial with at least one odd jet is in the projected image **if and only if** its $Q_-$ variation vanishes modulo the divergence ideal. In particular, for an odd result its variation determines it up to this image. The replacement is used on a local polynomial of finite degree and involves no inverse powers of $g$.
+Every remaining connection coordinate is paired with its $-2\bar\lambda$ jet. The curvature jets are inert. On a monomial with $N>0$ paired factors let $h$ be the odd replacement of one $\bar\lambda$ jet by the same $V_+$ jet, summed over positions with the signs of the preceding odd factors, multiplied by $-1/(2N)$. It is zero for $N=0$. The same-slot contributions in $Q_-h+hQ_-$ are $N$ copies of $1/N$. Distinct slots cancel in pairs with opposite signs. Thus a polynomial each of whose monomials has at least one odd jet is in the projected image **if and only if** its $Q_-$ variation vanishes modulo the divergence ideal. In particular, for an odd result its variation determines it up to this image. The replacement is used on a local polynomial of finite degree and involves no inverse powers of $g$.
 
 **Why only pairs enter.** A bridgeless one-loop core has two ring half-edges at the insertion, including in the bulk cut. The $u$-lift is multiplicative. In the operator cut the marked defect must meet the ring, since a spectator defect retains an external hat and vanishes under the finite-part restriction of Section 4. Thus at most two letters are acted on, including the case where one nonlinear letter supplies both half-edges. The action term is a derivation. The finite pair rule in Section 6 has order at most two, and its commutator with the derivation $s_0$ has the same bound. In particular the three-factor rule used below follows from the two cuts and this specific counterterm prescription. An independent three-site finite redefinition would change the inference.
 
@@ -199,6 +199,30 @@ s'_1[(\partial^P_+\mathfrak c^U)(\partial^J_+\tilde f_{++B})]
 $$
 
 This is the product rule applied once per labelled slot. For $m+n=r$, the mixed pairs in this projection carry at most $r+2$ fields, with two $\bar\lambda$ and at most $r$ connections. The multiplication by $g f_{++}$ in the descent gives the last two possible powers of the curvature pair without summing the corresponding higher-valence rings. This reduces the remaining fixed-prescription problem. The mixed rows at $r\ge2$ have not been evaluated here. The closed quadratic inputs in [closed](closed/README.md) do not need those rows.
+
+## 4. What can be fixed by pair redefinitions at higher derivatives?
+
+There is also an all-$r$ statement **up to finite pair changes**, distinct from computing the remaining fixed-prescription graphs. Keep the computed zero- and one-derivative rows unchanged. In the same divergence quotient, assume finite local operator changes on pairs of jets as in Paper I, with the rule extended to words by summing over the pairs. Then the higher ordinary-derivative rows admit the following choice of representative. The argument exhibits the allowed freedom on the selected $Q_-$ complex. It does not impose this choice on the action, or assert that it preserves further, independently fixed composite renormalization conditions.
+
+First, on two ghost jets the projected $s'_1$ row is $Q_-$-closed. Each term in their $s_0$ variation has three ghost jets and a one-loop pair action leaves at least one of them. If the projected row is nonzero, its weight in this sector requires three $\bar\lambda$ factors. Add minus $h$ of that row to the finite operator change on the corresponding ghost pair. The term $-\delta_1 s_0$ still leaves a ghost. Thus the projected ghost-ghost row can be set to zero, and this step is empty at zero or one derivative.
+
+Next, for $\mathfrak c^U\partial^J_+\tilde f_{++B}$, every term of $s_0$ has two ghost jets. An action on the two ghosts now projects to zero, and every other action leaves a ghost. Hence the projected mixed row is $Q_-$-closed. A change on the mixed pairs only acts on this output by $Q_-\delta_1$, since a mixed pair in $s_0$ leaves a ghost. The projected row has two $\bar\lambda$ factors. Its difference from any closed target of the same weights therefore equals $Q_-h$ of that difference. For instance at $|J|\ge2$ one possible target is the flat two-gaugino cell
+
+$
+-4\alpha_g C^U{}_{FC} C^F{}_{BE}
+\sum_{R\subseteq J}\left[\int_{R_1}dr_1\,dr_2\,
+ r_1^{|R|}(r_1+r_2)^{|J|-|R|}\right]
+(\partial^R_+\bar\lambda_{\dot a}{}^C)
+(\partial^{J\setminus R}_+\bar\lambda^{\dot a E}) .
+$
+
+Its ordinary jets are $Q_-$-closed. The moment with $a=|R|$ and $r=|J|$ is
+$\int_0^1 dt\,t^{r-a}\int_0^t dr_1\, r_1^a=1/[(a+1)(r+2)]$.
+Add $h$ of target minus current row on this pair. The current row here is the one after the ghost-ghost step. The weights used above follow from $\Delta_{\rm can}-2J_L=0$ on $V_+,\partial_+, f_{++}$ and $3/2$ on $\bar\lambda$. With no FP ghosts or antifields left, the two-ghost input requires three powers of $\xi$ and the mixed input requires two. Each selected supersymmetry variation adds $3/2$ to this weight. These projections discard the other field sectors as in Section 1.
+
+**Translation compatibility.** Apply these constructions on generators over the algebra of total derivatives. For two ghosts take polynomials in the difference of the two slot derivatives with the required graded exchange symmetry. Together with the sum of the slot derivatives these are independent polynomial coordinates by the inverse linear change with coefficients $1/2$. For the mixed row take all derivatives on the curvature as in Section 3. Extend the counterterms by total differentiation, rather than requiring $h$ to commute with differentiation. Representatives of the projected polynomials lift to local polynomials in the ordinary fields. The change can be made equivariant under dotted rotations by using the completely symmetric connection jets as the independent connection coordinates in Section 1. At jet order $n\ge1$ the linear part splits into the fully symmetric tensor and the $(n-1)$-jet of the curl, of dimensions $n+2$ and $n$, which sum to $2(n+1)$. The curl map is onto by the recursion in Section 1. Its kernel consists of the fully symmetric tensors, and the nonlinear terms have lower jet order. This gives the same contraction with an equivariant splitting. Neither construction divides by $g$. The undifferentiated ghost-curvature pair and all of its **total** derivatives are unchanged, so $s'_1\partial^I_+\tilde f_{++}=0$ remains true.
+
+Finally insert the chosen mixed rows into Section 3 and apply $h$ to that right side. This gives the projected curvature-pair representative at every power of $g$ modulo the projected image. This construction does not require a three-site operator change. The two-ghost and mixed changes can modify other open cochains. It cannot be used to read off their original BMHV coefficients or to replace a full BV argument about cycles. In particular the $-12$ component of [the direct calculation](direct/README.md) stays fixed here, since the one-derivative mixed row has been kept fixed.
 
 ## Reproduction
 

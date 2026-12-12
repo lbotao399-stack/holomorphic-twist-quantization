@@ -56,10 +56,45 @@ def lower(order):
     print('g'+str(order),'families',dict(groups),'sum',sum(groups.values()))
     return sum(groups.values())
 
+def ghost_route():
+    # Colour and Grassmann coefficients of zeta eta on the stated jets.
+    indices=range(1,4)
+    def wedge(c,d,n,m):
+        return ljet(0,c,n,0)*ljet(1,d,m,0)+ljet(1,c,n,0)*ljet(0,d,m,0)
+    def chain(k,x,y,z):
+        return sum(eps(k,x,i)*eps(y,i,j)*eps(k,z,j)
+                   for i,j in product(indices,repeat=2))
+    parent=0
+    mixed=[]
+    for k in [1,2]:
+        lin,div,cubic=0,0,0
+        for c,d in product(indices,repeat=2):
+            cc=sum(eps(k,c,i)*eps(k,d,i) for i in indices)
+            if k==2:
+                parent+=2*cc*(wedge(c,d,1,0)+wedge(c,d,0,1))
+            lin+=cc*sp.Rational(2,3)*(wedge(c,d,1,0)+2*wedge(c,d,0,1))
+            div-=4*cc*ljet(1,c,1,0)*ljet(0,d,0,0)
+            amp=2*chain(k,c,d,3)+chain(k,3,c,d)+2*chain(k,c,3,d)
+            cubic-=sp.Rational(1,3)*(amp*wedge(c,d,0,0)
+                     -chain(k,c,3,d)*ljet(0,c,0,0)*ljet(1,d,0,0))
+        mixed.append((lin,div,cubic))
+    assert [x[2] for x in mixed]==[-sp.Rational(1,3),sp.Rational(1,3)]
+    raw=-parent+sum(x[0]+x[2] for x in mixed)
+    finite=-parent+sum(x[0]+x[1] for x in mixed)
+    simple=sum(-4*(eps(2,x,i)*eps(i,2,y)+eps(2,y,i)*eps(i,2,x))
+               *eps(x,d,3)*wedge(d,y,0,0) for x,i,y,d in product(indices,repeat=4))
+    print('ghost route, raw and finite',raw,finite,'simple extrapolation',simple)
+    return raw,finite,simple
+
 if __name__=='__main__':
     a=lower(2)
     b=lower(3)
     t=json.loads((HERE/'probe.json').read_text())
+    assert len(t)==80
     d=sum(sp.Rational(x) for vals in t.values() for x in vals)
-    print('g4',d,'raw',a+b+d,'redefined',a+b+d-8)
-    assert a+b+d==-4
+    raw,finite,simple=ghost_route()
+    print('g4',d,'raw',a+b+d,'redefined',a+b+d+finite)
+    assert (a,b,d)==(sp.Rational(41,6),-sp.Rational(47,6),-3)
+    assert a+b+d==raw==-4
+    assert a+b+d+finite==-12 and simple==-8
+    print('PASS: candidate minus computed variation',simple-(a+b+d+finite))
