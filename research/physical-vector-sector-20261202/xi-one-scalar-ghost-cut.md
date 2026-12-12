@@ -1,0 +1,48 @@
+# Physical one-loop heat-kernel cut census for the scalar Majorana source
+
+Original untwisted \(O=\frac12\Lambda^T C\Lambda\), external \(V_\mu^e(p)\Lambda^d(q)\), pure \(\mathcal N=1\) SYM, one loop at \(\xi g^2\). Pin [e1c7e80a07d7620ff426bcb99c7ec892fd3d6e14](https://github.com/lbotao399-stack/holomorphic-twist-quantization/tree/e1c7e80a07d7620ff426bcb99c7ec892fd3d6e14). Positive Euclidean Clifford and \(e^{-S/\hbar}\). This is the local cut part of a specified unprojected row; the finite bulk Hamiltonian and finite source map are separate.
+
+## 1. Pinned unsplit free data and source normalization
+
+Use the manuscript's \(Q_{\rm std}^{\rm GF}=Q_{\rm cov}^{\rm GF}(1)\) in canonical unshifted coordinates, before the split homotopy. Restrict the rigid coefficient to \(\xi=t\xi_0\) with the pinned chiral \(\xi_0\); \(t\) only records powers, so no integration over rigid ghosts occurs. The definition in [sec3_action_gauges.tex:118–124,262–284,319,350ff](https://github.com/lbotao399-stack/holomorphic-twist-quantization/blob/e1c7e80a07d7620ff426bcb99c7ec892fd3d6e14/article_current/sec3_action_gauges.tex#L118) puts the quadratic \(V^\ddagger\xi\bar\lambda\), \(\lambda^\ddagger\xi(dV+D)\), and \(D^\ddagger\xi\partial\bar\lambda\) terms in \(Q(t)=Q_{\rm BV}+t\delta_{\xi_0}\), not in the ordinary Wick vertices. The nilpotent chiral choice has \([\delta_{\xi_0},Q_{\rm std}^{\rm GF}]=0\), so \(H=[Q(t),Q_{\rm std}^{\rm GF}]=-\nabla^2\) and \(P,K\) do not vary with \(t\). Translation and the other rigid coefficients are not Wick fields and are zero in this coefficient test. The gauge fermion \(\Psi_1=-\int c'(\partial V+iD)\) itself has no \(t\) term. Its name refers to the compatible chirality. Restriction of the quadratic SUSY part to this graph-Lagrangian cancels the would-be free gaugino–antighost coupling. Keep the nonlinear \(D^\ddagger\xi[V,\bar\lambda]\) vertex; the nonzero ordinary \(\langle cD^\ddagger\rangle=-i{\cal D}_{\varepsilon,L}\) is its relevant gauge-fixing effect. In \(Q_{\rm LF}^{\rm GF}\), \([\delta_{\xi_0},Q_{\rm LF}^{\rm GF}]\ne0\); do not import the standard-gauge cut identity into that split or to unrestricted nonchiral rigid backgrounds.
+
+Input 7.1(1) in [sec5_paqft_transfer.tex:21–30](https://github.com/lbotao399-stack/holomorphic-twist-quantization/blob/e1c7e80a07d7620ff426bcb99c7ec892fd3d6e14/article_current/sec5_paqft_transfer.tex#L21) admits local interactions over a pronilpotent coefficient base, so a formal \(t S^{(2)}_\xi\) could in principle be organized as an interaction around \(Q_{\rm BV}\). That is not a further contribution in the prescribed split. Applying Stage 29 in the other organization requires its own identified scale-\(L\) QME family and source-pair transport, with the corresponding external linear dressing and cut slots. Since \(S^{(2)}_\xi|_{\operatorname{im}Q_{\rm std}^{\rm GF}}=0\), its double-ended ordinary internal Wick insertion \(P\,\partial^2S^{(2)}_\xi P\) and its ordinary self-contraction vanish in this same standard gauge, but that does not by itself identify the alternative source maps.
+
+The [one-loop pole locking identity](https://github.com/lbotao399-stack/holomorphic-twist-quantization/blob/e1c7e80a07d7620ff426bcb99c7ec892fd3d6e14/article_current/sec4_diagrams.tex#L215) ties the singular combination of \((s_0 O)_1^{\rm CT},s_0(O_1^{\rm CT}),\{S_1^{\rm CT},O\}\) to the direct cut divergence in the corresponding scheme. It does not set finite \(s_0(O_1)-(s_0O)_1\) or the normalized bulk Hamiltonian. The ordinary two-gaugino matching of \(O\) supplies one entry of \(O_1\), not the map on \(s_0O\). Match all finite operator and field coordinates before comparing \(s_1\) with the BMHV row.
+
+## 2. Local bridgeless census
+
+The marked source has valence 2 and the outgoing field degree is 2. With one loop, \(\sum_i(r_i-2)=2\); the candidates are two cubic vertices or one quartic. No \(\xi g^2\) quartic is present in the fixed chiral pure vector action; the \(V^4\) vertex has \(\xi^0\). With two cubics exactly one is \(\xi\)-linear: (A) \(\Lambda^\ddagger\xi[V,V]\), or (B) \(D^\ddagger\xi[V,\bar\lambda]\). The ordinary vertices are \(V\Lambda\Lambda,V^3,V^\ddagger Vc,c\Lambda\Lambda^\ddagger,cDD^\ddagger,c^\ddagger cc\). In the local bridgeless sector the three vertices have one cycle edge to each other; the marked bilinear has no exterior leg. Any topology with the cut on a separating bridge is not this local ring.
+
+In the unsplit standard propagator table, an ordinary edge on a gaugino at \(O\) can only end on a gaugino; its canonical cut can only end on the corresponding gaugino antifield. In (A) the cut goes from \(O\) to the (A) antifield, the ordinary \(O\) leg to \(V\Lambda\Lambda\), and the remaining internal edge is \(V\)–\(V\); there is one distinguishable external \(V\) and one \(\Lambda\). In (B) the cut goes from \(O\) to the ordinary \(c\Lambda\Lambda^\ddagger\) vertex and the other \(O\) leg to (B); the remaining edge is \(c\)–\(D^\ddagger\). The external \(V\) is at (B), the \(\Lambda\) at the ordinary vertex. For a bulk-to-bulk cut the two ordinary legs of \(O\) would require physical gaugino endpoints on both other vertices. (A) has none; for (B) no remaining conjugate canonical pair and admissible exterior slot assignment survives. The exact abstract finite census replay includes all relevant ordinary mixed auxiliary and antifield edges and returns exactly A and B. The replay does not replace the Weyl/color signs.
+
+## 3. The (B) ghost–auxiliary triangle
+
+Strip the common loop order. Write \(x,y,z\) for the source, ordinary BRST vertex and nonlinear SUSY auxiliary vertex. Write the latter term in the action (not the Wick vertex) as \(S_B=g(T^e)^{Aa}(\bar\xi\bar\gamma_\mu \Lambda^a)D^\ddagger_A V_\mu^e\), because for the chiral ghost \(\bar\xi\bar\gamma_\mu\Lambda=-i\xi^a(\sigma_\mu)_{a\dot b}\bar\lambda^{\dot b}\). The ordinary original \(s_{\rm BRST}\Lambda^a=g(T^b)^{ad} c^b\Lambda^d\) gives the source–BRST cut as \(+g(T^b)^{ad}c^b(y)\Lambda_i^d(y) C_{ij}\Lambda^a_j(x)\) sewn with the scalar cut kernel; differentiating the antisymmetric bilinear cancels its \(1/2\). Multiply by the Wick vertex \(-S_B\). The odd order \((c,\Lambda_{\rm ext},\Lambda_x,\Lambda_z,D^\ddagger)\) requires three exchanges to put the exterior spinor last; the remaining two Wick pairs are nested and contribute sign plus. With the coordinate covariance \(P_F(x,z)=\int e^{ik(x-z)}[-i\not k C^{-1}{\cal D}(k)]\), \((C P_F(k))^T=i\not k{\cal D}(k)\); the ordinary ghost covariance is \(-i{\cal D}(\ell)\). These factors multiply to \(+1\). The real-adjoint color sum is \(\sum_{a,b}(T^b)^{ad}(T^e)^{ba}=-\operatorname{tr}_{\rm ad}(T^eT^d)\). Thus both cut conventions below have the same full prefactor:
+\[
+  -g^2\operatorname{tr}_{\rm ad}(T^e T^d)\,\bar\xi\,\bar\gamma_\mu\not J\,\Lambda^d .
+\]
+No independent ordinary mirror sign remains. For the finite-scale Stage 29 convention the adjacent cut has the same sign: in \(-\hbar\Delta_K(Oe^{-S/\hbar})\), the cross term for even \(O,S\) is \(-\hbar\{O,e^{-S/\hbar}\}_K=+\{S,O\}_Ke^{-S/\hbar}\). It pairs the original source and the BRST gaugino antifield, with the other vertex carrying its ordinary Wick minus. The amputated primitive ring is unchanged by the tree pullback; lower one-vertex one-exterior-color rings vanish by color, and there is no bulk-to-bulk cut in this channel.
+
+With \(\ell=p-k\), \(r=p+q\), the cut edge has momentum \(r-k\) (orientation immaterial for \(K\)). For the **Stage 29 finite-scale \(-\Delta_{\widetilde K_L}O\) convention**, the ordinary lines carry \(P(0,L)\), and the scalar cut is \(e^{-L(r-k)^2}\). Then
+\[
+J_L=\frac{1}{(4\pi)^2}\int_{[0,L]^2}
+\frac{t_2p+Lr}{(T+L)^3}e^{-B_L}\,dt_1dt_2,\quad
+ B_s=t_2p^2+s r^2-\frac{|t_2p+s r|^2}{T+s},\quad T=t_1+t_2.
+\]
+The local linear jet is obtained by \(e^{-B_L}\to1\); the next terms are \(O(L(|p|+|q|)^3)\). Upon \(t_i=L u_i\), the unit-patch integrals of \((1+u_1+u_2)^{-2}\) and \((1+u_1+u_2)^{-3}\) are respectively \(\log(4/3)\) and \(1/6\). Symmetry in the square replaces \(u_2\) by \((u_1+u_2)/2\). Therefore
+\[
+ J_{L,\mathrm{local}}=\frac1{(4\pi)^2}
+ \left[J_a p+\tfrac16 q\right],\qquad
+ J_a=\tfrac12\log(4/3)+\tfrac1{12}.
+\]
+This finite-scale entry is part of the dressed cut operator only. The companion (A) graph and this graph must use the same convention before summing.
+
+For the **direct UV cut workflow** of sec4_diagrams.tex:161–186 instead, the two ordinary edges use \(P(\varepsilon,L)\), and the cut is \(K_\varepsilon-K_0=e^{-\varepsilon(r-k)^2}-1\). This gives the exact scalar Schwinger difference over \([\varepsilon,L]^2\) with summands \((t_2p+s r)(T+s)^{-3}e^{-B_s}\) at \(s=\varepsilon,0\). Replacing \(e^{-B_s}\to1\) in the difference has error \(O(\varepsilon\log(L/\varepsilon))\): \(B_s=O(T+s)\) and \(\partial_s B_s=|r-(t_2p+s r)/(T+s)|^2\) is bounded for fixed external momenta, so differentiating the exponent-minus-one remainder costs \(O((T+s)^{-2})\). Symmetrize \(t_2=T/2\) and scale \(t_i=\varepsilon u_i\). On \([1,\infty)^2\) the integrals of \((U+1)^{-2}-U^{-2}\) and \((U+1)^{-3}\) are respectively \(-\log(3/2)\) and \(1/6\), \(U=u_1+u_2\). Thus
+\[
+J_{\rm check}=\frac1{(4\pi)^2}
+   \left[\left(-\tfrac12\log(3/2)+\tfrac1{12}\right)p+\tfrac16 q\right].
+\]
+The two convention-specific cut entries differ by \(+\frac12\log2\,p/(4\pi)^2\) in \(J\). They are not two graphs to add and do not establish equality of the renormalized representatives without the separately normalized action and source contributions.
+
+Run `node replay-scalar-ghost-cut.js` for the particle-slot census and exact orientation, color, and proper-time endpoint controls.
