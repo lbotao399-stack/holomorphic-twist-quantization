@@ -3,7 +3,7 @@
 \storyline{What fixes the two-letter term at loop order $n$?}{the linear ghost of \S\ref{sec:nogo} and the triangle of \S\ref{sec:general}, Theorem~\ref{fan:theorem}}
 
 \begin{definition}[The coefficient to be calculated]\label{fan:def}
-Take Axioms~\ref{ax:action}, \ref{ax:bmhv}, \ref{ax:ms}, Definition~\ref{def:general} and the restored identity~\eqref{s03:eq:rme}. Keep degree zero in dimensionful couplings.
+Take~\eqref{eq:S0}, Definition~\ref{def:general} and~\eqref{s03:eq:rme} at degree zero in dimensionful couplings. The fixed $\delta$ of~\eqref{s09:eq:hat} preserves the trivial summands.
 \[
  X_i\in\{\ghc^A,\bar\phi_I,\psit{}^I,\ft{}_A\},\qquad
  X_i(x_i)=\exp(x_i^{\dot a}\partial_{+\dot a})X_i(0),\quad 0\le i\le n .
@@ -15,9 +15,9 @@ Here $x_i^{\dot a}$ are independent Taylor displacements in the coordinates $\el
 \end{equation}
 $X$ acts by multiplication. At maximal order use the product rule in every slot. Use~\eqref{eq:cf-sum} before testing letters.
 \[
- \text{prescription}:\quad\text{MS on open slots, finite bulk restoration, no optional multi-slot insertion terms}.
+ \text{MS on open slots (Axiom~\ref{ax:ms})}:\quad S_{\rm tot}\ \text{of~\eqref{s02:eq:Stot}},\qquad \delta_m=0\ (m>0)\ \text{in~\eqref{eq:cf-sum}} .
 \]
-Take the $(n+1)\to2$ BPS row after the one-output Ward equations below. For the supercharge use Definition~\ref{def:Qn}.
+Take the $(n+1)\to2$ BPS row by the external tests in~\eqref{fan:test}. For the supercharge use Definition~\ref{def:Qn}.
 \end{definition}
 
 \begin{lemma}[Opening the insertion]\label{fan:order}
@@ -30,7 +30,13 @@ Separate the root incidences. Two components meeting at the root have independen
  -P\big(AB-P(A)B-A P(B)\big)=P(A)P(B),\qquad
  P\big((1-P)A\,(1-P)B\big)=0 .
 \]
-Keep all $d$-dimensional indices open. Induction gives a product of subtracted components. In~\eqref{s03:eq:sn} a spectator component multiplies both the marked component and its lower insertion.
+Keep all free indices in $d$ dimensions. In each subgraph close its internal hat cycles before taking its pole. For $j$ closed metric traces and an open Laurent tensor $A$,
+\[
+ P\big((d-4)^j A\big)=(-2)^j\!\sum_{\substack{l>j\\\text{pole orders}}}
+ \eps^{j-l}[\eps^{-l}]A,\qquad
+ \operatorname{Fin}\big((d-4)^j A\big)=(-2)^j[\eps^{-j}]A\big|_{d=4}.
+\]
+Apply the product identity inside out. In~\eqref{s03:eq:sn} a spectator component multiplies both the marked component and its lower insertion.
 \[
  \underbrace{\big(\text{marked component}-\text{its previously extracted insertion}\big)}_{\text{zero in the renormalized limit}}
  \ \otimes\ \underbrace{\text{renormalized spectators}}_{\text{regular}} .
@@ -40,7 +46,7 @@ The nested commutator removes untouched factors. Unfold the insertion forests, a
  n=b_1+r-1+\sum_{\substack{v\\\text{bulk vertices}}}m_v,\qquad
  r=n+1\ \Longrightarrow\ b_1=0,\quad m_v=0 .
 \end{equation}
-Identifying the $r$ ends adds $r-1$ cycles. Figure~\ref{fan:fig:root} uses the cut weight in~\eqref{s11:eq:graph}. A local subtraction contracts a subtree with its order retained.
+Identifying the $r$ ends adds $r-1$ cycles. In Figure~\ref{fan:fig:root} $E,E^{\prime}$ are output slots. Subtree contractions retain their orders and the cut weight of~\eqref{s11:eq:graph}.
 \end{proof}
 
 \begin{figure}[!htb]\centering
@@ -72,7 +78,7 @@ Identifying the $r$ ends adds $r-1$ cycles. Figure~\ref{fan:fig:root} uses the c
 \end{figure}
 
 \begin{calculation}[The linear Ward equations on external jets]\label{fan:free}
-Use $d_0=[s_0]_{1\to1}$ on jets at the spinor of Definition~\ref{def:letters}. The free field and gauge rows give
+Use $d_0=[s_0]_{1\to1}$ on jets of local fields and local antifields. Fix $\xi$ as in Definition~\ref{def:letters} and $a^M=0$. The free equations give
 \[
 \begin{array}{c|l}
 \text{rows removed in pairs}&\text{pivots}\\\hline
@@ -110,93 +116,7 @@ Here $\partial_+^k$ means $k$ symmetric dotted slots. Each image inserts one min
 \end{gathered}
 \end{equation}
 Filter the linear rows by field ghost number. The part raising it by one gives the first table, the part preserving it gives the second. The filtration on single jets is bounded.
-\[
- \text{closed lifts~\eqref{eq:ft}, \eqref{s09:eq:letters}}
- \ \xrightarrow{\ \text{linear test of Calculation~\ref{fan:seed}}\ }\ \text{four independent Taylor series},\qquad
- \mathrm{ev}\,d_0=0 .
-\]
-Thus the upper bound from the two tables is attained. Here $\mathrm{ev}$ means substitution in those linear rows.
-\origin{linear terms of the ordinary Ward identities~\eqref{s03:eq:Qminus}, \eqref{s09:eq:var}.}
-\end{calculation}
-
-\begin{lemma}[The two-output Ward identity]\label{fan:ward}
-In this section write $K_n$ for the BPS row of Definition~\ref{fan:def} and $K_0X=s_0X$ from~\eqref{eq:ft}, \eqref{s09:eq:letters}, restricted to the quadratic terms. Then
-\begin{equation}\label{fan:square}
- \rbox{\sum_{\substack{0\le i\le n\\\text{loop splittings}}}
- \big(K_i K_{n-i}\big)_{\text{one shared slot}}=0 .}
-\end{equation}
-The inner operation acts first. Move the chosen letters to the front with the sign of each odd interchange, and leave the other letters in order.
-\origin{the ordinary cut sum~\eqref{eq:cf-sum}, squared by Definition~\ref{def:shbar}.}
-\end{lemma}
-\begin{proof}
-At order $n$, a disjoint pair cancels in the graded commutator. With $l\ge1$ shared slots the input order is at most $(i+1)+(n-i+1)-l$. Equality to $n+1$ requires $l=1$.
-\[
- (r\to j)\circ(r'\to j')\quad\longrightarrow\quad(r+r'-1\to j+j'-1),\qquad
- [s_n]_{n+1\to0}=0\quad\text{(scaleless)} .
-\]
-For a component use the canonical dimension $\Delta_{\rm can}$, the left spin weight $J_L$ and field ghost number $\mathrm{gh}$ with the constant spinor evaluated. From~\eqref{s02:eq:Qxi}, \eqref{s09:eq:var},
-\begin{equation}\label{fan:weights}
-\begin{array}{c|ccccc|c}
- &\ghc&\bar\phi&\psit&\ft&\partial_{+\dot a}&\text{increment under }s_n\\ \hline
- \Delta_{\rm can}-J_L+\mathrm{gh}&1&1&1&1&1/2&1\\
- 2J_L-\mathrm{gh}&-1&0&1&2&1&-1
-\end{array}
-\end{equation}
-For $r$ input letters with $k$ derivatives and $j$ outputs with $k'$ derivatives, subtract any coupling dimension $D$ from the available dimension. A finite degree-zero insertion has increment zero.
-\begin{equation}\label{fan:degree}
- \begin{gathered} k'=k+2(r+1-j-D),\\
- j=1,\ D=0:\quad k'=k+2r>k\quad
- (\text{degree-zero insertion}:\ k'=k+2r-2>k,\ r>1).\end{gathered}
-\end{equation}
-One symmetric output has dotted spin $k'/2$ and the input has spin at most $k/2$. Thus these one-output rows vanish on~\eqref{fan:rows}.
 \par
-Here are the row operations before taking the two-output coefficient. Assume lower positive orders have zero one-output rows. Use $A=[s_n]_{n+1\to1}$ on all jets after earlier operations.
-\[
- [d_0,A]=0\quad(\shb^2=0,\ j+j'-1=1),\qquad H(A)=0 .
-\]
-For paired jets $u\mapsto v\mapsto0$ write $d_0^{-1}(v)=u$, $d_0^{-1}(u)=0$, $d_0^{-1}=0$ on the unpaired rows. Let $\pi$ project onto the unpaired jets. Then
-\[
- \begin{gathered}(d_0^{-1})_{\rm in}=d_0^{-1}\otimes1\otimes\cdots+\pi\otimes d_0^{-1}\otimes1\otimes\cdots+\cdots+
- \pi^{\otimes n}\otimes d_0^{-1},\\ [d_0,d_0^{-1}]=1-\pi,\qquad [d_0,(d_0^{-1})_{\rm in}]=1-\pi^{\otimes(n+1)} .\end{gathered}
-\]
-Symmetrize the input identity with graded signs. For the degree-zero insertion row $\delta_n$ of~\eqref{s11:eq:change}, direct multiplication gives
-\begin{equation}\label{fan:elim}
- \delta_n=-d_0^{-1}A+\pi A (d_0^{-1})_{\rm in},\qquad
- [d_0,\delta_n]=-A+\pi A\pi^{\otimes(n+1)}=-A .
-\end{equation}
-Use the free equations within each gauge representation and dotted spin. The inverse shifts both weights oppositely to $d_0$. Extend $\delta_n$ to all words as in~\eqref{s07:eq:d1words}.
-\[
- \delta_n(X_1\cdots X_r)=
- \sum_{\substack{I\subseteq\{1,\ldots,r\}\\|I|=n+1\ \text{chosen slots}}}
- (-1)^{\sum_{\substack{i\in I,\,j\notin I\\j<i\ \text{crossings}}}|X_i||X_j|}
- \delta_n(X_I)\,X_{I^c},\qquad
- X_I=\prod_{i\in I}^{\longrightarrow}X_i .
-\]
-At each step change insertion rows by~\eqref{eq:scheme-change}. For example, retaining all terms through order two gives
-\[
-\begin{aligned}
- \shb&\longmapsto\ee^{-\hbar^n\delta_n}\shb\,\ee^{\hbar^n\delta_n},\\
- s_1&\longmapsto s_1+[s_0,\delta_1],\\
- s_2&\longmapsto s_2+[s_1,\delta_1]+\tfrac12[[s_0,\delta_1],\delta_1]+[s_0,\delta_2].
-\end{aligned}
-\]
-The bulk action and propagators stay fixed. A commutator joins at least one slot, preserving the order bound~\eqref{fan:count}. In the following arrays $s_i$ denote the resulting coefficients.
-\[
-\begin{array}{c|l}
- j+j'-1=2 & [d_0,[s_n]_{n+1\to2}]=0\\
- j+j'-1=3 & [d_0,[s_n]_{n+1\to3}]+\displaystyle\sum_{\substack{0\le i\le n\\\text{loop splittings}}}
- ([s_i]_{i+1\to2}\,[s_{n-i}]_{n-i+1\to2})_{\text{one shared slot}}=0 .
-\end{array}
-\]
-Passing to the unpaired rows gives~\eqref{fan:square}. Two such eliminations differ on one output by a change commuting with $d_0$ and inducing the identity by~\eqref{fan:degree}.
-\[
- \text{two-output difference after that change}=[d_0,\text{two-output change}]
- \quad\text{on unpaired rows}\quad =0 .
-\]
-Indeed, in the logarithm of the relative change the one-output part commutes with $d_0$, and every commutator with that part induces zero. This proves independence of the row choices.
-\end{proof}
-
-\begin{calculation}[Testing the one-loop row]\label{fan:seed}
 Extend the evaluation in~\eqref{s12a:eq:point} to four independent test polynomials in $\ell$, with $\partial_{-\dot a}=0$. Use arbitrary external antifields as in~\eqref{eq:shbar}.
 \[
 \begin{gathered}
@@ -217,24 +137,333 @@ Call this evaluation $\mathrm{ev}$. In the following table the second column lis
  \text{remaining zero rows}&0
 \end{array}
 \]
-All entries on the right vanish. The gaugino row follows by differentiating $s_0\ghc$. The four surviving variations are exactly~\eqref{eq:ft}, \eqref{s09:eq:letters}.
+All entries on the right vanish. The gaugino row follows by differentiating $s_0\ghc$. The four completed series are independent.
+\[
+ \mathrm{ev}\,d_0=0,\qquad
+ \mathrm{ev}\,[X_i]_{\rm linear}=X_i,\qquad
+ \ker d_0\cap\ker\mathrm{ev}=\operatorname{im}d_0 .
+\]
+Indeed the closed lifts in~\eqref{eq:ft}, \eqref{s09:eq:letters} attain the upper bound from the two tables. On a product use this substitution on each factor.
+\origin{linear terms of~\eqref{s03:eq:Qminus}, \eqref{s09:eq:var} for the external legs of $\Cop,\Cdef$.}
+\end{calculation}
+
+\begin{calculation}[The two external tests]\label{fan:seed}
+Use the evaluation $\mathrm{ev}$ of Calculation~\ref{fan:free} on every output. Write $K_n$ for the resulting two-letter coefficient, with $X_i$ in Definition~\ref{fan:def}.
 \begin{equation}\label{fan:test}
- \mathrm{ev}\,s_0=K_0\,\mathrm{ev},\quad
- \mathrm{ev}\,\delta_1(XY)\big|_{2\to1}=0\ \text{by~\eqref{fan:degree}},\qquad
- \mathrm{ev}\,[s_0,\delta_1](XY)\big|_{2\to2}=0 .
+ \begin{gathered}
+ K_n(X_0\cdots X_n)=\mathrm{ev}\,[s_n]_{n+1\to2}(X_0,\ldots,X_n),\\
+ K_0X=s_0X\big|_{\text{quadratic in completed letters}},\qquad
+ \mathrm{ev}\,s_0=K_0\,\mathrm{ev}.
+ \end{gathered}
 \end{equation}
-Indeed $s_0$ of each completed input belongs to the algebra of completed letters. In $[s_0,\delta_1]$ the terms from a single input cancel upon opening the two slots.
+The last equality follows from the zero rows above and~\eqref{eq:ft}, \eqref{s09:eq:letters}, with $K_0$ acting by the product rule. Use the canonical dimension $\Delta_{\rm can}$, left spin weight $J_L$ and field ghost number $\mathrm{gh}$.
+\begin{equation}\label{fan:weights}
+\begin{array}{c|cccccc|c}
+ &\ghc&\bar\phi&\psit&\ft&\partial_{+\dot a}&\partial_{-\dot a}&s_n\ \text{increment}\\ \hline
+ \Delta_{\rm can}-J_L+\mathrm{gh}&1&1&1&1&1/2&3/2&1\\
+ 2J_L-\mathrm{gh}&-1&0&1&2&1&-1&-1\\
+ 2\Delta_{\rm can}-4J_L+3\mathrm{gh}&3&2&1&0&0&4&3
+\end{array}
+\end{equation}
+In a term with $l$ constant spinors the three changes in $(\Delta_{\rm can},J_L,\mathrm{gh})$ are $(l/2,-l/2,1-l)$. This counts the antifield terms as well.
+\begin{equation}\label{fan:degree}
+ \begin{gathered}
+ r\ \text{letters with } k\ \text{derivatives}\ \longrightarrow\
+ j\ \text{tested letters with } k'\ \text{derivatives}:\quad k'=k+2(r+1-j),\\
+ j=1:\quad k'=k+2r>k,\qquad
+ j=2:\quad w+3\le6,\qquad
+ \shb^2,\ j=3:\quad w+6\le9 .
+ \end{gathered}
+\end{equation}
+Here $w$ is the sum of the last row on the inputs. A single tested output of dotted spin $k'/2$ exceeds the available spin $k/2$.
+\[
+\begin{array}{c|c}
+ w&\text{input words up to permutation, with arbitrary plus derivatives}\\ \hline
+ 0&\ft{}^{\,r}\\
+ 1&\psit\,\ft{}^{\,r-1}\\
+ 2&\bar\phi\,\ft{}^{\,r-1},\quad \psit{}^{\,2}\ft{}^{\,r-2}\\
+ 3&\ghc\,\ft{}^{\,r-1},\quad\bar\phi\,\psit\,\ft{}^{\,r-2},\quad\psit{}^{\,3}\ft{}^{\,r-3}
+\end{array}
+\]
+Powers here count distinct polarized slots. For a jet of dotted spin $j_R$ the first row of~\eqref{fan:weights} gives the following stronger test.
+\[
+\begin{array}{c|cc}
+ &\text{any single jet}&\text{linear completed letter with plus derivatives}\\ \hline
+ \Delta_{\rm can}-J_L+\mathrm{gh}-j_R&\ge0&1
+\end{array}
+\]
+Indeed the minimum on the potential is zero, on every other field or antifield at least one. Derivatives add a nonnegative amount by dotted spin addition.
+\begin{equation}\label{fan:outer}
+ \mathrm{ev}\,[s_m]_{m+1\to1}(Y,X_1,\ldots,X_m)=0
+ \quad(m>0,\ Y\ \text{any jet}),\qquad 1\ge1+m\ \text{would be required}.
+\end{equation}
+Use linear inputs in~\eqref{fan:outer}. A quadratic input in $K_m$ leaves a spectator and such a one-output cut. Two extra fields require a vacuum coefficient, zero by~\eqref{s02:eq:delta0} and massless scaling.
+\[
+ K_m(X_0\cdots X_m)
+ =\mathrm{ev}\,[s_m]_{m+1\to2}([X_0]_{\rm linear},\ldots,[X_m]_{\rm linear})\qquad(m>0).
+\]
+This includes the $VV$ in $f_{++}$ and all connection terms of the symmetrized covariant derivatives.
+\origin{the two ordinary cuts $\Cop,\Cdef$ in~\eqref{eq:cf-sum} with the spinor of Definition~\ref{def:letters}.}
+\end{calculation}
+
+\begin{lemma}[One output before testing]\label{fan:single}
+Take the linear terms of the completed input letters with their plus derivatives. For $w\le3$,
+\begin{equation}\label{fan:inner}
+ [s_{r-1}]_{r\to1}(X_1,\ldots,X_r)=0\qquad (r\ge1)
+\end{equation}
+as an ordinary jet, including antifields.
+\origin{operator cut $\Cop$ of~\eqref{s04:eq:Ef}, defect cut $\Cdef$ of~\eqref{s04:eq:dsusy}, \eqref{s09:eq:dbrst} and~\eqref{s09:eq:var}.}
+\end{lemma}
+\begin{proof}
+At order $n$ disjoint operations in $\shb^2$ cancel by odd parity. Sharing $l\ge1$ jets uses at most $(i+1)+(n-i+1)-l$ input slots for a loop splitting $i,n-i$.
+\[
+ \text{order }n+1\ \text{in slots}:\quad l=1,\qquad
+ (r\to j)\circ(r'\to j')\ \longrightarrow\ (r+r'-1\to j+j'-1),\qquad
+ [s_n]_{n+1\to0}=0 .
+\]
+For $r=1$ use~\eqref{fan:rows}. Every subword has weight at most three. At $r>1$ the one-output part of the square and induction give
+\[
+ d_0[s_{r-1}]_{r\to1}(X_1,\ldots,X_r)=0,\qquad
+ \mathrm{ev}\,[s_{r-1}]_{r\to1}=0\ \text{on these inputs}.
+\]
+Thus by~\eqref{fan:rows} this coefficient is $d_0$ of a jet of weight $w$. All elementary weights are nonnegative. Every derivative of this primitive carries a plus index.
+\[
+ \begin{gathered}
+ Y\ \text{with }l\ \text{derivatives}:\qquad
+ l+2J_L(Y)-\mathrm{gh}(Y)=k+2r-w,\qquad l\le k+2j_R(Y),\\
+ 2r-w\le 2J_L(Y)+2j_R(Y)-\mathrm{gh}(Y).
+ \end{gathered}
+\]
+The bound on $l$ uses symmetric dotted indices on the $l$ derivatives. Choose the primitive in the same dotted spin by decomposing the finite jet space.
+\[
+\begin{array}{c|l|c|l}
+ w&Y\ \text{before the bound}&\text{maximum on the right}&Y\ \text{for }r\ge2\\ \hline
+ 0&V_{+\dot a},\,\lambda^{\ddagger-},\,\psi^{\ddagger-}&2&\varnothing\\
+ 1&\lambda_+,\,\psi_+,\,\ghc',\,D^\ddagger,\,F^\ddagger,\,\bar F^\ddagger,\,V^{\ddagger-\dot a}
+ &3&V^{\ddagger-\dot a}\\
+ 2&\phi,\,\bar\phi,\,\bar\lambda^{\ddagger\dot a},\,\bar\psi^{\ddagger\dot a},\,\ghc^\ddagger
+ &2&\bar\lambda^{\ddagger\dot a},\,\bar\psi^{\ddagger\dot a},\,\ghc^\ddagger\\
+ 3&\ghc,\,\bar\lambda_{\dot a},\,\bar\psi_{\dot a},\,\phi^\ddagger,\,\bar\phi^\ddagger
+ &1&\bar\lambda_{\dot a},\,\bar\psi_{\dot a},\,\phi^\ddagger,\,\bar\phi^\ddagger
+\end{array}
+\]
+Each nonempty entry in the last column requires $r=2$. It suffices to test the following components of $d_0Y$ at the one-loop bubble.
+\[
+\begin{array}{c|l|l}
+ w&\text{inputs}&\text{components to test}\\ \hline
+ 1&\psit\,\ft&\text{gauge multiplet and its BV partners}\\
+ 2&\bar\phi\,\ft,\quad\psit\,\psit&V^\ddagger,\ \bar F^\ddagger\\
+ 3&\ghc\,\ft,\quad\bar\phi\,\psit&\phi,\ \bar\phi
+\end{array}
+\]
+For $w=1$ the primitive is entirely in the gauge sector. For $w=2$ the following terms in the free variations separate its three coefficients, in the indicated order.
+\[
+\begin{array}{c|l}
+ \ghc^\ddagger &\partial_{-\dot a}V^{\ddagger-\dot a}\ \text{in the divergence of }\tilde V^\ddagger\\
+ \bar\lambda^{\ddagger\dot a} &V^{\ddagger+\dot a}\ \text{from }s_0V_{+\dot a}\\
+ \bar\psi^{\ddagger\dot a} &\partial_-{}^{\dot a}\bar F^\ddagger\ \text{from }s_0\bar F
+\end{array}
+\]
+The coefficients are polynomials in the two plus momenta. The two minus momenta are independent over these polynomials. For $w=3$, $d_0\bar\lambda=0$, and
+\[
+ d_0\bar\psi,\ d_0\phi^\ddagger\ \text{contain just derivatives of }\bar\phi,\qquad
+ d_0\bar\phi^\ddagger\big|_\phi\ \text{contains the scalar Laplacian}.
+\]
+Multiplication by the Laplacian symbol is injective. Thus vanishing of the indicated components implies vanishing of the whole one-output coefficient.
+\par
+For the bubble, two root ends and one output require one cubic vertex. Antifields are external.
+\[
+ \sum_{\substack{v\\\text{vertices of the opened tree}}}(\operatorname{val}v-2)=3-2=1,\qquad
+ \operatorname{val}v=\text{local field and antifield ends at }v .
+\]
+\[
+ \begin{array}{c|l}
+ \text{cut}&\text{propagating ends at the root}\\ \hline
+ \Cop&\ft\mapsto-2\ii\,\Gamma^m\hat\partial_m\lambda_+,\quad
+     \mathfrak E_\sharp(X)=0\quad(X=\ghc,\bar\phi,\psit)\\
+ \Cdef&\ghc,\quad\bar\phi,\quad -\ii\bar\zeta\Psi,\quad
+             \kappa_{AB}\partial_{+\dot a}V_+{}^{\dot aB}
+ \end{array}
+\]
+The $\hat V_m\lambda_+$ term gives a scaleless root contraction. A quadratic vertex with an external antifield is a bridge. The free matter variation cancels in $d$ dimensions by
+\[
+ \gamma^M\gamma^N\partial_M\partial_N=\partial^2,\qquad
+ \begin{aligned}
+ Q_\xi\!\int\!-\tfrac12\delta_{IJ}\bar\Psi^I\gamma^M\partial_M\Psi^J
+ &=\sqrt2\!\int\!\big((\partial^2\bar\phi)_I\bar\xi P_L\Psi^I
+ -\delta_{IJ}F^I\bar\xi P_L\gamma^M\partial_M\Psi^J\big)\\
+ &=-Q_\xi\!\int\!\big(\partial_M\bar\phi_I\partial^M\phi^I-\bar F_I F^I\big).
+ \end{aligned}
+\]
+For $w=1$ or $\ghc\,\ft\to\phi,\bar\phi$ the cubic would have one matter end. All matter vertices have at least two, and the $\lambda\ghc'$ mixing preserves the sector.
+\[
+\begin{array}{c|c|l}
+ w=2&\text{required ends at the vertex}&\text{available ends}\\\hline
+ \Cop,\ \bar\phi\,\ft&\phi,\lambda& V^\ddagger:\ V,\ghc\qquad
+ \bar F^\ddagger:\ \bar\phi,\lambda\ \text{or }\ghc,\bar F\\
+ \Cdef,\ \bar\phi\,\ft&\phi,V&
+  Q_\xi^2 V=0,\qquad Q_\xi^2\bar F:\ V,\bar\phi\ \text{or } \lambda,\Psi\\
+ \Cdef,\ \psit\,\psit&\Psi,\Psi&
+  Q_\xi^2 V=0,\qquad Q_\xi^2\bar F:\ V,\bar\phi\ \text{or } \lambda,\Psi
+\end{array}
+\]
+Here $\langle\bar\phi_I\phi^J\rangle_{0,d}$ pairs opposite scalar ends. A ghost in the defect cannot end on these roots. Apply~\eqref{s09:eq:var} twice.
+\[
+ \begin{aligned}
+ Q_\xi^2\bar F_I={}&-\sqrt2\delta_{IJ}\bar\xi P_L
+  \big(\bar\gamma^\mu Q_\xi(\nabla_\mu\Psi)^J+
+                    \hat\gamma^m\hat\partial_m Q_\xi\Psi^J\big)
+ -2g\,\bar\phi_J(t_A)^J{}_I\bar\xi P_L Q_\xi\lambda^A .
+ \end{aligned}
+\]
+For $\bar\phi\,\psit$ a scalar output requires three matter ends. With a $\phi$ end, the holomorphic Yukawa variation gives
+\[
+ \begin{aligned}
+ &y_{KLI}\phi^K(P_L\Psi)^{aL}(P_L Q_\xi\Psi^I)_a\big|_{\bar\phi}
+ =-\sqrt2\,y_{KLI}\phi^K(P_L\Psi)^{aL}\delta^{IH}
+ (\hat\gamma^m P_L\xi)_a\,\hat\partial_m\bar\phi_H ,\\
+ &P_L\bar\gamma^\mu P_L=0,\qquad
+ P_L\slashed\ell P_L=\hat{\slashed\ell}P_L,\qquad
+ u^{\mathsf T}\hat C\Gamma^m\Gamma^n u=\hat g^{mn}.
+ \end{aligned}
+\]
+The $\Wb$ vertices have $\bar\phi$ ends. Here $\hat\partial_m$ acts on the output of momentum $p$. Write $T$ for the polynomial in plus momenta $\bar\ell_+,\bar p_+$ and shift $\ell=l-xp$.
 \[
 \begin{aligned}
- \mathrm{ev}\,\delta_1(XY)\big|_{2\to1}=0
- &\ \Longrightarrow\ K_0\big(\mathrm{ev}\,\delta_1(XY)\big)\big|_{2\to2}=0,\\
- \mathrm{ev}\,\delta_1\big((s_0X)Y+(-1)^{|X|}X(s_0Y)\big)\big|_{2\to2}
- &=0\qquad\text{by the same one-output bound on each pair}.
+ \int\frac{\dd^d\ell}{(2\pi)^d}
+ \frac{(\hat\ell\cdot\hat p)T(\bar\ell_+,\bar p_+)}{\ell^2(\ell+p)^2}
+ &=-\hat p^2\int_0^1\dd x\,x\,T(-x\bar p_+,\bar p_+)
+ \frac{\Gamma(\eps)[x(1-x)p^2]^{-\eps}}{(4\pi)^{2-\eps}},\\
+ \lim_{d\to4}(1-P)\left[
+ \hat p^2\frac{\Gamma(\eps)[x(1-x)p^2]^{-\eps}}{(4\pi)^{2-\eps}}\right]&=0 .
 \end{aligned}
 \]
-After elimination a nonlinear input would leave at least three outputs. Hence the connected pair of~\eqref{eq:all16} gives the required row on linear jets.
-\origin{operator cut $\Cop$ and defect cuts $\CdefS,\CdefB$ of Theorem~\ref{thm:general-s1}.}
-\end{calculation}
+Odd hat moments vanish, and every contraction of two $l_{+\dot a}$ contains $\varepsilon_{++}=0$. Keep $p^2>0$ through subtraction. Proposition~\ref{prop:sing-cancel} now gives~\eqref{fan:inner}.
+\end{proof}
+
+\begin{lemma}[Cancellation at the shared jet]\label{fan:ward}
+Use the original operators in~\eqref{fan:test}. With the inner operation acting first,
+\begin{equation}\label{fan:square}
+ \rbox{\sum_{\substack{0\le i\le n\\\text{loop splittings}}}
+ \big(K_i K_{n-i}\big)_{\text{one shared slot}}=0 .}
+\end{equation}
+In each choice of slots move the selected letters to the front, with a minus sign per odd interchange. Keep the remaining letters in order.
+\origin{the square of the ordinary cut sum $\Cop+\Cdef$ with the subtractions of~\eqref{eq:cf-sum}, by Definition~\ref{def:shbar}.}
+\end{lemma}
+\begin{proof}
+Use the linear inputs in~\eqref{fan:inner}, and absorb the signs by multiplying each odd input by a distinct odd scalar. Read the coefficient of their ordered product at the end.
+\[
+ \begin{array}{c|l}
+ \text{outputs in the square}&(\text{outer outputs},\text{inner outputs})\\ \hline
+ 1&(1,1)\\
+ 2&(1,2),\ (2,1)\\
+ 3&(1,3),\ (2,2),\ (3,1)
+ \end{array}
+\]
+Take $w\le3$ by~\eqref{fan:degree}. In the last row the first pair dies by~\eqref{fan:outer} or $\mathrm{ev}\,d_0=0$, the last by~\eqref{fan:inner}. Keep the intermediate jet of $(2,2)$ untested.
+\par
+Fix one tested spectator $E$ of the inner operation, of weight $w_E$. Extract it by a graded derivative on the two outputs, placing its test on the right. This counts both choices for identical slots.
+\[
+ N=\{0,\ldots,n\},\qquad \varnothing\ne J\subseteq I\subseteq N,\qquad
+ X_J=(X_j)_{j\in J}\ \text{in order},\qquad w_J=\text{weight of } X_J .
+\]
+Let $Z_J$ be the jet left after extracting $E$ from $[s_{|J|-1}]_{|J|\to2}(X_J)$. For any jet $Y$ write the one- and two-output rows with the remaining inputs as
+\begin{equation}\label{fan:shared}
+ \begin{aligned}
+ A_{IJ}Y&=[s_{|I|-|J|}]_{1+|I|-|J|\to1}(Y,X_{I\setminus J}),\qquad A_{II}=d_0,\\
+ B_JY&=\mathrm{ev}\,[s_{|N|-|J|}]_{1+|N|-|J|\to2}(Y,X_{N\setminus J}) .
+ \end{aligned}
+\end{equation}
+Set the other entries of $A$ to zero. Multiplication sums over included subsets. With all polarizing scalars retained, the three identities needed from the first two rows of the square are
+\begin{equation}\label{fan:paired}
+ \begin{array}{c|l|l}
+ &\text{inputs}&\text{output tests}\\ \hline
+ (A^2)_{IJ}=0 &Y,\ X_{I\setminus J}&\text{one jet}\\
+ (AZ)_I=0 & X_I&\text{one jet, spectator } E\\
+ (BA)_J=0 & Y,\ X_{N\setminus J}&\text{two tested letters}
+ \end{array}
+\end{equation}
+An inner one-output cut missing $Y$ vanishes by~\eqref{fan:inner}. In the second line it vanishes on every subset.
+\par
+For an outer one-output cut the spin bound of~\eqref{fan:outer} suffices with even one completed input. For a single input use $\mathrm{ev}\,d_0=0$.
+\par
+In $BA$ the inner two-output cut can miss $Y$. The outer cut can then see two arbitrary jets and no others. By the spin bound above~\eqref{fan:outer} both must have $\Delta_{\rm can}-J_L+\mathrm{gh}-j_R=0$.
+\[
+ \begin{aligned}
+ &\mathrm{ev}\,[s_1]_{2\to1}(\partial_+^k V_{+\dot a},\partial_+^l V_{+\dot b})
+   =0,\\
+ &\mathfrak E_\sharp(V_{+\dot a})=0,\qquad
+ (\Delta_0)_{\text{cubic with two }V\text{ ends}}=0
+ \qquad\text{by~\eqref{eq:S0}, \eqref{s04:eq:dsusy}, \eqref{s09:eq:var}} .
+ \end{aligned}
+\]
+Indeed the original lift and the quadratic mixing give
+\[
+ \{S_0,V_{+\dot a}^\sharp\}_d=-(\nabla_{+\dot a}\ghc)^\sharp-2\bar\lambda_{\dot a}^\sharp,\qquad
+ S_{\lambda\ghc'}\big|_{\text{terms containing }V}=0 .
+\]
+A defect containing matter has at least two matter ends. This exhausts the two-jet exception.
+\[
+ w(Z_J)=w_J+3-w_E,\qquad
+ w(Z_J)+w_{N\setminus J}=w+3-w_E .
+\]
+If $w_E<w$ then $B_JZ_J=0$ by~\eqref{fan:weights}. Otherwise write $Z'_J$ for the linear completed letter combination with coefficients $\mathrm{ev}\,Z_J$, using~\eqref{fan:rows}.
+\[
+ w(Z'_J)+w_{I\setminus J}\le3\quad\Longrightarrow\quad
+ AZ'=0\ \text{by~\eqref{fan:inner}},\qquad A(Z-Z')=0,\quad \mathrm{ev}\,(Z-Z')=0 .
+\]
+Solve the following equalities in increasing subset size. The jet $U_I$ is a primitive in the free equations of Calculation~\ref{fan:free}.
+\[
+ \begin{aligned}
+ d_0 U_I&=Z_I-Z'_I-\sum_{\substack{\varnothing\ne J\subsetneq I\\\text{proper subsets}}} A_{IJ}U_J ,\\
+ d_0(\text{right side})&=\big(A(Z-Z')-A^2 U\big)_I=0
+ \qquad (U_J=0\ \text{for the still unassigned entries}),\\
+ \mathrm{ev}\,(\text{right side})&=0 \qquad\text{by~\eqref{fan:outer}} .
+ \end{aligned}
+\]
+For a singleton the sum is empty. Thus~\eqref{fan:rows} gives a solution at every step. The difference in the original sum is
+\begin{equation}\label{fan:elim}
+ \rbox{\sum_{\substack{\varnothing\ne J\subseteq N\\\text{inner inputs}}}B_J(Z_J-Z'_J)
+ =\sum_{\substack{\varnothing\ne J\subseteq I\subseteq N\\\text{nested inputs}}}
+ B_I A_{IJ}U_J
+ =\sum_{\substack{\varnothing\ne J\subseteq N\\\text{inner inputs}}}(BA)_J U_J=0 .}
+\end{equation}
+For $n=2$ a singleton $J$ has two supersets $I_1,I_2$ of size two. Figure~\ref{fan:fig:shared} shows the four terms.
+\[
+ B_Jd_0 U_J+B_{I_1}A_{I_1J}U_J+B_{I_2}A_{I_2J}U_J+B_N A_{NJ}U_J=0 .
+\]
+Summing the spectators leaves precisely~\eqref{fan:square}. Equation~\eqref{fan:elim} groups terms of the square at fixed $[\mathcal O]$ and $S_{\rm tot}$.
+\end{proof}
+
+\begin{figure}[!htb]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\foreach \i/\a/\b in {0/{d_0}/{B_J},1/{A_{I_1J}}/{B_{I_1}},2/{A_{I_2J}}/{B_{I_2}},3/{A_{NJ}}/{B_N}}{
+ \begin{scope}[xshift=\i*3.83cm]
+ \draw[->,PineGreen,thick] (0,1.76)--(-.60,2.20);
+ \draw[->,PineGreen,thick] (0,1.76)--(.60,2.20);
+ \draw[->,RoyalBlue,line width=1pt] (0,.78)--(0,1.5);
+ \draw[fleg] (0,.33)--(0,-.13) node[below] {$U_J$};
+ \ifnum\i=1
+  \draw[fleg] (-1.16,-.13) node[below] {$X_1$}--(-.29,.51);
+  \draw[fleg] (1.16,-.13) node[below] {$X_2$}--(.29,1.72);
+ \else\ifnum\i=2
+  \draw[fleg] (-1.16,-.13) node[below] {$X_1$}--(-.29,1.72);
+  \draw[fleg] (1.16,-.13) node[below] {$X_2$}--(.29,.51);
+ \else\ifnum\i=3
+  \draw[fleg] (-1.16,-.13) node[below] {$X_1$}--(-.29,.51);
+  \draw[fleg] (1.16,-.13) node[below] {$X_2$}--(.29,.51);
+ \else
+  \draw[fleg] (-1.16,-.13) node[below] {$X_1$}--(-.29,1.72);
+  \draw[fleg] (1.16,-.13) node[below] {$X_2$}--(.29,1.72);
+ \fi\fi\fi
+ \node[rectangle,rounded corners=2pt,draw=RoyalBlue,fill=RoyalBlue!5,minimum width=1cm,minimum height=.49cm] at (0,.56) {$\a$};
+ \node[rectangle,rounded corners=2pt,draw=black!70,fill=black!4,minimum width=1cm,minimum height=.49cm] at (0,1.75) {$\b$};
+ \ifnum\i<3 \node at (1.91,1.12){$+$};\else\node at (1.82,1.12){$=0$};\fi
+ \end{scope}}
+\end{tikzpicture}
+\caption{The column $J=\{0\}$ of $BA=0$ at two loops. Each blue line carries the same intermediate jet slot. The four assignments of $X_1,X_2$ exhaust the column.}\label{fan:fig:shared}
+\end{figure}
+
 
 \begin{lemma}[A linear ghost determines the answer]\label{fan:unique}
 For $n\ge2$, the coefficient of one marked $\ghc=h\,\ell^{\dot b}$ in~\eqref{fan:square} determines $K_n$ uniquely from $K_1$ and $K_{n-1}$.
@@ -277,13 +506,13 @@ by induction for every $B$. Interchange the tests. For two singlets diagonalize 
  \Big(\sum_{\substack{i\\\text{input slots}}}\lambda_i x_i^{\dot b}\Big)D(A,B)=0
  \ \Longrightarrow\ D(A,B)=0\ \text{unless all }\lambda_i=0 .
 \]
-Independence of $x_i$ and variation of $h$ leave singlets in every slot. To check these, choose a matter basis separating the trivial summands before the continuation~\eqref{s09:eq:hat}.
+Independence of $x_i$ and variation of $h$ leave singlets in every slot. To check these, use the fixed matter basis with the trivial summands in separate blocks in~\eqref{s09:eq:hat}.
 \[
  t_A|_{\rm trivial}=0,\qquad
  \delta t_A-t_A^{\mathsf T}\delta\ \text{preserves this splitting},\qquad
  \#\text{charged incidences at a vertex}\ne1 .
 \]
-The last assertion follows from invariance of each ordinary coupling and the block form of the hat lines. A nonempty charged subtree would have a leaf. This also applies after unfolding~\eqref{fan:elim}.
+Invariance of each coupling and the block form of the hat lines give the last assertion. In an unfolded forest a nonempty charged subtree would have a leaf.
 \[
 \begin{gathered}\text{interacting tree with all legs singlets}\ \Longrightarrow\ \text{no gauge legs},\\
  \text{matter alone}:\quad
@@ -342,7 +571,7 @@ Matrix multiplication sums adjacent species, with canonical contractions of gaug
 \end{figure}
 
 \begin{lemma}[Colour identities for joining two slots]\label{fan:colour}
-For this proof $[X,Y]$ denotes the letter obtained by contracting $X$ with the first slot of $S_Y$ using $\mathsf M$, so $[X,Y]=(\mathsf M S_Y)_{XE}E$ with species contracted.
+From here on $[X,Y]$ denotes the letter obtained by contracting $X$ with the first slot of $S_Y$ using $\mathsf M$, so $[X,Y]=(\mathsf M S_Y)_{XE}E$ with species contracted.
 \begin{equation}\label{fan:comm}
 \begin{aligned}
  [X,Y]&=-(-1)^{|X||Y|}[Y,X],&
@@ -397,7 +626,7 @@ The finite limit is $-1/(32\pi^2)$. The two $\delta$-paired terms cancel before 
  =\frac{\ii\sqrt2g^2}{8\pi^2}.
 \end{aligned}
 \end{equation}
-The last product is~\eqref{s12a:eq:frakK} after the colour trace and the linear-ghost test at $\Wb=0$. For every pair, multiplying~\eqref{fan:SM} gives the respective integrand in~\eqref{eq:all16}.
+The last product is~\eqref{s12a:eq:frakK} after the colour trace and the linear-ghost test at $\Wb=0$. Multiplication in~\eqref{fan:SM} gives each density of~\eqref{eq:all16}.
 \[
  \begin{gathered}
  (S_{\ghc^A}\mathsf M S_{\ft{}_B})_{\ghc^C\ghc^E}
@@ -409,6 +638,27 @@ The last product is~\eqref{s12a:eq:frakK} after the colour trace and the linear-
  \beta_1=s,\quad \int_{1-s}^1\dd\alpha_0=s .
  \end{gathered}
 \]
+For the gauge pair in the original prescription the last bracket of~\eqref{s07:eq:raw} gives, before contracting colour,
+\[
+ \begin{aligned}
+ \mathrm{ev}\,(\partial_{+\dot a}\bar\lambda^{\dot aD})&=0,\\
+ \mathrm{ev}\,\big(\bar\lambda^{\dot aD}\partial_{+\dot a}\ghc^E+
+ 2\bar\lambda_{\dot a}{}^D\bar\lambda^{\dot aE}\big)
+ &=\left(\tfrac12+\tfrac12\right)
+ \partial_{+\dot a}\ghc^D\,\partial_+{}^{\dot a}\ghc^E .
+ \end{aligned}
+\]
+For general derivatives, use the two triangle sums of~\eqref{s08:eq:merge} and the box divergence of~\eqref{s08:eq:ibp}. The untested external fields in~\eqref{s07:eq:ffg2} include
+\[
+ V_{+\dot a}{}^X\,\partial_+{}^{\dot a}(\partial_{+\dot b}\bar\lambda^{\dot bY})
+ \ \xrightarrow{\ \mathrm{ev}\ }\ 0.
+\]
+To read a completed curvature or matter spinor from its field component, leave that output untested. Its weight is zero or one. In~\eqref{fan:paired} each smaller $Z_J$ then has weight at most one.
+\[
+ d_0 Z_J=0\quad\Longrightarrow\quad
+ Z_J=Z'_J\qquad\text{since a primitive would have weight at most }-2 .
+\]
+Start with singletons and use $AZ=0$ and~\eqref{fan:inner} successively. Thus the field and antifield coefficients belong to the same linear letter. This identifies the tests in~\eqref{fan:test} on the pair table.
 \origin{the SUSY and BRST defect cuts $\CdefS,\CdefB$ in Calculation~\ref{calc:konishi}, the operator cut $\Cop$ in~\eqref{s08:eq:alld}.}
 \end{calculation}
 
@@ -442,7 +692,7 @@ Let $\chi$ be the indicator that $k_0,\ldots,k_n$ lie in the cone from $p$ to $q
  \exp\Big(\sum_{\substack{i\\\text{spokes}}} x_i k_i\Big)\chi .
 \end{aligned}
 \end{equation}
-Differentiate the left side by $L\partial_{p_{\dot b}}+R\partial_{q_{\dot b}}-\sum_{\substack{i\\\text{spokes}}} x_i^{\dot b}G_i$. Integrate the last term by parts on the right.
+Apply $L\partial_{p_{\dot b}}+R\partial_{q_{\dot b}}-\sum_{\substack{i\\\text{spokes}}} x_i^{\dot b}G_i$ and integrate the last term by parts.
 \[
  \left(L\partial_{p_{\dot b}}+R\partial_{q_{\dot b}}+
  \sum_{\substack{i\\\text{spokes}}}G_i\partial_{k_{i\dot b}}\right)
@@ -455,7 +705,7 @@ Thus the derivative acts on $\chi$ alone. At two neighbouring spokes put $u=k_i+
 \]
 At an end use $u=p$ or $u=q$. Support is compact by the conservation law in the cone. Simultaneous equalities and a zero vector have codimension at least two.
 \step{4}{Value}
-Differentiating the three inequalities gives the following factors multiplying the remaining $(n-1)$-fold integral and $\dd s$, $0<s<1$.
+Figures~\ref{fan:fig:faces} and~\ref{fan:fig:branch} show the faces and the two orders of a branch. Differentiation gives the following factors times the remaining $(n-1)$-fold integral and $\dd s$, $0<s<1$.
 \begin{equation}\label{fan:faces}
 \begin{array}{c|c|l}
  \text{boundary}&\text{substitution}&\text{factor}\\\hline
@@ -496,6 +746,29 @@ For example, the first row is $k_0^{\dot b}L-p^{\dot b}G_0$. The middle exponent
 \caption{The two end faces and one neighbouring pair in~\eqref{fan:faces}. Red marks collinearity. The middle face is shared by the two orders of the pair.}\label{fan:fig:faces}
 \end{figure}
 
+\begin{figure}[!htb]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\begin{scope}
+ \draw[RoyalBlue,thick] (.60,.12)node[below,black]{$X$}--(1.35,.87)--(2.10,.12) node[below,black]{$Y$};
+ \draw[BrickRed,thick] (1.35,.87)--node[right]{$[X,Y]$}(1.35,1.95);
+ \draw[fleg] (-.16,1.95)node[left]{$E$}--(2.86,1.95)node[right]{$E'$};
+ \node[fvtx] at (1.35,.87){};\node[fvtx] at (1.35,1.95){};
+ \node[above] at (1.35,2.06){$S_{[X,Y]}$};
+ \node at (3.97,1.07){$=$};
+\end{scope}
+\foreach \i/\xa/\xb in {0/X/Y,1/Y/X}{
+ \begin{scope}[shift={(5.08+\i*5.65,0)}]
+  \draw[fleg] (-.20,1.95)node[left]{$E$}--(2.82,1.95)node[right]{$E'$};
+  \draw[RoyalBlue,thick] (.52,.12)node[below,black]{$\xa$}--(.52,1.95) (2.1,.12)node[below,black]{$\xb$}--(2.1,1.95);
+  \node[fvtx] at (.52,1.95){};\node[fvtx] at (2.1,1.95){};
+  \node[above] at (.52,2.06){$S_{\xa}$};\node[above] at (2.1,2.06){$S_{\xb}$};
+  \node[fill=white,inner sep=1pt,text=BrickRed] at (1.31,1.95){$\mathsf M$};
+ \end{scope}}
+ \node at (9.14,1.07){$-(-1)^{|X||Y|}$};
+\end{tikzpicture}
+\caption{The colour identity~\eqref{fan:comm} on a marked internal face. The branch gives two path orders. The corresponding scalar weights are computed in~\eqref{fan:pair}.}\label{fan:fig:branch}
+\end{figure}
+
 \begin{proposition}[The boundary terms are the two orders of cutting]\label{fan:sew}
 The graded sum of~\eqref{fan:jac} with weights $(32\pi^2)^{-n} S_{X_0}\mathsf M\cdots\mathsf M S_{X_n}$ satisfies the marked identity for $n\ge2$.
 \origin{the two terms of~\eqref{fan:square} with the marked ghost on $K_1$.}
@@ -511,7 +784,7 @@ The common factor $1/(32\pi^2)$ is understood. For an inner triangle the outer o
  -u^{\dot b}\big((1-s)S_{h\cdot X}\mathsf M S_Y
                  -s S_X\mathsf M S_{h\cdot Y}\big).
 \]
-The other two products give the reversed chamber with its Koszul sign. This cancels the middle row of~\eqref{fan:faces}, once per adjoining pair.
+The other two products give the reversed chamber with its Koszul sign. This cancels the middle row of~\eqref{fan:faces}, once per adjoining pair (Figure~\ref{fan:fig:branch}).
 \par
 For an outer triangle at the left end let $E$ be the first output of the inner chain. Moving $X=X_0$ past that odd operation gives $(-1)^{|X|}$. The two orders in~\eqref{fan:pair} give
 \[
@@ -542,8 +815,9 @@ Under Definition~\ref{fan:def}, take $n\ge1$ and $k$ input derivatives. The two 
 \begin{equation}\label{fan:answer}\rbox{
 \begin{aligned}
  K_n\big(X_0(x_0)\cdots X_n(x_n)\big)
- &=[\hbar^n]\left.\Bigg(\sum_{\substack{0\le j\le n\\\text{loop orders}}}\hbar^j
- \lim_{d\to4}\Big(C_j-\sum_{\substack{0\le m<j\\\text{lower insertions}}}(s_m\mathcal O)^{\rm CT}_{j-m}\Big)\Bigg)\right|_{\text{BPS row of~\eqref{fan:elim}}}\\
+ &=\mathrm{ev}\,\Bigg[\lim_{d\to4}
+ \Big(C_n-\sum_{\substack{0\le m<n\\\text{lower insertions}}}
+ (s_m\mathcal O)^{\rm CT}_{n-m}\Big)\Bigg]_{n+1\to2}\\
  &=\frac{1}{2(32\pi^2)^n}
  \sum_{\substack{\sigma\in S_{n+1}\\\text{orders}}}\epsilon_{\mathrm K}(\sigma)
  \sum_{\substack{E,E'\\\text{species}}}
@@ -554,14 +828,7 @@ Under Definition~\ref{fan:def}, take $n\ge1$ and $k$ input derivatives. The two 
 \end{aligned}}
 \end{equation}
 
-For input $\mathcal O$ the first line means assembling~\eqref{eq:cf-sum} through order $n$, applying~\eqref{fan:elim} in increasing order, then extracting the coefficient.
-\[
- \left.[\hbar^n]\left(
- \ee^{-\hbar^n\delta_n}\cdots\ee^{-\hbar\delta_1}
- \shb\,
- \ee^{\hbar\delta_1}\cdots\ee^{\hbar^n\delta_n}\right)\right|_{n+1\to2,\ H(d_0)} .
-\]
-Use the linear part of the symmetrized covariant lift of Proposition~\ref{prop:covariant} and~\eqref{eq:gaugino-equiv}.
+Here $\mathcal O=X_0(x_0)\cdots X_n(x_n)$ and the first line uses the polarized coefficient~\eqref{fan:open}. Use the symmetrized covariant lift of Proposition~\ref{prop:covariant} and~\eqref{eq:gaugino-equiv}.
 \origin{ordinary operator and defect cuts $\Cop,\Cdef$ with the forest subtractions of Theorem~\ref{thm:cutforest}.}
 \end{theorem}
 
@@ -584,7 +851,34 @@ Reversing the path and exchanging $\alpha_i,\beta_{n-i}$ cancels the $n$ signs o
  \underbrace{\eqref{fan:cancel}}_{\text{ordered integral}}
  \ \xRightarrow{\ \text{Lemma~\ref{fan:unique}}\ }\ \eqref{fan:answer}.
 \]
-Both sides obey~\eqref{fan:min}. The induction uses the marked equation alone. The identity compares sums, with the full $d$-dimensional evanescent subtractions in the first line.
+To see which diagrams contribute effectively, open the two output ends of a tree in~\eqref{fan:count}. There is a unique path between them. Removing its edges leaves a rooted tree at each path vertex.
+\[
+ \begin{aligned}
+ \text{joined inputs }[X,Y]\ \text{at one path vertex}:\qquad
+ S_{[X,Y]}&=S_X\mathsf M S_Y-(-1)^{|X||Y|}S_Y\mathsf M S_X,\\
+ (k_i,k_{i+1})&=(su,(1-s)u),\qquad 0<s<1 .
+ \end{aligned}
+\]
+Figure~\ref{fan:fig:branch} gives the two orders on a common face. The end faces extend the path. Subtracting these sources leaves the homogeneous marked equation for the entire remainder.
+\[
+ D=\underbrace{\text{tested cuts with forests}}_{\eqref{eq:cf-sum}}
+   -\underbrace{\text{ordered paths}}_{\eqref{fan:jac}}
+ \quad\xRightarrow{\ \eqref{fan:elim},\,\eqref{fan:cancel}\ }\quad
+ \eqref{fan:uniq},\ \eqref{fan:min}\quad\Longrightarrow\quad D=0 .
+\]
+Thus the effective diagrams are fans. The equality includes all $d$-dimensional pole products. Equation~\eqref{s07:eq:ffg2} exhibits the distinction on an untested row.
+\par
+For cubic trees, keep $E,E'$ distinguished. Adding a labelled leaf subdivides any edge, while a path with one leaf per vertex orders the inputs.
+\[
+ \begin{array}{c|c|rrr}
+ &\text{count}&n=1&n=2&n=3\\ \hline
+ \text{opened cubic trees}&(2n+1)!!&3&15&105\\
+ \text{ordered paths}&(n+1)!&2&6&24
+ \end{array}
+ \qquad
+ \frac{\#\text{trees at }n}{\#\text{trees at }n-1}=2(n+2)-3 .
+\]
+These counts distinguish topologies before the Ward sum from its final path expansion.
 \end{proof}
 
 \begin{corollary}[Volumes and the ordered two-loop colour face]\label{fan:planar}
