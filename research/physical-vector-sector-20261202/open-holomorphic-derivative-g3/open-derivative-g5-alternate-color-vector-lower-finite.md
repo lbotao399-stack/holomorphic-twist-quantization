@@ -30,3 +30,10 @@ and `5101ed9adb95aaae439b8c2d0ceb998a35f88b4248bfe25564f7cb1cb4f92aa7`.
 The six-line incoming word is separate, as are the mixed,
 nonlinear, bulk, and counterterm packets. Nothing is filled in
 by a Ward cancellation or a marked result.
+
+A [direct simplex replay](g5-alternate-vector-lower-direct.json)
+of selected original box and pentagon numerators reproduces the
+barred Laurent finite parts without scalar reduction: the two
+absolute errors are `7.651e-13` and `1.350e-10`, respectively,
+at order 24. Both selected routes have nonzero complex poles,
+also reproduced to better than `2e-15`.
