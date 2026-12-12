@@ -43,3 +43,10 @@ This does not prove absence of additional nonlinear outgoing partners,
 or evaluate the alternate incoming and bulk Ward
 amplitudes or their finite counterterms. No marked or twisted
 amplitude is an input to this calculation.
+
+An independent [direct simplex integration check](g5-ordinary-outgoing-gauge-color-contrast-direct.json)
+compares six representative original tensor-numerator routes,
+including a repeated-propagator route with five distinct shifts.
+It uses neither affine denominator reductions nor scalar recurrence
+relations. The maximum absolute finite discrepancy is `2.948e-8`
+for the bubble and `8.377e-14` across the other routes.
