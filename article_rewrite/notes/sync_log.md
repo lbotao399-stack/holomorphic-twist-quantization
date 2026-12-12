@@ -86,3 +86,20 @@ again before committing, snapshot the live folder and port every hunk since the 
 - Checks stage39/dr_fan (closed_form, cramer, forms, flat: exact, n ≤ 4; weights_n Monte Carlo). main.pdf 60 pages.
 - Not in the PDF (open): Feynman-gauge BMHV graphs at n ≥ 3; d-dim acZ lines; hat-odd remainder of the Feynman-gauge cut;
   a local d-dim action producing split-gauge lines; III grading item (2) status (Remark S.5.7).
+
+## 2026-12-11 — Paper I axiomatic: evanescent singular counterterms; Cor 10.18 restated (stage40)
+
+- Live folder checked: unchanged since 2026-12-02 03:07; origin/main fetched, no new commits.
+- Section 8 (end, blue): Calculation 8.11, the one-loop pole of the matter two-point function with open indices,
+  graphs (a) bar gluon, (b) hat gluon, (c) gaugino–scalar, (d) Yukawa; Figure 8.6. The pbar and phat coefficients
+  differ (U(1) charges ±q, W = 0: s_1 = (g²q²/16π²)(Ψ̄γ^M∂_MΨ − 2Ψ̄γ̂∂̂Ψ)); (c), (d) give zero phat part for every
+  representation, (a) adds one for complex R. Proposition 8.12: fates of an evanescent singular counterterm
+  (tree Fin 0; one loop Prop 4.5; order n a forest vertex of C_n; another choice = finite local T, conjugation).
+- Cor 10.18 every-n row: Q_n|_{n+1→2} + [Σ_{a+m+b=n, m<n} T_a Q_m (T⁻¹)_b]_{n+1→2} = III (6.4) = DR fan sum, with
+  Z' = Z∘T the twist-adapted scheme (Axiom 2.11, II §3.3 gauge homotopy). The τ_BPS grading hypothesis is dropped.
+- Results table: new row; fan-kernel row reworded. Bibliography: Machacek–Vaughn added. main.pdf 62 pages
+  (last page: 7 bibliography lines; ten uncited bibliography entries left in place).
+- Checks: stage40/evanescent/matter_pole.py (Clifford identities for 1 ≤ d−4 ≤ 4, projector identity, instances).
+- Not in the PDF (open): the (c), (d) pbar values are the four-dimensional Machacek–Vaughn values, not recomputed in
+  Paper I's conventions; gauge completion of the counterterm; the finite two-loop terms the evanescent poles produce;
+  T for n ≥ 3 (Feynman-gauge sub-fans) not evaluated.

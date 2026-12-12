@@ -130,6 +130,7 @@ so the classes agree.}
 \label{s09:fig:scheme}
 \end{figure}
 
+
 \begin{figure}[!htb]
 \centering
 \begin{tikzpicture}[font=\scriptsize, s09tag/.style={font=\scriptsize\bfseries, anchor=west, inner sep=0pt}, s09lab/.style={font=\scriptsize, inner sep=1pt}]
@@ -512,3 +513,90 @@ Residues $\pm\frac{\sqrt2}{24}$, $\pm\frac{\sqrt2}{12}$, $\pm\frac\ii{12}$ (unit
 \end{equation}
 \end{calculation}
 \origin{$\Cop=\Cdef=0$ (graph sums); action counterterm $\FS$: relative field factor of $\phi$ and $\psi$; $s_1s_0=-s_0s_1$ (Definition~\ref{def:shbar}).}
+
+\begin{calculation}[{\color{blue}The evanescent pole of the matter two-point function}]\label{s09:calc:evpole}
+\color{blue}Input: Definition~\ref{def:general}, Feynman gauge; $\frac1\eps\mathfrak s_1|_{\bar\Psi\Psi}=-$pole of $\Gamma^{(1)}_{\Psi\Psi}$, \eqref{s04:eq:ms}.
+\step{1}{Graph} Figure~\ref{s09:fig:evpole}: (a) $\bar V$ exchange, (b) $\hat V$ exchange, (c) $\lambda$--$\phi$ loop, (d) $\Psi$--$\phi$ loop; tadpoles are scaleless.
+\step{2}{Rules} Vertices between $\bar\Psi^I$, $\Psi^K$ from~\eqref{s09:eq:L}, \eqref{s09:eq:hat}, scalar at the free index; lines~\eqref{s09:eq:letters}, $\langle\phi\phi\rangle_{0,d}=0$:
+\begin{equation}\label{s09:eq:evrules}
+\text{(a) }\tfrac{\ii g}2\delta_{IJ}\bar\gamma^\mu(\mathcal T_A)^J{}_K,\ \ \text{(b) }\tfrac{\ii g}4\big(\delta t_A-t_A^{\mathsf T}\delta\big)_{IK}\hat\gamma^m,\ \
+\text{(c) }\sqrt2g(t_A)^J{}_IP_L,\ \sqrt2g(\delta t_A)_{KI}P_R,\ \ \text{(d) }y_{IJK}P_L,\ \bar y^{IJK}P_R .
+\end{equation}
+\step{3}{Integral} $\gamma_5$ anticommutes with $\bar\gamma^\mu$, commutes with $\hat\gamma^m$; per $(\frac{\ii g}2)^2$ a chain $c\,\slashed k$ gives $-\frac c2\cdot\frac{g^2}{16\pi^2\eps}$ in $\Gamma^{(1)}/\Gamma^{(0)}$, as (b1) of~\eqref{s05:eq:table34}:
+\begin{equation}\label{s09:eq:evint}
+\begin{gathered}
+\bar\gamma^\mu\mathcal T_A\slashed k\,\bar\gamma_\mu\mathcal T^A=-2\bar{\slashed k}\,\mathcal T_A\mathcal T^A+4\hat{\slashed k}\big(t_A\delta t^{A\mathsf T}\delta\,P_R+\delta t_A^{\mathsf T}\delta\,t^AP_L\big),\qquad
+\hat\gamma^m\slashed k\,\hat\gamma_m=(4-d)\,\bar{\slashed k}+(6-d)\,\hat{\slashed k},\\
+P_L\slashed kP_R=\bar{\slashed k}P_R,\qquad P_R\slashed kP_L=\bar{\slashed k}P_L,\qquad
+\int\!\frac{\dd^dk}{(2\pi)^d}\,\frac{\slashed k+\slashed p}{k^2(k+p)^2}=\tfrac12\slashed p\,\mathcal N_{\rm loop}I_0,\qquad \operatorname*{Res}_{\eps=0}\mathcal N_{\rm loop}I_0=\tfrac1{16\pi^2};
+\end{gathered}
+\end{equation}
+(c), (d) on $\bar{\slashed p}$: Weyl-fermion values~\cite{MachacekVaughn}; chains checked for $1\le d-4\le4$ in \ghkey{ev-pole}{stage40/evanescent}.
+\step{4}{Value} Pole of $\Gamma^{(1)}_{\Psi\Psi}/\Gamma^{(0)}_{\Psi\Psi}$ per $\frac1{16\pi^2\eps}$, matrices $(\cdot)^J{}_K$ on $\Psi^K$; (b) on $\bar{\slashed p}$ finite; boxed: (a)$+\cdots+$(d):
+\begin{equation}\label{s09:eq:evtable}
+\begin{array}{l|l|l}
+\text{graph} & \bar{\slashed p} & \hat{\slashed p}\\\hline
+\text{(a)} & g^2\mathcal T_A\mathcal T^A & -2g^2\big(t_A\delta t^{A\mathsf T}\delta\,P_R+\delta t_A^{\mathsf T}\delta\,t^AP_L\big)\\
+\text{(b)} & 0 & -\tfrac14g^2\big(t_A-\delta t_A^{\mathsf T}\delta\big)\big(t^A-\delta t^{A\mathsf T}\delta\big)\\
+\text{(c)} & g^2\mathcal T_A\mathcal T^A & 0\\
+\text{(d)} & \tfrac12\bar y^{JLM}y_{KLM}P_L+\tfrac12\delta^{JN}y_{NLM}\bar y^{PLM}\delta_{PK}P_R & 0
+\end{array}
+\end{equation}
+\begin{equation}\label{s09:eq:evsum}
+\rbox{\begin{aligned}
+\mathfrak s_1\big|_{\bar\Psi\Psi}={}&\frac1{32\pi^2}\!\int\!\dd^dx\,\bar\Psi^I\bar\gamma^\mu\partial_\mu\big(2g^2(\delta\mathcal T_A\mathcal T^A)_{IK}+\tfrac12\delta_{IJ}\bar y^{JLM}y_{KLM}P_L+\tfrac12y_{ILM}\bar y^{PLM}\delta_{PK}P_R\big)\Psi^K\\
+&-\frac{g^2}{32\pi^2}\!\int\!\dd^dx\,\bar\Psi^I\hat\gamma^m\hat\partial_m\big(2\delta t_A\delta t^{A\mathsf T}\delta\,P_R+2t_A^{\mathsf T}\delta t^AP_L+\tfrac14(\delta t_A-t_A^{\mathsf T}\delta)(t^A-\delta t^{A\mathsf T}\delta)\big)_{IK}\Psi^K
+\end{aligned}}
+\end{equation}
+\begin{equation}\label{s09:eq:evinst}
+\begin{aligned}
+\mathrm U(1),\ \text{charges }\pm q,\ W=0:&\quad \mathfrak s_1\big|_{\bar\Psi\Psi}=\frac{g^2q^2}{16\pi^2}\!\int\!\dd^dx\,\big(\bar\Psi^I\gamma^M\partial_M\Psi^I-2\,\bar\Psi^I\hat\gamma^m\hat\partial_m\Psi^I\big),\\
+\text{real basis of a real }\cR,\ W=0:&\quad \mathfrak s_1\big|_{\bar\Psi\Psi}=\frac{g^2}{32\pi^2}\!\int\!\dd^dx\,\delta_{IJ}\bar\Psi^I\big(2\gamma^M\partial_M-\hat\gamma^m\hat\partial_m\big)(t_At^A)^J{}_K\Psi^K.
+\end{aligned}
+\end{equation}
+\end{calculation}
+\origin{the hat index of $\hat V$, the $\gamma_5$ of $\mathcal T_A$; (c), (d): $P_L\hat{\slashed k}P_R=0$, as in~\cite{BIMS2020}.}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \i/\tg in {0/(a),1/(b),2/(c),3/(d)}{\node[ftag] at (\i*3.75+0.1,0.9) {\color{blue}\tg};}
+  \foreach \i in {0,1,2,3}{
+    \begin{scope}[shift={(\i*3.75,0)}]
+      \draw[ffer] (0.15,0) -- (0.8,0); \draw[ffer] (0.8,0) -- (2.2,0); \draw[ffer] (2.2,0) -- (2.85,0);
+      \node[fvtx] at (0.8,0) {}; \node[fvtx] at (2.2,0) {};
+    \end{scope}}
+  \node[flab, anchor=east] at (0.13,0) {$\Psi^K$}; \node[flab, anchor=west] at (2.87,0) {$\bar\Psi^I$};
+  \draw[fglu] (0.8,0) to[out=70,in=110] (2.2,0);
+  \node[flab, anchor=north] at (1.5,-0.12) {\color{blue}$\bar V_\mu$: $\bar\gamma^\mu\mathcal T_A$};
+  \draw[fglu, draw=Orange!90!black] (4.55,0) to[out=70,in=110] (5.95,0);
+  \node[flab, anchor=north] at (5.25,-0.12) {\color{blue}$\hat V_m$: $\hat\gamma^m(\delta t_A-t_A^{\mathsf T}\delta)$};
+  \draw[fbos] (8.3,0) to[out=70,in=110] (9.7,0);
+  \node[flab, anchor=south] at (9.0,0.42) {\color{blue}$\phi$}; \node[flab, anchor=north] at (9.0,-0.12) {\color{blue}$\lambda$: $P_L\slashed kP_R=\bar{\slashed k}P_R$};
+  \draw[fbos] (12.05,0) to[out=70,in=110] (13.45,0);
+  \node[flab, anchor=south] at (12.75,0.42) {\color{blue}$\phi$}; \node[flab, anchor=north] at (12.75,-0.12) {\color{blue}$\Psi$: $y_{IJK}P_L$, $\bar y^{IJK}P_R$};
+\end{tikzpicture}
+\caption{{\color{blue}Calculation~\ref{s09:calc:evpole}: black coil $\bar V$, orange coil $\hat V$, dashed $\phi$; (c), (d) have a zero $\hat{\slashed p}$ part.}}
+\label{s09:fig:evpole}
+\end{figure}
+
+\begin{proposition}[{\color{blue}Evanescent singular counterterms}]\label{s09:prop:evanescent}
+\color{blue}$\eps^{-k}E$ in $S^{\rm CT}_{n,\rm sing}$, $E|_{d=4}=0$, e.g.\ $\hat\gamma^m\hat\partial_m$ in~\eqref{s09:eq:evinst}; $\mathcal Z'$: other evanescent counterterms, $T$ of Axiom~\ref{ax:scheme}:
+\begin{equation}\label{s09:eq:evfates}
+\rbox{\begin{array}{@{}l@{\quad}l@{}}
+\text{tree}: & \operatorname{Fin}\big\langle\Phi_1\cdots\Phi_m\,\eps^{-k}E\big\rangle_{\rm tree}=0,\\[2pt]
+\text{one loop}: & \operatorname{Fin}\big\langle\Phi_1\cdots\Phi_m\,\tfrac\hbar\eps\,\mathfrak t_1(\mathcal O)\big\rangle_{\rm tree}=0,\qquad \mathfrak t_1(\mathcal O)\big|_{d=4}=0,\\[2pt]
+\text{order }n\ge2: & s_n\mathcal O=\operatorname{Fin}C_n,\ \ E\ \text{a forest vertex of}\ \bar R,\qquad \hat g^m{}_m\,\eps^{-k}=-2\eps^{1-k}:\ \text{local through}\ \eps^0,\\[2pt]
+\text{other choice}: & \mathcal Z'=\mathcal Z\circ T,\qquad \shb'=T\shb T^{-1},\qquad \displaystyle s_n'-s_n=\sum_{a+m+b=n,\ m<n}T_a\,s_m\,(T^{-1})_b .
+\end{array}}
+\end{equation}
+\end{proposition}
+\origin{evanescent counterterm vertices sit in the forests of the cores $C_n$; another choice of them is a finite local $T$.}
+\begin{proof}
+\color{blue}$T=\sum_a\hbar^aT_a$, $T^{-1}=\sum_b\hbar^b(T^{-1})_b$:
+\begin{gather*}
+\text{tree}:\ \eqref{s02:eq:limit},\ \partial_\eps E=0;\qquad \text{one loop}:\ \text{Proposition~\ref{prop:sing-cancel}};\\
+\text{order }n:\ \text{Proposition~\ref{s11:prop:graphsum}, Theorem~\ref{thm:cutforest}(1), (2)};\ \ \hat g^m{}_m=d-4=-2\eps\ \text{against a pole, as in~\eqref{s04:eq:mech}};\\
+\text{other choice}:\ \text{Axiom~\ref{ax:scheme}, \eqref{s03:eq:continuations}};\qquad T\shb T^{-1}=\textstyle\sum_{a,m,b}\hbar^{a+m+b}\,T_a\,s_m\,(T^{-1})_b .\qedhere
+\end{gather*}
+\end{proof}
