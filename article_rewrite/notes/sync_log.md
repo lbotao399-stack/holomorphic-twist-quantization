@@ -103,3 +103,18 @@ again before committing, snapshot the live folder and port every hunk since the 
 - Not in the PDF (open): the (c), (d) pbar values are the four-dimensional Machacek–Vaughn values, not recomputed in
   Paper I's conventions; gauge completion of the counterterm; the finite two-loop terms the evanescent poles produce;
   T for n ≥ 3 (Feynman-gauge sub-fans) not evaluated.
+
+## 2026-12-16 — stage 41: covariant fan at every n, exact no-go (Paper I axiomatic edition)
+
+- Live folder checked: no file newer than 2026-12-11. Remote had c218b1a (papers/I_dr_arxiv, the user's); no overlap with the files edited here.
+- §12 (s12b_fan, the user's fan section): Lemma 12.16 covariant letters split the jets (closure (12.26), contractible pairs,
+  ev quasi-isomorphism), Theorem 12.17 covariant fan with straight plus-direction lines and covariant page representatives;
+  the sentence after (12.23) now points to Theorem 12.17. Figure 12.6.
+- §11 (s12a_nogo): Lemma 11.2 one kernel for bracket and measure (Δ² obstruction of field-dependent kernels), Theorem 11.4
+  defect expansion of s_1 in every regularization, Corollary 11.11 where the Konishi value sits (lift or master defect;
+  Fujikawa / Konishi–Shizuya covariant regulators outside Definition 11.1). Figure 11.2. Fujikawa and KonishiShizuya now cited.
+- Results table: five blue rows; map: "covariant" in the fan row; notation: F_∇.
+- Build: 74 pages, 0 overfull, prose check passed, first-use and label checks clean.
+- Checks: stage41/covariant/letters.py, stage41/kernel/bv_kernel*.py.
+- Not in the PDF (open): no n ≥ 2 graph computation with external gluons; k ≥ 3 letter words undetermined; the ker ev
+  remainder is fixed only up to the acyclic ideal; papers/I_dr_arxiv (sec06_nogo, sec07_allloops) not updated.

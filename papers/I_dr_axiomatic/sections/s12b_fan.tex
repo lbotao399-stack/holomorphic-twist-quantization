@@ -828,7 +828,7 @@ Under Definition~\ref{fan:def}, take $n\ge1$ and $k$ input derivatives. The two 
 \end{aligned}}
 \end{equation}
 
-Here $\mathcal O=X_0(x_0)\cdots X_n(x_n)$ and the first line uses the polarized coefficient~\eqref{fan:open}. Use the symmetrized covariant lift of Proposition~\ref{prop:covariant} and~\eqref{eq:gaugino-equiv}.
+Here $\mathcal O=X_0(x_0)\cdots X_n(x_n)$ and the first line uses the polarized coefficient~\eqref{fan:open}. {\color{blue}Theorem~\ref{fan:covariant} reads~\eqref{fan:answer} at every power of $g$.}
 \origin{ordinary operator and defect cuts $\Cop,\Cdef$ with the forest subtractions of Theorem~\ref{thm:cutforest}.}
 \end{theorem}
 
@@ -947,3 +947,131 @@ In the last line integrate $z_n$ first. With a single $\alpha_i$ the denominator
 \end{equation}
 \origin{Taylor expansion of the operator and defect cut sum $\Cop,\Cdef$ in~\eqref{fan:answer}.}
 \end{calculation}
+
+{\color{blue}
+\begin{lemma}[{\color{blue}Covariant letters split the jets}]\label{fan:letters}\color{blue}
+Take $\mathcal F$ of Definition~\ref{def:pages}, $\mathrm{ev},d_0,K_0$ of Calculations~\ref{fan:free}, \ref{fan:seed}, and an even spinor $x^{\dot a}$ with $x\cdot\nabla_+:=x^{\dot a}\nabla_{+\dot a}$.
+\[
+\begin{gathered}
+\mathcal F_\nabla:=\C\big[\ghc,\ (x\cdot\nabla_+)^k(x\cdot\bar\lambda),\ (x\cdot\nabla_+)^kX\ :\ X\in\{\bar\phi,\psit,\ft\},\ k\ge0\big]_{\text{all coefficients in }x},\\
+\mathcal F_\nabla^{(\ge3)}:\ \text{words of at least three letters},\qquad
+s_0X=-\ii g\,\ghc^A\rho_{\mathcal V}(t_A)X+N_X\quad(X\in\{\bar\lambda,\bar\phi,\psit,\ft\}),\\
+N_{\bar\lambda}=N_{\bar\phi}=0,\qquad N_{\psit},\,N_{\ft}\ \text{from~\eqref{s09:eq:letters}}.
+\end{gathered}
+\]
+Then $\mathcal F_\nabla$ is closed under $s_0$. Single jets $Y_i\in\ker\mathrm{ev}$ spanning a complement of $\im d_0$ there make the rest contractible:
+\begin{gather}
+\begin{aligned}
+s_0(x\cdot\nabla_+)^kX={}&-\ii g\,\ghc^A\rho_{\mathcal V}(t_A)(x\cdot\nabla_+)^kX+(x\cdot\nabla_+)^kN_X\\
+&+2\ii g\sum_{a=0}^{k-1}\binom k{a+1}\big((x\cdot\nabla_+)^a(x\cdot\bar\lambda)\big)^A\rho_{\mathcal V}(t_A)(x\cdot\nabla_+)^{k-1-a}X,
+\end{aligned}\label{fan:closure}\\
+\mathcal F=\mathcal F_\nabla\otimes\C[Y_i,s_0Y_i],\qquad \ker\mathrm{ev}=(Y_i,s_0Y_i),\qquad H(\ker\mathrm{ev},s_0)=0,\qquad
+\mathrm{ev}|_{\mathcal F_\nabla}:\mathcal F_\nabla\xrightarrow{\ \cong\ }\mathrm{ev}\,\mathcal F,\label{fan:split}\\
+\begin{aligned}
+&s_0F=0\ \Longrightarrow\ F=(\mathrm{ev}|_{\mathcal F_\nabla})^{-1}\mathrm{ev}\,F+s_0H,\quad H\in\ker\mathrm{ev},\\
+&(x\cdot\nabla_+)^k\ghc+2(x\cdot\nabla_+)^{k-1}(x\cdot\bar\lambda)\in\ker\mathrm{ev}\quad(k\ge1).
+\end{aligned}\label{fan:lift}
+\end{gather}
+\origin{\color{blue}the classical differential $s_0$ on the external legs of $\Cop,\Cdef$; Figure~\ref{fan:fig:covariant}(a).}
+\end{lemma}
+
+\begin{proof}\color{blue}
+For~\eqref{fan:closure} induct on $k$; the $\nabla_+\ghc$ terms cancel. $N_X$ is built from invariant tensors and obeys the Leibniz rule.
+\[
+[s_0,x\cdot\nabla_+]Z=-\ii g\,(x\cdot s_0V_+)^A\rho_{\mathcal V}(t_A)Z,\qquad s_0V_{+\dot a}=-\nabla_{+\dot a}\ghc-2\bar\lambda_{\dot a}\qquad(\text{\ghkey{cov-letters}{checked to }}k=6).
+\]
+Grade by the first row of~\eqref{fan:weights}: at least $\tfrac12$ on single jets (minimum on $V_+$), raised by one by $s_0$, kept by $\mathrm{ev}$. In each grade:
+\[
+\begin{gathered}
+\dim(\ker\mathrm{ev})_{\rm single}=\dim(\text{single jets})-\dim H(d_0),\qquad \ker\mathrm{ev}\cap\ker d_0=\im d_0\quad\text{(Calculation~\ref{fan:free})},\\
+\text{single jets}=\underbrace{[\mathcal F_\nabla]_{\rm linear}}_{\cong H(d_0),\ \eqref{fan:rows}}\oplus\operatorname{span}\{Y_i\}\oplus d_0\operatorname{span}\{Y_i\} .
+\end{gathered}
+\]
+A grade-preserving change of generators with this linear part is an automorphism of $\mathcal F$: each grade holds finitely many monomials.
+\[
+\mathrm{ev}\,Y_i=0,\qquad \mathrm{ev}\,s_0Y_i=K_0\,\mathrm{ev}\,Y_i=0\ \ \eqref{fan:test},\qquad
+\Big[s_0,\sum_iY_i\frac{\partial}{\partial(s_0Y_i)}\Big]=\sum_i\Big(Y_i\frac{\partial}{\partial Y_i}+s_0Y_i\frac{\partial}{\partial(s_0Y_i)}\Big).
+\]
+$\mathrm{ev}$ maps letters to independent test letters, which gives~\eqref{fan:split}; the counting operator is invertible on the ideal \cite{BBH}.
+\[
+\begin{gathered}
+s_0F=0:\quad F-(\mathrm{ev}|_{\mathcal F_\nabla})^{-1}\mathrm{ev}F\in\ker\mathrm{ev}\cap\ker s_0\quad\big(\mathrm{ev}s_0=K_0\mathrm{ev},\ \eqref{fan:closure}\big),\\
+(x\cdot\nabla_+)\ghc+2\,x\cdot\bar\lambda=-x\cdot s_0V_+\in\ker\mathrm{ev}.
+\end{gathered}
+\]
+$\nabla_+$ keeps $\ker\mathrm{ev}$, since $\mathrm{ev}$ commutes with $\partial_+$ and kills $V_+$.
+\end{proof}
+
+\begin{figure}[!htb]
+\centering\color{blue}
+\begin{minipage}{.42\textwidth}\centering
+\begin{tikzcd}[column sep=12mm, row sep=9mm]
+\mathcal F_\nabla\otimes\C[Y_i,s_0Y_i] \arrow[r,"\mathrm{ev}"] \arrow[loop above, "s_0"] & \mathrm{ev}\,\mathcal F \arrow[loop above,"K_0"] \arrow[dl,bend left=18,"(\mathrm{ev}|_{\mathcal F_\nabla})^{-1}"]\\
+\mathcal F_\nabla \arrow[u,hook] &
+\end{tikzcd}\\[1pt]
+{\scriptsize (a) $\ker\mathrm{ev}$: pairs $Y_i\mapsto s_0Y_i$}
+\end{minipage}\hfill
+\begin{minipage}{.56\textwidth}\centering
+\begin{tikzpicture}[x=1.3cm,y=1.3cm]
+ \coordinate (o) at (0,0); \coordinate (a) at (2.5,1.25); \coordinate (b) at (3.5,-.2); \coordinate (c) at (2.2,-1.2);
+ \fill[RoyalBlue!8] (a)--(b)--(c)--cycle; \draw[line width=.4pt,black!50] (a)--(b)--(c)--cycle;
+ \foreach \p/\l/\d in {a/x_0/above,b/x_1/right,c/x_2/below}{\node[fvtx] at (\p) {}; \node[flab,\d] at (\p) {$\l$};}
+ \coordinate (p) at (2.75,.35); \coordinate (q) at (2.55,-.6);
+ \draw[double=white,double distance=1pt,line width=.5pt,RoyalBlue!80!black] (o)--(p);
+ \draw[double=white,double distance=1pt,line width=.5pt,RoyalBlue!80!black] (o)--(q);
+ \node[flab,anchor=south] at (1.1,.3) {$\ee^{x\cdot\nabla_+}E$};
+ \node[flab,anchor=north] at (1.05,-.4) {$\ee^{x'\cdot\nabla_+}E'$};
+ \node[fvtx,fill=RoyalBlue] at (p) {}; \node[fvtx,fill=RoyalBlue] at (q) {};
+ \node[flab,above right=-1pt] at (p) {$x_\sigma(\alpha)$}; \node[flab,below right=-1pt] at (q) {$x_\sigma(\beta)$};
+ \node[fins] at (o) {}; \node[flab,left=3pt] at (o) {$0$};
+\end{tikzpicture}\\
+{\scriptsize (b) $n=2$: two straight plus-direction lines}
+\end{minipage}
+\caption{\color{blue}(a) Lemma~\ref{fan:letters}: $\mathrm{ev}$ is a quasi-isomorphism with inverse on $\mathcal F_\nabla$. (b) Theorem~\ref{fan:covariant}: each output is transported from a point of the input simplex to the insertion.}\label{fan:fig:covariant}
+\end{figure}
+
+\begin{theorem}[{\color{blue}Covariant fan at every order}]\label{fan:covariant}\color{blue}
+Under Definition~\ref{fan:def} with $n\ge1$, put $\ee^{x_i\cdot\nabla_+}X_i$ in the slots of~\eqref{fan:open}. Write $\partial_x,\partial_{x'}$ for the two $\partial_+$ of~\eqref{fan:answer}.
+\begin{equation}\label{fan:cov}
+\rbox{\color{blue}\begin{aligned}
+&[s_n]_{n+1}\big(\ee^{x_0\cdot\nabla_+}X_0,\ldots,\ee^{x_n\cdot\nabla_+}X_n\big)
+-\frac{1}{2(32\pi^2)^n}\sum_{\substack{\sigma\in S_{n+1}\\\text{orders}}}\epsilon_{\mathrm K}(\sigma)
+\sum_{\substack{E,E'\\\text{species}}}(S_{X_{\sigma(0)}}\mathsf M\cdots\mathsf MS_{X_{\sigma(n)}})_{EE'}\\
+&\quad\times\int_{R_n}\dd^n\alpha\,\dd^n\beta\
+\Big[(\partial_{x^{\dot a}}\otimes\partial_{x'}{}^{\dot a})^n\big(\ee^{x\cdot\nabla_+}E\big)\big(\ee^{x'\cdot\nabla_+}E'\big)\Big]_{x=x_\sigma(\alpha),\ x'=x_\sigma(\beta)}
+\ \in\ \mathcal F_\nabla^{(\ge3)}\oplus\ker\mathrm{ev}
+\end{aligned}}
+\end{equation}
+The same holds with the inputs $X_i(x_i)$. Every page differential of Definition~\ref{def:pages} has a representative in $\mathcal F_\nabla$:
+\begin{equation}\label{fan:pages}
+d_r[\mathcal O]=\big[(\mathrm{ev}|_{\mathcal F_\nabla})^{-1}\,\mathrm{ev}\,(s_r\mathcal O+s_{r-1}\mathcal O_1+\cdots+s_1\mathcal O_{r-1})\big]\in\BPS_r\qquad(r\ge1).
+\end{equation}
+\origin{\color{blue}ordinary operator and defect cuts $\Cop,\Cdef$ of Theorem~\ref{fan:theorem}, with straight plus-direction lines on both outputs, Figure~\ref{fan:fig:covariant}(b).}
+\end{theorem}
+
+\begin{proof}\color{blue}
+Inputs: $\ee^{x\cdot\nabla_+}X-\ee^{x\cdot\partial_+}X$ is a sum of words with a $V_+$ jet and at least one more jet. Let $D$ be the commutator with the earlier slots; Lemma~\ref{fan:order} splits a word $AB$:
+\[
+\begin{gathered}
+[D,AB]=[D,A]\,B+(-1)^{|D||A|}A\,[D,B],\qquad\text{order of }[s_n]_{n+1}\ \text{in its slots}\le0,\\
+[s_n]_{n+1}(\ldots,AB,\ldots)=[s_n]_{n+1}(\ldots,A,\ldots)\,B+(-1)^{|D||A|}A\,[s_n]_{n+1}(\ldots,B,\ldots).
+\end{gathered}
+\]
+At most two output letters: a $V_+$ spectator has $\mathrm{ev}V_+=0$, a $V_+$ in the cut gives~\eqref{fan:outer}, and two spectators leave a vacuum coefficient,~\eqref{s02:eq:delta0}.
+\[
+\mathrm{ev}\,[s_n]_{n+1}\big(\ee^{x_0\cdot\nabla_+}X_0,\ldots\big)\Big|_{\le2\ \text{letters}}
+\overset{\eqref{fan:degree}}{=}K_n\big(X_0(x_0)\cdots X_n(x_n)\big)\overset{\eqref{fan:answer}}{=}\text{the fan},\qquad
+\partial_{+\dot a}E(x)=\partial_{x^{\dot a}}E(x).
+\]
+By~\eqref{fan:split} the difference of any $G$ and $(\mathrm{ev}|_{\mathcal F_\nabla})^{-1}\mathrm{ev}\,G$ lies in $\ker\mathrm{ev}$. The inverse is multiplicative and, by~\eqref{s08:eq:lift} and~\eqref{fan:lift},
+\[
+(\mathrm{ev}|_{\mathcal F_\nabla})^{-1}E(x)\equiv\ee^{x\cdot\nabla_+}E\ \ \mathrm{mod}\ \ker\mathrm{ev},\qquad
+(\mathrm{ev}|_{\mathcal F_\nabla})^{-1}\ghc(x)=\ghc-2\sum_{k\ge1}\frac{(x\cdot\nabla_+)^{k-1}(x\cdot\bar\lambda)}{k!}.
+\]
+Pages: for an $r$-cycle,~\eqref{s03:eq:cycle} and $\shb^2=0$ give $s_0R=0$ for $R=s_r\mathcal O+\cdots+s_1\mathcal O_{r-1}$. By~\eqref{fan:lift} $R$ differs from its lift by $s_0H$.
+\[
+\shb H\in s_0H+\hbar\,\mathcal F[[\hbar]]\quad\Longrightarrow\quad s_0H\ \text{is an }r\text{-boundary}\ (k=0\ \text{in Definition~\ref{def:pages}}).
+\]
+Expanded in $g$, each factor $\ee^{x\cdot\nabla_+}E$ is~\eqref{s08:eq:ghcoef} with $w\to x$: its $g^h$ term carries $h$ connections.
+\end{proof}
+}

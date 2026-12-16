@@ -36,6 +36,58 @@ in BMHV, $\rho_\eps$ restricts each Laurent coefficient to $d=4$.}
 \label{s12a:fig:reg}
 \end{figure}
 
+{\color{blue}
+\begin{lemma}[{\color{blue}One kernel for bracket and measure}]\label{s12a:lem:kernel}\color{blue}
+In Definition~\ref{def:reg} let the fields pair with antifields alone, and let $\Delta_\eps$ be of second order. Take a gauge-multiplet field $\Phi^{\Lambda''}$ and fields $\Phi^\Lambda,\Phi^{\Lambda'}$, $\Lambda'\neq\Lambda''$, with
+\[
+\begin{gathered}
+\Delta_\eps(1)=\Delta_\eps(\Phi)=\Delta_\eps(\Phi^\ddagger)=0,\qquad
+\frac{\delta_l}{\delta\Phi^\ddagger}\big\{\Phi^\ddagger_\Lambda(y),\Phi^{\Lambda'}(x)\big\}_\eps=0,\\
+\big\{\Phi^\ddagger_{\Lambda''}(z),\,\cdot\,\big\}_\eps=\int\dd w\,\big\{\Phi^\ddagger_{\Lambda''}(z),\Phi^{\Lambda''}(w)\big\}_\eps\,\frac{\delta_l}{\delta\Phi^{\Lambda''}(w)} ,
+\end{gathered}
+\]
+the last kernel independent of the fields. Then the measure carries the bracket kernel, and its field dependence obstructs $\Delta_\eps^2=0$:
+\begin{equation}\label{s12a:eq:kernel}
+\begin{aligned}
+\Delta_\eps\big(\Phi^\ddagger_\Lambda(y)\,\Phi^{\Lambda'}(x)\big)&=(-1)^{|\Phi^\Lambda|+1}\big\{\Phi^\ddagger_\Lambda(y),\Phi^{\Lambda'}(x)\big\}_\eps,\\
+\Delta_\eps^2\big(\Phi^\ddagger_{\Lambda''}(z)\,\Phi^\ddagger_\Lambda(y)\,\Phi^{\Lambda'}(x)\big)&=(-1)^{|\Phi^\Lambda|+1}\Big\{\Phi^\ddagger_{\Lambda''}(z),\big\{\Phi^\ddagger_\Lambda(y),\Phi^{\Lambda'}(x)\big\}_\eps\Big\}_\eps .
+\end{aligned}
+\end{equation}
+\origin{\color{blue}the self-contraction of Figure~\ref{s12a:fig:sym}(c): the bracket kernel at coincident points; Figure~\ref{s12a:fig:kernel}.}
+\end{lemma}
+
+\begin{proof}\color{blue}
+First line: the product rule of~\eqref{eq:bracket} with $|\Phi^\ddagger_\Lambda|=|\Phi^\Lambda|+1$. Second line: put $F=\Phi^\ddagger_{\Lambda''}(z)$, $G=\Phi^\ddagger_\Lambda(y)\Phi^{\Lambda'}(x)$.
+\[
+\{F,G\}_\eps=0,\qquad \Delta_\eps^2G=0,\qquad
+\Delta_\eps^2(FG)=(-1)^{|F|}\Delta_\eps\big(F\,\Delta_\eps G\big)=F\,\Delta_\eps^2G+\{F,\Delta_\eps G\}_\eps .
+\]
+$\Delta_\eps$ annihilates functionals of the fields alone, by the product rule and $\{\Phi,\Phi\}_\eps=0$. Finite-dimensional check, both parities: \ghkey{bv-kernel}{scripts}.
+\end{proof}
+
+\begin{figure}[!htb]
+\centering\color{blue}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \node[ftag] at (-.4,1.05) {(a)};
+ \node[fvtx] (y) at (0,0) {}; \node[fvtx] (x) at (2.2,0) {};
+ \node[flab,below] at (y) {$\Phi^\ddagger_\Lambda(y)$}; \node[flab,below] at (x) {$\Phi^{\Lambda'}(x)$};
+ \draw[fcut] (y) to[out=60,in=120] (x);
+ \node[flab] at (1.1,1.0) {$\{\Phi^\ddagger_\Lambda(y),\Phi^{\Lambda'}(x)\}_\eps$};
+ \node[flab] at (1.1,-.75) {bracket kernel $=$ measure kernel};
+ \begin{scope}[shift={(5.6,0)}]
+ \node[ftag] at (-.4,.95) {(b)};
+ \node[fvtx] (y2) at (0,0) {}; \node[fvtx] (x2) at (2.2,0) {}; \node[fvtx] (z2) at (1.1,-.95) {};
+ \node[flab,below left] at (y2) {$\Phi^\ddagger_\Lambda(y)$}; \node[flab,below right] at (x2) {$\Phi^{\Lambda'}(x)$}; \node[flab,below] at (z2) {$\Phi^\ddagger_{\Lambda''}(z)$};
+ \draw[fcut] (y2) to[out=60,in=120] coordinate[pos=.5] (m) (x2);
+ \draw[fglu] (z2) -- (m);
+ \node[flab,right] at (2.6,.55) {$\Delta_\eps^2\neq0$ if the kernel depends on $\Phi^{\Lambda''}$};
+ \end{scope}
+\end{tikzpicture}
+\caption{\color{blue}Lemma~\ref{s12a:lem:kernel}. (a) One contraction: the measure uses the bracket kernel. (b) Second contraction: the gauge-multiplet antifield differentiates a field-dependent kernel.}
+\label{s12a:fig:kernel}
+\end{figure}
+}
+
 \begin{definition}[Symmetric regularization]\label{def:sym}
 A regularization of Definition~\ref{def:reg} is symmetric if, at every $\eps$ and on every $\mathcal O\in\mathcal F$,
 \begin{gather}
@@ -64,6 +116,32 @@ BMHV: ${\color{blue}\mathfrak E}_\sharp(\ft{}_A)\neq0$ (Lemma~\ref{lem:pp}(c)), 
 $\Delta_d\circ\sharp=0$, and $\mathfrak K$ comes from the master defect $\Delta_0$ through the defect cut $\Cdef$.}
 \label{s12a:fig:defects}
 \end{figure}
+
+{\color{blue}
+\begin{theorem}[{\color{blue}Defect expansion of $s_1$ in every regularization}]\label{s12a:thm:defects}\color{blue}
+Take a regularization of Definition~\ref{def:reg}, $\mathcal O\in\mathcal F$, $\Sigma_1:=\rho_\eps S^{\rm tot}_1$, legs $\Phi_1\cdots\Phi_m$ at $x_i\neq x$ in every correlator, and $|_\hbar$ as in~\eqref{s03:eq:sn}.
+\begin{equation}\label{s12a:eq:defects}
+\rbox{\color{blue}\begin{aligned}
+\hbar\,\big\langle s_1\mathcal O(x)\big\rangle_{\rm tree}=\lim_{\eps\to0}\Big(&\underbrace{\big\langle\mathfrak E_\sharp(\mathcal O)(x)\big\rangle_\eps\big|_\hbar}_{\text{lift defect}}
+\;\underbrace{-\;\big\langle\hbar^{-1}D_\eps[\mathcal O](x)\big\rangle_\eps\big|_\hbar}_{\text{master defect}}
+\;\underbrace{-\;\hbar\big\langle\rho_\eps\Delta_\eps\mathcal O^\sharp(x)\big\rangle_{\rm tree}}_{\text{measure defect}}\\
+&+\hbar\big\langle\big(\{\Sigma_1,\mathcal O\}+s_0Z_1\mathcal O-Z_1s_0\mathcal O\big)(x)\big\rangle_{\rm tree}\Big)
+\end{aligned}}
+\end{equation}
+BMHV: the measure term is zero ($\Delta_d\circ\sharp=0$) and the sum is~\eqref{eq:origin}. Symmetric: the three defect terms vanish, Theorem~\ref{thm:sym-freedom}.
+\origin{\color{blue}the four terms of Figure~\ref{s12a:fig:sym}: operator cut, defect cut, self-contraction, finite counterterm trees.}
+\end{theorem}
+
+\begin{proof}\color{blue}
+The first equality in the proof of Theorem~\ref{thm:sym-freedom} uses Definition~\ref{def:reg} alone. Take its order $\hbar$ in~\eqref{s03:eq:sn} at $n=1$ and reduce the trees by $\rho_\eps$:
+\[
+\rho_\eps\{S^{\rm tot}_1,\mathcal O^\sharp\}_\eps=\{\Sigma_1,\mathcal O\},\qquad
+\rho_\eps\big(\{S_0,(Z_1\mathcal O)^\sharp\}_\eps-(Z_1s_0\mathcal O)^\sharp\big)=s_0Z_1\mathcal O-Z_1s_0\mathcal O,\qquad
+\rho_\eps\,\mathfrak E_\sharp(Z_1\mathcal O)=0 .
+\]
+The last identity is $\{S_{\rm cl},Y\}=s_0Y$ on $\mathcal F$. Loops and the joins of $\hbar^{-1}D_\eps$ stay inside the first two terms.
+\end{proof}
+}
 
 \begin{theorem}[A symmetric regularization gives a freedom]\label{thm:sym-freedom}
 For a symmetric regularization, with $\Sigma_1:=\rho_\eps S^{\rm tot}_1\in\Oloc\otimes\sNogoR$ and every $\mathcal O\in\mathcal F$,
@@ -241,3 +319,40 @@ First claim: Propositions~\ref{prop:reg-presc} and~\ref{prop:konishi-inv}. Secon
 \end{equation*}
 $\sNogoev$ linear on the finite sums over $\sNogoR$. A symmetric regularization would give $\mathfrak K=0$, against~\eqref{s12a:eq:frakK}. BMHV: proof of Proposition~\ref{prop:konishi-inv}.
 \end{proof}
+
+{\color{blue}
+\begin{corollary}[{\color{blue}Where the Konishi value sits}]\label{s12a:cor:sits}\color{blue}
+Under~\eqref{s12a:eq:H} take a regularization of Definition~\ref{def:reg} with $\sNogoK^\sharp=\bar\phi_I{}^\sharp\,\psit{}^{I\sharp}$, linear factors, and $\Phi^{\Lambda''}\in\{\bar\lambda,\ghc\}$ as in Lemma~\ref{s12a:lem:kernel}.
+\begin{equation}\label{s12a:eq:sits}
+\rbox{\color{blue}\hbar\,\mathfrak K=\sNogoev\lim_{\eps\to0}\Big(\big\langle\mathfrak E_\sharp(\sNogoK)\big\rangle_\eps\big|_\hbar-\big\langle\hbar^{-1}D_\eps[\sNogoK]\big\rangle_\eps\big|_\hbar\Big)\Big|_{\theta\text{-degree }2},\qquad
+\sNogoev\big(\rho_\eps\Delta_\eps\sNogoK^\sharp\big)\in\sNogoR .}
+\end{equation}
+The terms are read as tree insertions at $x$ (Definition~\ref{def:shbar}). Covariant regulators of the measure fall outside Definition~\ref{def:reg}:
+\par\smallskip
+{\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+regularization & bracket kernel & measure kernel & $\mathfrak K$ from\\
+\midrule
+BMHV & $\delta^{(d)}(x-y)$ & $\delta^{(d)}(x-y)$, $\Delta_d\circ\sharp=0$ & master defect, Prop.~\ref{prop:konishi-inv}\\
+symmetric, Def.~\ref{def:sym} & any & $\Delta_\eps\circ\sharp=0$ & none: Thm.~\ref{thm:nogo}\\
+covariant Jacobian \cite{Fujikawa,KonishiShizuya} & $\delta^{(4)}(x-y)$ & $\langle x|\ee^{\eps\slashed\nabla^2}|y\rangle$ & outside: first line of~\eqref{s12a:eq:kernel}\\
+covariant kernel in both & $\langle x|\ee^{\eps\slashed\nabla^2}|y\rangle$ & $\langle x|\ee^{\eps\slashed\nabla^2}|y\rangle$ & outside: $\Delta_\eps^2\neq0$, \eqref{s12a:eq:kernel}\\
+\bottomrule
+\end{tabular}\par}
+\origin{\color{blue}the operator cut and the master-defect cut of~\eqref{s12a:eq:defects}; the self-contraction has $\theta$-degree zero.}
+\end{corollary}
+
+\begin{proof}\color{blue}
+Apply $\sNogoev$ to~\eqref{s12a:eq:defects} at $\mathcal O=\sNogoK$; the counterterm trees vanish as in the proof of Theorem~\ref{thm:nogo}. By the product rule and $|\bar\phi|=0$,
+\[
+\Delta_\eps\sNogoK^\sharp=\big\{\bar\phi_I{}^\sharp,\psit{}^{I\sharp}\big\}_\eps=-\ii\sqrt2\,\big\{\bar\phi_I{}^\sharp,\bar F^{\ddagger I\sharp}\big\}_\eps,\qquad
+\frac{\delta_l}{\delta\bar\lambda}\{\cdots\}_\eps=\frac{\delta_l}{\delta\ghc}\{\cdots\}_\eps=0\quad\text{by~\eqref{s12a:eq:kernel}}.
+\]
+At~\eqref{s12a:eq:point} every other field and antifield vanishes, so $\sNogoev$ leaves a function of $\eps$; $\mathfrak K\in\C\,\theta_{\dot+}\theta_{\dot-}$ by~\eqref{s12a:eq:frakK}.
+Table: $\slashed\nabla$ depends on $V$, in superspace also on $\lambda,\bar\lambda$; by Duhamel,
+\[
+\delta_V\ee^{\eps\slashed\nabla^2}=\eps\int_0^1\dd t\,\ee^{t\eps\slashed\nabla^2}\big(\delta_V\slashed\nabla^2\big)\ee^{(1-t)\eps\slashed\nabla^2}\neq0 .
+\]
+\end{proof}
+}
