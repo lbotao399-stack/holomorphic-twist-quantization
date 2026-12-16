@@ -1,0 +1,131 @@
+% ============================================================================
+% Section 8: Two-Loop Dynamical Verification in Pure Super Yang-Mills
+% ============================================================================
+\section{Two-Loop Dynamical Verification in Pure Super Yang--Mills}\label{sec:twoloop}
+
+Theorem~\ref{thm:fan} and Corollary~\ref{cor:fan-volumes} make an unambiguous, parameter-free dynamical prediction at two loops ($n = 2$): when all overlapping two-loop Feynman graphs, BPHZ one-loop counterterm insertions, and one-loop subcore strata are summed in four-dimensional BMHV Lorenz--Feynman gauge, every $\eps^{-2}$ double pole, every $\eps^{-1}\log m^2$ subleading pole, every finite nonlocal logarithm $\log m^2$ and $\log^2 m^2$, and every transcendental $\zeta(2)$ constant must cancel identically to leave a purely rational local differential carrying the exact simplex volume factor $\vol(R_2) = \frac{1}{24}$. In this section we verify this prediction directly by evaluating the $26{,}544$ two-loop Feynman contractions on an ordered three-curvature segment in pure $\mathfrak{su}_N$ super Yang--Mills theory.
+
+\subsection{Ordered Curvature Segments Versus Trace Vanishing on \texorpdfstring{$\tr(\ft{}^3)$}{tr(f\^{}3)}}\label{subsec:twoloop-setup}
+
+Let $\fg = \mathfrak{su}_N$ with anti-Hermitian fundamental matrices $T_A := -\ii t_A$ normalized by $\kappa_{AB} = 2\tr_N(t_A t_B) = \delta_{AB}$, so completeness on $\CC^N$ reads $\kappa^{AB}(T_A)^i{}_j(T_B)^k{}_l = -\frac{1}{2}(\delta^i{}_l\delta^k{}_j - N^{-1}\delta^i{}_j\delta^k{}_l)$. Consider the matrix-valued completed curvature $\ft := \ft{}^A T_A$ and the \emph{ordered three-letter matrix segment} $\mathcal{O}_3 := \ft\,\ft\,\ft$ (equivalently, the open-colour triple $\ft{}_{A_0}\ft{}_{A_1}\ft{}_{A_2}$, or a three-letter contiguous block inside a single-trace word $\tr_N(\ft{}^m)$ with $m \ge 4$).
+
+\begin{remark}[Why Ordered Segments or $\tr_N(\ft{}^m)$ ($m \ge 4$) Are Required]
+As we will prove in Proposition~\ref{prop:s2-fff}, the planar $3 \to 2$ two-loop differential on $\ft\,\ft\,\ft$ produces the matrix commutator
+\begin{equation}\label{eq:twoloop-commutator-preview}
+  (\partial_{+\dot{a}}\partial_{+\dot{b}}\ghc)(\partial_+{}^{\dot{a}}\partial_+{}^{\dot{b}}\ft) - (\partial_{+\dot{a}}\partial_{+\dot{b}}\ft)(\partial_+{}^{\dot{a}}\partial_+{}^{\dot{b}}\ghc),
+\end{equation}
+whose trace vanishes identically ($\tr_N([A,B]) = 0$)! Consequently, on the isolated cubic trace $\tr_N(\ft{}^3)$, the $3 \to 2$ planar commutator vanishes identically upon tracing, whereas on the open-colour / matrix-valued segment $\ft\,\ft\,\ft$---and inside every single-trace word $\tr_N(\ft{}^m)$ of length $m \ge 4$, where~\eqref{eq:twoloop-commutator-preview} is multiplied by the non-trivial spectator matrix $\ft{}^{m-3}$ before tracing---the commutator survives with full nonzero coefficient $\frac{1}{24}(\frac{N}{16\pi^2})^2 g^3$.
+\end{remark}
+
+By Theorem~\ref{thm:cut-forest}(ii) specialized to $n = 2$ on $\mathcal{O}_3 = \ft\,\ft\,\ft$, the $3 \to 2$ two-loop differential is given by summing all two-loop bridgeless graphs $G$ of $\Esharp(\mathcal{O}_3) - \hbar^{-1}\Delta_0\mathcal{O}_3^\sharp$ together with their one-loop BPHZ counterterm and subcore subtractions $-T(\gamma)\star(G/\gamma)$:
+\begin{equation}\label{eq:s2-forest-sum}
+  \hbar^2\,s_2(\ft\,\ft\,\ft)\big|_{3\to 2} \;=\; \lim_{\eps\to 0}\sum_{\substack{G\ \mathrm{2\text{-}loop}\\\mathrm{bridgeless}}}\Bigg(\mathcal{A}_G - \sum_{\substack{\gamma \subset G\\\mathrm{1\text{-}loop}}} T(\gamma)\star(G/\gamma)\Bigg)\Bigg|_{3\to 2},
+\end{equation}
+where $T(\gamma)$ equals the pure MS pole $\operatorname{pole}_\eps[\gamma|_{\tr_{\widehat{\mathcal{S}}}\mathbf{1}=1,\hat{g}^m{}_m=-2\eps}]$ when $\gamma$ avoids the cut, and adds the finite $(d-4)\times\mathrm{pole}$ collision stratum $\operatorname{Loc}(\gamma)$ when $\gamma$ contains $\Esharp(\mathcal{O}_3)$ or $\Delta_0$. Figure~\ref{fig:twoloop-graphs} displays the three contributing graph topologies: two-loop theta cores~(a), quartic-vertex figure-eight cores~(b), and one-loop counterterm/stratum triangles~(c).
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[scale=0.84,
+  lab/.style={font=\scriptsize},
+  tag/.style={font=\scriptsize\bfseries, color=DeepNavy, align=center},
+  mom/.style={-{Stealth[length=1.1mm,width=0.9mm]}, line width=0.4pt, draw=black!70}]
+  \begin{scope}[shift={(0,0)}]
+    \node[fins] (O) at (0,0) {};
+    \node[lab, left] at (-0.1,0) {$\ft\ft\ft$};
+    \fxi{O}{235}{0.44cm}
+    \node[fvtx] (h) at (0.5,0.85) {};
+    \node[fvtx] (u) at (1.85,1.1) {};
+    \node[fvtx] (Y) at (3.2,0) {};
+    \node[fvtx] (d) at (1.85,-1.1) {};
+    \draw[fcut] (O) -- (h);
+    \draw[ffer] (h) -- (u);
+    \draw[ffer] (u) -- (2.45,1.72) node[right, lab] {$\bar{\lambda}(p_1)$};
+    \draw[fglu] (u) -- (Y);
+    \draw[fglu] (O) -- (Y);
+    \draw[fglu] (Y) -- (d);
+    \draw[fglu] (d) -- (O);
+    \draw[fglu] (d) -- (2.45,-1.72) node[right, lab] {$V_+(p_2)$};
+    \node[lab] at (1.05,1.48) {$\ell+p_1$};
+    \node[lab] at (2.82,0.82) {$\ell$};
+    \node[lab] at (1.6,0.22) {$k-\ell$};
+    \node[lab] at (2.78,-0.82) {$k$};
+    \node[lab] at (0.62,-0.92) {$k-p_2$};
+    \node[tag, anchor=north] at (1.6,-2.05) {(a) Theta topology\\($24{,}240$ contractions)};
+  \end{scope}
+  \begin{scope}[shift={(6.15,0)}]
+    \node[fins] (O2) at (0,0) {};
+    \node[lab, left] at (-0.1,0) {$\ft\ft\ft$};
+    \fxi{O2}{120}{0.44cm}
+    \node[fvtx] (h2) at (0.5,0.85) {};
+    \node[fvtx] (u2) at (1.7,1.0) {};
+    \node[fvtx] (Q) at (2.25,0) {};
+    \draw[fcut] (O2) -- (h2);
+    \draw[ffer] (h2) -- (u2);
+    \draw[ffer] (u2) -- (2.3,1.65) node[right, lab] {$\bar{\lambda}(p_1)$};
+    \draw[fglu] (u2) -- (Q);
+    \draw[fglu] (Q) -- (O2);
+    \draw[fglu] (2.75,0) circle (0.5);
+    \draw[fglu] (O2) -- (0.45,-1.3) node[below, lab] {$V_+(p_2)$};
+    \node[lab] at (0.95,1.42) {$q+p_1$};
+    \node[lab] at (2.25,0.72) {$q$};
+    \node[lab] at (3.47,0) {$\ell$};
+    \node[tag, anchor=north] at (1.75,-2.05) {(b) Figure-eight topology\\($2{,}304$ contractions)};
+  \end{scope}
+  \begin{scope}[shift={(12.1,0)}]
+    \node[floc] (C) at (0,0) {};
+    \node[lab, left] at (-0.15,0) {$-T(\gamma)$};
+    \fxi{C}{235}{0.44cm}
+    \node[fvtx] (r1) at (1.6,0.85) {};
+    \node[fvtx] (r2) at (1.6,-0.85) {};
+    \draw[ffer] (C) -- (r1);
+    \draw[fglu] (r1) -- (r2);
+    \draw[fglu] (r2) -- (C);
+    \draw[ffer] (r1) -- (2.25,1.5) node[right, lab] {$\bar{\lambda}(p_1)$};
+    \draw[fglu] (r2) -- (2.25,-1.5) node[right, lab] {$V_+(p_2)$};
+    \node[lab] at (0.45,0.92) {$q+p_1$};
+    \node[lab] at (1.95,0) {$q$};
+    \node[lab] at (0.45,-0.92) {$q-p_2$};
+    \node[tag, anchor=north] at (1.2,-2.05) {(c) Subcore / BPHZ\\counterterm subtraction};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Two-loop Feynman topologies contributing to $s_2(\ft\,\ft\,\ft)|_{3\to 2}$ at order $g^3$ with external probes $(\bar{\lambda}(p_1), V_+(p_2))$: (a) theta diagrams with massive infrared-rearranged outer arcs $(k,\ell)$ and massless central rung $k-\ell$; (b) quartic-gluon figure-eight diagrams; (c) one-loop forest and subcore counterterm triangles $-T(\gamma)\star(G/\gamma)$.}
+\label{fig:twoloop-graphs}
+\end{figure}
+
+\subsection{Infrared-Rearranged Master Integrals and Agreement With \texorpdfstring{$\vol(R_2) = 1/24$}{vol(R\_2) = 1/24}}\label{subsec:twoloop-eval}
+
+\begin{proposition}{Exact Two-Loop Differential on Ordered Three-Curvature Segments}{s2-fff}
+In pure $\mathfrak{su}_N$ super Yang--Mills theory ($\kappa_{AB} = 2\tr_N(t_A t_B) = \delta_{AB}$, $\ft = -\ii\ft{}^A t_A$, $\ghc = -\ii\ghc^A t_A$), the planar $3 \to 2$ linear-jet projection of $s_2(\ft\,\ft\,\ft)$ at zero input derivatives and order $g^3$ is
+\begin{equation}\label{eq:s2-fff-exact}
+\begin{aligned}
+  \mathrm{ev}\,\big[s_2(\ft\,\ft\,\ft)\big]_{3\to 2,\ \mathrm{planar}} &\;=\; +\left(\frac{N}{16\pi^2}\right)^2\frac{g^3}{24}\\
+  &\quad\times\Big[
+    \big(\partial_{+\dot{a}}\partial_{+\dot{b}}\ghc\big)\big(\partial_+{}^{\dot{a}}\partial_+{}^{\dot{b}}\ft\big)
+    - \big(\partial_{+\dot{a}}\partial_{+\dot{b}}\ft\big)\big(\partial_+{}^{\dot{a}}\partial_+{}^{\dot{b}}\ghc\big)\Big],
+\end{aligned}
+\end{equation}
+which covariantizes on $\BPS_2$ inside any chain-closed single-trace word $\tr_N(\ft{}^m)$ ($m \ge 4$) via $\partial_+ \mapsto \nabla_+$ and $(\nabla_{+\dot{a}}\ghc) \mapsto -2\bar{\lambda}_{\dot{a}}$.
+\end{proposition}
+
+\begin{proof}
+\begin{proofpart}{Part 1: Analytical derivation from the All-Loop Fan Theorem}
+Applying Theorem~\ref{thm:fan}(i) at $n = 2$ and $x_0 = x_1 = x_2 = x$ gives $(S_{\ft{}_A}\mathsf{M}S_{\ft{}_B}\mathsf{M}S_{\ft{}_E})_{\ghc^C\ft{}_F} = 16 g^3\,C^U{}_{AC}C^V{}_{BU}C^F{}_{EV}$. Contracting with $\kappa^{AA'}\kappa^{BB'}\kappa^{EE'}T_{A'}T_{B'}T_{E'}$ converts the three structure constants into the nested fundamental commutator $\kappa^{UU'}\kappa^{VV'}[T_C, T_U][T_{U'}, T_V][T_{V'}, T^F]$. Summing over the $3! = 6$ permutations $\sigma \in \mathfrak{S}_3$ and retaining the planar double-face contractions (which require both internal index pairs $(U,U')$ and $(V,V')$ to sit adjacently, yielding $(-N/2)^2 T_C T^F$ in the forward planar orientation and $-(-N/2)^2 T^F T_C$ in the reverse planar orientation) multiplies $\vol(R_2) = \frac{1}{24}$ of Corollary~\ref{cor:fan-volumes} by
+\begin{equation*}
+  \frac{16\,g^3\,(N/2)^2}{(32\pi^2)^2}\cdot\vol(R_2) \;=\; \frac{16\,g^3\,N^2}{4\cdot 1024\pi^4}\cdot\frac{1}{24} \;=\; \left(\frac{N}{16\pi^2}\right)^2\frac{g^3}{24},
+\end{equation*}
+producing~\eqref{eq:s2-fff-exact} directly.
+\end{proofpart}
+\begin{proofpart}{Part 2: Direct two-loop Feynman-diagram evaluation across $26{,}544$ contractions}
+In Figure~\ref{fig:twoloop-graphs}, probing $\hbar^2 s_2(\ft\,\ft\,\ft)|_{3\to 2}$ against external states $(\bar{\lambda}_{\dot{a}}(p_1), V_{+\dot{b}}(p_2))$ at order $g^3$ generates $24{,}240$ labelled theta contractions~(a) and $2{,}304$ labelled figure-eight contractions~(b) ($26{,}544$ contractions in total, with zero input ghosts and zero $\mathrm{O}(\xi^2)$ mixing vertices). Because every term of $\Esharp(\ft\,\ft\,\ft) = -2\ii\sum_{\substack{0 \le i \le 2\\\mathrm{sites}}}\ft{}^i(\Gamma^m\hat{\nabla}_m\lambda_+)\ft{}^{2-i}$ and $\Delta_0$ carries an evanescent factor $d - 4 = -2\eps$ while the subtracted sum~\eqref{eq:s2-forest-sum} has zero $\eps$-poles, introducing an auxiliary infrared mass $m > 0$ on the two outer arcs $(k,\ell)$ of~(a) and on all internal lines of~(b)--(c) shifts the renormalized amplitude solely at $\mathrm{O}(\eps)$ and disappears at $\eps \to 0$. Taylor-expanding the outer propagators to total degree $4$ in $(p_1, p_2)$ and reducing $P$ Gaussian momentum pairings via dimensional shift $D = d + 2P$ expresses every integral in closed analytic Gamma-function form:
+\begin{equation}\label{eq:twoloop-masters}
+\begin{aligned}
+  &\int\frac{\dd^Dk\,\dd^D\ell}{\pi^D}\,\frac{1}{(k^2+m^2)^{\nu_1}[(k-\ell)^2]^{\nu_2}(\ell^2+m^2)^{\nu_3}}\\
+  &\quad=\; (m^2)^{D-\nu_1-\nu_2-\nu_3}\frac{\Gamma(\nu_1+\nu_2-\frac{D}{2})\Gamma(\nu_3+\nu_2-\frac{D}{2})\Gamma(\frac{D}{2}-\nu_2)\Gamma(\nu_1+\nu_2+\nu_3-D)}{\Gamma(\nu_1)\Gamma(\nu_3)\Gamma(\frac{D}{2})\Gamma(\nu_1+\nu_3+2\nu_2-D)},\\
+  &\int\frac{\dd^Dk}{\pi^{D/2}}\,\frac{1}{(k^2+m^2)^\nu} \;=\; (m^2)^{\frac{D}{2}-\nu}\frac{\Gamma(\nu-\frac{D}{2})}{\Gamma(\nu)}.
+\end{aligned}
+\end{equation}
+On null holomorphic kinematics $p_i\cdot p_j = 0$, $\mathrm{SU}(2)_-$ spinor invariance restricts bidegree-$(2,2)$ invariants to the single scalar $(p_{1,+\dot{a}}p_{2,+}{}^{\dot{a}})^2$. Summing~(a)${}+{}$(b)${}+{}$(c) across all $26{,}544$ contractions cancels $\eps^{-2}$, $\eps^{-1}\log m^2$, $\log m^2$, $\log^2 m^2$, and $\zeta(2)$ identically (with $\Cdef$ and cut-avoiding forest pieces cancelling separately to zero on the planar BPS row), reproducing $\hbar^2(\frac{N}{16\pi^2})^2\frac{g^3}{24}(p_{1,+\dot{a}}p_{2,+}{}^{\dot{a}})^2(\ghc(p_1)\ft(p_2) - \ft(p_1)\ghc(p_2))$ in exact agreement with~\eqref{eq:s2-fff-exact}. \qedhere
+\end{proofpart}
+\end{proof}

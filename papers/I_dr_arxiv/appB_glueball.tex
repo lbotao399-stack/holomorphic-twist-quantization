@@ -1,0 +1,133 @@
+% ============================================================================
+% Appendix B: Worked Graph-by-Graph Glueball Counterterm Cancellation
+% ============================================================================
+\section{Worked Graph-by-Graph Glueball Counterterm Cancellation}\label{app:glueball}
+
+To illustrate how every term of the pole-locking Proposition~\ref{prop:sing-cancel} and the four-origin Theorem~\ref{thm:origin} operates on a gauge-invariant composite word, we evaluate all singular and finite counterterm contributions graph by graph on the completed glueball operator $\mathcal{O}_{\mathrm{glue}} := \kappa^{AB}\ft{}_A\ft{}_B$ ($s_0\mathcal{O}_{\mathrm{glue}} = 0$) in pure $\mathcal{N}=1$ super Yang--Mills theory.
+
+\subsection{One-Loop Composite Ultraviolet Poles and Pole-Locking Verification}\label{subsec:app-glueball-poles}
+
+Figure~\ref{fig:glueball-panels} depicts the six diagram panels governing the renormalization and BV variation of $\mathcal{O}_{\mathrm{glue}}$ with external holomorphic gluons $V_{+\dot{a}}{}^A(p_i)$ in Lorenz--Feynman gauge.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.88, font=\scriptsize, tag/.style={font=\scriptsize\bfseries, color=DeepNavy}]
+  % (a)/(b1) bubble
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.6,1.0) {(a)/(b1)};
+    \node[fins] (O) at (0,0) {};
+    \coordinate (V) at (1.6,0);
+    \draw[fglu] (O) to[out=62,in=118] (V);
+    \draw[fglu] (V) to[out=-118,in=-62] (O);
+    \draw[fglu] (O) -- (-0.75,-0.55) node[left] {$V_+(p_1)$};
+    \draw[fglu] (V) -- (2.35,0) node[right] {$V_+(p_2)$};
+    \node[fvtx] at (V) {};
+    \node[anchor=north] at (0.8,-0.65) {letter / mixed bubble};
+  \end{scope}
+  % (b2) seagull
+  \begin{scope}[shift={(4.7,0)}]
+    \node[tag] at (-0.6,1.0) {(b2)};
+    \node[fins] (O) at (0,0) {};
+    \coordinate (Q) at (1.55,0);
+    \draw[fglu] (O) to[out=62,in=118] (Q);
+    \draw[fglu] (Q) to[out=-118,in=-62] (O);
+    \draw[fglu] (Q) -- (2.3,0.52) node[right] {$V_+(p_1)$};
+    \draw[fglu] (Q) -- (2.3,-0.52) node[right] {$V_+(p_2)$};
+    \node[fvtx] at (Q) {};
+    \node[anchor=north] at (0.85,-0.65) {quartic seagull};
+  \end{scope}
+  % (b3) triangle
+  \begin{scope}[shift={(9.6,0)}]
+    \node[tag] at (-0.6,1.0) {(b3)};
+    \node[fins] (O) at (0,0) {};
+    \coordinate (T1) at (1.5,0.58); \coordinate (T2) at (1.5,-0.58);
+    \draw[fglu] (O) -- (T1); \draw[fglu] (T1) -- (T2); \draw[fglu] (T2) -- (O);
+    \draw[fglu] (T1) -- (2.25,0.75) node[right] {$V_+(p_1)$};
+    \draw[fglu] (T2) -- (2.25,-0.75) node[right] {$V_+(p_2)$};
+    \node[fvtx] at (T1) {}; \node[fvtx] at (T2) {};
+    \node[anchor=north] at (0.95,-0.72) {3-gluon triangle};
+  \end{scope}
+
+  % Row 2: counterterms (c), (d), (e)
+  \begin{scope}[shift={(0,-2.4)}]
+    \node[tag] at (-0.6,0.9) {(c)};
+    \node[fctx] (C) at (0.5,0) {};
+    \draw[fglu] (C) -- (1.45,0.52) node[right] {$V_+(p_1)$};
+    \draw[fglu] (C) -- (1.45,-0.52) node[right] {$V_+(p_2)$};
+    \node[anchor=north] at (0.75,-0.65) {$\mathcal{O}^{\mathrm{CT}}_{1,\mathrm{sing}}$ pole vertex};
+  \end{scope}
+  \begin{scope}[shift={(4.7,-2.4)}]
+    \node[tag] at (-0.6,0.9) {(d)};
+    \node[fins] (O) at (0,0) {};
+    \node[fctx] (S) at (1.35,0) {};
+    \draw[fcut] (O) -- (S);
+    \draw[fglu] (O) -- (-0.65,-0.52);
+    \draw[fglu] (S) -- (2.1,0.52); \draw[fglu] (S) -- (2.1,-0.52);
+    \node[anchor=north] at (0.85,-0.65) {rail $\{S^{\mathrm{CT}}_{1,\mathrm{sing}}, \mathcal{O}_{\mathrm{glue}}\}$};
+  \end{scope}
+  \begin{scope}[shift={(9.6,-2.4)}]
+    \node[tag] at (-0.6,0.9) {(e)};
+    \node[fins] (O) at (0,0) {};
+    \node[fctf] (F) at (1.35,0) {};
+    \draw[fcut] (O) -- (F); \fxi{F}{95}{0.38}
+    \draw[fglu] (F) -- (2.1,0.52); \draw[fglu] (F) -- (2.1,-0.52);
+    \node[anchor=north] at (0.85,-0.65) {rail $\{S_1^{\mathrm{susy}}, \mathcal{O}_{\mathrm{glue}}\} = 0$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Vector Feynman panels for one-loop glueball renormalization and pole locking: (a)--(b3) divergent one-loop composite graphs; (c) MS composite counterterm $\mathcal{O}^{\mathrm{CT}}_{1,\mathrm{sing}}$; (d) singular action-counterterm bracket $\{S^{\mathrm{CT}}_{1,\mathrm{sing}}, \mathcal{O}_{\mathrm{glue}}\}$; (e) restoring action-counterterm bracket $\{S_1^{\mathrm{susy}}, \mathcal{O}_{\mathrm{glue}}\}$.}
+\label{fig:glueball-panels}
+\end{figure}
+
+Write $T_{ij} := -\frac{C_2(\fg)\alphag}{\eps}\,\kappa_{AB}(p_i)_{+\dot{a}}V_+{}^{\dot{a}A}(p_1)(p_j)_{+\dot{b}}V_+{}^{\dot{b}B}(p_2)$ for $i,j \in \{1,2\}$, so the tree two-gluon vertex is $\mathcal{O}_{\mathrm{glue}}|_{V(p_1)V(p_2)} = -2\kappa_{AB}(p_1)_{+\dot{a}}V_+{}^{\dot{a}A}(p_1)(p_2)_{+\dot{b}}V_+{}^{\dot{b}B}(p_2) = \frac{2\eps}{C_2(\fg)\alphag}T_{12}$. Expanding the one-loop two-gluon integrands through quadratic external momentum and extracting $\mu^{2\eps}\int_{|k|>\mu}\frac{\dd^dk}{(2\pi)^d(k^2)^2}\big|_{\mathrm{pole}} = \frac{1}{16\pi^2\eps}$ yields:
+\begin{itemize}
+  \item \textbf{Single-letter bubbles~(a):} $-3\,T_{12}$;
+  \item \textbf{Two-letter bubbles~(b1), quartic seagull~(b2), and three-gluon triangle~(b3):} in the $2\times 2$ basis $(T_{ij})_{1\le i,j\le 2}$, the three matrix-valued poles sum to
+  \begin{equation}\label{eq:app-glueball-matrix-sum}
+    \underbrace{\begin{pmatrix}\frac{5}{6} & 0\\[2pt] 0 & \frac{5}{6}\end{pmatrix}}_{\mathrm{(b1)}}
+    + \underbrace{\begin{pmatrix}\frac{1}{6} & \frac{1}{6}\\[2pt] \frac{1}{6} & \frac{1}{6}\end{pmatrix}}_{\mathrm{(b2)}}
+    + \underbrace{\begin{pmatrix}-1 & -\frac{7}{6}\\[2pt] -\frac{1}{6} & -1\end{pmatrix}}_{\mathrm{(b3)}}
+    \;=\; \begin{pmatrix}0 & -1\\[2pt] 0 & 0\end{pmatrix},
+  \end{equation}
+  contributing $-T_{12}$ and cancelling the off-diagonal longitudinal structures $T_{11}$ and $T_{22}$ identically!
+  \item \textbf{Total $V^2$ and $V^3$ poles and composite counterterm~(c):} adding~(a)${}+{}$(b) gives $\mathcal{O}_{\mathrm{glue,1\text{-}loop}}|_{V^2,\mathrm{pole}} = -4 T_{12} = -\frac{2C_2(\fg)\alphag}{\eps}\mathcal{O}_{\mathrm{glue}}|_{V^2}$, while the five three-gluon loop topologies ($\mathsf{V}_3$, $\mathsf{V}_4$, $\mathsf{V}_3^2$, $\mathsf{V}_3\mathsf{V}_4$, $\mathsf{V}_3^3$) sum to $\frac{C_2(\fg)\alphag}{2\eps}[-\frac{9}{4} + 2(-\frac{9}{8}) + 2(\frac{21}{32}+\frac{3}{32}) + \frac{3}{8} - (\frac{1}{8}+\frac{1}{4})]\mathcal{O}_{\mathrm{glue}}|_{V^3} = -\frac{3C_2(\fg)\alphag}{2\eps}\mathcal{O}_{\mathrm{glue}}|_{V^3}$. Since $g\partial_g\ft{}^A = \frac{g}{2}C^A{}_{BC}V_{+\dot{a}}{}^B V_+{}^{\dot{a}C}$ obeys $(4\mathcal{O}_{\mathrm{glue}} - g\partial_g\mathcal{O}_{\mathrm{glue}})|_{V^2+V^3} = 4\mathcal{O}_{\mathrm{glue}}|_{V^2} + 3\mathcal{O}_{\mathrm{glue}}|_{V^3}$, the four-dimensional MS composite counterterm is
+  \begin{equation}\label{eq:app-glueball-OCT}
+    \mathcal{O}^{\mathrm{CT}}_{\mathrm{glue},1,\mathrm{sing}}\big|_{d=4} \;=\; \frac{C_2(\fg)\alphag}{2\eps}\big(4\mathcal{O}_{\mathrm{glue}} - g\partial_g\mathcal{O}_{\mathrm{glue}}\big) \;=\; \frac{C_2(\fg)\alphag}{2\eps}\,\kappa_{AB}\ft{}^A\big(4\ft{}^B - g C^B{}_{CE}V_{+\dot{a}}{}^C V_+{}^{\dot{a}E}\big).
+  \end{equation}
+\end{itemize}
+
+\begin{proposition}{Exact Glueball Pole Locking and Action-Counterterm Exactness}{glueball-ct}
+On $\mathcal{O}_{\mathrm{glue}} = \kappa^{AB}\ft{}_A\ft{}_B$ in pure $\mathcal{N}=1$ super Yang--Mills:
+\begin{enumerate}
+  \item[\textup{(i)}] The four-dimensional singular counterterm bracket~\eqref{eq:t1-def} vanishes identically:
+  \begin{equation}\label{eq:app-glueball-t1}
+  \begin{aligned}
+    &\big\{S^{\mathrm{CT}}_{1,\mathrm{sing}}|_{d=4},\, \mathcal{O}_{\mathrm{glue}}\big\} + s_0\big(\mathcal{O}^{\mathrm{CT}}_{\mathrm{glue},1,\mathrm{sing}}|_{d=4}\big) - (s_0\mathcal{O}_{\mathrm{glue}})^{\mathrm{CT}}_{1,\mathrm{sing}}\big|_{d=4}\\
+    &\quad=\; \frac{C_2(\fg)\alphag}{2\eps}\Big[(1 - 1)\,s_0(g\partial_g\mathcal{O}_{\mathrm{glue}}) + 4\,s_0\mathcal{O}_{\mathrm{glue}}\Big] \;=\; 0.
+  \end{aligned}
+  \end{equation}
+  \item[\textup{(ii)}] The restoring counterterm $S_1^{\mathrm{susy}}$ satisfies $\{S_1^{\mathrm{susy}}, \mathcal{O}_{\mathrm{glue}}\} = 0$, while for the most general finite counterterm $\hbar S_1$ of~\eqref{eq:ct-full} and arbitrary $\delta_1\mathcal{O}_{\mathrm{glue}}$, $\hbar\FS(\mathcal{O}_{\mathrm{glue}}) + \hbar\FO(\mathcal{O}_{\mathrm{glue}}) \in \im s_0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\begin{proofpart}{Proof of (i): Cancellation between panel~(c) and panel~(d)}
+Using $\{g\partial_g S_{\mathrm{cl}}, \mathcal{O}_{\mathrm{glue}}\} = -s_0(g\partial_g\mathcal{O}_{\mathrm{glue}})$, $\{\tilde{\mathcal{N}}_V, \mathcal{O}_{\mathrm{glue}}\} = 2\mathcal{O}_{\mathrm{glue}} + g\partial_g\mathcal{O}_{\mathrm{glue}} - 4\ii\ft{}^A\lambda^{\ddagger-}{}_A$, and $\{\mathcal{N}_\lambda, \mathcal{O}_{\mathrm{glue}}\} = -4\ii\ft{}^A\lambda^{\ddagger-}{}_A$ inside~\eqref{eq:ct-sing-4d} yields $\{S^{\mathrm{CT}}_{1,\mathrm{sing}}|_{d=4}, \mathcal{O}_{\mathrm{glue}}\} = +\frac{C_2(\fg)\alphag}{2\eps}\,s_0(g\partial_g\mathcal{O}_{\mathrm{glue}})$, which cancels $s_0(-\frac{C_2(\fg)\alphag}{2\eps}g\partial_g\mathcal{O}_{\mathrm{glue}})$ from~\eqref{eq:app-glueball-OCT} while $s_0\mathcal{O}_{\mathrm{glue}} = 0$ kills the remaining terms.
+\end{proofpart}
+\begin{proofpart}{Proof of (ii): Exactness of finite counterterm variations}
+Because $S_V$ contains neither antifields nor $\lambda_-$ and $(\gamma_5\xi\lambda^\ddagger)^2 = (\lambda^{\ddagger+})^2$ commutes with $\mathcal{O}_{\mathrm{glue}}(\underline{V}_+, \lambda^{\ddagger-})$, $\{S_1^{\mathrm{susy}}, \mathcal{O}_{\mathrm{glue}}\} = 0$. The remaining terms of~\eqref{eq:ct-full} give $\{\hbar S_1, \mathcal{O}_{\mathrm{glue}}\} = s_0\big(2\ii(\delta Z_3^{\mathrm{fin}} + \delta Z_2^{\mathrm{fin}})\ft{}^A\lambda^{\ddagger-}{}_A - (\delta Z_g^{\mathrm{fin}} + \frac{1}{2}\delta Z_3^{\mathrm{fin}})g\partial_g\mathcal{O}_{\mathrm{glue}}\big) \in \im s_0$, and $\FO(\mathcal{O}_{\mathrm{glue}}) = s_0\delta_1\mathcal{O}_{\mathrm{glue}} \in \im s_0$. \qedhere
+\end{proofpart}
+\end{proof}
+
+\subsection{Closed-Colour Glueball Supercharge With and Without Chiral Matter}\label{subsec:app-glueball-closed}
+
+Contracting Theorem~\ref{thm:puresym-s1} and Theorem~\ref{thm:general-s1} with $\kappa^{AB}$ using $\kappa^{AB}C^E{}_{AF}C^F{}_{BG} = -C_2(\fg)\delta^E{}_G$ and $C_2(\cR) := \kappa^{AB}t_A t_B$ yields the closed-colour one-loop physical supercharge $Q_1$ on the glueball primary $\kappa_{AB}f_{++}{}^A f_{++}{}^B$ to all orders in $g$:
+\begin{equation}\label{eq:app-glueball-Q1-pure}
+  s_1\big(\kappa^{AB}\ft{}_A\ft{}_B\big)\Big|_{\text{pure SYM}} \;=\; 2\,C_2(\fg)\alphag\,\kappa_{AB}(\nabla_{+\dot{a}}\ft)^A\bar{\lambda}^{\dot{a}B} + s_0\mathcal{B}^{(1)}_{\mathrm{glue}},
+\end{equation}
+where $\mathcal{B}^{(1)}_{\mathrm{glue}} = \frac{\ii}{2}C_2(\fg)\alphag\big[\frac{4}{3}f_{++}{}^B\lambda^{\ddagger-}{}_B - \frac{2}{3}V_{+\dot{a}}{}^B(\nabla_+{}^{\dot{a}}\lambda^{\ddagger-})_B + \frac{g}{2}C^E{}_{CF}V_{+\dot{a}}{}^C V_+{}^{\dot{a}F}\lambda^{\ddagger-}{}_E\big]$, and in the presence of chiral matter in representation $\cR$ (modulo $\im Q_-$ and classical equations of motion),
+\begin{equation}\label{eq:app-glueball-Q1-matter}
+\begin{aligned}
+  Q_1\big(\kappa_{AB}f_{++}{}^A f_{++}{}^B\big) &\;\equiv\; 2\,C_2(\fg)\alphag\,\kappa_{AB}(\nabla_{+\dot{a}}f_{++})^A\bar{\lambda}^{\dot{a}B}\\
+  &\quad - 2\sqrt{2}\,\alphag\Big[\big(\nabla_{+\dot{a}}\bar{\phi}\,C_2(\cR)\big)_K(\nabla_+{}^{\dot{a}}\psi_+)^K - (\nabla_{+\dot{a}}\bar{\phi})_K\big(C_2(\cR)\nabla_+{}^{\dot{a}}\psi_+\big)^K\Big].
+\end{aligned}
+\end{equation}

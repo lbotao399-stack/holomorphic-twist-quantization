@@ -1,0 +1,49 @@
+% ============================================================================
+% Appendix A: Euclidean Spinor, Bispinor, and Lie-Algebra Conventions
+% ============================================================================
+\section{Euclidean Spinor, Bispinor, and Lie-Algebra Identities}\label{app:conventions}
+
+This appendix collects explicit component formulas and Fierz/Jacobi identities underlying the typed index conventions of Table~\ref{tab:index-ledger}, maintaining explicit charge-conjugation contractions without spinor matrix transposes.
+
+\subsection{Weyl, Majorana, and Evanescent Clifford Identities}\label{subsec:app-spinors}
+
+On $\RR^4$ with $\bar{g}_{\mu\nu} = \delta_{\mu\nu}$ ($\mu \in \{0,1,2,3\}$) and $\varepsilon^{0123} = +1$, chiral indices $a,b \in \{+,-\}$ and antichiral indices $\dot{a},\dot{b} \in \{\dot{+},\dot{-}\}$ are raised and lowered by $\varepsilon^{+-} = -\varepsilon^{-+} = +1 = -\varepsilon_{+-} = \varepsilon_{-+}$ and $\varepsilon^{\dot{+}\dot{-}} = -\varepsilon^{\dot{-}\dot{+}} = +1 = -\varepsilon_{\dot{+}\dot{-}} = \varepsilon_{\dot{-}\dot{+}}$, satisfying $\varepsilon^{ac}\varepsilon_{cb} = -\delta^a{}_b$ and the Schouten identity
+\begin{equation}\label{eq:app-schouten}
+  \varepsilon_{ab}\varepsilon_{ce} + \varepsilon_{bc}\varepsilon_{ae} + \varepsilon_{ca}\varepsilon_{be} \;=\; 0, \qquad
+  X^{\dot{a}}Y^{\dot{b}} - X^{\dot{b}}Y^{\dot{a}} \;=\; \varepsilon^{\dot{a}\dot{b}}\,X_{\dot{c}}Y^{\dot{c}} \quad (\text{for commuting }X,Y).
+\end{equation}
+With $(\sigma^\mu)_{a\dot{b}} = (\ii\mathbf{1}_2, \sigma_1, \sigma_2, \sigma_3)_{a\dot{b}}$ and $(\bar{\sigma}^\mu)^{\dot{a}b} = (\ii\mathbf{1}_2, -\sigma_1, -\sigma_2, -\sigma_3)^{\dot{a}b}$, the self-dual and anti-self-dual Lorentz generators
+\begin{equation}\label{eq:app-SL-SR}
+  (S_L^{\mu\nu})_a{}^b \;:=\; \frac{\ii}{4}\big((\sigma^\mu)_{a\dot{c}}(\bar{\sigma}^\nu)^{\dot{c}b} - (\sigma^\nu)_{a\dot{c}}(\bar{\sigma}^\mu)^{\dot{c}b}\big), \qquad
+  (S_R^{\mu\nu})^{\dot{a}}{}_{\dot{b}} \;:=\; \frac{\ii}{4}\big((\bar{\sigma}^\mu)^{\dot{a}c}(\sigma^\nu)_{c\dot{b}} - (\bar{\sigma}^\nu)^{\dot{a}c}(\sigma^\mu)_{c\dot{b}}\big)
+\end{equation}
+satisfy completeness $(\sigma^\mu)_{a\dot{a}}(\bar{\sigma}_\mu)^{\dot{b}b} = -2\delta_a{}^b\delta_{\dot{a}}{}^{\dot{b}}$ and $(\sigma^\mu)_{a\dot{a}}(\sigma_\mu)_{b\dot{b}} = -2\varepsilon_{ab}\varepsilon_{\dot{a}\dot{b}}$. In bispinor coordinates $x^{a\dot{a}} = x^\mu(\bar{\sigma}_\mu)^{\dot{a}a}$, the differential operators $\partial_{a\dot{a}} = (\sigma^\mu)_{a\dot{a}}\partial_\mu = -2\partial/\partial x^{a\dot{a}}$ expand explicitly as
+\begin{equation}\label{eq:app-bispinor-explicit}
+  \partial_{+\dot{+}} \;=\; \partial_3 + \ii\partial_0, \qquad
+  \partial_{+\dot{-}} \;=\; \partial_1 - \ii\partial_2, \qquad
+  \partial_{-\dot{+}} \;=\; \partial_1 + \ii\partial_2, \qquad
+  \partial_{-\dot{-}} \;=\; -\partial_3 + \ii\partial_0,
+\end{equation}
+obeying $\partial_{a\dot{a}}\partial_b{}^{\dot{a}} = \varepsilon_{ab}\bar{\partial}^2$ ($\bar{\partial}^2 := \bar{g}^{\mu\nu}\partial_\mu\partial_\nu$), so in particular $\partial_{+\dot{a}}\partial_+{}^{\dot{a}} = 0$ on smooth functions.
+
+In the four-component Majorana representation $\lambda_\alpha = (\lambda_a, -\bar{\lambda}^{\dot{a}})_\alpha$ with charge-conjugation tensor $C^{\alpha\beta} = \diag(\varepsilon^{ab}, \varepsilon_{\dot{a}\dot{b}}) = -C^{\beta\alpha}$ and $(\bar{\gamma}^\mu)_\alpha{}^\beta = -\ii\begin{psmallmatrix}0 & (\sigma^\mu)_{a\dot{b}}\\ (\bar{\sigma}^\mu)^{\dot{a}b} & 0\end{psmallmatrix}$, the matrices $(C\bar{\gamma}^\mu)^{\alpha\beta} := C^{\alpha\delta}(\bar{\gamma}^\mu)_\delta{}^\beta$ and $(C\gamma_5\bar{\gamma}^\mu)^{\alpha\beta}$ are symmetric in $(\alpha,\beta)$, whereas $C^{\alpha\beta}$ and $(C\gamma_5)^{\alpha\beta}$ are antisymmetric, and $\tr(\gamma_5\bar{\gamma}^\mu\bar{\gamma}^\nu\bar{\gamma}^\rho\bar{\gamma}^\tau) = -4\varepsilon^{\mu\nu\rho\tau}$. Using $\bar{\lambda}^\alpha = \lambda_\beta C^{\beta\alpha}$, the four-dimensional kinetic action reduces to Weyl components as
+\begin{equation}\label{eq:app-kinetic-weyl}
+  \frac{1}{2}\int\dd^4x\,\kappa_{AB}\bar{\lambda}^{\alpha A}(\bar{\gamma}^\mu)_\alpha{}^\beta(\nabla_\mu\lambda_\beta)^B \;=\; -\ii\int\dd^4x\,\kappa_{AB}\bar{\lambda}_{\dot{a}}{}^A(\bar{\sigma}^\mu)^{\dot{a}b}(\nabla_\mu\lambda_b)^B,
+\end{equation}
+and the three four-dimensional Fierz identities responsible for $\Delta_0|_{d=4} = 0$ in Proposition~\ref{prop:pure-sym-defect} follow directly from~\eqref{eq:sigma-fierz}:
+\begin{equation}\label{eq:app-4d-fierz}
+\begin{aligned}
+  (C\bar{\gamma}^\mu)^{(\alpha\beta}(C\bar{\gamma}_\mu)^{\delta)\sigma} &\;=\; 0, \qquad
+  (\bar{\xi}\bar{\gamma}_\mu)^{(\alpha}(\bar{\xi}\gamma_5\bar{\gamma}^\mu)^{\beta)} \;=\; 0,\\
+  2\ii(S^{\mu\nu})_\alpha{}^\beta\xi_\beta\bar{\xi}^\delta(\bar{\gamma}_\nu)_\delta{}^\sigma + (\gamma_5)_\alpha{}^\beta\xi_\beta\bar{\xi}^\delta(\gamma_5\bar{\gamma}^\mu)_\delta{}^\sigma &\;=\; -(\bar{\xi}\bar{\gamma}^\mu\xi)\delta_\alpha{}^\sigma,
+\end{aligned}
+\end{equation}
+for every commuting spinor $\xi_\alpha$. In $d = 4 - 2\eps$, $\gamma^M = (\bar{\gamma}^\mu\otimes\mathbf{1}, \gamma_5\otimes\Gamma^m)$ breaks each equation of~\eqref{eq:app-4d-fierz} exclusively along the evanescent directions $M = m$.
+
+\subsection{Adjoint Casimir and Jacobi Triangle Identities}\label{subsec:app-lie}
+
+For any compact Lie algebra $\fg$ with $[t_B, t_C] = \ii C^A{}_{BC}t_A$, invariant metric $\kappa_{AB}$, and completely antisymmetric $C_{ABC} = \kappa_{AE}C^E{}_{BC}$, the adjoint generators $(t_A^{\mathrm{adj}})^B{}_C = -\ii C^B{}_{AC}$ satisfy $\tr_{\mathrm{adj}}(t_A t_B) = C_{AEF}\kappa^{EG}\kappa^{FH}C_{BGH} = C_2(\fg)\kappa_{AB}$ (equivalently $C^F{}_{AE}\kappa^{EG}C_{FBG} = -C_2(\fg)\kappa_{AB}$). Contracting the Jacobi identity $C^U{}_{AB}C^V{}_{UC} + C^U{}_{BC}C^V{}_{UA} + C^U{}_{CA}C^V{}_{UB} = 0$ with $C^W{}_{VB}\kappa^{BC'}$ yields the universal one-loop $3$-gon triangle reduction valid for every $\fg$:
+\begin{equation}\label{eq:app-3gon}
+  C_{A E}{}^F\,C_{B F}{}^G\,C_{C G}{}^E \;=\; -\frac{1}{2}\,C_2(\fg)\,C_{ABC},
+\end{equation}
+eliminating all closed $2$-gon and $3$-gon colour loops over $\QQ[C_2(\fg)]$ in Section~\ref{subsec:open-colour}.

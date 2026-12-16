@@ -1,0 +1,339 @@
+\pdfoutput=1
+\ifdefined\pdfsuppresswarningpagegroup\pdfsuppresswarningpagegroup=1\fi
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================================
+% 1. Encoding, Typography & Page Geometry (arXiv pdflatex standard)
+% ============================================================================
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=2.3cm,headheight=22.5pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,slashed}
+\let\Bbbk\relax
+\usepackage{newpxtext}
+\usepackage{newpxmath}
+\IfFileExists{zi4.sty}{\usepackage[scaled=0.90]{zi4}}{}
+\usepackage{microtype}
+\usepackage[dvipsnames,svgnames,table]{xcolor}
+\usepackage{booktabs,array,tabularx,multirow}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+
+% ============================================================================
+% 2. Vector Graphics (TikZ & Commutative Diagrams)
+% ============================================================================
+\usepackage{tikz}
+\usetikzlibrary{
+  arrows.meta,
+  positioning,
+  calc,
+  decorations.pathmorphing,
+  decorations.markings,
+  decorations.pathreplacing,
+  backgrounds,
+  fit,
+  shapes.geometric
+}
+\usepackage{tikz-cd}
+
+% ============================================================================
+% 3. Callout Boxes & Hyperlinks
+% ============================================================================
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+
+\definecolor{DeepNavy}{HTML}{1B365D}
+\definecolor{ForestTeal}{HTML}{1F6F5B}
+\definecolor{AmberGold}{HTML}{9E5B13}
+\definecolor{SlateGray}{HTML}{3F4A5A}
+\definecolor{WarmCream}{HTML}{FDFBF7}
+\definecolor{SoftIce}{HTML}{F4F7FB}
+\definecolor{SoftMint}{HTML}{F3F9F7}
+\definecolor{PaleSlate}{HTML}{F7F8FA}
+\definecolor{ZkViolet}{HTML}{4A3570}
+\definecolor{SoftLavender}{HTML}{F7F5FB}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=DeepNavy,
+  citecolor=ForestTeal,
+  urlcolor=DeepNavy,
+  bookmarksnumbered=true,
+  pdfstartview=FitH,
+  pdftitle={Quantum Supersymmetry on Composite Operators in Dimensional Regularization: Anomalies, One- and Two-Loop Renormalization, and the All-Loop Holomorphic Fan Kernel},
+  pdfauthor={Botao Li},
+  pdfsubject={Quantum supersymmetry, composite operators, BMHV dimensional regularization, Batalin-Vilkovisky quantization, holomorphic fan kernel}
+]{hyperref}
+
+% ============================================================================
+% 4. Layout & Running Headers
+% ============================================================================
+\setlength{\parskip}{3.5pt plus 1pt minus 0.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.6em}
+\setlist[enumerate]{topsep=3pt,itemsep=2.5pt,leftmargin=1.8em}
+\captionsetup{font=small,labelfont={bf,color=DeepNavy},aboveskip=5pt,belowskip=3pt}
+
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{SlateGray}{\textit{Quantum Supersymmetry on Composite Operators in BMHV Dimensional Regularization}}}
+\fancyhead[R]{\small\textcolor{SlateGray}{\thepage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{SlateGray!35}\leaders\hrule height \headrulewidth\hfill}}
+
+% ============================================================================
+% 5. Breakable Theorem, Definition, Proof, Example & Zettelkasten Card Boxes
+% ============================================================================
+\newtcbtheorem[number within=section]{theorem}{Theorem}{
+  enhanced,breakable,
+  colback=SoftIce,colframe=DeepNavy,
+  colbacktitle=DeepNavy,coltitle=white,
+  fonttitle=\bfseries,
+  boxrule=0.75pt,arc=2pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  before skip=8pt,after skip=8pt
+}{thm}
+
+\newtcbtheorem[use counter from=theorem]{proposition}{Proposition}{
+  enhanced,breakable,
+  colback=SoftIce,colframe=DeepNavy!85,
+  colbacktitle=DeepNavy!85,coltitle=white,
+  fonttitle=\bfseries,
+  boxrule=0.65pt,arc=2pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  before skip=8pt,after skip=8pt
+}{prop}
+
+\newtcbtheorem[use counter from=theorem]{lemma}{Lemma}{
+  enhanced,breakable,
+  colback=SoftIce!65,colframe=DeepNavy!70,
+  colbacktitle=DeepNavy!70,coltitle=white,
+  fonttitle=\bfseries,
+  boxrule=0.6pt,arc=2pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  before skip=7pt,after skip=7pt
+}{lem}
+
+\newtcbtheorem[use counter from=theorem]{corollary}{Corollary}{
+  enhanced,breakable,
+  colback=SoftIce!65,colframe=DeepNavy!70,
+  colbacktitle=DeepNavy!70,coltitle=white,
+  fonttitle=\bfseries,
+  boxrule=0.6pt,arc=2pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  before skip=7pt,after skip=7pt
+}{cor}
+
+\newtcbtheorem[use counter from=theorem]{definition}{Definition}{
+  enhanced,breakable,
+  colback=SoftMint,colframe=ForestTeal,
+  colbacktitle=ForestTeal,coltitle=white,
+  fonttitle=\bfseries,
+  boxrule=0.7pt,arc=2pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  before skip=8pt,after skip=8pt
+}{def}
+
+\newtcbtheorem[use counter from=theorem]{example}{Worked Example}{
+  enhanced,breakable,
+  colback=WarmCream,colframe=AmberGold,
+  colbacktitle=AmberGold,coltitle=white,
+  fonttitle=\bfseries,
+  boxrule=0.65pt,arc=2pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  before skip=8pt,after skip=8pt
+}{ex}
+
+\newtcolorbox{remark}[1][Remark]{
+  enhanced,breakable,
+  colback=PaleSlate,colframe=SlateGray,
+  boxrule=0pt,leftrule=3pt,arc=0pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=7pt,after skip=7pt,
+  fonttitle=\bfseries\color{SlateGray},
+  title={#1.}
+}
+
+% Outer proof block + inner per-claim sub-blocks
+\BeforeBeginEnvironment{proof}{\needspace{9\baselineskip}}
+\tcolorboxenvironment{proof}{
+  breakable,
+  lines before break=6,
+  enhanced,
+  colback=PaleSlate!75,
+  colframe=SlateGray!75,
+  boxrule=0.45pt,
+  leftrule=2.6pt,
+  arc=1.5pt,
+  left=7.5pt,
+  right=7.5pt,
+  top=5.5pt,
+  bottom=5.5pt,
+  before skip=6pt,
+  after skip=8pt
+}
+
+\newtcolorbox{proofpart}[1]{
+  width=\linewidth,
+  before={\leavevmode\par\vspace{3pt}\noindent},
+  after={\par\vspace{2pt}},
+  enhanced,
+  colback=white,
+  colframe=SlateGray!40,
+  boxrule=0.4pt,
+  borderline west={2.0pt}{0pt}{DeepNavy},
+  left=6.5pt,
+  right=6.5pt,
+  top=4.5pt,
+  bottom=4.5pt,
+  arc=1.2pt,
+  fonttitle=\normalfont\bfseries\small,
+  coltitle=DeepNavy,
+  attach title to upper={.\enspace},
+  title={#1}
+}
+
+% In-situ Zettelkasten Background Card: \begin{zkmodule}{Title}{card-id}
+\newtcolorbox{zkmodule}[2]{
+  enhanced,breakable,
+  colback=SoftLavender,colframe=ZkViolet,
+  colbacktitle=ZkViolet,coltitle=white,
+  boxrule=0.65pt,leftrule=3.2pt,arc=2pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  before skip=8pt,after skip=8pt,
+  fonttitle=\bfseries,
+  title={Background Card: #1 \hfill {\footnotesize\texttt{[ZK:#2]}}}
+}
+
+\newcommand{\step}[2]{\par\smallskip\noindent{\small\bfseries\color{AmberGold!90!black}Step #1\enspace\textperiodcentered\enspace #2.}\enspace}
+
+% ============================================================================
+% 6. Shared TikZ Styles for Feynman Diagrams & Structural Schematics
+% ============================================================================
+\tikzset{
+  fpict/.style={baseline={(0,-0.55ex)}, line width=0.6pt, font=\scriptsize},
+  ffer/.style={line width=0.65pt, draw=black!85, postaction={decorate}, decoration={markings, mark=at position 0.56 with {\arrow{Stealth[length=1.7mm,width=1.2mm]}}}},
+  fbos/.style={line width=0.65pt, densely dashed, draw=black!85, postaction={decorate}, decoration={markings, mark=at position 0.56 with {\arrow{Stealth[length=1.7mm,width=1.2mm]}}}},
+  fhol/.style={line width=0.7pt, draw=ForestTeal, postaction={decorate}, decoration={markings, mark=at position 0.56 with {\arrow{Stealth[length=1.7mm,width=1.2mm]}}}},
+  fcon/.style={line width=0.65pt, densely dashed, draw=DeepNavy},
+  faux/.style={line width=0.65pt, densely dashed, draw=black!85},
+  fglu/.style={line width=0.6pt, draw=black!85, decorate, decoration={coil, aspect=0.38, segment length=3.0pt, amplitude=1.25pt}},
+  fgho/.style={line width=0.7pt, densely dotted, draw=DeepNavy},
+  fghoa/.style={line width=0.7pt, densely dotted, draw=DeepNavy, postaction={decorate}, decoration={markings, mark=at position 0.56 with {\arrow[DeepNavy]{Stealth[length=1.6mm,width=1.15mm]}}}},
+  fcut/.style={double=white, double distance=1.05pt, line width=0.55pt, draw=BrickRed!85!black, postaction={decorate}, decoration={markings, mark=at position 0.50 with {\fill[white] (-1.2pt,-2.2pt) rectangle (1.2pt,2.2pt); \draw[BrickRed!85!black, line width=0.65pt, solid] (-1.5pt,-2.2pt) -- (-0.1pt,2.2pt) (0.1pt,-2.2pt) -- (1.5pt,2.2pt);}}},
+  fvtx/.style={circle, fill=black, inner sep=1.2pt},
+  fins/.style={circle, draw=black!85, fill=white, minimum size=2.9mm, inner sep=0pt, line width=0.6pt, path picture={\draw[black!85, line width=0.5pt] (path picture bounding box.south west) -- (path picture bounding box.north east) (path picture bounding box.north west) -- (path picture bounding box.south east);}},
+  fhatl/.style={line width=0.8pt, draw=Orange!90!black, dash pattern=on 2.4pt off 1.3pt},
+  fctx/.style={circle, draw=DeepNavy, fill=DeepNavy!10, minimum size=2.9mm, inner sep=0pt, line width=0.65pt, path picture={\draw[DeepNavy, line width=0.55pt] (path picture bounding box.south west) -- (path picture bounding box.north east) (path picture bounding box.north west) -- (path picture bounding box.south east);}},
+  fctf/.style={rectangle, draw=DeepNavy, fill=DeepNavy!25, minimum size=2.5mm, inner sep=0pt, line width=0.65pt},
+  fmix/.style={circle, draw=BrickRed!85!black, fill=white, inner sep=1.3pt, line width=0.65pt},
+  floc/.style={rectangle, draw=BrickRed!85!black, fill=BrickRed!12, minimum size=2.8mm, inner sep=0pt, line width=0.65pt},
+  fleg/.style={line width=0.6pt, draw=black!85},
+  blk/.style={draw=DeepNavy, line width=0.6pt, fill=SoftIce, rounded corners=1.5pt, align=center, inner sep=3.5pt, font=\small},
+  gblk/.style={draw=SlateGray!70, line width=0.5pt, fill=PaleSlate, rounded corners=1.5pt, align=center, inner sep=3.5pt, font=\small},
+  rblk/.style={draw=BrickRed!85!black, line width=0.75pt, fill=WarmCream, rounded corners=1.5pt, align=center, inner sep=3.5pt, font=\small},
+  farr/.style={->, >=Stealth, line width=0.6pt, draw=DeepNavy},
+  fdarr/.style={->, >=Stealth, line width=0.5pt, draw=SlateGray, dashed},
+  flab/.style={font=\scriptsize, inner sep=1pt},
+  ftag/.style={font=\scriptsize\bfseries, color=DeepNavy},
+  fxileg/.style={line width=0.72pt, densely dashed, draw=ZkViolet}
+}
+\newcommand{\fxi}[3]{%
+  \draw[fxileg] (#1) -- ++(#2:#3) coordinate (_xip);
+  \fill[ZkViolet] (_xip) circle (1.05pt);
+  \node[font=\fontsize{6.2}{7}\selectfont, text=ZkViolet] at ($(#1)+(#2:{#3+0.19cm})$) {$\xi$};
+}
+
+% ============================================================================
+% 7. Typed Mathematical Macros
+% ============================================================================
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Res}{\operatorname*{Res}}
+\newcommand{\Fin}{\operatorname{Fin}}
+\newcommand{\Ren}{\operatorname{Ren}}
+
+\newcommand{\fg}{\mathfrak{g}}
+\newcommand{\ghc}{\mathfrak{c}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\Oloc}{\mathscr{O}_{\mathrm{loc}}}
+\newcommand{\BPS}{\mathrm{BPS}}
+\newcommand{\Wb}{\overline{W}}
+\newcommand{\ft}{\tilde{f}_{++}}
+\newcommand{\psit}{\tilde{\psi}_+}
+\newcommand{\shb}{s_{\hbar}}
+\newcommand{\alphag}{\alpha_g}
+\newcommand{\Esharp}{\mathfrak{E}_{\sharp}}
+
+\newcommand{\Cop}{\mathfrak{C}_{\mathrm{op}}}
+\newcommand{\Cdef}{\mathfrak{C}_{\mathrm{def}}}
+\newcommand{\CdefS}{\mathfrak{C}_{\mathrm{def}}^{\mathrm{SUSY}}}
+\newcommand{\CdefB}{\mathfrak{C}_{\mathrm{def}}^{\mathrm{BRST}}}
+\newcommand{\FS}{\mathfrak{F}_{S}}
+\newcommand{\FO}{\mathfrak{F}_{\mathcal{O}}}
+
+% ============================================================================
+% 8. Title, Story-First Abstract & Table of Contents
+% ============================================================================
+\title{\vspace{-1.0em}\textbf{\Large Quantum Supersymmetry on Composite Operators\\[-0.1em]
+in Dimensional Regularization}\\[0.35em]
+{\large\bfseries Anomalies, One- and Two-Loop Renormalization,\\[-0.1em]
+and the All-Loop Holomorphic Fan Kernel}}
+\author{\textbf{Botao Li}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent
+Determining the loop-corrected action of a chiral supercharge on gauge-invariant composite operators in four-dimensional $\mathcal{N}=1$ supersymmetric gauge theories is obstructed by a fundamental tension between regularization and symmetry: every ultraviolet regulator breaks either four-dimensional Fierz identities, gauge invariance, or chiral spinor algebra at nonzero cutoff, while nonlinear Batalin--Vilkovisky antifield couplings mix composite insertions with gauge-fixing ghosts across loop orders. We resolve this problem directly in four-dimensional gauge-fixed perturbation theory within the Breitenlohner--Maison--'t~Hooft--Veltman (BMHV) dimensional regularization scheme with minimal subtraction and no sterile $\varepsilon$-scalars. Restoring the renormalized Batalin--Vilkovisky master equation yields a nilpotent quantum differential whose action on renormalized composite operators decomposes into an operator-lift cut, a bulk master-equation defect cut, and finite action and operator counterterms, through which we prove a scheme-independent No-Go theorem excluding any perturbative regulator that preserves operator lift, path-integral measure, and master equation away from four dimensions. At one loop we establish the complete off-shell differential on pure super Yang--Mills and single-Majorana chiral-matter words across all derivative patterns and arbitrary compact gauge algebras, and at arbitrary loop order $n$ we prove that cut-forest localization collapses the $(n+1)\to 2$ linear-jet differential onto a universal holomorphic fan integral over a $2n$-dimensional simplex $R_n$, verified dynamically against the full two-loop pure super Yang--Mills amplitude.
+\end{abstract}
+
+\vspace{0.4em}
+{\small\tableofcontents}
+\newpage
+
+\input{sec01_intro}
+\input{sec02_setup}
+\input{sec03_restoration}
+\input{sec04_puresym}
+\input{sec05_matter}
+\input{sec06_nogo}
+\input{sec07_allloops}
+\input{sec08_twoloop}
+\input{sec09_conclusion}
+
+\appendix
+\input{appA_conventions}
+\input{appB_glueball}
+\input{references}
+
+\end{document}

@@ -1,0 +1,431 @@
+% ============================================================================
+% Section 4: Pure Super Yang-Mills Letters, Derivative Towers, and Open-Colour Covariantization
+% ============================================================================
+\section{Pure Super Yang--Mills Letters, Derivative Towers, and Exact Open-Colour Covariantization}\label{sec:puresym}
+
+Having restored the one-loop renormalized master equation in pure $\mathcal{N}=1$ super Yang--Mills via $\hbar S_1 = S_1^{\mathrm{susy}}$ in~\eqref{eq:S1-susy}, we now apply the four-origin decomposition~\eqref{eq:origin} to evaluate $s_1$ on the completed BPS letters $(\ghc^A, \ft{}_A)$ across arbitrary holomorphic derivative towers and arbitrary powers of the gauge coupling $g$.
+
+\subsection{Operator-Cut Mechanism, Gaugino--Ghost Equivalence, and the Simplex \texorpdfstring{$R_1$}{R\_1}}\label{subsec:puresym-mech}
+
+Because $S_1^{\mathrm{susy}}$ depends solely on $(V_\mu{}^A, \lambda^{\ddagger+}{}_A)$ while the pure-SYM BPS letters $(\ghc^A, \ft{}_A = \kappa_{AB}f_{++}{}^B + 2\ii\lambda^{\ddagger-}{}_A)$ depend exclusively on $(\ghc^A, V_{+\dot{a}}{}^A, \lambda^{\ddagger-}{}_A)$, their canonical antibracket vanishes identically: $\FS(\mathcal{O}) = \{S_1^{\mathrm{susy}}, \mathcal{O}\} = 0$ on every word built from $(\ghc^A, \ft{}_A)$ and their derivatives. By Lemma~\ref{lem:pp}, $\Esharp(\ghc^A) = 0$ whereas $\Esharp(\ft{}_A) = -2\ii\Gamma^m(\hat{\nabla}_m\lambda_+)_A$, so the entire raw one-loop differential on $(\ghc^A, \ft{}_A)$ is driven by the operator cut $\Cop$, supplemented on explicit gaugino insertions $\bar{\lambda}_{\dot{b}}{}^B$ by the cubic gaugino defect cut $\CdefS$. Figure~\ref{fig:puresym-graphs} shows the basic one-loop operator-cut and defect-cut topologies.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[yscale=0.88, font=\scriptsize,
+  s07tag/.style={font=\scriptsize\bfseries, color=DeepNavy, anchor=west, inner sep=0pt},
+  s07lab/.style={font=\scriptsize, inner sep=1pt}]
+  \begin{scope}[shift={(0,0)}]
+    \node[s07tag] at (-0.3,0.95) {(b1)\ $\ft{}_B$};
+    \node[fins] (O) at (0,0) {}; \coordinate (y) at (0.62,0); \coordinate (R) at (1.95,0);
+    \draw[fcut] (O) -- (y); \fxi{y}{118}{0.34cm}
+    \draw[fglu] (y) to[out=62,in=118] (R); \node[s07lab] at (1.28,0.58) {$\hat{V}(\ell)$};
+    \draw[ffer] (R) to[out=-118,in=-62] (y); \node[s07lab] at (1.28,-0.58) {$\lambda(\ell+p_1)$};
+    \draw[ffer] (2.6,0) -- (R); \node[s07lab, right] at (2.6,0) {$\bar{\lambda}^C$};
+    \node[fvtx] at (R) {};
+  \end{scope}
+  \begin{scope}[shift={(4.3,0)}]
+    \node[s07tag] at (-0.3,0.95) {(a1)\ $\ft{}_A\ft{}_B$};
+    \node[fins] (O) at (0,0) {}; \coordinate (y) at (0.52,0.26);
+    \coordinate (T) at (1.55,0.58); \coordinate (B) at (1.55,-0.58);
+    \draw[fcut] (O) -- (y); \fxi{y}{120}{0.32cm}
+    \draw[ffer] (y) -- (T); \draw[ffer] (T) -- (B); \draw[fglu] (O) -- (B);
+    \draw[fglu] (T) -- (2.3,0.8); \node[s07lab, right] at (2.3,0.8) {$V_+{}^E$};
+    \draw[ffer] (2.3,-0.8) -- (B); \node[s07lab, right] at (2.3,-0.8) {$\bar{\lambda}^C$};
+    \node[fvtx] at (T) {}; \node[fvtx] at (B) {};
+  \end{scope}
+  \begin{scope}[shift={(8.6,0)}]
+    \node[s07tag] at (-0.3,0.95) {(a2)\ $\ft{}_A\ft{}_B$};
+    \node[fins] (O) at (0,0) {}; \coordinate (y) at (0.52,0.26);
+    \coordinate (T) at (1.55,0.58); \coordinate (B) at (1.55,-0.58);
+    \draw[fcut] (O) -- (y); \fxi{y}{120}{0.32cm}
+    \draw[ffer] (y) -- (T); \draw[fglu] (T) -- (B); \draw[fglu] (O) -- (B);
+    \draw[ffer] (2.3,0.8) -- (T); \node[s07lab, right] at (2.3,0.8) {$\bar{\lambda}^C$};
+    \draw[fglu] (B) -- (2.3,-0.8); \node[s07lab, right] at (2.3,-0.8) {$V_+{}^E$};
+    \node[fvtx] at (T) {}; \node[fvtx] at (B) {};
+  \end{scope}
+  \begin{scope}[shift={(12.9,0)}]
+    \node[s07tag] at (-0.3,0.95) {(a3)\ $\ghc^A\ft{}_B$};
+    \node[fins] (O) at (0,0) {}; \coordinate (y) at (0.52,0.26);
+    \coordinate (T) at (1.55,0.58); \coordinate (B) at (1.55,-0.58);
+    \draw[fcut] (O) -- (y); \fxi{y}{120}{0.32cm}
+    \draw[ffer] (y) -- (T); \draw[fglu] (T) -- (B); \draw[fgho] (O) -- (B);
+    \draw[ffer] (2.3,0.8) -- (T); \node[s07lab, right] at (2.3,0.8) {$\bar{\lambda}^E$};
+    \draw[fgho] (B) -- (2.3,-0.8); \node[s07lab, right] at (2.3,-0.8) {$\ghc^F$};
+    \node[fvtx] at (T) {}; \node[fvtx] at (B) {};
+  \end{scope}
+
+  \begin{scope}[shift={(0,-2.25)}]
+    \node[s07tag] at (-0.3,0.95) {(a4)\ $\ghc^A\ft{}_B$};
+    \node[fins] (O) at (0,0) {}; \coordinate (y) at (0.52,0.26);
+    \coordinate (T) at (1.55,0.58); \coordinate (M) at (1.95,-0.18); \coordinate (S) at (1.0,-0.58);
+    \draw[fcut] (O) -- (y); \fxi{y}{120}{0.32cm}
+    \draw[ffer] (y) -- (T); \draw[fglu] (T) -- (M); \draw[ffer] (M) -- (S); \draw[fgho] (S) -- (O);
+    \fxi{S}{-150}{0.28cm}
+    \node[fmix] at (S) {};
+    \draw[ffer] (2.55,0.8) -- (T); \node[s07lab, right] at (2.55,0.8) {$\bar{\lambda}^C$};
+    \draw[ffer] (2.6,-0.18) -- (M); \node[s07lab, right] at (2.6,-0.18) {$\bar{\lambda}^E$};
+    \node[fvtx] at (T) {}; \node[fvtx] at (M) {};
+  \end{scope}
+  \begin{scope}[shift={(4.3,-2.25)}]
+    \node[s07tag] at (-0.3,0.95) {(b2)\ $\ghc^A\ft{}_B$};
+    \node[fins] (O) at (0,0) {}; \coordinate (y) at (0.45,0.22);
+    \coordinate (T) at (1.1,0.5); \coordinate (R) at (1.9,0.2); \coordinate (B) at (1.55,-0.58);
+    \draw[fcut] (O) -- (y); \fxi{y}{120}{0.3cm}
+    \draw[ffer] (y) -- (T); \draw[ffer] (T) -- (R); \draw[fglu] (R) -- (B); \draw[fgho] (O) -- (B);
+    \draw[fglu] (T) -- (1.5,0.84); \node[s07lab, right] at (1.5,0.84) {$V_+{}^F$};
+    \draw[ffer] (2.55,0.3) -- (R); \node[s07lab, right] at (2.55,0.3) {$\bar{\lambda}^C$};
+    \draw[fgho] (B) -- (2.3,-0.8); \node[s07lab, right] at (2.3,-0.8) {$\ghc^E$};
+    \node[fvtx] at (T) {}; \node[fvtx] at (R) {}; \node[fvtx] at (B) {};
+  \end{scope}
+  \begin{scope}[shift={(8.6,-2.25)}]
+    \node[s07tag] at (-0.3,0.95) {(e)\ $\ft{}_A\bar{\lambda}_{\dot{b}}{}^B$};
+    \node[fins] (O) at (0,0) {}; \coordinate (y) at (0.52,0.26);
+    \coordinate (T) at (1.55,0.58); \coordinate (B) at (1.55,-0.58);
+    \draw[fcut] (O) -- (y); \fxi{y}{120}{0.32cm}
+    \draw[ffer] (y) -- (T); \draw[fglu] (T) -- (B); \draw[ffer] (O) -- (B);
+    \draw[ffer] (2.3,0.8) -- (T); \node[s07lab, right] at (2.3,0.8) {$\bar{\lambda}^C$};
+    \draw[ffer] (2.3,-0.8) -- (B); \node[s07lab, right] at (2.3,-0.8) {$\bar{\lambda}^E$};
+    \node[fvtx] at (T) {}; \node[fvtx] at (B) {};
+  \end{scope}
+  \begin{scope}[shift={(12.9,-2.25)}]
+    \node[s07tag] at (-0.3,0.95) {(f)\ $\ft{}_A\bar{\lambda}_{\dot{b}}{}^B$};
+    \node[fins] (O) at (0,0) {};
+    \coordinate (T) at (1.55,0.58); \coordinate (B1) at (0.95,-0.58); \coordinate (B) at (1.55,-0.58);
+    \draw[fglu] (O) -- (T); \draw[ffer] (O) -- (B1); \draw[fcut] (B1) -- (B); \draw[ffer] (T) -- (B);
+    \fxi{B1}{-150}{0.28cm}
+    \draw[ffer] (2.3,0.8) -- (T); \node[s07lab, right] at (2.3,0.8) {$\bar{\lambda}^C$};
+    \draw[ffer] (2.3,-0.8) -- (B); \node[s07lab, right] at (2.3,-0.8) {$\bar{\lambda}^E$};
+    \node[fvtx] at (T) {}; \node[fvtx] at (B) {};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Elementary one-loop cut topologies in pure super Yang--Mills: (b1) single-letter evanescent-gluon bubble on $\ft{}_B$; (a1)--(a2) gaugino and three-gluon triangles on $\ft{}_A\ft{}_B$; (a3)--(a4), (b2) $\mathrm{O}(\xi)$ triangle, $\mathrm{O}(\xi^2)$ mixing box ($\circ = S_{\lambda\ghc'}$), and $g^3$ box on $\ghc^A\ft{}_B$; (e)--(f) operator-cut and $\Delta_{\mathrm{SUSY}}$-cut triangles on $\ft{}_A\bar{\lambda}_{\dot{b}}{}^B$.}
+\label{fig:puresym-graphs}
+\end{figure}
+
+To see the operator-cut mechanism concretely on a single letter, evaluate panel~(b1) of Figure~\ref{fig:puresym-graphs} at order $g^2$:
+\step{1}{Graph and rules} The non-abelian evanescent connection $-2\ii g\,C^F{}_{BE}\Gamma^m\hat{V}_m{}^E\lambda_{+,F}$ inside $\Esharp(\ft{}_B)$ contracts with $\hat{V}_n{}^G(\ell)$ and $\lambda(\ell+p_1)$ against the $\bar{\lambda}V\lambda$ vertex of $S_0$, yielding
+\begin{equation}\label{eq:b1-rules}
+  \Gamma_{\mathrm{(b1)},d} \;=\; (-2\ii g)(-g)\,C^F{}_{BE}\kappa^{EG}C_{FGC}\int\frac{\dd^d\ell}{(2\pi)^d}\,\frac{\Gamma^m\big[-\ii(\slashed{\ell}+\slashed{p}_1)\hat{\gamma}_m\lambda^C(p_1)\big]_+}{\ell^2(\ell+p_1)^2}, \qquad \hat{\gamma}_m \;=\; \gamma_5\otimes\Gamma_m.
+\end{equation}
+\step{2}{Clifford reduction and evanescent integral} Using $\Gamma^m[\slashed{q}\,\hat{\gamma}_m\lambda]_+ = -(d-4)[\bar{\slashed{q}}\lambda]_+ + (6-d)\Gamma^n\hat{q}_n\lambda_+$ together with $\lim_{d\to 4}(d-4)\int\frac{\dd^d\ell}{(2\pi)^d}\frac{(\ell+p_1)^M}{\ell^2(\ell+p_1)^2} = -\frac{p_1^M}{16\pi^2}$ and $[\bar{\slashed{p}}_1\lambda^C]_+ = \ii p_{1,+\dot{a}}\bar{\lambda}^{\dot{a}C}$ gives
+\begin{equation}\label{eq:b1-value}
+  s_1(\ft{}_B)\big|_{g^2} \;=\; \frac{g^2}{8\pi^2}\,C^F{}_{BE}\kappa^{EG}C_{FGC}\,\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}C} \;=\; -\frac{g^2 C_2(\fg)}{8\pi^2}\,(\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}})_B,
+\end{equation}
+since $C^F{}_{BE}\kappa^{EG}C_{FGC} = -C_2(\fg)\kappa_{BC}$. Two universal tools relate antichiral gauginos to holomorphic ghost derivatives and convert one-loop triangle propagators into simplex averages:
+
+\begin{proposition}{Non-Abelian Gaugino--Ghost Cohomological Equivalence}{gaugino-equiv}
+Because $s_0 V_{+\dot{b}}{}^B = -(\nabla_{+\dot{b}}\ghc)^B - 2\bar{\lambda}_{\dot{b}}{}^B$ with $(\nabla_{+\dot{b}}\ghc)^B = \partial_{+\dot{b}}\ghc^B + g C^B{}_{CE}V_{+\dot{b}}{}^C\ghc^E$, the antichiral gaugino is $s_0$-cohomologous to $-\frac{1}{2}(\nabla_{+\dot{b}}\ghc)^B$ to all orders in $g$:
+\begin{equation}\label{eq:gaugino-equiv}
+\begin{aligned}
+  \bar{\lambda}_{\dot{b}}{}^B &\;=\; -\frac{1}{2}(\nabla_{+\dot{b}}\ghc)^B - \frac{1}{2}\,s_0 V_{+\dot{b}}{}^B \;\equiv\; -\frac{1}{2}(\nabla_{+\dot{b}}\ghc)^B \pmod{\im s_0},\\
+  J_B\big(\bar{\lambda}_{\dot{b}}{}^B + \tfrac{1}{2}\partial_{+\dot{b}}\ghc^B\big) &\;=\; -\frac{1}{2}\,s_0(J_B V_{+\dot{b}}{}^B)
+\end{aligned}
+\end{equation}
+for any $\fg$-invariant coadjoint tensor $J_B$ (meaning $s_0 J_B = g C^C{}_{BA}\ghc^A J_C$).
+\end{proposition}
+
+\begin{proof}
+Direct evaluation of $s_0 = s_{\mathrm{BRST}} + Q_-$ confirms $s_{\mathrm{BRST}}(\nabla_{+\dot{b}}\ghc)^B = -s_{\mathrm{BRST}}^2 V_{+\dot{b}}{}^B = 0$ and $Q_-(\nabla_{+\dot{b}}\ghc)^B = -2g C^B{}_{CE}\ghc^C\bar{\lambda}_{\dot{b}}{}^E = -2 s_0\bar{\lambda}_{\dot{b}}{}^B$, while contracting with an invariant coadjoint tensor $J_B$ cancels the non-abelian connection term $g C^B{}_{CE}J_B V_{+\dot{b}}{}^C\ghc^E$ against $(s_0 J_B)V_{+\dot{b}}{}^B$.
+\end{proof}
+
+\begin{lemma}{One-Loop Simplex $R_1$ and Momentum--Position Interpolation}{cell-coords}
+Define the two-dimensional simplex $R_1 := \{(r_1,r_2) \in \RR_{\ge 0}^2 : r_1 + r_2 \le 1\}$ of area $\vol(R_1) = \frac{1}{2}$, and for any bilocal insertion at $(x',x'')$ set $x_1 := x' + r_1(x'' - x')$ and $x_2 := x' + (r_1 + r_2)(x'' - x')$.
+\begin{enumerate}
+  \item[\textup{(i)}] At order $g^2$ and arbitrary off-shell momenta $(p_1, p_2)$, every contributing $\mathrm{O}(\xi)$ operator-cut graph on $\ft{}_A(x')\ft{}_B(x'')$ or $\ghc^A(x')\ft{}_B(x'')$ is a triangle with denominator $\ell^2(\ell+p_1)^2(\ell+p_1+p_2)^2$ and evanescent numerator $\hat{\ell}^2$. Introducing Feynman parameters $(r_1, r_2, 1-r_1-r_2)$ shifts $\ell = l - k'$ with
+  \begin{equation}\label{eq:cell-phase}
+    k' \;=\; (1-r_1)p_1 + (1-r_1-r_2)p_2, \qquad k'' \;=\; r_1 p_1 + (r_1+r_2)p_2, \qquad
+    \ee^{\ii k'\cdot x' + \ii k''\cdot x''} \;=\; \ee^{\ii p_1\cdot x_1 + \ii p_2\cdot x_2},
+  \end{equation}
+  and evaluates the loop integral via $\lim_{d\to 4}\int\frac{\dd^dl}{(2\pi)^d}\frac{\hat{l}^2}{(l^2+\Delta_r)^3} = -\frac{1}{32\pi^2}$, independent of $\Delta_r$.
+  \item[\textup{(ii)}] In each $\mathrm{O}(\xi^2)$ mixing box~(a4) on $\ghc^A(x')\ft{}_B(x'')$, the two propagators meeting at the bivalent vertex $S_{\lambda\ghc'}$ share identical loop momentum $\ell$, so their Feynman parameters $(x_3, x_4)$ collapse onto $r_1 = x_3 + x_4 \in [0, 1 - r_2]$ over $R_1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\begin{proofpart}{Proof of (i): Triangle Feynman parameterization}
+Spinor helicity saturation of $V_{+\dot{a}}$ and $p_{+\dot{a}}$ eliminates barred scalar contractions $\bar{\ell}^2$ from the ultraviolet pole, isolating $\hat{\ell}^2 = \hat{l}^2$. Standard Feynman parameterization of $D_1^{-1}D_{\mathrm{m}}^{-1}D_2^{-1} = [\ell^2(\ell+p_1)^2(\ell+p_1+p_2)^2]^{-1}$ yields $2\int_{R_1}\dd r_1\dd r_2\,[(l)^2 + \Delta_r]^{-3}$ with $\ell = l - k'$ and $k' + k'' = p_1 + p_2$, whose exponent rearranges identically into $p_1\cdot x_1 + p_2\cdot x_2$.
+\end{proofpart}
+\begin{proofpart}{Proof of (ii): Collapse of bivalent mixing-box parameters}
+Because $S_{\lambda\ghc'}$ carries zero external momentum, its adjacent ghost and gaugino propagators share denominator $(\ell^2)^2$, whose Schwinger-parameter sum integrates over $x_3 \in [0, r_1]$ at fixed $r_1 = x_3 + x_4$. \qedhere
+\end{proofpart}
+\end{proof}
+
+Figure~\ref{fig:cell-R1} illustrates the two order-$g^2$ triangles, the $S_{\lambda\ghc'}$ mixing box, and the simplex $R_1$.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[scale=0.88, lab/.style={font=\fontsize{6.6}{7.5}\selectfont}, tag/.style={font=\scriptsize\bfseries, color=DeepNavy}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.75,1.2) {(a)};
+    \node[fins] (O) at (0,0) {};
+    \node[lab, anchor=east, align=right] at (-0.13,-0.05) {$\ft{}_A(x')$\\$\ft{}_B(x'')$};
+    \fxi{O}{118}{0.4}
+    \node[fvtx] (v1) at (1.75,0.8) {}; \node[fvtx] (v2) at (1.75,-0.8) {};
+    \draw[ffer] (O) -- node[lab, above, sloped] {$\ell\,[r_1]$} (v1);
+    \draw[ffer] (v1) -- node[lab, right] {$\ell{+}p_1\,[r_2]$} (v2);
+    \draw[fglu] (v2) -- node[lab, below, sloped, yshift=-1pt] {$[1{-}r_1{-}r_2]$} (O);
+    \draw[fglu] (v1) -- ++(0.6,0.28) node[lab, right] {$V^E(p_1)$};
+    \draw[ffer] ($(v2)+(0.6,-0.28)$) node[lab, right] {$\lambda^C(p_2)$} -- (v2);
+    \node[lab] at (0.9,-1.38) {$\Gamma_{\mathrm{tri},gg}$};
+  \end{scope}
+  \begin{scope}[shift={(4.55,0)}]
+    \node[tag] at (-0.75,1.2) {(b)};
+    \node[fins] (O) at (0,0) {};
+    \node[lab, anchor=east, align=right] at (-0.13,-0.05) {$\ft{}_A(x')$\\$\ft{}_B(x'')$};
+    \fxi{O}{118}{0.4}
+    \node[fvtx] (v1) at (1.75,0.8) {}; \node[fvtx] (v2) at (1.75,-0.8) {};
+    \draw[ffer] (O) -- node[lab, above, sloped] {$\ell\,[r_1]$} (v1);
+    \draw[fglu] (v1) -- node[lab, right, xshift=1pt] {$\ell{+}p_1\,[r_2]$} (v2);
+    \draw[fglu] (v2) -- node[lab, below, sloped, yshift=-1pt] {$[1{-}r_1{-}r_2]$} (O);
+    \draw[ffer] ($(v1)+(0.6,0.28)$) node[lab, right] {$\lambda^C(p_1)$} -- (v1);
+    \draw[fglu] (v2) -- ++(0.6,-0.28) node[lab, right] {$V^E(p_2)$};
+    \node[lab] at (0.9,-1.38) {$\Gamma_{\mathrm{tri},3g}$};
+  \end{scope}
+  \begin{scope}[shift={(9.1,0)}]
+    \node[tag] at (-0.75,1.2) {(c)};
+    \node[fins] (O) at (0,0) {};
+    \node[lab, anchor=east, align=right] at (-0.13,-0.05) {$\ghc^A(x')$\\$\ft{}_B(x'')$};
+    \fxi{O}{235}{0.4}
+    \node[fmix] (m) at (0.62,0.8) {}; \fxi{m}{120}{0.36}
+    \node[fvtx] (v1) at (1.75,0.8) {}; \node[fvtx] (v2) at (1.75,-0.8) {};
+    \draw[fghoa] (O) -- node[lab, right, xshift=-1pt, yshift=-2pt] {$[x_3]$} (m);
+    \draw[ffer] (m) -- node[lab, above] {$\ell\,[x_4]$} (v1);
+    \draw[fglu] (v1) -- node[lab, right, xshift=1pt] {$\ell{+}p_1\,[r_2]$} (v2);
+    \draw[ffer] (v2) -- node[lab, below, sloped, yshift=-1pt] {$[1{-}r_1{-}r_2]$} (O);
+    \draw[ffer] ($(v1)+(0.6,0.28)$) node[lab, right] {$\bar{\lambda}^C(p_1)$} -- (v1);
+    \draw[ffer] ($(v2)+(0.6,-0.28)$) node[lab, right] {$\bar{\lambda}^E(p_2)$} -- (v2);
+    \node[lab] at (0.9,-1.38) {$\Gamma_{\mathrm{box}}$,\enspace $x_3{+}x_4=r_1$};
+  \end{scope}
+  \begin{scope}[shift={(13.75,-0.85)}, scale=1.65]
+    \node[tag] at (-0.3,1.2) {(d)};
+    \fill[ForestTeal!12] (0,0) -- (1,0) -- (0,1) -- cycle;
+    \draw[-{Stealth[length=1.2mm]}] (0,0) -- (1.18,0) node[lab, right] {$r_1$};
+    \draw[-{Stealth[length=1.2mm]}] (0,0) -- (0,1.15) node[lab, above] {$r_2$};
+    \draw[ForestTeal, line width=0.7pt] (0,0) -- (1,0) -- (0,1) -- cycle;
+    \foreach \p in {(0,0),(1,0),(0,1)} \node[fvtx] at \p {};
+    \node[lab, below] at (0.05,-0.02) {$(x',x')$};
+    \node[lab, below] at (0.95,-0.02) {$(x'',x'')$};
+    \node[lab, right] at (0.03,0.98) {$(x',x'')$};
+    \node[lab, ForestTeal] at (0.3,0.3) {$R_1$};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Order-$g^2$ operator-cut graphs and simplex geometry: (a) gaugino-exchange triangle $\Gamma_{\mathrm{tri},gg}$, (b) three-gluon triangle $\Gamma_{\mathrm{tri},3g}$, (c) mixing box $\Gamma_{\mathrm{box}}$ with $x_3 + x_4 = r_1$, and (d) the simplex $R_1$ interpolating $(x_1, x_2)$ along $[x', x'']$.}
+\label{fig:cell-R1}
+\end{figure}
+
+\subsection{Exact Holomorphic Derivative Towers on \texorpdfstring{$R_1$}{R\_1}}\label{subsec:deriv-towers}
+
+Because Taylor-expanding a bilocal operator $\mathcal{O}_1(x')\mathcal{O}_2(x'')$ in $(x',x'')$ around $x$ generates every holomorphic derivative word $(\partial_+^P\mathcal{O}_1)(\partial_+^Q\mathcal{O}_2)(x)$, evaluating $s_1$ on bilocal pairs determines all derivative weights at once.
+
+\begin{theorem}{Order-$g^2$ One-Loop Differential Across All Holomorphic Derivative Patterns}{alld}
+For any compact Lie algebra $\fg$ at order $g^2$, modulo $\im s_0$ and read at $V = 0$ on outputs (where $(\nabla_{+\dot{a}}X)^A|_{V=0} = \partial_{+\dot{a}}X^A$), $s_1[\ghc^A(x')\ghc^B(x'')] = 0$ and the bilocal pairs obey
+\begin{align}
+  s_1\big[\ghc^A(x')\,\ft{}_B(x'')\big] &\;\equiv\; -\frac{g^2}{8\pi^2}\,C^A{}_{FC}C^F{}_{BE}\int_{R_1}\dd r_1\,\dd r_2\,\big(\partial_{+\dot{a}}\ghc^C\big)(x_1)\big(\partial_+{}^{\dot{a}}\ghc^E\big)(x_2), \label{eq:alld-cf}\\
+  s_1\big[\ft{}_A(x')\,\ghc^B(x'')\big] &\;\equiv\; -\frac{g^2}{8\pi^2}\,C^F{}_{AC}C^B{}_{FE}\int_{R_1}\dd r_1\,\dd r_2\,\big(\partial_{+\dot{a}}\ghc^C\big)(x_1)\big(\partial_+{}^{\dot{a}}\ghc^E\big)(x_2), \label{eq:alld-fc}\\
+  s_1\big[\ft{}_A(x')\,\ft{}_B(x'')\big] &\;\equiv\; \frac{g^2}{8\pi^2}\int_{R_1}\dd r_1\,\dd r_2\Big[
+    C^E{}_{AF}C^F{}_{BG}\big(\partial_{+\dot{a}}\ft{}_E\big)(x_1)\big(\partial_+{}^{\dot{a}}\ghc^G\big)(x_2) \notag\\
+    &\hspace{9.8em} - C^F{}_{AE}C^G{}_{BF}\big(\partial_{+\dot{a}}\ghc^E\big)(x_1)\big(\partial_+{}^{\dot{a}}\ft{}_G\big)(x_2)
+  \Big]. \label{eq:alld-ff}
+\end{align}
+Applying $m$ holomorphic derivatives $\partial^M_{x',+}$ at $x'$ and $n$ holomorphic derivatives $\partial^N_{x'',+}$ at $x''$ before setting $x' = x'' = x$ distributes subsets $P \subseteq M$ ($|P| = p$) and $Q \subseteq N$ ($|Q| = q$) onto the first output $X_1(x_1)$ with exact rational weight
+\begin{equation}\label{eq:simplex-beta-weight}
+\begin{aligned}
+  &\int_{R_1}\dd r_1\,\dd r_2\,(1-r_1)^p(1-r_1-r_2)^{m-p}r_1^q(r_1+r_2)^{n-q}\\
+  &\quad=\;
+  \sum_{\substack{0 \le h \le p\\0 \le l \le n-q}}\binom{p}{h}\binom{n-q}{l}\frac{(q+l)!\,(h+n-q-l)!\,(m-h)!}{(m+n+2)!}.
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\begin{proofpart}{Proof of~\eqref{eq:alld-ff}: Pointwise triangle merge on $\ft{}_A(x')\ft{}_B(x'')$}
+In Figure~\ref{fig:cell-R1}(a), shifting $\ell = l - k'$ via~\eqref{eq:cell-phase} leaves $k''_{+\dot{a}}p_{2,+}{}^{\dot{a}} = r_1\,p_{1,+\dot{a}}p_{2,+}{}^{\dot{a}}$ and $p_{1,+\dot{a}}k'_+{}^{\dot{a}} = (1-r_1-r_2)\,p_{1,+\dot{a}}p_{2,+}{}^{\dot{a}}$, while converting $\ii p_{+\dot{a}}V_+{}^{\dot{a}} \mapsto \ft|_V$ and $\bar{\lambda}_{\dot{a}}(p) \mapsto -\frac{\ii}{2}p_{+\dot{a}}\ghc(p)$ via Proposition~\ref{prop:gaugino-equiv} assigns density $(r_1, -(1-r_1-r_2))$ on $R_1$ to the two colour structures of~\eqref{eq:alld-ff}. Evaluating the three-gluon triangle~\ref{fig:cell-R1}(b) produces the complementary density $(1-r_1, -(r_1+r_2))$, and their pointwise sum merges identically to $r_1 + (1-r_1) = 1$ and $(1-r_1-r_2) + (r_1+r_2) = 1$ across $R_1$.
+\end{proofpart}
+\begin{proofpart}{Proof of~\eqref{eq:alld-cf}--\eqref{eq:alld-fc} and~\eqref{eq:simplex-beta-weight}: Box integration by parts and simplex moments}
+On $\ghc^A(x')\ft{}_B(x'')$, each orientation of the $S_{\lambda\ghc'}$ box~\ref{fig:cell-R1}(c) carries integrand $\frac{1}{2}W\ee^N$ with $N = \ii(p_1\cdot x_1 + p_2\cdot x_2)$ and $K = (1-r_1)p_1 + (1-r_1-r_2)p_2$, which decomposes into a constant density plus a total divergence on $R_1$ whose boundary traces vanish identically on all three edges $r_1 = 0$, $r_2 = 0$, and $r_1 + r_2 = 1$:
+\begin{equation*}
+  W\ee^N \;=\; \frac{1}{2}r_1\big(3 - \ii(x''-x')\cdot K\big)\ee^N \;=\; \frac{1}{2}\ee^N + \partial_{r_1}\Big(-\frac{1}{2}r_1(1-r_1)\ee^N\Big) + \partial_{r_2}\Big(\frac{1}{2}r_1 r_2\ee^N\Big).
+\end{equation*}
+Combining the two box orientations ($\frac{1}{4} + \frac{1}{4}$) with the two $S_{\lambda\ghc'}$ triangles ($\frac{1}{4} + \frac{1}{4}$) yields uniform unit density $\frac{1}{4}\times 4 = 1$ on $R_1$, giving~\eqref{eq:alld-cf}, and exchanging $(x',A) \leftrightarrow (x'',B)$ gives~\eqref{eq:alld-fc}. Finally, differentiating $X_1(x_1)X_2(x_2)$ via $\partial_{x'} = (1-r_1)\partial_{x_1} + (1-r_1-r_2)\partial_{x_2}$ and $\partial_{x''} = r_1\partial_{x_1} + (r_1+r_2)\partial_{x_2}$, expanding $1 - r_1 = r_2 + (1 - r_1 - r_2)$ and $r_1 + r_2$ binomially, and applying the Dirichlet simplex beta integral $\int_{R_1}r_1^u r_2^v (1-r_1-r_2)^w\,\dd r_1\dd r_2 = \frac{u!\,v!\,w!}{(u+v+w+2)!}$ yields~\eqref{eq:simplex-beta-weight}. \qedhere
+\end{proofpart}
+\end{proof}
+
+Table~\ref{tab:deriv-weights} illustrates how the non-uniform per-graph Feynman densities merge into the flat simplex moments $(\frac{1}{6}, \frac{1}{3})$ for single input derivatives.
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Input derivative & Contributing graph & Density on $R_1$ & Weight on $\ft(x_1)\ghc(x_2)$ & Weight on $\ghc(x_1)\ft(x_2)$ \\
+\midrule
+$\partial_{+\dot{b}}$ on $\ft{}_B(x'')$ & $\Gamma_{\mathrm{tri},gg}$ & $r_1\,;\enspace 1-r_1-r_2$ & $(\frac{1}{12},\,\frac{1}{8})$ & $(\frac{1}{24},\,\frac{1}{12})$ \\
+$\partial_{+\dot{b}}$ on $\ft{}_B(x'')$ & $\Gamma_{\mathrm{tri},3g}$ & $1-r_1\,;\enspace r_1+r_2$ & $(\frac{1}{12},\,\frac{5}{24})$ & $(\frac{1}{8},\,\frac{1}{4})$ \\
+\cmidrule(lr){2-5}
+& \textit{Merged $\ft\ft$ sum} & $1\,;\enspace 1$ & $(\frac{1}{6},\,\frac{1}{3})$ & $(\frac{1}{6},\,\frac{1}{3})$ \\
+\midrule
+$\partial_{+\dot{b}}$ on $\ghc^A(x')$ & $2\Gamma_{\mathrm{tri},\ghc\lambda} + 2\Gamma_{\mathrm{box}}$ & $\frac{1}{4}$ each (sum $1$) & \multicolumn{2}{c}{$4\times(\frac{1}{12},\,\frac{1}{24}) = (\frac{1}{3},\,\frac{1}{6})$ on $\ghc(x_1)\ghc(x_2)$} \\
+\bottomrule
+\end{tabular}
+\caption{Per-graph densities and integrated derivative weights for one holomorphic input derivative, matching~\eqref{eq:simplex-beta-weight} at $(m,n) = (0,1)$ and $(1,0)$.}
+\label{tab:deriv-weights}
+\end{table}
+
+\subsection{Free-Lie-Algebra DDM Jacobi Reduction and Exact All-Order Open-Colour Covariantization}\label{subsec:open-colour}
+
+Turning on non-abelian gauge potentials $V_{+\dot{a}}{}^A \neq 0$ dresses the order-$g^2$ diagrams with cubic and quartic vertices at orders $g^3, g^4, \dots$. On undecorated letters and pairs ($m = n = 0$), canonical dimension and ghost-number conservation impose a sharp upper bound on the number of external fields! Assigning $(\Delta_{\mathrm{can}}, \mathrm{gh})$ values $(0,1)$ to $\ghc$, $(1,1)$ to $\bar{\lambda}_{\dot{a}}$ (counting total $\mathrm{gh}+\text{$\xi$-degree}$), $(1,0)$ to $V_{+\dot{a}}$ and $\partial_{+\dot{a}}$, and $(2,0)$ to $\lambda^{\ddagger-}$ and $\ft$, the operator $s_1$ preserves canonical dimension while raising total degree by $+1$, and vanishes at $\xi^0$ because $\Delta_{\mathrm{BRST}} = 0$, $\Esharp|_{\xi^0} = 0$, and $\FS = 0$. Consequently:
+\begin{itemize}
+  \item $s_1(\ft{}_B)$ has $(\Delta_{\mathrm{can}}, \mathrm{deg}) = (2, 1)$ and terminates strictly at order $g^3$ (outputs $\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}}$ at $g^2$, and $V_{+\dot{a}}\bar{\lambda}^{\dot{a}}$, $\ghc\lambda^{\ddagger-}$ at $g^3$; adding one further $V_+$ would exceed dimension $2$);
+  \item $s_1(\ghc^A\ft{}_B)$ has $(\Delta_{\mathrm{can}}, \mathrm{deg}) = (2, 2)$ and terminates strictly at order $g^3$ (outputs $\ghc\partial\bar{\lambda}, \bar{\lambda}\partial\ghc, \bar{\lambda}\bar{\lambda}$ at $g^2$, and $\ghc V\bar{\lambda}, \ghc\ghc\lambda^{\ddagger-}$ at $g^3$);
+  \item $s_1(\ft{}_A\ft{}_B)$ has $(\Delta_{\mathrm{can}}, \mathrm{deg}) = (4, 1)$ and terminates strictly at order $g^4$ ($14$ graphs in channel $(\bar{\lambda}, V)$ at $g^2$; $110$ graphs in channel $(\bar{\lambda}, V, V)$ at $g^3$; and $588$ graphs in channel $(\bar{\lambda}, V, V, V)$ at $g^4$, with $\ghc\lambda^{\ddagger-}V^2$ vanishing upon $\kappa$-contraction and five-field outputs $V^4\bar{\lambda}$ excluded by dimension $5 > 4$).
+\end{itemize}
+
+To prove the open-colour identities on $s_1(\ft{}_A\ft{}_B)$ across all $712$ graphs ($14 + 110 + 588$) for \emph{every} compact Lie algebra $\fg$ without specializing to $\mathfrak{su}_3$, we use the universal tree topology of two-site one-loop colour networks.
+
+\begin{zkmodule}{Free-Lie-Algebra Half-Ladder Basis (Kleiss--Kuijf / Del~Duca--Dixon--Maltoni)}{free-lie-ddm-jacobi-basis}
+Let $\fg$ be any compact Lie algebra with orthonormal invariant metric $\kappa_{AB} = \delta_{AB}$ and totally antisymmetric structure constants $C_{ABC}$. Consider any one-loop Feynman graph contributing to the two-site connected part of $s_1(\ft{}_A\ft{}_B)$ with $k - 2$ external adjoint legs $\{X_1,\dots,X_{k-2}\}$ ($k = 4$ at $g^2$, $k = 5$ at $g^3$, $k = 6$ at $g^4$). Because the graph has first Betti number $b_1 = 1$ and the composite vertex $\ft{}_A\ft{}_B$ leaves its two colour slots $(A,B)$ uncontracted, opening the single spacetime loop at $(A,B)$ turns every two-site colour network into a \emph{connected cubic tree} of $k - 2$ structure constants on the $k$ ordered leaves $(L_1,\dots,L_k) = (A, B, X_1,\dots,X_{k-2})$ with \emph{zero closed colour loops} and zero quartic Casimirs $d_{ABCE}$. By repeated application of the Jacobi identity
+\begin{equation}\label{eq:ddm-jacobi-step}
+  C_{P U Q}\,C^U{}_{R S} \;=\; C_{P R U}\,C^U{}_{S Q} - C_{P S U}\,C^U{}_{R Q},
+\end{equation}
+every $k$-leaf cubic structure-constant tree reduces uniquely over $\ZZ$ onto the $(k-2)!$-dimensional \emph{Del~Duca--Dixon--Maltoni (DDM) half-ladder comb basis}~\cite{KleissKuijf,DDM} anchored at $(L_1, L_k)$:
+\begin{equation}\label{eq:ddm-comb-basis}
+  \mathcal{C}_{\sigma}(L_1; L_2,\dots,L_{k-1}; L_k) \;:=\; C_{L_1 L_{\sigma(2)} U_1}\,C^{U_1}{}_{L_{\sigma(3)} U_2}\cdots C^{U_{k-3}}{}_{L_{\sigma(k-1)} L_k} \quad (\sigma \in \mathfrak{S}_{k-2}),
+\end{equation}
+of dimension $2! = 2$ at $g^2$, $3! = 6$ at $g^3$, and $4! = 24$ at $g^4$. Meanwhile, in every one-site graph one factor of $\ft{}_A\ft{}_B$ acts as a tree-level spectator (emitting $\partial_+ V_+$ or $g[V_+,V_+]$), leaving at most three attachments on the one-loop ring, so every closed colour loop is either a $2$-gon $C_{AUV}C_B{}^{UV} = -C_2(\fg)\kappa_{AB}$ or a $3$-gon triangle $C_{AWU}C_{B}{}^{UV}C_{CV}{}^W = -\frac{1}{2}C_2(\fg)C_{ABC}$ (derived directly from~\eqref{eq:ddm-jacobi-step}). Thus the entire off-shell open-colour amplitude through $g^4$ reduces symbolically over $\QQ[C_2(\fg)]$ onto~\eqref{eq:ddm-comb-basis}.
+\end{zkmodule}
+
+To absorb lower-valence off-shell antifield and pair contact terms cleanly, we apply Proposition~\ref{prop:freedoms-continuations}(ii) with a finite one-loop local operator redefinition $\delta_1$ acting on words $X_1\cdots X_r$ by single-letter plus pairwise-connected terms:
+\begin{equation}\label{eq:delta1-words}
+\begin{aligned}
+  s'_1\mathcal{O} &\;:=\; s_1\mathcal{O} + s_0\delta_1\mathcal{O} - \delta_1(s_0\mathcal{O}),\\
+  \delta_1(X_1\cdots X_r) &\;=\; \sum_{\substack{1 \le i \le r\\\mathrm{sites}}}\pm X_1\cdots\delta_1(X_i)\cdots X_r + \sum_{\substack{1 \le i < j \le r\\\mathrm{pairs}}}\pm X_1\cdots\delta_1^{\mathrm{conn}}(X_i X_j)_{(i)}\cdots X_r,
+\end{aligned}
+\end{equation}
+where $\delta_1^{\mathrm{conn}}(XY) := \delta_1(XY) - \delta_1(X)Y - (-1)^{|X|}X\delta_1(Y)$ is inserted at slot $i$ with standard Koszul signs.
+
+\begin{theorem}{Exact All-Order One-Loop Differential on Pure Super Yang--Mills Letters}{puresym-s1}
+Let $\fg$ be an arbitrary compact Lie algebra, fix $\hbar S_1 = S_1^{\mathrm{susy}}$, and define $\delta_1$ on $(\ghc^A, \ft{}_B)$ via~\eqref{eq:delta1-words} with
+\begin{equation}\label{eq:O1-choice}
+\begin{aligned}
+  \delta_1\ghc^A &\;=\; 0, \qquad \delta_1^{\mathrm{conn}}(\ghc^A\ghc^B) \;=\; 0, \qquad \delta_1^{\mathrm{conn}}(\ft{}_A\ft{}_B) \;=\; 0,\\
+  \delta_1\ft{}_B &\;=\; \frac{\ii g^2 C_2(\fg)}{8\pi^2}\,\lambda^{\ddagger-}{}_B,
+\end{aligned}
+\end{equation}
+and connected ghost--curvature pair counterterm
+\begin{equation}\label{eq:O1-cf-pair}
+  \delta_1^{\mathrm{conn}}(\ghc^A\ft{}_B) \;=\; -\frac{g^2}{16\pi^2}\,C^A{}_{EG}\kappa^{GH}C_{BCH}\big(V_{+\dot{a}}{}^E\bar{\lambda}^{\dot{a}C} + \ii\lambda^{\ddagger-C}\ghc^E\big).
+\end{equation}
+Then to \emph{all orders in the gauge coupling $g$}, $s_1\ghc^A = s_1(\ghc^A\ghc^B) = 0$ and:
+\begin{enumerate}
+  \item[\textup{(i)}] On single curvature letters and ghost--curvature pairs, the exact off-shell differentials are $s'_1(\ft{}_B) = 0$ and
+  \begin{align}
+    s_1(\ft{}_B) &\;=\; -\frac{g^2 C_2(\fg)}{8\pi^2}(\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}})_B + \frac{g^3 C_2(\fg)}{32\pi^2}\,C_{BCE}\big(V_{+\dot{a}}{}^E\bar{\lambda}^{\dot{a}C} - \ii\ghc^C\lambda^{\ddagger-E}\big), \label{eq:s1-ft-exact}\\
+    s'_1(\ghc^A\ft{}_B) &\;=\; -\frac{g^2}{4\pi^2}\,C^A{}_{FC}C^F{}_{BE}\,\bar{\lambda}_{\dot{a}}{}^C\bar{\lambda}^{\dot{a}E} \;\equiv\; -\frac{g^2}{8\pi^2}\,C^A{}_{FC}C^F{}_{BE}\int_{R_1}\dd r_1\,\dd r_2\,(\nabla_{+\dot{a}}\ghc)^C(\nabla_+{}^{\dot{a}}\ghc)^E. \label{eq:s1p-cf-exact}
+  \end{align}
+  \item[\textup{(ii)}] On open-colour curvature pairs $\ft{}_A\ft{}_B$ at $\ghc = \Phi^\ddagger = 0$, writing $\mathcal{E}^Y := (\nabla_{+\dot{c}}\bar{\lambda}^{\dot{c}})^Y = \ii s_0\lambda^{\ddagger-Y}|_{\ghc=0}$, the connected two-site sum of all $14$ graphs at $g^2$, $110$ graphs at $g^3$, and $588$ graphs at $g^4$ equals identically over $\QQ$ on the $2$-, $6$-, and $24$-dimensional DDM Jacobi bases~\eqref{eq:ddm-comb-basis} the all-order local expression
+  \begin{equation}\label{eq:s1-ff-open-exact}
+  \begin{aligned}
+    &s_1^{\mathrm{conn}}(\ft{}_A\ft{}_B)\big|_{\ghc=\Phi^\ddagger=0}\\
+    &\quad=\; \frac{g^2}{16\pi^2}\big(C_{AEU}C^U{}_{BF} + C_{AFU}C^U{}_{BE}\big)\Big[2(\nabla_{+\dot{a}}f_{++})^E\bar{\lambda}^{\dot{a}F} + \frac{8}{3}f_{++}{}^E\mathcal{E}^F - \frac{1}{3}V_{+\dot{a}}{}^E(\nabla_+{}^{\dot{a}}\mathcal{E})^F\Big]\\
+    &\qquad - \frac{g^3}{32\pi^2}\big(C_{AEU}\kappa^{UV}C_{FWV}C_{BG}{}^W - C_{AGU}\kappa^{UV}C_{FWV}C_{BE}{}^W\big)V_{+\dot{a}}{}^E V_+{}^{\dot{a}F}\mathcal{E}^G\\
+    &\qquad - \frac{g^3}{16\pi^2}\big(C_{AGU}\kappa^{UV}C_{EWV}C_{BF}{}^W - C_{AFU}\kappa^{UV}C_{EWV}C_{BG}{}^W\big)V_{+\dot{a}}{}^E\bar{\lambda}^{\dot{a}F}f_{++}{}^G,
+  \end{aligned}
+  \end{equation}
+  while the one-site disconnected graphs equal $s_1(\ft{}_A)\ft{}_B + \ft{}_A s_1(\ft{}_B)$ identically over $\QQ[C_2(\fg)]$.
+  \item[\textup{(iii)}] Applying $\delta_1$ cancels the third line of~\eqref{eq:s1-ff-open-exact} identically by the Jacobi identity at both $g^3$ and $g^4$, while every $\mathcal{E}^Y$-dependent term lies in $\im s_0$, leaving the exact covariantized cohomology representative
+  \begin{equation}\label{eq:s1p-ff-exact}
+  \begin{aligned}
+    s'_1(\ft{}_A\ft{}_B) &\;\equiv\; -\frac{g^2}{8\pi^2}\Big[C^E{}_{AF}C^F{}_{BG}(\nabla_{+\dot{a}}\ft)_E\bar{\lambda}^{\dot{a}G} + C^F{}_{AE}C^G{}_{BF}\bar{\lambda}^{\dot{a}E}(\nabla_{+\dot{a}}\ft)_G\Big]\\
+    &\;\equiv\; \frac{g^2}{8\pi^2}\int_{R_1}\dd r_1\,\dd r_2\,\Big[C^E{}_{AF}C^F{}_{BG}(\nabla_{+\dot{a}}\ft)_E(\nabla_+{}^{\dot{a}}\ghc)^G\\
+    &\hspace{8.6em} - C^F{}_{AE}C^G{}_{BF}(\nabla_{+\dot{a}}\ghc)^E(\nabla_+{}^{\dot{a}}\ft)_G\Big].
+  \end{aligned}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\begin{proofpart}{Proof of (i): Single-letter termination and ghost--curvature pair closure}
+Adding one external gluon $V_+$ to the operator-cut bubble~(b1) of Figure~\ref{fig:puresym-graphs} gives three $g^3$ graphs (attachment to the gaugino line with weight $1$, and both attachments to the gluon line with weights $\frac{3}{4} + \frac{3}{4} = \frac{3}{2}$), whose sum $1 + \frac{3}{2} = 2 + \frac{1}{2}$ supplies the non-abelian connection term of $-\frac{g^2 C_2(\fg)}{8\pi^2}(\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}})_B$ plus the $+\frac{g^3 C_2(\fg)}{32\pi^2}C_{BCE}V_{+\dot{a}}{}^E\bar{\lambda}^{\dot{a}C}$ residual; the BRST--$\lambda^{\ddagger-}$ triangle supplies the matching $-\ii\ghc^C\lambda^{\ddagger-E}$ term, proving~\eqref{eq:s1-ft-exact}. Using $s_0\ft{}_A = g C^C{}_{AB}\ghc^B\ft{}_C$ and $C^C{}_{AB}C^B{}_{EG}\kappa^{GH}C_{CFH} = \frac{1}{2}C_2(\fg)C_{AEF}$, direct substitution of~\eqref{eq:O1-choice}--\eqref{eq:O1-cf-pair} into~\eqref{eq:delta1-words} cancels both the $g^2$ and $g^3$ terms of $s_1(\ft{}_B)$, giving $s'_1(\ft{}_B) = 0$. On $\ghc^A\ft{}_B$, summing graphs~(a3), (a4), and~(b2) yields
+\begin{equation*}
+\begin{aligned}
+  s_1(\ghc^A\ft{}_B) &\;=\; -\ghc^A s_1(\ft{}_B) + \frac{\ii g^3}{16\pi^2}C^A{}_{EG}C_{BCH}C^{GH}{}_F\lambda^{\ddagger-C}\ghc^E\ghc^F\\
+  &\quad + \frac{g^2}{16\pi^2}C^A{}_{EG}\kappa^{GH}C_{BCH}\Big[(\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}})^C\ghc^E + \bar{\lambda}^{\dot{a}C}\partial_{+\dot{a}}\ghc^E + 2\bar{\lambda}_{\dot{a}}{}^C\bar{\lambda}^{\dot{a}E}\Big].
+\end{aligned}
+\end{equation*}
+Applying $s_0\delta_1(\ghc^A\ft{}_B) - \delta_1(s_0(\ghc^A\ft{}_B))$ cancels the $(\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}})^C\ghc^E$ and $\bar{\lambda}^{\dot{a}C}\partial_{+\dot{a}}\ghc^E$ terms, doubles $2\bar{\lambda}_{\dot{a}}{}^C\bar{\lambda}^{\dot{a}E}$ to $4\bar{\lambda}_{\dot{a}}{}^C\bar{\lambda}^{\dot{a}E}$, and produces the $g^3$ bracket $[C^A{}_{FG}C_{BCH}C^{GH}{}_E + \frac{1}{2}C^A{}_{UG}C_{BC}{}^G C^U{}_{FE}]\lambda^{\ddagger-C}\ghc^F\ghc^E$, which vanishes identically on the $6$-comb DDM Jacobi basis by~\eqref{eq:ddm-jacobi-step}, leaving~\eqref{eq:s1p-cf-exact}.
+\end{proofpart}
+\begin{proofpart}{Proof of (ii) and (iii): Free-Lie-algebra DDM Jacobi reduction through $g^4$}
+As established in the Free-Lie-Algebra Background Card above, every two-site graph among the $14$ ($g^2$), $110$ ($g^3$), and $588$ ($g^4$) Feynman diagrams of $s_1(\ft{}_A\ft{}_B)$ has a pure cubic tree colour factor ($b_1 = 0$), while every one-site graph contains at most a $2$-gon or $3$-gon loop reducing over $\QQ[C_2(\fg)]$. Projecting both the off-shell symbolic Feynman graph sums and the tree matrix elements of~\eqref{eq:s1-ff-open-exact} onto the canonical $2$-, $6$-, and $24$-element DDM half-ladder bases~\eqref{eq:ddm-comb-basis} in exact SymPy rational arithmetic (executed in \texttt{anc/verify\_free\_lie\_open\_colour.py}) yields \emph{identically zero rational residual} across all poles, non-BPS spinor/vector components, one-site Casimir terms, and two-site combs. Under~\eqref{eq:delta1-words}, expanding $-\delta_1(s_0(\ft{}_A\ft{}_B))$ as $-g C^C{}_{AE}\delta_1^{\mathrm{conn}}(\ghc^E\ft{}_B)\ft{}_C - g C^C{}_{BE}\delta_1^{\mathrm{conn}}(\ghc^E\ft{}_A)\ft{}_C$ at $\ghc = \Phi^\ddagger = 0$ produces
+\begin{equation*}
+  +\frac{g^3}{16\pi^2}\big(C_{AGU}\kappa^{UV}C_{EWV}C_{BF}{}^W - C_{AFU}\kappa^{UV}C_{EWV}C_{BG}{}^W\big)V_{+\dot{a}}{}^E\bar{\lambda}^{\dot{a}F}f_{++}{}^G,
+\end{equation*}
+which cancels the third line of~\eqref{eq:s1-ff-open-exact} identically on both the $6$-comb ($g^3$) and $24$-comb ($g^4$) DDM bases. Finally, since $\mathcal{E}^Y = \ii s_0\lambda^{\ddagger-Y}$ and $s_0 V_{+\dot{a}}{}^E = -2\bar{\lambda}_{\dot{a}}{}^E$ at $\ghc = 0$, the combinations $f_{++}\mathcal{E}$, $V_+\nabla_+\mathcal{E}$, and $V_+ V_+\mathcal{E}$ all lie in $\im s_0$ (for example, $s_0(\ii f_{++}{}^E\lambda^{\ddagger-F}) = f_{++}{}^E\mathcal{E}^F$ modulo antisymmetric colour cancellations), reducing~\eqref{eq:s1-ff-open-exact} to~\eqref{eq:s1p-ff-exact}. \qedhere
+\end{proofpart}
+\end{proof}
+
+\subsection{Ordered Connections on Derivative Words and Non-BPS Letters}\label{subsec:ordered-nonbps}
+
+Combining Theorem~\ref{thm:alld} with Theorem~\ref{thm:puresym-s1} determines the covariant structure of $s_1$ on arbitrary derivative words and elementary non-BPS letters.
+
+\begin{proposition}{Ordered Holomorphic Connections and Multi-Letter Bounds}{covariant}
+Let $X$ transform in a finite-dimensional $\fg$-representation $(\mathcal{V}, \rho_{\mathcal{V}})$ with covariant derivative $\nabla_\mu X = \partial_\mu X - \ii g V_\mu{}^A\rho_{\mathcal{V}}(t_A)X$.
+\begin{enumerate}
+  \item[\textup{(i)}] Adjacent holomorphic covariant derivatives commute up to $f_{++}{}^A$:
+  \begin{equation}\label{eq:hol-nabla-comm}
+    [\nabla_{+\dot{a}}, \nabla_{+\dot{b}}]X \;=\; +\ii g\,\varepsilon_{\dot{a}\dot{b}}\,f_{++}{}^A\rho_{\mathcal{V}}(t_A)X.
+  \end{equation}
+  \item[\textup{(ii)}] On any gauge-invariant curvature pair carrying $m + n$ holomorphic derivatives, the cohomology class $[s_1]$ decomposes into $k$-letter components with $2 \le k \le \frac{m + n + 5}{2}$ (each containing one $\bar{\lambda}_{\dot{a}}$, $k - 1$ factors of $\ft$, and $m + n + 5 - 2k$ symmetrized $\nabla_+$ derivatives). Its two-letter ($k = 2$) component is given to \emph{all orders in $g$} by applying the symmetrized covariant lift
+  \begin{equation}\label{eq:sym-cov-lift}
+  \begin{aligned}
+    \partial_{+\dot{a}_1}\cdots\partial_{+\dot{a}_r}\ft{}_E &\;\longmapsto\; \nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_r)}\ft{}_E,\\
+    \partial_{+\dot{a}_1}\cdots\partial_{+\dot{a}_r}\ghc^E &\;\longmapsto\; -2\,\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_{r-1}}\bar{\lambda}_{\dot{a}_r)}{}^E \qquad (r \ge 1)
+  \end{aligned}
+  \end{equation}
+  to Theorem~\ref{thm:alld}. Furthermore, for $m + n = 0$ and for every gauge-invariant word at $m + n = 1$, all $k \ge 3$ multi-letter components vanish at every order in $g$.
+  \item[\textup{(iii)}] For any constant commuting spinor $w^{\dot{a}}$, expanding $(w^{\dot{a}}\nabla_{+\dot{a}})^r X$ at order $g^h$ with ordered connections $A_1,\dots,A_h$ from left to right gives
+  \begin{equation}\label{eq:ordered-nabla-expansion}
+  \begin{aligned}
+    [g^h](w\cdot\nabla_+)^r X \;=\; (-\ii)^h\sum_{\substack{a_1,\dots,a_h,b \ge 0\\h + b + a_1 + \cdots + a_h = r}}
+    &\frac{r!}{b!\prod_{s=1}^h\big[a_s!\,(s + a_1 + \cdots + a_s)\big]}\\
+    &\times\prod_{s=1}^h\Big[\big((w\cdot\partial_+)^{a_s}(w\cdot V_+^{A_s})\big)\rho_{\mathcal{V}}(t_{A_s})\Big](w\cdot\partial_+)^b X.
+  \end{aligned}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\begin{proofpart}{Proof of (i) and (ii): Holomorphic commutator and $k$-letter selection rules}
+Identity~\eqref{eq:hol-nabla-comm} follows immediately from $[\nabla_\mu,\nabla_\nu]X = -\ii g f_{\mu\nu}{}^A\rho_{\mathcal{V}}(t_A)X$ contracted with $(\sigma^\mu)_{+\dot{a}}(\sigma^\nu)_{+\dot{b}}$. Because $s_1$ induces a derivation $d_1$ on $\BPS_1$ preserving canonical dimension $4 + m + n$, every degree-one cohomology class is an invariant polynomial in symmetrized covariant derivatives of $(\bar{\lambda}_{\dot{a}}, \ft)$~\cite{BGKWWY}, where $4 + m + n = 1 + 2(k-1) + (m + n + 5 - 2k)$ forces $2 \le k \le (m+n+5)/2$. Since a $k$-letter word contains at least $k$ elementary fields, the two-field ($V=0$) amplitude of Theorem~\ref{thm:alld} uniquely determines the all-order coefficient of every two-letter symmetrized invariant via~\eqref{eq:sym-cov-lift}. At $m + n = 1$, a $k = 3$ invariant word carries zero derivatives and contracts $\bar{\lambda}_{\dot{b}}{}^E f_{++}{}^F f_{++}{}^G$ with a cubic invariant tensor; $C_{EFG}$ vanishes by symmetry in $(F,G)$, while the symmetric tensor $d_{EFG}$ on $\mathfrak{su}_N$ reverses sign under charge conjugation $X \mapsto -X^{\dagger*}$ whereas $s_1$ is charge-conjugation even (and non-$\mathfrak{su}_N$ simple Lie algebras possess zero cubic symmetric invariant), excluding $k = 3$ invariants at all orders in $g$.
+\end{proofpart}
+\begin{proofpart}{Proof of (iii): Ordered combinatorial slot identity}
+Choosing $b$ of the $r$ derivative factors to act directly on $X$ and inductively partitioning the remaining $r - b$ factors so that connection $A_s$ sits to the left of $s - 1 + a_1 + \cdots + a_{s-1}$ inner slots multiplies $\binom{r}{b}\prod_{s=1}^h\binom{s - 1 + a_1 + \cdots + a_s}{a_s}$, which simplifies telescopically to the factorial ratio in~\eqref{eq:ordered-nabla-expansion}. \qedhere
+\end{proofpart}
+\end{proof}
+
+\begin{proposition}{Elementary Non-BPS Letters and Exact Antiholomorphic Descendants}{nonbps}
+Under the hypotheses of Theorem~\ref{thm:puresym-s1}:
+\begin{enumerate}
+  \item[\textup{(i)}] On every elementary non-BPS letter and non-chiral ghost pair,
+  \begin{align}
+    s_1 V_{-\dot{a}}{}^A &\;=\; s_1\lambda_\pm{}^A \;=\; s_1 D^A \;=\; s_1(\nabla_{-\dot{a}}\ghc)^A \;=\; s_1(-D^A + \ii f_{+-}{}^A) \;=\; s_1(\ii f_{--}{}^A) \;=\; 0, \label{eq:nonbps-single}\\
+    s_1(\ghc^A V_{-\dot{b}}{}^B) &\;=\; s_1\big(\ghc^A(\nabla_{-\dot{b}}\ghc)^B\big) \;=\; s_1(\ghc^A\lambda_-{}^B) \;=\; 0, \notag\\
+    s_1(\ghc^A\lambda_+{}^B) &\;=\; -\frac{\ii g^2}{32\pi^2}C^A{}_{EG}\kappa^{GH}C^B{}_{CH}\bar{\lambda}^{\dot{a}C}V_{-\dot{a}}{}^E, \label{eq:nonbps-pairs}
+  \end{align}
+  and fixing $\delta_1$ on $s_0(\ghc^A\lambda_+{}^B)$ by $\delta_1(s_0(\ghc^A\lambda_+{}^B)) = s_1(\ghc^A\lambda_+{}^B)$ absorbs $s'_1(\ghc^A\lambda_+{}^B) = s'_1(s_0(\ghc^A\lambda_+{}^B)) = 0$.
+  \item[\textup{(ii)}] On any $s_0$-exact local operator $\mathcal{O} = s_0\mathcal{W}$ (including every antiholomorphic covariant derivative $\nabla_{-\dot{a}}\mathcal{M} = s_0(\frac{\ii}{2}\bar{Q}_{\dot{a}}\mathcal{M})$ of an $s_0$-closed operator $\mathcal{M}$), nilpotence $s_0 s_1 + s_1 s_0 = 0$ enforces $s_1\mathcal{O} = -s_0(s_1\mathcal{W}) \in \im s_0$, so $d_1[\mathcal{O}] = 0$ and the doublet $(\mathcal{W}, \shb\mathcal{W})$ contracts trivially on every page $(\BPS_r, d_r)_{r\ge 1}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\begin{proofpart}{Proof of (i): Cancellation between $\Cdef|_{\xi^2}$ and $\FS$ on $\lambda_+{}^A$}
+By Lemma~\ref{lem:pp}(ii), $\Cop = 0$ on all non-BPS letters. On $(V_{-\dot{a}}, \lambda_-, D)$, both $\Cdef$ and $\FS = \{S_1^{\mathrm{susy}}, -\}$ vanish, whereas on $\lambda_+{}^A$ the quadratic antifield term of $S_1^{\mathrm{susy}}$ in~\eqref{eq:S1-susy} brackets with $\lambda_+{}^A$ to give $+\frac{1}{2}\hbar C_2(\fg)\alphag\kappa^{AB}\lambda^{\ddagger+}{}_B$, cancelling the $-\frac{1}{2}\hbar C_2(\fg)\alphag\kappa^{AB}\lambda^{\ddagger+}{}_B$ evanescent antifield bubble of $\Cdef|_{\xi^2}$ to zero! On $\ghc^A\lambda_+{}^B$, the two orientations of the $S_{\lambda\ghc'}$--$\Delta_{\mathrm{SUSY}}$ box at $\mathrm{O}(\xi^2)$ yield~\eqref{eq:nonbps-pairs}, and since $D^B$ inside $s_0(\ghc^A\lambda_+{}^B) = -\ghc^A(-D^B + \ii f_{+-}{}^B) + \cdots$ never enters the BPS sector $(\ghc, \ft)$, setting $\delta_1(s_0(\ghc^A\lambda_+{}^B)) = s_1(\ghc^A\lambda_+{}^B)$ achieves $s'_1(\ghc^A\lambda_+{}^B) = 0$.
+\end{proofpart}
+\begin{proofpart}{Proof of (ii): Order-$\hbar$ nilpotence}
+Extracting the $\hbar^1$ coefficient of $\shb^2\mathcal{W} = 0$ from Proposition~\ref{prop:bianchi-nilpotent}(ii) gives $s_1(s_0\mathcal{W}) = -s_0(s_1\mathcal{W}) \in \im s_0$. \qedhere
+\end{proofpart}
+\end{proof}

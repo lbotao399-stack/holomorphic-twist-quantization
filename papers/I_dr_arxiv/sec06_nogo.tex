@@ -1,0 +1,128 @@
+% ============================================================================
+% Section 6: Absence of Symmetric Regulators and the Konishi Invariant
+% ============================================================================
+\section{Absence of Symmetric Regulators and the Konishi Invariant}\label{sec:nogo}
+
+Every loop correction computed in Sections~\ref{sec:puresym} and~\ref{sec:matter} entered through an evanescent defect at $\eps \neq 0$: either the operator-lift defect $\Esharp(\ft{}_A)$ via $\Cop$, or the classical master-equation defect $\Delta_0 = \Delta_{\mathrm{SUSY}} + \Delta_{\mathrm{BRST}} + \Delta_0|_{\xi^2}$ via $\Cdef$. A natural foundational question arises: could one invent an alternative perturbative ultraviolet regulator that preserves operator lifts, the BV path-integral measure, and the quantum master equation simultaneously at $\eps \neq 0$, while still reproducing the renormalized four-dimensional theory in the limit $\eps \to 0$? Using the four-origin architecture of Section~\ref{sec:setup} and the explicit Konishi calculation~\eqref{eq:konishi-open}, we now prove unconditionally that no such symmetric regulator exists.
+
+\subsection{Perturbative Regularizations and the Symmetric-Regulator Freedom Theorem}\label{subsec:sym-reg}
+
+\begin{definition}{Perturbative and Symmetric Regularizations}{reg-sym}
+Let $\mathsf{R}$ be a ring of functions of a regularization parameter $\eps \in (0, \eps_0)$. A \emph{perturbative regularization} of a four-dimensional classical BV gauge theory $(\mathcal{F}, \{-,-\}, \Delta_{\mathrm{BV}}, S_{\mathrm{cl}})$ consists of:
+\begin{enumerate}
+  \item a regularized BV algebra $(\mathcal{F}_\eps, \{-,-\}_\eps, \Delta_\eps)$ satisfying graded antisymmetry, graded Jacobi, $\Delta_\eps^2 = 0$, and the BV Leibniz rule~\eqref{eq:bv-laplacian} at every $\eps \in (0,\eps_0)$;
+  \item a linear operator lift $\sharp : \mathcal{F} \to \mathcal{F}_\eps$ alongside a tree-level left inverse $\rho_\eps : \mathcal{F}_\eps \to \mathcal{F}\otimes\mathsf{R}$ ($\rho_\eps(\mathcal{O}^\sharp) = \mathcal{O}$, $\rho_\eps\{A,\mathcal{O}^\sharp\}_\eps = \{\rho_\eps A, \mathcal{O}\}$) reproducing tree limits via $\lim_{\eps\to 0}\langle\Phi_1\cdots\Phi_m\,Y(x)\rangle_{\eps,\mathrm{tree}} = \lim_{\eps\to 0}\langle\Phi_1\cdots\Phi_m\,(\rho_\eps Y)(x)\rangle_{\mathrm{tree}}$;
+  \item a counterterm-completed action $S_{\mathrm{tot}} = S_0 + \sum_{\substack{n \ge 1\\\mathrm{loops}}}\hbar^n S^{\mathrm{tot}}_n$ ($\rho_\eps S_0 = S_{\mathrm{cl}}$, $\rho_\eps S^{\mathrm{tot}}_n \in \Oloc\otimes\mathsf{R}$) and renormalized insertions $[\mathcal{O}] = \mathcal{O}^\sharp + \sum_{\substack{n \ge 1\\\mathrm{loops}}}\hbar^n(Z_n\mathcal{O})^\sharp$ ($Z_n \in \End(\mathcal{F})\otimes\mathsf{R}$) whose $\eps \to 0$ correlators define a valid renormalization of $S_{\mathrm{cl}}$ obeying the renormalized BV Ward identity~\eqref{eq:shbar-def} with $\sigma_\eps := \{S_{\mathrm{tot}},-\}_\eps - \hbar\Delta_\eps$ and $D_\eps := \frac{1}{2}\{S_{\mathrm{tot}},S_{\mathrm{tot}}\}_\eps - \hbar\Delta_\eps S_{\mathrm{tot}}$.
+\end{enumerate}
+The regularization is called \emph{symmetric} (through one loop) when at every $\eps \in (0,\eps_0)$ and for every $\mathcal{O} \in \mathcal{F}$ its lift defect, measure defect, and master defect all vanish simultaneously:
+\begin{equation}\label{eq:sym-reg-conds}
+  \underbrace{\Esharp(\mathcal{O}) := \{S_0,\mathcal{O}^\sharp\}_\eps - (s_0\mathcal{O})^\sharp \;=\; 0}_{\text{zero lift defect}}, \quad
+  \underbrace{\Delta_\eps(\mathcal{O}^\sharp) \;=\; 0}_{\text{zero measure defect}}, \quad
+  \underbrace{D_\eps\big|_{\hbar^0} \;=\; D_\eps\big|_{\hbar^1} \;=\; 0}_{\text{zero master defect}}.
+\end{equation}
+\end{definition}
+
+In BMHV dimensional regularization, $\Delta_d(\mathcal{O}^\sharp) = 0$ holds on all local operators, whereas $\Esharp(\ft{}_A) \neq 0$ and $D_\eps|_{\hbar^0} = \Delta_0 \neq 0$ break~\eqref{eq:sym-reg-conds}. By contrast, any regulator satisfying~\eqref{eq:sym-reg-conds} collapses $s_1$ to pure counterterm freedoms:
+
+\begin{theorem}{Symmetric Regularizations Yield Pure Counterterm Freedoms}{sym-freedom}
+In any symmetric regularization satisfying Definition~\ref{def:reg-sym}, write $\Sigma_1 := \rho_\eps S^{\mathrm{tot}}_1 \in \Oloc\otimes\mathsf{R}$. Then for every local operator $\mathcal{O} \in \mathcal{F}$, the one-loop BV differential reduces exclusively to tree-level counterterm brackets:
+\begin{equation}\label{eq:sym-freedom}
+  s_1\mathcal{O} \;=\; \lim_{\eps\to 0}\Big(\{\Sigma_1, \mathcal{O}\} + s_0 Z_1\mathcal{O} - Z_1 s_0\mathcal{O}\Big).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Expanding the regularized Ward insertion $(\sigma_\eps - \hbar^{-1}D_\eps)[\mathcal{O}] - [s_0\mathcal{O}]$ in powers of $\hbar$ gives
+\begin{equation*}
+\begin{aligned}
+  (\sigma_\eps - \hbar^{-1}D_\eps)[\mathcal{O}] - [s_0\mathcal{O}] &\;=\; \Esharp(\mathcal{O}) - \hbar^{-1}D_\eps\,[\mathcal{O}]\\
+  &\quad + \hbar\Big(\{S^{\mathrm{tot}}_1,\mathcal{O}^\sharp\}_\eps - \Delta_\eps(\mathcal{O}^\sharp) + \{S_0,(Z_1\mathcal{O})^\sharp\}_\eps - (Z_1 s_0\mathcal{O})^\sharp\Big) + \mathrm{O}(\hbar^2).
+\end{aligned}
+\end{equation*}
+Under the three symmetry conditions~\eqref{eq:sym-reg-conds}, $\Esharp(\mathcal{O}) = 0$, $\Delta_\eps(\mathcal{O}^\sharp) = 0$, $\{S_0,(Z_1\mathcal{O})^\sharp\}_\eps = (s_0 Z_1\mathcal{O})^\sharp$, and $\hbar^{-1}D_\eps = \mathrm{O}(\hbar)$ (so connecting $\hbar^{-1}D_\eps$ to $[\mathcal{O}]$ by at least one loop propagator costs an additional power of $\hbar$, pushing it to $\mathrm{O}(\hbar^2)$). Every one-loop diagram around $x$ therefore vanishes identically at $\eps \neq 0$, leaving at order $\hbar^1$ solely the tree-level insertion $\{S^{\mathrm{tot}}_1,\mathcal{O}^\sharp\}_\eps + (s_0 Z_1\mathcal{O})^\sharp - (Z_1 s_0\mathcal{O})^\sharp$. Applying the tree reduction $\rho_\eps$ gives~\eqref{eq:sym-freedom}.
+\end{proof}
+
+\subsection{The Scheme-Independent Konishi Invariant and the No-Go Theorem}\label{subsec:konishi-nogo}
+
+Consider now any $\mathcal{N}=1$ gauge theory of Section~\ref{sec:matter} satisfying
+\begin{equation}\label{eq:nogo-hypotheses}
+  g \;\neq\; 0, \qquad \Wb \;=\; 0, \qquad \partial_I W\big|_{\phi=0} \;=\; 0, \qquad \exists\,h^A \in \RR\ \text{with}\ t_h := h^A t_A \neq 0 \ \text{on}\ \cR.
+\end{equation}
+Let $\mathcal{K} := \bar{\phi}_I\psit{}^I \in \mathcal{F}$ denote the gauge-singlet Konishi operator, $\mathcal{I}_{\mathrm{m}} \subset \mathcal{F}$ the polynomial ideal generated by all matter fields $(\phi^I, \bar{\phi}_I, \Psi_\alpha{}^I, F^I, \bar{F}_I)$, their antifields, and all derivatives thereof, and $\Lambda := \Lambda[\theta_{\dot{+}}, \theta_{\dot{-}}]$ the exterior algebra on two odd Grassmann generators $\theta_{\dot{a}}$. Choose linear functions $\ell^{\dot{a}}(x)$ on $\RR^4$ satisfying $\partial_{+\dot{a}}\ell^{\dot{b}} = \delta_{\dot{a}}{}^{\dot{b}}$, $\partial_{-\dot{a}}\ell^{\dot{b}} = 0$, and $\ell^{\dot{a}}(0) = 0$, and define the \emph{BPS evaluation map} $\mathrm{ev}_\theta : \mathcal{F} \to \Lambda$ by evaluating at $x = 0$ on the field configuration
+\begin{equation}\label{eq:bps-eval-point}
+  \bar{\lambda}_{\dot{a}}{}^A(x) \;=\; h^A\theta_{\dot{a}}, \qquad
+  \ghc^A(x) \;=\; -2\,h^A\ell^{\dot{a}}(x)\theta_{\dot{a}}, \qquad
+  \text{all other fields and antifields} \;=\; 0.
+\end{equation}
+
+\begin{lemma}{Homomorphism and Annihilation Properties at the BPS Point}{bps-point}
+Under~\eqref{eq:nogo-hypotheses}, $\mathrm{ev}_\theta : \mathcal{F} \to \Lambda$ is an even algebra homomorphism satisfying
+\begin{equation}\label{eq:bps-point-identities}
+  \mathrm{ev}_\theta \circ s_0 \;=\; 0, \qquad
+  \mathrm{ev}_\theta(\mathcal{I}_{\mathrm{m}}) \;=\; 0, \qquad
+  \mathcal{K} \;\in\; \mathcal{I}_{\mathrm{m}}\cdot\mathcal{I}_{\mathrm{m}}, \qquad
+  s_0\mathcal{K} \;=\; 0,
+\end{equation}
+whereas on the Konishi anomaly output
+\begin{equation}\label{eq:bps-point-nonzero}
+  \mathrm{ev}_\theta\big(\tr_{\cR}(t_C t_E)\,\bar{\lambda}_{\dot{a}}{}^C\bar{\lambda}^{\dot{a}E}\big) \;=\; 2\,\tr_{\cR}(t_h t_h)\,\theta_{\dot{+}}\theta_{\dot{-}} \;\neq\; 0.
+\end{equation}
+In particular, $\tr_{\cR}(t_C t_E)\bar{\lambda}_{\dot{a}}{}^C\bar{\lambda}^{\dot{a}E}$ represents a nonzero cohomology class in $\BPS_1 = H^\bullet(\mathcal{F}, s_0)$.
+\end{lemma}
+
+\begin{proof}
+Because $s_0$ is a derivation of $\mathcal{F}$ commuting with $\partial_\mu$ and $\mathrm{ev}_\theta$ is a multiplicative evaluation homomorphism, $\mathrm{ev}_\theta(s_0 Y) = 0$ holds for every $Y \in \mathcal{F}$ once $s_0 u$ vanishes at~\eqref{eq:bps-eval-point} for every jet generator $u$. On~\eqref{eq:bps-eval-point}, antisymmetry $C^A{}_{BC}h^B h^C = 0$ and linearity $\partial\bar{\lambda} = \partial^2\ghc = 0$ enforce $s_0\ghc^A \mapsto 0$, $s_0\bar{\lambda}_{\dot{a}}{}^A \mapsto 0$, $s_0 V_{-\dot{a}}{}^A = -(\nabla_{-\dot{a}}\ghc)^A \mapsto 0$, and $s_0 V_{+\dot{a}}{}^A = -(\nabla_{+\dot{a}}\ghc)^A - 2\bar{\lambda}_{\dot{a}}{}^A \mapsto +2h^A\theta_{\dot{a}} - 2h^A\theta_{\dot{a}} = 0$, while $s_0\lambda_\pm$, $s_0 D$, $s_0\ghc'$, $s_0(\mathcal{I}_{\mathrm{m}})$, and $s_0\Phi^\ddagger$ (by $\partial_I W(0) = \partial^I\Wb(0) = 0$) all land in the kernel of $\mathrm{ev}_\theta$. From~\eqref{eq:matter-bps-letters}, $\mathcal{K} = \bar{\phi}_I\psit{}^I \in \mathcal{I}_{\mathrm{m}}\cdot\mathcal{I}_{\mathrm{m}}$ obeys $s_0\mathcal{K} = -\ii\sqrt{2}\,\bar{\phi}_I\partial^I\Wb = 0$. Finally, $\mathrm{ev}_\theta(\tr_{\cR}(t_C t_E)\bar{\lambda}_{\dot{a}}{}^C\bar{\lambda}^{\dot{a}E}) = \tr_{\cR}(t_h t_h)\theta_{\dot{a}}\varepsilon^{\dot{a}\dot{b}}\theta_{\dot{b}} = 2\tr_{\cR}(t_h t_h)\theta_{\dot{+}}\theta_{\dot{-}} \neq 0$ because $t_h \neq 0$ is Hermitian so $\tr_{\cR}(t_h^2) > 0$.
+\end{proof}
+
+\begin{proposition}{Scheme and Regulator Independence of the Konishi Invariant}{konishi-inv}
+Under~\eqref{eq:nogo-hypotheses}, the Grassmann element $\mathfrak{K} := \mathrm{ev}_\theta(s_1\mathcal{K}) \in \Lambda$ takes the identical nonzero value in \emph{every} prescription and \emph{every} perturbative regularization of Definition~\ref{def:reg-sym}:
+\begin{equation}\label{eq:konishi-invariant}
+  \mathfrak{K} \;:=\; \mathrm{ev}_\theta(s_1\mathcal{K}) \;=\; \frac{\ii\sqrt{2}\,g^2}{8\pi^2}\,\tr_{\cR}(t_h t_h)\,\theta_{\dot{+}}\theta_{\dot{-}} \;=\; \ii\sqrt{2}\,\alphag\,\tr_{\cR}(t_h t_h)\,\theta_{\dot{+}}\theta_{\dot{-}} \;\neq\; 0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By the Zimmermann--Bonneau scheme-equivalence theorem (Section~\ref{subsec:lift-nilpotence}) and the renormalized BV Ward identity~\eqref{eq:shbar-def}, any perturbative regularization of Definition~\ref{def:reg-sym} induces the quantum BV differential $s'_1$ of some finite local prescription $(S'_1, \delta'_1)$ related to our reference BMHV prescription by $s'_1\mathcal{K} = s_1\mathcal{K} + \{S'_1 - S_1, \mathcal{K}\} + s_0(\delta'_1 - \delta_1)\mathcal{K} - (\delta'_1 - \delta_1)s_0\mathcal{K}$. Because $\{S'_1 - S_1, -\}$ is a first-order differential derivation of $\mathcal{F}$, it maps $\mathcal{K} \in \mathcal{I}_{\mathrm{m}}\cdot\mathcal{I}_{\mathrm{m}}$ into $\mathcal{I}_{\mathrm{m}}$, which $\mathrm{ev}_\theta$ annihilates; simultaneously $\mathrm{ev}_\theta(s_0(\delta'_1 - \delta_1)\mathcal{K}) = 0$ and $s_0\mathcal{K} = 0$ by Lemma~\ref{lem:bps-point}. Thus $\mathrm{ev}_\theta(s'_1\mathcal{K}) = \mathrm{ev}_\theta(s_1\mathcal{K})$. Evaluating the right-hand side in BMHV using~\eqref{eq:konishi-open} at $I = J$ summed and~\eqref{eq:bps-point-nonzero} gives $\mathfrak{K} = \frac{\ii\sqrt{2}\,g^2}{16\pi^2}\cdot 2\tr_{\cR}(t_h t_h)\theta_{\dot{+}}\theta_{\dot{-}} = \frac{\ii\sqrt{2}\,g^2}{8\pi^2}\tr_{\cR}(t_h t_h)\theta_{\dot{+}}\theta_{\dot{-}} \neq 0$.
+\end{proof}
+
+\begin{theorem}{No-Go Theorem for Symmetric Perturbative Regulators}{nogo}
+In any four-dimensional $\mathcal{N}=1$ gauge theory satisfying~\eqref{eq:nogo-hypotheses}, \emph{no} perturbative regularization of Definition~\ref{def:reg-sym} is symmetric: every consistent ultraviolet regularization necessarily violates at least one of the three classical symmetries at $\eps \neq 0$,
+\begin{equation}\label{eq:nogo-alternatives}
+  \Esharp \;\neq\; 0 \qquad\text{or}\qquad \Delta_\eps \circ \sharp \;\neq\; 0 \qquad\text{or}\qquad D_\eps \;\neq\; \mathrm{O}(\hbar^2).
+\end{equation}
+In BMHV dimensional regularization, $\Delta_d\circ\sharp = 0$ and $\Esharp(\mathcal{K}) = 0$, so the entire Konishi invariant $\mathfrak{K} = \mathrm{ev}_\theta(\hbar^{-1}\Cdef(\mathcal{K})) \neq 0$ is carried by the evanescent classical master-equation defect $\Delta_0 = D_\eps|_{\hbar^0}$.
+\end{theorem}
+
+\begin{proof}
+Suppose toward a contradiction that a symmetric regularization existed. Applying Theorem~\ref{thm:sym-freedom} at $\mathcal{O} = \mathcal{K}$ and composing with $\mathrm{ev}_\theta$ would give
+\begin{equation*}
+  \mathrm{ev}_\theta(s_1\mathcal{K}) \;=\; \lim_{\eps\to 0}\Big(
+    \underbrace{\mathrm{ev}_\theta\{\Sigma_1, \mathcal{K}\}}_{=0\ (\{\Sigma_1,\mathcal{K}\}\in\mathcal{I}_{\mathrm{m}})}
+    + \underbrace{\mathrm{ev}_\theta(s_0 Z_1\mathcal{K})}_{=0\ (\mathrm{ev}_\theta\circ s_0 = 0)}
+    - \underbrace{\mathrm{ev}_\theta(Z_1 s_0\mathcal{K})}_{=0\ (s_0\mathcal{K}=0)}
+  \Big) \;=\; 0,
+\end{equation*}
+contradicting Proposition~\ref{prop:konishi-inv} ($\mathfrak{K} \neq 0$). Therefore~\eqref{eq:nogo-alternatives} holds unconditionally.
+\end{proof}
+
+Figure~\ref{fig:nogo} summarizes the clash between the three candidate symmetry conditions at $\eps \neq 0$ and the scheme-independent Konishi invariant $\mathfrak{K}$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth,
+  dfc/.style={draw=DeepNavy, line width=0.6pt, fill=SoftIce, rounded corners=2pt, text width=4.3cm, align=center, inner sep=3.5pt},
+  res/.style={draw=BrickRed!85!black, line width=0.75pt, fill=WarmCream, rounded corners=2pt, text width=5.1cm, align=center, inner sep=4pt},
+  arr/.style={->, line width=0.6pt, draw=DeepNavy}]
+  \node[dfc] (L) at (0, 1.25) {\textbf{Lift defect $\Esharp$}\\{\scriptsize operator cut $\Cop$ around $x$}};
+  \node[dfc] (M) at (0, 0)    {\textbf{Measure defect $\Delta_\eps\circ\sharp$}\\{\scriptsize Fujikawa / point-split self-contraction}};
+  \node[dfc] (D) at (0,-1.25) {\textbf{Master defect $D_\eps|_{\hbar^0,\hbar^1}$}\\{\scriptsize bulk defect cut $\Cdef$ (BMHV $\Delta_0$)}};
+
+  \node[res] (K) at (6.8, 0.95) {\textbf{Scheme-Independent Invariant}\\$\mathfrak{K} = \mathrm{ev}_\theta(s_1\mathcal{K}) = \ii\sqrt{2}\alphag\tr_{\cR}(t_h^2)\theta_{\dot{+}}\theta_{\dot{-}} \neq 0$\\{\scriptsize Proposition~\ref{prop:konishi-inv}}};
+  \node[dfc, text width=5.1cm] (S) at (6.8,-1.35) {\textbf{Hypothetical Symmetric Regulator}\\($\Esharp = 0$, $\Delta_\eps\circ\sharp = 0$, $D_\eps = \mathrm{O}(\hbar^2)$)\\$\Longrightarrow\ \mathrm{ev}_\theta(s_1\mathcal{K}) = 0$ (Theorem~\ref{thm:sym-freedom})};
+
+  \foreach \a in {L,M,D}{\draw[arr] (\a.east) -- (K.west);}
+  \draw[<->, densely dashed, line width=0.7pt, draw=BrickRed!85!black] (S.north) -- node[right, font=\scriptsize\bfseries, text=BrickRed!85!black, xshift=3pt]{contradiction} (K.south);
+\end{tikzpicture}
+\caption{Visual summary of Theorem~\ref{thm:nogo}: any regulator must route the nonzero scheme-independent Konishi invariant $\mathfrak{K}$ through at least one of the three $\eps \neq 0$ defects (in Fujikawa's functional-integral method~\cite{Fujikawa,KonishiShizuya} through the regularized measure $\Delta_\eps$, and in BMHV through the classical master defect $\Delta_0$).}
+\label{fig:nogo}
+\end{figure}

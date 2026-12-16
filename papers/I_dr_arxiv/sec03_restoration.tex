@@ -1,0 +1,413 @@
+% ============================================================================
+% Section 3: One-Loop Master-Equation Restoration in Pure N=1 Super Yang-Mills
+% ============================================================================
+\section{One-Loop Master-Equation Restoration in Pure \texorpdfstring{$\mathcal{N}=1$}{N=1} Super Yang--Mills}\label{sec:restoration}
+
+Before computing loop corrections $s_1\mathcal{O}$ on composite operators, the total action $S_{\mathrm{tot}}$ must satisfy the renormalized master equation~\eqref{eq:rme} so that $\shb^2 = 0$ holds and $\FS(\mathcal{O}) = \{S_1,\mathcal{O}\}$ is fixed unambiguously. In BMHV dimensional regularization, the classical action $S_0$ of~\eqref{eq:S0} breaks the master equation at $\eps \neq 0$ through the evanescent defect $\Delta_0 = \Delta_{\mathrm{SUSY}} + \Delta_0|_{\xi^2}$ of Proposition~\ref{prop:pure-sym-defect}. This section evaluates the one-loop self-energies, the twelve-graph gluon--gaugino supersymmetry Ward identity, and all divergent master-equation subgraphs to determine the exact restoring counterterm $S_1^{\mathrm{susy}}$.
+
+\subsection{Self-Energies, Renormalization Constants, and Gauge BRST Closure}\label{subsec:selfenergies}
+
+For Euclidean external momentum $p^2 > 0$ in $d = 4 - 2\eps$ dimensions, define the basic bubble scalar integral
+\begin{equation}\label{eq:loop-data}
+  \mathcal{N}_{\mathrm{loop}} \;:=\; \frac{\Gamma(2 - \frac{d}{2})}{(4\pi)^{d/2}}, \quad
+  \Delta_x \;:=\; x(1-x)p^2, \quad
+  I_0 \;:=\; \int_0^1\dd x\,\Delta_x^{\frac{d}{2}-2}, \quad
+  \lim_{\eps\to 0}\frac{d-4}{2}\,\mathcal{N}_{\mathrm{loop}}I_0 \;=\; -\frac{1}{16\pi^2}.
+\end{equation}
+We organize the four-dimensional local counterterm basis following Maggiore, Piguet, and Wolf~\cite{MPW}:
+\begin{equation}\label{eq:mpw-generators}
+\begin{aligned}
+  S_V &\;:=\; \frac{1}{4}\int\dd^4x\,\kappa_{AB}F_{\mu\nu}{}^A F^{\mu\nu B}, &
+  S_\lambda &\;:=\; \frac{1}{2}\int\dd^4x\,\kappa_{AB}\bar{\lambda}^{\alpha A}(\bar{\gamma}^\mu)_\alpha{}^\beta(\nabla_\mu\lambda_\beta)^B,\\
+  \tilde{\mathcal{N}}_V &\;:=\; \int\dd^4x\,V_\mu{}^A\tilde{V}^{\mu\ddagger}{}_A, &
+  \mathcal{N}_\lambda &\;:=\; \int\dd^4x\,\lambda_\alpha{}^A\lambda^{\ddagger\alpha}{}_A, \qquad
+  \mathcal{N}_D \;:=\; \int\dd^4x\,D^A D^\ddagger_A,\\
+  \mathcal{N}_\ghc &\;:=\; \int\dd^4x\,\ghc^A\ghc^\ddagger_A, &
+  \mathcal{F}_{\mathrm{gf}} &\;:=\; \frac{1}{2}\int\dd^4x\,\ghc'_A\big(\partial^\mu V_\mu{}^A - \ghc'^{\ddagger A}\big),\\
+  \mathcal{F}_{D^\ddagger\lambda^\ddagger} &\;:=\; \int\dd^4x\,\kappa^{AB}\big((\gamma_5)_\alpha{}^\beta\xi_\beta\lambda^{\ddagger\alpha}{}_A\big)D^\ddagger_B. & &
+\end{aligned}
+\end{equation}
+
+Figure~\ref{fig:selfenergies} displays the one-loop two-point and gluon--gaugino vertex graphs in Lorenz--Feynman gauge.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,scale=0.96]
+  \node[ftag] at (0.05,0.75) {(a1)};
+  \draw[fglu] (0.15,0) -- (0.80,0); \draw[fglu] (2.10,0) -- (2.75,0);
+  \draw[fglu] (0.80,0) to[out=65,in=115] (2.10,0); \draw[fglu] (2.10,0) to[out=-115,in=-65] (0.80,0);
+  \node[fvtx] at (0.80,0) {}; \node[fvtx] at (2.10,0) {};
+  \node[flab, anchor=east] at (0.10,0) {$V_M$}; \node[flab, anchor=west] at (2.80,0) {$V_N$};
+  \node[flab, anchor=north] at (1.45,-0.50) {gluon loop ($\tfrac{1}{2}$)};
+
+  \node[ftag] at (3.75,0.75) {(a2)};
+  \draw[fglu] (3.85,0) -- (4.50,0); \draw[fglu] (5.80,0) -- (6.45,0);
+  \draw[fghoa] (4.50,0) to[out=65,in=115] (5.80,0); \draw[fghoa] (5.80,0) to[out=-115,in=-65] (4.50,0);
+  \node[fvtx] at (4.50,0) {}; \node[fvtx] at (5.80,0) {};
+  \node[flab, anchor=east] at (3.80,0) {$V_M$}; \node[flab, anchor=west] at (6.50,0) {$V_N$};
+  \node[flab, anchor=north] at (5.15,-0.50) {ghost loop};
+
+  \node[ftag] at (7.45,0.75) {(a3)};
+  \draw[fglu] (7.55,0) -- (8.20,0); \draw[fglu] (9.50,0) -- (10.15,0);
+  \draw[ffer] (8.20,0) to[out=65,in=115] (9.50,0); \draw[ffer] (9.50,0) to[out=-115,in=-65] (8.20,0);
+  \node[fvtx] at (8.20,0) {}; \node[fvtx] at (9.50,0) {};
+  \node[flab, anchor=east] at (7.50,0) {$V_M$}; \node[flab, anchor=west] at (10.20,0) {$V_N$};
+  \node[flab, anchor=north] at (8.85,-0.50) {Majorana loop};
+
+  \node[ftag] at (11.15,0.75) {(a4)};
+  \draw[fglu] (11.25,0) -- (13.75,0); \draw[fglu] (12.50,0.38) circle (0.36); \node[fvtx] at (12.50,0.02) {};
+  \node[flab, anchor=north] at (12.50,-0.50) {scaleless tadpole ($0$)};
+
+  \node[ftag] at (0.05,-1.25) {(b1)};
+  \draw[ffer] (0.15,-2.0) -- (0.80,-2.0); \draw[ffer] (2.10,-2.0) -- (2.75,-2.0);
+  \draw[fglu] (0.80,-2.0) to[out=65,in=115] (2.10,-2.0); \draw[ffer] (2.10,-2.0) to[out=-115,in=-65] (0.80,-2.0);
+  \node[fvtx] at (0.80,-2.0) {}; \node[fvtx] at (2.10,-2.0) {};
+  \node[flab, anchor=east] at (0.10,-2.0) {$\lambda$}; \node[flab, anchor=west] at (2.80,-2.0) {$\lambda$};
+  \node[flab, anchor=north] at (1.45,-2.50) {gaugino self-energy};
+
+  \node[ftag] at (3.75,-1.25) {(b2)};
+  \draw[fghoa] (3.85,-2.0) -- (4.50,-2.0); \draw[fghoa] (5.80,-2.0) -- (6.45,-2.0);
+  \draw[fglu] (4.50,-2.0) to[out=65,in=115] (5.80,-2.0); \draw[fghoa] (5.80,-2.0) to[out=-115,in=-65] (4.50,-2.0);
+  \node[fvtx] at (4.50,-2.0) {}; \node[fvtx] at (5.80,-2.0) {};
+  \node[flab, anchor=east] at (3.80,-2.0) {$\ghc$}; \node[flab, anchor=west] at (6.50,-2.0) {$\ghc'$};
+  \node[flab, anchor=north] at (5.15,-2.50) {ghost self-energy};
+
+  \node[ftag] at (7.45,-1.25) {(c1)};
+  \coordinate (v0) at (8.20,-2.0); \coordinate (v1) at (9.45,-1.45); \coordinate (v2) at (9.45,-2.55);
+  \draw[fglu] (7.55,-2.0) -- (v0);
+  \draw[ffer] (v0) -- (v1); \draw[ffer] (v2) -- (v0); \draw[fglu] (v1) -- (v2);
+  \draw[ffer] (v1) -- (10.15,-1.25); \draw[ffer] (10.15,-2.75) -- (v2);
+  \foreach \v in {v0,v1,v2}{\node[fvtx] at (\v) {};}
+  \node[flab, anchor=east] at (7.50,-2.0) {$V_M$}; \node[flab, anchor=west] at (10.20,-1.25) {$\bar{\lambda}$}; \node[flab, anchor=west] at (10.20,-2.75) {$\lambda$};
+  \node[flab, anchor=north] at (8.85,-2.75) {abelian triangle ($+\tfrac{1}{2}$)};
+
+  \node[ftag] at (11.15,-1.25) {(c2)};
+  \coordinate (w0) at (11.90,-2.0); \coordinate (w1) at (13.15,-1.45); \coordinate (w2) at (13.15,-2.55);
+  \draw[fglu] (11.25,-2.0) -- (w0);
+  \draw[fglu] (w0) -- (w1); \draw[fglu] (w0) -- (w2); \draw[ffer] (w2) -- (w1);
+  \draw[ffer] (w1) -- (13.85,-1.25); \draw[ffer] (13.85,-2.75) -- (w2);
+  \foreach \v in {w0,w1,w2}{\node[fvtx] at (\v) {};}
+  \node[flab, anchor=east] at (11.20,-2.0) {$V_M$}; \node[flab, anchor=west] at (13.90,-1.25) {$\bar{\lambda}$}; \node[flab, anchor=west] at (13.90,-2.75) {$\lambda$};
+  \node[flab, anchor=north] at (12.55,-2.75) {3-gluon triangle ($+\tfrac{3}{2}$)};
+\end{tikzpicture}
+\caption{One-loop self-energy and vertex graphs of pure $\mathcal{N}=1$ super Yang--Mills in Lorenz--Feynman gauge: (a1)--(a4) gluon polarization $\Pi^{AB,MN}_{VV}$, (b1) gaugino self-energy, (b2) ghost self-energy, and (c1)--(c2) gluon--gaugino vertex triangles.}
+\label{fig:selfenergies}
+\end{figure}
+
+Using the three-gluon tensor $V_{MPQ}(p,k,-k-p) = g_{MP}(p-k)_Q + g_{PQ}(2k+p)_M - g_{QM}(k+2p)_P$ and standard tensor reduction $\int\frac{\dd^dk}{(2\pi)^d}\frac{(1, k^M, k^M k^N)}{k^2(k+p)^2} = \mathcal{N}_{\mathrm{loop}}I_0\big(1, -\frac{1}{2}p^M, \frac{d\,p^M p^N - p^2 g^{MN}}{4(d-1)}\big)$, the individual self-energy graphs in units of $g^2 C_2(\fg)\kappa^{AB}\mathcal{N}_{\mathrm{loop}}I_0$ evaluate for all $d$ to:
+\begin{itemize}
+  \item \textbf{Gluon polarization $\Pi^{AB,MN}_{VV}$:} graph~(a1) gives $\frac{6d-5}{4(d-1)}p^2 g^{MN} + \frac{6-7d}{4(d-1)}p^M p^N$; ghost loop~(a2) gives $\frac{1}{4(d-1)}p^2 g^{MN} + \frac{d-2}{4(d-1)}p^M p^N$; Majorana gaugino loop~(a3) gives $-\frac{d-2}{d-1}(p^2 g^{MN} - p^M p^N)$ at $\tr_{\widehat{\mathcal{S}}}\mathbf{1}=1$; and scaleless tadpole~(a4) vanishes identically. Their sum is strictly transverse in every dimension $d$:
+  \begin{equation}\label{eq:PiVV-sum}
+    \Pi^{AB,MN}_{VV,\text{1-loop}}(p) \;=\; g^2 C_2(\fg)\kappa^{AB}\mathcal{N}_{\mathrm{loop}}I_0\,\frac{d+2}{2(d-1)}\big(p^2 g^{MN} - p^M p^N\big), \qquad p_M\Pi^{AB,MN}_{VV,\text{1-loop}}(p) \;=\; 0.
+  \end{equation}
+  \item \textbf{Fermion, ghost, and coupling poles:} gaugino bubble~(b1) yields $\Gamma^{(1)}_{\lambda\lambda}/\Gamma^{(0)}_{\lambda\lambda} = \frac{d-2}{2}g^2 C_2(\fg)\mathcal{N}_{\mathrm{loop}}I_0$ via $\gamma^M\slashed{k}\gamma_M = (2-d)\slashed{k}$; ghost bubble~(b2) yields $\Gamma^{(1)}_{\ghc'\ghc}/\Gamma^{(0)}_{\ghc'\ghc} = -\frac{1}{2}g^2 C_2(\fg)\mathcal{N}_{\mathrm{loop}}I_0$; and the two vertex triangles~(c1) and~(c2) contribute ultraviolet poles $(\frac{1}{2} + \frac{3}{2})u = 2u$ in units of $u := C_2(\fg)\alphag/(2\eps)$. Extracting $Z - 1 = -\hbar\,\mathrm{pole}$ determines the one-loop MS wave-function and coupling constants:
+  \begin{equation}\label{eq:Z-constants}
+    Z_3 - 1 \;=\; \frac{\hbar C_2(\fg)\alphag}{2\eps}, \quad
+    Z_2 - 1 \;=\; -\frac{\hbar C_2(\fg)\alphag}{2\eps}, \quad
+    Z_\ghc Z_{\ghc'} - 1 \;=\; \frac{\hbar C_2(\fg)\alphag}{4\eps}, \quad
+    Z_g - 1 \;=\; -\frac{3\hbar C_2(\fg)\alphag}{4\eps}.
+  \end{equation}
+  \item \textbf{Exact gauge BRST Ward identity at $\mathrm{O}(\xi^0)$:} because $\Delta_{\mathrm{BRST}} = 0$ at every $d$, the one-loop longitudinal Slavnov--Taylor correlator $\delta_{\mathrm{BRST}}\langle V_\mu{}^A(p)\,\ghc'_B(-p)\rangle_{\text{1-loop}}$ receives five loop contributions---ghost bubble on $-\partial_\mu\ghc^A$ ($+\frac{1}{2}$), gluon--ghost loop on $-gC^A{}_{DE}V_\mu{}^D\ghc^E$ ($-\frac{1}{2}$), and longitudinal contractions $p_N\Pi^{AB,MN}$ of the ghost ($-\frac{1}{4}$), gluon ($+\frac{1}{4}$), and gaugino ($0$) loops---summing to $\frac{1}{2} - \frac{1}{2} - \frac{1}{4} + \frac{1}{4} + 0 = 0$ identically for all $d$.
+\end{itemize}
+
+\subsection{Twelve-Diagram Supersymmetry Ward Identity and Gluon--Gaugino Mismatch}\label{subsec:ward12}
+
+At order $\xi^1$, naive supersymmetry fails already at tree level on $\langle V_\mu{}^A(p)\,\lambda_\sigma{}^B(-p)\rangle_0$ unless the BRST variation $-\partial_\mu\ghc^A$ inside $s_0 V_\mu{}^A = -(\nabla_\mu\ghc)^A - \ii\bar{\xi}\gamma_\mu\lambda^A$ is routed through the Lorenz--Feynman mixing vertex $S_{\lambda\ghc'} = -\ii\int\dd^dx\,(\bar{\xi}\gamma_\nu\lambda^A)(\partial^\nu\ghc'_A)$:
+\begin{equation}\label{eq:tree-ward-repair}
+\begin{aligned}
+  \big\langle (Q_\xi V_\mu{}^A)(p)\,\lambda_\sigma{}^B(-p)\big\rangle_0 + \big\langle V_\mu{}^A(p)\,(Q_\xi\lambda_\sigma{}^B)(-p)\big\rangle_0 &\;=\; -\frac{\hbar\kappa^{AB}p_\mu\xi_\sigma}{p^2},\\
+  \big\langle (-\partial_\mu\ghc^A)(p)\,\lambda_\sigma{}^B(-p)\big\rangle_{0,S_{\lambda\ghc'}} &\;=\; +\frac{\hbar\kappa^{AB}p_\mu\xi_\sigma}{p^2}.
+\end{aligned}
+\end{equation}
+At one loop, twelve Feynman graphs contribute to the full BV Ward function on $(V_M{}^A, \lambda_{\mathcal{A}}{}^B)$, shown in Figure~\ref{fig:ward-12}: five graphs (T1)--(T3) with a direct $Q_\xi$ variation, and seven graphs (G1a)--(G3b) combining a BRST variation with the mixing vertex $S_{\lambda\ghc'}$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,scale=0.88]
+  \def\Bub#1#2#3#4{\draw[#3] (#1,0) to[out=65,in=115] (#2,0); \draw[#4] (#2,0) to[out=-115,in=-65] (#1,0); \node[fvtx] at (#1,0) {}; \node[fvtx] at (#2,0) {}}
+  % Row 1
+  \begin{scope}
+    \node[ftag] at (0,0.85) {(T1)};
+    \node[fins] at (0.35,0) {}; \fxi{0.35,0.12}{100}{0.4}
+    \draw[ffer] (0.5,0) -- (1.0,0); \Bub{1.0}{2.2}{fglu}{ffer}; \draw[ffer] (2.2,0) -- (2.8,0);
+    \node[flab, anchor=north] at (0.35,-0.2) {$Q_\xi V_M$}; \node[flab, anchor=west] at (2.82,0) {$\lambda_{\mathcal{A}}$};
+  \end{scope}
+  \foreach \c/\tag/\sty/\lab in {1/(T2a)/fghoa/ghost,2/(T2b)/fglu/gluon,3/(T2c)/ffer/gaugino}{
+  \begin{scope}[shift={(4.1*\c,0)}]
+    \node[ftag] at (0,0.85) {\tag};
+    \draw[fglu] (0.15,0) -- (0.65,0); \Bub{0.65}{1.85}{\sty}{\sty}; \draw[fglu] (1.85,0) -- (2.55,0);
+    \node[fins] at (2.55,0) {}; \fxi{2.55,0.12}{80}{0.4}
+    \node[flab, anchor=east] at (0.12,0) {$V_M$}; \node[flab, anchor=north] at (2.55,-0.2) {$Q_\xi\lambda|_V$};
+    \node[flab, anchor=north] at (1.25,-0.58) {\lab\ loop};
+  \end{scope}}
+  % Row 2
+  \begin{scope}[shift={(0,-2.15)}]
+    \node[ftag] at (0,0.85) {(T3)};
+    \draw[fglu] (0.15,0) -- (0.75,0); \Bub{0.75}{2.15}{fglu}{fglu};
+    \node[fins] at (2.15,0) {}; \fxi{2.15,0.12}{60}{0.4}
+    \node[flab, anchor=east] at (0.12,0) {$V_M$}; \node[flab, anchor=west] at (2.3,0) {$Q_\xi\lambda|_{V^2}$};
+  \end{scope}
+  \begin{scope}[shift={(4.1,-2.15)}]
+    \node[ftag] at (0,0.85) {(G1a)};
+    \node[fins] at (0.3,0) {}; \draw[fghoa] (0.45,0) -- (0.85,0); \Bub{0.85}{1.85}{fghoa}{fglu};
+    \draw[fghoa] (1.85,0) -- (2.4,0); \node[fmix] at (2.4,0) {}; \fxi{2.4,0.1}{80}{0.38} \draw[ffer] (2.5,0) -- (3.0,0);
+    \node[flab, anchor=north] at (0.3,-0.2) {$-\partial_M\ghc$}; \node[flab, anchor=west] at (3.02,0) {$\lambda_{\mathcal{A}}$};
+  \end{scope}
+  \begin{scope}[shift={(8.2,-2.15)}]
+    \node[ftag] at (0,0.85) {(G1b)};
+    \node[fins] at (0.3,0) {}; \draw[fghoa] (0.45,0) -- (0.85,0);
+    \draw[fghoa] (0.85,0) to[out=70,in=180] (1.55,0.45); \draw[ffer] (1.55,0.45) to[out=0,in=110] (2.25,0);
+    \draw[fglu] (2.25,0) to[out=-115,in=-65] (0.85,0); \node[fvtx] at (0.85,0) {}; \node[fvtx] at (2.25,0) {};
+    \node[fmix] at (1.55,0.45) {}; \fxi{1.55,0.55}{90}{0.34}
+    \draw[ffer] (2.25,0) -- (2.85,0);
+    \node[flab, anchor=north] at (0.3,-0.2) {$-\partial_M\ghc$}; \node[flab, anchor=west] at (2.87,0) {$\lambda_{\mathcal{A}}$};
+  \end{scope}
+  \begin{scope}[shift={(12.3,-2.15)}]
+    \node[ftag] at (0,0.85) {(G1c)};
+    \node[fins] at (0.3,0) {}; \draw[fghoa] (0.45,0) -- (0.9,0); \node[fmix] at (0.9,0) {}; \fxi{0.9,0.1}{100}{0.38}
+    \draw[ffer] (1.0,0) -- (1.4,0); \Bub{1.4}{2.4}{fglu}{ffer}; \draw[ffer] (2.4,0) -- (2.9,0);
+    \node[flab, anchor=north] at (0.3,-0.2) {$-\partial_M\ghc$}; \node[flab, anchor=west] at (2.92,0) {$\lambda_{\mathcal{A}}$};
+  \end{scope}
+  % Row 3
+  \begin{scope}[shift={(0,-4.3)}]
+    \node[ftag] at (0,0.85) {(G2a)};
+    \node[fins] at (0.35,0) {}; \draw[fghoa] (0.35,0.1) to[out=65,in=115] (1.55,0); \draw[fglu] (1.55,0) to[out=-115,in=-65] (0.35,-0.1); \node[fvtx] at (1.55,0) {};
+    \draw[fghoa] (1.55,0) -- (2.2,0); \node[fmix] at (2.2,0) {}; \fxi{2.2,0.1}{80}{0.38} \draw[ffer] (2.3,0) -- (2.85,0);
+    \node[flab, anchor=north east] at (0.30,-0.24) {$[V_M,\ghc]$}; \node[flab, anchor=west] at (2.87,0) {$\lambda_{\mathcal{A}}$};
+  \end{scope}
+  \begin{scope}[shift={(4.1,-4.3)}]
+    \node[ftag] at (0,0.85) {(G2b)};
+    \node[fins] at (0.35,0) {};
+    \draw[fghoa] (0.4,0.12) to[out=70,in=180] (1.1,0.45); \draw[ffer] (1.1,0.45) to[out=0,in=110] (1.85,0);
+    \draw[fglu] (1.85,0) to[out=-115,in=-65] (0.4,-0.12); \node[fvtx] at (1.85,0) {};
+    \node[fmix] at (1.1,0.45) {}; \fxi{1.1,0.55}{90}{0.34}
+    \draw[ffer] (1.85,0) -- (2.45,0);
+    \node[flab, anchor=north east] at (0.30,-0.24) {$[V_M,\ghc]$}; \node[flab, anchor=west] at (2.47,0) {$\lambda_{\mathcal{A}}$};
+  \end{scope}
+  \foreach \c/\tag/\sa/\sb/\sc/\lab in {2/(G3a)/fghoa/fghoa/ffer/ghost,3/(G3b)/ffer/ffer/fghoa/gaugino}{
+  \begin{scope}[shift={(4.1*\c,-4.3)}]
+    \node[ftag] at (0,0.85) {\tag};
+    \draw[fglu] (0.15,0) -- (0.7,0); \node[fvtx] at (0.7,0) {};
+    \draw[\sa] (0.7,0) to[out=65,in=115] (2.15,0);
+    \draw[\sb] (0.7,0) to[out=-65,in=180] (1.42,-0.42); \draw[\sc] (1.42,-0.42) to[out=0,in=-115] (2.15,0);
+    \node[fmix] at (1.42,-0.42) {}; \fxi{1.42,-0.52}{-90}{0.34}
+    \node[fins] at (2.15,0) {};
+    \node[flab, anchor=east] at (0.12,0) {$V_M$}; \node[flab, anchor=west] at (2.3,0) {$[\ghc,\lambda]$};
+    \node[flab, anchor=south] at (1.42,0.45) {\lab\ line};
+  \end{scope}}
+\end{tikzpicture}
+\caption{All twelve one-loop graphs of the gluon--gaugino supersymmetry Ward function~\eqref{eq:ward-form-factors}: (T1)--(T3) insert $Q_\xi$ ($\otimes$), while (G1a)--(G3b) insert $s_{\mathrm{BRST}}$ ($\otimes$) coupled to the Lorenz--Feynman ghost--gaugino vertex $\circ = S_{\lambda\ghc'}$.}
+\label{fig:ward-12}
+\end{figure}
+
+\begin{proposition}{Gluon--Gaugino Supersymmetry Ward Anomaly and Finite Counterterm Repair}{restoring}
+Decompose the $\mathrm{O}(\xi^1)$ gluon--gaugino BV Ward correlator into form factors $K_i = K_i^{(0)} + \hbar K_i^{(1)} + \mathrm{O}(\hbar^2)$ via
+\begin{equation}\label{eq:ward-form-factors}
+  \Big[\big\langle \{S_0, V_M{}^A\}_d(p)\,\lambda_{\mathcal{A}}{}^B(-p)\big\rangle + \big\langle V_M{}^A(p)\,\{S_0,\lambda_{\mathcal{A}}{}^B\}_d(-p)\big\rangle\Big]_{\xi^1} \;=\; \hbar\,\kappa^{AB}\big[K_1\,p_M\xi_{\mathcal{A}} - K_2\,(\gamma_M\slashed{p}\,\xi)_{\mathcal{A}}\big].
+\end{equation}
+Then $K_1^{(0)} = K_2^{(0)} = 0$, while at one loop the twelve graphs of Figure~\ref{fig:ward-12} sum for every $d$ to the evanescent expression
+\begin{equation}\label{eq:K1-K2-exact}
+  K_1^{(1)}(d) \;=\; K_2^{(1)}(d) \;=\; \frac{g^2 C_2(\fg)\mathcal{N}_{\mathrm{loop}}I_0}{p^2}\,\frac{(d-2)(d-4)}{2(d-1)} \;\xrightarrow{\;\eps\to 0\;}\; -\frac{g^2 C_2(\fg)}{24\pi^2 p^2},
+\end{equation}
+matching the one-loop gaugino-bubble contraction of $\Delta_{\mathrm{SUSY}}$ identically in $d$. Adding a finite gauge-invariant counterterm $\hbar(a\,S_V + b\,S_\lambda)$ restores the $d \to 4$ limit of~\eqref{eq:ward-form-factors} precisely when
+\begin{equation}\label{eq:a-minus-b}
+  a - b \;=\; -\frac{g^2 C_2(\fg)}{24\pi^2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Table~\ref{tab:ward-12} lists the individual contributions of all twelve graphs to $(K_1^{(1)}, K_2^{(1)})$ in units of $g^2 C_2(\fg)\mathcal{N}_{\mathrm{loop}}I_0/p^2$.
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}llcc@{\hspace{1.4em}}llcc@{}}
+\toprule
+Graph & Loop topology & $K_1^{(1)}$ & $K_2^{(1)}$ & Graph & Loop topology & $K_1^{(1)}$ & $K_2^{(1)}$ \\
+\midrule
+(T1)  & gaugino bubble~(b1) & $d-2$ & $\frac{d-2}{2}$ & (G1a) & ghost bubble~(b2), then $\circ$ & $\frac{1}{2}$ & $0$ \\
+(T2a) & ghost loop~(a2) & $\frac{1}{4(d-1)}$ & $\frac{1}{4(d-1)}$ & (G1b) & $\circ$ inside ghost--gluon loop & $1$ & $0$ \\
+(T2b) & gluon loop~(a1) & $\frac{6d-5}{4(d-1)}$ & $\frac{6d-5}{4(d-1)}$ & (G1c) & $\circ$, then gaugino bubble~(b1) & $-\frac{d-2}{2}$ & $0$ \\
+(T2c) & gaugino loop~(a3) & $-\frac{d-2}{d-1}$ & $-\frac{d-2}{d-1}$ & (G2a) & $[V_M,\ghc]$ loop, then $\circ$ & $-\frac{1}{2}$ & $0$ \\
+(T3)  & nonlinear $Q_\xi\lambda|_{V^2}$ & $-\frac{3}{2}$ & $-\frac{3}{2}$ & (G2b) & $\circ$ inside $[V_M,\ghc]$ loop & $-2$ & $-1$ \\
+      & & & & (G3a) & $[\ghc,\lambda]$ via ghost line & $-\frac{1}{2}$ & $0$ \\
+      & & & & (G3b) & $[\ghc,\lambda]$ via gaugino line & $1$ & $\frac{1}{2}$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact $d$-dimensional form factors $(K_1^{(1)}, K_2^{(1)})$ of the twelve graphs in Figure~\ref{fig:ward-12}, in units of $g^2 C_2(\fg)\mathcal{N}_{\mathrm{loop}}I_0/p^2$. Notice that the ultraviolet poles cancel separately at $d = 4$, where $\mathrm{T} = (\frac{3}{2}, \frac{1}{2}) = -\mathrm{G}$, while the evanescent $(d-4)$ dependence against $\eps^{-1}$ generates~\eqref{eq:K1-K2-exact}.}
+\label{tab:ward-12}
+\end{table}
+
+Summing the columns of Table~\ref{tab:ward-12} yields $K_1^{(1)}(d) = K_2^{(1)}(d) = \frac{(d-2)(d-4)}{2(d-1)}$ in units of $g^2 C_2(\fg)\mathcal{N}_{\mathrm{loop}}I_0/p^2$, whose $\eps \to 0$ limit follows from $\lim_{\eps\to 0}(d-4)\mathcal{N}_{\mathrm{loop}}I_0 = -\frac{1}{8\pi^2}$ in~\eqref{eq:loop-data}. Equivalently, contracting two of the three gaugino legs of $\Delta_{\mathrm{SUSY}}$ in~\eqref{eq:dsusy-pure} into a one-loop gaugino bubble against the gluon--gaugino vertex produces one trace and two open spinor chains whose algebraic Fierz defect $-\frac{1}{2}\gamma_P\tr(\gamma^P\gamma_N) - \gamma_P\gamma_N\gamma^P = (d-4)\gamma_N$ multiplies $\int\frac{\dd^dk}{(2\pi)^d}\frac{\slashed{k}\gamma_N(\slashed{k}+\slashed{p})}{k^2(k+p)^2} = \frac{(d-2)\mathcal{N}_{\mathrm{loop}}I_0}{2(d-1)}(p^2\gamma_N - p_N\slashed{p})$ to reproduce~\eqref{eq:K1-K2-exact} for every $d$. Finally, inserting $\hbar(a\,S_V + b\,S_\lambda)$ at tree level shifts the Ward correlator~\eqref{eq:ward-form-factors} at $d = 4$ by $\frac{\hbar^2\kappa^{AB}}{p^2}(b - a)(p_\mu - \bar{\gamma}_\mu\bar{\slashed{p}})\xi_\alpha$, cancelling the limit of~\eqref{eq:K1-K2-exact} precisely when~\eqref{eq:a-minus-b} holds.
+\end{proof}
+
+\subsection{Full Master-Equation Subgraph Census and the Antifield Counterterm \texorpdfstring{$S_1^{\mathrm{susy}}$}{S\_1\^{}susy}}\label{subsec:full-ct}
+
+Restoring the two-point gluon--gaugino Ward identity fixes $a - b$ on physical fields, whereas closing the full off-shell BV master equation~\eqref{eq:rme} requires evaluating every divergent one-loop bridgeless subgraph containing $\Delta_0 = \Delta_{\mathrm{SUSY}} + \Delta_0|_{\xi^2}$, including external antifields $\lambda^{\ddagger\alpha}{}_A$ and $D^\ddagger_A$.
+
+\begin{zkmodule}{Slavnov--Taylor Restoration and Antifield Counterterms in BMHV}{bmhv-sym-slavnov-taylor-antifield-ct}
+In off-shell Wess--Zumino gauge, the classical supersymmetry algebra closes on the gaugino $\lambda_\alpha{}^A$ solely modulo its Dirac equation of motion, encoded in the BV formalism by a quadratic antifield bilinear in $\lambda^{\ddagger\alpha}{}_A$ inside the supersymmetry algebra and by the linear-in-$\lambda^\ddagger$, quadratic-in-$\xi$ defect $\Delta_0|_{\xi^2}$ of~\eqref{eq:dxi2-pure} away from $d = 4$. When an evanescent gluon $\hat{V}_m{}^B$ connects the $\lambda^\ddagger\xi\xi\hat{\nabla}\lambda$ vertex of $\Delta_0|_{\xi^2}$ to either the gaugino kinetic vertex $\bar{\lambda}\hat{\gamma}^m\hat{V}_m\lambda$ or the $D^\ddagger$ antifield vertex $\bar{\xi}\gamma_5\hat{\gamma}^m\hat{V}_m\lambda D^\ddagger$, the closed evanescent loop $\hat{g}^m{}_m = -2\eps$ multiplies the bubble $1/\eps$ pole to generate two finite local $\mathrm{O}(\xi^2)$ breaking terms linear in $\lambda^{\ddagger\alpha}{}_A$. Because $\{S_{\mathrm{cl}}, \int\kappa^{AB}((\gamma_5\xi)_\alpha\lambda^{\ddagger\alpha}{}_A)((\gamma_5\xi)_\beta\lambda^{\ddagger\beta}{}_B)\}$ simultaneously varies $\lambda_\alpha{}^A$ into $\bar{\gamma}^\mu\nabla_\mu\lambda$ and $\bar{\xi}\gamma_5\bar{\gamma}^\mu\nabla_\mu D^\ddagger$ with equal relative coefficients $+1$ (verified on an exact periodic lattice in \texttt{anc/verify\_bmhv\_defects.py}), a single quadratic antifield counterterm absorbs both $\mathrm{O}(\xi^2)$ breakings simultaneously.
+\end{zkmodule}
+
+Figure~\ref{fig:me-subgraphs} displays all eleven divergent one-loop subgraph topologies of $\frac{1}{2}\{S_0,S_0\}_d$ with superficial degree of divergence $\omega \ge 0$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,scale=0.88]
+  \tikzset{fhglu/.style={fglu, draw=Orange!90!black}, fanti/.style={line width=0.7pt, densely dashed, draw=black!70}}
+  \begin{scope}
+    \node[ftag] at (0,0.85) {(m1)};
+    \coordinate (y) at (0.6,0); \coordinate (v) at (1.9,0);
+    \draw[ffer] (y) to[out=60,in=120] (v); \draw[ffer] (v) to[out=-120,in=-60] (y);
+    \draw[ffer] (y) -- (0.05,-0.35); \fxi{0.6,0.1}{120}{0.38} \draw[fglu] (v) -- (2.6,0);
+    \node[floc] at (y) {}; \node[fvtx] at (v) {};
+    \node[flab, anchor=east] at (0.05,-0.35) {$\lambda$}; \node[flab, anchor=west] at (2.62,0) {$V$};
+  \end{scope}
+  \begin{scope}[shift={(3.7,0)}]
+    \node[ftag] at (0,0.85) {(m2)};
+    \coordinate (y) at (0.6,0); \coordinate (v1) at (1.8,0.5); \coordinate (v2) at (1.8,-0.5);
+    \draw[ffer] (y) -- (v1); \draw[ffer] (v1) -- (v2); \draw[ffer] (v2) -- (y);
+    \draw[ffer] (y) -- (0.05,-0.35); \fxi{0.6,0.1}{120}{0.38}
+    \draw[fglu] (v1) -- (2.5,0.68); \draw[fglu] (v2) -- (2.5,-0.68);
+    \node[floc] at (y) {}; \node[fvtx] at (v1) {}; \node[fvtx] at (v2) {};
+    \node[flab, anchor=west] at (2.52,0.68) {$V_1$}; \node[flab, anchor=west] at (2.52,-0.68) {$V_2$};
+  \end{scope}
+  \begin{scope}[shift={(7.4,0)}]
+    \node[ftag] at (0,0.85) {(m3)};
+    \coordinate (y) at (0.6,0); \coordinate (v1) at (1.4,0.55); \coordinate (v2) at (2.2,0); \coordinate (v3) at (1.4,-0.55);
+    \draw[ffer] (y) -- (v1); \draw[ffer] (v1) -- (v2); \draw[ffer] (v2) -- (v3); \draw[ffer] (v3) -- (y);
+    \draw[ffer] (y) -- (0.05,-0.35); \fxi{0.6,0.1}{120}{0.38}
+    \draw[fglu] (v1) -- (1.6,1.02); \draw[fglu] (v2) -- (2.78,0); \draw[fglu] (v3) -- (1.6,-1.02);
+    \node[floc] at (y) {}; \foreach \v in {v1,v2,v3}{\node[fvtx] at (\v) {};}
+  \end{scope}
+  \begin{scope}[shift={(11.1,0)}]
+    \node[ftag] at (0,0.85) {(m4)};
+    \coordinate (y) at (0.6,0); \coordinate (v1) at (1.8,0.5); \coordinate (v2) at (1.8,-0.5);
+    \draw[ffer] (y) -- (v1); \draw[fglu] (v1) -- (v2); \draw[ffer] (v2) -- (y);
+    \draw[ffer] (y) -- (0.05,-0.35); \fxi{0.6,0.1}{120}{0.38}
+    \draw[ffer] (v1) -- (2.5,0.68); \draw[ffer] (v2) -- (2.5,-0.68);
+    \node[floc] at (y) {}; \node[fvtx] at (v1) {}; \node[fvtx] at (v2) {};
+    \node[flab, anchor=north] at (1.3,-0.68) {vanishes ($\mathrm{Spin}(4)$)};
+  \end{scope}
+
+  \begin{scope}[shift={(0,-2.25)}]
+    \node[ftag] at (0,0.85) {(m5)};
+    \coordinate (y) at (0.6,0); \coordinate (v) at (1.9,0);
+    \draw[fhglu] (y) to[out=60,in=120] (v); \draw[ffer] (v) to[out=-120,in=-60] (y);
+    \draw[fanti] (y) -- (0.0,0); \fxi{0.6,0.1}{60}{0.38} \fxi{0.6,0.1}{120}{0.38}
+    \draw[ffer] (v) -- (2.6,0);
+    \node[floc] at (y) {}; \node[fvtx] at (v) {};
+    \node[flab, anchor=east] at (0.0,0) {$\lambda^\ddagger$}; \node[flab, anchor=west] at (2.62,0) {$\lambda$};
+  \end{scope}
+  \begin{scope}[shift={(3.7,-2.25)}]
+    \node[ftag] at (0,0.85) {(m6)};
+    \coordinate (y) at (0.6,0); \coordinate (v) at (1.9,0);
+    \draw[fhglu] (y) to[out=60,in=120] (v); \draw[ffer] (v) to[out=-120,in=-60] (y);
+    \draw[fanti] (y) -- (0.0,0); \fxi{0.6,0.1}{60}{0.38} \fxi{0.6,0.1}{120}{0.38}
+    \draw[fanti] (v) -- (2.6,0); \fxi{1.9,0.1}{60}{0.38}
+    \node[floc] at (y) {}; \node[fvtx] at (v) {};
+    \node[flab, anchor=east] at (0.0,0) {$\lambda^\ddagger$}; \node[flab, anchor=west] at (2.62,0) {$D^\ddagger$};
+  \end{scope}
+  \begin{scope}[shift={(7.4,-2.25)}]
+    \node[ftag] at (0,0.85) {(m7)};
+    \coordinate (y) at (0.6,0); \coordinate (v1) at (1.8,0.5); \coordinate (v2) at (1.8,-0.5);
+    \draw[fanti] (y) -- (0.0,0); \fxi{0.6,0.1}{60}{0.38} \fxi{0.6,0.1}{120}{0.38}
+    \draw[ffer] (y) -- (v1); \draw[ffer] (v1) -- (v2); \draw[ffer] (v2) -- (y);
+    \draw[fglu] (v1) -- (2.5,0.68); \draw[fglu] (v2) -- (2.5,-0.68);
+    \node[floc] at (y) {}; \node[fvtx] at (v1) {}; \node[fvtx] at (v2) {};
+    \node[flab, anchor=east] at (0.0,0) {$D^\ddagger$};
+    \node[flab, anchor=north] at (1.3,-0.68) {$V^n$ ring ($0$)};
+  \end{scope}
+  \begin{scope}[shift={(11.1,-2.25)}]
+    \node[ftag] at (0,0.85) {(m8)};
+    \coordinate (y) at (0.6,0); \coordinate (v1) at (1.8,0.5); \coordinate (v2) at (1.8,-0.5);
+    \draw[ffer] (y) -- (v1); \draw[fghoa] (v2) -- (v1); \draw[ffer] (v2) -- (y);
+    \draw[ffer] (y) -- (0.05,-0.35); \fxi{0.6,0.1}{120}{0.38} \fxi{1.8,0.6}{90}{0.34}
+    \draw[fanti] (v2) -- (2.5,-0.68);
+    \node[floc] at (y) {}; \node[fmix] at (v1) {}; \node[fvtx] at (v2) {};
+    \node[flab, anchor=east] at (0.05,-0.35) {$\lambda$}; \node[flab, anchor=west] at (2.52,-0.68) {$\lambda^\ddagger$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Principal divergent one-loop master-equation subgraphs containing a defect vertex (crimson square): (m1)--(m3) covariantize the $\mathrm{O}(\xi^1)$ breaking into $+\frac{\hbar g^2 C_2(\fg)}{24\pi^2}\{S_{\mathrm{cl}},S_V\}$; (m4) and (m7) vanish by $\mathrm{Spin}(4)$ chirality; and (m5), (m6), and the gluon-dressed (m8) triangle generate the $\mathrm{O}(\xi^2)$ antifield breaking absorbed by $(\gamma_5\xi\lambda^\ddagger)^2$.}
+\label{fig:me-subgraphs}
+\end{figure}
+
+\begin{theorem}{Full One-Loop Singular and Restoring Counterterms of Pure Super Yang--Mills}{one-loop-ct}
+In Lorenz--Feynman gauge, the four-dimensional restriction of the one-loop MS singular counterterm and the general finite counterterm $\hbar S_1$ restoring the one-loop renormalized master equation~\eqref{eq:rme} are
+\begin{align}
+  S^{\mathrm{CT}}_{1,\mathrm{sing}}\big|_{d=4} &\;=\; \frac{C_2(\fg)\alphag}{2\eps}\left[
+    -\frac{3}{2}\,g\frac{\partial S_{\mathrm{cl}}}{\partial g}
+    + \left\{S_{\mathrm{cl}},\; -\frac{1}{2}\tilde{\mathcal{N}}_V + \frac{1}{2}\mathcal{N}_\lambda - \mathcal{N}_\ghc - \frac{1}{2}\mathcal{F}_{D^\ddagger\lambda^\ddagger}\right\}
+  \right], \label{eq:ct-sing-4d}\\
+  \hbar\,S_1 &\;=\; S_1^{\mathrm{susy}} + \delta Z_g^{\mathrm{fin}}\,g\frac{\partial S_{\mathrm{cl}}}{\partial g} + \{S_{\mathrm{cl}}, \mathcal{F}_{\mathrm{fin}}\}, \label{eq:ct-full}\\
+  S_1^{\mathrm{susy}} &\;:=\; -\frac{\hbar g^2 C_2(\fg)}{24\pi^2}\,S_V + \frac{\hbar g^2 C_2(\fg)}{32\pi^2}\int\dd^4x\,\kappa^{AB}\big((\gamma_5)_\alpha{}^\delta\xi_\delta\lambda^{\ddagger\alpha}{}_A\big)\big((\gamma_5)_\beta{}^\sigma\xi_\sigma\lambda^{\ddagger\beta}{}_B\big), \label{eq:S1-susy}
+\end{align}
+where $\mathcal{F}_{\mathrm{fin}} = -\frac{1}{2}\delta Z_3^{\mathrm{fin}}\tilde{\mathcal{N}}_V - \frac{1}{2}\delta Z_2^{\mathrm{fin}}\mathcal{N}_\lambda - \frac{1}{2}\delta Z_D^{\mathrm{fin}}\mathcal{N}_D - \delta Z_\ghc^{\mathrm{fin}}\mathcal{N}_\ghc - \delta Z_{D^\ddagger\lambda^\ddagger}^{\mathrm{fin}}\mathcal{F}_{D^\ddagger\lambda^\ddagger}$ parameterizes optional $s_0$-exact field redefinitions and $\delta Z_g^{\mathrm{fin}}$ parameterizes finite coupling shifts.
+\end{theorem}
+
+\begin{proof}
+\begin{proofpart}{Proof of~\eqref{eq:ct-sing-4d}: Four-dimensional singular counterterm}
+The wave-function and coupling poles~\eqref{eq:Z-constants} fix the coefficients of $g\partial_g S_{\mathrm{cl}}$, $\tilde{\mathcal{N}}_V$, $\mathcal{N}_\lambda$, and $\mathcal{N}_\ghc$, while adding $-\frac{1}{2}\mathcal{F}_{D^\ddagger\lambda^\ddagger}$ cancels the $+\frac{1}{2}D^A(\gamma_5\xi)_\alpha\lambda^{\ddagger\alpha}{}_A$ pole generated by $\{S_{\mathrm{cl}}, \frac{1}{2}\mathcal{N}_\lambda\}$ and supplies the required $-1$ pole on $(\bar{\xi}\gamma_5\bar{\slashed{\partial}}\lambda^A)D^\ddagger_A$. Both $g\partial_g S_{\mathrm{cl}}$ and $\{S_{\mathrm{cl}}, \cdots\}$ are $s_0$-closed, confirming $\mathfrak{s}_1|_{d=4} \in \ker s_0$.
+\end{proofpart}
+\begin{proofpart}{Proof of~\eqref{eq:ct-full}--\eqref{eq:S1-susy}: Exhaustive evaluation of $\Fin(\frac{1}{2}\{S_0,S_0\}_d)_{\text{1-loop}}$}
+At order $\xi^0$, $\Delta_{\mathrm{BRST}} = 0$ vanishes at every $d$. At order $\xi^1$, the $V\lambda$ bubble~(m1), $VV\lambda$ triangle~(m2), and $VVV\lambda$ box~(m3) covariantize the $(R1)$ calculation of Proposition~\ref{prop:restoring} into $+\frac{\hbar g^2 C_2(\fg)}{24\pi^2}\{S_{\mathrm{cl}}, S_V\}$, while the $\lambda^3$ triangle~(m4) vanishes by $\mathrm{Spin}(4)$ representation parity. At order $\xi^2$, the evanescent-gluon bubbles~(m5) and~(m6), together with the gluon-dressed triangle~(m8) (whose three single-gluon attachments contribute $(-\frac{1}{4} - \frac{3}{8} + \frac{1}{8}) = -\frac{1}{2}$, completing $\partial_\mu\lambda^A$ in~(m5) to $(\nabla_\mu\lambda)^A$), evaluate to
+\begin{equation*}
+\begin{aligned}
+  \Fin\Big(\frac{1}{2}\{S_0,S_0\}_d\Big)_{\text{1-loop}}
+  &\;=\; +\frac{\hbar g^2 C_2(\fg)}{24\pi^2}\{S_{\mathrm{cl}}, S_V\}\\
+  &\quad - \frac{1}{2}\hbar C_2(\fg)\alphag\int\dd^4x\,\big((\gamma_5\xi)_\alpha\lambda^{\ddagger\alpha}{}_A\big)\\
+  &\hspace{5.5em}\times\big[\bar{\xi}\gamma_5\bar{\gamma}^\mu(\nabla_\mu\lambda)^A + (\bar{\xi}\bar{\gamma}^\mu\xi)(\nabla_\mu D^\ddagger)^A\big]\\
+  &\;=\; -\big\{S_{\mathrm{cl}}, S_1^{\mathrm{susy}}\big\},
+\end{aligned}
+\end{equation*}
+while the remaining $\xi^2$ ring families ($D^\ddagger V^n$ in~(m7), $\Delta_{\mathrm{SUSY}}$--$D^\ddagger$ triangles, and $\ghc\lambda^\ddagger\lambda^\ddagger$ antisymmetric contractions) vanish identically upon $\xi$-symmetrization. Adding $S_1^{\mathrm{susy}}$ therefore cancels $\Fin(\frac{1}{2}\{S_0,S_0\}_d)_{\text{1-loop}}$ completely, and by Maggiore--Piguet--Wolf~\cite{MPW} and Brandt~\cite{Brandt} the kernel of $s_0$ on ghost-number-zero local functionals is spanned by $g\partial_g S_{\mathrm{cl}}$ and $\{S_{\mathrm{cl}}, \mathcal{F}_{\mathrm{fin}}\}$. \qedhere
+\end{proofpart}
+\end{proof}
+
+\subsection{Three Fates of an Evanescent Master-Equation Defect}\label{subsec:three-fates}
+
+Why is the one-loop evanescent defect of supersymmetry absorbed cleanly by $S_1^{\mathrm{susy}}$, whereas dilatation and chiral $\mathrm{U}(1)_R$ symmetries become anomalous? The answer lies entirely in whether the localized finite functional produced by $-2\eps \times \eps^{-1}$ represents a trivial or nontrivial class in $H^1(\Oloc, s_0)$.
+
+\begin{zkmodule}{Chiral $R$-Anomaly, Trace Anomaly, and Cohomological Obstruction}{bmhv-chiral-r-anomaly-qme}
+When a classical symmetry with constant or background ghost $\vartheta_{\mathrm{sym}}$ is broken solely by an evanescent classical master defect $\Delta_{\mathrm{sym},0} = \mathrm{O}(\eps)$ at $d = 4 - 2\eps$, the Quantum Action Principle~\eqref{eq:qap} and regularized Bianchi identity~\eqref{eq:reg-bianchi} guarantee that the localized one-loop breaking $\mathcal{A}^{(1)}_{\mathrm{sym}} := \Fin(\Delta_{\mathrm{sym},0})_{\text{1-loop}} \in \Oloc$ is an $s_0$-cocycle of ghost number $+1$: $s_0\mathcal{A}^{(1)}_{\mathrm{sym}} = 0$. The symmetry can be restored by a finite local counterterm $S_1^{\mathrm{sym}}$ precisely when $[\mathcal{A}^{(1)}_{\mathrm{sym}}] = 0 \in H^1(\Oloc, s_0)$ (so $\mathcal{A}^{(1)}_{\mathrm{sym}} = -s_0 S_1^{\mathrm{sym}}$). Any nonzero projection in $H^1(\Oloc, s_0)$ constitutes a genuine, scheme-independent quantum anomaly.
+\end{zkmodule}
+
+\begin{example}{Scale, Chiral $\mathrm{U}(1)_R$, and Supersymmetry Defects Side by Side}{three-fates}
+Coupling constant or background ghosts $\vartheta$ (dilatations), $\vartheta_R(x)$ (local chiral $\mathrm{U}(1)_R$ rotations of the gaugino, with current $J_R^\mu = \frac{\ii}{2}\kappa_{AB}\bar{\lambda}^{\alpha A}(\bar{\gamma}^\mu\gamma_5)_\alpha{}^\beta\lambda_\beta{}^B$), and $\xi_\alpha$ (supersymmetry) to $S_0$ in pure $\mathcal{N}=1$ super Yang--Mills produces three parallel evanescent defects at $d = 4 - 2\eps$:
+\begin{enumerate}
+  \item \textbf{Dilatations ($\vartheta$):} In $d = 4 - 2\eps$, the dimensionless four-dimensional coupling acquires scale variation $\Delta_{\mathrm{dil},0} = \eps\,\vartheta\,g\partial_g S_0$. Multiplying the one-loop singular counterterm~\eqref{eq:ct-sing-4d} by $-2\eps\vartheta\hbar$ yields
+  \begin{equation}\label{eq:fate-scale}
+    \lim_{\eps\to 0}\big(-2\eps\vartheta\hbar\,S^{\mathrm{CT}}_{1,\mathrm{sing}}\big|_{\xi^0}\big) \;=\; -\hbar\,\{S_{\mathrm{cl}}, \mathcal{D}_{\mathrm{dil},1}\} - \vartheta\hbar\,\frac{3g^2 C_2(\fg)}{32\pi^2}\int\dd^4x\,\kappa_{AB}F_{\mu\nu}{}^A F^{\mu\nu B},
+  \end{equation}
+  where the $s_0$-exact term $\mathcal{D}_{\mathrm{dil},1} = -\vartheta C_2(\fg)\alphag(-\frac{1}{2}\tilde{\mathcal{N}}_V + \frac{1}{2}\mathcal{N}_\lambda - \mathcal{N}_\ghc)$ generates the one-loop field anomalous dimensions, whereas the second term equals $+\frac{3g^2 C_2(\fg)}{16\pi^2}\vartheta\hbar\,g\partial_g S_{\mathrm{cl}} \notin \im s_0$ and survives as the trace anomaly $\beta_1(g) = -\frac{3g^3 C_2(\fg)}{16\pi^2}$.
+  \item \textbf{Chiral $\mathrm{U}(1)_R$ rotation ($\vartheta_R$):} Because $[\gamma_5, \hat{\gamma}^m] = 0$, the evanescent gaugino kinetic term fails to cancel under $\delta_R\lambda = \ii\vartheta_R\gamma_5\lambda$, producing $\Delta_{\mathrm{chiral},0}[\vartheta_R] = \ii\int\dd^dx\,\vartheta_R\,\kappa_{AB}\bar{\lambda}^{\mathcal{A}A}(\hat{\gamma}^m\gamma_5)_{\mathcal{A}}{}^{\mathcal{B}}(\hat{\nabla}_m\lambda_{\mathcal{B}})^B$. At one loop, its $\bar{\lambda}\lambda$ bubble and $VV$ Adler--Bell--Jackiw triangle~\cite{Adler,BellJackiw} evaluate via $\lim_{d\to 4}\int\frac{\dd^d\ell}{(2\pi)^d}\frac{\hat{\ell}^2}{(\ell^2+\Delta)^3} = -\frac{1}{32\pi^2}$ to
+  \begin{equation}\label{eq:fate-chiral}
+  \begin{aligned}
+    \lim_{\eps\to 0}\Delta_{\mathrm{chiral},0}[\vartheta_R]\big|_{\text{1-loop}} &\;=\; 2\hbar C_2(\fg)\alphag\int\dd^4x\,\vartheta_R\,\partial_\mu J_R^\mu\\
+    &\quad + \frac{\ii\hbar g^2 C_2(\fg)}{32\pi^2}\int\dd^4x\,\vartheta_R\,\varepsilon^{\mu\nu\rho\tau}\kappa_{AB}F_{\mu\nu}{}^A F_{\rho\tau}{}^B.
+  \end{aligned}
+  \end{equation}
+  The first piece is absorbed into a finite multiplicative renormalization $(1 - 2\hbar C_2(\fg)\alphag)J_R^\mu$ of the axial current, whereas the topological Pontryagin density represents a nonzero class in $H^1(\Oloc, s_0)$.
+  \item \textbf{Supersymmetry ($\xi$):} As proved in Theorem~\ref{thm:one-loop-ct}, $\Fin(\Delta_0)_{\text{1-loop}} = -\{S_{\mathrm{cl}}, S_1^{\mathrm{susy}}\}$ lies entirely in $\im s_0$: its cohomology class in $H^1(\Oloc, s_0)$ vanishes identically! Absorbing it into $\hbar S_1 = S_1^{\mathrm{susy}}$ restores $\shb^2 = 0$, while $S_1^{\mathrm{susy}}$ subsequently feeds into composite-operator variations through the finite action-counterterm channel $\FS(\mathcal{O}) = \{S_1, \mathcal{O}\}$ of Theorem~\ref{thm:origin}.
+\end{enumerate}
+\end{example}
+
+Table~\ref{tab:three-fates} summarizes this cohomological dichotomy across the three classical symmetries.
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}llll>{\raggedright\arraybackslash}X@{}}
+\toprule
+Symmetry & Evanescent $d$-defect & Exact $\im s_0$ piece & Class in $H^1(\Oloc,s_0)$ & Quantum fate \\
+\midrule
+Dilatation ($\vartheta$) & $\eps\vartheta\,g\partial_g S_0$ & $\mathcal{D}_{\mathrm{dil},1}$ (anom.\ dim.) & $-\frac{3\hbar g^2 C_2(\fg)}{8\pi^2}\vartheta S_V \neq 0$ & Trace anomaly ($\beta_1 \neq 0$) \\
+Chiral $\mathrm{U}(1)_R$ & $\ii\!\int\!\vartheta_R\bar{\lambda}\hat{\gamma}^m\gamma_5\hat{\nabla}_m\lambda$ & Factor $1 - 2\hbar C_2(\fg)\alphag$ & $+\frac{\ii\hbar g^2 C_2(\fg)}{32\pi^2}\!\int\!\vartheta_R\varepsilon F F \neq 0$ & ABJ chiral anomaly \\
+SUSY ($\xi$) & $\Delta_{\mathrm{SUSY}} + \Delta_0|_{\xi^2}$ & $-\{S_{\mathrm{cl}}, S_1^{\mathrm{susy}}\}$ & $0 \in H^1(\Oloc, s_0)$ & Restored ($\shb^2 = 0$) \\
+\bottomrule
+\end{tabularx}
+\caption{Comparison of the three evanescent symmetry defects in one-loop pure $\mathcal{N}=1$ super Yang--Mills, where $\varepsilon FF := \varepsilon^{\mu\nu\rho\tau}\kappa_{AB}F_{\mu\nu}{}^A F_{\rho\tau}{}^B$.}
+\label{tab:three-fates}
+\end{table}

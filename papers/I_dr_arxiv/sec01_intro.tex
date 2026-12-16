@@ -1,0 +1,87 @@
+% ============================================================================
+% Section 1: Introduction
+% ============================================================================
+\section{Introduction}\label{sec:intro}
+
+In a four-dimensional $\mathcal{N}=1$ supersymmetric gauge theory with compact gauge group $G$ and renormalizable chiral matter in a unitary representation $\cR$, classical half-BPS (semi-chiral) local operators are annihilated by a chosen chiral supercharge $Q_-$ modulo gauge transformations. At the quantum level, ultraviolet divergences and composite-operator renormalization deform this classical cohomology into a loop-corrected Batalin--Vilkovisky (BV) differential
+\begin{equation}\label{eq:intro-shbar}
+  \shb \;=\; s_0 + \hbar\,s_1 + \hbar^2\,s_2 + \cdots, \qquad \shb^2 \;=\; 0,
+\end{equation}
+whose associated spectral sequence $(\BPS_r, d_r)$ governs which composite words remain protected at $r$ loops and which pairs lift through anomalous pairings~\cite{Konishi,KonishiShizuya,CDSW,ChangYin,ChangLin,BGKWWY}. Computing the differentials $s_n$ directly in the physical four-dimensional gauge-fixed path integral---without passing through an auxiliary holomorphic twist, dimensional reduction with unphysical $\eps$-scalars, or conjectural cohomological ans\"atze---has remained an open analytical challenge.
+
+Three concrete field-theoretic obstacles stand in the way of a direct four-dimensional perturbative construction of $\shb$:
+\begin{enumerate}
+  \item \textbf{Inevitable symmetry breaking at nonzero regulator.} Off-shell closure of the classical supersymmetry algebra in Wess--Zumino gauge relies on four-dimensional Fierz identities such as $(\sigma^\mu)_{a\dot{a}}(\sigma_\mu)_{b\dot{b}} = -2\,\varepsilon_{ab}\varepsilon_{\dot{a}\dot{b}}$. In $d = 4 - 2\eps$ dimensions, the Clifford algebra enlarges and these Fierz identities fail by evanescent operators supported in the $(d-4)$-dimensional subspace, while dimensional reduction (DRED) introduces sterile scalar partners whose evanescent Yukawa and quartic counterterms must be tracked separately~\cite{Siegel1979,DuganGrinstein,Stockinger2005}. Worse still, when chiral matter transforms in a complex gauge representation, a non-anticommuting $\gamma_5$ breaks classical BRST invariance in the evanescent fermion kinetic sector~\cite{BM1977,BIMS2020,BIKMS2021,BIKMSW2023}.
+  \item \textbf{Nonlinear gauge-fixing and antifield mixing.} Because Wess--Zumino supersymmetry closes solely modulo field-dependent gauge transformations and equations of motion, a gauge-fixed supercharge mixes physical gluons, gauginos, Faddeev--Popov ghosts, and BV antifields. Composite BPS letters therefore require antifield completions (such as $\ft{}_A = \kappa_{AB}f_{++}{}^B + 2\ii\lambda^{\ddagger-}{}_A$), and any consistent renormalization of composite products $[\mathcal{O}_1\mathcal{O}_2]$ must separate genuine loop-induced cohomology differentials from scheme-dependent finite action counterterms $S_n$ and local operator-mixing counterterms $\delta_n\mathcal{O}$.
+  \item \textbf{Combinatorial explosion of multi-loop BPHZ subtractions and evanescent poles.} At $n$ loops, naive composite-operator insertions generate overlapping subdivergences, nonlocal logarithms $\log(p^2/\mu^2)$, and evanescent $1/\eps^k$ counterterms. Proving that all poles and nonlocal logarithms cancel in $\shb\mathcal{O}$ to leave a strictly local differential operator---and evaluating that local operator explicitly across arbitrary derivative towers and loop orders---requires controlling both the Zimmermann forest formula and all-loop algebraic Ward identities simultaneously.
+\end{enumerate}
+
+In this paper we resolve all three obstacles within the Breitenlohner--Maison--'t~Hooft--Veltman (BMHV) dimensional regularization scheme~\cite{BM1977} with minimal subtraction (MS) in Lorenz--Feynman gauge, working directly with the four-dimensional off-shell BV field content and zero sterile $\eps$-scalars. Figure~\ref{fig:intro-overview} summarizes the logical architecture connecting the regularized BV master defect to the one-loop off-shell differentials, the regulator No-Go theorem, and the all-loop holomorphic fan kernel.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  box/.style={draw=DeepNavy, line width=0.65pt, fill=SoftIce, rounded corners=2pt, align=center, inner sep=4.5pt, font=\footnotesize},
+  res/.style={draw=BrickRed!85!black, line width=0.8pt, fill=WarmCream, rounded corners=2pt, align=center, inner sep=4.5pt, font=\footnotesize},
+  arr/.style={->, line width=0.65pt, draw=DeepNavy}
+]
+  \node[box, text width=4.3cm] (bmhv) at (0, 2.2) {
+    \textbf{BMHV Off-Shell BV Action $S_0$}\\
+    $g^{MN} = \bar{g}^{\mu\nu} \oplus \hat{g}^{mn}$, $[\gamma_5,\hat{\gamma}^m]=0$\\
+    Evanescent defects $\Delta_0$, $\Esharp(\mathcal{O})$ (\S\ref{sec:setup})
+  };
+  \node[box, text width=4.3cm] (rme) at (5.4, 2.2) {
+    \textbf{Master-Equation Restoration}\\
+    Finite counterterm $S_1^{\mathrm{susy}}$ (\S\ref{sec:restoration})\\
+    All-loop closure under $\tr_{\cR}(t_A\{t_B,t_C\})=0$ (\S\ref{sec:allloops})
+  };
+  \node[res, text width=4.4cm] (origin) at (10.85, 2.2) {
+    \textbf{Nilpotent $\shb^2 = 0$ \& Four-Origin Formula}\\
+    $\hbar s_1\mathcal{O} = \Cop + \Cdef + \hbar\FS + \hbar\FO$\\
+    Pole locking \& scheme invariance (\S\ref{sec:setup})
+  };
+
+  \node[box, text width=4.3cm] (oneloop) at (0, -1.75) {
+    \textbf{Exact One-Loop Differential $s_1$}\\
+    Pure SYM derivative towers \& free-Lie\\
+    open-colour $g^2,g^3,g^4$ proof (\S\ref{sec:puresym});\\
+    Single-Majorana chiral matter (\S\ref{sec:matter})
+  };
+  \node[res, text width=4.3cm] (nogo) at (5.4, -1.75) {
+    \textbf{No-Go for Symmetric Regulators}\\
+    Scheme-independent Konishi invariant\\
+    $\mathfrak{K} = \mathrm{ev}_\theta(s_1\mathcal{K}) \neq 0$ forces\\
+    $\Esharp \neq 0$, $\Delta_\eps\circ\sharp \neq 0$, or $D_\eps \neq \mathrm{O}(\hbar^2)$ (\S\ref{sec:nogo})
+  };
+  \node[res, text width=4.4cm] (fan) at (10.85, -1.75) {
+    \textbf{All-Loop Holomorphic Fan Kernel}\\
+    Cut-forest localization $\to$ simplex $R_n$\\
+    $\vol(R_n) = [(n!)^2(n+1)!]^{-1}$ (\S\ref{sec:allloops})\\
+    Two-loop pure-SYM check (\S\ref{sec:twoloop})
+  };
+
+  \draw[arr] (bmhv.east) -- (rme.west);
+  \draw[arr] (rme.east) -- (origin.west);
+  \draw[arr] ([xshift=-0.7cm]origin.south) -- ++(0,-0.62) -| (oneloop.north);
+  \draw[arr] (oneloop.east) -- (nogo.west);
+  \draw[arr] ([xshift=0.35cm]origin.south) -- ([xshift=0.35cm]fan.north);
+  \draw[arr] (oneloop.south) -- ++(0,-0.42) -| (fan.south);
+\end{tikzpicture}
+\caption{Causal flow of the manuscript. Evanescent lift and master-equation defects in BMHV dimensional regularization localize against ultraviolet $1/\eps$ poles to produce the finite quantum BV differential $\shb$, driving the exact one-loop open-colour and chiral-matter differentials, the regulator No-Go theorem, and the all-loop simplex fan kernel.}
+\label{fig:intro-overview}
+\end{figure}
+
+Our results follow a strictly deductive sequence:
+\begin{itemize}
+  \item \textbf{Four-origin decomposition and pole locking (\S\ref{sec:setup}).} Formulating composite-operator renormalization through a multiplicative spinor $u$-lift $\sharp : \mathcal{F} \to \mathcal{F}_d$ and the Breitenlohner--Maison quantum action principle~\cite{BM1977}, we prove that once the renormalized master equation holds, $\shb$ is strictly local and nilpotent ($\shb^2 = 0$), inducing a scheme-invariant BPS spectral sequence $(\BPS_r, d_r)$. At one loop, every evanescent ultraviolet pole cancels identically against MS singular counterterms (Proposition~\ref{prop:sing-cancel}), leaving the exact four-origin decomposition (Theorem~\ref{thm:origin})
+  \begin{equation}\label{eq:intro-four-origin}
+    \hbar\,s_1\mathcal{O} \;=\; \Cop(\mathcal{O}) + \Cdef(\mathcal{O}) + \hbar\,\FS(\mathcal{O}) + \hbar\,\FO(\mathcal{O}),
+  \end{equation}
+  where $\Cop$ arises from the evanescent operator-lift defect $\Esharp(\mathcal{O}) = \{S_0,\mathcal{O}^\sharp\}_d - (s_0\mathcal{O})^\sharp$, $\Cdef$ arises from the evanescent classical master-equation defect $\Delta_0 = \frac{1}{2}\{S_0,S_0\}_d$, and $\FS, \FO$ encode finite action and operator counterterms.
+  \item \textbf{One-loop master-equation restoration and exact open-colour pure-SYM differential (\S\ref{sec:restoration}--\S\ref{sec:puresym}).} In pure $\mathcal{N}=1$ super Yang--Mills theory we evaluate all twelve gluon--gaugino supersymmetry Ward graphs and all defect-cut subgraphs of $\Delta_0$ (including its quadratic-$\xi$ antifield sector $\Delta_0|_{\xi^2}$), obtaining the explicit finite local counterterm $S_1^{\mathrm{susy}}$ that restores the one-loop Slavnov--Taylor master equation and contrasting it directly against the unremovable trace and Adler--Bell--Jackiw chiral $\mathrm{U}(1)_R$ anomalies. Using $S_1^{\mathrm{susy}}$, we compute $s_1$ across every holomorphic derivative pattern on $(\ghc^A, \ft{}_A)$ as an integral over the two-dimensional simplex $R_1$ (Theorem~\ref{thm:alld}). By reducing all $712$ off-shell open-colour Feynman graphs of $s_1(\ft{}_A\ft{}_B)$ through order $g^4$ symbolically over $\QQ[C_2(\fg)]$ onto the canonical $(k-2)!$-dimensional Del~Duca--Dixon--Maltoni (DDM) half-ladder Jacobi basis~\cite{KleissKuijf,DDM}, we establish exact off-shell gauge covariantization $\partial_{+\dot{a}} \mapsto \nabla_{+\dot{a}}$ for every compact Lie algebra $\fg$ without numerical Lie-algebra specialization (Theorem~\ref{thm:puresym-s1}).
+  \item \textbf{Single-Majorana chiral matter and the No-Go theorem for symmetric regulators (\S\ref{sec:matter}--\S\ref{sec:nogo}).} Packaging each chiral multiplet into a single $d$-dimensional Majorana spinor $\Psi^I$ with chiral $\gamma_5$ projections---introducing zero unphysical sterile fields---we prove that the evanescent BRST defect $\Delta_{\mathrm{BRST}}$ carries the symmetric generator combination $\delta_{IL}(t_C)^L{}_J + \delta_{JL}(t_C)^L{}_I$ and cancels identically against $\Delta_{\mathrm{SUSY}}$ on gauge-singlet Konishi pairs. Evaluating all sixteen BPS letter pairs yields the complete one-loop chiral-matter differential (Theorem~\ref{thm:general-s1}), within which the holomorphic superpotential $W(\phi)$ drops out of $d_1$ entirely and the $\mathcal{N}=4$ Konishi lift emerges directly as $6a B_V$ without the Dugan--Grinstein evanescent $\eps$-scalar shift required in DRED. Evaluating $s_1(\bar{\phi}_I\psit{}^I)$ at a linear-ghost BPS field configuration then defines a nonzero, scheme-independent Konishi invariant $\mathfrak{K} \neq 0$, proving that any perturbative regularization compatible with renormalization theory necessarily breaks at least one of operator lift, BV measure, or master equation at $\eps \neq 0$ (Theorem~\ref{thm:nogo}).
+  \item \textbf{All-loop cut-forest localization, holomorphic fan kernel, and two-loop dynamical verification (\S\ref{sec:allloops}--\S\ref{sec:twoloop}).} Under the cubic gauge-anomaly cancellation condition $\tr_{\cR}(t_A\{t_B,t_C\}) = 0$, local BRST--supersymmetry cohomology $H^1(\Oloc, s_0)$ guarantees all-loop restorability of the renormalized master equation~\cite{MPW,Brandt}. Applying Zimmermann's forest formula to graphs containing a single Dirac-delta antibracket rail, we prove that all subdivergences avoiding the cut cancel to leave pure local evanescent cores (Theorem~\ref{thm:cut-forest}). At fixed MS operator subtraction, we then combine a grading gap inequality on linear jets with nested-subset Ward cancellations and an angular cone boundary-flux identity in momentum space to prove the All-Loop Holomorphic Fan Theorem (Theorem~\ref{thm:fan}): the $(n+1)\to 2$ linear-jet projection of $s_n$ is given at every loop order $n \ge 1$ by an integral over a $2n$-dimensional simplex $R_n$ of volume $\vol(R_n) = [(n!)^2(n+1)!]^{-1}$, which covariantizes onto the $n$-th spectral-sequence differential $d_n$ on chain-closed BPS sectors. Section~\ref{sec:twoloop} verifies this all-loop prediction directly against the $26{,}544$-graph two-loop pure super Yang--Mills calculation on ordered open-colour curvature triples, confirming the exact cancellation of $\eps^{-2}$, $\eps^{-1}\log m^2$, $\log m^2$, $\log^2 m^2$, and $\zeta(2)$ terms and reproducing $\vol(R_2) = 1/24$.
+\end{itemize}
+
+Appendices~\ref{app:conventions} and~\ref{app:glueball} compile our self-contained Euclidean spinor, bispinor, and Lie-algebra identities together with a complete graph-by-graph evaluation of the one-loop glueball counterterm cancellation. Self-contained computer-algebra scripts verifying the rational free-Lie-algebra open-colour reductions, $d=6$ Fierz and chiral-matter defects, and all-loop Ward and cone-flux identities are included in the ancillary directory \texttt{anc/}.

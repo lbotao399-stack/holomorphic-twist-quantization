@@ -1,0 +1,234 @@
+% ============================================================================
+% Section 5: General Chiral Matter in Single-Majorana BMHV and the N=4 Konishi Benchmark
+% ============================================================================
+\section{General Chiral Matter in Single-Majorana BMHV}\label{sec:matter}
+
+Extending four-dimensional $\mathcal{N}=1$ super Yang--Mills by chiral matter multiplets $(\phi^I, \psi_a{}^I, F^I)$ transforming in an arbitrary unitary representation $\cR$ of $G$ introduces a genuinely new quantum phenomenon whenever $\cR$ is complex: because left- and right-handed Weyl fermions transform in dual representations $t_A$ and $-t_A^*$, any $d$-dimensional continuation with non-anticommuting $\gamma_5$ encounters a nonvanishing evanescent BRST defect $\Delta_{\mathrm{BRST}} \neq 0$~\cite{BM1977,BIMS2020,BIKMSW2023}. In this section we formulate chiral matter via a single $d$-dimensional Majorana spinor per multiplet (introducing zero unphysical sterile fields), prove how $\Delta_{\mathrm{BRST}}$ and $\Delta_{\mathrm{SUSY}}$ conspire to cancel all non-covariant colour networks, evaluate $s_1$ on all sixteen BPS letter pairs, and benchmark the resulting Konishi anomaly against ten-dimensional dimensional reduction in $\mathcal{N}=4$ super Yang--Mills.
+
+\subsection{Single-Majorana Continuation and the Symmetric-Generator BRST Defect}\label{subsec:single-majorana}
+
+Let $(t_A)^I{}_J$ be Hermitian generators of $\fg$ on a finite-dimensional unitary representation $\cR$ ($[t_A, t_B] = \ii C^C{}_{AB}t_C$), with Hermitian metric $\delta_{IJ}$ and inverse $\delta^{IJ}$. Denote renormalizable cubic superpotential couplings by $y_{IJK} := \partial_I\partial_J\partial_K W(\phi)$ and $\bar{y}^{IJK} := \partial^I\partial^J\partial^K\Wb(\bar{\phi})$.
+
+\begin{zkmodule}{Single-Majorana Packaging of Chiral Fermions Without Sterile Partners}{bmhv-single-majorana-chiral-matter}
+In standard Weyl-to-Dirac BMHV treatments of chiral gauge theories~\cite{BIMS2020,BIKMSW2023}, each two-component Weyl fermion is embedded into a four-component Dirac fermion by adding a free sterile right-handed spectator field in $d$ dimensions. For a complex $\mathcal{N}=1$ chiral multiplet, however, the physical four-dimensional theory \emph{already} possesses both the chiral Weyl spinor $\psi_a{}^I \in \cR$ and its conjugate antichiral Weyl spinor $\bar{\psi}^{\dot{a}}{}_I \in \cR^*$. Packaging the pair directly into a single $d$-dimensional Majorana spinor
+\begin{equation}\label{eq:single-majorana-Psi}
+  \Psi_\alpha{}^I \big|_{d=4} \;:=\; \big(\ii\psi_a{}^I,\; -\ii\delta^{IJ}\bar{\psi}^{\dot{a}}{}_J\big)_\alpha, \qquad
+  \bar{\Psi}^{\mathcal{A}I} \;:=\; \Psi_{\mathcal{B}}{}^I C_d^{\mathcal{B}\mathcal{A}}, \qquad
+  P_{L,R} \;:=\; \frac{1}{2}(\mathbf{1} \pm \gamma_5),
+\end{equation}
+equips $\Psi_{\mathcal{A}}{}^I$ with a non-degenerate $d$-dimensional kinetic term $-\frac{1}{2}\delta_{IJ}\bar{\Psi}^{\mathcal{A}I}(\gamma^M)_{\mathcal{A}}{}^{\mathcal{B}}(\nabla_M\Psi_{\mathcal{B}})^J$ and chiral gauge generator $(\mathcal{T}_A)^I{}_J := (t_A)^I{}_J P_L - \delta^{IK}(t_A)^L{}_K\delta_{LJ} P_R$ while introducing \emph{zero} sterile degrees of freedom.
+\end{zkmodule}
+
+Adding the $d$-dimensional chiral-matter Lagrangian and antifield couplings to the pure-SYM BV action~\eqref{eq:S0} gives $S_0^{\mathrm{tot}} = S_0 + \int\dd^dx\,\mathcal{L}_d + S_{\mathrm{matter},\ddagger}$, where $(\nabla_M\Psi)^I = \partial_M\Psi^I - \ii g V_M{}^A(\mathcal{T}_A)^I{}_J\Psi^J$ and
+\begin{equation}\label{eq:matter-Ld}
+\begin{aligned}
+  \mathcal{L}_d \;=\;& (\nabla_M\bar{\phi})_I(\nabla^M\phi)^I - \frac{1}{2}\delta_{IJ}\bar{\Psi}^{\mathcal{A}I}(\gamma^M)_{\mathcal{A}}{}^{\mathcal{B}}(\nabla_M\Psi_{\mathcal{B}})^J - \bar{F}_I F^I + g D^A\bar{\phi}_J(t_A)^J{}_I\phi^I - F^I\partial_I W - \bar{F}_I\partial^I\Wb\\
+  &- \sqrt{2}g\,\bar{\phi}_J(t_A)^J{}_I\,\bar{\lambda}^{\mathcal{A}A}(P_L)_{\mathcal{A}}{}^{\mathcal{B}}\Psi_{\mathcal{B}}{}^I
+  + \sqrt{2}g\,\phi^I\delta_{JK}(t_A)^J{}_I\,\bar{\lambda}^{\mathcal{A}A}(P_R)_{\mathcal{A}}{}^{\mathcal{B}}\Psi_{\mathcal{B}}{}^K\\
+  &- \frac{1}{2}\partial_I\partial_J W\,(P_L\Psi)^{\mathcal{A}I}(P_L\Psi)_{\mathcal{A}}{}^J
+  - \frac{1}{2}\partial^I\partial^J\Wb\,\delta_{IK}\delta_{JL}(P_R\Psi)_{\mathcal{A}}{}^K(P_R\Psi)^{\mathcal{A}L}.
+\end{aligned}
+\end{equation}
+Because $C_d^{\mathcal{A}\mathcal{C}}(\hat{\gamma}^m\gamma_5)_{\mathcal{C}}{}^{\mathcal{B}}$ is symmetric in $(\mathcal{A},\mathcal{B})$ whereas $C_d^{\mathcal{A}\mathcal{C}}\hat{\gamma}^m_{\mathcal{C}}{}^{\mathcal{B}}$ is antisymmetric, the symmetric part of $\mathcal{T}_A$ drops out of the evanescent gluon interaction inside~\eqref{eq:matter-Ld}, leaving
+\begin{equation}\label{eq:L-hatV}
+  -\frac{1}{2}\delta_{IJ}\bar{\Psi}^I\hat{\gamma}^m(\hat{\nabla}_m\Psi)^J \;=\; -\frac{1}{2}\delta_{IJ}\bar{\Psi}^I\hat{\gamma}^m\hat{\partial}_m\Psi^J + \mathcal{L}_{\hat{V}}, \qquad
+  \mathcal{L}_{\hat{V}} \;:=\; \frac{\ii g}{4}\big(\delta_{IL}(t_A)^L{}_J - \delta_{JL}(t_A)^L{}_I\big)\bar{\Psi}^I\hat{\gamma}^m\hat{V}_m{}^A\Psi^J.
+\end{equation}
+The BRST and supersymmetry transformations encoded in $S_{\mathrm{matter},\ddagger}$ are $s_{\mathrm{BRST}}\Psi^I = -\ii g\ghc^C(\mathcal{T}_C)^I{}_J\Psi^J$, $Q_\xi\phi^I = +\sqrt{2}\,\bar{\xi}P_L\Psi^I$, $Q_\xi\bar{\phi}_I = Q_\xi F^I = 0$, $Q_\xi\Psi^I = \sqrt{2}\,P_L\xi\,F^I - \sqrt{2}\,\delta^{IJ}\gamma^M P_L\xi\,(\nabla_M\bar{\phi})_J$, and $Q_\xi\bar{F}_I = -\sqrt{2}\,\delta_{IJ}\bar{\xi}P_L(\bar{\gamma}^\mu(\nabla_\mu\Psi)^J + \hat{\gamma}^m\hat{\partial}_m\Psi^J) - 2g\bar{\phi}_J(t_A)^J{}_I\bar{\xi}P_L\lambda^A$. Specializing $\xi_\alpha = (-1,0,0,0)_\alpha$ and choosing the test projector $\zeta_\alpha = (0,-1,0,0)_\alpha$ (so $\bar{\zeta}^\alpha = (1,0,0,0)^\alpha$) yields the completed matter BPS letters $(\bar{\phi}_I, \psit{}^I)$:
+\begin{equation}\label{eq:matter-bps-letters}
+  \psit{}^I \;:=\; -\ii\,\bar{\zeta}^\alpha\Psi_\alpha{}^I - \ii\sqrt{2}\,\bar{F}^{\ddagger I}, \qquad
+  s_0\bar{\phi}_I \;=\; \ii g\ghc^A\bar{\phi}_J(t_A)^J{}_I, \qquad
+  s_0\psit{}^I \;=\; -\ii g\ghc^A(t_A)^I{}_J\psit{}^J - \ii\sqrt{2}\,\partial^I\Wb(\bar{\phi}),
+\end{equation}
+while the completed curvature differential acquires the matter source $s_0\ft{}_A = g C^C{}_{AB}\ghc^B\ft{}_C - 2\sqrt{2}g\,\bar{\phi}_J(t_A)^J{}_I\psit{}^I$. Crucially, under the $u$-lift~\eqref{eq:u-lift}, both matter letters have \emph{vanishing} operator-lift defect: $\Esharp(\bar{\phi}_I) = \Esharp(\psit{}^I) = 0$.
+
+\begin{lemma}{Symmetric-Generator Structure of the Evanescent Matter BRST Defect}{brst-general}
+For the single-Majorana chiral-matter action~\eqref{eq:matter-Ld}, the $\mathrm{O}(\xi^0)$ classical master-equation defect is
+\begin{equation}\label{eq:delta-brst-matter}
+  \Delta_{\mathrm{BRST}} \;=\; \Delta_0\big|_{\xi^0} \;=\; \frac{\ii g}{2}\int\dd^dx\,\ghc^C\big(\delta_{IL}(t_C)^L{}_J + \delta_{JL}(t_C)^L{}_I\big)\,\bar{\Psi}^{\mathcal{A}I}(\hat{\gamma}^m\gamma_5)_{\mathcal{A}}{}^{\mathcal{B}}(\hat{\nabla}_m\Psi_{\mathcal{B}})^J.
+\end{equation}
+In particular, whenever $\cR$ is a real representation written in an orthogonal real basis (where $\delta_{IL}(t_C)^L{}_J + \delta_{JL}(t_C)^L{}_I = 0$), $\Delta_{\mathrm{BRST}} = 0$ and $\CdefB = 0$ identically at every $d$.
+\end{lemma}
+
+\begin{proof}
+All scalar, Yukawa, and superpotential terms in~\eqref{eq:matter-Ld} are strictly BRST invariant in every dimension $d$, and covariant differentiation commutes with BRST transformations ($s_{\mathrm{BRST}}(\nabla_M\Psi)^J = -\ii g\ghc^C(\mathcal{T}_C)^J{}_K(\nabla_M\Psi)^K$). Varying the fermion kinetic term using $C_d^{\mathcal{C}\mathcal{A}}(P_L)_{\mathcal{C}}{}^{\mathcal{B}} = (P_L)_{\mathcal{C}}{}^{\mathcal{A}}C_d^{\mathcal{C}\mathcal{B}}$, $\bar{\gamma}^\mu P_L = P_R\bar{\gamma}^\mu$, and $\hat{\gamma}^m P_L = P_L\hat{\gamma}^m$ annihilates the four-dimensional $M = \mu$ terms identically and projects the evanescent $M = m$ kinetic variation onto $(\delta_{IL}(t_C)^L{}_J + \delta_{JL}(t_C)^L{}_I)\bar{\Psi}^I\hat{\gamma}^m\gamma_5(\hat{\nabla}_m\Psi)^J$, establishing~\eqref{eq:delta-brst-matter}.
+\end{proof}
+
+\begin{proposition}{Cohomological Equivalence With the $\mathcal{L}_{\hat{V}}$-Free Continuation}{scheme-hatV}
+Denote by $S_0^{\mathrm{A}} := S_0^{\mathrm{tot}} - \int\dd^dx\,\mathcal{L}_{\hat{V}}$ the continuation omitting the evanescent gluon--fermion coupling~\eqref{eq:L-hatV}, assuming both $S_{\mathrm{tot}}$ and $S_{\mathrm{tot}}^{\mathrm{A}}$ satisfy~\eqref{eq:rme} at matched four-dimensional couplings. Then $\mathcal{L}_{\hat{V}}|_{d=4} = 0$, and the resulting quantum BV differentials are conjugate via $\shb^{\mathrm{A}} = R^{-1}\shb R$ ($s_1^{\mathrm{A}} - s_1 = [s_0, (\cdot)_1]$), inducing identical spectral-sequence differentials $(\BPS_r, d_r)$.
+\end{proposition}
+
+\begin{proof}
+Because $\hat{\gamma}^m|_{d=4} = 0$, $\mathcal{E} = -\int\dd^dx\,\mathcal{L}_{\hat{V}}$ is purely evanescent and Proposition~\ref{prop:freedoms-continuations}(iii) applies directly.
+\end{proof}
+
+\subsection{Open-Colour Konishi Cancellation and All Sixteen BPS Matter Pairs}\label{subsec:matter-16}
+
+Consider first the open-colour Konishi pair $\bar{\phi}_I(x')\psit{}^J(x'')$. Because $\Esharp(\bar{\phi}_I\psit{}^J) = 0$ and $\FS = \FO = 0$, its entire one-loop differential comes from the bulk defect cut $\Cdef = \CdefS + \CdefB$, represented by the three triangles of Figure~\ref{fig:konishi-3}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\scriptsize, s09tag/.style={font=\scriptsize\bfseries, color=DeepNavy, anchor=west, inner sep=0pt}, s09lab/.style={font=\scriptsize, inner sep=1pt}]
+  \begin{scope}[shift={(0,0)}]
+    \node[s09tag] at (-1.0,0.95) {(a1)};
+    \node[fins] (O) at (0,0) {}; \node[s09lab, left] at (-0.18,0) {$\bar{\phi}_I\psit{}^J$};
+    \coordinate (S1) at (1.0,0.42); \coordinate (S) at (1.5,0.62); \coordinate (Y) at (1.5,-0.62);
+    \draw[ffer] (O) -- (S1); \draw[fcut] (S1) -- (S); \fxi{S1}{120}{0.3cm}
+    \draw[ffer] (S) -- (Y); \draw[fbos] (Y) -- (O);
+    \draw[ffer] (2.3,0.85) -- (S); \node[s09lab, right] at (2.3,0.85) {$\bar{\lambda}^C$};
+    \draw[ffer] (2.3,-0.85) -- (Y); \node[s09lab, right] at (2.3,-0.85) {$\bar{\lambda}^E$};
+    \node[fvtx] at (S) {}; \node[fvtx] at (Y) {};
+    \node[s09lab] at (1.10,-1.20) {$\CdefS$: rail $= \Delta_{\mathrm{SUSY}}$};
+  \end{scope}
+  \begin{scope}[shift={(5.4,0)}]
+    \node[s09tag] at (-1.0,0.95) {(a2)};
+    \node[fins] (O) at (0,0) {}; \node[s09lab, left] at (-0.18,0) {$\bar{\phi}_I\psit{}^J$};
+    \coordinate (Y) at (1.5,0.62); \coordinate (B1) at (1.0,-0.42); \coordinate (B) at (1.5,-0.62);
+    \draw[fbos] (Y) -- (O); \draw[ffer] (Y) -- (B); \draw[fcut] (B) -- (B1); \draw[ffer] (B1) -- (O);
+    \draw[ffer] (2.3,0.85) -- (Y); \node[s09lab, right] at (2.3,0.85) {$\bar{\lambda}^C$};
+    \draw[fgho] (B) -- (2.3,-0.85); \node[s09lab, right] at (2.3,-0.85) {$\ghc^E$};
+    \node[fvtx] at (Y) {}; \node[fvtx] at (B) {};
+    \node[s09lab] at (1.10,-1.20) {$\CdefB$: rail $= \Delta_{\mathrm{BRST}}$};
+  \end{scope}
+  \begin{scope}[shift={(10.8,0)}]
+    \node[s09tag] at (-1.0,0.95) {(a3)};
+    \node[fins] (O) at (0,0) {}; \node[s09lab, left] at (-0.18,0) {$\bar{\phi}_I\psit{}^J$};
+    \coordinate (B1) at (1.0,0.42); \coordinate (B) at (1.5,0.62); \coordinate (Y) at (1.5,-0.62);
+    \draw[ffer] (O) -- (B1); \draw[fcut] (B1) -- (B); \draw[ffer] (B) -- (Y); \draw[fbos] (Y) -- (O);
+    \draw[fgho] (B) -- (2.3,0.85); \node[s09lab, right] at (2.3,0.85) {$\ghc^C$};
+    \draw[ffer] (2.3,-0.85) -- (Y); \node[s09lab, right] at (2.3,-0.85) {$\bar{\lambda}^E$};
+    \node[fvtx] at (B) {}; \node[fvtx] at (Y) {};
+    \node[s09lab] at (1.10,-1.20) {$\CdefB$: rail $= \Delta_{\mathrm{BRST}}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The three defect-cut triangles on the open-colour Konishi pair $\bar{\phi}_I(x')\psit{}^J(x'')$: (a1) $\Delta_{\mathrm{SUSY}}$ triangle closed by the Yukawa vertex $Y_2$; (a2)--(a3) the two orientations of the $\Delta_{\mathrm{BRST}}$ triangle.}
+\label{fig:konishi-3}
+\end{figure}
+
+Evaluating Figure~\ref{fig:konishi-3} exposes why tracking $\Delta_{\mathrm{BRST}}$ is indispensable for complex representations:
+\begin{itemize}
+  \item In panel~(a1), contracting the $\lambda\Psi\Psi$ Fierz defect of $\Delta_{\mathrm{SUSY}}$ with the Yukawa vertex $Y_2 = \sqrt{2}g\,\phi^I\delta_{LK}(t_E)^L{}_I\bar{\lambda}^E P_R\Psi^K$ produces an $\hat{\ell}^2$ triangle that evaluates via $\lim_{d\to 4}\int\frac{\dd^dl}{(2\pi)^d}\frac{\hat{l}^2}{(l^2+\Delta_r)^3} = -\frac{1}{32\pi^2}$ and $\bar{\lambda}_{\dot{a}}{}^C(p) \mapsto -\frac{\ii}{2}p_{+\dot{a}}\ghc^C(p)$ to the \emph{non-covariant} $\delta$-paired tensor
+  \begin{equation}\label{eq:konishi-a1}
+    \Gamma_{\mathrm{(a1)}} \;=\; -\frac{\ii\sqrt{2}\,g^2}{32\pi^2}\,\delta^{JL}\delta_{KF}(t_C)^K{}_I(t_E)^F{}_L\int_{R_1}\dd r_1\,\dd r_2\,\big(\partial_{+\dot{a}}\ghc^C\big)(x_1)\big(\partial_+{}^{\dot{a}}\ghc^E\big)(x_2).
+  \end{equation}
+  \item In panels~(a2) and~(a3), the symmetric generator $\delta_{IL}(t_C)^L{}_K + \delta_{KL}(t_C)^L{}_I$ inside $\Delta_{\mathrm{BRST}}$ of~\eqref{eq:delta-brst-matter} supplies \emph{both} the opposite sign of~\eqref{eq:konishi-a1} and the genuine matrix product $(t_C)^K{}_I(t_E)^J{}_K$:
+  \begin{equation}\label{eq:konishi-a23}
+    \Gamma_{\mathrm{(a2)}} + \Gamma_{\mathrm{(a3)}} \;=\; +\frac{\ii\sqrt{2}\,g^2}{32\pi^2}\Big(\delta^{JL}\delta_{KF}(t_C)^K{}_I(t_E)^F{}_L + (t_C)^K{}_I(t_E)^J{}_K\Big)\int_{R_1}\dd r_1\,\dd r_2\,\big(\partial_{+\dot{a}}\ghc^C\big)(x_1)\big(\partial_+{}^{\dot{a}}\ghc^E\big)(x_2).
+  \end{equation}
+  Adding~\eqref{eq:konishi-a1} and~\eqref{eq:konishi-a23} cancels the unphysical $\delta$-paired network identically for \emph{arbitrary} complex $\cR$, leaving the covariant Konishi differential
+  \begin{equation}\label{eq:konishi-open}
+  \begin{aligned}
+    s_1\big[\bar{\phi}_I(x')\,\psit{}^J(x'')\big] &\;=\; \frac{\ii\sqrt{2}\,g^2}{32\pi^2}\,(t_C)^K{}_I(t_E)^J{}_K\int_{R_1}\dd r_1\,\dd r_2\,\big(\partial_{+\dot{a}}\ghc^C\big)(x_1)\big(\partial_+{}^{\dot{a}}\ghc^E\big)(x_2)\\
+    &\;\equiv\; \frac{\ii\sqrt{2}\,g^2}{16\pi^2}\,(t_C)^K{}_I(t_E)^J{}_K\,\bar{\lambda}_{\dot{a}}{}^C\bar{\lambda}^{\dot{a}E}
+  \end{aligned}
+  \end{equation}
+  at $x' = x''$~\cite{Konishi,CDSW}. Notice that in an orthogonal real basis of a real representation, $\delta^{JL}\delta_{KF}(t_C)^K{}_I(t_E)^F{}_L = -(t_C)^K{}_I(t_E)^J{}_K$, so~(a1) alone already equals~\eqref{eq:konishi-open} while $\Gamma_{\mathrm{(a2)}} + \Gamma_{\mathrm{(a3)}} = 0$.
+\end{itemize}
+
+\begin{theorem}{One-Loop Differential on All Sixteen BPS Letter Pairs}{general-s1}
+For any compact gauge algebra $\fg$, unitary chiral-matter representation $\cR$, and renormalizable superpotentials $(W, \Wb)$, let $X, Y \in \{\ghc^A, \bar{\phi}_I, \psit{}^I, \ft{}_A\}$ and write $\{U, V\}_{\partial}(x_1,x_2) := (\partial_{+\dot{a}}U)(x_1)(\partial_+{}^{\dot{a}}V)(x_2)$ at the interpolated points~\eqref{eq:cell-phase}. On the connected two-letter linear-jet projection at orders $(g^2, g\Wb, gW)$, the bilocal one-loop differential satisfies $32\pi^2\,s_1^{\mathrm{conn}}[X(x')Y(x'')] \equiv \int_{R_1}\dd r_1\,\dd r_2\,K_{XY}(x_1,x_2)$ with exact kernels:
+\begin{equation}\label{eq:all16}
+\begin{aligned}
+  K_{\bar{\phi}_I\psit{}^J} &\;=\; \ii\sqrt{2}\,g^2\,(t_C)^K{}_I(t_E)^J{}_K\,\{\ghc^C, \ghc^E\}_{\partial}, \qquad
+  K_{\psit{}^I\bar{\phi}_J} \;=\; \ii\sqrt{2}\,g^2\,(t_C)^I{}_K(t_E)^K{}_J\,\{\ghc^C, \ghc^E\}_{\partial},\\
+  K_{\ghc^A\ft{}_B} &\;=\; -4g^2\,C^A{}_{FC}C^F{}_{BE}\,\{\ghc^C, \ghc^E\}_{\partial}, \qquad\;\;\;
+  K_{\ft{}_A\ghc^B} \;=\; -4g^2\,C^F{}_{AC}C^B{}_{FE}\,\{\ghc^C, \ghc^E\}_{\partial},\\
+  K_{\bar{\phi}_I\ft{}_B} &\;=\; -4g^2\,(t_E)^L{}_I(t_B)^K{}_L\,\{\ghc^E, \bar{\phi}_K\}_{\partial} + 4\ii g^2\,(t_F)^K{}_I C^F{}_{BE}\,\{\bar{\phi}_K, \ghc^E\}_{\partial},\\
+  K_{\ft{}_A\bar{\phi}_J} &\;=\; -4\ii g^2\,C^F{}_{AE}(t_F)^K{}_J\,\{\ghc^E, \bar{\phi}_K\}_{\partial} + 4g^2\,(t_A)^K{}_L(t_E)^L{}_J\,\{\bar{\phi}_K, \ghc^E\}_{\partial},\\
+  K_{\psit{}^I\ft{}_B} &\;=\; -4g^2\,(t_E)^I{}_L(t_B)^L{}_K\,\{\ghc^E, \psit{}^K\}_{\partial} + 4\ii g^2\,(t_F)^I{}_K C^F{}_{BE}\,\{\psit{}^K, \ghc^E\}_{\partial}\\
+  &\quad + 4\sqrt{2}\,g\,\bar{y}^{IKL}(t_B)^F{}_L\,\{\bar{\phi}_K, \bar{\phi}_F\}_{\partial},\\
+  K_{\ft{}_A\psit{}^J} &\;=\; 4\ii g^2\,C^F{}_{AE}(t_F)^J{}_K\,\{\ghc^E, \psit{}^K\}_{\partial} - 4g^2\,(t_A)^L{}_K(t_E)^J{}_L\,\{\psit{}^K, \ghc^E\}_{\partial}\\
+  &\quad - 4\sqrt{2}\,g\,(t_A)^K{}_L\bar{y}^{LJF}\,\{\bar{\phi}_K, \bar{\phi}_F\}_{\partial},\\
+  K_{\psit{}^I\psit{}^J} &\;=\; -2\ii g\,(t_E)^I{}_L\bar{y}^{LJK}\,\{\ghc^E, \bar{\phi}_K\}_{\partial} - 2\ii g\,\bar{y}^{IKL}(t_E)^J{}_L\,\{\bar{\phi}_K, \ghc^E\}_{\partial},\\
+  K_{\ft{}_A\ft{}_B} &\;=\; 4g^2\Big(C^E{}_{AF}C^F{}_{BG}\,\{\ft{}_E, \ghc^G\}_{\partial} - C^F{}_{AE}C^G{}_{BF}\,\{\ghc^E, \ft{}_G\}_{\partial}\Big)\\
+  &\quad - 8\sqrt{2}\ii g^2\Big((t_A)^L{}_K(t_B)^F{}_L\,\{\psit{}^K, \bar{\phi}_F\}_{\partial} - (t_A)^K{}_L(t_B)^L{}_F\,\{\bar{\phi}_K, \psit{}^F\}_{\partial}\Big),
+\end{aligned}
+\end{equation}
+while $K_{XY} = 0$ identically on the six remaining pairs $(\ghc,\ghc)$, $(\ghc,\bar{\phi})$, $(\bar{\phi},\ghc)$, $(\ghc,\psit)$, $(\psit,\ghc)$, and $(\bar{\phi},\bar{\phi})$. Moreover, every holomorphic superpotential coupling $y_{IJK} = \partial_I\partial_J\partial_K W$, mass term, and linear superpotential term drops out of $K_{XY}$ identically: $\partial K_{XY}/\partial y_{IJK} = 0$.
+\end{theorem}
+
+\begin{proof}
+\begin{proofpart}{Proof of uniform $R_1$ densities and $\delta$-paired cancellations across all $16$ pairs}
+Pushing every one-loop operator-cut and defect-cut diagram onto $R_1$ via Lemma~\ref{lem:cell-coords}, Table~\ref{tab:matter-16-densities} records the per-origin Feynman densities across all active colour/Yukawa networks and all $\delta$-paired non-covariant networks. In every covariant row the partial densities across $\Cop$, $\CdefS$, and $\CdefB$ (after box integration by parts $r_1 r_2 \equiv \frac{1}{4}r_1$ on the $\psit\ft$ mixing box) sum pointwise to $+1$ on $R_1$, whereas in every $\delta$-paired row $\CdefS$ and $\CdefB$ sum pointwise to $0$.
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.26}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xc@{}}
+\toprule
+Pair and colour/Yukawa network & Simplex density on $R_1$ by origin & Sum \\
+\midrule
+$\bar{\phi}_I\psit{}^J$, $(t_C)^K{}_I(t_E)^J{}_K$ vs.\ $\delta$-paired & Equations~\eqref{eq:konishi-a1}--\eqref{eq:konishi-a23} ($\CdefS + \CdefB$) & $1\,;\ 0$ \\
+$\psit{}^I\psit{}^J$, $(t_E)^I{}_L\bar{y}^{LJK}$ & $\CdefS$: $1 - r_1 - r_2\,$;\enspace $\CdefB$: $r_1 + r_2$ & $1$ \\
+$\psit{}^I\psit{}^J$, $\bar{y}^{IKL}(t_E)^J{}_L$ & $\CdefS$: $r_1\,$;\enspace $\CdefB$: $1 - r_1$ & $1$ \\
+$\psit{}^I\psit{}^J$, $\delta$-paired networks & $\CdefS$: $-(r_1+r_2), -(1-r_1)$;\enspace $\CdefB$: $+(r_1+r_2), +(1-r_1)$ & $0$ \\
+$\bar{\phi}_I\ft{}_B$, $(t_E)^L{}_I(t_B)^K{}_L$ & $\Cop$ (Yukawas): $1 - r_1 - r_2\,$;\enspace $\CdefS$: $r_1 + r_2$ & $1$ \\
+$\bar{\phi}_I\ft{}_B$, $\ii(t_F)^K{}_I C^F{}_{BE}$ & $\Cop$ (gaugino + scalar gluon): $1$ & $1$ \\
+$\ft{}_A\ft{}_B \to \psit\bar{\phi}$, $(t_A)^L{}_K(t_B)^F{}_L$ & $\Cop$: $(1 - r_1 - r_2) + r_1\,$;\enspace $\CdefS$: $r_2$ & $1$ \\
+$\psit{}^I\ft{}_B$, $(t_E)^I{}_L(t_B)^L{}_K$ vs.\ $\delta$-paired & $\Cop$: $1 - r_1 - r_2$, $\CdefB$: $r_1 + r_2$;\enspace $\delta$-paired: $\mp(r_1+r_2)$ & $1\,;\ 0$ \\
+$\psit{}^I\ft{}_B$, $\ii(t_F)^I{}_K C^F{}_{BE}$ & $\Cop$: $1 - \frac{3}{4}r_1$;\enspace $\CdefS$: $\frac{1}{4}r_1$;\enspace $\CdefB$ (tri $+$ box): $\frac{1}{4}r_1 + \frac{1}{4}r_1$ & $1$ \\
+$\psit{}^I\ft{}_B$, $\delta$-paired $C^F{}_{BE}$ & $\Cop$: $-\frac{1}{4}r_1$;\enspace $\CdefS$: $-\frac{1}{4}r_1$;\enspace $\CdefB$ (tri $+$ box): $+\frac{1}{4}r_1 + \frac{1}{4}r_1$ & $0$ \\
+$\psit{}^I\ft{}_B$, $\bar{y}^{IKL}(t_B)^F{}_L$ & $\Cop$: $1 - r_1 - r_2\,$;\enspace $\CdefS[\Wb]$: $r_1\,$;\enspace $\CdefS[g]$: $r_2$ & $1$ \\
+\bottomrule
+\end{tabularx}
+\caption{Decomposition of the one-loop $R_1$ densities across $\Cop$, $\CdefS$, and $\CdefB$ for all nontrivial matter and mixed pairs in Theorem~\ref{thm:general-s1}; mirror pairs follow by $(x',X) \leftrightarrow (x'',Y)$.}
+\label{tab:matter-16-densities}
+\end{table}
+\end{proofpart}
+\begin{proofpart}{Proof of superpotential $W(\phi)$ dropout}
+At any holomorphic Yukawa vertex $-\frac{1}{2}y_{IJK}\phi^I(P_L\Psi)^J(P_L\Psi)^K$, flanking the Majorana propagator $\frac{\ii\hbar\delta^{JK}}{\ell^2}(\bar{\slashed{\ell}} + \hat{\slashed{\ell}})C_d$ on both sides by $P_L$ annihilates the four-dimensional momentum via $P_L\bar{\slashed{\ell}}P_L = \bar{\slashed{\ell}}P_R P_L = 0$, leaving solely $P_L\hat{\slashed{\ell}}P_L = \hat{\slashed{\ell}}P_L$. Because no second evanescent factor can form an $\hat{\ell}^2$ ultraviolet pole with superficial degree $\omega \ge 0$ (and mass or linear superpotential couplings lower $\omega = 0$ to $\omega - k < 0$), every diagram containing $W(\phi)$ has zero limit at $d \to 4$. \qedhere
+\end{proofpart}
+\end{proof}
+
+\subsection{Matter Covariantization, Evanescent Self-Energy Poles, and Non-BPS Composites}\label{subsec:matter-cov-ev}
+
+\begin{proposition}{All-Order Gauge Covariantization on Mixed Matter--Curvature Invariants}{matter-fullg}
+Let $\eta^{IB}\bar{\phi}_I\ft{}_B$ be a $\fg$-invariant composite ($\ii\eta^{IC}(t_A)^J{}_I + \eta^{JB}C^C{}_{BA} = 0$), with $\cR$ written either in a real orthogonal basis or in a block decomposition $\cR = \fg^{\oplus n_a} \oplus \cR'$ satisfying cubic gauge-anomaly cancellation $\tr_{\cR'}(t_A\{t_B,t_C\}) = 0$. At $\ghc = \Phi^\ddagger = 0$, to \emph{all orders in $g$} (modulo equation-of-motion terms $(\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}})^E \in \im s_0$),
+\begin{equation}\label{eq:matter-fullg}
+\begin{aligned}
+  s_1\big(\eta^{IB}\bar{\phi}_I\ft{}_B\big) &\;=\; -\frac{g^2}{4\pi^2}\,\eta^{IB}(t_B t_E)^K{}_I\Big[(\nabla_{+\dot{a}}\bar{\phi})_K\,\bar{\lambda}^{\dot{a}E} - \frac{1}{4}\bar{\phi}_K(\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}})^E\Big]\\
+  &\;\equiv\; -\frac{g^2}{4\pi^2}\,\eta^{IB}(t_B t_E)^K{}_I(\nabla_{+\dot{a}}\bar{\phi})_K\,\bar{\lambda}^{\dot{a}E}.
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+At order $g^2$, substituting $\eta^{IB}C^F{}_{BE} = -\ii\eta^{KF}(t_E)^I{}_K$ into $K_{\bar{\phi}_I\ft{}_B}$ of~\eqref{eq:all16} with $\vol(R_1) = \frac{1}{2}$ and Proposition~\ref{prop:gaugino-equiv} yields the $g^2$ truncation of~\eqref{eq:matter-fullg}. At order $g^3$ in channel $(\bar{\phi}_J, V_{+\dot{a}}{}^E, \bar{\lambda}^{\dot{a}C})$, twelve operator-cut and $\Delta_{\mathrm{SUSY}}$-cut boxes and triangles contribute weights $(\frac{1}{6} + \frac{1}{12} + \frac{1}{12} + \frac{3}{8} - \frac{1}{8} - \frac{1}{8}) + (\frac{1}{4} + \frac{1}{8}) + (\frac{1}{12} - \frac{1}{12} - \frac{1}{12} + \frac{1}{4}) = \frac{11}{24} + \frac{5}{8} + \frac{1}{6} = \frac{5}{4} = 1 + \frac{1}{4}$ in units of $-\frac{\ii g^3}{4\pi^2}\eta^{IB}(t_E t_B t_C)^J{}_I\bar{\phi}_J V_{+\dot{a}}{}^E\bar{\lambda}^{\dot{a}C}$, where $1$ completes $\partial_{+\dot{a}}\bar{\phi}_K \mapsto (\nabla_{+\dot{a}}\bar{\phi})_K$ and $\frac{1}{4}$ completes $\partial_{+\dot{a}}\bar{\lambda}^{\dot{a}E} \mapsto (\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}})^E$ (for complex blocks, the one-loop BRST-restoring action counterterm $\int\dd^4x\,N_{ABE}\lambda_-{}^A\bar{\lambda}^B V_+{}^E$ supplies the $\FS$ share closing $\frac{5}{4}$). Orders $g^{\ge 4}$ have superficial degree $\omega = 1 - N_{V,\mathrm{ext}} \le -1$ and vanish identically.
+\end{proof}
+
+\begin{proposition}{Evanescent Matter Self-Energy Pole and Its Multi-Loop Fate}{evanescent-poles}
+In Lorenz--Feynman gauge, the one-loop singular action counterterm $\eps^{-1}\mathfrak{s}_1$ of~\eqref{eq:matter-Ld} contains an explicit evanescent fermion kinetic counterterm alongside its four-dimensional Machacek--Vaughn wave-function pole~\cite{MachacekVaughn,BIMS2020}:
+\begin{equation}\label{eq:evanescent-Psi-pole}
+\begin{aligned}
+  \mathfrak{s}_1\big|_{\bar{\Psi}\Psi} \;=\;& \frac{1}{32\pi^2}\int\dd^dx\,\bar{\Psi}^I\bar{\gamma}^\mu\partial_\mu\Big(2g^2(\delta\mathcal{T}_A\mathcal{T}^A)_{IK} + \frac{1}{2}\delta_{IJ}\bar{y}^{JLF}y_{KLF}P_L + \frac{1}{2}y_{ILF}\bar{y}^{HLF}\delta_{HK}P_R\Big)\Psi^K\\
+  &- \frac{g^2}{32\pi^2}\int\dd^dx\,\bar{\Psi}^I\hat{\gamma}^m\hat{\partial}_m\Big(2t_A^*\delta t^A P_R + 2\delta t_A^* t^A P_L + \frac{1}{4}(\delta t_A - t_A^*\delta)(t^A - \delta^{-1}t^{A*}\delta)\Big)_{IK}\Psi^K,
+\end{aligned}
+\end{equation}
+where $(t_A^*)_{IJ} := \delta_{JL}(t_A)^L{}_I$. Every such evanescent pole $\eps^{-k}E$ ($E|_{d=4} = 0$) satisfies: \textup{(1)} $\Fin\langle\Phi_1\cdots\Phi_m\,\eps^{-k}E\rangle_{\mathrm{tree}} = 0$ at tree level; \textup{(2)} exact cancellation inside $\mathfrak{t}_1(\mathcal{O})$ with $\Fin = 0$ at one loop (Proposition~\ref{prop:sing-cancel}); and \textup{(3)} participation inside Zimmermann subtraction forests at $n \ge 2$ loops so that subdivergences cancel down to local finite contractions $\hat{g}^m{}_m\eps^{-k} = -2\eps^{1-k}$, with any alternative evanescent counterterm prescription conjugating $\shb' = R^{-1}\shb R$.
+\end{proposition}
+
+\begin{proof}
+Evaluating the four one-loop $\bar{\Psi}\Psi$ self-energy graphs ($\bar{V}_\mu$ exchange, $\hat{V}_m$ exchange, $\lambda$--$\phi$ loop, and $\Psi$--$\phi$ loop) using $\bar{\gamma}^\mu\mathcal{T}_A\slashed{k}\bar{\gamma}_\mu\mathcal{T}^A = -2\bar{\slashed{k}}\mathcal{T}_A\mathcal{T}^A + 4\hat{\slashed{k}}(t_A\delta^{-1}t^{A*}\delta P_R + \delta^{-1}t_A^*\delta t^A P_L)$, $\hat{\gamma}^m\slashed{k}\hat{\gamma}_m = (4-d)\bar{\slashed{k}} + (6-d)\hat{\slashed{k}}$, and $P_L\slashed{k}P_R = \bar{\slashed{k}}P_R$ yields~\eqref{eq:evanescent-Psi-pole}. Statements~(1)--(3) follow directly from Definition~\ref{def:lift-limit}, Proposition~\ref{prop:sing-cancel}, and Proposition~\ref{prop:freedoms-continuations}(ii)--(iii).
+\end{proof}
+
+\begin{example}{Non-BPS Matter Composite $\mathcal{W}_{\dot{a}} = \bar{\phi}_I(\nabla_{-\dot{a}}\phi)^I$}{nonbps-matter}
+Take $\cR = \fg$ in a real orthogonal basis ($\Delta_{\mathrm{BRST}} = 0$) at $W = \Wb = 0$, and consider the non-BPS vector composite $\mathcal{W}_{\dot{a}} := \bar{\phi}_I(\nabla_{-\dot{a}}\phi)^I$, whose classical variation at $\ghc = 0$ is $s_0\mathcal{W}_{\dot{a}} = -\ii\sqrt{2}\,\bar{\phi}_I(\nabla_{-\dot{a}}\psi_-)^I$. Since $\Esharp(\bar{\phi}_I) = \Esharp(\phi^I) = 0$, $\Cop(\mathcal{W}_{\dot{a}}) = 0$. In the bulk defect cut $\Cdef(\mathcal{W}_{\dot{a}})$, the partial residues $\pm\frac{\sqrt{2}}{24}$, $\pm\frac{\sqrt{2}}{12}$, and $\pm\frac{\ii}{12}$ (in units of $\frac{1}{2}C_2(\fg)\alphag$) cancel pairwise to zero within both external channels $(\bar{\phi},\psi_-)$ and $(\bar{\lambda}, V_{-\dot{a}})$. The sole surviving contribution comes from optional finite wave-function counterterms $-\frac{1}{2}\delta Z_\phi^{\mathrm{fin}}\mathcal{N}_\phi - \frac{1}{2}\delta Z_\psi^{\mathrm{fin}}\mathcal{N}_\psi$ inside $\FS$, giving the $s_0$-exact shift $\hbar s_1\mathcal{W}_{\dot{a}} = s_0\big(\frac{1}{2}(\delta Z_\psi^{\mathrm{fin}} - \delta Z_\phi^{\mathrm{fin}})\mathcal{W}_{\dot{a}}\big)$ and $\hbar s_1(s_0\mathcal{W}_{\dot{a}}) = 0$.
+\end{example}
+
+\subsection{Worked Benchmark: \texorpdfstring{$\mathcal{N}=4$}{N=4} Konishi Lift in BMHV Versus Dimensional Reduction}\label{subsec:n4-benchmark}
+
+Viewing $\mathcal{N}=4$ super Yang--Mills with gauge algebra $\fg = \mathfrak{su}_N$ as an $\mathcal{N}=1$ vector multiplet coupled to three adjoint chiral multiplets $\phi^A_i$ ($i \in \{1,2,3\}$) with cubic superpotential $W = \frac{g}{3\sqrt{2}}\,C_{ABC}\varepsilon^{ijk}\phi^A_i\phi^B_j\phi^C_k$ provides a sharp cross-scheme test comparing four-dimensional BMHV against ten-dimensional dimensional reduction (DRED)~\cite{Siegel1979,MZ2003,Beisert2004}.
+
+\begin{example}{Direct $6a B_V$ Konishi Lift in BMHV Versus Dugan--Grinstein Shift in DRED}{n4-dred-vs-bmhv}
+Set $a := \frac{g^2 N}{16\pi^2} = \frac{1}{2}N\alphag$, and consider the $\mathrm{SO}(6)_R$-singlet Konishi scalar $\mathcal{K}_{4} := \kappa_{AB}\delta^{uv}\phi^A_u\phi^B_v$ ($u,v \in \{1,\dots,6\}$) alongside the symmetric traceless half-BPS $\mathbf{20}'$ primary $\mathcal{O}_Y := \kappa_{AB}Y^{uv}\phi^A_u\phi^B_v$ ($\delta_{uv}Y^{uv} = 0$).
+\begin{enumerate}
+  \item \textbf{Ten-dimensional DRED evaluation:} Continuing ten-dimensional super Yang--Mills to $d = 4 - 2\eps$ splits the ten-vector $A_{\mathcal{M}}{}^A$ into the $d$-vector $V_M{}^A$, six physical scalars $\phi_u{}^A$, and $(4-d) = 2\eps$ sterile $\eps$-scalars $\tilde{A}_e{}^A$. In general $\xi_f$-gauge, summing one-loop gluon exchange ($\xi_f$), scalar quartic bubble ($-5$ on $\mathcal{K}_4$, $+1$ on $\mathcal{O}_Y$), and leg self-energies ($-1 - \xi_f$) cancels $\xi_f$ identically to yield the dilatation eigenvalues $D_1\mathcal{K}_4 = 24a\,\mathcal{K}_4$ ($\gamma_{\mathcal{K}} = 12a = \frac{3g^2 N}{4\pi^2}$) and $D_1\mathcal{O}_Y = 0$, together with special-superconformal closure $\mathsf{S}_1(\eta)Q_0(\xi)\mathcal{K}_4 = \frac{1}{2}(\xi,\eta)\,24a\,\mathcal{K}_4$. Evaluating the ten-dimensional Fierz defect triangle on $Q_0(\xi')\mathcal{K}_4$ for orthogonal chiral parameters $(\xi,\xi')$ yields the scheme-independent cohomology lift
+  \begin{equation}\label{eq:n4-konishi-lift}
+    Q_1(\xi)Q_0(\xi')\mathcal{K}_4 \;\equiv\; 6a\,B_V \;=\; \frac{\gamma_{\mathcal{K}}}{2}\,B_V \pmod{\im Q_0(\xi)}, \qquad
+    Q_1(\xi)Q_0(\xi')\mathcal{O}_Y \;\equiv\; 0,
+  \end{equation}
+  where $B_V := \kappa_{AB}(Q_0(\xi)V_\mu{}^A)(Q_0(\xi')V^{\mu B})$. However, if one mistakenly includes the $(4-d)$ $\eps$-scalars inside the ten-dimensional trace $\mathcal{K}_E := \mathcal{K}_4 + \sum_{\substack{1 \le e \le 4-d\\\eps\text{-scalars}}}\kappa_{AB}\tilde{A}_e{}^A\tilde{A}_e{}^B$, the evanescent difference $\mathcal{K}_E - \mathcal{K}_4$ generates a finite one-loop counterterm shift $-a\,B_V$ through $\FO$, dropping the raw coefficient from $6a\,B_V$ to $5a\,B_V$ until the Dugan--Grinstein evanescent subtraction~\cite{DuganGrinstein} restores $+a\,B_V$.
+  \item \textbf{Four-dimensional BMHV evaluation:} In our single-Majorana BMHV formulation of Section~\ref{subsec:matter-16}, sterile $\eps$-scalars never exist and the $\mathcal{N}=4$ holomorphic superpotential $W$ drops out of $d_1$ identically by Theorem~\ref{thm:general-s1}! Summing the open-colour Konishi formula~\eqref{eq:konishi-open} over the three real adjoint flavours ($I = (A,i)$ with $i \in \{1,2,3\}$, where $\sum_{\substack{1 \le i \le 3\\\mathrm{flavours}}}(t_C)^{(B,i)}{}_{(A,i)}(t_E)^{(A,i)}{}_{(B,i)}$ supplies $3 \times N = 3N$ whereas each traceless $\mathrm{SU}(3)$-flavour primary vanishes upon flavour tracing) reproduces the full $\frac{\gamma_{\mathcal{K}}}{2} = 6a$ Konishi lift and $\mathbf{20}'$ protection directly at $d \to 4$, with zero evanescent scalar shifts.
+\end{enumerate}
+\end{example}

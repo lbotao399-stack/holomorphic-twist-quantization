@@ -1,0 +1,307 @@
+% ============================================================================
+% Section 7: All-Loop Cut-Forest Localization and the Holomorphic Fan Kernel
+% ============================================================================
+\section{All-Loop Cut-Forest Localization and the Holomorphic Fan Kernel}\label{sec:allloops}
+
+We now extend our one-loop results to arbitrary loop order $n \ge 1$ in renormalizable four-dimensional $\mathcal{N}=1$ gauge theories without dimensionful superpotential parameters ($y_{IJK}, \bar{y}^{IJK}$ marginal, masses and linear terms set to zero). Three structural questions govern the all-loop problem:
+\begin{enumerate}
+  \item Under what condition can the renormalized BV master equation~\eqref{eq:rme} be restored inductively to all loop orders $k \ge 1$ so that $\shb^2 = 0$ holds unconditionally?
+  \item How do overlapping BPHZ subdivergences and evanescent singular counterterms cancel inside~\eqref{eq:all-loop-recursion} to leave a strictly local differential $s_n\mathcal{O} \in \mathcal{F}$?
+  \item What universal integral formula governs the maximal-arity $(n+1) \to 2$ differential $K_n$ at $n$ loops?
+\end{enumerate}
+
+\subsection{All-Loop Master-Equation Restorability Under Cubic Anomaly Cancellation}\label{subsec:all-loop-rme}
+
+\begin{zkmodule}{Extended Local BRST--Supersymmetry Cohomology $H^1(\Oloc, s_0)$}{extended-brst-susy-cohomology}
+In four-dimensional $\mathcal{N}=1$ supersymmetric gauge theories formulated in the Batalin--Vilkovisky formalism with constant global supersymmetry and translation ghosts $(\xi_\alpha, a^\mu)$, the classical BV differential $s_0 = \{S_{\mathrm{cl}}, -\}$ acts on integrated local functionals $\Oloc$ of arbitrary field, antifield, and constant-ghost polynomial degree. By the algebraic renormalization theorems of Maggiore, Piguet, and Wolf~\cite{MPW} and Brandt~\cite{Brandt} (extending Barnich--Brandt--Henneaux local BRST cohomology~\cite{BBH} to supersymmetric Yang--Mills coupled to chiral matter), the ghost-number-one cohomology $H^1(\Oloc, s_0)$ is spanned exclusively by the Adler--Bell--Jackiw gauge anomaly cocycles~\cite{Adler,BellJackiw} weighted by the symmetric cubic trace $d_{ABC}(\cR) := \frac{1}{2}\tr_{\cR}(t_A\{t_B, t_C\})$ (dressed by supersymmetric partner terms linear in $\xi_\alpha$). In particular, every pure-supersymmetry cocycle ($\mathrm{O}(\xi^k)$ with $k \ge 1$ that vanishes at $\xi = 0$ modulo $d_{ABC}(\cR)$) is exact in $\Oloc$: supersymmetry introduces \emph{zero} independent cohomological anomalies beyond the chiral gauge anomaly!
+\end{zkmodule}
+
+\begin{proposition}{All-Loop Restorability of the BMHV Master Equation}{all-loop-rme}
+Assume that the unitary chiral-matter representation $\cR$ of the compact gauge group $G$ satisfies the cubic gauge-anomaly cancellation condition
+\begin{equation}\label{eq:cubic-anomaly-free}
+  d_{ABC}(\cR) \;:=\; \frac{1}{2}\tr_{\cR}\big(t_A\{t_B, t_C\}\big) \;=\; 0 \qquad (\forall\,A,B,C).
+\end{equation}
+Then there exist finite four-dimensional local counterterms $S_1, S_2, \dots \in \Oloc$ of ghost number zero in~\eqref{eq:Stot-renO} such that $S_{\mathrm{tot}}$ obeys the renormalized master equation~\eqref{eq:rme} to all orders in $\hbar$, and consequently $\shb^2 = 0$ holds unconditionally at every loop order $n \ge 1$.
+\end{proposition}
+
+\begin{proof}
+Proceed by induction on the loop order $k \ge 1$, assuming $S_1,\dots,S_{k-1} \in \Oloc$ have been chosen so that $D_{\mathrm{loc}}(S_{\mathrm{tot}}) = \mathrm{O}(\hbar^k)$ in the Quantum Action Principle~\eqref{eq:qap}. Let $R_k^{\mathrm{bulk}} \in \Oloc$ denote the $\hbar^k$ coefficient of $D_{\mathrm{loc}}(S_{\mathrm{tot}}|_{S_k = S_{k+1} = \cdots = 0})$, which has ghost number $+1$ and canonical dimension bounded by $4$. Applying the Legendre-transformed effective action $\Gamma_{\le k-1}$ of Proposition~\ref{prop:bianchi-nilpotent}(ii) and the Jacobi identity $\{\Gamma_{\le k-1}, \{\Gamma_{\le k-1}, \Gamma_{\le k-1}\}\} = 0$ at order $\hbar^k$ yields the Wess--Zumino consistency condition $s_0 R_k^{\mathrm{bulk}} = 0$. Under~\eqref{eq:cubic-anomaly-free}, $H^1(\Oloc, s_0)$ vanishes in the power-counting sector of $R_k^{\mathrm{bulk}}$~\cite{MPW,Brandt} (with abelian Fayet--Iliopoulos $\tr_{\cR}(t_A)$ anomalies excluded here by the absence of mass/FI scales, or cancelled by $\tr_{\cR}(t_A) = 0$ on $\mathfrak{u}_1$ factors). Hence there exists $S_k \in \Oloc$ satisfying $s_0 S_k = -R_k^{\mathrm{bulk}}$, restoring $D_{\mathrm{loc}}(S_{\mathrm{tot}}) = \mathrm{O}(\hbar^{k+1})$ and closing the induction. Proposition~\ref{prop:bianchi-nilpotent}(ii) then implies $\shb^2 = 0$ to all orders.
+\end{proof}
+
+\subsection{Ordinary-Cut Graphs and the All-Loop Cut-Forest Localization Theorem}\label{subsec:cut-forest}
+
+Expanding~\eqref{eq:shbar-def} diagrammatically represents $\langle\Phi_1(x_1)\cdots\Phi_m(x_m)\,[\shb\mathcal{O}](x)\rangle_{\mathrm{ren}}$ as the sum over connected regulated Feynman graphs $\Gamma$ rooted at $[\mathcal{O}](x)$ and carrying \emph{exactly one} Dirac-delta antibracket rail $c$---either a \emph{root cut} from $\{S_{\mathrm{tot}}, [\mathcal{O}](x)\}_d$ or a \emph{bulk cut} (weighted by $-\hbar^{-1}$) from $-\frac{1}{2\hbar}\{S_{\mathrm{tot}},S_{\mathrm{tot}}\}_d\,[\mathcal{O}](x)$---with $d$-dimensional propagators on every other internal edge. Writing $\bar{R}(\Gamma)$ for Zimmermann's forest formula summing over all forests of divergent bridgeless subgraphs \emph{avoiding} the cut $c$ (which reconstructs all singular counterterm vertices $S^{\mathrm{CT}}_{k,\mathrm{sing}}$ and $\mathcal{O}^{\mathrm{CT}}_{k,\mathrm{sing}}$ away from $c$, while self-contractions across $c$ vanish by $\Delta_d \equiv 0$), we obtain $\langle\Phi_1\cdots\Phi_m\,[\shb\mathcal{O}](x)\rangle_{\mathrm{ren}} = \lim_{\eps\to 0}\sum_{\substack{\Gamma\ \mathrm{classical}}}\bar{R}(\Gamma)$.
+
+Define the \emph{tree core} $\gamma_c := c \cup \partial c$, and call any connected bridgeless subgraph $\gamma \supseteq \gamma_c$ a \emph{core} (a \emph{root core} when $\gamma$ contains the root $x$, and a \emph{bulk core} otherwise). Inductively on the number of internal edges of $\gamma$, define its truncated collision value through $\eps^0$ in $d$-dimensional external legs by
+\begin{equation}\label{eq:loc-core-def}
+\begin{aligned}
+  \operatorname{Loc}(\gamma) &\;:=\; \Bigg[\bar{R}(\gamma) - \sum_{\substack{\gamma' \subsetneq \gamma\\\mathrm{proper\ cores}}}\operatorname{Loc}(\gamma') \star \bar{R}(\gamma/\gamma')\Bigg]_{\eps^{\le 0}},\\
+  C_n &\;:=\; \sum_{\substack{\gamma\ \mathrm{root\ core}\\\operatorname{ord}\gamma = n}}\operatorname{Loc}(\gamma), \qquad
+  B_n \;:=\; \sum_{\substack{\gamma\ \mathrm{bulk\ core}\\\operatorname{ord}\gamma = n}}\operatorname{Loc}(\gamma),
+\end{aligned}
+\end{equation}
+where $\star$ inserts $\operatorname{Loc}(\gamma')$ at the contracted vertex of $\gamma/\gamma'$ and $\operatorname{Loc}(\gamma_c)$ is the $u$-lift of the four-dimensional antibracket of $\partial c$. Subtracting the tree stratum $\operatorname{Loc}(\gamma_c)\star\bar{R}(\gamma/\gamma_c)$ from $\bar{R}(\gamma)$ replaces the cut rail in every loop core $\gamma$ by its \emph{purely evanescent} vertex: $\Esharp(\mathcal{O})$ on root cuts and $\Delta_0$ on bulk cuts! Figure~\ref{fig:cut-forest-strata} illustrates the core strata of a two-loop root core.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,scale=0.86,
+  ln/.style={line width=0.6pt, draw=black!85},
+  lab/.style={font=\scriptsize}, mom/.style={font=\scriptsize, text=DeepNavy},
+  tag/.style={font=\scriptsize\bfseries, color=DeepNavy}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tag] at (-0.45,1.05) {(a)};
+    \node[fins] (O) at (0,0) {}; \node[fvtx] (v) at (1.3,0.75) {}; \node[fvtx] (w) at (1.3,-0.75) {}; \node[fvtx] (u) at (2.6,0) {};
+    \draw[fcut] (O) -- node[above left=-2pt, mom] {$-p-k$} (v); \draw[ln] (O) -- node[below left=-2pt, mom] {$k$} (w); \draw[ln] (v) -- node[right=-1pt, mom] {$\ell$} (w);
+    \draw[ln] (v) -- (u); \draw[ln] (w) -- (u); \draw[ln] (u) -- node[above, mom] {$p$} (3.2,0);
+    \node[lab, left=1pt of O] {$\mathcal{O}$}; \node[lab, above=0pt of v] {$v$}; \node[lab, below=0pt of w] {$w$}; \node[lab, below=1pt of u] {$u$};
+    \node[lab] at (1.3,-1.35) {two-loop core $\gamma$};
+  \end{scope}
+  \begin{scope}[shift={(4.4,0)}]
+    \node[tag] at (-0.35,1.05) {(b)};
+    \node[floc] (C) at (0.3,0) {}; \node[fvtx] (w) at (1.2,-0.5) {}; \node[fvtx] (u) at (2.0,0.25) {};
+    \draw[ln] (C) to[bend left=22] (w); \draw[ln] (C) to[bend right=22] (w); \draw[ln] (C) -- (u); \draw[ln] (w) -- (u); \draw[ln] (u) -- (2.55,0.25);
+    \node[lab, above=2pt of C] {$\operatorname{Loc}(\gamma_c)$};
+    \node[lab] at (1.1,-1.35) {tree stratum $\to \Esharp(\mathcal{O})$};
+  \end{scope}
+  \begin{scope}[shift={(8.0,0)}]
+    \node[tag] at (-0.35,1.05) {(c)};
+    \node[floc] (C) at (0.35,0) {}; \node[fvtx] (u) at (1.6,0) {};
+    \draw[ln] (C) to[bend left=35] (u); \draw[ln] (C) to[bend right=35] (u); \draw[ln] (u) -- (2.15,0);
+    \node[lab, above=2pt of C] {$\operatorname{Loc}(\gamma_1)$};
+    \node[lab] at (1.0,-1.35) {1-loop subcore $\gamma_1$};
+  \end{scope}
+  \begin{scope}[shift={(11.4,0)}]
+    \node[tag] at (-0.35,1.05) {(d)};
+    \node[fins] (O) at (0,0) {}; \node[fctx] (T) at (1.35,0) {};
+    \draw[fcut] (O) to[bend left=30] (T); \draw[ln] (O) to[bend right=30] (T); \draw[ln] (T) -- (1.95,0);
+    \node[lab, above=2pt of T] {$S^{\mathrm{CT}}_{1,\mathrm{sing}}$};
+    \node[lab] at (0.9,-1.35) {forest subtraction of $\bar{R}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Stratum subtractions inside $\operatorname{Loc}(\gamma)$ for a two-loop root core~(a): subtracting the tree core~(b) replaces the cut rail by $\Esharp(\mathcal{O})$, while subtracting the one-loop subcore~(c) and the cut-avoiding BPHZ forest~(d) removes all subdivergences and nonlocal logarithms.}
+\label{fig:cut-forest-strata}
+\end{figure}
+
+\begin{theorem}{All-Loop Cut-Forest Localization and Pole Locking}{cut-forest}
+Under the renormalized master equation~\eqref{eq:rme}, write $(s_m\mathcal{O})^{\mathrm{CT}}_k := (s_m\mathcal{O})^{\mathrm{CT}}_{k,\mathrm{sing}} + (\delta_k(s_m\mathcal{O}))^\sharp$.
+\begin{enumerate}
+  \item[\textup{(i)}] \textbf{Polynomial locality:} For every core $\gamma$, the subtracted bracket inside~\eqref{eq:loc-core-def} equals $\operatorname{Loc}(\gamma) + \mathrm{O}(\eps)$, where $\operatorname{Loc}(\gamma) \in \mathcal{F}_d(\!(\eps)\!)$ is a strictly local polynomial in external momenta (up to evanescent $\eps^0$ terms vanishing at $d = 4$).
+  \item[\textup{(ii)}] \textbf{All-loop sum rule and pole locking:} At every loop order $n \ge 0$, bulk cores cancel ($B_n \doteq 0$, with $\{S_0, S_n^\sharp\}_d \to s_0 S_n$ cancelling the $n$-loop bulk defect cores), and root cores determine $s_n\mathcal{O}$ via
+  \begin{equation}\label{eq:cf-sum}
+    s_n\mathcal{O} \;=\; \lim_{d\to 4}\Bigg(C_n - \sum_{\substack{0 \le m \le n-1\\\mathrm{lower\ loops}}}(s_m\mathcal{O})^{\mathrm{CT}}_{n-m}\Bigg), \qquad
+    \operatorname{pole}_\eps C_n \;=\; \sum_{\substack{0 \le m \le n-1\\\mathrm{lower\ loops}}}(s_m\mathcal{O})^{\mathrm{CT}}_{n-m,\mathrm{sing}}.
+  \end{equation}
+  In particular, under pure MS operator subtraction ($\delta_k = 0$ for all $k \ge 1$), $s_n\mathcal{O} = \Fin C_n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\begin{proofpart}{Proof of (i): BPHZ locality of evanescent loop cores}
+In every loop core $\gamma$, subtracting $\operatorname{Loc}(\gamma_c)$ leaves one evanescent cut vertex ($\Esharp(\mathcal{O})$ or $\Delta_0$), while all proper subdivergences---both subloops avoiding $c$ (via $\bar{R}$) and proper subcores containing $c$ (via $\operatorname{Loc}(\gamma')$)---are subtracted inside out. By Zimmermann's forest theorem in dimensional renormalization~\cite{BM1977,Zimmermann1973,Bonneau1980a}, the overall ultraviolet poles $\eps^{-k}$ ($k \ge 1$) of a subdivergence-subtracted graph are strictly polynomial in external momenta, while its nonlocal parts (such as $\log^j(p^2/\mu^2)$) appear at $\eps^{\ge 0}$; multiplying by $\hat{g}^m{}_m = -2\eps$ shifts all nonlocal parts to $\mathrm{O}(\eps)$ and converts the polynomial $\eps^{-1}$ residue into a local $\eps^0$ operator (any unclosed evanescent index lands on an external leg and vanishes upon $|_{d=4}$).
+\end{proofpart}
+\begin{proofpart}{Proof of (ii): Decomposition into cores and bridges}
+Decomposing every classical ordinary-cut graph $\Gamma$ into its maximal core $\gamma_\Gamma$ joined by single-propagator bridges to cut-free renormalized subgraphs gives $\bar{R}(\Gamma) = \sum_{\substack{\gamma \subseteq \gamma_\Gamma\\\mathrm{cores}}}\operatorname{Loc}(\gamma)\star\bar{R}(\Gamma/\gamma) + \mathrm{O}(\eps)$. Summing over all $\Gamma$ yields
+\begin{equation*}
+  \big\langle\Phi_1\cdots\Phi_m\,[\shb\mathcal{O}](x)\big\rangle_{\mathrm{ren}} \;=\; \lim_{\eps\to 0}\sum_{\substack{n \ge 0\\\mathrm{loops}}}\hbar^n\big\langle\Phi_1\cdots\Phi_m\big(C_n(x) - \hbar^{-1}B_n\,[\mathcal{O}](x)\big)\big\rangle_{\mathrm{bare}}.
+\end{equation*}
+Root-free bulk cuts obey~\eqref{eq:rme} order by order, forcing $B_n \doteq 0$ by induction on $n$. Matching the bare expansion of the left-hand side $\sum_{\substack{n \ge 0\\\mathrm{loops}}}\hbar^n\langle s_n\mathcal{O} + \sum_{\substack{0 \le m \le n-1\\\mathrm{lower\ loops}}}(s_m\mathcal{O})^{\mathrm{CT}}_{n-m}\rangle_{\mathrm{bare}}$ against $\sum_{\substack{n \ge 0\\\mathrm{loops}}}\hbar^n\langle C_n\rangle_{\mathrm{bare}}$ yields both equations in~\eqref{eq:cf-sum}. Notice that at $n = 1$,~\eqref{eq:cf-sum} reproduces Theorem~\ref{thm:origin}(ii) identically. \qedhere
+\end{proofpart}
+\end{proof}
+
+\subsection{Root-Opening Tree Bound, Linear-Jet Cohomology, and Nested Ward Cancellations}\label{subsec:ward-jet}
+
+Fix pure MS operator subtraction ($\delta_m = 0$ for all $m \ge 1$) and consider a product $\mathcal{O} = X_0(x_0)\cdots X_n(x_n)$ of completed BPS letters $X_i \in \{\ghc^A, \bar{\phi}_I, \psit{}^I, \ft{}_A\}$ shifted holomorphically via $X_i(x_i) := \exp(x_i^{\dot{a}}\partial_{+\dot{a}})X_i(0)$. Polarizing the differential into multi-slot commutators $[s_n]_{r\to j} := \big[[\cdots[[s_n, X_1], X_2],\dots,X_r]1\big]_{j\text{ jets}}$ isolates graphs connecting $r$ distinct input letters to $j$ elementary output jets.
+
+\begin{lemma}{Root-Opening Tree Bound}{root-tree}
+At loop order $n \ge 1$, $[s_n]_{r\to j} = 0$ whenever $r > n + 1$. At maximal input arity $r = n + 1$, every contributing Feynman graph (after unfolding singular counterterm forests and opening the $n + 1$ incidences at the composite root) is a \emph{connected tree} ($b_1 = 0$) built purely from $S_0$ vertices ($m_v = 0$).
+\end{lemma}
+
+\begin{proof}
+Disjoint components meeting solely at the root factorize through minimal subtraction via $P((1-P)A\,(1-P)B) = 0$ and cancel against lower-loop subtractions inside~\eqref{eq:cf-sum}, so the nested commutator $[s_n]_{r\to j}$ retains solely connected root-opened graphs. Identifying $r$ root-opened leaves back into a single composite vertex creates $r - 1$ independent loop cycles; denoting by $b_1 \ge 0$ the loop number of the root-opened graph and by $m_v \ge 0$ the $\hbar$-orders of finite bulk counterterm vertices gives
+\begin{equation}\label{eq:root-euler}
+  n \;=\; b_1 + (r - 1) + \sum_{\substack{v\\\mathrm{bulk\ vertices}}} m_v.
+\end{equation}
+Since $b_1 \ge 0$ and $m_v \ge 0$, $r \le n + 1$, with equality $r = n + 1$ forcing $b_1 = 0$ and $m_v = 0$.
+\end{proof}
+
+On linearized external jets ($d_0 := [s_0]_{1\to 1}$ at $g = y = \bar{y} = 0$), Gaussian elimination of auxiliary pairs, longitudinal gauge jets, equations of motion, and antiholomorphic $Q_-$ doublets identifies the linear cohomology $H(d_0) = \operatorname{span}\{\partial_+^k\ghc^A, \partial_+^k\bar{\phi}_I, \partial_+^k\psit{}^I, \partial_+^k[\ft{}_A]_{\mathrm{lin}} : k \ge 0\}$. Extending the BPS evaluation map of Section~\ref{subsec:konishi-nogo} to arbitrary holomorphic polynomials ($\partial_{-\dot{a}} = 0$) by setting $\bar{\lambda}_{\dot{a}}{}^A = -\frac{1}{2}\partial_{+\dot{a}}\ghc^A$, $-\ii\sqrt{2}\bar{F}^{\ddagger I} = \psit{}^I$, $2\ii\lambda^{\ddagger-}{}_A = \ft{}_A$, keeping $(\ghc^A, \bar{\phi}_I)$ free, and setting all other fields and antifields to zero defines a projection $\mathrm{ev}$ onto linear completed BPS letters satisfying
+\begin{equation}\label{eq:ev-d0-exact}
+  \mathrm{ev}\circ d_0 \;=\; 0, \qquad \mathrm{ev}\,[X_i]_{\mathrm{lin}} \;=\; X_i, \qquad \ker d_0 \cap \ker\mathrm{ev} \;=\; \im d_0, \qquad \mathrm{ev}\circ s_0 \;=\; K_0\circ\mathrm{ev},
+\end{equation}
+where $K_0 X := s_0 X|_{\text{quadratic in }(\ghc,\bar{\phi},\psit,\ft)}$ and $K_n(X_0\cdots X_n) := \mathrm{ev}\,[s_n]_{n+1\to 2}(X_0,\dots,X_n)$ for $n \ge 1$.
+
+Tracking canonical dimension $\Delta_{\mathrm{can}}$, left spin $J_L$, right dotted spin $j_R$, and ghost number $\mathrm{gh}$ across all $30$ fields and antifields (verified exhaustively in \texttt{anc/verify\_all\_loop\_fan\_ward.py}) yields two fundamental linear-jet inequalities:
+\begin{enumerate}
+  \item \textbf{Gap inequality:} $\Delta_{\mathrm{can}} - J_L + \mathrm{gh} - j_R \ge 0$ on every jet, with equality ($= 0$) achieved \emph{uniquely} by $\partial_+^k V_{+\dot{a}}{}^A$ and value $+1$ on every linear completed letter $\partial_+^k X_i$. Because $s_m$ increments $\Delta_{\mathrm{can}} - J_L + \mathrm{gh}$ by $+1$, a single tested output in $\mathrm{ev}\,[s_m]_{m+1\to 1}(Y, X_1,\dots,X_m)$ would require $1 \ge (\Delta_{\mathrm{can}} - J_L + \mathrm{gh} - j_R)(Y) + m + 1 \ge m + 1$, forcing $\mathrm{ev}\,[s_m]_{m+1\to 1}(Y, X_1,\dots,X_m) = 0$ for every $m \ge 1$ and every jet $Y$, and reducing $K_m(X_0\cdots X_m) = \mathrm{ev}\,[s_m]_{m+1\to 2}([X_0]_{\mathrm{lin}},\dots,[X_m]_{\mathrm{lin}})$.
+  \item \textbf{Weight bound:} The non-negative weight $w := 2\Delta_{\mathrm{can}} - 4J_L + 3\mathrm{gh}$ takes values $(3, 2, 1, 0, 0)$ on $(\ghc, \bar{\phi}, \psit, \ft, \partial_{+\dot{a}})$ and increases by $+3$ under $s_n$. Since each tested output carries $w \le 3$, two-output projections $K_n$ are supported exclusively on input words of total weight $w \le 3$.
+\end{enumerate}
+
+\begin{lemma}{Vanishing of Untested Single-Output Projections and Nested Ward Closure}{nested-ward}
+On linear completed BPS input words of total weight $w \le 3$:
+\begin{enumerate}
+  \item[\textup{(i)}] Every untested single-output projection vanishes identically as an off-shell jet (antifields included):
+  \begin{equation}\label{eq:single-output-zero}
+    [s_{r-1}]_{r\to 1}(X_1,\dots,X_r) \;=\; 0 \qquad (\forall\,r \ge 1).
+  \end{equation}
+  \item[\textup{(ii)}] The tested $(n+1)\to 2$ operations $K_0, K_1, \dots, K_n$ satisfy the exact quadratic Ward identity without untested intermediate jets:
+  \begin{equation}\label{eq:K-square-zero}
+    \sum_{\substack{0 \le i \le n\\\mathrm{loop\ splittings}}}\big(K_i K_{n-i}\big)_{\mathrm{one\ shared\ slot}} \;=\; 0 \qquad (\forall\,n \ge 1).
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\begin{proofpart}{Proof of (i): Induction on $r$ and one-loop bubble exclusion}
+At $r = 1$, $[s_0]_{1\to 1}X_1 = d_0 X_1 = 0$. For $r \ge 2$, extracting the $r \to 1$ projection of $\shb^2 = 0$ and applying the induction hypothesis yields $d_0[s_{r-1}]_{r\to 1}(X_1,\dots,X_r) = 0$, while the gap inequality gives $\mathrm{ev}\,[s_{r-1}]_{r\to 1} = 0$. By~\eqref{eq:ev-d0-exact}, $[s_{r-1}]_{r\to 1} = d_0 Y$ for a primitive jet $Y$ carrying $l \le k + 2j_R(Y)$ holomorphic derivatives, which enforces $2r - w \le 2J_L(Y) + 2j_R(Y) - \mathrm{gh}(Y)$. Across all $30$ fields and antifields, $\max_{w}(2J_L + 2j_R - \mathrm{gh}) = (2, 3, 2, 1)$ for $w = (0, 1, 2, 3)$, which vanishes immediately for every $r \ge 3$! At $r = 2$ (one-loop bubbles with one cubic vertex), direct inspection of vertex valences and the Yukawa evanescent bubble identity $\lim_{d\to 4}(1-P)[\hat{p}^2\Gamma(\eps)(x(1-x)p^2)^{-\eps}] = 0$ annihilates every candidate primitive $Y$, proving~\eqref{eq:single-output-zero}.
+\end{proofpart}
+\begin{proofpart}{Proof of (ii): Nested-subset elimination of untested intermediate jets}
+In the $(n+1) \to 3$ projection of $\shb^2 = 0$, output splittings $(1,3)$ and $(3,1)$ vanish by the gap inequality and part~(i), leaving $(2,2)$ compositions where the inner operation produces one tested spectator $E$ and one \emph{untested} intermediate jet $Z_J$ on each nonempty subset $J \subseteq N := \{0,\dots,n\}$, while $Z'_J$ denotes its tested projection ($\mathrm{ev}\,Z'_J = \mathrm{ev}\,Z_J$). Defining operators $A_{IJ}Y := [s_{|I|-|J|}]_{1+|I|-|J|\to 1}(Y, X_{I\setminus J})$ ($J \subseteq I \subseteq N$, $A_{II} = d_0$) and $B_J Y := \mathrm{ev}\,[s_{|N|-|J|}]_{1+|N|-|J|\to 2}(Y, X_{N\setminus J})$, nilpotence $\shb^2 = 0$, part~(i), and $\mathrm{ev}\,[s_1]_{2\to 1}(\partial_+^k V_+, \partial_+^l V_+) = 0$ imply the three matrix relations $A^2 = 0$, $A(Z - Z') = 0$, and $B A = 0$ (illustrated at $n = 2$ in Figure~\ref{fig:nested-ward}). Solving $d_0 U_I = Z_I - Z'_I - \sum_{\substack{\varnothing \neq J \subsetneq I\\\mathrm{proper\ subsets}}}A_{IJ}U_J$ inductively in $|I|$ via~\eqref{eq:ev-d0-exact} telescopes the discrepancy identically to zero:
+\begin{equation*}
+  \sum_{\substack{\varnothing \neq J \subseteq N\\\mathrm{inner\ subsets}}} B_J(Z_J - Z'_J) \;=\; \sum_{\substack{\varnothing \neq J \subseteq I \subseteq N\\\mathrm{nested\ subsets}}} B_I A_{IJ} U_J \;=\; \sum_{\substack{\varnothing \neq J \subseteq N\\\mathrm{inner\ subsets}}} (B A)_J U_J \;=\; 0,
+\end{equation*}
+leaving~\eqref{eq:K-square-zero} (checked across $6{,}979$ explicit coefficients in \texttt{anc/verify\_all\_loop\_fan\_ward.py}). \qedhere
+\end{proofpart}
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\footnotesize]
+\foreach \i/\a/\b in {0/{d_0}/{B_J},1/{A_{I_1 J}}/{B_{I_1}},2/{A_{I_2 J}}/{B_{I_2}},3/{A_{N J}}/{B_N}}{
+  \begin{scope}[xshift=\i*3.8cm]
+    \draw[->,ForestTeal,thick] (0,1.72)--(-0.58,2.14);
+    \draw[->,ForestTeal,thick] (0,1.72)--(0.58,2.14);
+    \draw[->,DeepNavy,line width=0.95pt] (0,0.78)--(0,1.48);
+    \draw[fleg] (0,0.32)--(0,-0.12) node[below] {$U_J$};
+    \ifnum\i=1
+      \draw[fleg] (-1.12,-0.12) node[below] {$X_1$}--(-0.28,0.5);
+      \draw[fleg] (1.12,-0.12) node[below] {$X_2$}--(0.28,1.68);
+    \else\ifnum\i=2
+      \draw[fleg] (-1.12,-0.12) node[below] {$X_1$}--(-0.28,1.68);
+      \draw[fleg] (1.12,-0.12) node[below] {$X_2$}--(0.28,0.5);
+    \else\ifnum\i=3
+      \draw[fleg] (-1.12,-0.12) node[below] {$X_1$}--(-0.28,0.5);
+      \draw[fleg] (1.12,-0.12) node[below] {$X_2$}--(0.28,0.5);
+    \else
+      \draw[fleg] (-1.12,-0.12) node[below] {$X_1$}--(-0.28,1.68);
+      \draw[fleg] (1.12,-0.12) node[below] {$X_2$}--(0.28,1.68);
+    \fi\fi\fi
+    \node[rectangle,rounded corners=2pt,draw=DeepNavy,fill=SoftIce,minimum width=0.98cm,minimum height=0.46cm] at (0,0.55) {$\a$};
+    \node[rectangle,rounded corners=2pt,draw=SlateGray,fill=PaleSlate,minimum width=0.98cm,minimum height=0.46cm] at (0,1.72) {$\b$};
+    \ifnum\i<3 \node at (1.9,1.1){$+$};\else\node at (1.85,1.1){$=0$};\fi
+  \end{scope}}
+\end{tikzpicture}
+\caption{The four nested-subset assignments forming $(B A)_J U_J = 0$ for singleton $J = \{0\}$ at $n = 2$ loops, eliminating untested intermediate off-shell jets from~\eqref{eq:K-square-zero}.}
+\label{fig:nested-ward}
+\end{figure}
+
+\begin{lemma}{Uniqueness From One Linear Ghost Mark}{linear-ghost-unique}
+For every $n \ge 2$, the coefficient of a single linear ghost output $\ghc^A(x) = h^A\ell^{\dot{b}}(x)$ ($h \in \fg$) inside~\eqref{eq:K-square-zero} determines $K_n$ \emph{uniquely} from $K_1$ and $K_{n-1}$.
+\end{lemma}
+
+\begin{proof}
+With $k$ input derivatives, the two symmetric outputs of $K_m$ carry $k_1 + k_2 = k + 2m$ derivatives with $|k_1 - k_2| \le k$, so $\min(k_1, k_2) \ge m$. Hence a degree-one linear ghost output $\ell^{\dot{b}}$ can emerge solely from $K_0$ ($m = 0$) or $K_1$ ($m = 1$), eliminating every intermediate splitting $2 \le i \le n - 2$ from the marked projection of~\eqref{eq:K-square-zero}! Any candidate difference $D = K_n^{(1)} - K_n^{(2)}$ therefore satisfies the homogeneous recursion $D(\ell^{\dot{b}}h\cdot A, B) + D(A, \ell^{\dot{b}}h\cdot B) = \sum_{\substack{0 \le i \le n\\\mathrm{inputs}}}x_i^{\dot{b}}D(A,B)|_{X_i \mapsto h\cdot X_i}$ with base vanishing $D(A,B) = 0$ for $\deg A < n$. Induction on $\deg A$ over compact $\fg$ forces $D = 0$ on all charged tests, while purely gauge-singlet interacting trees violate $(2J_L - \mathrm{gh})_{\mathrm{out}} \ge k + 2n > k + n \ge (2J_L - \mathrm{gh})_{\mathrm{in}} - 1$, forcing $D = 0$ identically.
+\end{proof}
+
+\subsection{Angular Cone Boundary Flux and the All-Loop Holomorphic Fan Theorem}\label{subsec:fan-theorem}
+
+Define the quadratic classical vertex matrices $(S_X)_{EU} := \partial_E^L\partial_U^R(K_0 X)$ on letter species $E, U \in \{\ghc^A, \bar{\phi}_I, \psit{}^I, \ft{}_A\}$ and the non-degenerate pairing matrix $\mathsf{M}$ by
+\begin{equation}\label{eq:fan-SM-def}
+  \mathsf{M}_{\ghc^A\ft{}_B} \;=\; -\mathsf{M}_{\ft{}_B\ghc^A} \;=\; 4\,\delta^A{}_B, \qquad
+  \mathsf{M}_{\bar{\phi}_I\psit{}^J} \;=\; -\mathsf{M}_{\psit{}^J\bar{\phi}_I} \;=\; -\ii\sqrt{2}\,\delta_I{}^J,
+\end{equation}
+with all other entries of $\mathsf{M}$ zero. Direct inspection of~\eqref{eq:ft-def}, \eqref{eq:matter-bps-letters}, and~\eqref{eq:all16} verifies that $(S_X\mathsf{M}S_Y)_{EE'}$ reproduces every one-loop kernel $K_{XY}$ of Theorem~\ref{thm:general-s1}, and that the induced bracket $[X, Y] := (\mathsf{M}S_Y)_{XE}E$ satisfies the graded Jacobi homomorphism identity
+\begin{equation}\label{eq:SM-jacobi}
+  S_{[X,Y]} \;=\; S_X\mathsf{M}S_Y - (-1)^{|X||Y|}S_Y\mathsf{M}S_X.
+\end{equation}
+Define the $2n$-dimensional ordered fan simplex $R_n$ and barycentric coordinates $(x(\alpha), x(\beta))$ by
+\begin{equation}\label{eq:Rn-def}
+  R_n \;:=\; \Big\{(\alpha,\beta) \in \RR_{\ge 0}^{n+1}\times\RR_{\ge 0}^{n+1} :\; {\textstyle\sum_{\substack{0 \le i \le n\\\mathrm{spokes}}}}\alpha_i = {\textstyle\sum_{\substack{0 \le i \le n\\\mathrm{spokes}}}}\beta_i = 1,\;\; \alpha_{i-1}\beta_i \ge \alpha_i\beta_{i-1}\ (1 \le i \le n)\Big\},
+\end{equation}
+with $x(\alpha) := \sum_{\substack{0 \le i \le n\\\mathrm{spokes}}}\alpha_i x_i$ and measure $\dd^n\alpha\,\dd^n\beta := \dd\alpha_1\cdots\dd\alpha_n\,\dd\beta_1\cdots\dd\beta_n$ (matching $R_1$ at $n = 1$ via $(\alpha_1, \beta_0) = (r_1, 1 - r_1 - r_2)$). Figure~\ref{fig:fan-path} illustrates an ordered fan spine alongside the angular ordering of spoke momenta $k_i = \alpha_i p + \beta_i q$ inside the positive cone spanned by $(p,q)$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\footnotesize,>=Stealth]
+  \coordinate (O) at (2.28,0);
+  \foreach \i in {0,1,2,3}{
+    \coordinate (v\i) at (1.52*\i,1.55);
+    \draw[DeepNavy,line width=0.75pt,->] (O)--node[pos=0.7,fill=white,inner sep=1pt] {$k_\i$} (v\i);
+    \node[fvtx] at (v\i) {};
+    \node[above] at (v\i) {$S_{X_\i}$};
+  }
+  \foreach \i/\j in {0/1,1/2,2/3}{\draw[fleg] (v\i)--node[above,font=\scriptsize] {$\mathsf{M}$} (v\j);}
+  \draw[->,ForestTeal,thick] (v0)--++(-0.85,0) node[left] {$E$};
+  \draw[->,ForestTeal,thick] (v3)--++(0.85,0) node[right] {$E'$};
+  \node[fins] at (O){}; \node[below] at (2.28,-0.12){$X_0 X_1 X_2 X_3$};
+  \begin{scope}[shift={(7.65,0.05)}]
+    \draw[->,thick] (0,0)--(3.45,0) node[right] {$p$};
+    \draw[->,thick] (0,0)--(0,2.0) node[above] {$q$};
+    \foreach \j/\x/\y in {0/3.12/0.26,1/2.56/0.92,2/1.64/1.46,3/0.58/1.78}{
+      \draw[->,DeepNavy,thick] (0,0)--(\x,\y) node[right,black] {$k_{\j}$};}
+    \node[below] at (1.75,-0.15) {$k_i = \alpha_i p + \beta_i q \in \mathrm{Cone}(p,q)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: an $(n+1)$-spoke fan spine contracting $(S_{X_0}\mathsf{M}\cdots\mathsf{M}S_{X_n})_{EE'}$ at $n = 3$. Right: change of variables $k_i = \alpha_i p + \beta_i q$ mapping $R_n$ bijectively onto angularly ordered spoke vectors between $p$ and $q$.}
+\label{fig:fan-path}
+\end{figure}
+
+\begin{zkmodule}{Spectral-Sequence Differentials: Chain-Closed Versus Zig-Zag Sectors}{bps-spectral-sequence-zigzag}
+At loop order $n \ge 2$, one must distinguish two related objects:
+\begin{enumerate}
+  \item \textbf{Fixed-prescription chain operation $s_n\mathcal{O}$:} Under pure MS operator subtraction ($\delta_m = 0$ for $m \ge 1$), $s_n\mathcal{O} = \Fin C_n$ is a concrete local differential operator on $\mathcal{F}$, whose linear-jet $(n+1)\to 2$ projection $K_n = \mathrm{ev}\,[s_n]_{n+1\to 2}$ evaluates all $V_M = 0$ Feynman diagrams and subtraction forests.
+  \item \textbf{Cohomology differential $d_n[\mathcal{O}] \in \BPS_n$:} By Definition~\ref{def:bps-pages}, an $s_0$-closed operator $\mathcal{O}$ defines a class on page $\BPS_n$ when lower differentials are $s_0$-exact: $s_1\mathcal{O} + s_0\mathcal{O}_1 = 0$, \dots, $s_{n-1}\mathcal{O} + \cdots + s_0\mathcal{O}_{n-1} = 0$, in which case $d_n[\mathcal{O}] = [s_n\mathcal{O} + \sum_{\substack{1 \le m \le n-1\\\mathrm{zig-zag}}}s_{n-m}\mathcal{O}_m]$. On \emph{chain-closed sectors} where $s_1\mathcal{O} = \cdots = s_{n-1}\mathcal{O} = 0$ on the nose (so $\mathcal{O}_1 = \cdots = \mathcal{O}_{n-1} = 0$ may be chosen, as occurs for $\ft{}^r$ in pure SYM at $n = 2$ once $s'_1\ft = 0$ and the $2\to 2$ trace vanishes or on highest-arity irreducible components), the zig-zag terms vanish and $d_n[\mathcal{O}] = [s_n\mathcal{O}]$ directly, where gauge invariance on $\BPS_n$ covariantizes $\partial_{+\dot{a}} \mapsto \nabla_{+\dot{a}}$ via Proposition~\ref{prop:covariant}.
+\end{enumerate}
+\end{zkmodule}
+
+\begin{theorem}{All-Loop Holomorphic Fan Kernel}{fan}
+Consider any renormalizable four-dimensional $\mathcal{N}=1$ gauge theory of Section~\ref{sec:matter} without dimensionful couplings whose matter representation $\cR$ obeys $\tr_{\cR}(t_A\{t_B,t_C\}) = 0$, with $S_{\mathrm{tot}}$ satisfying~\eqref{eq:rme} (Proposition~\ref{prop:all-loop-rme}) and pure MS operator subtraction ($\delta_m = 0$ for all $m \ge 1$).
+\begin{enumerate}
+  \item[\textup{(i)}] \textbf{Exact linear-jet $(n+1)\to 2$ fan formula:} For every loop order $n \ge 1$ and every polarized word $\mathcal{O} = X_0(x_0)\cdots X_n(x_n)$ of completed BPS letters $X_i \in \{\ghc^A, \bar{\phi}_I, \psit{}^I, \ft{}_A\}$ carrying $k$ input holomorphic derivatives, the linear-jet $(n+1)\to 2$ differential $K_n = \mathrm{ev}\,[s_n]_{n+1\to 2}$ equals
+  \begin{equation}\label{eq:fan-master}
+  \begin{aligned}
+    K_n\big(X_0(x_0)\cdots X_n(x_n)\big) \;=\;& \frac{1}{2(32\pi^2)^n}\sum_{\substack{\sigma \in \mathfrak{S}_{n+1}\\\mathrm{permutations}}}\epsilon_{\mathrm{K}}(\sigma)\sum_{\substack{E, E'\\\mathrm{species}}}\big(S_{X_{\sigma(0)}}\mathsf{M}S_{X_{\sigma(1)}}\cdots\mathsf{M}S_{X_{\sigma(n)}}\big)_{EE'}\\
+    &\times \int_{R_n}\dd^n\alpha\,\dd^n\beta\,\big(\partial_{+\dot{a}}\otimes\partial_+{}^{\dot{a}}\big)^n\Big[E\big(x_\sigma(\alpha)\big)\,E'\big(x_\sigma(\beta)\big)\Big],
+  \end{aligned}
+  \end{equation}
+  where $\epsilon_{\mathrm{K}}(\sigma) := \prod_{\substack{i < j\\\sigma(i) > \sigma(j)}}(-1)^{|X_{\sigma(i)}||X_{\sigma(j)}|}$ is the Koszul permutation sign and $x_\sigma(\alpha) := \sum_{\substack{0 \le i \le n\\\mathrm{spokes}}}\alpha_i x_{\sigma(i)}$.
+  \item[\textup{(ii)}] \textbf{Covariantization on $(\BPS_n, d_n)$:} On any chain-closed $n$-cycle $\mathcal{O}$ ($s_0\mathcal{O} = s_1\mathcal{O} = \cdots = s_{n-1}\mathcal{O} = 0$), applying the symmetrized covariant lift~\eqref{eq:sym-cov-lift} ($\partial_{+\dot{a}_1}\cdots\partial_{+\dot{a}_r}E \mapsto \nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_r)}E$ and $\partial_{+\dot{a}_1}\cdots\partial_{+\dot{a}_r}\ghc^C \mapsto -2\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_{r-1}}\bar{\lambda}_{\dot{a}_r)}{}^C$) to~\eqref{eq:fan-master} determines the two-letter component of the $n$-th spectral-sequence differential $d_n[\mathcal{O}] \in \BPS_n$ to all orders in $g$ (whereas for general $n$-cycles with nonzero zig-zag primitives $\mathcal{O}_1,\dots,\mathcal{O}_{n-1}$, $d_n[\mathcal{O}]$ adds the lower-loop terms $\sum_{\substack{1 \le m \le n-1\\\mathrm{zig-zag}}}[s_{n-m}\mathcal{O}_m]$ of Definition~\ref{def:bps-pages}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\begin{proofpart}{Proof of (i) at $n = 1$ and cone-flux recursion for $n \ge 2$}
+At $n = 1$, direct matrix multiplication of $(S_{X_0}\mathsf{M}S_{X_1})_{EE'}$ reproduces all sixteen kernels $K_{XY}$ of Theorem~\ref{thm:general-s1} (with the factor $\frac{1}{2}$ cancelling the two orientations $\sigma \in \mathfrak{S}_2$ via graded symmetry of $R_1$). For $n \ge 2$, substitute exponential test probes $\ee^{p_{\dot{a}}\ell^{\dot{a}}}$ and $\ee^{q_{\dot{a}}\ell^{\dot{a}}}$ with $p \wedge q := p_{\dot{a}}q^{\dot{a}} > 0$ into~\eqref{eq:fan-master} and change variables on each ordered chamber to spoke vectors $k_i := \alpha_i p + \beta_i q$ ($\dd^2 k_i = (p\wedge q)\,\dd\alpha_i\,\dd\beta_i$), transforming the chamber integral into
+\begin{equation}\label{eq:cone-integral}
+\begin{aligned}
+  &(p\wedge q)^n\int_{R_n}\dd^n\alpha\,\dd^n\beta\,\exp\big(p_{\dot{a}}x(\alpha)^{\dot{a}} + q_{\dot{a}}x(\beta)^{\dot{a}}\big)\\
+  &\quad=\; \int\prod_{i=0}^n\dd^2 k_i\,\delta^{(2)}\!\Big(\sum_{\substack{0 \le i \le n\\\mathrm{spokes}}}k_i - p - q\Big)\exp\!\Big(\sum_{\substack{0 \le i \le n\\\mathrm{spokes}}}x_i^{\dot{a}}k_{i\dot{a}}\Big)\chi_{\mathrm{cone}}(k),
+\end{aligned}
+\end{equation}
+where $\chi_{\mathrm{cone}}(k)$ is the indicator of angular ordering $\arg(p) \le \arg(k_0) \le \cdots \le \arg(k_n) \le \arg(q)$. Applying the gauge-marked differential operator $L\partial_{p_{\dot{b}}} + R\partial_{q_{\dot{b}}} - \sum_{\substack{0 \le i \le n\\\mathrm{spokes}}}x_i^{\dot{b}}G_i$ (where $G_i = \mathbf{1}_{i=0}L + \mathbf{1}_{i=n}R + J_{i+1} - J_i$ rotates input $X_i \mapsto h\cdot X_i$) and integrating $\sum x_i^{\dot{b}}\exp(\cdots)$ by parts annihilates $\delta^{(2)}(\sum k_i - p - q)$ identically and localizes exclusively onto the codimension-one faces of $\partial\chi_{\mathrm{cone}}$:
+\begin{itemize}
+  \item \textbf{Internal collinear faces $k_i \wedge k_{i+1} = 0$:} parameterizing $(k_i, k_{i+1}) = (s u, (1-s)u)$ for $s \in (0,1)$ pairs the two adjacent path permutations $(\dots, X_i, X_{i+1}, \dots)$ and $(\dots, X_{i+1}, X_i, \dots)$ via the Jacobi identity~\eqref{eq:SM-jacobi} to match the marked inner triangle $K_{n-1}\circ K_1$ identically;
+  \item \textbf{Endpoint collinear faces $p\wedge k_0 = 0$ and $k_n\wedge q = 0$:} parameterizing $k_0 = s p$ and $k_n = s q$ produces $-p^{\dot{b}}((1-s)L + J_1)$ at $((1-s)p, q)$ and $+q^{\dot{b}}((1-s)R - J_n)$ at $(p, (1-s)q)$, cancelling the marked outer triangles $K_1\circ K_{n-1}$ identically (checked across $132$ boundary coefficients in \texttt{anc/verify\_all\_loop\_fan\_ward.py}).
+\end{itemize}
+Thus the fan ansatz~\eqref{eq:fan-master} satisfies the exact same linear-ghost marked recursion~\eqref{eq:K-square-zero} as the renormalized BMHV cut-forest amplitude, so Lemma~\ref{lem:linear-ghost-unique} forces exact equality~\eqref{eq:fan-master} for every $n \ge 1$. Notice combinatorially that while $(2n+1)!!$ unrooted trivalent trees appear at arity $n+1$ ($3, 15, 105$ for $n = 1, 2, 3$), the Ward sum collapses all branched trees onto the $(n+1)!$ half-ladder fan spines ($2, 6, 24$)!
+\end{proofpart}
+\begin{proofpart}{Proof of (ii): Covariantization on chain-closed $\BPS_n$ classes}
+When $s_0\mathcal{O} = s_1\mathcal{O} = \cdots = s_{n-1}\mathcal{O} = 0$, Definition~\ref{def:bps-pages} gives $d_n[\mathcal{O}] = [s_n\mathcal{O}] \in \BPS_n \subseteq H^\bullet(\mathcal{F}, s_0)/(\cdots)$. Because every cohomology class on $\BPS_1 = H^\bullet(\mathcal{F}, s_0)$ is represented by gauge-invariant polynomials in symmetrized covariant derivatives $\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_r)}$ of $(\bar{\lambda}_{\dot{c}}, \bar{\phi}, \psit, \ft)$~\cite{BGKWWY} and a two-letter output starts at two fields ($V_M = 0$), the linear-jet amplitude~\eqref{eq:fan-master} fixes the coefficient of every two-letter symmetrized covariant invariant uniquely to all orders in $g$ via~\eqref{eq:sym-cov-lift}. \qedhere
+\end{proofpart}
+\end{proof}
+
+\begin{corollary}{Simplex Volumes and Exact All-Loop Taylor Moments}{fan-volumes}
+At coincident points $x_0 = \cdots = x_n = x$, the $2n$-dimensional fan simplex $R_n$ has volume
+\begin{equation}\label{eq:Rn-volume}
+  \vol(R_n) \;=\; \frac{1}{(n!)^2\,(n+1)!}, \quad
+  \big(\vol(R_1), \vol(R_2), \vol(R_3), \vol(R_4)\big) \;=\; \left(\frac{1}{2},\, \frac{1}{24},\, \frac{1}{864},\, \frac{1}{69\,120}\right),
+\end{equation}
+and for arbitrary non-negative integer exponents $(a_0,\dots,a_n; b_0,\dots,b_n)$ with $|a| := \sum_{\substack{0 \le i \le n\\\mathrm{spokes}}}a_i$ and $|b| := \sum_{\substack{0 \le i \le n\\\mathrm{spokes}}}b_i$,
+\begin{equation}\label{eq:Rn-moments}
+  \int_{R_n}\dd^n\alpha\,\dd^n\beta\prod_{i=0}^n\alpha_i^{a_i}\beta_i^{b_i} \;=\; \frac{1}{(n+|a|)!\,(n+|b|)!}\sum_{\substack{0 \le h_i \le b_i\\\mathrm{binomial}}}\prod_{i=0}^n\frac{(-1)^{h_i}\binom{b_i}{h_i}(a_i+b_i+1)!}{\displaystyle\sum_{\substack{i \le j \le n\\\mathrm{tail}}}(a_j + h_j + 1)}.
+\end{equation}
+In particular, the normalized first moments are $\frac{1}{\vol(R_n)}\int_{R_n}(\alpha_i, \beta_i)\,\dd^n\alpha\,\dd^n\beta = \frac{2}{(n+1)(n+2)}(n+1-i,\, i+1)$.
+\end{corollary}
+
+\begin{proof}
+The $(n+1)!$ permutations of the slope ratios $\alpha_i/\beta_i$ tile the product $\Delta_n \times \Delta_n$ of two unit $n$-simplices (each of volume $1/n!$) up to measure-zero faces, giving $\vol(R_n) = (1/n!)^2/(n+1)!$. Changing variables via $\alpha_i = u_i/\sum u_j$, $\beta_i = v_i/\sum v_j$, and $z_i = u_i/(u_i+v_i)$ maps the Laplace-weighted integral onto the ordered simplex $1 \ge z_0 \ge \cdots \ge z_n \ge 0$, whose iterated polynomial integration from $z_n$ up to $z_0$ yields~\eqref{eq:Rn-moments}.
+\end{proof}

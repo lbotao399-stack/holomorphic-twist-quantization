@@ -1,0 +1,507 @@
+% ============================================================================
+% Section 2: Universal BV-BMHV Setup and the Four-Origin Formula
+% ============================================================================
+\section{Universal BV--BMHV Setup and the Four-Origin Formula}\label{sec:setup}
+
+This section establishes the universal algebraic and renormalization-theoretic framework underlying every loop computation in the paper: the typed spinor and gauge-algebra conventions, the $d$-dimensional BMHV Batalin--Vilkovisky action, the multiplicative spinor $u$-lift of composite operators, nilpotence of the renormalized quantum BV differential $\shb$, and the one-loop four-origin decomposition.
+
+\subsection{Typed Index Variance, Spinors, and Gauge Algebra}\label{subsec:conventions}
+
+We work on Euclidean spacetime $\RR^4$ with flat metric $\bar{g}_{\mu\nu} = \delta_{\mu\nu}$ ($\mu,\nu \in \{0,1,2,3\}$). Every tensor, spinor, and Lie-algebra contraction follows implicit Einstein summation exclusively across canonical opposite-variance index pairs (one upper superscript paired with one matching lower subscript); any non-Einstein combinatorial or multi-label sum is annotated explicitly beneath its summation sign. Table~\ref{tab:index-ledger} records the typed index families used throughout the manuscript.
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Index family & Symbols & Bundle / representation & Metric / pairing tensor \\
+\midrule
+4D spacetime & $\mu,\nu,\rho,\tau \in \{0,1,2,3\}$ & $\RR^4$ tangent / cotangent & $\bar{g}_{\mu\nu} = \delta_{\mu\nu}$, $\bar{g}^\mu{}_\mu = 4$ \\
+Evanescent spacetime & $m,n \in \{4,\dots,d-1\}$ & $(d-4)$-dimensional subspace & $\hat{g}_{mn}$, $\hat{g}^m{}_m = d - 4 = -2\eps$ \\
+Full $d$-spacetime & $M,N \in \{\mu\} \sqcup \{m\}$ & $d$-dimensional tangent space & $g^{MN} = \bar{g}^{\mu\nu} \oplus \hat{g}^{mn}$ \\
+Chiral Weyl spinors & $a,b,c \in \{+,-\}$ & $S_+$ (positive chirality) & $\varepsilon^{+-} = -\varepsilon_{+-} = +1$ \\
+Antichiral Weyl spinors & $\dot{a},\dot{b},\dot{c} \in \{\dot{+},\dot{-}\}$ & $S_-$ (negative chirality) & $\varepsilon^{\dot{+}\dot{-}} = -\varepsilon_{\dot{+}\dot{-}} = +1$ \\
+4D Majorana spinors & $\alpha,\beta,\delta,\sigma \in \{1,2,3,4\}$ & $S_+ \oplus S_-$ & $C^{\alpha\beta} = \diag(\varepsilon^{ab},\varepsilon_{\dot{a}\dot{b}})$ \\
+Evanescent spinors & $\hat{\alpha},\hat{\beta},\hat{\gamma}$ & Auxiliary module $\widehat{\mathcal{S}}$ & $\hat{C}^{\hat{\alpha}\hat{\beta}} = \hat{C}^{\hat{\beta}\hat{\alpha}}$, $\tr_{\widehat{\mathcal{S}}}\mathbf{1} = 1$ \\
+Full $d$-spinors & $\mathcal{A},\mathcal{B},\mathcal{C} = (\alpha,\hat{\alpha})$ & $\CC^4 \otimes \widehat{\mathcal{S}}$ & $C_d^{\mathcal{A}\mathcal{B}} = C^{\alpha\beta}\hat{C}^{\hat{\alpha}\hat{\beta}}$ \\
+Adjoint Lie algebra & $A,B,C,E,F,G,H$ & Complexified $\fg$ of compact $G$ & $\kappa_{AB}$, $\kappa^{BC}\kappa_{CA} = \delta^B{}_A$ \\
+Chiral matter & $I,J,K,L$ & Unitary $\fg$-module $\cR$ & $\delta_{IJ}$ (Hermitian pairing) \\
+\bottomrule
+\end{tabular}
+\caption{Typed index-variance ledger and canonical pairing tensors. Every spinor bilinear carries explicit charge-conjugation indices $C^{\alpha\beta}$ or $C_d^{\mathcal{A}\mathcal{B}}$ without matrix transposes.}
+\label{tab:index-ledger}
+\end{table}
+
+Weyl indices are raised and lowered by $\psi^a = \varepsilon^{ab}\psi_b$, $\psi_b = \varepsilon_{bc}\psi^c$, $\bar{\psi}^{\dot{a}} = \varepsilon^{\dot{a}\dot{b}}\bar{\psi}_{\dot{b}}$, and $\bar{\psi}_{\dot{b}} = \varepsilon_{\dot{b}\dot{c}}\bar{\psi}^{\dot{c}}$. In the chiral basis, the Euclidean Pauli matrices $(\sigma^\mu)_{a\dot{b}} = (\ii\mathbf{1}_2, \sigma_1, \sigma_2, \sigma_3)_{a\dot{b}}$ and $(\bar{\sigma}^\mu)^{\dot{a}b} = \varepsilon^{\dot{a}\dot{c}}\varepsilon^{bc'}(\sigma^\mu)_{c'\dot{c}} = (\ii\mathbf{1}_2, -\sigma_1, -\sigma_2, -\sigma_3)^{\dot{a}b}$ satisfy the Clifford and Fierz relations (verified in Appendix~\ref{app:conventions})
+\begin{equation}\label{eq:sigma-fierz}
+  (\sigma^\mu)_{a\dot{c}}(\bar{\sigma}^\nu)^{\dot{c}b} + (\sigma^\nu)_{a\dot{c}}(\bar{\sigma}^\mu)^{\dot{c}b} \;=\; -2\,\bar{g}^{\mu\nu}\delta_a{}^b, \qquad
+  (\sigma^\mu)_{a\dot{a}}(\sigma_\mu)_{b\dot{b}} \;=\; -2\,\varepsilon_{ab}\varepsilon_{\dot{a}\dot{b}}.
+\end{equation}
+Four-component Majorana spinors carry lower indices $\lambda_\alpha = (\lambda_a, -\bar{\lambda}^{\dot{a}})_\alpha$, with Majorana conjugate $\bar{\lambda}^\alpha := \lambda_\beta C^{\beta\alpha}$ and inverse $C_{\alpha\beta} = -C^{\alpha\beta}$. The four-dimensional gamma matrices $(\bar{\gamma}^\mu)_\alpha{}^\beta$, chirality matrix $(\gamma_5)_\alpha{}^\beta := -(\bar{\gamma}^0\bar{\gamma}^1\bar{\gamma}^2\bar{\gamma}^3)_\alpha{}^\beta = \diag(\mathbf{1}_2, -\mathbf{1}_2)$, and Lorentz generators $(S^{\mu\nu})_\alpha{}^\beta := -\frac{\ii}{4}[\bar{\gamma}^\mu,\bar{\gamma}^\nu]_\alpha{}^\beta = \diag\big((S_L^{\mu\nu})_a{}^b, (S_R^{\mu\nu})^{\dot{a}}{}_{\dot{b}}\big)$ obey $\{\bar{\gamma}^\mu,\bar{\gamma}^\nu\} = 2\bar{g}^{\mu\nu}\mathbf{1}_4$ and $\{\gamma_5,\bar{\gamma}^\mu\} = 0$. Passing to bispinor coordinates $x^{a\dot{a}} := x^\mu(\bar{\sigma}_\mu)^{\dot{a}a}$ and derivatives $\partial_{a\dot{a}} := (\sigma^\mu)_{a\dot{a}}\partial_\mu$, every four-vector $v_\mu$ maps to $v_{a\dot{a}} := (\sigma^\mu)_{a\dot{a}}v_\mu$, with holomorphic coordinate $z^{\dot{a}} := x^{+\dot{a}}$.
+
+Let $G$ be a compact Lie group with Lie algebra $\fg$, structure constants $[t_B, t_C] = \ii C^A{}_{BC} t_A$, and positive-definite invariant bilinear form $\kappa_{AB}$ (normalized so that $C_{AEF}\kappa^{EG}\kappa^{FH}C_{BGH} = C_2(\fg)\kappa_{AB}$, where $C_2(\fg) = h^\vee$ on each simple factor and $C_2(\mathfrak{su}_N) = N$ for $\kappa_{AB} = \delta_{AB}$). With completely antisymmetric $C_{ABC} := \kappa_{AE}C^E{}_{BC}$, the Yang--Mills field strength and covariant derivatives read
+\begin{equation}\label{eq:ym-curvature}
+  f_{\mu\nu}{}^A \;=\; \partial_\mu V_\nu{}^A - \partial_\nu V_\mu{}^A + g\,C^A{}_{BC}V_\mu{}^B V_\nu{}^C, \qquad
+  (\nabla_\mu X)^A \;=\; \partial_\mu X^A + g\,C^A{}_{BC}V_\mu{}^B X^C.
+\end{equation}
+Projecting $f_{\mu\nu}{}^A$ onto self-dual chiral components $f_{ab}{}^A := -\ii (S_L^{\mu\nu})_a{}^c\varepsilon_{bc} f_{\mu\nu}{}^A$ isolates the holomorphic curvature component
+\begin{equation}\label{eq:fpp-def}
+  f_{++}{}^A \;=\; \ii\,(S_L^{\mu\nu})_+{}^- f_{\mu\nu}{}^A \;=\; \partial_{+\dot{a}}V_+{}^{\dot{a}A} + \frac{g}{2}\,C^A{}_{BC}V_{+\dot{a}}{}^B V_+{}^{\dot{a}C}.
+\end{equation}
+
+\begin{zkmodule}{Batalin--Vilkovisky Antibracket and Physics Grading}{bv-linfty-physics-grading}
+In Batalin--Vilkovisky quantization with Euclidean weight $\ee^{-S/\hbar}$, every dynamical or ghost field $\Phi^\Lambda$ of ghost number $\mathrm{gh}(\Phi^\Lambda) \in \ZZ$ and Grassmann parity $|\Phi^\Lambda| \in \ZZ/2\ZZ$ is paired with an antifield $\Phi^\ddagger_\Lambda$ of ghost number $\mathrm{gh}(\Phi^\ddagger_\Lambda) = -1 - \mathrm{gh}(\Phi^\Lambda)$ and opposite parity $|\Phi^\ddagger_\Lambda| = |\Phi^\Lambda| + 1$. On functionals of $d$-dimensional fields, the antibracket and BV Laplacian are defined by left and right functional derivatives as
+\begin{align}
+  \{F, G\}_d &\;:=\; \sum_{\substack{\Lambda\\\mathrm{fields}}}\int\dd^dx\,\left(
+    \frac{\delta_r F}{\delta\Phi^\ddagger_\Lambda(x)}\frac{\delta_l G}{\delta\Phi^\Lambda(x)}
+    - \frac{\delta_r F}{\delta\Phi^\Lambda(x)}\frac{\delta_l G}{\delta\Phi^\ddagger_\Lambda(x)}
+  \right), \label{eq:bv-bracket}\\
+  \Delta_d &\;:=\; \sum_{\substack{\Lambda\\\mathrm{fields}}}(-1)^{|\Phi^\Lambda|+1}\int\dd^dx\,
+    \frac{\delta_l}{\delta\Phi^\Lambda(x)}\frac{\delta_l}{\delta\Phi^\ddagger_\Lambda(x)}, \label{eq:bv-laplacian}
+\end{align}
+satisfying $\Delta_d^2 = 0$, $\Delta_d(FG) = (\Delta_d F)G + (-1)^{|F|}F(\Delta_d G) + (-1)^{|F|}\{F,G\}_d$, and graded Jacobi $\{E,\{F,G\}_d\}_d = \{\{E,F\}_d,G\}_d + (-1)^{(|E|+1)(|F|+1)}\{F,\{E,G\}_d\}_d$. Gauge fixing along a fermion $\Psi_{\mathrm{GF}}(\Phi)$ of ghost number $-1$ shifts antifields by $\Phi^\ddagger_\Lambda \mapsto \Phi^\ddagger_\Lambda + \delta_l\Psi_{\mathrm{GF}}/\delta\Phi^\Lambda$, which preserves both~\eqref{eq:bv-bracket} and~\eqref{eq:bv-laplacian}. Under dimensional regularization, scaleless power integrals $\partial_{M_1}\cdots\partial_{M_r}\delta^{(d)}(0) = \int\frac{\dd^dk}{(2\pi)^d}\prod_{j=1}^r(\ii k_{M_j}) = 0$ vanish identically, so $\Delta_d F = 0$ on every local functional $F$.
+\end{zkmodule}
+
+\subsection{BMHV Dimensional Regularization and the Off-Shell Pure SYM BV Action}\label{subsec:bmhv-action}
+
+In the Breitenlohner--Maison--'t~Hooft--Veltman scheme at $d = 4 - 2\eps$~\cite{BM1977,BIKMS2021,BIKMSW2023}, every spacetime vector, momentum, and gauge potential decomposes orthogonally into a four-dimensional barred part and a $(d-4)$-dimensional evanescent hatted part:
+\begin{equation}\label{eq:bmhv-metric}
+  g^{MN} \;=\; \bar{g}^{\mu\nu} \oplus \hat{g}^{mn}, \qquad
+  \bar{g}^\mu{}_\mu \;=\; 4, \qquad
+  \hat{g}^m{}_m \;=\; d - 4 \;=\; -2\eps, \qquad
+  \ell^M \;=\; \bar{\ell}^\mu \oplus \hat{\ell}^m.
+\end{equation}
+Spinors reside in $\CC^4 \otimes \widehat{\mathcal{S}}$ with composite index $\mathcal{A} = (\alpha,\hat{\alpha})$, where $\widehat{\mathcal{S}}$ carries a representation $(\Gamma^m)_{\hat{\alpha}}{}^{\hat{\beta}}$ of the evanescent Clifford algebra $\Gamma^m\Gamma^n + \Gamma^n\Gamma^m = 2\hat{g}^{mn}\mathbf{1}_{\widehat{\mathcal{S}}}$ normalized by $\tr_{\widehat{\mathcal{S}}}\mathbf{1}_{\widehat{\mathcal{S}}} = 1$, together with a symmetric bilinear pairing $\hat{C}^{\hat{\alpha}\hat{\beta}} = \hat{C}^{\hat{\beta}\hat{\alpha}}$ satisfying $\hat{C}^{\hat{\alpha}\hat{\gamma}}(\Gamma^m)_{\hat{\gamma}}{}^{\hat{\beta}} = -\hat{C}^{\hat{\beta}\hat{\gamma}}(\Gamma^m)_{\hat{\gamma}}{}^{\hat{\alpha}}$. Setting
+\begin{equation}\label{eq:bmhv-gamma}
+  \gamma^\mu \;=\; \bar{\gamma}^\mu \otimes \mathbf{1}_{\widehat{\mathcal{S}}}, \qquad
+  \hat{\gamma}^m \;=\; \gamma_5 \otimes \Gamma^m, \qquad
+  C_d^{\mathcal{A}\mathcal{B}} \;=\; C^{\alpha\beta}\hat{C}^{\hat{\alpha}\hat{\beta}}, \qquad
+  S^{MN} \;=\; -\frac{\ii}{4}[\gamma^M,\gamma^N]
+\end{equation}
+ensures $\{\gamma^M,\gamma^N\} = 2g^{MN}\mathbf{1}$, $\{\gamma_5,\gamma^\mu\} = 0$, and $[\gamma_5,\hat{\gamma}^m] = 0$. Constant global supersymmetry ghosts $\xi_{\mathcal{A}} = \xi_\alpha u_{\hat{\alpha}}$ carry a fixed commuting unit vector $u_{\hat{\alpha}} \in \widehat{\mathcal{S}}$ obeying $u_{\hat{\alpha}}\hat{C}^{\hat{\alpha}\hat{\beta}}u_{\hat{\beta}} = 1$. Figure~\ref{fig:bmhv-split} illustrates how closed evanescent index loops yield factors of $-2\eps$, whereas open evanescent lines ending on external legs vanish once the renormalized correlator is restricted to $d = 4$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.94]
+  \begin{scope}
+    \node[ftag] at (-0.35,2.15) {(a)};
+    \fill[Orange!14] (1.36,0) rectangle (2,0.64);
+    \draw[line width=0.55pt] (0,0) rectangle (2,2);
+    \draw[line width=0.4pt, black!50] (1.36,0) -- (1.36,2) (0,0.64) -- (2,0.64);
+    \node[font=\small] at (0.68,1.32) {$\bar{g}^{\mu\nu}$};
+    \node[font=\scriptsize] at (1.68,0.32) {$\hat{g}^{mn}$};
+    \node[font=\scriptsize, black!55] at (1.68,1.32) {$0$};
+    \node[font=\scriptsize, black!55] at (0.68,0.32) {$0$};
+    \node[flab, anchor=north] at (1,-0.1) {$\bar{g}^\mu{}_\mu = 4$,\enspace $\hat{g}^m{}_m = -2\eps$};
+  \end{scope}
+  \begin{scope}[shift={(4.0,1.0)}]
+    \node[ftag] at (-0.9,1.15) {(b)};
+    \coordinate (v1) at (0,0); \coordinate (v2) at (2.0,0);
+    \draw[fleg] (-0.85,0) -- (v1); \draw[fleg] (v2) -- (2.85,0);
+    \draw[fleg] (v1) to[out=70,in=110] (v2); \draw[fleg] (v1) to[out=-70,in=-110] (v2);
+    \draw[fhatl] (1,0) ellipse (0.6 and 0.27);
+    \node[fvtx] at (v1) {}; \node[fvtx] at (v2) {};
+    \node[flab, anchor=south] at (1,0.6) {$\ell = \bar{\ell} + \hat{\ell}$};
+    \node[flab, anchor=south] at (-0.5,0.04) {$p_1$}; \node[flab, anchor=south] at (2.5,0.04) {$p_2$};
+    \node[flab, anchor=north, text=Orange!85!black] at (1,-0.62) {closed hat cycle: $-2\eps \times \eps^{-1} = \mathrm{O}(1)$};
+  \end{scope}
+  \begin{scope}[shift={(9.35,1.0)}]
+    \node[ftag] at (-0.9,1.15) {(c)};
+    \coordinate (v1) at (0,0); \coordinate (v2) at (2.0,0);
+    \draw[fleg] (-0.85,0) -- (v1); \draw[fleg] (v2) -- (2.85,0);
+    \draw[fleg] (v1) to[out=70,in=110] (v2); \draw[fleg] (v1) to[out=-70,in=-110] (v2);
+    \draw[fhatl] (-0.85,0.09) -- (-0.05,0.09) to[out=62,in=118] (2.05,0.09) -- (2.85,0.09);
+    \node[fvtx] at (v1) {}; \node[fvtx] at (v2) {};
+    \node[flab, anchor=south] at (-0.5,0.13) {$p_1$}; \node[flab, anchor=south] at (2.5,0.13) {$p_2$};
+    \node[flab, anchor=north, text=Orange!85!black] at (1,-0.62) {open hat line on legs: $\hat{p}_i \mapsto 0$ at $d=4$};
+  \end{scope}
+\end{tikzpicture}
+\caption{BMHV dimensional split: (a) orthogonal block metric $g^{MN} = \bar{g}^{\mu\nu} \oplus \hat{g}^{mn}$; (b) an evanescent index loop (dashed orange) contracts against a $1/\eps$ ultraviolet pole to leave a finite local contribution; (c) an uncontracted evanescent index routed onto external legs vanishes under the whole-system limit $d \to 4$.}
+\label{fig:bmhv-split}
+\end{figure}
+
+For pure $\mathcal{N}=1$ super Yang--Mills theory in Wess--Zumino gauge, the field multiplet $\Phi^\Lambda$ comprises the $d$-dimensional gluon $V_M{}^A$ ($\mathrm{gh}=0$, even), Majorana gaugino $\lambda_{\mathcal{A}}{}^A$ ($\mathrm{gh}=0$, odd), real auxiliary scalar $D^A$ ($\mathrm{gh}=0$, even), Faddeev--Popov ghost $\ghc^A$ ($\mathrm{gh}=1$, odd), antighost $\ghc'_A$ ($\mathrm{gh}=-1$, odd), Nakanishi--Lautrup multiplier $B'^A$ ($\mathrm{gh}=0$, even), and constant global supersymmetry and translation ghosts $\xi_{\mathcal{A}}$ ($\mathrm{gh}=1$, even) and $a^M$ ($\mathrm{gh}=1$, odd), which carry no propagators and satisfy $\{a^\ddagger_M, a^N\}_d = \delta_M{}^N$. Applying Lorenz--Feynman gauge fixing $\Psi_{\mathrm{LF}} = -\int\dd^dx\,\ghc'_A(\partial^M V_M{}^A + \frac{1}{2}B'^A)$ shifts $V^{M\ddagger}{}_A$ to $\tilde{V}^{M\ddagger}{}_A := V^{M\ddagger}{}_A + \partial^M\ghc'_A$ and eliminates $B'^A = -\partial^M V_M{}^A + \ghc'^{\ddagger A}$ algebraically. The resulting $d$-dimensional off-shell BV action is
+\begin{equation}\label{eq:S0}
+\begin{aligned}
+  S_0 \;=\;& \int\dd^dx\,\Big[
+    \frac{1}{4}\kappa_{AB}F_{MN}{}^A F^{MN B}
+    + \frac{1}{2}\kappa_{AB}\bar{\lambda}^{\mathcal{A}A}(\gamma^M)_{\mathcal{A}}{}^{\mathcal{B}}(\nabla_M\lambda_{\mathcal{B}})^B
+    - \frac{1}{2}\kappa_{AB}D^A D^B\\
+  &\hspace{3.6em}
+    + \frac{1}{2}\kappa_{AB}\big(\partial^M V_M{}^A - \ghc'^{\ddagger A}\big)\big(\partial^N V_N{}^B - \ghc'^{\ddagger B}\big)
+  \Big]\\
+  &+ \int\dd^dx\,\Big[
+    -(\nabla_M\ghc)^A\tilde{V}^{M\ddagger}{}_A
+    + \frac{g}{2}C^A{}_{BC}\ghc^B\ghc^C\ghc^\ddagger_A
+    + g\,C^A{}_{BC}\ghc^B\lambda_{\mathcal{A}}{}^C\lambda^{\ddagger\mathcal{A}}{}_A
+    + g\,C^A{}_{BC}\ghc^B D^C D^\ddagger_A
+  \Big]\\
+  &+ \int\dd^dx\,\Big[
+    -\ii\,\bar{\xi}^{\mathcal{A}}(\gamma_M)_{\mathcal{A}}{}^{\mathcal{B}}\lambda_{\mathcal{B}}{}^A\tilde{V}^{M\ddagger}{}_A
+    + \big(-(S^{MN})_{\mathcal{A}}{}^{\mathcal{B}}\xi_{\mathcal{B}}F_{MN}{}^A + (\gamma_5)_{\mathcal{A}}{}^{\mathcal{B}}\xi_{\mathcal{B}}D^A\big)\lambda^{\ddagger\mathcal{A}}{}_A\\
+  &\hspace{3.6em}
+    + \bar{\xi}^{\mathcal{A}}(\gamma_5\gamma^M)_{\mathcal{A}}{}^{\mathcal{B}}(\nabla_M\lambda_{\mathcal{B}})^A D^\ddagger_A
+    + \bar{\xi}^{\mathcal{A}}(\gamma^N)_{\mathcal{A}}{}^{\mathcal{B}}\xi_{\mathcal{B}}\,V_N{}^A\ghc^\ddagger_A
+  \Big]\\
+  &+ \int\dd^dx\,a^N\Big[
+    (\partial_N V_M{}^A)V^{M\ddagger}{}_A
+    + (\partial_N\ghc'_A)\ghc'^{\ddagger A}
+    + (\partial_N\ghc^A)\ghc^\ddagger_A
+    + (\partial_N\lambda_{\mathcal{A}}{}^A)\lambda^{\ddagger\mathcal{A}}{}_A
+    + (\partial_N D^A)D^\ddagger_A
+  \Big]\\
+  &+ \bar{\xi}^{\mathcal{A}}(\gamma^M)_{\mathcal{A}}{}^{\mathcal{B}}\xi_{\mathcal{B}}\,a^\ddagger_M.
+\end{aligned}
+\end{equation}
+Notice that eliminating $B'^A$ creates inside $-\ii(\bar{\xi}\gamma_M\lambda^A)\tilde{V}^{M\ddagger}{}_A$ the mixed ghost--gaugino vertex $S_{\lambda\ghc'} := -\ii\int\dd^dx\,(\bar{\xi}^{\mathcal{A}}(\gamma_M)_{\mathcal{A}}{}^{\mathcal{B}}\lambda_{\mathcal{B}}{}^A)(\partial^M\ghc'_A)$. Under Fourier conventions $\Phi(x) = \int\frac{\dd^dp}{(2\pi)^d}\ee^{\ii p\cdot x}\Phi(p)$, the quadratic terms of $\ee^{-S_0/\hbar}$ determine the free propagators
+\begin{equation}\label{eq:propagators}
+\begin{aligned}
+  \big\langle V_M{}^A(p)\,V_N{}^B(-p)\big\rangle_{0,d} &\;=\; \frac{\hbar\,\kappa^{AB}g_{MN}}{p^2}, \qquad
+  \big\langle \ghc^A(p)\,\ghc'_B(-p)\big\rangle_{0,d} \;=\; \frac{\hbar\,\delta^A{}_B}{p^2},\\
+  \big\langle \lambda_{\mathcal{A}}{}^A(p)\,\lambda_{\mathcal{B}}{}^B(-p)\big\rangle_{0,d} &\;=\; -\frac{\ii\hbar\,\kappa^{AB}\slashed{p}_{\mathcal{A}}{}^{\mathcal{C}}C_{d,\mathcal{C}\mathcal{B}}}{p^2}.
+\end{aligned}
+\end{equation}
+
+\subsection{Multiplicative Spinor Lift, Minimal Subtraction, and Nilpotence of \texorpdfstring{$\shb$}{s\_hbar}}\label{subsec:lift-nilpotence}
+
+Let $\mathcal{F}$ and $\mathcal{F}_d$ denote the algebras of local field-and-antifield polynomials at a point in $d=4$ and in $d = 4 - 2\eps$, respectively. Restriction $|_{d=4} : \mathcal{F}_d \to \mathcal{F}$ sets $V_m$, $\hat{\partial}_m$, $\Gamma^m$, and $d-4$ to zero while projecting spinors along $u_{\hat{\alpha}}$ via $\psi_{(\alpha,\hat{\alpha})} \mapsto \psi_\alpha u_{\hat{\alpha}}$ and $\psi^{\ddagger(\alpha,\hat{\alpha})} \mapsto \psi^{\ddagger\alpha}\hat{C}^{\hat{\alpha}\hat{\beta}}u_{\hat{\beta}}$. Because $u_{\hat{\alpha}}\hat{C}^{\hat{\alpha}\hat{\beta}}u_{\hat{\beta}} = 1$, restriction satisfies $S_0|_{d=4} = S_{\mathrm{cl}}$ and commutes with the antibracket: $\{\mathcal{O},\mathcal{O}'\}_d|_{d=4} = \{\mathcal{O}|_{d=4},\mathcal{O}'|_{d=4}\}$.
+
+\begin{definition}{Multiplicative $u$-Lift, Lift Defect, and Whole-System Limit}{lift-limit}
+The \emph{$u$-lift} $\sharp : \mathcal{F} \to \mathcal{F}_d$ is the unique multiplicative linear section of $|_{d=4}$ satisfying $(\partial_\mu\mathcal{O})^\sharp = \partial_\mu\mathcal{O}^\sharp$, $(V_\mu{}^A)^\sharp = V_\mu{}^A$, $(\ghc^A)^\sharp = \ghc^A$, $(D^A)^\sharp = D^A$, and
+\begin{equation}\label{eq:u-lift}
+  (\psi_\alpha)^\sharp \;=\; \psi_{(\alpha,\hat{\alpha})}\hat{C}^{\hat{\alpha}\hat{\beta}}u_{\hat{\beta}}, \qquad
+  (\psi^{\ddagger\alpha})^\sharp \;=\; \psi^{\ddagger(\alpha,\hat{\alpha})}u_{\hat{\alpha}}, \qquad
+  \{\mathcal{O}^\sharp, \mathcal{O}'^\sharp\}_d \;=\; \{\mathcal{O}, \mathcal{O}'\}^\sharp.
+\end{equation}
+With $s_0 := \{S_{\mathrm{cl}}, -\}$ on $\mathcal{F}$, the \emph{operator-lift defect} of $\mathcal{O} \in \mathcal{F}$ is the evanescent local polynomial
+\begin{equation}\label{eq:Esharp-def}
+  \Esharp(\mathcal{O}) \;:=\; \{S_0, \mathcal{O}^\sharp\}_d - (s_0\mathcal{O})^\sharp \;\in\; \mathcal{F}_d, \qquad \Esharp(\mathcal{O})\big|_{d=4} \;=\; 0.
+\end{equation}
+For any Laurent-expanded regularized correlator
+\begin{equation*}
+  G(\eps) \;=\; \sum_{\substack{1 \le k \le K\\\mathrm{poles}}}\eps^{-k}G_{-k} + \sum_{\substack{k \ge 0\\\mathrm{Taylor}}}\eps^k G_k
+\end{equation*}
+of $d$-dimensional external legs, we define $\Fin G := G_0|_{d=4}$ (which simultaneously sets external evanescent momenta $\hat{p}_i \mapsto 0$), and when all pole coefficients $G_{-k}$ vanish we write $\lim_{d\to 4} G := \Fin G$ and $G \doteq G'$ whenever $\lim_{d\to 4}(G - G') = 0$.
+\end{definition}
+
+Divergent subgraphs $\gamma$ are subtracted from the inside out according to Zimmermann's forest recursion~\cite{Zimmermann1973} by removing their pure $\eps$-poles at $\tr_{\widehat{\mathcal{S}}}\mathbf{1} = 1$ and $\hat{g}^m{}_m = -2\eps$. Defining the dimensionless loop coupling $\alphag := g^2/(8\pi^2)$, the total action and renormalized composite insertions take the form
+\begin{equation}\label{eq:Stot-renO}
+  S_{\mathrm{tot}} \;=\; S_0 + \sum_{\substack{n \ge 1\\\mathrm{loops}}}\hbar^n\big(S^{\mathrm{CT}}_{n,\mathrm{sing}} + S_n^\sharp\big), \qquad
+  [\mathcal{O}](x) \;=\; \mathcal{O}^\sharp(x) + \sum_{\substack{n \ge 1\\\mathrm{loops}}}\hbar^n\big(\mathcal{O}^{\mathrm{CT}}_{n,\mathrm{sing}}(x) + (\delta_n\mathcal{O})^\sharp(x)\big),
+\end{equation}
+where $S^{\mathrm{CT}}_{n,\mathrm{sing}}$ and $\mathcal{O}^{\mathrm{CT}}_{n,\mathrm{sing}}$ are pure $\eps$-poles in $\mathcal{F}_d$ (including evanescent counterterms), whereas $S_n \in \Oloc$ and $\delta_n \in \End(\mathcal{F})$ are finite four-dimensional local counterterms lifted via $\sharp$. Two foundational theorems of dimensional renormalization control all local anomalies and prescription changes:
+\begin{enumerate}
+  \item \textbf{Quantum Action Principle} (Breitenlohner and Maison~\cite{BM1977}, Brennecke and D\"utsch~\cite{BDQAP}, St\"ockinger~\cite{Stockinger2005})\textbf{.} Coupling a local operator basis to external sources $J^I(x)$ via $S_J = S_{\mathrm{tot}} + \int\dd^dx\,[\mathcal{O}_I]J^I + \mathrm{O}(J^2)$, the renormalized master-equation insertion equals a single renormalized integrated local functional $D_{\mathrm{loc}}(S_J)$ of ghost number $+1$:
+  \begin{equation}\label{eq:qap}
+    \lim_{d\to 4}\Big\langle \Phi_1(x_1)\cdots\Phi_m(x_m)\big(\tfrac{1}{2}\{S_J,S_J\}_d - \hbar\Delta_d S_J\big)\Big\rangle_J
+    \;=\; \Big\langle \Phi_1(x_1)\cdots\Phi_m(x_m)\big[D_{\mathrm{loc}}(S_J)\big]\Big\rangle_J.
+  \end{equation}
+  \item \textbf{Finite Local Equivalence of Renormalization Schemes} (Zimmermann~\cite{Zimmermann1973}; Bonneau~\cite{Bonneau1980a,Bonneau1980b})\textbf{.} Any two renormalizations $\mathcal{Z}, \mathcal{Z}'$ of the same four-dimensional classical interaction $S_{\mathrm{int}}$ are related by a formal local diffeomorphism $T = \id + \sum_{\substack{n \ge 1\\\mathrm{loops}}}\hbar^n T_n$ supported on the total diagonal, $\mathcal{Z}'(\mathcal{V}) = \mathcal{Z}(T(\mathcal{V}))$, whose differential $dT_{S_{\mathrm{int}}}$ acts linearly and locally on composite insertions.
+\end{enumerate}
+
+\begin{definition}{Renormalized Master Equation and Quantum BV Differential $\shb$}{rme-shbar}
+The action $S_{\mathrm{tot}}$ satisfies the \emph{renormalized master equation} (Slavnov--Taylor identity) when $D_{\mathrm{loc}}(S_{\mathrm{tot}}) = 0$ at $J = 0$, equivalently when on arbitrary elementary fields and external antifields
+\begin{equation}\label{eq:rme}
+  \lim_{d\to 4}\Big\langle \Phi_1(x_1)\cdots\Phi_m(x_m)\,\Big(\frac{1}{2}\{S_{\mathrm{tot}},S_{\mathrm{tot}}\}_d\Big)\Big\rangle \;=\; 0,
+\end{equation}
+since $\Delta_d S_{\mathrm{tot}} = 0$ on local functionals. Whenever~\eqref{eq:rme} holds, the \emph{quantum BV differential} $\shb = \sum_{\substack{n \ge 0\\\mathrm{loops}}}\hbar^n s_n : \mathcal{F}[[\hbar]] \to \mathcal{F}[[\hbar]]$ is defined as the linear $J^1$ coefficient of $D_{\mathrm{loc}}(S_J)$, characterized on separated elementary insertions ($x_i \neq x$, $\Phi^\ddagger \neq 0$) by
+\begin{equation}\label{eq:shbar-def}
+\begin{aligned}
+  \big\langle \Phi_1(x_1)\cdots\Phi_m(x_m)\,[\shb\mathcal{O}](x)\big\rangle_{\mathrm{ren}} \;=\; \lim_{d\to 4}\Big\langle &\Phi_1(x_1)\cdots\Phi_m(x_m)\\
+  &\times\Big(\{S_{\mathrm{tot}},[\mathcal{O}](x)\}_d - \frac{1}{2\hbar}\{S_{\mathrm{tot}},S_{\mathrm{tot}}\}_d\,[\mathcal{O}](x)\Big)\Big\rangle.
+\end{aligned}
+\end{equation}
+\end{definition}
+
+\begin{proposition}{Regularized Bianchi Identity and Nilpotence $\shb^2 = 0$}{bianchi-nilpotent}
+Set $\sigma_\eps := \{S_{\mathrm{tot}}, -\}_d - \hbar\Delta_d$ and $D_\eps := \frac{1}{2}\{S_{\mathrm{tot}},S_{\mathrm{tot}}\}_d - \hbar\Delta_d S_{\mathrm{tot}} = \frac{1}{2}\{S_{\mathrm{tot}},S_{\mathrm{tot}}\}_d$, with classical limit $D_\eps|_{\hbar^0} = \Delta_0 := \frac{1}{2}\{S_0,S_0\}_d$.
+\begin{enumerate}
+  \item[\textup{(i)}] At every $\eps \neq 0$, independently of whether $S_{\mathrm{tot}}$ satisfies~\eqref{eq:rme}, the operators $\sigma_\eps$ and $D_\eps$ obey
+  \begin{equation}\label{eq:reg-bianchi}
+    \sigma_\eps D_\eps \;=\; 0, \qquad \sigma_\eps^2 X \;=\; \{D_\eps, X\}_d \quad (\forall\,X).
+  \end{equation}
+  \item[\textup{(ii)}] Whenever $S_{\mathrm{tot}}$ satisfies the renormalized master equation~\eqref{eq:rme}, the quantum BV differential is nilpotent to all loop orders:
+  \begin{equation}\label{eq:shbar-nilpotent}
+    \shb^2 \;=\; 0 \qquad\Longleftrightarrow\qquad \sum_{\substack{j + k = n\\j,k \ge 0}} s_j s_k \;=\; 0 \quad (\forall\,n \ge 0).
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\begin{proofpart}{Proof of (i): Regularized Bianchi identity at $\eps \neq 0$}
+Because $S_{\mathrm{tot}}$ has even Grassmann parity, graded Jacobi for $\{-,-\}_d$ gives $\{S_{\mathrm{tot}},\{S_{\mathrm{tot}},X\}_d\}_d = \frac{1}{2}\{\{S_{\mathrm{tot}},S_{\mathrm{tot}}\}_d, X\}_d$ and $\{S_{\mathrm{tot}},\{S_{\mathrm{tot}},S_{\mathrm{tot}}\}_d\}_d = 0$. Combining $\Delta_d^2 = 0$ with the derivation compatibility $\Delta_d\{F,G\}_d = \{\Delta_d F, G\}_d + (-1)^{|F|+1}\{F,\Delta_d G\}_d$ cancels all cross-terms linear in $\hbar\Delta_d$, yielding $\sigma_\eps^2 X = \{D_\eps, X\}_d$ and $\sigma_\eps D_\eps = 0$.
+\end{proofpart}
+\begin{proofpart}{Proof of (ii): Nilpotence of $\shb$ via Legendre transform}
+Let $\Gamma_J$ be the renormalized one-particle-irreducible effective action in the presence of local operator sources $J$, with $\Gamma := \Gamma_{J=0}$ and linear insertion $\Gamma_{\mathcal{O}} := (\delta\Gamma_J/\delta J)|_{J=0}$. Legendre transformation converts~\eqref{eq:qap} into $\frac{1}{2}\{\Gamma_J,\Gamma_J\} = \Gamma_{D_{\mathrm{loc}}(S_J)}[J]$. Setting $J = 0$ under $D_{\mathrm{loc}}(S_{\mathrm{tot}}) = 0$ gives $\frac{1}{2}\{\Gamma,\Gamma\} = 0$, while differentiating to first order in $J$ yields $\{\Gamma,\Gamma_{\mathcal{O}}\} = \Gamma_{\shb\mathcal{O}}$. Iterating once and applying graded Jacobi at $d = 4$ gives
+\begin{equation*}
+  \Gamma_{\shb^2\mathcal{O}} \;=\; \big\{\Gamma, \{\Gamma,\Gamma_{\mathcal{O}}\}\big\} \;=\; \frac{1}{2}\big\{\{\Gamma,\Gamma\}, \Gamma_{\mathcal{O}}\big\} \;=\; 0.
+\end{equation*}
+Since a nonzero local operator in $\mathcal{F}[[\hbar]]$ would produce a nonvanishing tree-level matrix element at its lowest $\hbar$-order on separated fields and antifields, $\shb^2\mathcal{O} = 0$ identically. \qedhere
+\end{proofpart}
+\end{proof}
+
+\subsection{BPS Letters, Spectral Sequence Pages, and Scheme Equivalence}\label{subsec:bps-pages}
+
+Fixing the constant supersymmetry parameter to negative chirality $\xi_\alpha = (-1,0,0,0)_\alpha$ (so $\bar{\xi}^\alpha = (0,-1,0,0)^\alpha$ and $\bar{\xi}^\alpha(\bar{\gamma}^\mu)_\alpha{}^\beta\xi_\beta = 0$) selects the chiral supercharge $Q_-$ at $a^M = 0$. In this specialization, $s_0 = s_{\mathrm{KT}} + s_{\mathrm{BRST}} + Q_-$ acts on pure-SYM elementary fields by
+\begin{equation}\label{eq:Qminus-pure}
+\begin{aligned}
+  Q_-\lambda_+{}^A &\;=\; -D^A + \ii f_{+-}{}^A, &
+  Q_-\lambda_-{}^A &\;=\; \ii f_{--}{}^A, &
+  Q_- V_{-\dot{a}}{}^A &\;=\; 0,\\
+  Q_-\bar{\lambda}_{\dot{a}}{}^A &\;=\; 0, &
+  Q_- f_{++}{}^A &\;=\; -2(\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}})^A. & &
+\end{aligned}
+\end{equation}
+Because the Koszul--Tate differential sends $\lambda^{\ddagger-}{}_A$ to the $\lambda_-{}^A$ equation of motion via $s_{\mathrm{KT}}\lambda^{\ddagger-}{}_A = -\ii(\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}})_A$, combining $f_{++}{}^A$ with $\lambda^{\ddagger-}{}_A$ cancels $Q_- f_{++}{}^A$ off shell and defines the antifield-completed BPS curvature letter:
+\begin{equation}\label{eq:ft-def}
+\begin{aligned}
+  \ft{}^A &\;:=\; f_{++}{}^A + 2\ii\kappa^{AB}\lambda^{\ddagger-}{}_B, &
+  \ft{}_A &\;:=\; \kappa_{AB}\ft{}^B,\\
+  s_0\ghc^A &\;=\; \frac{g}{2}C^A{}_{BC}\ghc^B\ghc^C, &
+  s_0\ft{}_A &\;=\; g\,C^C{}_{AB}\ghc^B\ft{}_C.
+\end{aligned}
+\end{equation}
+
+\begin{definition}{BPS Spectral Sequence $(\BPS_r, d_r)$ and Prescriptions}{bps-pages}
+Filtering $\mathcal{F}[[\hbar]]$ by powers of $\hbar$, a local polynomial $\mathcal{O} \in \mathcal{F}$ is an \emph{$r$-cycle} when there exist completions $\mathcal{O}_1,\dots,\mathcal{O}_{r-1} \in \mathcal{F}$ such that $\shb(\mathcal{O} + \hbar\mathcal{O}_1 + \cdots + \hbar^{r-1}\mathcal{O}_{r-1}) \in \hbar^r\mathcal{F}[[\hbar]]$, and $\mathcal{B} \in \mathcal{F}$ is an \emph{$r$-boundary} when $\shb\mathcal{W} \in \hbar^k\mathcal{B} + \hbar^{k+1}\mathcal{F}[[\hbar]]$ for some $\mathcal{W} \in \mathcal{F}[[\hbar]]$ and $0 \le k < r$. The spectral-sequence pages and differentials are~\cite[\S 5.4]{Weibel}
+\begin{equation}\label{eq:bps-pages}
+\begin{aligned}
+  \BPS_r &\;:=\; \frac{\{r\text{-cycles}\}}{\{r\text{-boundaries}\}}, \qquad
+  \BPS_{r+1} \;=\; H(\BPS_r, d_r),\\
+  d_r[\mathcal{O}] &\;:=\; \big[s_r\mathcal{O} + s_{r-1}\mathcal{O}_1 + \cdots + s_1\mathcal{O}_{r-1}\big] \;\in\; \BPS_r,
+\end{aligned}
+\end{equation}
+starting from $\BPS_1 = H^\bullet(\mathcal{F}, s_0)$ and $d_1 = [s_1]$ (whose ghost-number-zero physical sector is the classical semi-chiral ring~\cite{CDSW,BGKWWY}). A \emph{prescription} $(S_n, \delta_n)$ is any choice of finite local counterterms in~\eqref{eq:Stot-renO} obeying~\eqref{eq:rme}.
+\end{definition}
+
+Figure~\ref{fig:bps-pages} displays the zig-zag completion chain~\eqref{eq:bps-pages} at $r = 3$ alongside the induced page hierarchy.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \k/\lab in {0/{\mathcal{O}},1/{\hbar\mathcal{O}_1},2/{\hbar^2\mathcal{O}_2}}{\node[blk] (o\k) at ({3.25*\k},1.3) {$\lab$};}
+  \foreach \j/\lab in {1/{\hbar^1:\ 0},2/{\hbar^2:\ 0}}{\node[gblk] (t\j) at ({3.25*\j-1.62},-0.4) {$\lab$};}
+  \node[rblk] (t3) at (8.12,-0.4) {$\hbar^3:\ d_3[\mathcal{O}]$};
+  \draw[farr] (o0) -- node[flab, left] {$s_1$} (t1);
+  \draw[farr] (o1) -- node[flab, pos=0.32, right] {$s_0$} (t1);
+  \draw[farr] (o0) -- node[flab, pos=0.14, above] {$s_2$} (t2);
+  \draw[farr] (o1) -- node[flab, pos=0.32, left] {$s_1$} (t2);
+  \draw[farr] (o2) -- node[flab, pos=0.32, right] {$s_0$} (t2);
+  \draw[farr] (o0.south) .. controls (-0.1,-1.95) and (7.1,-1.9) .. node[flab, pos=0.5, below] {$s_3$} (t3.south west);
+  \draw[farr] (o1) -- node[flab, pos=0.14, above] {$s_2$} (t3);
+  \draw[farr] (o2) -- node[flab, pos=0.32, right] {$s_1$} (t3);
+  \node[flab, anchor=east] at (-0.55,1.3) {$s_0\mathcal{O} = 0$};
+  \begin{scope}[shift={(11.5,0.45)}]
+    \node[blk] (b1) at (0,0.65) {$\BPS_1 = H^\bullet(\mathcal{F},s_0)$};
+    \node[blk] (b2) at (0,-0.35) {$\BPS_2 = H(\BPS_1,d_1)$};
+    \node[blk] (b3) at (0,-1.35) {$\BPS_3 = H(\BPS_2,d_2)$};
+    \draw[farr] (b1) -- (b2);
+    \draw[farr] (b2) -- (b3);
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: zig-zag chain for a $3$-cycle $\mathcal{O} + \hbar\mathcal{O}_1 + \hbar^2\mathcal{O}_2$, where lower orders cancel and order $\hbar^3$ projects to $d_3[\mathcal{O}]$. Right: successive cohomology pages of the BPS spectral sequence.}
+\label{fig:bps-pages}
+\end{figure}
+
+\begin{proposition}{Prescription Freedoms, Conjugation of $\shb$, and Alternative $d$-Continuations}{freedoms-continuations}
+Let $(S_n,\delta_n)$ and $(S'_n,\delta'_n)$ be two prescriptions obeying~\eqref{eq:rme}.
+\begin{enumerate}
+  \item[\textup{(i)}] At the first loop order $n \ge 1$ where $S'_n \neq S_n$, the difference $S'_n - S_n \in \Oloc$ is $s_0$-closed: $s_0(S'_n - S_n) = 0$. Exact shifts $S'_n - S_n = s_0 F_n$ ($\mathrm{gh}\,F_n = -1$) generate canonical field redefinitions $\{s_0 F_n, \mathcal{O}\} = s_0\{F_n,\mathcal{O}\} - \{F_n, s_0\mathcal{O}\}$, whereas nontrivial cohomology classes in $H^0(\Oloc, s_0)$ correspond to finite coupling shifts (such as $g \mapsto (1 + \hbar c)g$).
+  \item[\textup{(ii)}] Any local operator-basis change $[\mathcal{O}]' = [R\mathcal{O}]$ with $R = \id + \sum_{\substack{k \ge 1\\\mathrm{loops}}}\hbar^k(\cdot)_k$ conjugates the differential via $\shb' = R^{-1}\shb R$ (so $s'_1\mathcal{O} = s_1\mathcal{O} + s_0(\mathcal{O})_1 - (s_0\mathcal{O})_1$) and leaves every spectral-sequence page $(\BPS_r, d_r)$ strictly invariant.
+  \item[\textup{(iii)}] Any alternative $d$-dimensional action $S'_0$ satisfying $S'_0|_{d=4} = S_{\mathrm{cl}}$ and~\eqref{eq:rme} (for example, restricting $\gamma^M \mapsto \bar{\gamma}^\mu$ in the $\xi$-antifield vertices of~\eqref{eq:S0}, or replacing $\bar{\xi}\gamma_5\gamma^M\nabla_M\lambda$ by $-\bar{\xi}\gamma^M\gamma_5\nabla_M\lambda$) differs from $S_0$ by an evanescent functional $\mathcal{E} = S'_0 - S_0$ with $\mathcal{E}|_{d=4} = 0$, defines a finite local renormalization $\mathcal{Z}' = \mathcal{Z}\circ T$, and conjugates $\shb' = R^{-1}\shb R$ with $R = dT_{S_{\mathrm{int}}}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\begin{proofpart}{Proof of (i): Closure of the leading action-counterterm difference}
+Below order $n$, $S'_j = S_j$ fixes identical singular poles $S'^{\mathrm{CT}}_{k,\mathrm{sing}} = S^{\mathrm{CT}}_{k,\mathrm{sing}}$ for all $k \le n$. Expanding $\frac{1}{2}\{S'_{\mathrm{tot}},S'_{\mathrm{tot}}\}_d - \frac{1}{2}\{S_{\mathrm{tot}},S_{\mathrm{tot}}\}_d$ at order $\hbar^n$ isolates the tree bracket $\{S_0, (S'_n - S_n)^\sharp\}_d$, whose $d \to 4$ limit is $s_0(S'_n - S_n) = 0$ by~\eqref{eq:rme}. Graded Jacobi with $|F_n| = 1$ gives $\{s_0 F_n,\mathcal{O}\} = s_0\{F_n,\mathcal{O}\} - \{F_n,s_0\mathcal{O}\}$.
+\end{proofpart}
+\begin{proofpart}{Proof of (ii): Conjugation under operator-basis changes}
+Linearity of~\eqref{eq:shbar-def} in $[\mathcal{O}]$ yields $[R\shb'\mathcal{O}] = [\shb'\mathcal{O}]' = [\shb(R\mathcal{O})]$, so $R\shb' = \shb R$. Because $R \equiv \id \pmod{\hbar}$ induces the identity map on $E_0 = \mathcal{F}$, it induces the identity on every higher subquotient page $(\BPS_r, d_r)$~\cite[\S 5.4]{Weibel}.
+\end{proofpart}
+\begin{proofpart}{Proof of (iii): Evanescent action differences}
+Every term of $\mathcal{E} = S'_0 - S_0$ carries at least one evanescent index, so $\lim_{d\to 4}\langle\Phi_1\cdots\Phi_m\,\mathcal{E}\rangle_{\mathrm{tree}} = 0$. Both $S_0$ and $S'_0$ therefore renormalize the same classical interaction $S_{\mathrm{cl}}$; applying the Zimmermann--Bonneau equivalence theorem gives $\mathcal{Z}' = \mathcal{Z}\circ T$ and $[\mathcal{O}]' = [R\mathcal{O}]$ with $R = dT_{S_{\mathrm{int}}} = \id + \mathrm{O}(\hbar)$, reducing to part~(ii). \qedhere
+\end{proofpart}
+\end{proof}
+
+\subsection{Lift Defects, Pole Locking, and the One-Loop Four-Origin Formula}\label{subsec:four-origins}
+
+To evaluate $s_1\mathcal{O}$ diagrammatically, we first compute the $u$-lift defects~\eqref{eq:Esharp-def} of the pure-SYM letters and then extract the $\hbar^1$ coefficient of~\eqref{eq:shbar-def}.
+
+\begin{lemma}{Lift Defects of Pure Super Yang--Mills Letters}{pp}
+Under the $u$-lift~\eqref{eq:u-lift}, with $\xi_{\mathcal{A}} = \xi_\alpha u_{\hat{\alpha}}$, $\zeta_{\mathcal{A}} = \zeta_\alpha u_{\hat{\alpha}}$, and $\Gamma^m(\hat{\nabla}_m\lambda_+)_A := u_{\hat{\alpha}}\hat{C}^{\hat{\alpha}\hat{\gamma}}(\Gamma^m)_{\hat{\gamma}}{}^{\hat{\beta}}(\hat{\nabla}_m\lambda)_{(+,\hat{\beta})A}$:
+\begin{enumerate}
+  \item[\textup{(i)}] Evanescent spinor bilinears along $u$ satisfy $\bar{\zeta}^{\mathcal{A}}(\hat{\gamma}^m)_{\mathcal{A}}{}^{\mathcal{B}}\xi_{\mathcal{B}} = 0$ and $\bar{\zeta}^{\mathcal{A}}(\hat{\gamma}^{[m}\hat{\gamma}^{n]})_{\mathcal{A}}{}^{\mathcal{B}}\xi_{\mathcal{B}} = 0$, so $\bar{\zeta}^{\mathcal{A}}(S^{MN})_{\mathcal{A}}{}^{\mathcal{B}}\xi_{\mathcal{B}}F_{MN}{}^A = \bar{\zeta}^{\mathcal{A}}(S^{\mu\nu})_{\mathcal{A}}{}^{\mathcal{B}}\xi_{\mathcal{B}}F_{\mu\nu}{}^A$.
+  \item[\textup{(ii)}] On elementary non-curvature letters, $\Esharp(X) = 0$ for all $X \in \{\bar{\lambda}_{\dot{a}}{}^A, \lambda_a{}^A, \ghc^A, V_{-\dot{a}}{}^A\}$, whereas
+  \begin{equation*}
+    \Esharp(D^A) \;=\; \xi_\alpha C^{\alpha\beta}u_{\hat{\alpha}}\hat{C}^{\hat{\alpha}\hat{\gamma}}(\Gamma^m)_{\hat{\gamma}}{}^{\hat{\beta}}(\hat{\nabla}_m\lambda)_{(\beta,\hat{\beta})}{}^A
+  \end{equation*}
+  vanishes in every tree limit.
+  \item[\textup{(iii)}] On the completed BPS curvature letter $\ft{}_A{}^\sharp = \kappa_{AB}f_{++}{}^{B\sharp} + 2\ii\lambda^{\ddagger-}{}_A{}^\sharp$, the lift defect is
+  \begin{equation}\label{eq:Esharp-ft}
+    \Esharp(\ft{}_A) \;=\; \{S_0, \ft{}_A{}^\sharp\}_d - (s_0\ft{}_A)^\sharp \;=\; -2\ii\,\Gamma^m(\hat{\nabla}_m\lambda_+)_A.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\begin{proofpart}{Proof of (i) and (ii): Antisymmetry of $\hat{C}\Gamma^m$ and $\hat{C}\Gamma^{[m}\Gamma^{n]}$}
+From $\hat{C}^{\hat{\alpha}\hat{\beta}} = \hat{C}^{\hat{\beta}\hat{\alpha}}$ and $\hat{C}^{\hat{\alpha}\hat{\gamma}}(\Gamma^m)_{\hat{\gamma}}{}^{\hat{\beta}} = -\hat{C}^{\hat{\beta}\hat{\gamma}}(\Gamma^m)_{\hat{\gamma}}{}^{\hat{\alpha}}$, both $\hat{C}^{\hat{\alpha}\hat{\gamma}}(\Gamma^m)_{\hat{\gamma}}{}^{\hat{\beta}}$ and $\hat{C}^{\hat{\alpha}\hat{\gamma}}(\Gamma^{[m}\Gamma^{n]})_{\hat{\gamma}}{}^{\hat{\beta}}$ are antisymmetric in $(\hat{\alpha},\hat{\beta})$ and annihilate $u_{\hat{\alpha}}u_{\hat{\beta}}$. Consequently $S^{\mu m}$ and $S^{mn}$ drop out of $\{S_0, \lambda_a{}^{A\sharp}\}_d$ and $\{S_0, \bar{\lambda}_{\dot{a}}{}^{A\sharp}\}_d$, while $\{S_0,\ghc^{A\sharp}\}_d$ and $\{S_0,V_{-\dot{a}}{}^{A\sharp}\}_d$ carry solely barred indices, giving $\Esharp(X) = 0$. Varying $D^\ddagger_A$ in~\eqref{eq:S0} produces $\Esharp(D^A)$ via $\gamma_5\hat{\gamma}^m = \mathbf{1}_4\otimes\Gamma^m$.
+\end{proofpart}
+\begin{proofpart}{Proof of (iii): Cancellation of barred equations of motion in $\{S_0,\ft{}_A{}^\sharp\}_d$}
+Varying the gaugino kinetic term of~\eqref{eq:S0} with respect to $\lambda_-{}^A$ splits into its four-dimensional part $C^{-\beta}(\bar{\gamma}^\mu)_\beta{}^\delta(\nabla_\mu\lambda)_{\delta A} = -\ii(\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}})_A$ and its evanescent part via $C^{-\beta}(\gamma_5)_\beta{}^\delta = -\delta_+{}^\delta$:
+\begin{equation*}
+\begin{aligned}
+  \{S_0, \ft{}_A{}^\sharp\}_d &\;=\; g\,C^C{}_{AB}\ghc^B\ft{}_C{}^\sharp - 2(\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}})_A^\sharp + 2(\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}})_A^\sharp - 2\ii\,\Gamma^m(\hat{\nabla}_m\lambda_+)_A\\
+  &\;=\; (s_0\ft{}_A)^\sharp - 2\ii\,\Gamma^m(\hat{\nabla}_m\lambda_+)_A,
+\end{aligned}
+\end{equation*}
+establishing~\eqref{eq:Esharp-ft}. \qedhere
+\end{proofpart}
+\end{proof}
+
+\begin{proposition}{Singular Counterterms Lock onto Evanescent Poles}{sing-cancel}
+Write the one-loop MS poles in~\eqref{eq:Stot-renO} as $S^{\mathrm{CT}}_{1,\mathrm{sing}} = \eps^{-1}\mathfrak{s}_1$ and $\mathcal{O}^{\mathrm{CT}}_{1,\mathrm{sing}} = \eps^{-1}\mathfrak{o}_1(\mathcal{O})$ with $\eps$-independent $\mathfrak{s}_1, \mathfrak{o}_1(\mathcal{O}) \in \mathcal{F}_d$, and set
+\begin{equation}\label{eq:t1-def}
+  \mathfrak{t}_1(\mathcal{O}) \;:=\; \{\mathfrak{s}_1, \mathcal{O}^\sharp\}_d + \{S_0, \mathfrak{o}_1(\mathcal{O})\}_d - \mathfrak{o}_1(s_0\mathcal{O}) \;\in\; \mathcal{F}_d.
+\end{equation}
+Denoting by $\langle\cdots\rangle_x$ the sum of bridgeless one-loop subgraphs containing $x$ with external legs $\Phi_1(x_1)\cdots\Phi_m(x_m)$ ($x_i \neq x$), the one-loop residues and four-dimensional restriction satisfy
+\begin{equation}\label{eq:sing-cancel}
+\begin{aligned}
+  \Res_{\eps=0}\big\langle \Phi_1\cdots\Phi_m\big(\Esharp(\mathcal{O}) - \hbar^{-1}\Delta_0\,\mathcal{O}^\sharp\big)(x)\big\rangle_x + \hbar\big\langle\Phi_1\cdots\Phi_m\,\mathfrak{t}_1(\mathcal{O})(x)\big\rangle_{\mathrm{tree}} &\;=\; 0,\\
+  \Fin\Big\langle\Phi_1\cdots\Phi_m\,\frac{\hbar}{\eps}\mathfrak{t}_1(\mathcal{O})(x)\Big\rangle_{\mathrm{tree}} &\;=\; 0,
+\end{aligned}
+\end{equation}
+and $\mathfrak{t}_1(\mathcal{O})|_{d=4} = \{\mathfrak{s}_1|_{d=4},\mathcal{O}\} + s_0(\mathfrak{o}_1(\mathcal{O})|_{d=4}) - \mathfrak{o}_1(s_0\mathcal{O})|_{d=4} = 0$.
+\end{proposition}
+
+\begin{proof}
+Expanding the right-hand side of~\eqref{eq:shbar-def} to order $\hbar^1$ and moving $\langle\Phi_1\cdots\Phi_m\,[s_0\mathcal{O}](x)\rangle_{\mathrm{ren}}$ to the right cancels all one-loop dressings of $(s_0\mathcal{O})^\sharp$ directly, while one-particle-reducible graphs bridged by a single propagator factorize into products of regular limits in which either $\Esharp(\mathcal{O})|_{d=4} = 0$, $\Delta_0|_{d=4} = 0$, or~\eqref{eq:rme} kills one factor. The surviving $\hbar^1$ terms split into three groups:
+\begin{equation}\label{eq:one-loop-three-groups}
+\begin{aligned}
+  \hbar\big\langle\Phi_1\cdots\Phi_m(s_1\mathcal{O})(x)\big\rangle_{\mathrm{tree}} \;=\; \lim_{d\to 4}\Big[
+    &\underbrace{\big\langle\Phi_1\cdots\Phi_m\big(\Esharp(\mathcal{O}) - \hbar^{-1}\Delta_0\,\mathcal{O}^\sharp\big)(x)\big\rangle_x}_{\mathrm{(I)}}\\
+    &+ \underbrace{\Big\langle\Phi_1\cdots\Phi_m\,\frac{\hbar}{\eps}\mathfrak{t}_1(\mathcal{O})(x)\Big\rangle_{\mathrm{tree}}}_{\mathrm{(II)}}\\
+    &+ \underbrace{\hbar\big\langle\Phi_1\cdots\Phi_m\big(\{S_1^\sharp,\mathcal{O}^\sharp\}_d + \{S_0,(\delta_1\mathcal{O})^\sharp\}_d - (\delta_1 s_0\mathcal{O})^\sharp\big)\big\rangle_{\mathrm{tree}}}_{\mathrm{(III)}}
+  \Big].
+\end{aligned}
+\end{equation}
+Because the left-hand side and tree group~(III) are finite at $\eps = 0$, the sum (I)${}+{}$(II) has zero $\eps^{-1}$ residue, giving the first identity in~\eqref{eq:sing-cancel}. Since $\mathfrak{t}_1(\mathcal{O})$ is independent of $\eps$ and tree amplitudes create zero closed index loops, $\eps^{-1}\langle\Phi_1\cdots\Phi_m\,\mathfrak{t}_1(\mathcal{O})\rangle_{\mathrm{tree}}$ is a pure $\eps^{-1}$ pole whose $\Fin$ part vanishes. Finally, every cut vertex in~(I) is evanescent: closing its evanescent index in a one-loop integral multiplies a simple $\eps^{-1}$ pole by $\hat{g}^m{}_m = -2\eps$ to yield a finite $\eps^0$ contribution, whereas routing an evanescent index onto external legs leaves an evanescent residue that vanishes upon $|_{d=4}$. Thus $(\Res_{\eps=0}\mathrm{(I)})|_{d=4} = 0$, forcing $\mathfrak{t}_1(\mathcal{O})|_{d=4} = 0$.
+\end{proof}
+
+\begin{theorem}{All-Loop Recursion and One-Loop Four-Origin Formula}{origin}
+For any action $S_{\mathrm{tot}}$ satisfying the renormalized master equation~\eqref{eq:rme} and separated insertions ($x_i \neq x$, $\Phi^\ddagger \neq 0$):
+\begin{enumerate}
+  \item[\textup{(i)}] At arbitrary loop order $n \ge 1$, $s_n\mathcal{O} \in \mathcal{F}$ is determined recursively by
+  \begin{equation}\label{eq:all-loop-recursion}
+  \begin{aligned}
+    &\hbar^n\big\langle\Phi_1\cdots\Phi_m(s_n\mathcal{O})(x)\big\rangle_{\mathrm{tree}}\\
+    &\quad=\; \lim_{d\to 4}\Big\langle\Phi_1\cdots\Phi_m\Big(\{S_{\mathrm{tot}},[\mathcal{O}](x)\}_d - \frac{1}{2\hbar}\{S_{\mathrm{tot}},S_{\mathrm{tot}}\}_d\,[\mathcal{O}](x)
+    - \sum_{\substack{0 \le k \le n-1\\\mathrm{lower\ loops}}}\hbar^k[s_k\mathcal{O}](x)\Big)\Big\rangle\Big|_{\hbar^n}.
+  \end{aligned}
+  \end{equation}
+  \item[\textup{(ii)}] At one loop under uniform MS poles, $s_1\mathcal{O}$ decomposes into two localizing evanescent cuts and two finite counterterm brackets:
+  \begin{equation}\label{eq:origin}
+    \hbar\,s_1\mathcal{O} \;=\; \Cop(\mathcal{O}) + \Cdef(\mathcal{O}) + \hbar\,\FS(\mathcal{O}) + \hbar\,\FO(\mathcal{O}),
+  \end{equation}
+  where the four local polynomials in $\mathcal{F}$ are defined by
+  \begin{align}
+    \big\langle\Cop(\mathcal{O})(x)\big\rangle_{\mathrm{tree}} &\;:=\; \Fin\big\langle\Esharp(\mathcal{O})(x)\big\rangle_x, &
+    \big\langle\Cdef(\mathcal{O})(x)\big\rangle_{\mathrm{tree}} &\;:=\; -\Fin\big\langle\hbar^{-1}\Delta_0\,\mathcal{O}^\sharp(x)\big\rangle_x, \label{eq:origins-cuts}\\
+    \FS(\mathcal{O}) &\;:=\; \{S_1, \mathcal{O}\}, &
+    \FO(\mathcal{O}) &\;:=\; s_0\,\delta_1\mathcal{O} - \delta_1(s_0\mathcal{O}). \label{eq:origins-cts}
+  \end{align}
+\end{enumerate}
+Restricting $\shb\mathcal{O}$ to $\Phi^\ddagger = \ghc = 0$ at the final step recovers the physical loop-corrected supercharge $Q_\hbar = Q_0 + \hbar Q_1 + \cdots$ on gauge-invariant operators modulo classical equations of motion.
+\end{theorem}
+
+\begin{proof}
+\begin{proofpart}{Proof of (i): All-loop extraction}
+Expanding the left-hand side of~\eqref{eq:shbar-def} in powers of $\hbar$ separates $[\hbar^n]\langle\Phi_1\cdots\Phi_m[\shb\mathcal{O}]\rangle_{\mathrm{ren}}$ into the tree matrix element $\langle\Phi_1\cdots\Phi_m(s_n\mathcal{O})\rangle_{\mathrm{tree}}$ plus the order-$\hbar^n$ loop dressings $\sum_{\substack{0 \le k \le n-1\\\mathrm{lower\ loops}}}[\hbar^n]\langle\Phi_1\cdots\Phi_m\,\hbar^k[s_k\mathcal{O}]\rangle_{\mathrm{ren}}$, which yields~\eqref{eq:all-loop-recursion}.
+\end{proofpart}
+\begin{proofpart}{Proof of (ii): One-loop four-origin sum}
+Applying $\lim_{d\to 4} = \Fin\mathrm{(I)} + \Fin\mathrm{(II)} + \Fin\mathrm{(III)}$ to the regular sum~\eqref{eq:one-loop-three-groups}, $\Fin\mathrm{(I)}$ produces $\Cop(\mathcal{O}) + \Cdef(\mathcal{O})$ by~\eqref{eq:origins-cuts}, $\Fin\mathrm{(II)} = 0$ by Proposition~\ref{prop:sing-cancel}, and $\Fin\mathrm{(III)} = \hbar(\{S_1,\mathcal{O}\} + s_0\delta_1\mathcal{O} - \delta_1 s_0\mathcal{O}) = \hbar\FS(\mathcal{O}) + \hbar\FO(\mathcal{O})$ because $\Esharp(\delta_1\mathcal{O})|_{d=4} = 0$. \qedhere
+\end{proofpart}
+\end{proof}
+
+Figure~\ref{fig:four-origins} depicts the two Dirac-delta antibracket rails $\Cop$ and $\Cdef$ together with the residue-and-finite cancellation table of Proposition~\ref{prop:sing-cancel} and Theorem~\ref{thm:origin}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.92]
+  \begin{scope}
+    \node[ftag] at (-0.85,0.95) {(a)};
+    \coordinate (x) at (0,0); \coordinate (v) at (1.15,0.6); \coordinate (w) at (2.25,-0.35);
+    \draw[ffer] (v) -- (w); \draw[fglu] (w) -- (x); \draw[fcut] (x) -- (v);
+    \draw[ffer] (v) -- ++(0.9,0.4); \draw[fglu] (w) -- ++(0.85,-0.1);
+    \node[fvtx] at (v) {}; \node[fvtx] at (w) {}; \node[fins] at (x) {};
+    \node[flab, anchor=east] at (-0.18,0) {$\mathcal{O}^\sharp(x)$};
+    \node[flab, text=BrickRed!85!black] at (0.3,0.58) {$\delta^{(d)}$};
+    \node[flab, anchor=north] at (1.2,-0.88) {operator cut $\Cop$: $\Esharp(\mathcal{O})$};
+  \end{scope}
+  \begin{scope}[shift={(5.0,0)}]
+    \node[ftag] at (-0.85,0.95) {(b)};
+    \coordinate (x) at (0,0); \coordinate (v1) at (1.35,0.58); \coordinate (v2) at (1.35,-0.58);
+    \draw[ffer] (x) -- (v1); \draw[fglu] (v2) -- (x); \draw[fcut] (v1) -- (v2);
+    \draw[ffer] (v1) -- ++(0.9,0.2); \draw[fglu] (v2) -- ++(0.9,-0.2);
+    \fxi{v1}{105}{0.42}
+    \node[fvtx] at (v1) {}; \node[fvtx] at (v2) {}; \node[fins] at (x) {};
+    \node[flab, anchor=east] at (-0.18,0) {$\mathcal{O}^\sharp(x)$};
+    \node[flab, text=BrickRed!85!black, anchor=west] at (1.45,0) {$\delta^{(d)}$};
+    \node[flab, anchor=north] at (1.2,-0.88) {defect cut $\Cdef$: $-\hbar^{-1}\Delta_0\,\mathcal{O}^\sharp$};
+  \end{scope}
+  \begin{scope}[shift={(10.2,0.55)}]
+    \node[ftag] at (-0.75,0.4) {(c)};
+    \def\cw{2.05} \def\ch{0.52}
+    \node[font=\scriptsize\bfseries] at ({0.5*\cw},0.28) {$\Res_{\eps=0}$};
+    \node[font=\scriptsize\bfseries] at ({1.5*\cw},0.28) {$\Fin$};
+    \foreach \row/\name/\va/\vb in {
+      1/{\mathrm{(I)}}/{-\hbar\langle\mathfrak{t}_1\rangle_{\mathrm{tree}}}/{\Cop+\Cdef},
+      2/{\mathrm{(II)}}/{+\hbar\langle\mathfrak{t}_1\rangle_{\mathrm{tree}}}/{0},
+      3/{\mathrm{(III)}}/{0}/{\hbar\FS+\hbar\FO}
+    }{
+      \node[font=\scriptsize, anchor=east] at (-0.08,{-(\row-0.5)*\ch}) {$\name$};
+      \draw[black!35, line width=0.3pt] (0,{-\row*\ch}) rectangle (\cw,{-(\row-1)*\ch});
+      \node[font=\scriptsize] at ({0.5*\cw},{-(\row-0.5)*\ch}) {$\va$};
+      \draw[black!35, line width=0.3pt] (\cw,{-\row*\ch}) rectangle ({2*\cw},{-(\row-1)*\ch});
+      \node[font=\scriptsize] at ({1.5*\cw},{-(\row-0.5)*\ch}) {$\vb$};
+    }
+  \end{scope}
+\end{tikzpicture}
+\caption{One-loop four-origin mechanism: (a) operator cut $\Cop$ with Dirac-delta antibracket rail (crimson double line) rooted on $\mathcal{O}^\sharp(x)$; (b) bulk defect cut $\Cdef$ with rail joining two vertices of $S_0$; (c) exact cancellation of the $\eps^{-1}$ column and additive decomposition of the $\Fin$ column in~\eqref{eq:one-loop-three-groups}.}
+\label{fig:four-origins}
+\end{figure}
+
+\begin{corollary}{Non-Uniform Subtraction Constants Shift Pure Freedoms}{subtraction-constants}
+Replacing pure MS poles by non-uniform modified poles $S^{\mathrm{CT}}_{1,\mathrm{sing}} = (\eps^{-1} + c_S)\tilde{\mathfrak{s}}_1$, $\mathcal{O}^{\mathrm{CT}}_{1,\mathrm{sing}} = (\eps^{-1} + c_{\mathcal{O}})\tilde{\mathfrak{o}}_1(\mathcal{O})$, and $(s_0\mathcal{O})^{\mathrm{CT}}_{1,\mathrm{sing}} = (\eps^{-1} + c_{s_0\mathcal{O}})\tilde{\mathfrak{o}}_1(s_0\mathcal{O})$ shifts $\Fin\mathrm{(II)}$ in~\eqref{eq:one-loop-three-groups} by the local combination
+\begin{equation}\label{eq:nonuniform-shift}
+  (c_S - c_{s_0\mathcal{O}})\big\{\tilde{\mathfrak{s}}_1|_{d=4}, \mathcal{O}\big\} + (c_{\mathcal{O}} - c_{s_0\mathcal{O}})\,s_0\big(\tilde{\mathfrak{o}}_1(\mathcal{O})|_{d=4}\big) \;=\; c_S\big\{\tilde{\mathfrak{s}}_1|_{d=4}, \mathcal{O}\big\} + s_0 h(\mathcal{O}) - h(s_0\mathcal{O}),
+\end{equation}
+where $h(\mathcal{O}) := c_{\mathcal{O}}\tilde{\mathfrak{o}}_1(\mathcal{O})|_{d=4}$. Consequently, switching between $\mathrm{MS}$, $\overline{\mathrm{MS}}$, or operator-dependent subtraction constants modifies $s_1$ solely by a finite action counterterm shift $c_S\tilde{\mathfrak{s}}_1|_{d=4}$ and an operator-basis conjugation $h$, leaving the cohomology differential $d_1$ invariant up to coupling renormalization.
+\end{corollary}
+
+\begin{proof}
+Applying $\Fin$ to group~(II) retains the finite constants $(c_S, c_{\mathcal{O}}, c_{s_0\mathcal{O}})$, and substituting the pole-locking relation $\tilde{\mathfrak{o}}_1(s_0\mathcal{O})|_{d=4} = \{\tilde{\mathfrak{s}}_1|_{d=4},\mathcal{O}\} + s_0(\tilde{\mathfrak{o}}_1(\mathcal{O})|_{d=4})$ of Proposition~\ref{prop:sing-cancel} yields both forms in~\eqref{eq:nonuniform-shift}.
+\end{proof}
+
+We close this section by recording the explicit decomposition of the classical BMHV master-equation defect $\Delta_0 = \frac{1}{2}\{S_0,S_0\}_d$ by powers of the supersymmetry ghost $\xi$.
+
+\begin{proposition}{Classical BMHV Master Defect of Pure Super Yang--Mills}{pure-sym-defect}
+Decomposing $\Delta_0 = \frac{1}{2}\{S_0,S_0\}_d = \Delta_{\mathrm{BRST}} + \Delta_{\mathrm{SUSY}} + \Delta_0|_{\xi^2}$ by homogeneity in $\xi$ (with corresponding defect-cut parts $\Cdef = \CdefB + \CdefS + \Cdef|_{\xi^2}$), the pure-SYM BV action~\eqref{eq:S0} satisfies
+\begin{align}
+  \Delta_{\mathrm{BRST}} &\;=\; 0, \qquad
+  \Delta_{\mathrm{SUSY}} \;=\; -\frac{\ii g}{2}\int\dd^dx\,C_{ABC}\big(\bar{\lambda}^{\mathcal{A}A}(\gamma^M)_{\mathcal{A}}{}^{\mathcal{B}}\lambda_{\mathcal{B}}{}^C\big)\big(\bar{\xi}^{\mathcal{C}}(\gamma_M)_{\mathcal{C}}{}^{\mathcal{D}}\lambda_{\mathcal{D}}{}^B\big), \label{eq:dsusy-pure}\\
+  \Delta_0\big|_{\xi^2} &\;=\; \int\dd^dx\,\Big\{
+    \Big[(\gamma^M\gamma^N)_{\mathcal{A}}{}^{\mathcal{B}}\xi_{\mathcal{B}}\,\bar{\xi}^{\mathcal{C}}(\gamma_N)_{\mathcal{C}}{}^{\mathcal{D}}(\nabla_M\lambda_{\mathcal{D}})^A
+    - \xi_{\mathcal{A}}\,\bar{\xi}^{\mathcal{C}}(\gamma^M)_{\mathcal{C}}{}^{\mathcal{D}}(\nabla_M\lambda_{\mathcal{D}})^A \notag\\
+    &\hspace{5.3em} + (\gamma_5)_{\mathcal{A}}{}^{\mathcal{B}}\xi_{\mathcal{B}}\,\bar{\xi}^{\mathcal{C}}(\gamma_5\gamma^M)_{\mathcal{C}}{}^{\mathcal{D}}(\nabla_M\lambda_{\mathcal{D}})^A
+    + \big(\bar{\xi}^{\mathcal{C}}(\gamma^M)_{\mathcal{C}}{}^{\mathcal{D}}\xi_{\mathcal{D}}\big)(\nabla_M\lambda_{\mathcal{A}})^A\Big]\lambda^{\ddagger\mathcal{A}}{}_A \notag\\
+    &\hspace{4.3em} - \ii g\,C^A{}_{BC}\big(\bar{\xi}^{\mathcal{A}}(\gamma_M)_{\mathcal{A}}{}^{\mathcal{B}}\lambda_{\mathcal{B}}{}^B\big)\big(\bar{\xi}^{\mathcal{C}}(\gamma_5\gamma^M)_{\mathcal{C}}{}^{\mathcal{D}}\lambda_{\mathcal{D}}{}^C\big)D^\ddagger_A
+  \Big\}, \label{eq:dxi2-pure}
+\end{align}
+and every term in~\eqref{eq:dsusy-pure}--\eqref{eq:dxi2-pure} vanishes identically at $d = 4$.
+\end{proposition}
+
+\begin{proof}
+Because both chiralities of the real adjoint gaugino $\lambda_{\mathcal{A}}{}^A$ transform under the single real structure-constant representation $C^A{}_{BC}$, the $d$-dimensional kinetic term $\frac{1}{2}\kappa_{AB}\bar{\lambda}^A\gamma^M(\nabla_M\lambda)^B$ is exact BRST invariant at all $d$, giving $\Delta_{\mathrm{BRST}} = 0$. At order $\xi^1$, gauge invariance of $F_{MN}{}^A$ and $D^A$ cancels all $F\lambda$ and $D\lambda$ terms, leaving the cubic gaugino variation of $\frac{1}{2}\kappa_{AB}\bar{\lambda}^A\gamma^M(\nabla_M\lambda)^B$ under $Q_\xi V_M{}^B = -\ii\bar{\xi}\gamma_M\lambda^B$, which gives $\Delta_{\mathrm{SUSY}}$ in~\eqref{eq:dsusy-pure}. At order $\xi^2$, the $V^\ddagger, \ghc^\ddagger, \ghc'^\ddagger, a^\ddagger$ variations cancel algebraically in every dimension $d$, while $Q_\xi^2\lambda_{\mathcal{A}}{}^A$ (using $2\ii S^{MN} = \gamma^M\gamma^N - g^{MN}\mathbf{1}$) and the non-abelian $V_M{}^B$ variation inside $\bar{\xi}\gamma_5\gamma^M(\nabla_M\lambda)^C D^\ddagger_A$ produce the two antifield lines of~\eqref{eq:dxi2-pure}. At $d = 4$, the three four-dimensional Fierz identities $(C\bar{\gamma}^\mu)^{(\alpha\beta}(C\bar{\gamma}_\mu)^{\delta)\sigma} = 0$, $2\ii(S^{\mu\nu})_\alpha{}^\beta\xi_\beta\bar{\xi}^\delta(\bar{\gamma}_\nu)_\delta{}^\sigma + (\gamma_5)_\alpha{}^\beta\xi_\beta\bar{\xi}^\delta(\gamma_5\bar{\gamma}^\mu)_\delta{}^\sigma = -(\bar{\xi}\bar{\gamma}^\mu\xi)\delta_\alpha{}^\sigma$, and $(\bar{\xi}\bar{\gamma}_\mu)^{(\alpha}(\bar{\xi}\gamma_5\bar{\gamma}^\mu)^{\beta)} = 0$ annihilate~\eqref{eq:dsusy-pure} and both lines of~\eqref{eq:dxi2-pure} (verified independently in \texttt{anc/verify\_bmhv\_defects.py}).
+\end{proof}
