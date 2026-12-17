@@ -6,7 +6,7 @@ This `anc/` directory contains self-contained exact computer-algebra checks acco
 ## Requirements
 
 - Python 3.10+
-- `sympy` and `numpy`
+- `sympy` and `numpy` (scripts 1–3; scripts 4–5 use the standard library only)
 
 All verification scripts are standalone and require no external files outside `anc/`.
 
@@ -26,10 +26,18 @@ All verification scripts are standalone and require no external files outside `a
    - Generates all $(2n+1)!!$ unrooted leaf-labelled trivalent trees ($n = 1, 2, 3$) and classifies their output-spine lengths.
    - Verifies exact rational nested-subset Ward cancellation across 6,979 output coefficients ($n = 1, 2, 3, 4$), 132 angular cone boundary-flux coefficients, and simplex volumes $\operatorname{vol}(R_n) = [(n!)^2(n+1)!]^{-1}$ plus first Taylor moments through $n = 10$.
 
+4. `verify_covariant_letters.py`
+   - Lemma `lem:cov-letters` (Section 7, covariant letters): exact check in a free graded algebra of the closure formula for $s_0(x\cdot\nabla_+)^k X$ through $k = 6$, for adjoint and matter letters of both parities, of $s_0^2 = 0$ on the generating jets, and of $(x\cdot\nabla_+)^k\mathfrak{c} + 2(x\cdot\nabla_+)^{k-1}(x\cdot\bar\lambda) \in \ker\mathrm{ev}$. Standard library only (about 8 s).
+
+5. `verify_bv_kernel.py`
+   - Lemma `lem:one-kernel` (Section 6, one kernel for bracket and measure): finite-dimensional BV algebras with field-dependent matter kernels. Checks the first line of the lemma (measure kernel = bracket kernel), the second line with its sign $(-1)^{|\Phi|+1}$ for even and odd gauge-multiplet fields and for cross-species kernels, and $\Delta^2 = 0$ with the product rule for constant kernels. Standard library only (under 1 s).
+
 ## Running All Checks
 
 ```bash
 python3 anc/verify_free_lie_open_colour.py
 python3 anc/verify_bmhv_defects.py
 python3 anc/verify_all_loop_fan_ward.py
+python3 anc/verify_covariant_letters.py
+python3 anc/verify_bv_kernel.py
 ```

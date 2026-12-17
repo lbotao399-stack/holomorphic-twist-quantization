@@ -118,3 +118,21 @@ again before committing, snapshot the live folder and port every hunk since the 
 - Checks: stage41/covariant/letters.py, stage41/kernel/bv_kernel*.py.
 - Not in the PDF (open): no n ≥ 2 graph computation with external gluons; k ≥ 3 letter words undetermined; the ker ev
   remainder is fixed only up to the acyclic ideal; papers/I_dr_arxiv (sec06_nogo, sec07_allloops) not updated.
+
+## 2026-12-16 (arXiv edition) — stage 41 carried into papers/I_dr_arxiv
+
+- Live folder checked: nothing newer than this morning. Remote main = 63b3db4, no new commits.
+- papers/I_dr_arxiv (the user's arXiv monograph, c218b1a), all additions in blue:
+  - §6: Lemma 6.3 one kernel for bracket and measure (Fig. 6.1), Theorem 6.4 defect expansion of s_1 in every
+    regularization, Corollary 6.8 where the Konishi value sits, Table 6.1 regulator kernels, remark on covariant and
+    superspace heat-kernel regulators; Fig. 6.2 corrected (measure arrow dashed; caption no longer routes 𝔎 through
+    Fujikawa's measure).
+  - §7.5 new: Lemma 7.8 covariant letters split the jet algebra, Fig. 7.4, Theorem 7.9 covariant fan at every order
+    and covariant page representatives; pointers from Theorem 7.6(ii), its proof, and the zig-zag card.
+  - Abstract, intro items, conclusion items, ancillary paragraph: one blue sentence each.
+  - anc/verify_covariant_letters.py, anc/verify_bv_kernel.py (standard library; both exit 0); 00README.json and
+    anc/README.md list them; tarball regenerated and compiled standalone (64 pp, 0 errors, 0 overfull, no undefined).
+- papers/I_dr_axiomatic Cor 11.11: hypotheses stated as a display, (F̄^‡, φ̄) pair and antifields λ̄^‡♯, c^‡♯ named;
+  proof reduces {Δ_ε K^♯, λ̄^‡♯}_ε = 0 by ρ_ε instead of a field-derivative statement. 74 pp, prose check passed.
+- Not in the PDFs (open): no n ≥ 2 graph computation with external gluons; k ≥ 3 letter words undetermined;
+  ker ev remainder fixed only up to the acyclic ideal.
