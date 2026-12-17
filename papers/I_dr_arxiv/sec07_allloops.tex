@@ -1,12 +1,13 @@
 % ============================================================================
-% Section 7: All-Loop Cut-Forest Localization and the Holomorphic Fan Kernel
+% Section 7: All-Channel Physical-Charge Selection Rules, Cut-Forest Localization, and the All-Loop Fan Kernel
 % ============================================================================
-\section{All-Loop Cut-Forest Localization and the Holomorphic Fan Kernel}\label{sec:allloops}
+\section{All-Channel Physical-Charge Selection Rules, Cut-Forest Localization, and the All-Loop Fan Kernel}\label{sec:allloops}
 
-We now extend our one-loop results to arbitrary loop order $n \ge 1$ in renormalizable four-dimensional $\mathcal{N}=1$ gauge theories without dimensionful superpotential parameters ($y_{IJK}, \bar{y}^{IJK}$ marginal, masses and linear terms set to zero). Three structural questions govern the all-loop problem:
+We now extend our one-loop results to arbitrary loop order $n \ge 1$ in general renormalizable four-dimensional $\mathcal{N}=1$ supersymmetric gauge theories. Because antichiral linear and mass superpotential couplings $\bar{L}^I\bar{\phi}_I + \frac{1}{2}\bar{m}^{IJ}\bar{\phi}_I\bar{\phi}_J$ enter $s_0\psit{}^I = -\ii g\ghc^A(t_A)^I{}_J\psit{}^J - \ii\sqrt{2}(\bar{L}^I + \bar{m}^{IJ}\bar{\phi}_J + \frac{1}{2}\bar{y}^{IJK}\bar{\phi}_J\bar{\phi}_K)$ already at tree level---pairing massive directions into $d_0$-exact doublets at zero loops while holomorphic $(L_I, m_{IJ})$ drop out by left-handed chirality and ultraviolet power counting---we focus without loss of cohomological generality on the massless sector governed by marginal couplings $(g, y_{IJK}, \bar{y}^{IJK})$. Four structural questions govern the all-loop problem:
 \begin{enumerate}
   \item Under what condition can the renormalized BV master equation~\eqref{eq:rme} be restored inductively to all loop orders $k \ge 1$ so that $\shb^2 = 0$ holds unconditionally?
   \item How do overlapping BPHZ subdivergences and evanescent singular counterterms cancel inside~\eqref{eq:all-loop-recursion} to leave a strictly local differential $s_n\mathcal{O} \in \mathcal{F}$?
+  \item Across the entire $(r, j)$ input-to-output letter-arity plane, which channels $[s_n]_{r\to j}$ and $[d_n]_{r\to j}$ are excluded unconditionally by physical charges, which channels reflect scheme-dependent normal-ordering or coupling reparametrizations in minimal subtraction, and why is the maximal-arity $(n+1)\to 2$ sector strictly scheme-rigid?
   \item What universal integral formula governs the maximal-arity $(n+1) \to 2$ differential $K_n$ at $n$ loops?
 \end{enumerate}
 
@@ -108,33 +109,159 @@ Root-free bulk cuts obey~\eqref{eq:rme} order by order, forcing $B_n \doteq 0$ b
 \end{proofpart}
 \end{proof}
 
-\subsection{Root-Opening Tree Bound, Linear-Jet Cohomology, and Nested Ward Cancellations}\label{subsec:ward-jet}
+\subsection{All-Channel Physical-Charge Analysis Across the \texorpdfstring{$(r,j)$}{(r,j)} Arity Plane}\label{subsec:all-channels}
 
-Fix pure MS operator subtraction ($\delta_m = 0$ for all $m \ge 1$) and consider a product $\mathcal{O} = X_0(x_0)\cdots X_n(x_n)$ of completed BPS letters $X_i \in \{\ghc^A, \bar{\phi}_I, \psit{}^I, \ft{}_A\}$ shifted holomorphically via $X_i(x_i) := \exp(x_i^{\dot{a}}\partial_{+\dot{a}})X_i(0)$. Polarizing the differential into multi-slot commutators $[s_n]_{r\to j} := \big[[\cdots[[s_n, X_1], X_2],\dots,X_r]1\big]_{j\text{ jets}}$ isolates graphs connecting $r$ distinct input letters to $j$ elementary output jets.
+Fix pure MS operator subtraction ($\delta_m = 0$ for all $m \ge 1$) unless another prescription is indicated, and consider a polarized product $\mathcal{O} = X_1(x_1)\cdots X_r(x_r)$ of completed BPS letters $X_i \in \{\ghc^A, \bar{\phi}_I, \psit{}^I, \ft{}_A\}$ shifted holomorphically via $X_i(x_i) := \exp(x_i^{\dot{a}}\partial_{+\dot{a}})X_i(0)$. Polarizing the differential into multi-slot commutators $[s_n]_{r\to j} := \big[[\cdots[[s_n, X_1], X_2],\dots,X_r]1\big]_{j\text{ jets}}$ isolates graphs connecting $r \ge 1$ distinct input letters to $j \ge 0$ elementary output jets.
 
 \begin{lemma}{Root-Opening Tree Bound}{root-tree}
-At loop order $n \ge 1$, $[s_n]_{r\to j} = 0$ whenever $r > n + 1$. At maximal input arity $r = n + 1$, every contributing Feynman graph (after unfolding singular counterterm forests and opening the $n + 1$ incidences at the composite root) is a \emph{connected tree} ($b_1 = 0$) built purely from $S_0$ vertices ($m_v = 0$).
+At loop order $n \ge 1$, $[s_n]_{r\to j} = 0$ identically off shell whenever $r \ge n + 2$. At maximal input arity $r = n + 1$, splitting every internal quantum half-edge incident on the composite root into a degree-one leaf yields a single connected tree $\Gamma_{\mathrm{leaf}}$ ($b_1(\Gamma_{\mathrm{leaf}}) = 0$) built purely from $S_0$ vertices ($m_v = 0$) with single-leg root incidences ($d_1 = \cdots = d_{n+1} = 1$).
 \end{lemma}
 
 \begin{proof}
-Disjoint components meeting solely at the root factorize through minimal subtraction via $P((1-P)A\,(1-P)B) = 0$ and cancel against lower-loop subtractions inside~\eqref{eq:cf-sum}, so the nested commutator $[s_n]_{r\to j}$ retains solely connected root-opened graphs. Identifying $r$ root-opened leaves back into a single composite vertex creates $r - 1$ independent loop cycles; denoting by $b_1 \ge 0$ the loop number of the root-opened graph and by $m_v \ge 0$ the $\hbar$-orders of finite bulk counterterm vertices gives
+In any bridgeless core $\gamma$ contributing to $[s_n]_{r\to j}$, let factor $X_i$ emit $d_i \ge 1$ internal quantum half-edges ($D := \sum_{\substack{1 \le i \le r\\\mathrm{inputs}}}d_i \ge r$). Edge-disjoint loop blocks meeting solely at the composite root carry at most one cut rail $c$, so cut-free blocks factorize through minimal subtraction via $P((1-P)A\,(1-P)B) = 0$ and cancel against lower-loop subtractions inside~\eqref{eq:cf-sum}. The leaf-split bulk graph $\Gamma_{\mathrm{leaf}}$ is therefore connected ($c_{\mathrm{bulk}} = 1$); identifying its $D$ leaves back into one composite vertex creates $D - 1$ independent cycles, giving
 \begin{equation}\label{eq:root-euler}
-  n \;=\; b_1 + (r - 1) + \sum_{\substack{v\\\mathrm{bulk\ vertices}}} m_v.
+  n \;=\; b_1(\Gamma_{\mathrm{leaf}}) + (r - 1) + \sum_{\substack{1 \le i \le r\\\mathrm{inputs}}}(d_i - 1) + \sum_{\substack{v\\\mathrm{bulk\ vertices}}} m_v.
 \end{equation}
-Since $b_1 \ge 0$ and $m_v \ge 0$, $r \le n + 1$, with equality $r = n + 1$ forcing $b_1 = 0$ and $m_v = 0$.
+Since $b_1(\Gamma_{\mathrm{leaf}}) \ge 0$, $d_i \ge 1$, and $m_v \ge 0$,~\eqref{eq:root-euler} enforces $r \le n + 1$, with equality $r = n + 1$ forcing $b_1(\Gamma_{\mathrm{leaf}}) = 0$, $m_v = 0$, and $d_i = 1$ for every $1 \le i \le n + 1$.
 \end{proof}
 
-On linearized external jets ($d_0 := [s_0]_{1\to 1}$ at $g = y = \bar{y} = 0$), Gaussian elimination of auxiliary pairs, longitudinal gauge jets, equations of motion, and antiholomorphic $Q_-$ doublets identifies the linear cohomology $H(d_0) = \operatorname{span}\{\partial_+^k\ghc^A, \partial_+^k\bar{\phi}_I, \partial_+^k\psit{}^I, \partial_+^k[\ft{}_A]_{\mathrm{lin}} : k \ge 0\}$. Extending the BPS evaluation map of Section~\ref{subsec:konishi-nogo} to arbitrary holomorphic polynomials ($\partial_{-\dot{a}} = 0$) by setting $\bar{\lambda}_{\dot{a}}{}^A = -\frac{1}{2}\partial_{+\dot{a}}\ghc^A$, $-\ii\sqrt{2}\bar{F}^{\ddagger I} = \psit{}^I$, $2\ii\lambda^{\ddagger-}{}_A = \ft{}_A$, keeping $(\ghc^A, \bar{\phi}_I)$ free, and setting all other fields and antifields to zero defines a projection $\mathrm{ev}$ onto linear completed BPS letters satisfying
+On linearized external jets ($d_0 := [s_0]_{1\to 1}$ at $g = y = \bar{y} = 0$), Gaussian elimination of auxiliary pairs, longitudinal gauge jets, equations of motion, and antiholomorphic $Q_-$ doublets identifies the linear cohomology $H(d_0) = \operatorname{span}\{\partial_+^k\ghc^A, \partial_+^k\bar{\phi}_I, \partial_+^k\psit{}^I, \partial_+^k[\ft{}_A]_{\mathrm{lin}} : k \ge 0\}$. Extending the BPS evaluation map of Section~\ref{subsec:konishi-nogo} to arbitrary holomorphic polynomials ($\partial_{-\dot{a}} = 0$) by setting $\bar{\lambda}_{\dot{a}}{}^A = -\frac{1}{2}\partial_{+\dot{a}}\ghc^A$, $-\ii\sqrt{2}\bar{F}^{\ddagger I} = \psit{}^I$, $2\ii\lambda^{\ddagger-}{}_A = \ft{}_A$, keeping $(\ghc^A, \bar{\phi}_I)$ free, and setting all other fields and antifields to zero defines a projection $\mathrm{ev}$ onto the linear BPS algebra $\mathcal{H}_{\mathrm{lin}} := \CC[\partial_+^k\ghc^A, \partial_+^k\bar{\phi}_I, \partial_+^k\psit{}^I, \partial_+^k\ft{}_A]$ satisfying
 \begin{equation}\label{eq:ev-d0-exact}
   \mathrm{ev}\circ d_0 \;=\; 0, \qquad \mathrm{ev}\,[X_i]_{\mathrm{lin}} \;=\; X_i, \qquad \ker d_0 \cap \ker\mathrm{ev} \;=\; \im d_0, \qquad \mathrm{ev}\circ s_0 \;=\; K_0\circ\mathrm{ev},
 \end{equation}
-where $K_0 X := s_0 X|_{\text{quadratic in }(\ghc,\bar{\phi},\psit,\ft)}$ and $K_n(X_0\cdots X_n) := \mathrm{ev}\,[s_n]_{n+1\to 2}(X_0,\dots,X_n)$ for $n \ge 1$.
+where $K_0 X := s_0 X|_{\text{quadratic in }(\ghc,\bar{\phi},\psit,\ft)}$ induces the canonical symbol isomorphism $\BPS_1 = H^\bullet(\mathcal{F}, s_0) \cong H^\bullet(\mathcal{H}_{\mathrm{lin}}, K_0)$, and $K_n(X_0\cdots X_n) := \mathrm{ev}\,[s_n]_{n+1\to 2}(X_0,\dots,X_n)$ for $n \ge 1$. To classify \emph{all} channels $\mathrm{ev}\,[s_n]_{r\to j}$ and $[d_n]_{r\to j}$ across $(r, j) \in \ZZ_{\ge 1}\times\ZZ_{\ge 0}$, we extract the complete set of physical charges preserved by renormalized four-dimensional $\mathcal{N}=1$ BMHV perturbation theory.
 
-Tracking canonical dimension $\Delta_{\mathrm{can}}$, left spin $J_L$, right dotted spin $j_R$, and ghost number $\mathrm{gh}$ across all $30$ fields and antifields (verified exhaustively in \texttt{anc/verify\_all\_loop\_fan\_ward.py}) yields two fundamental linear-jet inequalities:
+\begin{zkmodule}{Exact Physical Charges and $\xi_+$-Homogeneity in Four-Dimensional $\mathcal{N}=1$ BMHV}{all-channel-physical-charges}
+Before specializing $\xi_\alpha = (-1,0,0,0)_\alpha$, keep the commuting positive-chirality supersymmetry ghost $\xi_+$ explicit with quantum numbers $(\Delta_{\mathrm{can}}, J_L, j_R, \mathrm{gh}_{\mathrm{tot}}, \mathrm{gh}) = (-\frac{1}{2}, +\frac{1}{2}, 0, +1, 0)$, where $\mathrm{gh}$ denotes field-and-antifield ghost number ($\mathrm{gh}(\xi_+) = 0$). Then $\ghc^A$, $\bar{\phi}_I$, $\psit{}^I(\xi_+) = \psi_+{}^I + \ii\sqrt{2}\xi_+\bar{F}^{\ddagger I}$, $\ft{}_A(\xi_+) = \kappa_{AB}f_{++}{}^B - 2\ii\xi_+\lambda^{\ddagger-}{}_A$, and $s_0 V_{+\dot{a}}{}^A = -(\nabla_{+\dot{a}}\ghc)^A + 2\xi_+\bar{\lambda}_{\dot{a}}{}^A$ are strictly homogeneous, while $S_{\mathrm{tot}}(\xi_+)$ is neutral, $\mathrm{SU}(2)_L\times\mathrm{SU}(2)_R$-invariant at every $d = 4 - 2\eps$, and polynomial in $\xi_+$. Five exact physical-charge laws follow at every loop order $n \ge 1$ (verified exhaustively in \texttt{anc/verify\_all\_loop\_fan\_ward.py}):
 \begin{enumerate}
-  \item \textbf{Gap inequality:} $\Delta_{\mathrm{can}} - J_L + \mathrm{gh} - j_R \ge 0$ on every jet, with equality ($= 0$) achieved \emph{uniquely} by $\partial_+^k V_{+\dot{a}}{}^A$ and value $+1$ on every linear completed letter $\partial_+^k X_i$. Because $s_m$ increments $\Delta_{\mathrm{can}} - J_L + \mathrm{gh}$ by $+1$, a single tested output in $\mathrm{ev}\,[s_m]_{m+1\to 1}(Y, X_1,\dots,X_m)$ would require $1 \ge (\Delta_{\mathrm{can}} - J_L + \mathrm{gh} - j_R)(Y) + m + 1 \ge m + 1$, forcing $\mathrm{ev}\,[s_m]_{m+1\to 1}(Y, X_1,\dots,X_m) = 0$ for every $m \ge 1$ and every jet $Y$, and reducing $K_m(X_0\cdots X_m) = \mathrm{ev}\,[s_m]_{m+1\to 2}([X_0]_{\mathrm{lin}},\dots,[X_m]_{\mathrm{lin}})$.
-  \item \textbf{Weight bound:} The non-negative weight $w := 2\Delta_{\mathrm{can}} - 4J_L + 3\mathrm{gh}$ takes values $(3, 2, 1, 0, 0)$ on $(\ghc, \bar{\phi}, \psit, \ft, \partial_{+\dot{a}})$ and increases by $+3$ under $s_n$. Since each tested output carries $w \le 3$, two-output projections $K_n$ are supported exclusively on input words of total weight $w \le 3$.
+  \item \textbf{$\xi_+$-polynomial spacetime--BV conservation:} Every contribution of net $\xi_+$-degree $l_\xi \in \ZZ_{\ge 0}$ shifts field charges at $\xi_+ = -1$ by $(\delta\Delta_{\mathrm{can}}, \delta J_L, \delta\mathrm{gh}) = (+\frac{1}{2}l_\xi, -\frac{1}{2}l_\xi, 1 - l_\xi)$ while conserving $\mathrm{SU}(2)_R$, enforcing unconditionally for all $l_\xi \ge 0$
+  \begin{equation}\label{eq:exact-charge-shifts}
+  \begin{aligned}
+    \delta(\Delta_{\mathrm{can}} + J_L) &\;=\; 0, \qquad
+    \delta w_{\mathrm{BPS}} \;:=\; \delta(\Delta_{\mathrm{can}} - J_L + \mathrm{gh}) \;=\; +1,\\
+    \delta w &\;:=\; \delta(2\Delta_{\mathrm{can}} - 4J_L + 3\mathrm{gh}) \;=\; +3,
+  \end{aligned}
+  \end{equation}
+  where $w(\ghc, \bar{\lambda}_{\dot{a}}, \bar{\phi}, \psit, \ft, \nabla_{+\dot{a}}) = (3, 3, 2, 1, 0, 0)$.
+  \item \textbf{Ghost-completed BV collinear twist $\tau_{\mathrm{GH}}$:} Across all $30$ elementary four-dimensional fields and antifields, $\tau_{\mathrm{GH}} := \Delta_{\mathrm{can}} - J_L + \mathrm{gh} - j_R = w_{\mathrm{BPS}} - j_R \ge 0$, vanishing uniquely on $\partial_+^k V_{+\dot{a}}{}^A$. On every single-letter non-exact BPS operator $Z \in \{\ghc^A, \nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_k)}\bar{\lambda}_{\dot{b}}{}^A, \nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_k)}\bar{\phi}_I, \nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_k)}\psit{}^I, \nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_k)}\ft{}_A\}$ ($k \ge 0$), top $\mathrm{SU}(2)_R$ spin fixes $\tau_{\mathrm{GH}}(Z) = 1$, and $\mathrm{SU}(2)_R$ spin addition yields superadditivity $\tau_{\mathrm{GH}}(Z_1\cdots Z_m) \ge m$.
+  \item \textbf{Pure-$Q_-$ localization ($l_\xi = 1$) on physical gauge invariants:} On physical ($\mathrm{gh} = 0$) classes in $\BPS_1$, non-negativity $\mathrm{gh}_{\mathrm{out}} \ge 0$ and $l_\xi = 1 - \mathrm{gh}_{\mathrm{out}} \ge 0$ restrict $l_\xi \in \{0,1\}$. At $l_\xi = 0$ ($\xi_+ = 0$, $\mathrm{gh}_{\mathrm{out}} = 1$), Whitehead's first lemma $H^1(\fg_{\mathrm{ss}}, \mathcal{V}) = 0$ kills semisimple ghost cocycles while the exact free abelian antighost equation $\delta S_{\mathrm{tot}}|_{\xi_+=0}/\delta\ghc'_a = \partial^2\ghc^a$ excludes loop emission of central $\mathfrak{z}(\fg)$ ghosts, locking physical cohomology differentials strictly to $l_\xi = 1$ ($\mathrm{gh}_{\mathrm{out}} = 0$).
+  \item \textbf{Loop-coupling $\kappa$-scaling:} Invariance of $S_0^{\mathrm{tot}}/\hbar$ under $(\Phi, \Phi^\ddagger) \mapsto \kappa(\Phi, \Phi^\ddagger)$, $(g, y_{IJK}, \bar{y}^{IJK}) \mapsto \kappa^{-1}(g, y_{IJK}, \bar{y}^{IJK})$, $\hbar \mapsto \kappa^2\hbar$, $\xi_+ \mapsto \xi_+$ fixes the coupling degree of every leading $r \to j$ transition to $N_{\mathrm{cpl}} := p_g + p_y + p_{\bar{y}} = 2n + j - r$.
+  \item \textbf{$\mathrm{U}(\dim\cR)$ spurion matter-chirality conservation:} Comparing with the $\mathrm{U}(\dim\cR)$-covariant Weyl-to-Dirac BMHV continuation~\cite{BIMS2020,BIKMSW2023} via Proposition~\ref{prop:freedoms-continuations}(iii), matter charge $Q_{\mathrm{mat}}(\bar{\phi}_I, \psit{}^I, \ft{}_A, \bar{\lambda}_{\dot{a}}{}^A, \ghc^A) = (+1, -1, 0, 0, 0)$ obeys $Q_{\mathrm{mat}}(\mathrm{out}) - Q_{\mathrm{mat}}(\mathrm{in}) = 3(p_{\bar{y}} - p_y)$ on $(\BPS_n, d_n)$.
 \end{enumerate}
+\end{zkmodule}
+
+Figure~\ref{fig:channel-plane} and Table~\ref{tab:all-channels} summarize the resulting five-sector partition of the $(r, j)$ arity plane at arbitrary loop order $n \ge 1$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=2.05cm,y=0.82cm,>=Stealth,font=\scriptsize,
+  pill/.style={fill=white, fill opacity=0.90, text opacity=1, rounded corners=1.5pt, inner sep=2.2pt, align=center}]
+  % Shaded regions (drawn for schematic n = 3, r in 1..6, j in 0..6)
+  % Region I: r >= n + 2 (r >= 5)
+  \fill[SlateGray!14] (4.5,-0.45) rectangle (6.55,6.55);
+  % Region II: j in {0, 1}, 1 <= r <= n+1
+  \fill[SoftIce] (0.55,-0.45) rectangle (4.5,1.45);
+  % Region III: r = 1, j >= 3
+  \fill[SoftMint] (0.55,2.55) rectangle (1.45,6.55);
+  % Region IV: super-cutoff j > r + 1 + floor(K_in/2) (illustrated for K_in = 0: j >= r + 2)
+  \fill[SoftLavender] (1.45,3.55) -- (1.45,6.55) -- (4.5,6.55) -- (4.5,5.55) -- (3.5,5.55) -- (3.5,4.55) -- (2.5,4.55) -- (2.5,3.55) -- cycle;
+  % Region V: scheme-dependent sub-maximal / contact window
+  \fill[AmberGold!11] (0.55,1.45) rectangle (3.5,2.55);
+  \fill[AmberGold!11] (1.45,2.55) -- (2.5,2.55) -- (2.5,3.55) -- (1.45,3.55) -- cycle;
+  \fill[AmberGold!11] (2.5,2.55) -- (3.5,2.55) -- (3.5,4.55) -- (2.5,4.55) -- cycle;
+  \fill[AmberGold!11] (3.5,2.55) -- (4.5,2.55) -- (4.5,5.55) -- (3.5,5.55) -- cycle;
+  % Highlight universal fan channel (n+1, 2) = (4, 2)
+  \fill[WarmCream] (3.5,1.45) rectangle (4.5,2.55);
+  \draw[BrickRed!85!black, line width=1.05pt] (3.5,1.45) rectangle (4.5,2.55);
+
+  % Grid boundaries
+  \draw[SlateGray!55, dashed, line width=0.5pt] (4.5,-0.45) -- (4.5,6.55);
+  \draw[SlateGray!55, dashed, line width=0.5pt] (0.55,1.45) -- (4.5,1.45);
+  \draw[SlateGray!55, dashed, line width=0.5pt] (1.45,2.55) -- (1.45,6.55);
+  \draw[ZkViolet!75, line width=0.75pt] (1.45,3.55) -- (2.5,3.55) -- (2.5,4.55) -- (3.5,4.55) -- (3.5,5.55) -- (4.5,5.55);
+
+  % Axes
+  \draw[->,thick,DeepNavy] (0.55,-0.45) -- (6.75,-0.45) node[right] {input arity $r$};
+  \draw[->,thick,DeepNavy] (0.55,-0.45) -- (0.55,6.85) node[above] {output arity $j$};
+
+  \foreach \x/\lab in {1/{1},2/{2},3/{n},4/{n{+}1},5/{n{+}2},6/{n{+}3}}{
+    \draw[DeepNavy] (\x,-0.45) -- (\x,-0.58) node[below] {$\lab$};
+  }
+  \foreach \y/\lab in {0/{0},1/{1},2/{2},3/{3},4/{n{+}1},5/{n{+}2},6/{n{+}3}}{
+    \draw[DeepNavy] (0.55,\y) -- (0.46,\y) node[left] {$\lab$};
+  }
+
+  % Lattice dots
+  \foreach \x in {1,2,3,4,5,6}{
+    \foreach \y in {0,1,2,3,4,5,6}{
+      \ifnum\x=4\ifnum\y=2\else\fill[SlateGray!55] (\x,\y) circle (1.3pt);\fi\else\fill[SlateGray!55] (\x,\y) circle (1.3pt);\fi
+    }
+  }
+  \fill[BrickRed!85!black] (4,2.24) circle (2.5pt);
+
+  % Region labels
+  \node[pill, text=SlateGray!95!black] at (5.52,3.15) {\textbf{I. Super-maximal ($r \ge n+2$)}\\$[s_n]_{r\to j} \equiv 0$ off shell\\(root-opening tree bound)};
+  \node[pill, text=DeepNavy] at (2.52,0.50) {\textbf{II. Vacuum \& single-letter outputs ($j \in \{0,1\}$)}\\$\mathrm{ev}\,[s_n]_{r\to j} = 0$,\enspace $[d_n]_{r\to j} = 0$\enspace ($\tau_{\mathrm{GH}} = 1$)};
+  \node[pill, text=ForestTeal!90!black, rotate=90] at (1.00,4.35) {\textbf{III. $r=1,\, j\ge 3$}\\$\mathrm{ev}\,[s_n]_{1\to j} = 0$};
+  \node[pill, text=ZkViolet] at (2.98,5.82) {\textbf{IV. Super-cutoff ($j > j_{\max}$)}\\$\mathrm{ev}\,[s_n]_{r\to j} = 0$,\enspace $[d_n]_{r\to j} = 0$};
+  \node[pill, text=AmberGold!90!black] at (2.02,2.00) {\textbf{V(a). $r \le n,\, j=2$:}\enspace MS coupling/mixing};
+  \node[pill, text=AmberGold!90!black] at (3.62,3.55) {\textbf{V(b). Contact window}\\$[s_0,\delta_k^{\mathrm{conn}}]$ coboundaries};
+  \node[font=\scriptsize\bfseries, text=BrickRed!85!black] at (4.00,1.74) {Fan $K_n$};
+\end{tikzpicture}
+\caption{Exact physical-charge phase diagram of the $(r, j)$ input-to-output letter-arity plane at loop order $n \ge 1$ (drawn for $K_{\mathrm{in}} = 0$, where $j_{\max} = r + 1$). Regions~I--IV vanish unconditionally in every scheme, while the maximal-arity channel $(n+1)\to 2$ (crimson box) is separated-point scheme-rigid and governed by the simplex fan integral~\eqref{eq:fan-master}.}
+\label{fig:channel-plane}
+\end{figure}
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.24}
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Sector & $(r, j)$ range & All-loop status at loop order $n \ge 1$ & Governing physical charge / mechanism \\
+\midrule
+I & $r \ge n + 2$, $j \ge 0$ & $[s_n]_{r\to j} = 0$ identically off shell & Root-opening Euler law~\eqref{eq:root-euler} \\
+II & $1 \le r \le n+1$, $j \in \{0,1\}$ & $[s_n]_{r\to 0} = 0$; $\mathrm{ev}\,[s_n]_{r\to 1} = 0$, $[d_n]_{r\to 1} = 0$ ($\forall\,K_{\mathrm{in}} \ge 0$) & Superadditive twist $\tau_{\mathrm{GH}} = w_{\mathrm{BPS}} - j_R = 1$ \\
+III & $r = 1$, $j \ge 2$ & $\mathrm{ev}\,[s_n]_{1\to j} = 0$ for all $j \ge 3$; $j = 2$ restricted to $6$ classical $K_0$ tensors ($[d_1]_{1\to 2} = 0$ on $\BPS_1$) & Translation invariance $[s_n,\partial_+] = 0$ vs.\ $k_{\mathrm{out}} = k_{\mathrm{in}} + 2(2 - j)$ \\
+IV & $2 \le r \le n+1$, $j > j_{\max}$ & $\mathrm{ev}\,[s_n]_{r\to j} = 0$, $[d_n]_{r\to j} = 0$ ($j_{\max} = r + 1 + \lfloor K_{\mathrm{in}}/2\rfloor$; pure SYM: $r + \lfloor(k_{\nabla_+,\mathrm{in}}+1)/2\rfloor$) & Dotted-index balance $\delta w_{\mathrm{BPS}} = +1$, $\delta w = +3$, and $l_\xi = 1$ \\
+V & $(n+1)\to 2$ vs.\ sub-maximal/contact & Separated-point $(n+1)\to 2$ fan $K_n$ is scheme-rigid; fixed MS populates $r \le n, j=2$ (Konishi--Shizuya) & $1\to 1$ separated-point rigidity of $R_k^{(1)}$ from $\tau_{\mathrm{GH}} = 1$; conjugation $R^{-1}\shb R$ \\
+\bottomrule
+\end{tabularx}
+\caption{Complete physical-charge classification of all input-to-output arity channels $[s_n]_{r\to j}$ and $[d_n]_{r\to j}$ in general renormalizable four-dimensional $\mathcal{N}=1$ supersymmetric gauge theories.}
+\label{tab:all-channels}
+\end{table}
+
+\begin{theorem}{All-Channel Physical-Charge Exclusion and Separated-Point Scheme Rigidity}{all-channels}
+In any renormalizable four-dimensional $\mathcal{N}=1$ supersymmetric gauge theory obeying~\eqref{eq:cubic-anomaly-free} and the renormalized master equation~\eqref{eq:rme}, let $K := N_{\bar{\lambda}} + k_{\nabla_+}$ denote the total dotted-index count on physical covariant BPS words (equivalently the holomorphic derivative count $k_{\partial_+}$ on $\mathcal{H}_{\mathrm{lin}}$). At every loop order $n \ge 1$:
+\begin{enumerate}
+  \item[\textup{(i)}] \textbf{Vacuum and single-letter output exclusion ($j \in \{0,1\}$):} For every input arity $1 \le r \le n + 1$ and every derivative weight $K_{\mathrm{in}} \ge 0$, $[s_n]_{r\to 0} = 0$ off shell, while $\mathrm{ev}\,[s_n]_{r\to 1} = 0$ on $\mathcal{H}_{\mathrm{lin}}$ (and on arbitrary elementary jets at $r = n + 1$) and $[d_n]_{r\to 1} = 0$ on $(\BPS_n, d_n)$.
+  \item[\textup{(ii)}] \textbf{Single-letter input exclusion ($r = 1$):} For every $j \ge 3$ and every derivative weight $k_{\mathrm{in}} \ge 0$, $\mathrm{ev}\,[s_n]_{1\to j}(\partial_+^{k_{\mathrm{in}}}X) = 0$ identically. At $j = 2$, $\mathrm{ev}\,[s_n]_{1\to 2}(\partial_+^{k_{\mathrm{in}}}X) = \partial_+^{k_{\mathrm{in}}}\mathrm{ev}\,[s_n]_{1\to 2}(X)$ is restricted to the six zero-derivative classical $K_0$ structures ($\ghc\to\ghc^2$, $\bar{\phi}\to\ghc\bar{\phi}$, $\psit\to\ghc\psit \oplus \bar{\phi}^2$, $\ft\to\ghc\ft \oplus \bar{\phi}\psit$); in particular $[d_1]_{1\to 2} = 0$ identically on $\BPS_1$.
+  \item[\textup{(iii)}] \textbf{Exact dotted-index balance and super-cutoff exclusion ($j > j_{\max}$):} Every nonvanishing transition obeys
+  \begin{equation}\label{eq:dotted-balance}
+    K_{\mathrm{out}} \;=\; K_{\mathrm{in}} + 2(r + 1 - j) \;\ge\; 0 \quad\Longrightarrow\quad
+    \mathrm{ev}\,[s_n]_{r\to j} \;=\; [d_n]_{r\to j} \;=\; 0 \;\; \big(\forall\,j > r + 1 + \lfloor K_{\mathrm{in}}/2\rfloor\big).
+  \end{equation}
+  In pure super Yang--Mills, $l_\xi = 1$ and $\delta w = +3$ enforce $N_{\bar{\lambda},\mathrm{out}} = N_{\bar{\lambda},\mathrm{in}} + 1$ and $k_{\nabla_+,\mathrm{out}} = k_{\nabla_+,\mathrm{in}} + 2r + 1 - 2j \ge 0$, tightening the cutoff to $j \le r + \lfloor(k_{\nabla_+,\mathrm{in}}+1)/2\rfloor$; on undecorated pure-SYM words ($k_{\nabla_+,\mathrm{in}} = 0$), $j \le r$ holds at all loops and $(r, j) = (2, 2)$ is the unique surviving one-loop cohomology channel.
+  \item[\textup{(iv)}] \textbf{Separated-point $(n+1)\to 2$ scheme rigidity:} Every local operator-mixing counterterm $R_k$ ($k \ge 1$) preserves $\tau_{\mathrm{GH}}$ and therefore acts strictly as $1 \to 1$ at separated points (excluding $1 \to m$ single-letter splitting for all $m \ge 2$ and all derivative orders). Under any change of gauge, regulator, finite action counterterms, or separated-point operator renormalization, the maximal-arity $(n+1)\to 2$ separated-point kernel $K_n$ is invariant (up to classical coupling normalization).
+  \item[\textup{(v)}] \textbf{Sharpness in fixed minimal subtraction ($\delta_m = 0$):} Physical charges leave open the intermediate window $2 \le r \le n,\, j = 2$ and coincident-point $3 \le j \le j_{\max}$, both of which are genuinely populated at the chain level in fixed MS: coincident-point normal ordering generates $2\to 3$ $K_0$-coboundaries such as $\mathrm{ev}\,[s_1^{\mathrm{MS}}]_{2\to 3}(\ghc^A,\ft{}_B) = \frac{g^3}{32\pi^2}C^A{}_{EG}C_{BCH}C^{GH}{}_F\ft{}^C\ghc^E\ghc^F = -[K_0,\mathrm{ev}\,\delta_1^{\mathrm{conn}}](\ghc^A\ft{}_B)$ in Theorem~\ref{thm:puresym-s1}, while in a two-sector anomaly-free chiral theory $\cR_1\oplus\cR_2$ at $W = \Wb = 0$ with $C_2(\cR_1) \neq C_2(\cR_2)$, finite MS composite renormalization $R_1(\mathcal{K}_f) = \kappa_1 g^2 C_2(\cR_f)\mathcal{K}_f$ generates a nonzero two-loop Konishi--Shizuya $2\to 2$ differential $[s_2^{\mathrm{MS}}]_{2\to 2}(\mathcal{O}_{12}) = \alpha\kappa_1 g^4 T(\cR_1)T(\cR_2)(C_2(\cR_1) - C_2(\cR_2))\kappa_{CE}\bar{\lambda}_{\dot{a}}{}^C\bar{\lambda}^{\dot{a}E} \neq 0$ on the chain-closed $1$-cycle $\mathcal{O}_{12} := T(\cR_2)\mathcal{K}_1 - T(\cR_1)\mathcal{K}_2 \in \ker s_1^{\mathrm{MS}}$, which projects to $d_2[\mathcal{O}_{12}] = 0 \in \BPS_2 = \ker d_1/\im d_1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\begin{proofpart}{Proof of (i): Exclusion of $j \in \{0,1\}$ via superadditivity of $\tau_{\mathrm{GH}}$}
+On any $r$-letter BPS input word ($r \ge 1$), $\tau_{\mathrm{GH}}(X_a) = 1$ and $\mathrm{SU}(2)_R$ spin addition $j_R(\mathrm{in}) \le \sum_{\substack{1 \le a \le r\\\mathrm{inputs}}}j_R(X_a)$ imply $(w_{\mathrm{BPS}} - j_R)(\mathrm{in}) \ge r$. Because every $s_n$ (and every zig-zag term $s_{n-m}\mathcal{O}_m$ in Definition~\ref{def:bps-pages}) raises $w_{\mathrm{BPS}}$ by $+1$ while preserving $j_R$, any output carries $(w_{\mathrm{BPS}} - j_R)(\mathrm{out}) \ge r + 1 \ge 2$, which strictly exceeds $(w_{\mathrm{BPS}} - j_R)(1) = 0$ ($j = 0$) and $\tau_{\mathrm{GH}}(E) = 1$ on every single non-exact BPS letter $E$ ($j = 1$). At $r = n + 1$ with one general elementary jet $Y$ ($\tau_{\mathrm{GH}}(Y) \ge 0$), $(w_{\mathrm{BPS}} - j_R)(\mathrm{out}) \ge 0 + n + 1 \ge 2 > 1$ likewise forces $\mathrm{ev}\,[s_n]_{n+1\to 1}(Y, X_1,\dots,X_n) = 0$ and reduces $K_n(X_0\cdots X_n) = \mathrm{ev}\,[s_n]_{n+1\to 2}([X_0]_{\mathrm{lin}},\dots,[X_n]_{\mathrm{lin}})$.
+\end{proofpart}
+\begin{proofpart}{Proof of (ii) and (iii): Dotted-index balance, pure-SYM tightening, and $r = 1$ translation exclusion}
+On $\mathcal{H}_{\mathrm{lin}}$, each undifferentiated generator $(\ghc^A, \bar{\phi}_I, \psit{}^I, \ft{}_A)$ has $w_{\mathrm{BPS}} = 1$ and $j_R = 0$, while each derivative $\partial_{+\dot{a}}$ adds $w_{\mathrm{BPS}} = \frac{1}{2}$ (matching $K = N_{\bar{\lambda}} + k_{\nabla_+}$ via $\bar{\lambda}_{\dot{a}}{}^A = -\frac{1}{2}\partial_{+\dot{a}}\ghc^A$). Thus $w_{\mathrm{BPS}}(\mathrm{in}) = r + \frac{1}{2}K_{\mathrm{in}}$ and $w_{\mathrm{BPS}}(\mathrm{out}) = j + \frac{1}{2}K_{\mathrm{out}}$; applying $\delta w_{\mathrm{BPS}} = +1$ from~\eqref{eq:exact-charge-shifts} gives~\eqref{eq:dotted-balance}. In pure super Yang--Mills, physical gauge invariants carry $l_\xi = 1$ ($\mathrm{gh}_{\mathrm{out}} = 0$) and are built from $\ft$ ($w = 0$) and $\bar{\lambda}_{\dot{a}}$ ($w = 3$), so $\delta w = +3$ forces $N_{\bar{\lambda},\mathrm{out}} = N_{\bar{\lambda},\mathrm{in}} + 1$ and $k_{\nabla_+,\mathrm{out}} = K_{\mathrm{out}} - N_{\bar{\lambda},\mathrm{out}} = k_{\nabla_+,\mathrm{in}} + 2r + 1 - 2j \ge 0$. For $r = 1$, exact spacetime translation invariance $[s_n, \partial_{+\dot{a}}] = 0$ and $[\mathrm{ev}, \partial_{+\dot{a}}] = 0$ yield $\mathrm{ev}\,[s_n]_{1\to j}(\partial_+^{k_{\mathrm{in}}}X) = \partial_+^{k_{\mathrm{in}}}\mathrm{ev}\,[s_n]_{1\to j}(X)$, reducing arbitrary $k_{\mathrm{in}} \ge 0$ to $k_{\mathrm{in}} = 0$, where~\eqref{eq:dotted-balance} reads $k_{\mathrm{out}} = 2(2 - j) < 0$ for every $j \ge 3$ and $k_{\mathrm{out}} = 0$ at $j = 2$. Exhausting $(\Delta_{\mathrm{can}} + J_L, w_{\mathrm{BPS}}, l_\xi \ge 0, Q_{\mathrm{mat}})$ on zero-derivative pairs isolates the six classical $K_0$ tensors; at one loop, wave-function proportionality of $\delta\Wb_1 \in \mathfrak{gl}(\cR)\cdot\Wb$ renders every $1 \to 2$ shift $s_0$-exact on gauge invariants, giving $[d_1]_{1\to 2} = 0$.
+\end{proofpart}
+\begin{proofpart}{Proof of (iv) and (v): Separated-point conjugation rigidity and explicit MS witnesses}
+Because $R_k$ has $\delta\mathrm{gh}_{\mathrm{tot}} = 0$, $l_\xi \ge 0$, and $\mathrm{SU}(2)_R$ invariance, it satisfies $\tau_{\mathrm{GH}}(\mathrm{out}) = \tau_{\mathrm{GH}}(\mathrm{in}) = 1$ on single letters, excluding $1 \to m$ ($m \ge 2$) mixings since $\tau_{\mathrm{GH}}(Z_1\cdots Z_m) \ge m \ge 2$. At separated points $x_0,\dots,x_n$, $R = \id + \sum_{\substack{a \ge 1\\\mathrm{loops}}}\hbar^a R_a^{(1)}$ acts letter by letter ($1 \to 1$); in $[\hbar^n](R^{-1}\shb(g(\hbar),\Wb(\hbar))R)$, every lower-loop term $m < n$ connects at most $m + 1 \le n$ separated points, leaving the $(n+1)$-point connected kernel $K_n$ untouched. Finally, the explicit one-loop $2\to 3$ coboundary on $\ghc^A\ft{}_B$ was evaluated directly in Theorem~\ref{thm:puresym-s1}(i), while conjugating $s_1^{\mathrm{twist}}(\mathcal{K}_f) = \alpha g^2 T(\cR_f)\mathcal{G}$ and $[s_2^{\mathrm{twist}}]_{2\to 2} = 0$ by $R = \id + \hbar R_1$ yields $s_2^{\mathrm{MS}}(\mathcal{O}_{12}) = (s_1^{\mathrm{twist}}R_1 - R_1 s_1^{\mathrm{twist}})\mathcal{O}_{12} = \alpha\kappa_1 g^4 T(\cR_1)T(\cR_2)(C_2(\cR_1) - C_2(\cR_2))\mathcal{G}$, which lies in $\im d_1$ since $\mathcal{G} = (\alpha g^2 T(\cR_1))^{-1}d_1[\mathcal{K}_1]$. \qedhere
+\end{proofpart}
+\end{proof}
+
+\subsection{Linear-Jet Nested Ward Cancellations and Uniqueness From One Linear Ghost Mark}\label{subsec:ward-jet}
+
+Notice from~\eqref{eq:exact-charge-shifts} that each tested output carries $w \le 3$ and $\delta w = +3$, so two-output projections $K_n = \mathrm{ev}\,[s_n]_{n+1\to 2}$ are supported exclusively on input words of total weight $w \le 3$. Combining Theorem~\ref{thm:all-channels}(i) with $\shb^2 = 0$ closes the $(n+1)\to 2$ recursion without untested intermediate jets.
 
 \begin{lemma}{Vanishing of Untested Single-Output Projections and Nested Ward Closure}{nested-ward}
 On linear completed BPS input words of total weight $w \le 3$:
@@ -152,14 +279,14 @@ On linear completed BPS input words of total weight $w \le 3$:
 
 \begin{proof}
 \begin{proofpart}{Proof of (i): Induction on $r$ and one-loop bubble exclusion}
-At $r = 1$, $[s_0]_{1\to 1}X_1 = d_0 X_1 = 0$. For $r \ge 2$, extracting the $r \to 1$ projection of $\shb^2 = 0$ and applying the induction hypothesis yields $d_0[s_{r-1}]_{r\to 1}(X_1,\dots,X_r) = 0$, while the gap inequality gives $\mathrm{ev}\,[s_{r-1}]_{r\to 1} = 0$. By~\eqref{eq:ev-d0-exact}, $[s_{r-1}]_{r\to 1} = d_0 Y$ for a primitive jet $Y$ carrying $l \le k + 2j_R(Y)$ holomorphic derivatives, which enforces $2r - w \le 2J_L(Y) + 2j_R(Y) - \mathrm{gh}(Y)$. Across all $30$ fields and antifields, $\max_{w}(2J_L + 2j_R - \mathrm{gh}) = (2, 3, 2, 1)$ for $w = (0, 1, 2, 3)$, which vanishes immediately for every $r \ge 3$! At $r = 2$ (one-loop bubbles with one cubic vertex), direct inspection of vertex valences and the Yukawa evanescent bubble identity $\lim_{d\to 4}(1-P)[\hat{p}^2\Gamma(\eps)(x(1-x)p^2)^{-\eps}] = 0$ annihilates every candidate primitive $Y$, proving~\eqref{eq:single-output-zero}.
+At $r = 1$, $[s_0]_{1\to 1}X_1 = d_0 X_1 = 0$. For $r \ge 2$, extracting the $r \to 1$ projection of $\shb^2 = 0$ and applying the induction hypothesis yields $d_0[s_{r-1}]_{r\to 1}(X_1,\dots,X_r) = 0$, while Theorem~\ref{thm:all-channels}(i) gives $\mathrm{ev}\,[s_{r-1}]_{r\to 1} = 0$. By~\eqref{eq:ev-d0-exact}, $[s_{r-1}]_{r\to 1} = d_0 Y$ for a primitive jet $Y$ carrying $l \le k + 2j_R(Y)$ holomorphic derivatives, which enforces $2r - w \le 2J_L(Y) + 2j_R(Y) - \mathrm{gh}(Y)$. Across all $30$ fields and antifields, $\max_{w}(2J_L + 2j_R - \mathrm{gh}) = (2, 3, 2, 1)$ for $w = (0, 1, 2, 3)$, which vanishes immediately for every $r \ge 3$! At $r = 2$ (one-loop bubbles with one cubic vertex), direct inspection of vertex valences and the Yukawa evanescent bubble identity $\lim_{d\to 4}(1-P)[\hat{p}^2\Gamma(\eps)(x(1-x)p^2)^{-\eps}] = 0$ annihilates every candidate primitive $Y$, proving~\eqref{eq:single-output-zero}.
 \end{proofpart}
 \begin{proofpart}{Proof of (ii): Nested-subset elimination of untested intermediate jets}
-In the $(n+1) \to 3$ projection of $\shb^2 = 0$, output splittings $(1,3)$ and $(3,1)$ vanish by the gap inequality and part~(i), leaving $(2,2)$ compositions where the inner operation produces one tested spectator $E$ and one \emph{untested} intermediate jet $Z_J$ on each nonempty subset $J \subseteq N := \{0,\dots,n\}$, while $Z'_J$ denotes its tested projection ($\mathrm{ev}\,Z'_J = \mathrm{ev}\,Z_J$). Defining operators $A_{IJ}Y := [s_{|I|-|J|}]_{1+|I|-|J|\to 1}(Y, X_{I\setminus J})$ ($J \subseteq I \subseteq N$, $A_{II} = d_0$) and $B_J Y := \mathrm{ev}\,[s_{|N|-|J|}]_{1+|N|-|J|\to 2}(Y, X_{N\setminus J})$, nilpotence $\shb^2 = 0$, part~(i), and $\mathrm{ev}\,[s_1]_{2\to 1}(\partial_+^k V_+, \partial_+^l V_+) = 0$ imply the three matrix relations $A^2 = 0$, $A(Z - Z') = 0$, and $B A = 0$ (illustrated at $n = 2$ in Figure~\ref{fig:nested-ward}). Solving $d_0 U_I = Z_I - Z'_I - \sum_{\substack{\varnothing \neq J \subsetneq I\\\mathrm{proper\ subsets}}}A_{IJ}U_J$ inductively in $|I|$ via~\eqref{eq:ev-d0-exact} telescopes the discrepancy identically to zero:
+In the $(n+1) \to 3$ projection of $\shb^2 = 0$, output splittings $(1,3)$ and $(3,1)$ vanish by Theorem~\ref{thm:all-channels}(i) and part~(i), leaving $(2,2)$ compositions where the inner operation produces one tested spectator $E$ and one \emph{untested} intermediate jet $Z_J$ on each nonempty subset $J \subseteq N := \{0,\dots,n\}$, while $Z'_J$ denotes its tested projection ($\mathrm{ev}\,Z'_J = \mathrm{ev}\,Z_J$). Defining operators $A_{IJ}Y := [s_{|I|-|J|}]_{1+|I|-|J|\to 1}(Y, X_{I\setminus J})$ ($J \subseteq I \subseteq N$, $A_{II} = d_0$) and $B_J Y := \mathrm{ev}\,[s_{|N|-|J|}]_{1+|N|-|J|\to 2}(Y, X_{N\setminus J})$, nilpotence $\shb^2 = 0$, part~(i), and $\mathrm{ev}\,[s_1]_{2\to 1}(\partial_+^k V_+, \partial_+^l V_+) = 0$ imply the three matrix relations $A^2 = 0$, $A(Z - Z') = 0$, and $B A = 0$ (illustrated at $n = 2$ in Figure~\ref{fig:nested-ward}). Solving $d_0 U_I = Z_I - Z'_I - \sum_{\substack{\varnothing \neq J \subsetneq I\\\mathrm{proper\ subsets}}}A_{IJ}U_J$ inductively in $|I|$ via~\eqref{eq:ev-d0-exact} telescopes the discrepancy identically to zero:
 \begin{equation*}
   \sum_{\substack{\varnothing \neq J \subseteq N\\\mathrm{inner\ subsets}}} B_J(Z_J - Z'_J) \;=\; \sum_{\substack{\varnothing \neq J \subseteq I \subseteq N\\\mathrm{nested\ subsets}}} B_I A_{IJ} U_J \;=\; \sum_{\substack{\varnothing \neq J \subseteq N\\\mathrm{inner\ subsets}}} (B A)_J U_J \;=\; 0,
 \end{equation*}
-leaving~\eqref{eq:K-square-zero} (checked across $6{,}979$ explicit coefficients in \texttt{anc/verify\_all\_loop\_fan\_ward.py}). \qedhere
+leaving~\eqref{eq:K-square-zero} (checked across $6{,}979$ multi-loop and $2{,}046$ one-loop derivative coefficients in \texttt{anc/verify\_all\_loop\_fan\_ward.py}). \qedhere
 \end{proofpart}
 \end{proof}
 
@@ -254,9 +381,9 @@ At loop order $n \ge 2$, one must distinguish two related objects:
 \end{zkmodule}
 
 \begin{theorem}{All-Loop Holomorphic Fan Kernel}{fan}
-Consider any renormalizable four-dimensional $\mathcal{N}=1$ gauge theory of Section~\ref{sec:matter} without dimensionful couplings whose matter representation $\cR$ obeys $\tr_{\cR}(t_A\{t_B,t_C\}) = 0$, with $S_{\mathrm{tot}}$ satisfying~\eqref{eq:rme} (Proposition~\ref{prop:all-loop-rme}) and pure MS operator subtraction ($\delta_m = 0$ for all $m \ge 1$).
+Consider any general renormalizable four-dimensional $\mathcal{N}=1$ supersymmetric gauge theory of Section~\ref{sec:matter} in its massless marginal sector whose matter representation $\cR$ obeys $\tr_{\cR}(t_A\{t_B,t_C\}) = 0$, with $S_{\mathrm{tot}}$ satisfying~\eqref{eq:rme} (Proposition~\ref{prop:all-loop-rme}).
 \begin{enumerate}
-  \item[\textup{(i)}] \textbf{Exact linear-jet $(n+1)\to 2$ fan formula:} For every loop order $n \ge 1$ and every polarized word $\mathcal{O} = X_0(x_0)\cdots X_n(x_n)$ of completed BPS letters $X_i \in \{\ghc^A, \bar{\phi}_I, \psit{}^I, \ft{}_A\}$ carrying $k$ input holomorphic derivatives, the linear-jet $(n+1)\to 2$ differential $K_n = \mathrm{ev}\,[s_n]_{n+1\to 2}$ equals
+  \item[\textup{(i)}] \textbf{Universal separated-point $(n+1)\to 2$ fan formula:} For every loop order $n \ge 1$ and every polarized word $\mathcal{O} = X_0(x_0)\cdots X_n(x_n)$ of completed BPS letters $X_i \in \{\ghc^A, \bar{\phi}_I, \psit{}^I, \ft{}_A\}$ carrying $k$ input holomorphic derivatives, the linear-jet $(n+1)\to 2$ differential $K_n = \mathrm{ev}\,[s_n]_{n+1\to 2}$ (under pure MS operator subtraction $\delta_m = 0$, and across all separated-point local operator renormalizations by Theorem~\ref{thm:all-channels}(iv)) equals
   \begin{equation}\label{eq:fan-master}
   \begin{aligned}
     K_n\big(X_0(x_0)\cdots X_n(x_n)\big) \;=\;& \frac{1}{2(32\pi^2)^n}\sum_{\substack{\sigma \in \mathfrak{S}_{n+1}\\\mathrm{permutations}}}\epsilon_{\mathrm{K}}(\sigma)\sum_{\substack{E, E'\\\mathrm{species}}}\big(S_{X_{\sigma(0)}}\mathsf{M}S_{X_{\sigma(1)}}\cdots\mathsf{M}S_{X_{\sigma(n)}}\big)_{EE'}\\
@@ -264,7 +391,7 @@ Consider any renormalizable four-dimensional $\mathcal{N}=1$ gauge theory of Sec
   \end{aligned}
   \end{equation}
   where $\epsilon_{\mathrm{K}}(\sigma) := \prod_{\substack{i < j\\\sigma(i) > \sigma(j)}}(-1)^{|X_{\sigma(i)}||X_{\sigma(j)}|}$ is the Koszul permutation sign and $x_\sigma(\alpha) := \sum_{\substack{0 \le i \le n\\\mathrm{spokes}}}\alpha_i x_{\sigma(i)}$.
-  \item[\textup{(ii)}] \textbf{Covariantization on $(\BPS_n, d_n)$:} On any chain-closed $n$-cycle $\mathcal{O}$ ($s_0\mathcal{O} = s_1\mathcal{O} = \cdots = s_{n-1}\mathcal{O} = 0$), applying the symmetrized covariant lift~\eqref{eq:sym-cov-lift} ($\partial_{+\dot{a}_1}\cdots\partial_{+\dot{a}_r}E \mapsto \nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_r)}E$ and $\partial_{+\dot{a}_1}\cdots\partial_{+\dot{a}_r}\ghc^C \mapsto -2\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_{r-1}}\bar{\lambda}_{\dot{a}_r)}{}^C$) to~\eqref{eq:fan-master} determines the two-letter component of the $n$-th spectral-sequence differential $d_n[\mathcal{O}] \in \BPS_n$ to all orders in $g$ (whereas for general $n$-cycles with nonzero zig-zag primitives $\mathcal{O}_1,\dots,\mathcal{O}_{n-1}$, $d_n[\mathcal{O}]$ adds the lower-loop terms $\sum_{\substack{1 \le m \le n-1\\\mathrm{zig-zag}}}[s_{n-m}\mathcal{O}_m]$ of Definition~\ref{def:bps-pages}). {\color{blue}Theorem~\ref{thm:cov-fan} extends this covariant form to the opened coefficient itself, modulo words of at least three letters and $\ker\mathrm{ev}$, and to every page differential.}
+  \item[\textup{(ii)}] \textbf{Covariantization on $(\BPS_n, d_n)$ and channel structure:} All channels outside Sector~V of Table~\ref{tab:all-channels} vanish by Theorem~\ref{thm:all-channels}(i)--(iii). On any chain-closed $n$-cycle $\mathcal{O}$ ($s_0\mathcal{O} = s_1\mathcal{O} = \cdots = s_{n-1}\mathcal{O} = 0$), applying the symmetrized covariant lift~\eqref{eq:sym-cov-lift} ($\partial_{+\dot{a}_1}\cdots\partial_{+\dot{a}_r}E \mapsto \nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_r)}E$ and $\partial_{+\dot{a}_1}\cdots\partial_{+\dot{a}_r}\ghc^C \mapsto -2\nabla_{+(\dot{a}_1}\cdots\nabla_{+\dot{a}_{r-1}}\bar{\lambda}_{\dot{a}_r)}{}^C$) to~\eqref{eq:fan-master} determines the maximal-arity $(n+1)\to 2$ component of the $n$-th spectral-sequence differential $d_n[\mathcal{O}] \in \BPS_n$ to all orders in $g$ (supplemented on general $n$-cycles by any surviving lower-arity $2 \le r \le n$ scheme terms and zig-zag completions $\sum_{\substack{1 \le m \le n-1\\\mathrm{zig-zag}}}[s_{n-m}\mathcal{O}_m]$ of Definition~\ref{def:bps-pages}). {\color{blue}Theorem~\ref{thm:cov-fan} extends this covariant form to the opened coefficient itself, modulo words of at least three letters and $\ker\mathrm{ev}$, and to every page differential.}
 \end{enumerate}
 \end{theorem}
 
@@ -330,7 +457,7 @@ Then $\mathcal{F}_\nabla$ is closed under $s_0$,
 \begin{equation}\label{eq:cov-closure}
 \begin{aligned}
   s_0(x\cdot\nabla_+)^kX \;=\;& -\ii g\,\ghc^A\rho_{\mathcal V}(t_A)(x\cdot\nabla_+)^kX + (x\cdot\nabla_+)^kN_X\\
-  &+ 2\ii g\sum_{a=0}^{k-1}\binom{k}{a+1}\big((x\cdot\nabla_+)^a(x\cdot\bar\lambda)\big)^A\rho_{\mathcal V}(t_A)(x\cdot\nabla_+)^{k-1-a}X .
+  &+ 2\ii g\sum_{\substack{0 \le a \le k-1\\\mathrm{binomial}}}\binom{k}{a+1}\big((x\cdot\nabla_+)^a(x\cdot\bar\lambda)\big)^A\rho_{\mathcal V}(t_A)(x\cdot\nabla_+)^{k-1-a}X .
 \end{aligned}
 \end{equation}
 Choose single jets $Y_i \in \ker\mathrm{ev}$ spanning a complement of $\im d_0$ among the single jets in $\ker\mathrm{ev}$. Then the rest of the jet algebra is contractible and $\mathrm{ev}$ inverts on $\mathcal{F}_\nabla$:
@@ -351,7 +478,7 @@ Choose single jets $Y_i \in \ker\mathrm{ev}$ spanning a complement of $\im d_0$ 
 \end{equation*}
 (proof of Lemma~\ref{lem:bps-point}). The $\nabla_+\ghc$ terms cancel against the derivative of the ghost term of $s_0X$, which leaves the gaugino sum of~\eqref{eq:cov-closure}; $N_X$ is built from letters and invariant tensors, so $(x\cdot\nabla_+)^kN_X \in \mathcal{F}_\nabla$ by the Leibniz rule. An exact noncommutative check through $k = 6$, for adjoint and matter letters of both parities, is \texttt{anc/verify\_covariant\_letters.py}.
 
-\emph{Grading.} Grade jets by $\Delta_{\mathrm{can}} - J_L + \mathrm{gh}$. By the gap inequality of Section~\ref{subsec:ward-jet} this grade is at least $j_R$, with equality on the jets of $V_+$ alone; hence it is at least $\tfrac12$ on every single jet, each grade holds finitely many monomials, $s_0$ raises it by one, and $\mathrm{ev}$ preserves it. In each grade, by~\eqref{eq:ev-d0-exact},
+\emph{Grading.} Grade jets by $\Delta_{\mathrm{can}} - J_L + \mathrm{gh}$. By the $\tau_{\mathrm{GH}}$ gap inequality of Section~\ref{subsec:all-channels} this grade is at least $j_R$, with equality on the jets of $V_+$ alone; hence it is at least $\tfrac12$ on every single jet, each grade holds finitely many monomials, $s_0$ raises it by one, and $\mathrm{ev}$ preserves it. In each grade, by~\eqref{eq:ev-d0-exact},
 \begin{equation*}
   \ker\mathrm{ev}\cap\ker d_0 \;=\; \im d_0, \qquad
   \text{single jets} \;=\; \underbrace{[\mathcal{F}_\nabla]_{\mathrm{linear}}}_{\cong\,H(d_0)} \oplus \operatorname{span}\{Y_i\} \oplus d_0\operatorname{span}\{Y_i\},
@@ -360,7 +487,7 @@ since $\mathrm{ev}$ maps the linear parts of the covariant letters bijectively o
 
 \emph{Contraction.} $\mathrm{ev}$ is a homomorphism with $\mathrm{ev}\,Y_i = 0$ and $\mathrm{ev}\,s_0Y_i = K_0\,\mathrm{ev}\,Y_i = 0$, and it maps the covariant letters to algebraically independent test letters, which gives~\eqref{eq:cov-split}. On $\mathcal{F}_\nabla\otimes\CC[Y_i,s_0Y_i]$,
 \begin{equation*}
-  \Big[s_0,\sum_i Y_i\frac{\partial}{\partial(s_0Y_i)}\Big] \;=\; \sum_i\Big(Y_i\frac{\partial}{\partial Y_i} + s_0Y_i\frac{\partial}{\partial(s_0Y_i)}\Big),
+  \Big[s_0,\sum_{\substack{i\\\mathrm{pairs}}} Y_i\frac{\partial}{\partial(s_0Y_i)}\Big] \;=\; \sum_{\substack{i\\\mathrm{pairs}}}\Big(Y_i\frac{\partial}{\partial Y_i} + s_0Y_i\frac{\partial}{\partial(s_0Y_i)}\Big),
 \end{equation*}
 and the counting operator on the right is invertible on the ideal $(Y_i,s_0Y_i)$, which is therefore acyclic~\cite{BBH}. Since $s_0$ preserves $\mathcal{F}_\nabla$ and the ideal, an $s_0$-closed $F$ has an $s_0$-closed ideal part, equal to $s_0H$ with $H$ in the ideal, while its $\mathcal{F}_\nabla$ part is $(\mathrm{ev}|_{\mathcal{F}_\nabla})^{-1}\mathrm{ev}\,F$. Finally $(x\cdot\nabla_+)\ghc + 2\,x\cdot\bar\lambda = -x\cdot s_0V_+ \in \ker\mathrm{ev}$, and $\nabla_+$ preserves $\ker\mathrm{ev}$ because $\mathrm{ev}$ commutes with $\partial_+$ and annihilates $V_+$.
 \end{proof}
@@ -396,7 +523,7 @@ and the counting operator on the right is invertible on the ideal $(Y_i,s_0Y_i)$
 
 \begin{theorem}{Covariant Fan at Every Order}{cov-fan}
 \color{blue}
-Under the hypotheses of Theorem~\ref{thm:fan}, let $n \ge 1$ and $X_0,\dots,X_n \in \{\ghc^A,\bar\phi_I,\psit{}^I,\ft{}_A\}$. Insert the covariant shifts $\ee^{x_i\cdot\nabla_+}X_i$ into the nested commutator of Section~\ref{subsec:ward-jet} before any projection onto output jets, and write $\partial_x$, $\partial_{x'}$ for the two holomorphic derivatives of~\eqref{eq:fan-master}. Then
+Under the hypotheses of Theorem~\ref{thm:fan}, let $n \ge 1$ and $X_0,\dots,X_n \in \{\ghc^A,\bar\phi_I,\psit{}^I,\ft{}_A\}$. Insert the covariant shifts $\ee^{x_i\cdot\nabla_+}X_i$ into the nested commutator of Section~\ref{subsec:all-channels} before any projection onto output jets, and write $\partial_x$, $\partial_{x'}$ for the two holomorphic derivatives of~\eqref{eq:fan-master}. Then
 \begin{equation}\label{eq:cov-fan}
 \begin{aligned}
   &\Big[\big[\cdots\big[s_n,\ee^{x_0\cdot\nabla_+}X_0\big],\ldots,\ee^{x_n\cdot\nabla_+}X_n\big]1\Big]
@@ -419,7 +546,7 @@ At order $g^h$ each factor $\ee^{x\cdot\nabla_+}E$ carries $h$ ordered connectio
 \end{equation*}
 because the next commutator $[[D,A],B]$ vanishes. Each slot is therefore a derivation.
 
-\emph{Inputs.} By~\eqref{eq:ordered-nabla-expansion}, $\ee^{x\cdot\nabla_+}X - \ee^{x\cdot\partial_+}X$ is a sum of words $AB$ with $A$ a jet of $V_+$ and $B$ a nonempty word. The term $A\,([D,B]1)$ lies in $\ker\mathrm{ev}$, since $\mathrm{ev}V_+ = 0$. In $([D,A]1)\,B$ the factor $[D,A]1$ has neither a constant part, because $s_n$ raises $\Delta_{\mathrm{can}} - J_L + \mathrm{gh}$ by one and every input has positive grade, nor a part with one tested letter, by the gap count of Section~\ref{subsec:ward-jet} applied to the inputs $A$ (gap value $\ge 0$) and $\ee^{x_i\cdot\nabla_+}X_i$ (gap value $\ge 1$). Hence $\mathrm{ev}(([D,A]1)B)$ has at least three test letters, and the same count kills the parts of the whole commutator with fewer than two tested letters:
+\emph{Inputs.} By~\eqref{eq:ordered-nabla-expansion}, $\ee^{x\cdot\nabla_+}X - \ee^{x\cdot\partial_+}X$ is a sum of words $AB$ with $A$ a jet of $V_+$ and $B$ a nonempty word. The term $A\,([D,B]1)$ lies in $\ker\mathrm{ev}$, since $\mathrm{ev}V_+ = 0$. In $([D,A]1)\,B$ the factor $[D,A]1$ has neither a constant part, because $s_n$ raises $\Delta_{\mathrm{can}} - J_L + \mathrm{gh}$ by one and every input has positive grade, nor a part with one tested letter, by Theorem~\ref{thm:all-channels}(i) applied to the inputs $A$ ($\tau_{\mathrm{GH}} \ge 0$) and $\ee^{x_i\cdot\nabla_+}X_i$ ($\tau_{\mathrm{GH}} \ge 1$). Hence $\mathrm{ev}(([D,A]1)B)$ has at least three test letters, and the same count kills the parts of the whole commutator with fewer than two tested letters:
 \begin{equation*}
 \begin{aligned}
   \mathrm{ev}\,\Big[\big[\cdots\big[s_n,\ee^{x_0\cdot\nabla_+}X_0\big],\ldots\big]1\Big]\Big|_{\le 2\ \text{letters}}
@@ -432,7 +559,7 @@ which is~\eqref{eq:fan-master} with $\partial_{+\dot a}E(x) = \partial_{x^{\dot 
 \emph{Lift.} By~\eqref{eq:cov-split} every $G \in \mathcal{F}$ differs from $(\mathrm{ev}|_{\mathcal{F}_\nabla})^{-1}\mathrm{ev}\,G$ by an element of $\ker\mathrm{ev}$, and $(\mathrm{ev}|_{\mathcal{F}_\nabla})^{-1}$ preserves the number of letters. It is multiplicative, commutes with $\partial_x$, and by~\eqref{eq:sym-cov-lift} and~\eqref{eq:cov-lift}
 \begin{equation*}
   (\mathrm{ev}|_{\mathcal{F}_\nabla})^{-1}E(x) \;\equiv\; \ee^{x\cdot\nabla_+}E \ \ \mathrm{mod}\ \ker\mathrm{ev}, \qquad
-  (\mathrm{ev}|_{\mathcal{F}_\nabla})^{-1}\ghc(x) \;=\; \ghc - 2\sum_{k\ge1}\frac{(x\cdot\nabla_+)^{k-1}(x\cdot\bar\lambda)}{k!},
+  (\mathrm{ev}|_{\mathcal{F}_\nabla})^{-1}\ghc(x) \;=\; \ghc - 2\sum_{\substack{k\ge 1\\\mathrm{Taylor}}}\frac{(x\cdot\nabla_+)^{k-1}(x\cdot\bar\lambda)}{k!},
 \end{equation*}
 which gives~\eqref{eq:cov-fan}; the inputs $X_i(x_i)$ differ from $\ee^{x_i\cdot\nabla_+}X_i$ by the words $AB$ treated above.
 
