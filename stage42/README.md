@@ -1,0 +1,18 @@
+# Stage 42. Physical operators and the holomorphic twist
+
+Read the relevant row before using a coefficient. The base is [main at d86e343](https://github.com/lbotao399-stack/holomorphic-twist-quantization/tree/d86e3437e69862c7dab703729aa50bb1a8b3d212). The manuscripts are unchanged.
+
+| Question | Derivation | Replay |
+|---|---|---|
+| Which BMHV graphs survive for polynomial superpotentials? | [Fixed chiral ghost and matched finite terms](eft/REDUCTION.md) | [Source inverse](https://github.com/lbotao399-stack/holomorphic-twist-quantization/blob/9ceefd7d0595bc2720bbb65622c0f4941ef9ccde/stage40/README.md#10-invert-the-bmhv-quadratic-form) |
+| What is the integral with arbitrarily many arms and jets? | [Currents, every cut and moments](eft/PERIOD.md) | [Test](eft/check_period.py) · [Output](eft/period.log) |
+| How do I compute a coefficient on an ordered word? | [Algorithm, physical factors and all-order family](eft/COEFFICIENTS.md) | [Test](eft/check_charge.py) · [Output](eft/charge.log) |
+
+From the repository root, with Python 3.11 or later and SymPy 1.14, run
+
+```sh
+(cd stage42/eft && python3 check_period.py | diff -u period.log -)
+(cd stage42/eft && python3 check_charge.py | diff -u charge.log -)
+```
+
+A graph sum in a matched basis, an entry of the original minimal-subtraction matrix and a differential on a cohomology page have distinct meanings. The first two experiments compute the first of these. No change to the score for the new integral alone.
