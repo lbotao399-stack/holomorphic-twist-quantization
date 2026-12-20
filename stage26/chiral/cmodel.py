@@ -194,7 +194,7 @@ def R_brst(slot):
     return []
 
 
-def delta(quad, cubic, Rfun, keep=(2, 3), quad_lin=None):
+def delta(quad, cubic, Rfun, keep=(2, 3), quad_lin=None, threshold=1e-14):
     """s_d S restricted to the transformation Rfun: s_lin on cubic and on quad_lin (the quadratic terms whose free
     variation is not exactly zero in d dimensions), s_nl on quad"""
     out = []
@@ -215,7 +215,9 @@ def delta(quad, cubic, Rfun, keep=(2, 3), quad_lin=None):
                 for R in Rfun(s):
                     if R.order == 0:
                         out += MM.substitute(T, j, R, "left")
-    return [t for t in out if len(t.slots) in keep and np.abs(t.tensor).max() > 1e-14]
+    if threshold is None:
+        return [t for t in out if len(t.slots) in keep and t.tensor.any()]
+    return [t for t in out if len(t.slots) in keep and np.abs(t.tensor).max() > threshold]
 
 
 def species_terms(m):

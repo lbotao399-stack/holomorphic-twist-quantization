@@ -126,7 +126,7 @@ def R_brst(slot):
     return CM.R_brst(slot)
 
 
-def build(species, with_w=True):
+def build(species, with_w=True, *, threshold=1e-14):
     zero = lambda ts: [B.Term(t.slots, t.tensor, t.mom_slots, t.hat_mom, t.bilinears, t.colour, t.name, 0) for t in ts]
     GG = B.Vertex("gg", [MM.retag(t) for t in MD.gaugino_gluon().terms], 1)
     G3 = B.Vertex("3g", [MM.retag(t) for t in MD.three_gluon().terms], 1)
@@ -147,8 +147,8 @@ def build(species, with_w=True):
                   B.Vertex(f"Y1_{m}", CM.yukawa1(m), 1), B.Vertex(f"Y2_{m}", CM.yukawa2(m), 1)]
         if with_w:
             verts += [B.Vertex(f"W_{m}", W, 1)]
-    ds = CM.delta(quad, cubic, R_susy, quad_lin=quad_m)
-    db = CM.delta(quad_b, cubic_b, R_brst, keep=(3,), quad_lin=quad_b)
+    ds = CM.delta(quad, cubic, R_susy, quad_lin=quad_m, threshold=threshold)
+    db = CM.delta(quad_b, cubic_b, R_brst, keep=(3,), quad_lin=quad_b, threshold=threshold)
     D2 = [t for t in ds if len(t.slots) == 2]
     D3 = [t for t in ds if len(t.slots) == 3]
     return dict(verts=verts, MIX=MIX,

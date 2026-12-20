@@ -13,7 +13,7 @@ cells.  If, for every normal-form colour network and letter monomial, the DR and
 Everything is exact (sympy), symbolic in theta and in the momenta.
 Usage: python3 ncell.py ["X Y" ...]   -> ncell_gen.json
 """
-import gc, json, sys, time
+import ast, gc, json, sys, time
 from collections import defaultdict
 from math import factorial
 from pathlib import Path
@@ -37,6 +37,7 @@ def corner_of(L):
     t = []
     for v in (DP.al, DP.be):
         t += [sp.expand(L.coeff(v[0]).coeff(B[0])), sp.expand(L.coeff(v[0]).coeff(C[0]))]
+    assert all(x in (0, 1) for x in t), t
     key = tuple(int(x) for x in t)
     # consistency: the same node with the other components
     chk = sp.expand(L - sum(v[j] * (t[2 * k] * B[j] + t[2 * k + 1] * C[j]) for k, v in enumerate((DP.al, DP.be)) for j in range(2)))
@@ -54,15 +55,18 @@ def lettermono(expr):
     return out
 
 
-def dr_densities(model, X, Y, chans):
+def dr_densities(model, X, Y, chans, *, prefactors=None):
     """{(network, letters, cell): density polynomial}; cell in T1, T2 (density in yC, yW, with yZ = 1 - yC - yW) or
     P1, P2 (point mass at the corner (b,c) or (c,b); 'density' = weight)"""
     acc = defaultdict(int)
     for code in chans:
-        data = NT.load_channel(model, X, Y, code)
-        ext = data["externals"]
-        pre = DP.prefactors(data, list(data["results"].keys()))
-        del data
+        if prefactors is None:
+            data = NT.load_channel(model, X, Y, code)
+            ext = data["externals"]
+            pre = DP.prefactors(data, list(data["results"].keys()))
+            del data
+        else:
+            ext, pre = prefactors(code)
         for (ck, sig), P in pre.items():
             if P == 0 or (ck[1] and any(set(p) & {"A", "B"} for p in ck[1])):
                 continue
@@ -296,8 +300,8 @@ def canonical(acc):
     return out
 
 
-def compare(model, X, Y, chans, species):
-    dr = dr_densities(model, X, Y, chans)
+def compare(model, X, Y, chans, species, *, prefactors=None):
+    dr = dr_densities(model, X, Y, chans, prefactors=prefactors)
     hk_chans = sorted({".".join("L" if f == "c" else f for f in c.split(".")) for c in chans})
     hk = hk_densities(X, Y, hk_chans, species)
     res = {}
@@ -319,7 +323,7 @@ def compare(model, X, Y, chans, species):
                 diffs[str(pc)] = str(d)[:300]
         canon_ok[str(nk)] = dict(equal=not diffs, pieces=sorted(map(str, pieces)), differ=diffs)
     for k in res:
-        nk = str(eval(k)[:2])
+        nk = str(ast.literal_eval(k)[:2])
         res[k]["equal"] = res[k]["pointwise_equal"] or canon_ok.get(nk, {}).get("equal", False)
         if not res[k]["pointwise_equal"]:
             res[k]["canonical"] = canon_ok.get(nk)
