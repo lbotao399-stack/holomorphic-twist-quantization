@@ -1,6 +1,6 @@
 # Score of this repository
 
-**Current score: 86.5 / 100** (research branch, Stage 43, self-assessment against the original rubric).
+**Current score: 87 / 100** (research branch, Stage 44, self-assessment against the original rubric).
 
 ## What 100 means
 
@@ -58,14 +58,14 @@
 | D3 Split-to-twisted step for all $n$, with every hypothesis an identity of the action | 4 | 4 | [Stage 42 split §§2–4](stage42/split/README.md) and [component checks](stage42/split/certificate.log). One complementary slot, mixed cycles of every length, both marks, graph-generated singular subtractions | Finite changes of prescription are handled separately in B3–B4. |
 | D4 Standard gauge beyond one loop | 3 | 2 | stage24: two-loop fan in $\Pi G_0\Pi$ | The $s_0$-exact part of $s_2^{\rm std}$ needs $u_2$ and the two-loop path graphs. |
 
-## E. Composite operators in a second scheme — 9.5 / 10
+## E. Composite operators in a second scheme — 10 / 10
 
 | item | weight | score | evidence | missing |
 |---|---|---|---|---|
 | E1 $\delta\mathcal O$ and $s_1$ defined in DR–BMHV by the action principle; pole-level matching; finite mismatch $=s_1$ | 3 | 3 | stage25, `report/dr_composite.tex` (Def., Thm.) | — |
 | E2 Explicit DR values equal the heat-kernel density | 3 | 3 | stage25 `letter_check.json`; stage26: pointwise density on $R_1$ for every derivative pattern (`density.json`), ghost letters to order 6, all matter pairs exactly (`mcompare.json`) | — |
 | E3 Matter sector in DR ($\bar\phi\hat\psi_+$, superpotential) | 2 | 2 | stage26: adjoint multiplet (exact, all orders); [chiral](stage26/chiral/README.md): any $(\mathfrak g,\mathcal R,W,\bar W)$ with sterile partners, all 26 letter pairs equal eq. (`all-16-general`) network by network, exactly and symbolically in $\theta$ and the momenta (cell densities + integration by parts); the Konishi coefficient equals the literature normalization ([stage27](stage27/README.md) `konishi_norm.py`) | — |
-| E4 Beyond one loop / antifield part / $g^3$ in DR | 2 | 1.5 | stage26: all orders in $g$ for the two-letter class; [two loops](stage26/twoloop/README.md): $Q_2$ on ${\rm tr}(\mathfrak f\mathfrak f\mathfrak f)$ from all two-loop BMHV graphs equals Stage 24 (two rational points, derivative order 0) | Ghost-letter words at two loops; symbolic $b,c$ dependence. |
+| E4 Beyond one loop / antifield part / $g^3$ in DR | 2 | 2 | [Stage 44](stage44/README.md), [symbolic BMHV numerator and forests](stage44/FORESTS.md), [direct gaugino](stage44/ghost/gaugino.log) and [ghost, vector and dual checks](stage44/ghost/forest.log). Stage 26 for the two-letter covariant class. | Pure SYM three-to-two projection at two loops, with arbitrary plus jets. |
 
 ## F. Generality — 6 / 10
 
@@ -98,17 +98,19 @@
 | B Comparison theorem | 20 | 20 |
 | C $Q_1$, original theory | 15 | 15 |
 | D All $Q_n$, original theory | 15 | 14 |
-| E Second scheme | 10 | 9.5 |
+| E Second scheme | 10 | 10 |
 | F Generality | 10 | 6 |
 | G Write-up and use | 13 | 5.5 |
 | H Reproducibility | 5 | 4.5 |
-| **total** | **100** | **86.5** |
+| **total** | **100** | **87** |
 
 **History.** Stage 25 added E1 and E2 (5 points), and its EOM refinement completes the evidence for C4. Stage 26 added C3 (+1), E2 (+1), E3 (+1.5) and E4 (+1.5): every derivative pattern, all orders in $g$ for the two-letter class, the adjoint chiral multiplet in DR, and $Q_2$ on ${\rm tr}(\mathfrak f\mathfrak f\mathfrak f)$ at two loops. Stage 26/chiral added E3 (+0.5) and F1 (+0.5): $Q_1$ of the general $\mathcal N=1$ theory in DR for any $(\mathfrak g,\mathcal R,W,\bar W)$.
 
 **Stage 42.** The original 28 entries sum to 71, including 9.5 in E. The old header said 70. The arithmetic correction adds no research credit. [Split component proof](stage42/split/README.md) adds 1 to D3 and 1.5 to F1. [Check the totals](stage42/score.py).
 
 **[Stage 43](stage43/README.md).** A3, A4, B1, B3, B4 and G2 add 13. G1 and G3 require separate evidence.
+
+**[Stage 44](stage44/README.md).** The two-loop calculation adds 0.5 to E4.
 
 **Historical priorities after Stage 26.**
 1. G1: merge Stages 24–25 into the monograph and rebuild the PDFs (+3.5).
