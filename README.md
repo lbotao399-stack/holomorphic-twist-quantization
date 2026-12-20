@@ -2,7 +2,11 @@
 
 Four-dimensional supersymmetric gauge theory on flat space, perturbation theory, and heat-kernel BV quantization. This repository develops the physical-to-holomorphic comparison and its component calculations.
 
-## Current revision: Stage 23
+## Research branch
+
+Start at [the physical charge and BMHV map](stage43/README.md), [exact graph coefficients](stage42/README.md) and [the scientific score](SCORE.md). The research notes update the scope of the historical reports below. Their proofs, scripts and recorded outputs are separate from the manuscripts.
+
+## Historical revision: Stage 23
 
 The [Stage 23 guide](stage23/README.md) strengthens the comparison into a constructive calculation of the **original physical supercharge**. Ordinary source graphs determine the quantum operator matching; the local current Ward identity and quantum BRST reduction identify the resulting action with the normalized physical `Q_-`. The source now gives exact matching formulas through three loops and an independent component certificate in the author's action conventions. The [Stage 22 guide](stage22/README.md) records the preceding existence, locality and comparison repairs. Earlier broad claims must be read with these corrections.
 

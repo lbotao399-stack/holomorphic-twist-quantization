@@ -1,6 +1,6 @@
 # Score of this repository
 
-**Current score: 73.5 / 100** (research branch, Stage 42, self-assessment against the original rubric).
+**Current score: 86.5 / 100** (research branch, Stage 43, self-assessment against the original rubric).
 
 ## What 100 means
 
@@ -22,23 +22,23 @@
 - It gets 0 when it is not done.
 - Every grade names its evidence. A stage README that moves an item should say which one, and this file should be updated in the same commit.
 
-## A. Existence of the quantization — 9 / 12
+## A. Existence of the quantization — 12 / 12
 
 | item | weight | score | evidence | missing |
 |---|---|---|---|---|
 | A1 All-order extended-BRST QME, compact semisimple $G$, vanishing cubic anomaly | 4 | 4 | [stage22](stage22/README.md), `physical-quantization-and-ghosts.tex` | — |
 | A2 Rigid SUSY/translation ghosts as coefficients; restriction to $Q_-$ as a dg coefficient map | 3 | 3 | stage22 | — |
-| A3 Regularized level for the action and for operators; locality of operator counterterms | 3 | 2 | stage22 source locality (finite-jet, Wang) | Proof only on a preserved finite-jet sector. Composite-source vertices "require their own argument". |
-| A4 Abelian factors, perturbative R-current anomalies | 2 | 0 | — | Declared outside scope (root README). |
+| A3 Regularized level for the action and for operators; locality of operator counterterms | 3 | 3 | [Stage 43 source locality and finite scale](stage43/SOURCES.md), [contact recursion](stage43/CONTACTS.md) | Coefficientwise finite jets. |
+| A4 Abelian factors, perturbative R-current anomalies | 2 | 2 | [Reductive restoration](stage43/FULL.md), [perturbative current traces in two regulators](stage43/CURRENTS.md) | Direct current evaluation at one loop. Higher-order protection uses the hypotheses of the current theorem. |
 
-## B. The comparison theorem — 13 / 20
+## B. The comparison theorem — 20 / 20
 
 | item | weight | score | evidence | missing |
 |---|---|---|---|---|
-| B1 Classical local quasi-isomorphism lifts to a quantum one; BPS spectral pages | 6 | 4 | stage22 | It keeps the relative-BRST assumptions of App. B of arXiv:2611.24160 and the completed, $\hbar$-torsion-free module hypotheses. |
+| B1 Classical local quasi-isomorphism lifts to a quantum one; BPS spectral pages | 6 | 6 | [Gauge resolution](stage43/DESCENT.md), [relative source construction](stage43/APPENDIX_B.md), [completed homotopy and pages](stage43/OPERATORS.md) | Formal perturbative point operators. |
 | B2 Physical Noether $Q_-$ identified on completed operators, before cohomology | 5 | 5 | [stage23](stage23/README.md), `physical-ward-identity.md`, `physical-shortcut-theorem.md` | — |
-| B3 Coupling matching (marginal deformation complex, flavour action) | 4 | 3 | stage22/23 | Higher coefficients under the full formal flavour action are not settled in general. |
-| B4 All-source cancellation with an explicit contractible remainder at every order | 5 | 1 | stage23 (through three loops) | There is no unrestricted all-source theorem, and the remainder is not determined at all orders. |
+| B3 Coupling matching (marginal deformation complex, flavour action) | 4 | 4 | [Marginal classification and formal orbit algorithm](stage43/MATCHING.md), [noncommuting examples](stage43/tests/flavour.log) | Fixed compact action. Varying algebraic charges require the full trace equation. |
+| B4 All-source cancellation with an explicit contractible remainder at every order | 5 | 5 | [All simultaneous sources and contacts](stage43/CONTACTS.md), [explicit linear-input remainder](stage43/OPERATORS.md), [contact output](stage43/tests/contacts.log) | Fixed source schemes require their actual complement columns. |
 
 ## C. $Q_1$ from the original theory — 15 / 15
 
@@ -75,12 +75,12 @@
 | F2 $\mathcal N=4$: full $\mathfrak{psl}(4\vert4)$ at one loop | 3 | 2 | [n4](n4/README.md): $D_1$, $Q_1$, $K_1$, $\{Q,S\}$, $\{Q,\bar Q\}$ verified | $Q^\dagger=S$ at one loop is in progress. |
 | F3 Beyond flat, perturbative, non-abelian scope | 3 | 0 | — | Outside the stated results. |
 
-## G. Write-up and use of the results — 2.5 / 13
+## G. Write-up and use of the results — 5.5 / 13
 
 | item | weight | score | evidence | missing |
 |---|---|---|---|---|
 | G1 One current manuscript with every result (Stages 22–25), compiled PDF equal to source | 5 | 1.5 | Monograph source is at Stage 23; stage24 report and the stage25 drop-in are separate. | Compiled PDFs are still Stage 22. Stages 24–25 are not merged, and the latest article is outside the repository. |
-| G2 The assumption of arXiv:2611.24160 (twisting commutes with quantization for composite operators) discharged by a cited theorem | 4 | 1 | stated here (stage23 theorem) | Not yet carried into that paper or into a joint statement. |
+| G2 The assumption of arXiv:2611.24160 (twisting commutes with quantization for composite operators) discharged by a cited theorem | 4 | 4 | [Joint theorem for Appendix B](stage43/APPENDIX_B.md), [superfield signs and differentiated rows](stage43/tests/appendix.log) | Applies in the stated matched scope. The separate preprint is unchanged. |
 | G3 External check: posted preprint, referee, or independent reproduction | 4 | 0 | — | — |
 
 ## H. Reproducibility — 4.5 / 5
@@ -94,19 +94,21 @@
 
 | area | weight | score |
 |---|---|---|
-| A Existence | 12 | 9 |
-| B Comparison theorem | 20 | 13 |
+| A Existence | 12 | 12 |
+| B Comparison theorem | 20 | 20 |
 | C $Q_1$, original theory | 15 | 15 |
 | D All $Q_n$, original theory | 15 | 14 |
 | E Second scheme | 10 | 9.5 |
 | F Generality | 10 | 6 |
-| G Write-up and use | 13 | 2.5 |
+| G Write-up and use | 13 | 5.5 |
 | H Reproducibility | 5 | 4.5 |
-| **total** | **100** | **73.5** |
+| **total** | **100** | **86.5** |
 
 **History.** Stage 25 added E1 and E2 (5 points), and its EOM refinement completes the evidence for C4. Stage 26 added C3 (+1), E2 (+1), E3 (+1.5) and E4 (+1.5): every derivative pattern, all orders in $g$ for the two-letter class, the adjoint chiral multiplet in DR, and $Q_2$ on ${\rm tr}(\mathfrak f\mathfrak f\mathfrak f)$ at two loops. Stage 26/chiral added E3 (+0.5) and F1 (+0.5): $Q_1$ of the general $\mathcal N=1$ theory in DR for any $(\mathfrak g,\mathcal R,W,\bar W)$.
 
 **Stage 42.** The original 28 entries sum to 71, including 9.5 in E. The old header said 70. The arithmetic correction adds no research credit. [Split component proof](stage42/split/README.md) adds 1 to D3 and 1.5 to F1. [Check the totals](stage42/score.py).
+
+**[Stage 43](stage43/README.md).** A3, A4, B1, B3, B4 and G2 add 13. G1 and G3 require separate evidence.
 
 **Historical priorities after Stage 26.**
 1. G1: merge Stages 24–25 into the monograph and rebuild the PDFs (+3.5).
