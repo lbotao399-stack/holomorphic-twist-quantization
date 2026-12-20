@@ -94,7 +94,7 @@ def branches(a,b):
     return (0,1) if m=='G' else (int(m!=n),)
 
 
-def raw(terms,legs,assign,code,stats):
+def raw(terms,legs,assign,code,stats,branch_rule=branches):
     pairs,sign,mom,sig = routing(terms,legs,assign)
     if sig[0]<2:
         return
@@ -125,7 +125,7 @@ def raw(terms,legs,assign,code,stats):
         sa,sb = terms[a[0]].slots[a[1]], terms[b[0]].slots[b[1]]
         if sa.f=='V' and sa.hat:
             merges.append((glab(a[0],sa.label),glab(b[0],sb.label)))
-        props.append(branches(sa,sb))
+        props.append(branch_rule(sa,sb))
     vs = []
     for i,t in enumerate(terms):
         a,b = legs[i] if i else legs[i][::-1]
@@ -171,8 +171,8 @@ def sequences(V,insert,m):
             yield [V['MIX'] if j in pos else next(ordinary) for j in range(length)]
 
 
-def sweep(x,y,channels,stats,*,extra_only=False):
-    V, fam = vertices(), source(x,y)
+def sweep(x,y,channels,stats,*,extra_only=False,action=vertices,branch_rule=branches):
+    V, fam = action(), source(x,y)
     acc = defaultdict(dict)
     for part, op, insert in (('E','E',None), ('DS','O',[V['DS2'],V['DS3']]), ('DB','O',[V['DB']])):
         X = fam[op]
@@ -189,7 +189,7 @@ def sweep(x,y,channels,stats,*,extra_only=False):
                     stats['wick'] += 1
                     if mix>=2:
                         stats['extra mixing'] += 1
-                    for ck,sig,r,p,e,d,v,tr in raw(terms,legs,assign,code,stats):
+                    for ck,sig,r,p,e,d,v,tr in raw(terms,legs,assign,code,stats,branch_rule):
                         if mix>=2:
                             stats['extra mixing poles'] += 1
                         dct = acc[code,label,ck,sig,r,p,e,d]
