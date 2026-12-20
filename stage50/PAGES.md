@@ -32,7 +32,7 @@ $$
        \bar W^{\dot\alpha\dot\beta\dot\gamma}
        F_{\dot1\dot2}^{\,k}\right].}
 $$
-The target class in brackets is nonzero for **each** $k>0$. The bracket denotes cohomology of the full point differential at tree level, using the isomorphic reduced complex. A nonzero value obstructs any completion of that classical class to a quantum cycle. The factor at $k=7$ vanishes on the first page. At $k=0$ the target is exact and the input has an all-order completion in §5.
+The target class in brackets is nonzero for **each** $k>0$. The bracket denotes cohomology of the full point differential at tree level, using the isomorphic reduced complex. A nonzero value obstructs any completion of that classical class to a quantum cycle. The factor at $k=7$ vanishes on the first page. Its [second differential](../stage53/README.md) is nonzero. At $k=0$ the target is exact and the input has an all-order completion in §5.
 
 For the projection choose the symmetric jets of $b$ to be zero and use the images of those same jets to eliminate the positive jets of $n$. For $i,j\ge0$ let subscripts $ij$ on a jet denote $i$ derivatives in direction $\dot1$ and $j$ in direction $\dot2$, without factorials. Use $F_{ij}$ for derivatives of the single component $F_{\dot1\dot2}$. Omit terms with negative labels and zero coefficient. Then
 $$
