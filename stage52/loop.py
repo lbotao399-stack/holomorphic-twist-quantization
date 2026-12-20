@@ -171,7 +171,7 @@ def sequences(V,insert,m):
             yield [V['MIX'] if j in pos else next(ordinary) for j in range(length)]
 
 
-def sweep(x,y,channels,stats,*,extra_only=False,action=vertices,branch_rule=branches):
+def sweep(x,y,channels,stats,*,extra_only=False,action=vertices,branch_rule=branches,classify=None):
     V, fam = action(), source(x,y)
     acc = defaultdict(dict)
     for part, op, insert in (('E','E',None), ('DS','O',[V['DS2'],V['DS3']]), ('DB','O',[V['DB']])):
@@ -192,7 +192,8 @@ def sweep(x,y,channels,stats,*,extra_only=False,action=vertices,branch_rule=bran
                     for ck,sig,r,p,e,d,v,tr in raw(terms,legs,assign,code,stats,branch_rule):
                         if mix>=2:
                             stats['extra mixing poles'] += 1
-                        dct = acc[code,label,ck,sig,r,p,e,d]
+                        source_tag = label if classify is None else classify(label,terms)
+                        dct = acc[code,source_tag,ck,sig,r,p,e,d]
                         for k,coeff in tr.items():
                             dct[k] = dct.get(k,0) + flip*v*coeff
     return {k:{w:v for w,v in poly.items() if v} for k,poly in acc.items() if any(poly.values())}
