@@ -54,7 +54,7 @@ def bump(jets, idx, spin, power=1):
 
 
 @lru_cache(maxsize=8192)
-def kernel(center, arms, free):
+def kernel(center, arms, free, integrate=moment):
     """Return (output jets, rational weight) pairs before colour and statistics.
 
     Parameters are the central input jet, tuple of nonempty arms of input jets
@@ -109,7 +109,7 @@ def kernel(center, arms, free):
                         nxt[bump(word,k,spin),tuple(h)] += value
                 terms = nxt
         for (word, h), value in terms.items():
-            out[word] += value * moment(sum(center), tuple(zip(h,pq)))
+            out[word] += value * integrate(sum(center), tuple(zip(h,pq)))
     return tuple(sorted((key,v) for key,v in out.items() if v))
 
 

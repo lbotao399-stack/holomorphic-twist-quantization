@@ -9,6 +9,8 @@ Read the relevant row before using a coefficient. The base is [main at d86e343](
 | What is the integral with arbitrarily many arms and jets? | [Currents, every cut and moments](eft/PERIOD.md) | [Test](eft/check_period.py) · [Output](eft/period.log) |
 | How do I compute a coefficient on an ordered word? | [Algorithm, physical factors and all-order family](eft/COEFFICIENTS.md) | [Test](eft/check_charge.py) · [Output](eft/charge.log) |
 
+[Stage 54](../stage54/README.md) evaluates the contribution of a specified hatted line to the positive-loop operator, with the same input and output normalization.
+
 From the repository root, with Python 3.11 or later and SymPy 1.14, run
 
 ```sh

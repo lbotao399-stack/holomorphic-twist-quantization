@@ -50,6 +50,10 @@ def fan(jets):
 
 
 class Charge:
+    # A marked line changes only the momentum moment.
+    kernel = staticmethod(kernel)
+    fan = staticmethod(fan)
+
     def __init__(self, C, rho, Wbar, cubic_as_chain=False):
         S = defaultdict(lambda:defaultdict(int))
         def pair(x,y,z,c):
@@ -122,7 +126,7 @@ class Charge:
                         weight = -sign*coeff
                         for x,v in tips:
                             weight *= v
-                        for jets,w in kernel(root[2:],powers,len(free)):
+                        for jets,w in self.kernel(root[2:],powers,len(free)):
                             outputs = tuple(x+y for x,y in zip(letters,jets))
                             add(total, outputs+tail, weight*w)
 
@@ -138,7 +142,7 @@ class Charge:
             tail = tuple(word[i] for i in rest)
             if restrict_arms is None:
                 for l,r,v in self.chain(tuple(word[i][:2] for i in order)):
-                    for (p,q),w in fan(tuple(word[i][2:] for i in order)):
+                    for (p,q),w in self.fan(tuple(word[i][2:] for i in order)):
                         add(total, (l+p,r+q)+tail, F(sign,2)*v*w)
             if self.potentials:
                 self._potential(word,order,tail,sign,total,restrict_arms)

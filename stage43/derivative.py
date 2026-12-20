@@ -23,7 +23,7 @@ def plus(j,k):
 
 
 @lru_cache(maxsize=8192)
-def jet_kernel(center,arms,free,central_legs):
+def jet_kernel(center,arms,free,central_legs,integral=kernel):
     """Differentiate a rail by its tip momentum minus all its spoke momenta."""
     terms={(arms,zero(len(arms))):1}
     for i,powers in enumerate(central_legs):
@@ -38,7 +38,7 @@ def jet_kernel(center,arms,free,central_legs):
                 terms=nxt
     out=defaultdict(int)
     for (jet_input,extra),v in terms.items():
-        for values,p in kernel(center,jet_input,len(free)):
+        for values,p in integral(center,jet_input,len(free)):
             out[tuple(map(plus,values,free+extra))]+=v*p
     return tuple((w,p) for w,p in sorted(out.items()) if p)
 
@@ -83,7 +83,7 @@ class JetCharge(Charge):
                     for free,tips,internal,w in self.assign(types,unused,(),(),sign*front*coeff):
                         letters=tuple(x[:2] for x in free)+tips
                         jet_free=tuple(x[2:] for x in free)
-                        for jets,p in jet_kernel(center,powers,jet_free,internal):
+                        for jets,p in jet_kernel(center,powers,jet_free,internal,self.kernel):
                             add(total,tuple(x+y for x,y in zip(letters,jets))+tail,w*p)
 
     def assign(self,types,unused,tips,internal,weight):

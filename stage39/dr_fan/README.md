@@ -49,8 +49,7 @@ hat cut −q̂_c²/q_c² on one line c, sign (−1)^(c−1), lines in vertex ord
 | u_3 | | | 0.06668(5) | 0.2592 |
 
 The two regulators share the integrand among the lines differently and agree on the sum (Proposition
-`s11:prop:drfan`). The DR column fits 1/(n+2) per spoke and 1/(n(n+2)) per rail (n = 1: 1/3 each). This is a
-Monte Carlo observation and is not used in the paper.
+`s11:prop:drfan`). The DR column fits 1/(n+2) per spoke and 1/(n(n+2)) per rail (n = 1: 1/3 each). The observation is [proved in Stage 54](../../stage54/README.md) with every marked derivative moment.
 
 ## Scope (what this folder does and does not establish)
 
