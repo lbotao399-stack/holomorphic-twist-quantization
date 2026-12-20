@@ -1,6 +1,6 @@
 # Score of this repository
 
-**Current score: 70 / 100** (2026-11-28, after Stage 26).
+**Current score: 73.5 / 100** (research branch, Stage 42, self-assessment against the original rubric).
 
 ## What 100 means
 
@@ -49,16 +49,16 @@
 | C3 Covariant completion at all orders in $g$ | 3 | 3 | stage24 §2d–2e ($g^2$, $g^3$ direct); [stage26](stage26/README.md) Prop. `prop:bmhv-covariant`: the two-letter class at every order in $g$ is the $\partial_+\to\nabla_+$ completion of the $g^2$ density (BRST exact for real representations, two-letter words fixed by their two-field part) | — |
 | C4 Renormalization freedom: fixed part (two-site density) versus choices | 4 | 4 | stage24 §2b; [stage25](stage25/README.md) refinement (letter-lowering counterterms are EOM-type) | — |
 
-## D. All $Q_n$ from the original theory — 13 / 15
+## D. All $Q_n$ from the original theory — 14 / 15
 
 | item | weight | score | evidence | missing |
 |---|---|---|---|---|
 | D1 Two loops from original-theory graphs (fan along $t,t'$ pointwise; kite $=0$) | 4 | 4 | stage24 §2c, §2e: `q2_fan.json`, `fan_paths.json` | — |
 | D2 Letter structure $B_n$ for every $n$; closed formula for $Q_n$ | 4 | 4 | stage24 §2f: induction proof; exact checks to $n=5$ and $6$ | — |
-| D3 Split-to-twisted step for all $n$, with every hypothesis an identity of the action | 4 | 3 | stage24 `split_facts.json` | Contact-line loops longer than three vertices are proved only structurally. |
+| D3 Split-to-twisted step for all $n$, with every hypothesis an identity of the action | 4 | 4 | [Stage 42 split §§2–4](stage42/split/README.md) and [component checks](stage42/split/certificate.log). One complementary slot, mixed cycles of every length, both marks, graph-generated singular subtractions | Finite changes of prescription are handled separately in B3–B4. |
 | D4 Standard gauge beyond one loop | 3 | 2 | stage24: two-loop fan in $\Pi G_0\Pi$ | The $s_0$-exact part of $s_2^{\rm std}$ needs $u_2$ and the two-loop path graphs. |
 
-## E. Composite operators in a second scheme — 9 / 10
+## E. Composite operators in a second scheme — 9.5 / 10
 
 | item | weight | score | evidence | missing |
 |---|---|---|---|---|
@@ -67,11 +67,11 @@
 | E3 Matter sector in DR ($\bar\phi\hat\psi_+$, superpotential) | 2 | 2 | stage26: adjoint multiplet (exact, all orders); [chiral](stage26/chiral/README.md): any $(\mathfrak g,\mathcal R,W,\bar W)$ with sterile partners, all 26 letter pairs equal eq. (`all-16-general`) network by network, exactly and symbolically in $\theta$ and the momenta (cell densities + integration by parts); the Konishi coefficient equals the literature normalization ([stage27](stage27/README.md) `konishi_norm.py`) | — |
 | E4 Beyond one loop / antifield part / $g^3$ in DR | 2 | 1.5 | stage26: all orders in $g$ for the two-letter class; [two loops](stage26/twoloop/README.md): $Q_2$ on ${\rm tr}(\mathfrak f\mathfrak f\mathfrak f)$ from all two-loop BMHV graphs equals Stage 24 (two rational points, derivative order 0) | Ghost-letter words at two loops; symbolic $b,c$ dependence. |
 
-## F. Generality — 4.5 / 10
+## F. Generality — 6 / 10
 
 | item | weight | score | evidence | missing |
 |---|---|---|---|---|
-| F1 Arbitrary matter representations with superpotential, manuscript normalization, all orders | 4 | 2.5 | stage23 certificate (arbitrary reps, specified $W$); stage20/21 charge argument; stage26/chiral: in DR at one loop $W$ drops out of $Q_1$ for every $(\mathfrak g,\mathcal R)$ | The $W\neq0$ charge argument has not been re-run in the manuscript normalization (stage24 §3). |
+| F1 Arbitrary matter representations with superpotential, manuscript normalization, all orders | 4 | 4 | [Stage 42 split §1](stage42/split/README.md) and [exact output](stage42/split/certificate.log). Chiral charge, contracted positive sector and arbitrary invariant matter tensors in Stage 23 normalization. [Polynomial BMHV calculation](stage42/eft/REDUCTION.md) | The physical equivalence requires anomaly cancellation and matched couplings. |
 | F2 $\mathcal N=4$: full $\mathfrak{psl}(4\vert4)$ at one loop | 3 | 2 | [n4](n4/README.md): $D_1$, $Q_1$, $K_1$, $\{Q,S\}$, $\{Q,\bar Q\}$ verified | $Q^\dagger=S$ at one loop is in progress. |
 | F3 Beyond flat, perturbative, non-abelian scope | 3 | 0 | — | Outside the stated results. |
 
@@ -97,16 +97,18 @@
 | A Existence | 12 | 9 |
 | B Comparison theorem | 20 | 13 |
 | C $Q_1$, original theory | 15 | 15 |
-| D All $Q_n$, original theory | 15 | 13 |
-| E Second scheme | 10 | 9 |
-| F Generality | 10 | 4.5 |
+| D All $Q_n$, original theory | 15 | 14 |
+| E Second scheme | 10 | 9.5 |
+| F Generality | 10 | 6 |
 | G Write-up and use | 13 | 2.5 |
 | H Reproducibility | 5 | 4.5 |
-| **total** | **100** | **71** |
+| **total** | **100** | **73.5** |
 
 **History.** Stage 25 added E1 and E2 (5 points), and its EOM refinement completes the evidence for C4. Stage 26 added C3 (+1), E2 (+1), E3 (+1.5) and E4 (+1.5): every derivative pattern, all orders in $g$ for the two-letter class, the adjoint chiral multiplet in DR, and $Q_2$ on ${\rm tr}(\mathfrak f\mathfrak f\mathfrak f)$ at two loops. Stage 26/chiral added E3 (+0.5) and F1 (+0.5): $Q_1$ of the general $\mathcal N=1$ theory in DR for any $(\mathfrak g,\mathcal R,W,\bar W)$.
 
-**Largest gains available.**
+**Stage 42.** The original 28 entries sum to 71, including 9.5 in E. The old header said 70. The arithmetic correction adds no research credit. [Split component proof](stage42/split/README.md) adds 1 to D3 and 1.5 to F1. [Check the totals](stage42/score.py).
+
+**Historical priorities after Stage 26.**
 1. G1: merge Stages 24–25 into the monograph and rebuild the PDFs (+3.5).
 2. B4 and B1: an all-source cancellation theorem, and removal of the relative-BRST assumption (up to +6).
 3. E4: ghost-letter words and derivatives at two loops in DR (+0.5).
