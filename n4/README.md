@@ -4,6 +4,8 @@ Goal: how $\mathfrak{psl}(4|4)$ acts on local operators at one loop in Costello'
 
 This folder keeps the parts of the earlier programme (`~/Desktop/N4_Costello_BV_2026-10-27` and its lanes `~/N4_BV_*`, paused 2026-11-07) that were judged trustworthy. They were re-checked where possible. Everything else was left out; the list is at the end.
 
+The later [Stage 46](../stage46/README.md) computes both spinor signs in the conventions of [§4](definitions.md#4-conjugations), completes the $K$ Ward argument and tests all nine radial entries on $V_0,V_1,V_2$. The following inventory records the earlier checks.
+
 ## Setting
 
 | | |

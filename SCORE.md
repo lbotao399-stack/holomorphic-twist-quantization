@@ -1,6 +1,6 @@
 # Score of this repository
 
-**Current score: 88 / 100** (research branch, Stage 45, self-assessment against the original rubric).
+**Current score: 89 / 100** (research branch, Stage 46, self-assessment against the original rubric).
 
 ## What 100 means
 
@@ -67,12 +67,12 @@
 | E3 Matter sector in DR ($\bar\phi\hat\psi_+$, superpotential) | 2 | 2 | stage26: adjoint multiplet (exact, all orders); [chiral](stage26/chiral/README.md): any $(\mathfrak g,\mathcal R,W,\bar W)$ with sterile partners, all 26 letter pairs equal eq. (`all-16-general`) network by network, exactly and symbolically in $\theta$ and the momenta (cell densities + integration by parts); the Konishi coefficient equals the literature normalization ([stage27](stage27/README.md) `konishi_norm.py`) | — |
 | E4 Beyond one loop / antifield part / $g^3$ in DR | 2 | 2 | [Stage 44](stage44/README.md), [symbolic BMHV numerator and forests](stage44/FORESTS.md), [direct gaugino](stage44/ghost/gaugino.log) and [ghost, vector and dual checks](stage44/ghost/forest.log). Stage 26 for the two-letter covariant class. | Pure SYM three-to-two projection at two loops, with arbitrary plus jets. |
 
-## F. Generality — 6 / 10
+## F. Generality — 7 / 10
 
 | item | weight | score | evidence | missing |
 |---|---|---|---|---|
 | F1 Arbitrary matter representations with superpotential, manuscript normalization, all orders | 4 | 4 | [Stage 42 split §1](stage42/split/README.md) and [exact output](stage42/split/certificate.log). Chiral charge, contracted positive sector and arbitrary invariant matter tensors in Stage 23 normalization. [Polynomial BMHV calculation](stage42/eft/REDUCTION.md) | The physical equivalence requires anomaly cancellation and matched couplings. |
-| F2 $\mathcal N=4$: full $\mathfrak{psl}(4\vert4)$ at one loop | 3 | 2 | [n4](n4/README.md): $D_1$, $Q_1$, $K_1$, $\{Q,S\}$, $\{Q,\bar Q\}$ verified | $Q^\dagger=S$ at one loop is in progress. |
+| F2 $\mathcal N=4$: full $\mathfrak{psl}(4\vert4)$ at one loop | 3 | 3 | [Stage 46](stage46/README.md), [one-loop action](stage46/ACTION.md), [closure](stage46/ALGEBRA.md), [radial adjoints](stage46/RADIAL.md), [W2 replay and Gram equations](stage46/MATRICES.md) | Flat interacting theory, rigid ghosts. Separated Gram coefficients through relative $g^2$. W2 uses $Q^\dagger=-S$ for its unbarred component. |
 | F3 Beyond flat, perturbative, non-abelian scope | 3 | 0 | — | Outside the stated results. |
 
 ## G. Write-up and use of the results — 5.5 / 13
@@ -99,10 +99,10 @@
 | C $Q_1$, original theory | 15 | 15 |
 | D All $Q_n$, original theory | 15 | 15 |
 | E Second scheme | 10 | 10 |
-| F Generality | 10 | 6 |
+| F Generality | 10 | 7 |
 | G Write-up and use | 13 | 5.5 |
 | H Reproducibility | 5 | 4.5 |
-| **total** | **100** | **88** |
+| **total** | **100** | **89** |
 
 **History.** Stage 25 added E1 and E2 (5 points), and its EOM refinement completes the evidence for C4. Stage 26 added C3 (+1), E2 (+1), E3 (+1.5) and E4 (+1.5): every derivative pattern, all orders in $g$ for the two-letter class, the adjoint chiral multiplet in DR, and $Q_2$ on ${\rm tr}(\mathfrak f\mathfrak f\mathfrak f)$ at two loops. Stage 26/chiral added E3 (+0.5) and F1 (+0.5): $Q_1$ of the general $\mathcal N=1$ theory in DR for any $(\mathfrak g,\mathcal R,W,\bar W)$.
 
@@ -113,6 +113,8 @@
 **[Stage 44](stage44/README.md).** The two-loop calculation adds 0.5 to E4.
 
 **[Stage 45](stage45/README.md).** D4 adds 1 for the two-loop transport and its local exact term.
+
+**[Stage 46](stage46/README.md).** The adjoint and algebra calculation adds 1 to F2.
 
 **Historical priorities after Stage 26.**
 1. G1: merge Stages 24–25 into the monograph and rebuild the PDFs (+3.5).
