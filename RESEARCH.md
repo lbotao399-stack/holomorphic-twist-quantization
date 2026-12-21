@@ -58,7 +58,7 @@ python3 -B research.py check 47 49 50 53
 python3 -B research.py check --all
 ```
 
-The default checks are 43, 69 and 70. The full command runs 42–59, 61–70 and 72–76, including the uncached Stage 46 graphs. [Historical recomputation](stage51/README.md) and the [optional build check](stage71/README.md) have their own commands. The check runner stops on the first failing comparison.
+The default checks are 43, 69 and 70. The full command runs 42–59, 61–70 and 72–77, including the uncached Stage 46 graphs. [Historical recomputation](stage51/README.md) and the [optional build check](stage71/README.md) have their own commands. The check runner stops on the first failing comparison.
 
 | Evaluator | Meaning of inputs | Factors |
 |---|---|---|
@@ -74,7 +74,7 @@ The default checks are 43, 69 and 70. The full command runs 42–59, 61–70 and
 | Nonrenormalizable local interactions | [Full superspace and field strengths](stage43/EXTENSIONS.md), [fixed-charge deformations](stage43/NORMAL.md), [split proof](stage42/split/README.md), [polynomial Wess–Zumino transport](stage59/TRANSFER.md). Work coefficientwise in formal interactions. |
 | Ordinary BMHV before projection | [All ordered pairs](stage52/README.md), [Majorana convention](stage55/README.md), [hatted gluon](stage56/README.md), [varied-source subtraction](stage57/README.md), [Konishi Wilson line](stage58/README.md), [auxiliary terms](stage59/README.md). |
 | Extended supersymmetry | [Four-dimensional superconformal algebra and radial action at one loop](stage46/README.md). |
-| ABJM | [Flat perturbative, zero flux, arbitrary ranks](stage47/README.md), [compact rank one and dressed flux operators](stage48/COMPACT.md), [curved comparison](stage48/SEIFERT.md). |
+| ABJM | [Flat perturbative, zero flux, arbitrary ranks](stage47/README.md), [compact rank one and dressed flux operators](stage48/COMPACT.md), [scalar cohomology and arbitrary-rank magnetic dressings](stage77/README.md), [unsigned index slice](stage77/FLUX.md#3-an-unsigned-sector-from-the-compact-index), [curved comparison](stage48/SEIFERT.md). |
 | Nonperturbative examples | [Interacting Kähler integral](stage48/KAHLER.md), [compact Maxwell](stage48/MAXWELL.md). |
 | Dynamical supergravity | [Three-dimensional Chern–Simons models](stage49/README.md), [four-dimensional pure old minimal theory near an invertible flat coframe](stage50/README.md), [exceptional class](stage53/README.md). |
 
