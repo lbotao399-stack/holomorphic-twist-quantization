@@ -133,7 +133,7 @@ def main():
     Qe, _ = np.linalg.qr(Ex[:, keepE])
 
     def perp(v):
-        return v - Qe @ (Qe.conj().T @ v)
+        return v - M.matvec(Qe, M.matvec(Qe.conj().T, v))
     out["mod_s0"] = {
         "data - pred": float(np.linalg.norm(perp(R2))),
         "data - cov(g2 kernel)  [i.e. without T4ch, Wch]": float(np.linalg.norm(perp(y - A[:, 1]))),
@@ -197,7 +197,7 @@ def perp_one(sp4, one):
     Bm = sp4.mat([one] + ex1)
     Q, _ = np.linalg.qr(Bm[:, 1:])
     v = Bm[:, 0]
-    return v - Q @ (Q.conj().T @ v)
+    return v - M.matvec(Q, M.matvec(Q.conj().T, v))
 
 
 if __name__ == "__main__":

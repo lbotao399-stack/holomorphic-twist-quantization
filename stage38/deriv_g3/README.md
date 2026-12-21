@@ -1,5 +1,7 @@
 # Stage 38 / deriv_g3: order-g³ test of the covariant lift on the first derivative words
 
+[Exact curvature check and the missing dotted component](../../stage72/README.md) · [Connection pair](../../stage72/CONNECTION.md) · [Correction to the L3 and L5 numerical residuals](../../stage72/RANK.md)
+
 Question: Paper I, Theorem `thm:alld` + Proposition `prop:covariant` (2) (`papers/I_dr_axiomatic/sections/s08_allorders.tex`)
 claim that on every derivative word the two-letter part of [s₁] is, to all orders in g, the g² cell kernel read through
 the symmetrized covariant lift `s08:eq:lift`. At m+n ≥ 1, dimension and J_L also allow at order g³ (channel λ̄VV)

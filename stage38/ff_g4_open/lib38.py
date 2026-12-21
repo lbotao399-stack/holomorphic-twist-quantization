@@ -13,6 +13,9 @@ import sys
 from pathlib import Path
 
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from checked_matvec import matvec
 import sympy as sp
 
 HERE = Path(__file__).resolve().parent
@@ -296,7 +299,7 @@ def independent_columns(A, tol=1e-9):
         w = v.copy()
         for _ in range(2):
             if Q.shape[1]:
-                w = w - Q @ (Q.conj().T @ w)
+                w = w - matvec(Q, matvec(Q.conj().T, w))
         if np.linalg.norm(w) > tol * max(1.0, np.linalg.norm(v)):
             keep.append(k)
             Q = np.hstack([Q, (w / np.linalg.norm(w))[:, None]])
@@ -305,7 +308,7 @@ def independent_columns(A, tol=1e-9):
 
 def lstsq(A, y):
     r, *_ = np.linalg.lstsq(A, y, rcond=None)
-    res = y - A @ r
+    res = y - matvec(A, r)
     return r, float(np.linalg.norm(res)), float(np.abs(res).max()) if res.size else 0.0
 
 

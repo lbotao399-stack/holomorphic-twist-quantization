@@ -10,6 +10,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parents[1]))
+from checked_matvec import matvec
 import ghost38 as G   # noqa: E402
 
 T, BS, A, O = G.T, G.BS, G.A, G.O
@@ -34,6 +36,24 @@ def qr(z):
     return str(T.L.qround(z, den=20000))
 
 
+def projected_fit(projected, target, original_scale):
+    """Use the pre-projection scale even when every new column vanishes."""
+    if original_scale <= 0 or not np.isfinite(original_scale):
+        raise ArithmeticError("invalid system scale")
+    basis, singular, _ = np.linalg.svd(projected, full_matrices=False)
+    if not np.isfinite(singular).all():
+        raise ArithmeticError("nonfinite singular value")
+    cut = 1e-9 * original_scale
+    if np.any((singular >= cut / 10) & (singular <= cut * 10)):
+        raise ArithmeticError("ambiguous projected rank")
+    rank = int((singular > cut).sum())
+    if rank == 0:
+        return 0, float(np.linalg.norm(target))
+    image = basis[:, :rank]
+    residue = target - matvec(image, matvec(image.conj().T, target))
+    return rank, float(np.linalg.norm(residue))
+
+
 if __name__ == "__main__":
     pat, b = sys.argv[1], int(sys.argv[2])
     t0 = time.time()
@@ -54,15 +74,17 @@ if __name__ == "__main__":
     U, sv, Vh = np.linalg.svd(GV, full_matrices=False)
     Ur = U[:, sv > 1e-9 * sv[0]]
     proj = lambda M: M - Ur @ (Ur.conj().T @ M)
-    yp = proj(y)
+    yp = y - matvec(Ur, matvec(Ur.conj().T, y))
     res = dict(pattern=pat, b=b, rank_V3=int(Ur.shape[1]), obstruction_norm=float(np.linalg.norm(yp)), types={})
     # rank of each Lorentz type modulo the image, and the residual with that type alone
     LT = [f"L{k}" for k in range(1, 10)]
     for g in LT:
         Gg, ig = cols([g])
         Gp = proj(Gg)
-        x, *_ = np.linalg.lstsq(Gp, yp, rcond=None)
-        res["types"][g] = dict(rank_mod_image=G.rank(np.hstack([GV, Gg])) - res["rank_V3"], resid=float(np.linalg.norm(yp - Gp @ x)))
+        r, distance = projected_fit(Gp, yp, sv[0])
+        if r != G.rank(np.hstack([GV, Gg])) - res["rank_V3"]:
+            raise ArithmeticError(("augmented rank mismatch", g, r))
+        res["types"][g] = dict(rank_mod_image=r, resid=distance)
     print("per type:", res["types"], flush=True)
     # minimal sufficient sets of Lorentz types
     found = []
@@ -72,8 +94,8 @@ if __name__ == "__main__":
                 continue
             Gs, iS = cols(list(S))
             Gp = proj(Gs)
-            x, *_ = np.linalg.lstsq(Gp, yp, rcond=None)
-            if np.linalg.norm(yp - Gp @ x) < 1e-8 * res["obstruction_norm"]:
+            _, distance = projected_fit(Gp, yp, sv[0])
+            if distance < 1e-8 * res["obstruction_norm"]:
                 found.append(S)
         if found:
             break
@@ -88,7 +110,7 @@ if __name__ == "__main__":
             if G.rank(np.hstack([GV, Gs[:, keep + [j]]])) == res["rank_V3"] + len(keep) + 1:
                 keep.append(j)
         x, *_ = np.linalg.lstsq(Gp[:, keep], yp, rcond=None)
-        rr = float(np.linalg.norm(yp - Gp[:, keep] @ x))
+        rr = float(np.linalg.norm(yp - matvec(Gp[:, keep], x)))
         reps["+".join(S)] = dict(resid=rr, n_independent=len(keep),
                                  coeffs={names[iS[j]]: qr(v) for j, v in zip(keep, x) if abs(v) > 1e-9})
         print("rep", S, rr, reps["+".join(S)]["coeffs"], flush=True)
@@ -114,7 +136,7 @@ if __name__ == "__main__":
                     "V3 + relaxed (d c) f pair": V3 + ["Wsplit"]}.items():
         Gu, iu = cols(use)
         x, *_ = np.linalg.lstsq(Gu, y2, rcond=None)
-        r = y2 - Gu @ x
+        r = y2 - matvec(Gu, x)
         nb = [blocks[k].shape[0] for k in BL]
         out = {"resid_" + k: float(np.linalg.norm(r[sum(nb[:i]):sum(nb[:i + 1])])) for i, k in enumerate(BL)}
         out["resid_total"] = float(np.linalg.norm(r))
@@ -128,13 +150,13 @@ if __name__ == "__main__":
     x, *_ = np.linalg.lstsq(Gu[:, keep], y2, rcond=None)
     res["particular_Z"] = {names[iu[j]]: qr(v) for j, v in zip(keep, x) if groups[iu[j]] == "Zlb" and abs(v) > 1e-9}
     res["particular_covexact"] = {names[iu[j]]: qr(v) for j, v in zip(keep, x) if groups[iu[j]] == "covexact" and abs(v) > 1e-9}
-    res["particular_resid"] = float(np.linalg.norm(y2 - Gu[:, keep] @ x))
+    res["particular_resid"] = float(np.linalg.norm(y2 - matvec(Gu[:, keep], x)))
     res["n_Z_independent_of_E_cov"] = sum(1 for j in keep if groups[iu[j]] == "Zlb")
     print("particular Z:", res["particular_Z"], "cov:", res["particular_covexact"], "resid", res["particular_resid"], flush=True)
     # relaxed rule: does it remove the obstruction itself?
     Gu, iu = cols(V3 + ["Wsplit"])
     x, *_ = np.linalg.lstsq(Gu, y, rcond=None)
-    res["obstruction_with_relaxed_rule"] = float(np.linalg.norm(y - Gu @ x))
+    res["obstruction_with_relaxed_rule"] = float(np.linalg.norm(y - matvec(Gu, x)))
     res["rank_V3_plus_Wsplit"] = G.rank(Gu)
     res["rank_V3_plus_Wsplit_plus_y"] = G.rank(np.hstack([Gu, y[:, None]]))
     print("relaxed rule: resid", res["obstruction_with_relaxed_rule"], res["rank_V3_plus_Wsplit"], res["rank_V3_plus_Wsplit_plus_y"], flush=True)

@@ -15,6 +15,9 @@ from fractions import Fraction
 from pathlib import Path
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from checked_matvec import matvec
+
 SYS = Path(__file__).resolve().parent / "out"
 VERDICT = Path(__file__).resolve().parent.parent / "out" / "ghost_verdict.json"
 BL = ("g2", "g3", "g3c")
@@ -55,7 +58,7 @@ class System:
     def fit(self, use, target, extra=()):
         G, idx = self.cols(use, extra)
         x, *_ = np.linalg.lstsq(G, target, rcond=None)
-        r = target - G @ x
+        r = target - matvec(G, x)
         nb = [self.B[k].shape[0] for k in BL]
         blocks = {k: float(np.linalg.norm(r[sum(nb[:i]):sum(nb[:i + 1])])) for i, k in enumerate(BL)}
         return float(np.linalg.norm(r)), blocks, dict(zip(idx, x))

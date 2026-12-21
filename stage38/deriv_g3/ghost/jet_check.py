@@ -15,6 +15,9 @@ Usage: python3 jet_check.py [A B ...]   (pairs of open colour indices; default 0
 import sys, json, re, itertools, time
 from pathlib import Path
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from checked_matvec import matvec
 import sympy as sp
 
 HERE = Path(__file__).resolve().parent
@@ -410,7 +413,7 @@ def lstsq(cols, target):
         return np.zeros(0), float(np.linalg.norm(b)), float(np.linalg.norm(b))
     Am = np.array([vec(c) for c in cols]).T
     x, *_ = np.linalg.lstsq(Am, b, rcond=None)
-    return x, float(np.linalg.norm(Am @ x - b)), float(np.linalg.norm(b))
+    return x, float(np.linalg.norm(matvec(Am, x) - b)), float(np.linalg.norm(b))
 
 # ---------------------------------------------------------------- colour bases (F and delta) for the generators
 def basis4(A, B):
@@ -525,7 +528,7 @@ def calibrate(d36, A, B):
             Am = np.array([[c.get(k, 0) for k in keys] for c in cols]).T
             bv = np.array([amp2.get(k, 0) for k in keys])
             x, *_ = np.linalg.lstsq(Am, bv, rcond=None)
-            res = float(np.linalg.norm(Am @ x - bv) / np.linalg.norm(bv))
+            res = float(np.linalg.norm(matvec(Am, x) - bv) / np.linalg.norm(bv))
             print('  calibration eta=%+d sig=%s: rel resid %.3e' % (eta, sig, res))
             if best is None or res < best[0]:
                 best = (res, eta, sig, x.reshape(2, 2))

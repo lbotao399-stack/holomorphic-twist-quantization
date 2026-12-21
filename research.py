@@ -111,6 +111,7 @@ def main():
         42,
         *range(43, 60),
         *range(61, 71),
+        72,
     ]
     c.add_argument(
         "stages",
@@ -135,7 +136,7 @@ def main():
     command("stage42/score.py")
     for n in selected:
         check(n)
-    print("Verified", len(selected), "stages", flush=True)
+    print("Verified", len(selected), "stage" if len(selected) == 1 else "stages", flush=True)
 
 
 if __name__ == "__main__":
