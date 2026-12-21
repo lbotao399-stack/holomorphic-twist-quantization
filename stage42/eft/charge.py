@@ -22,6 +22,12 @@ def koszul(word):
     return (-1)**sum(x>y for x,y in combinations(odd,2))
 
 
+def permutation_sign(word, order):
+    """Parity of a permutation of positions, before canonicalizing any letters."""
+    odd = [i for i in order if word[i][0] in ODD]
+    return (-1)**sum(i>j for i,j in combinations(odd,2))
+
+
 def add(total, word, coefficient):
     odd = [x for x in word if x[0] in ODD]
     if len(odd)==len(set(odd)):
@@ -138,7 +144,7 @@ class Charge:
         indices = range(len(word))
         for order in permutations(indices,n+1):
             rest = tuple(i for i in indices if i not in order)
-            sign = koszul([(word[i][0],i) for i in order+rest])
+            sign = permutation_sign(word, order+rest)
             tail = tuple(word[i] for i in rest)
             if restrict_arms is None:
                 for l,r,v in self.chain(tuple(word[i][:2] for i in order)):
