@@ -6,6 +6,7 @@
 
 | Input | Output | Start here |
 |---|---|---|
+| Long composite with invariant colour contraction | [One-loop singles and pairs, all-loop connected count](stage86/README.md), [subtractions at one point](stage86/HEAT.md), [one flow for projection, section and homotopy](stage86/FLOW.md) |
 | Physical on-shell class to relative words, in both directions | [Complete route and both homotopies](stage85/README.md), [one-loop map including the physical lift](stage85/LOOP.md), [finite jet calculations](stage85/JETS.md) |
 | Heat evolution versus gauge transport, including the gauge shift | [Intertwining homotopy](stage84/README.md), [polynomial family](stage84/GAUGES.md), [shifted Ward identity](stage84/SHIFT.md) |
 | Covariant matter jets in the heat map | [All derivative orders and arbitrary colour](stage83/README.md), [open connection cut](stage83/CUTS.md), [ordered-pair code](stage83/kernel.py) |
@@ -65,7 +66,7 @@ python3 -B research.py check 47 49 50 53
 python3 -B research.py check --all
 ```
 
-The default checks are 43, 69 and 70. The full command runs 42–59, 61–70 and 72–85, including the uncached Stage 46 graphs. [Historical recomputation](stage51/README.md) and the [optional build check](stage71/README.md) have their own commands. The check runner stops on the first failing comparison.
+The default checks are 43, 69 and 70. The full command runs 42–59, 61–70 and 72–86, including the uncached Stage 46 graphs. [Historical recomputation](stage51/README.md) and the [optional build check](stage71/README.md) have their own commands. The check runner stops on the first failing comparison.
 
 | Evaluator | Meaning of inputs | Factors |
 |---|---|---|
