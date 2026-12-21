@@ -212,6 +212,8 @@ def contact_cycle_checks(md, ends):
                                        ["-k4", "k1", "p5"]]),
     }
     ext_cols = {"p1": (0, 1), "p2": (1, 0), "p3": (1, 1), "p4": (0, 0), "p5": (0, 0)}
+    if "--first-colours" in sys.argv:
+        ext_cols["p5"] = (1, 0)
     if "--m4-only" in sys.argv:
         configs = {4: configs[4]}
     for m, (lines, verts) in configs.items():
@@ -264,6 +266,8 @@ if __name__ == "__main__":
         ends = {f for pr in eh for f in pr}
         C = contact_cycle_checks(md, ends)
         name = "ch65_polygons_m4.json" if "--m4-only" in sys.argv else "ch65_polygons.json"
+        if "--first-colours" in sys.argv:
+            name = "ch65_polygons_m234_first.json"
         (OUT / name).write_text(json.dumps(C, indent=1) + "\n")
         sys.exit(0)
     md, ends, B = engine_part()

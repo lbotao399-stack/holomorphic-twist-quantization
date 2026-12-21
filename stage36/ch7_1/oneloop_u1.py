@@ -83,16 +83,21 @@ def check_k2(fam):
     Q = QOP
     K = [Poly.var(i) for i in range(4)]
     mK = [x.scale(-1) for x in K]
-    Np = lambda a, b: kernel_numerator(Gp, 0, a, b, K)
-    Nd = lambda a, b: kernel_numerator(dG, 1, a, b, K)
+    # Fixed momenta. Compute each nonzero numerator once for both sign tests.
+    table_p, table_d = kernel_table(Gp, 0), kernel_table(dG, 1)
+    zero = Poly()
+    Np = lambda a, b: table_p.get((a, b), zero)
+    Nd = lambda a, b: table_d.get((a, b), zero)
+    qa = {a: Q(a, mK) for a in LETTERS}
+    qb = {b: Q(b, K) for b in LETTERS}
     k2 = ksq(K)
     res = {}
     for epsrule in ("(-1)^|a|", "-(-1)^|a|"):
         cvals, bad = set(), 0
         for a in LETTERS:
-            Qa = Q(a, mK)
+            Qa = qa[a]
             for b in LETTERS:
-                Qb = Q(b, K)
+                Qb = qb[b]
                 lhs = Poly()
                 for L, c in Qa.items():
                     lhs = lhs + c * Np(L, b)

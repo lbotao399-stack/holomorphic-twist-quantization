@@ -21,7 +21,7 @@ OUT.mkdir(exist_ok=True)
 B = CV.holo(sp.Rational(2, 3), sp.Rational(-5, 7))
 C = CV.holo(sp.Rational(3, 4), sp.Rational(1, 5))
 EPS_BC = sp.expand(CV.plus(B)[0] * CV.plus(C)[1] - CV.plus(B)[1] * CV.plus(C)[0])
-SCALES = (1,)
+SCALES = (1, 2)
 TAG = ""
 DOTS = None      # optional derivative patterns per letter, e.g. ('1', '', '12')
 KAP = [(sp.Rational(3, 7), sp.Rational(-2, 5)), (sp.Rational(5, 11), sp.Rational(1, 3))]
@@ -62,10 +62,12 @@ def run(idx, words, keys):
                     gr = grs[s]
                     O, odd = gr.operator(word)
                     vals[s] = gr.cls(gr.amplitude(O, cut, key))
-                vals.setdefault(2, {})
                 ks = set(vals[1]) | set(vals[2])
-                ratio = {f"{a} {b}": str(sp.nsimplify(sp.expand(vals[2].get((a, b), 0) / vals[1][(a, b)]))) if vals[1].get((a, b), 0) != 0
-                         else ("0/0" if vals[2].get((a, b), 0) == 0 else "x/0") for (a, b) in ks}
+                ratio = {}
+                for pair in sorted(ks):
+                    base, doubled = (sp.expand(vals[s].get(pair, 0)) for s in SCALES)
+                    assert sp.expand(doubled-16*base) == 0, (idx,word,key,cut,pair,base,doubled)
+                    ratio[" ".join(pair)] = str(sp.cancel(doubled/base)) if base else "0/0"
                 row = {"class / eps(b,c)^2 (s=1)": {f"{a} {b}": str(sp.nsimplify(sp.expand(v / EPS_BC ** 2))) for (a, b), v in vals[1].items()},
                        "ratio s=2 / s=1": ratio, "seconds": round(time.time() - t1, 1), "odd": odd,
                        "sign (quartic: -1)": gr.sign}
@@ -79,8 +81,6 @@ if __name__ == "__main__":
     idxs = [int(x) for x in sys.argv[1].split(",")]
     words = [tuple(w.split(",")) for w in sys.argv[2].split(";")]
     keys = tuple(sys.argv[3].split(",")) if len(sys.argv) > 3 else ("G0", "GS")
-    if "--scale" in sys.argv:
-        SCALES = (1, 2)
     for a in sys.argv:
         if a.startswith("--tag="):
             TAG = "_" + a.split("=", 1)[1]

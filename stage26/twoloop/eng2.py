@@ -549,60 +549,91 @@ class TwoLoop:
                 P = E.mul(P, E.momvec(mv(mom[(vi, si)]), "n" + maxes[j]), [(maxes[j], "n" + maxes[j])])
             return P
 
-        # attach vertices one by one, lines as soon as both ends are present
-        branches = [(term_pt(0), {})]
-        present = {0}
-        done = set()
-        for vi in range(1, len(terms) + 1):
-            if vi < len(terms):
-                P = term_pt(vi)
-                nb = []
-                for Rb, words in branches:
-                    nb.append((E.mul(Rb, P), words))
-                branches = nb
-                present.add(vi)
-            for li, (a, b) in enumerate(line_pairs):
-                if li in done or a[0] not in present or b[0] not in present:
-                    continue
-                done.add(li)
-                sa, sb = terms[a[0]].slots[a[1]], terms[b[0]].slots[b[1]]
-                pbs = self.prop_num(sa, sb, mom[a], "P" + ax(a), "P" + ax(b), mv)
-                nb = []
-                for Rb, words in branches:
-                    for G, word in pbs:
-                        if sa.axis():
-                            con = [(x, "P" + x) for x in (ax(a), ax(b))]
-                            R2 = E.mul(Rb, G, con)
-                        else:
-                            R2 = E.mul(Rb, G)
-                        w2 = dict(words)
-                        if word:
-                            w2[li] = word
-                        nb.append((R2, w2))
-                branches = nb
-        assert len(done) == L
-        ext_axes = [ax(x) for x in ext_order if terms[x[0]].slots[x[1]].axis()]
+        # Compute the Grassmann sign above and the colour in the original
+        # line order. Only the numerical tensor contraction is reordered.
         colour = self.ring.colour(terms, line_pairs, assign, externals)
         if colour is None:
             return None
         csign, ckey = colour
+        ext_axes = [ax(x) for x in ext_order if terms[x[0]].slots[x[1]].axis()]
+
+        def prune(P):
+            # Do not use the numerical threshold at an intermediate vertex.
+            P.t = {k: v for k, v in P.t.items() if np.any(v)}
+            return P
+
+        def local(vi):
+            P = term_pt(vi)
+            for x in ext_order if self.project else ():
+                if x[0] != vi:
+                    continue
+                f = terms[x[0]].slots[x[1]].f
+                if f == "L":
+                    M = np.eye(4, dtype=complex)[:,2:]
+                elif f == "V":
+                    M = MH.astype(complex)
+                else:
+                    continue
+                y = ax(x)
+                P = E.mul(P, E.const([y, "_q"+y], M.T), [(y, "_q"+y)])
+            return prune(P)
+
+        # Attach a new vertex along *all* lines to the current component.
+        # A connector is first contracted on its new end. Only the still
+        # free axes and the connecting axes survive until the final join.
+        present = set()
+        todo = set(range(len(terms)))
+        branches = [(E.scalar(), {})]
+        done = set()
+        while todo:
+            def incident(i):
+                return [li for li,(a,b) in enumerate(line_pairs) if li not in done and
+                        ((a[0]==i and b[0] in present) or (b[0]==i and a[0] in present))]
+            vi = max(sorted(todo), key=lambda i: len(incident(i))) if present else 0
+            edges = incident(vi)
+            assert edges or not present
+            edges += [li for li,(a,b) in enumerate(line_pairs) if a[0] == b[0] == vi]
+            P = local(vi)
+            if not P.t:
+                return None
+            incoming = [(P,{})]
+            bridge = []
+            for li in edges:
+                a,b = line_pairs[li]
+                sa, sb = terms[a[0]].slots[a[1]], terms[b[0]].slots[b[1]]
+                pbs = self.prop_num(sa,sb,mom[a],"P"+ax(a),"P"+ax(b),mv)
+                con = []
+                if sa.axis():
+                    for x in (a,b):
+                        pair = (ax(x),"P"+ax(x))
+                        (con if x[0]==vi else bridge).append(pair)
+                nxt = []
+                for R, words in incoming:
+                    for G, word in pbs:
+                        joined = prune(E.mul(R,G,con))
+                        if joined.t:
+                            new = dict(words)
+                            if word:
+                                new[li] = word
+                            nxt.append((joined,new))
+                incoming = nxt
+                done.add(li)
+            nxt = []
+            for R, words in branches:
+                for T, tail in incoming:
+                    joined = prune(E.mul(R,T,bridge))
+                    if joined.t:
+                        nxt.append((joined,words | tail))
+            if not nxt:
+                return None
+            branches = nxt
+            present.add(vi)
+            todo.remove(vi)
+        assert len(done) == L
         out = []
-        proj = []
-        for x in ext_order:
-            f = terms[x[0]].slots[x[1]].f
-            if f == "L":
-                M = np.zeros((4, 2), dtype=complex)
-                M[2, 0] = M[3, 1] = 1                     # lambdabar components
-                proj.append((ax(x), M))
-            elif f == "V":
-                proj.append((ax(x), MH.astype(complex)))  # V_mu = sum_a MH[mu, a] V_{+a}
         for Rb, words in branches:
-            assert sorted(Rb.axes) == sorted(ext_axes), (Rb.axes, ext_axes)
-            Rb = E.transpose_to(Rb, ext_axes)
-            if self.project:
-                for axn, M in proj:
-                    Rb = E.mul(Rb, E.const([axn + "_p", "_q" + axn], M.T), [(axn, "_q" + axn)])
-                Rb = E.transpose_to(Rb, [a + "_p" for a in ext_axes])
+            assert sorted(Rb.axes) == sorted(ext_axes), (Rb.axes,ext_axes)
+            Rb = E.transpose_to(Rb,ext_axes)
             hs = self.hat_struct(terms, line_pairs, words, assign, knodes, node_label, merges, glab)
             if hs is None:
                 continue
@@ -897,29 +928,74 @@ def _enc(K):
     return K @ w
 
 
-def vmul(A, D, keep):
-    """A: (K, V) with value axes; D: (K, v) scalar-valued; keep(K) -> bool mask"""
+def _allowed(KA, KB, emax, threshold, last):
+    """Indices in the same lexicographic order as a flattened product.
+
+    Both tests are linear in the exponent key. Rows of A with equal
+    external and inner degrees therefore have identical allowed B rows.
+    """
+    def profile(K):
+        e = K[:, 11:].sum(1)
+        h = K[:, 3:7].sum(1) - 2 * (K[:, 0] + K[:, 1])
+        return e, h
+    ea, ha = profile(KA)
+    eb, hb = profile(KB)
+    # Compute only the distinct (external order, inner order) predicates.
+    if threshold is None:
+        ha = np.zeros_like(ha)
+    stride = int(ha.max() - ha.min()) + 1
+    key = ea * stride + ha
+    chunks = []
+    for tag in np.unique(key):
+        i = np.flatnonzero(key == tag)
+        valid = eb + ea[i[0]] == emax if last else eb + ea[i[0]] <= emax
+        if threshold is not None:
+            valid &= hb + ha[i[0]] >= threshold
+        j = np.flatnonzero(valid)
+        if len(j):
+            chunks.append((i[:, None] * len(KB) + j).ravel())
+    if not chunks:
+        return None
+    indices = np.concatenate(chunks)
+    if len(chunks) > 1:
+        indices.sort()
+    return np.divmod(indices, len(KB))
+
+
+def vmul(A, D, *, bounds, parity=None):
+    """A: value axes, D: scalar. Restrict the product before allocation."""
     KA, VA = A
     KB, vb = D
     vb = vb.reshape(len(vb))
-    per = max(1, int(VA[0].size))
-    chunk = max(1, 12_000_000 // (len(KB) * per))
-    Ks, Vs = [], []
-    for i in range(0, len(KA), chunk):
-        K = (KA[i:i + chunk, None, :] + KB[None, :, :]).reshape(-1, KA.shape[1])
-        V = (VA[i:i + chunk, None] * vb.reshape((1, -1) + (1,) * (VA.ndim - 1))).reshape((-1,) + VA.shape[1:])
-        m = keep(K)
-        Ks.append(K[m])
-        Vs.append(V[m])
-    K = np.concatenate(Ks)
-    V = np.concatenate(Vs)
-    if len(K) == 0:
+    ij = _allowed(KA, KB, *bounds)
+    if ij is None:
         return None
-    assert K.max() < RAD
-    code = _enc(K)
-    order = np.argsort(code, kind="stable")
-    code, K, V = code[order], K[order], V[order]
-    start = np.flatnonzero(np.r_[True, code[1:] != code[:-1]])
+    i, j = ij
+    K = KA[i] + KB[j]
+    if parity:
+        if parity == 'inner':
+            select = (K[:,3:7] % 2 == 0).all(1)
+        elif parity == 'separate':
+            select = (K[:,3:11] % 2 == 0).all(1)
+        else:
+            assert parity == 'joint'
+            select = ((K[:,3:7]+K[:,7:11]) % 2 == 0).all(1)
+        K, i, j = K[select], i[select], j[select]
+    if not len(K):
+        return None
+    V = VA[i] * vb[j].reshape((-1,)+(1,)*(VA.ndim-1))
+    if K.shape[1] <= 13 and K.max() < RAD and (K.shape[1] < 13 or K[:,0].max() < 8):
+        code = _enc(K)
+        order = np.argsort(code, kind="stable")
+        code = code[order]
+        start = np.flatnonzero(np.r_[True, code[1:] != code[:-1]])
+    else:
+        # General external keys can have 15 digits in base 32. Packing
+        # into a single signed int64 would alias denominator powers.
+        order = np.lexsort(K.T[::-1])
+        ks = K[order]
+        start = np.flatnonzero(np.r_[True, (ks[1:] != ks[:-1]).any(1)])
+    K, V = K[order], V[order]
     Vsum = np.add.reduceat(V, start, axis=0)
     Ku = K[start]
     nz = np.abs(Vsum.reshape(len(Vsum), -1)).max(axis=1) > 1e-13
@@ -988,30 +1064,30 @@ def evaluate(TL, terms, lines, assign, externals, weight, results, stats=None):
         n_inner = sum(1 for x in dl if x[0])
         group = "L1" if name == "L1" else ("G" if name == "G" else "CT")
         for (Rb, hs), N in zip(branches, Ns):
+            hp = TL.hat_pairs(hs, "G" if name == "G" else ("L1" if name == "L1" else "ct"), subst, Lg, Vg)
+            if not hp:
+                continue
             A = pt_arrays(N)
             if A is None:
                 continue
             hmax = sum(1 for (x, v, own) in hs["K"] if subst(*v)[0] != 0) if inner is not None else 0
             rem = n_inner
             emax = E.EMAX
-            for is_in, D in dl:
+            for step, (is_in, D) in enumerate(dl):
                 DA = pt_arrays(D)
                 if is_in:
                     rem -= 1
-                r_ = rem
-
-                def keep(K, r_=r_):
-                    m = K[:, 11:].sum(1) <= emax
-                    if inner is not None:
-                        m &= (K[:, 3:7].sum(1) - 2 * (K[:, 0] + K[:, 1]) - 2 * r_ + 4 + hmax) >= 0
-                    return m
-                A = vmul(A, DA, keep)
+                last = step + 1 == len(dl)
+                threshold = 2*rem - 4 - hmax if inner is not None else None
+                # Once the inner denominators have been exhausted, every
+                # later factor has zero inner momentum. The inner Gaussian
+                # average then kills each odd Cartesian power separately.
+                parity = ('joint' if name == 'G' else 'separate') if last else (
+                    'inner' if inner is not None and not rem else None)
+                A = vmul(A, DA, bounds=(emax,threshold,last), parity=parity)
                 if A is None:
                     break
             if A is None:
-                continue
-            hp = TL.hat_pairs(hs, "G" if name == "G" else ("L1" if name == "L1" else "ct"), subst, Lg, Vg)
-            if not hp:
                 continue
             acc = results.setdefault(group, {}).setdefault(ckey, {})
             KA, VA = A

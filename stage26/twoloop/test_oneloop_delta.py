@@ -15,6 +15,7 @@ for part, X, pinned, sgn in (("E", op["E"], (), 1), ("Delta0", op["O"], (MD.delt
     eng2.run(TL, X, pool, ext, loops=1, order=2, results=res, pinned=pinned, maxv=2)
     _, ref = AN.finite_bps("flb0", "g2_LL", parts=[part])
     mine = res.get("L1", {})
+    assert ref and mine
     for ck in set(mine) | set(ref):
         a = sgn * post2.expr(mine[ck], ext) if ck in mine else 0
         b = ref.get(ck, (0, 0))[0]
@@ -22,3 +23,4 @@ for part, X, pinned, sgn in (("E", op["E"], (), 1), ("Delta0", op["O"], (MD.delt
         ok &= eq
         print(part, ck, "equal:", eq)
 print("ONE-LOOP DELTA CHECK", "PASSED" if ok else "FAILED")
+assert ok

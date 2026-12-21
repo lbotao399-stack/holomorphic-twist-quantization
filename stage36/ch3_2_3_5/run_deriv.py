@@ -31,9 +31,13 @@ def ops_cf(dA, dB):
 PATS = [((), ()), ((0,), ()), ((1,), ()), ((), (0,)), ((), (1,)), ((0,), (1,)), ((1,), (0,)), ((0,), (0,)),
         ((0, 1), ()), ((), (0, 1)), ((0, 0), (1,)), ((0,), (0, 1))]
 if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--patterns", type=int, default=len(PATS), choices=range(1, len(PATS)+1))
+    args = parser.parse_args()
     out = {"ff": {}, "cf_Lc": {}, "cf_LL": {}}
     t0 = time.time()
-    for dA, dB in PATS:
+    for dA, dB in PATS[:args.patterns]:
         m = len(dA) + len(dB)
         X = E_ff(dA, dB)
         out["ff"][str((dA, dB))] = L.run_family(X, L.sequences(ORD, 2), [("L", 0, "C"), ("V", 1, "D")], 2, 2 + m)

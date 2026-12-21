@@ -25,3 +25,4 @@ for ck in set(mine) | set(ref):
         ok = False
         print("   engine2:", sp.factor(a)); print("   stage25:", sp.factor(b))
 print("ONE-LOOP CHECK", "PASSED" if ok else "FAILED")
+assert ref and mine and ok

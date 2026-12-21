@@ -14,11 +14,13 @@ eng2.run(TL, RS.operators()["ff"]["E"], pool, ext, loops=1, order=2, results=res
 _, ref = AN.finite_bps("ff", "g2_LV")
 t0, t1 = sp.symbols("t0 t1")
 ok = True
-for ck in ref:
-    a = post2.expr(res["L1"][ck], ext, projected=True, numeric=True)
-    b = sp.expand(ref[ck][0].subs({AN.bp[0]: t0 * h0[0][0], AN.bp[1]: t0 * h0[0][1], AN.cp[0]: t1 * h0[1][0], AN.cp[1]: t1 * h0[1][1]}))
+assert ref and res["L1"]
+for ck in set(ref) | set(res["L1"]):
+    a = post2.expr(res["L1"][ck], ext, projected=True, numeric=True) if ck in res["L1"] else 0
+    b = sp.expand(sp.sympify(ref.get(ck,(0,0))[0]).subs({AN.bp[0]: t0 * h0[0][0], AN.bp[1]: t0 * h0[0][1], AN.cp[0]: t1 * h0[1][0], AN.cp[1]: t1 * h0[1][1]}))
     d = sp.expand(a - b)
-    good = all(abs(complex(c)) < 1e-6 for c in sp.Poly(d, *sp.Add.make_args(d) and d.free_symbols).coeffs()) if d != 0 else True
+    good = all(abs(complex(c)) < 1e-11 for c in sp.Poly(d,t0,t1).coeffs())
     ok &= good
     print(ck, good)
 print("PROJECTED NUMERIC CHECK", "PASSED" if ok else "FAILED")
+assert ok

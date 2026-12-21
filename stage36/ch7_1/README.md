@@ -195,7 +195,7 @@ Results (`out/summary.json`):
 
 | scan | rows | result |
 |---|---|---|
-| marked, segment 1, fan, generic 4D (t = 3/11) | 25 | nonzero exactly for P′ on L3/L4 with cut on L0/L1/L2, and R on L3/L4; output (𝔣,𝔣). The pointwise value includes parts that vanish as ε→0. This run predates the P′ sign fix (overall −1 on P′ rows), which affects no zero/nonzero statement. |
+| marked, segment 1, fan, generic 4D (t = 3/11) | 25 | nonzero exactly for P′ on L3/L4 with cut on L0/L1/L2, and R on L3/L4; output (𝔣,𝔣). The pointwise value includes parts that vanish as ε→0. The [six nonzero P′ signs](../../stage60/prior36.json) in the pilot are reversed here after applying the family identity. [Recheck them](../../stage60/sign.py). Both nonzero R rows are unchanged. |
 | marked, segment 1, planeD, fan | 25 | same 8 nonzero channels (R on L3 and R on L4 equal); all exactly linear in δ |
 | marked, segment 1, planeD, bubble A, bubble B | 50 | all zero |
 | marked, segment 2, planeD, fan, bubble A, bubble B | 75 | all zero |
@@ -204,10 +204,7 @@ Results (`out/summary.json`):
 
 The fan's lines are L0 = O–a0, L1 = O–a2 and L2 = O–a1 (spokes), and L3 = a0–a2 and L4 = a1–a2 (rails).
 
-The four quartic topologies were not scanned with marks. The dimension count of stage31 §6.4b gives a 4-line graph a numerator two powers lower than a 5-line graph with the same external data.
-- The marked fan's finite part has external degree 2 (ε(p₁,p₂)) and one (q₊,q₋) pairing.
-- A marked quartic graph would then need either no pairing, which is O(ε), or external degree 0, which has no ε(p₁,p₂).
-- So the quartic topologies contribute nothing to π⊗π u₂^{3→2}. For s₂ along the path the same count applies at every t, as in stage31.
+This scan omitted the four quartic topologies. For a marked two-loop graph with $E$ lines and $k$ Gaussian covariances the cutoff power is $E-1+1-4-k$. The four-line case with $k=0$ has power zero. For the three-curvature input the quartics vanish by the component calculation in [Stage 74](../../stage74/README.md). For general words [Stage 75 §2](../../stage75/README.md#2-quartic-check-by-integration) gives a nonzero quartic contribution $2\log(6/5)$ after stripping the common factors.
 
 ## 5. Gauge independence of the class of s₂
 

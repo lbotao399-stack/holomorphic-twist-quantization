@@ -76,20 +76,29 @@ def merge(acc, part, res):
                     slot[k] = slot.get(k, 0) + arr
 
 
+def results(k, nw, its):
+    if nw == 1:
+        init(k)
+        yield from map(work, its)
+        return
+    with Pool(nw, initializer=init, initargs=(k,)) as pool:
+        yield from pool.imap(work, its, chunksize=4)
+
+
 if __name__ == "__main__":
     k = int(sys.argv[1])
-    nw = int(sys.argv[2]) if len(sys.argv) > 2 else 12
+    nw = int(sys.argv[2]) if len(sys.argv) > 2 else 1
     its = items()
     its.sort(key=lambda it: -len(it[1]))           # big multisets first
     print("work items:", len(its), flush=True)
     t0 = time.time()
     acc, ncon, done = {}, 0, 0
-    with Pool(nw, initializer=init, initargs=(k,)) as pool:
-        for part, n, res in pool.imap_unordered(work, its, chunksize=4):
-            merge(acc, part, res)
-            ncon += n
-            done += 1
-            if done % 200 == 0:
-                print("items %d/%d  contractions %d  %.0fs" % (done, len(its), ncon, time.time() - t0), flush=True)
+    for part, n, res in results(k, nw, its):
+        merge(acc, part, res)
+        ncon += n
+        done += 1
+        if done % 50 == 0 or n >= 100:
+            print("items %d/%d  contractions %d  %.0fs" % (done, len(its), ncon, time.time() - t0), flush=True)
+    assert ncon == 26544
     pickle.dump(dict(point=POINTS[k], results=acc, contractions=ncon), open(f"out/fff_p{k}.pkl", "wb"))
     print("done: contractions", ncon, "%.0fs" % (time.time() - t0), flush=True)

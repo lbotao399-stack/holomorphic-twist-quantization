@@ -158,6 +158,57 @@ def gen_monomials(nvar, deg=2):
     return mons
 
 
+def _degree_mask(k):
+    """Total barred degree and parity in each Cartesian component."""
+    return sum(k), sum((t & 1) << i for i, t in enumerate(k))
+
+
+def _sums(left, right, limit):
+    return {(a + b, i ^ j) for a, i in left for b, j in right if a + b <= limit}
+
+
+def angular_product(factors, final, target):
+    """Retain precisely the prefixes with an allowed remaining angular degree.
+
+    Every common axis is paired at its second occurrence. The final generating
+    tensor has no contracted axes and is integrated separately by uv_outer.
+    """
+    if target < 0:
+        return None
+    suffix = {_degree_mask(k) for _, k, _ in final.t}
+    allowed = []
+    for factor in reversed(factors):
+        allowed.append({(target - d, m) for d, m in suffix if d <= target})
+        suffix = _sums({_degree_mask(k) for _, k, _ in factor.t}, suffix, target)
+    if (target, 0) not in suffix:
+        return None
+    allowed.reverse()
+    A = factors[0]
+    A = PT(A.axes, {k: v for k, v in A.t.items() if _degree_mask(k[1]) in allowed[0]})
+    for B, keep in zip(factors[1:], allowed[1:]):
+        if not A.t:
+            return None
+        common = [a for a in A.axes if a in B.axes]
+        ia = [A.axes.index(a) for a in common]
+        ib = [B.axes.index(a) for a in common]
+        axes = [a for a in A.axes if a not in common] + [a for a in B.axes if a not in common]
+        terms = {}
+        right = [(key, _degree_mask(key[1]), v) for key, v in B.t.items() if np.any(v)]
+        for (m, k, e), x in A.t.items():
+            d, mask = _degree_mask(k)
+            if not np.any(x):
+                continue
+            for (p, q, f), (s, bits), y in right:
+                if (d + s, mask ^ bits) not in keep:
+                    continue
+                v = np.tensordot(x, y, axes=(ia, ib)) if common else np.multiply.outer(x, y)
+                if np.any(v):
+                    key = (m + p, tuple(a + b for a, b in zip(k, q)), tuple(a + b for a, b in zip(e, f)))
+                    terms[key] = terms[key] + v if key in terms else v
+        A = PT(axes, terms)
+    return A if A.t else None
+
+
 class FPRing(B.Ring):
     """evaluate() of the Stage 25 ring in Feynman-parameter mode, with the genL/genE axes on the insertion.
     Insertion terms may carry: .letter (per slot: 'X'/'Y'/None), .weight (per slot: sympy-able label, default '1'),
@@ -265,37 +316,13 @@ class FPRing(B.Ring):
         def ax(slot):
             return f"a{slot[0]}_{slot[1]}"
 
-        # depth-first over the propagator branches (bar / hat per fermion line): only one chain of partial
-        # products is alive at a time (the breadth-first version kept 2^(#fermion lines) of them in memory)
+        # The hat pairing fixes the required physical degree before any
+        # large product. Keep Grassmann, colour and line orders unchanged.
         props = []
-        for li, (a, b) in enumerate(line_pairs):
+        for a, b in line_pairs:
             sa, sb = terms[a[0]].slots[a[1]], terms[b[0]].slots[b[1]]
-            props.append(self.propagator(sa, sb, mom[a], "P" + ax(a), "P" + ax(b)))
-        tpts = {vi: term_pt(vi) for vi in range(1, L + 1)}
-
-        def walk(li, Rb, words):
-            if li == len(line_pairs):
-                yield Rb, words
-                return
-            a, b = line_pairs[li]
-            sa = terms[a[0]].slots[a[1]]
-            for (G, word, _) in props[li]:
-                if sa.axis():
-                    con = [(x, "P" + x) for x in (ax(a), ax(b)) if x in Rb.axes]
-                    R2 = E.mul(Rb, G, con)
-                    R2.axes = [x[1:] if x.startswith("P") else x for x in R2.axes]
-                else:
-                    R2 = E.mul(Rb, G)
-                if li < L:
-                    P = tpts[li + 1]
-                    P2 = PT(["Q" + x for x in P.axes], P.t)
-                    con = [(x, "Q" + x) for x in P.axes if x in R2.axes]
-                    R2 = E.mul(R2, P2, con)
-                    R2.axes = [x[1:] if x.startswith("Q") else x for x in R2.axes]
-                yield from walk(li + 1, R2, words + [(li, word)])
-                del R2
-
-        branches = walk(0, term_pt(0), [])
+            props.append(self.propagator(sa, sb, mom[a], ax(a), ax(b)))
+        tpts = [term_pt(vi) for vi in range(L + 1)]
         ext_axes = [ax(x) for x in ext_order if terms[x[0]].slots[x[1]].axis()] + ["genE", "genL"]
         colour = self.colour(terms, line_pairs, assign, externals)
         if colour is None:
@@ -309,12 +336,21 @@ class FPRing(B.Ring):
         lby = {}
         for k2, y in lfac.t.items():
             lby.setdefault(sum(k2[1]), {})[k2] = y
-        for (Rb, words) in branches:
+        for branch in itertools.product(*props):
+            words = [(li, word) for li, (_, word, _) in enumerate(branch)]
             H = self.hat(terms, line_pairs, words, assign, knodes, node_label, merges, glab)
             if not H:
                 continue
             r, hv = H
             target = 2 * n - 4 - r
+            factors = [tpts[0]]
+            for li, (line, _, _) in enumerate(branch):
+                factors.append(line)
+                if li < L:
+                    factors.append(tpts[li + 1])
+            Rb = angular_product(factors, lfac, target)
+            if Rb is None:
+                continue
             rby = {}
             for k1, x in Rb.t.items():
                 rby.setdefault(sum(k1[1]), {})[k1] = x

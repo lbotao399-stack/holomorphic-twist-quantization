@@ -164,7 +164,7 @@ def main(N, only=None):
         bad = sorted({sum(m) for m, c in Pd.terms()}) if Pd else []
         rep[f"{X} {Y}"] = dict(equal=diff == 0, bad_orders=bad,
                                order0_DR=str(sp.factor(sp.expand(dr.subs({**{a: 0 for a in al}, **{b: 0 for b in be}})))),
-                               one_site={k: str(v[0]) for k, v in one.items()})
+                               one_site={str(k): str(v[0]) for k, v in one.items()})
         print(f"{X:4s} {Y:4s} N={N}: DR == HK for every pattern of order <= {N}:", diff == 0, "" if diff == 0 else bad, flush=True)
     return rep
 

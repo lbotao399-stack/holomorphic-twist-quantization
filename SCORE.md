@@ -1,6 +1,6 @@
 # Score of this repository
 
-**Current score: 93.5 / 100** (research branch, Stage 71, self-assessment against the original rubric).
+**Current score: 94 / 100** (research branch, Stage 91, self-assessment against the original rubric).
 
 ## What 100 means
 
@@ -83,11 +83,11 @@
 | G2 The assumption of arXiv:2611.24160 (twisting commutes with quantization for composite operators) discharged by a cited theorem | 4 | 4 | [Joint theorem for Appendix B](stage43/APPENDIX_B.md), [superfield signs and differentiated rows](stage43/tests/appendix.log) | Applies in the stated matched scope. The separate preprint is unchanged. |
 | G3 External check: posted preprint, referee, or independent reproduction | 4 | 0 | — | — |
 
-## H. Reproducibility — 4.5 / 5
+## H. Reproducibility — 5 / 5
 
 | item | weight | score | evidence | missing |
 |---|---|---|---|---|
-| H1 Every stage reruns from its folder with documented commands and recorded outputs | 3 | 2.5 | [Stage 51](stage51/README.md), [action expansion](stage51/uncollected.py), [106 historical matches](stage51/history.log), [903 component matches](stage51/source.log) | Stage 51 covers 1–25. Check the subsequent rerun instructions and outputs separately. |
+| H1 Every stage reruns from its folder with documented commands and recorded outputs | 3 | 3 | [Stage 51](stage51/README.md), [Stage 60 commands](stage60/README.md), [786 comparisons](stage60/audit.log), [sign test](stage60/sign.log), [later stage checks](RESEARCH.md#3-inspect-one-coefficient) | Separate runs. The new combined historical command was not run to completion in one process. |
 | H2 Key numbers confirmed by two independent engines or regulators | 2 | 2 | n4 "2E" rows; heat kernel versus DR–BMHV (stage25); stage12 versus stage24 | — |
 
 ## Totals
@@ -101,8 +101,8 @@
 | E Second scheme | 10 | 10 |
 | F Generality | 10 | 10 |
 | G Write-up and use | 13 | 7 |
-| H Reproducibility | 5 | 4.5 |
-| **total** | **100** | **93.5** |
+| H Reproducibility | 5 | 5 |
+| **total** | **100** | **94** |
 
 **History.** Stage 25 added E1 and E2 (5 points), and its EOM refinement completes the evidence for C4. Stage 26 added C3 (+1), E2 (+1), E3 (+1.5) and E4 (+1.5): every derivative pattern, all orders in $g$ for the two-letter class, the adjoint chiral multiplet in DR, and $Q_2$ on ${\rm tr}(\mathfrak f\mathfrak f\mathfrak f)$ at two loops. Stage 26/chiral added E3 (+0.5) and F1 (+0.5): $Q_1$ of the general $\mathcal N=1$ theory in DR for any $(\mathfrak g,\mathcal R,W,\bar W)$.
 
@@ -126,3 +126,5 @@
 5. G3: post the preprint (+4).
 
 **[Stage 71](stage71/README.md).** The December 2 unified source and archived PDF postdate the November baseline. The rebuild reproduces all content objects. The partial G1 assessment rises from 1.5 to 3. G3 remains zero. No manuscript or publication change is involved.
+
+**[Stage 60 replay](stage60/README.md), completed alongside Stage 91.** H1 adds 0.5 for the stage-by-stage comparisons. G1 remains 3 of 5 and G3 remains 0 of 4.

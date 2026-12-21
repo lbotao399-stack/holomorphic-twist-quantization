@@ -19,7 +19,6 @@ fanG = [(G, e) for G, e in GR.all_diagrams() if G["key"][0] and GR.name(G).start
 G, emb = fanG[0]
 gr = GR.Graph(G, emb, {"X0": k0, "X1": k1}, p1, p2, keys=(key,))
 print("lines", gr.md.lines, {l: gr.md.mom[l] for l in gr.labels}, flush=True)
-assert gr.md.mom["L2"] == tuple(k2) or True
 fan = Q2F.Fan(2, cfg, keys=(key,))
 O, odd = gr.operator(word)
 O2, _ = fan.operator(word)
@@ -31,8 +30,10 @@ for e in fan.md.edges:
         if gr.md.mom[l] == m or gr.md.mom[l] == tuple(-x for x in m):
             lab_of[e] = l
 print("edge map", lab_of, flush=True)
+assert set(lab_of) == set(fan.md.edges) and set(lab_of.values()) == set(gr.labels)
 for e in fan.md.edges:
     W1 = gr.cls(gr.amplitude(O, lab_of[e], key))
     W2 = fan.numerator_class(fan.amplitude(O2, e, key))
     same = set(W1) == set(W2) and all(sp.expand(W1[k] - W2[k]) == 0 for k in W1)
     print(e, "same:", same, {k: str(v) for k, v in W1.items()}, f"[{time.time() - t0:.0f}s]", flush=True)
+    assert same, (e,W1,W2)
