@@ -6,6 +6,7 @@
 
 | Input | Output | Start here |
 |---|---|---|
+| Heat kernel, general physical action and sources | [Quadratic dressing](stage81/DRESS.md), [exact collapse with all counterterms](stage81/README.md), [inverse and homotopy for every contact](stage81/HOMOTOPY.md) |
 | Ordinary BMHV, arbitrary covariantized inputs and outputs | [What the cut measures](stage80/CUT.md), [source and lower insertions](stage80/RESPONSE.md), [physical symbols](stage80/PHYSICAL.md), [strict lift and obstruction](stage80/LIFT.md). |
 | Untwisted local action, regulator, source and subtraction prescription | Loop coefficient of the extended Ward variation on that insertion | [Regulated insertion](stage43/SOURCES.md#3-what-to-insert-in-bmhv), [subtract the lower insertions](stage43/SOURCES.md#4-all-orders-and-the-remainder-at-finite-scale) |
 | Restored variation with a variable supersymmetry ghost | Physical supercharge on gauge classes | [Ghost restriction](stage43/DESCENT.md), [current and projection](stage43/OPERATORS.md#2-a-contraction-that-survives-the-quantum-correction) |
@@ -60,7 +61,7 @@ python3 -B research.py check 47 49 50 53
 python3 -B research.py check --all
 ```
 
-The default checks are 43, 69 and 70. The full command runs 42–59, 61–70 and 72–80, including the uncached Stage 46 graphs. [Historical recomputation](stage51/README.md) and the [optional build check](stage71/README.md) have their own commands. The check runner stops on the first failing comparison.
+The default checks are 43, 69 and 70. The full command runs 42–59, 61–70 and 72–81, including the uncached Stage 46 graphs. [Historical recomputation](stage51/README.md) and the [optional build check](stage71/README.md) have their own commands. The check runner stops on the first failing comparison.
 
 | Evaluator | Meaning of inputs | Factors |
 |---|---|---|

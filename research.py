@@ -55,7 +55,7 @@ def check(number):
         command("stage42/split/certificate.py", expected="certificate.log")
         command("stage42/eft/check_period.py", expected="period.log")
         command("stage42/eft/check_charge.py", expected="charge.log")
-    elif number in (73, 74, 75, 76, 77, 78, 79, 80):
+    elif number in (73, 74, 75, 76, 77, 78, 79, 80, 81):
         command(f"stage{number}/check.py", expected="check.log")
     elif number == 71:
         command("stage71/build.py", expected="build.log")
@@ -122,6 +122,7 @@ def main():
         78,
         79,
         80,
+        81,
     ]
     c.add_argument(
         "stages",
