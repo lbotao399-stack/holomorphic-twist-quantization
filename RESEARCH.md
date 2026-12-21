@@ -15,6 +15,7 @@
 | Class surviving lower orders | Differential on the next spectral page | [Recursive lifts](stage43/OPERATORS.md#5-pages-and-the-scope-of-the-comparison), [nonzero second obstruction](stage53/README.md) |
 | Ordinary curvature derivatives in open colour | One-loop physical projection, exact surviving connection and compensating pair | [Momentum test](stage72/README.md), [the seven graphs](stage72/CONNECTION.md), [all powers through $g^5$ for one derivative](stage73/README.md) |
 | Heat-kernel gauge path, three consecutive curvature letters | Marked planar contribution to source transport at two loops for any ordinary plus jets | [Graph coefficients](stage74/README.md), [two lower dressings and closed periods](stage74/PERIOD.md) |
+| Heat-kernel gauge path, any ordered triple of the four bottom letters | All seven marked planar shapes with arbitrary plus derivatives, one adjoint chiral multiplet | [Input and output table](stage75/README.md), [eight-column reduction](stage75/PERIODS.md), [quartic correction](stage75/README.md#2-quartic-check-by-integration) |
 | Two local insertions | Contact correction to the ordered product | [One-loop primitive and signed code](stage61/README.md) |
 
 ## 2. Order of operations
@@ -56,7 +57,7 @@ python3 -B research.py check 47 49 50 53
 python3 -B research.py check --all
 ```
 
-The default checks are 43, 69 and 70. The full command runs 42–59, 61–70 and 72–74, including the uncached Stage 46 graphs. [Historical recomputation](stage51/README.md) and the [optional build check](stage71/README.md) have their own commands. The check runner stops on the first failing comparison.
+The default checks are 43, 69 and 70. The full command runs 42–59, 61–70 and 72–75, including the uncached Stage 46 graphs. [Historical recomputation](stage51/README.md) and the [optional build check](stage71/README.md) have their own commands. The check runner stops on the first failing comparison.
 
 | Evaluator | Meaning of inputs | Factors |
 |---|---|---|
