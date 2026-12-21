@@ -6,6 +6,7 @@
 
 | Input | Output | Start here |
 |---|---|---|
+| Ordered covariant derivatives, all gauge and matter bottom letters | [One-loop heat map](stage88/README.md), [termination from the physical Hessian](stage88/CUTS.md), [curvature commutator](stage88/ORDER.md), [evaluator](stage88/jets.py) |
 | Strict BV bracket in ordinary BMHV with unchanged full inverse | [Single sourced defect](stage87/README.md), [lower subtractions and fixed mean](stage87/SUBTRACTION.md), [covariant antifield contact at every derivative order](stage87/SCALAR.md) |
 | Long composite with invariant colour contraction | [One-loop singles and pairs, all-loop connected count](stage86/README.md), [subtractions at one point](stage86/HEAT.md), [one flow for projection, section and homotopy](stage86/FLOW.md) |
 | Physical on-shell class to relative words, in both directions | [Complete route and both homotopies](stage85/README.md), [one-loop map including the physical lift](stage85/LOOP.md), [finite jet calculations](stage85/JETS.md) |
@@ -67,7 +68,7 @@ python3 -B research.py check 47 49 50 53
 python3 -B research.py check --all
 ```
 
-The default checks are 43, 69 and 70. The full command runs 42–59, 61–70 and 72–87, including the uncached Stage 46 graphs. [Historical recomputation](stage51/README.md) and the [optional build check](stage71/README.md) have their own commands. The check runner stops on the first failing comparison.
+The default checks are 43, 69 and 70. The full command runs 42–59, 61–70 and 72–88, including the uncached Stage 46 graphs. [Historical recomputation](stage51/README.md) and the [optional build check](stage71/README.md) have their own commands. The check runner stops on the first failing comparison.
 
 | Evaluator | Meaning of inputs | Factors |
 |---|---|---|
