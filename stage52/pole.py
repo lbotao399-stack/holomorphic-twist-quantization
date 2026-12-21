@@ -36,7 +36,7 @@ def pol(f,j,k):
     if f=='LP':
         assert k==1
         return DP.PSI_LEG[j]
-    assert k==0 and f in ('c','SbP')
+    assert k==0 and f in ('c','SbP','FP')
     return 1
 
 

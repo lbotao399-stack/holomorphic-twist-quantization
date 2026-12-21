@@ -6,6 +6,8 @@ Four-dimensional supersymmetric gauge theory on flat space, perturbation theory,
 
 Start at [the physical charge and BMHV map](stage43/README.md), [exact graph coefficients](stage42/README.md) and [the scientific score](SCORE.md). The research notes update the scope of the historical reports below. Their proofs, scripts and recorded outputs are separate from the manuscripts.
 
+[Off-shell BMHV graphs](stage59/README.md) give the auxiliary-field terms, [the three-field correction](stage59/GAUGE.md) and [the physical Wess–Zumino operator map at every loop order](stage59/TRANSFER.md). For the external vector and gaugino terms see [the Konishi Wilson line](stage58/README.md).
+
 ## Historical revision: Stage 23
 
 The [Stage 23 guide](stage23/README.md) strengthens the comparison into a constructive calculation of the **original physical supercharge**. Ordinary source graphs determine the quantum operator matching; the local current Ward identity and quantum BRST reduction identify the resulting action with the normalized physical `Q_-`. The source now gives exact matching formulas through three loops and an independent component certificate in the author's action conventions. The [Stage 22 guide](stage22/README.md) records the preceding existence, locality and comparison repairs. Earlier broad claims must be read with these corrections.

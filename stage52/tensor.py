@@ -63,8 +63,10 @@ def freeze(matrix):
 
 
 @lru_cache(maxsize=8192)
-def vertex(term, left, right, assigned, momenta):
+def vertex(term, left, right, assigned, momenta, basis=None):
     """Arguments are in the local slot order. Left and right follow the trace."""
+    extfn = external if basis is None else basis.external
+    momfn = component if basis is None else basis.component
     slots = term.slots
     axes = [j for j,s in enumerate(slots) if s.axis()]
     pos = {s:i for i,s in enumerate(axes)}
@@ -75,8 +77,8 @@ def vertex(term, left, right, assigned, momenta):
         i = idx[pos[left]] if left in pos else 0
         j = idx[pos[right]] if right in pos else 0
         w = int(im) + (GEN * idx[-1] if getattr(term, 'genE', False) else 0)
-        factors = [external(f, leg, idx[a]) for f,leg,a in ext]
-        factors.extend(component(idx[len(axes)+a], m) for a,m in enumerate(momenta))
+        factors = [extfn(f, leg, idx[a]) for f,leg,a in ext]
+        factors.extend(momfn(idx[len(axes)+a], m) for a,m in enumerate(momenta))
         for z in product(*factors):
             k, coeff, phase = w & ~3, v, w & 1
             for dw, dv in z:
@@ -90,8 +92,9 @@ def vertex(term, left, right, assigned, momenta):
 
 
 @cache
-def propagator(field, hatted, branch, transpose, momentum):
+def propagator(field, hatted, branch, transpose, momentum, basis=None):
     """Use the momentum at the earlier Wick slot. The final edge closes the trace."""
+    momfn = component if basis is None else basis.component
     if field != 'L':
         dim = 4 if field == 'V' and not hatted else 1
         assert field in ('S','Sb','F','Fb','D','c','cb','V')
@@ -109,7 +112,7 @@ def propagator(field, hatted, branch, transpose, momentum):
                 q = -1j * MD.GCI[mu,i,j]
                 if q:
                     phase, val = UNIT[q]
-                    for k, coeff in component(mu, momentum):
+                    for k, coeff in momfn(mu, momentum):
                         add(mat[u,v], k + phase, coeff * val)
     return int(not branch), freeze(mat)
 

@@ -94,14 +94,15 @@ def branches(a,b):
     return (0,1) if m=='G' else (int(m!=n),)
 
 
-def raw(terms,legs,assign,code,stats,branch_rule=branches,*,routed=None,externals=None):
+def raw(terms,legs,assign,code,stats,branch_rule=branches,*,routed=None,externals=None,basis=None):
     pairs,sign,mom,sig = routing(terms,legs,assign) if routed is None else routed
     if sig[0]<2:
         return
     stats['routed n_max'] = max(stats['routed n_max'],sig[0])
     if sig[0]>=5:
         stats['five or more denominators'] += 1
-    col = ENGINE.colour(terms,pairs,assign,CR.parse_channel(code) if externals is None else externals)
+    colour = ENGINE.colour if basis is None else basis.colour
+    col = colour(terms,pairs,assign,CR.parse_channel(code) if externals is None else externals)
     if not col:
         return
     csign, ckey = col
@@ -130,7 +131,7 @@ def raw(terms,legs,assign,code,stats,branch_rule=branches,*,routed=None,external
     for i,t in enumerate(terms):
         a,b = legs[i] if i else legs[i][::-1]
         assigned = tuple((j,assign[i,j]) for j in range(len(t.slots)) if (i,j) in assign)
-        vs.append(vertex(t,a,b,assigned,tuple(mom[i,j] for j in t.mom_slots)))
+        vs.append(vertex(t,a,b,assigned,tuple(mom[i,j] for j in t.mom_slots),basis))
     if not all(m for _,m in vs):
         return
     power = sum(t.power for t in terms)
@@ -141,7 +142,7 @@ def raw(terms,legs,assign,code,stats,branch_rule=branches,*,routed=None,external
         if not hatted:
             continue
         r,hv = hatted
-        if r > 2*sig[0]-4:
+        if basis is None and r > 2*sig[0]-4:
             continue
         es = []
         degree = sum(len(t.mom_slots) for t in terms)
@@ -149,9 +150,11 @@ def raw(terms,legs,assign,code,stats,branch_rule=branches,*,routed=None,external
             sa = terms[a[0]].slots[a[1]]
             reverse = (i+1 == len(terms)) if len(terms)>1 else (a[1]!=legs[0][0])
             degree += int(sa.f=='L' and not branch[i])
-            es.append(propagator(sa.f,sa.hat,branch[i],reverse,mom[a]))
+            es.append(propagator(sa.f,sa.hat,branch[i],reverse,mom[a],basis))
         shift, tr = contract(vs,es,degree)
         allowed = {k:v for k,v in tr.items() if 2*sum(decode(k)[3:5])+r==2*sig[0]-4}
+        if basis is not None:
+            allowed = basis.select(tr,r,sig)
         if allowed:
             stats['pole candidates'] += 1
             stats['n_max'] = max(stats['n_max'],sig[0])
