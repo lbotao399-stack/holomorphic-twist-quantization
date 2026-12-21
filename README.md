@@ -14,6 +14,8 @@ Start at [the physical charge and BMHV map](stage43/README.md), [exact graph coe
 
 [The odd input](stage63/README.md) gives the ghost and physical gaugino entries at every loop order. The [central vertex](stage63/JOINT.md#3-signs-and-contraction-at-the-common-vertex) evaluates the operator and action defects separately.
 
+[One scalar and any number of curvatures](stage64/README.md) gives the open matter coefficient directly from the sterile BMHV action. The [component calculation](stage64/SCALAR.md) keeps the two quadratic variations and the mixed propagator.
+
 ## Historical revision: Stage 23
 
 The [Stage 23 guide](stage23/README.md) strengthens the comparison into a constructive calculation of the **original physical supercharge**. Ordinary source graphs determine the quantum operator matching; the local current Ward identity and quantum BRST reduction identify the resulting action with the normalized physical `Q_-`. The source now gives exact matching formulas through three loops and an independent component certificate in the author's action conventions. The [Stage 22 guide](stage22/README.md) records the preceding existence, locality and comparison repairs. Earlier broad claims must be read with these corrections.
