@@ -13,6 +13,12 @@ $$
 $$
 with all other fields unchanged. Use $I=-S_{\rm int}$ after substitution, including the same signed substitution on action counterterms. A test term $+\mathcal O J/\hbar$ in the exponent transforms by substitution alone. A test in the action carries its action sign.
 
+The [Stage 22 sigma arrays used by Stage 23](../stage22/homotopy-bridge-manuscript.py#L22-L25) have time entries $-i\mathbf 1_2$ and those of Paper III have $+i\mathbf 1_2$. To compare component polynomials use
+$$
+ (q_1,q_2,q_3,q_4)_{23}=(-q_0,q_1,q_2,q_3)_{\rm III}
+$$
+and the same reflection on each Euclidean vector or covector slot, including $V_0$ and its dual. This is a change of component frame. Reflect the vector slots of the sigma tensors with it. Then both soldered momenta, $q^2$, the spin generators contracted with the curvature, and the gauge condition agree. The absolute Jacobian in the loop integral is one. Use the same orientation convention for any explicit volume tensor. [The component test](../stage83/vertices.py) checks both sigma tables.
+
 Indeed the sign of every dual pair reverses. This changes $-\hbar\Delta_L$ to $+\hbar\Delta_L$ and $\{S,-\}$ to $\{-S,-\}$ in the new bracket. The field kinetic term $-\bar F_I F^I$ contributes $+\bar F_I F^I$, and $-i\sqrt2\,\psi_-^I\phi^\ddagger_I$ gives the same coefficient in $I$. The ghost variation of the gauge field changes from $-\nabla_\mu\mathfrak c$ to $+\nabla_\mu\mathfrak c$ and the quadratic ghost action changes sign. The gauge fermion $-\int\mathfrak c'_A(\partial^\mu V_\mu{}^A+iD^A)$ becomes the positive one in the dual shift. Flatten the graph by applying that linear canonical shift to the Hamiltonian, the sources and the differential together. The standard propagator then pairs only field coordinates. The representation action and the invariant contractions are spectators in these free manipulations.
 
 ## 2. Sum over the quadratic supersymmetry vertices
