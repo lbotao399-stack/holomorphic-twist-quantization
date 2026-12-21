@@ -12,6 +12,8 @@ Start at [the physical charge and BMHV map](stage43/README.md), [exact graph coe
 
 [Ordinary BMHV curvature graphs](stage62/README.md) derive the maximal curvature symbol in Lorenz–Feynman gauge at every loop order, including the two antifield vertices, proper subtractions and arbitrary plus jets.
 
+[The odd input](stage63/README.md) gives the ghost and physical gaugino entries at every loop order. The [central vertex](stage63/JOINT.md#3-signs-and-contraction-at-the-common-vertex) evaluates the operator and action defects separately.
+
 ## Historical revision: Stage 23
 
 The [Stage 23 guide](stage23/README.md) strengthens the comparison into a constructive calculation of the **original physical supercharge**. Ordinary source graphs determine the quantum operator matching; the local current Ward identity and quantum BRST reduction identify the resulting action with the normalized physical `Q_-`. The source now gives exact matching formulas through three loops and an independent component certificate in the author's action conventions. The [Stage 22 guide](stage22/README.md) records the preceding existence, locality and comparison repairs. Earlier broad claims must be read with these corrections.

@@ -68,7 +68,7 @@ def double_bubble(lines,assign,mom,mon):
     assert all(d<2 for d,p in mon)
     return any(not p[2+d] and all(not p[h] or axes[h]!=d for h in range(2)) for d,p in mon)
 
-def calc(word,channel,allpolys,polarization=0):
+def calc(word,channel,allpolys,polarization=0,*,separate_cuts=False):
     stats=Counter()
     classes=Counter()
     for ts,lines,assign,mom,cls,kind,ck,hs,mon,im,x,part in amplitudes(word,channel,polarization,stats):
@@ -124,7 +124,8 @@ def calc(word,channel,allpolys,polarization=0):
                 for nt,u in hat_power(hs):
                     for lab in product(range(2),repeat=len(hs['K'])):
                         coeff=prod(sc((*v,0,0))[j] for (_,v,o),j in zip(hs['K'],lab))
-                        aa=allpolys[inputs,extra,rails]
+                        key=(inputs,extra,rails)
+                        aa=allpolys[(*key,part) if separate_cuts else key]
                         sign=(-1)**(int(swap)*(int(identical)+sum(i>=2 for i,p in mon)))
                         for w,n in pol.items():
                             add(aa,(nt,tuple(sorted(lab)),w),coeff*x*u*col*sign*n)
