@@ -16,7 +16,7 @@ Literature inputs:
   * Budzik-Kulp, arXiv:2512.07771v3, eqs. (96), (104) (with footnote 23): Q_1(b^A c^B) = Q_1(beta^A gamma^B)
     = 1/2 f_ACD f_BCE dc^D dc^E, with Q_0 c = 1/2 [c, c], Q_0 b = [c, b] - [gamma, beta];  eq. (28):
     D^2 Jbar = g^2 2C(R)/(16 pi^2) Tr Wbar Wbar.
-Optional (needs the stage26/chiral engine outputs): the DR value of every network of (phibar, psihat_+), (psihat_+, phibar),
+Optional (rebuilt from the bare vertices by stage52): the DR value of every network of (phibar, psihat_+), (psihat_+, phibar),
 (c, fhat), (fhat, c) at theta_1 = theta_2 = 0, against the heat kernel.
 Usage: python3 stage27/konishi_norm.py [--engine]  -> stage27/konishi_norm.json"""
 import json, sys
@@ -70,8 +70,12 @@ print("matched: [phibar_I d^I Wbar] = g^2/(16 pi^2) [tr_R lambdabar lambdabar] i
 
 # 6. optional: the DR engine at theta = 0
 if "--engine" in sys.argv:
+    from collections import Counter
     CH = HERE.parent / "stage26" / "chiral"
-    sys.path[:0] = [str(CH), str(CH.parent), str(HERE.parents[0] / "stage25")]
+    sys.path[:0] = [str(HERE.parent / "stage52"), str(CH), str(CH.parent), str(HERE.parent / "stage25")]
+    from vertices import CR
+    from loop import sweep
+    from pole import evaluate
     import ncell as NC, ntaylor as NT, dpost as DP
     FAMS = NT.fams("P")
     zero = {v: 0 for v in (*DP.al, *DP.be)}
@@ -91,12 +95,19 @@ if "--engine" in sys.argv:
     for name in ("phib:P Psi:P", "Psi:P phib:P", "c f", "f c"):
         X, Y, chans = FAMS[name]
         chans = NT.with_ghost_channels(chans)
-        dr = at_theta0(NC.dr_densities("gen", X, Y, chans))
+        # Rebuild from the original vertices, without untracked pickle files.
+        fresh = sweep(X, Y, chans, Counter())
+        assert not any(value != 0 for row in evaluate(fresh, npow=0).values()
+                       for value in row.values())
+        pre = evaluate(fresh)
+        dr = at_theta0(NC.dr_densities("gen", X, Y, chans,
+                       prefactors=lambda code: (CR.parse_channel(code), pre[code])))
         hk_chans = sorted({".".join("L" if f == "c" else f for f in c.split(".")) for c in chans})
         hk = at_theta0(NC.hk_densities(X, Y, hk_chans, ["P"]))
         keys = set(dr) | set(hk)
         eng[name] = {str(k): dict(DR=str(dr.get(k, 0)), HK=str(hk.get(k, 0)),
-                                  equal=sp.expand(dr.get(k, 0) - hk.get(k, 0)) == 0) for k in keys}
+                                  equal=sp.expand(dr.get(k, 0) - hk.get(k, 0)) == 0) for k in sorted(keys, key=str)}
+        assert keys and all(v['equal'] for v in eng[name].values())
         print(f"{name:14s} theta=0: {len(keys)} network x letter entries, DR = HK: {all(v['equal'] for v in eng[name].values())}")
     out["engine_theta0"] = eng
 

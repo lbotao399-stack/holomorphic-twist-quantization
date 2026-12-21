@@ -7,6 +7,24 @@ Scheme: the twist-adapted one ($\bar W(\hbar)=\bar W$, Theorem thm:ct-independen
 Proposition prop:connection(2)), in which $Q_2$ is purely the $3\to2$ fan. In every other scheme the $3\to2$ part is the same
 (Proposition prop:letter-grading-invariance); the $2\to2$ and letter-raising parts are scheme choices and are not computed here.
 
+## Reproduction from the present sources
+
+Run in this directory.
+
+```sh
+python3 planar_check.py
+for convention in C111 preC111 C135
+do
+    Q2_SIGNS="$convention" python3 check_n1.py
+done
+```
+
+The planar comparison fixes the preC111 letter map used in §3a for every value of the environment variable. It requires all eight identifications and twenty nonzero triples. With the previous implicit C111 default it silently accepted zero identifications.
+
+The singular vectors spanning the space of invariant cubic tensors may undergo an arbitrary unitary rotation. In `check_n1.py` the seed now generates a vector on sorted triples, which is projected onto that space. The projection is tested under a change of basis. The former seed in singular-vector coordinates remains a separate test. The two seeds describe different numerical superpotentials. The displayed sample maxima have been regenerated accordingly. The pairing is unchanged.
+
+For a fixed representation the one-loop chain has at most one cubic superpotential tensor. Two such vertices expose two $\bar\phi$ legs to the internal pairing, whose $\bar\phi,\bar\phi$ entry is zero. Consequently the intercept and the individual invariant directions suffice. There are $16(10+13+10)=528$ ordered-pair checks including the ten former samples for each sign convention. For the individual symbolic networks see [symbolic.py](symbolic.py).
+
 ## 0. Sign convention switch (C111, 2026-11-30)
 
 The author's comment C111 sets $s_{\rm BRST}V_\mu{}^A=-(\nabla_\mu c)^A$ and $\delta_{\rm gauge}\phi=+igc^At_A\phi$, i.e. the

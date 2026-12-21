@@ -2,7 +2,7 @@
 """Stage 31 / q2general, check (a): the general-tensor chain, specialized to gl(N) with one adjoint chiral multiplet
 and Wbar = (ybar/3) tr phibar^3, reproduces Stage 24 (qn_closed.json / s2_results.json) on all 16 pairs and 64 words.
 
-Method (exact finite-N numerics, no planar approximation put in by hand):
+Method (finite-N numerics, no planar approximation put in by hand):
   * gl(N), orthonormal Hermitian basis T_A (tr T_A T_B = delta), matrix letters X = X^A T_A (kappa = delta), N = 3..6.
   * The operator is the OPEN matrix product O_ij = (X_0 X_1 ... X_n)_ij of the word.  For each chain order sigma the
     general chain B_n (chain.py, article convention, M = M_EXACT) is contracted with O; the output E^d E'^e (E at the
@@ -79,7 +79,9 @@ def run(Ns=(3, 4, 5, 6)):
         pE, pEp = probes(T, N)
         for gv, yv, tag in ((1.0, 0.0, "g"), (1.0, 1.0, "g+y")):
             th2 = dict(th); th2["W"] = th["W"] * yv
-            S = CH.build_S(th2, gv)
+            # The letter map and the archived file here predate C111.
+            # Keep this test independent of the process-wide Q2_SIGNS.
+            S = CH.build_S(th2, gv, convention="preC111")
             for n in (1, 2):
                 O = open_product_components(T, n + 1)
                 for w in itertools.product(L, repeat=n + 1):
@@ -97,7 +99,7 @@ def fit_poly(vals, deg):
     for comp in (0, 1):
         y = np.array([vals[N][comp] for N in Ns])
         c, *_ = np.linalg.lstsq(A, y, rcond=None)
-        out.append((c, float(np.abs(A @ c - y).max())))
+        out.append((c, float(np.abs(np.einsum("ij,j->i", A, c) - y).max())))
     return out
 
 
@@ -224,6 +226,9 @@ def main():
     # reversed placement alpha' (E on the right) at leading order must vanish for the chain order of the word
     maxrev = max(abs(v[1]) for k, v in planar.items())
     maxfit = max(v["fit_resid"] for v in fitinfo.values())
+    assert len(fits) == 8 and len(nz) == 20, (fits, len(nz))
+    assert all(f["two_loop_nonzero_words"] == 20 and f["two_loop_dev"] < 1e-9 for f in fits)
+    assert all(np.isfinite(v) and v < 1e-9 for v in (dev1, dev2, maxrev, maxfit))
     print("two-loop prediction vs Stage 24: max dev", dev2, "| nonzero words", len(nz))
     print("planar coefficient of (E' E) with E at zeta (must be 0):", maxrev, "| polynomial fit residual:", maxfit)
     out = {"Ns": [3, 4, 5, 6], "letter map (Stage24 = lam * twisted, Hermitian-basis matrices)":

@@ -147,7 +147,7 @@ def wbar_residual(t, W):
 
 
 # ------------------------------------------------------------------------------------------- test theories
-def make_theory(name, seed=0):
+def make_theory(name, seed=0, *, keep_basis=False):
     """returns dict(name, C, t, W, notes)"""
     rng = np.random.default_rng(seed)
     if (name.startswith("su2_") or name.startswith("su3_")):
@@ -176,6 +176,7 @@ def make_theory(name, seed=0):
     basis = invariant_cubics(t)
     W = sum((rng.normal() + 1j * rng.normal()) * B for B in basis) if basis else np.zeros((t.shape[1],) * 3, complex)
     return dict(name=name, C=C, t=t, W=W, n_inv_cubics=len(basis),
+                **({"basis": basis} if keep_basis else {}),
                 rep_err=check_rep(C, t), jacobi=jacobi_residual(C), W_inv_err=wbar_residual(t, W),
                 anomaly=float(np.abs(cubic_anomaly(t)).max()))
 
