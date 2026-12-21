@@ -1,4 +1,4 @@
-# Stage 70. A physical composite map beyond the leading interaction degree
+# Stage 70. A physical composite map outside the leading projection
 
 [Subtractions and arbitrary jets](FORESTS.md) · [Word action](source.py) · [Kernel](kernel.py) · [Physical checks](physical.log) · [Integral checks](verify.log) · [All-order transport](../stage59/TRANSFER.md)
 

@@ -4,23 +4,11 @@ Four-dimensional supersymmetric gauge theory on flat space, perturbation theory,
 
 ## Research branch
 
-Start at [the physical charge and BMHV map](stage43/README.md), [exact graph coefficients](stage42/README.md) and [the scientific score](SCORE.md). The research notes update the scope of the historical reports below. Their proofs, scripts and recorded outputs are separate from the manuscripts.
+[Research index and commands](RESEARCH.md) · [Scientific score](SCORE.md) · [Physical charge and composite map](stage43/OPERATORS.md)
 
-[Off-shell BMHV graphs](stage59/README.md) give the auxiliary-field terms, [the three-field correction](stage59/GAUGE.md) and [the physical Wess–Zumino operator map at every loop order](stage59/TRANSFER.md). For the external vector and gaugino terms see [the Konishi Wilson line](stage58/README.md).
+Run `python3 -B research.py examples` for an ordinary BMHV gauge coefficient and an untwisted two-loop Wess–Zumino operator. The [degree proof and seven leading rows](stage69/README.md) link the individual gauge and matter calculations to the [matched holomorphic differential](stage42/eft/COEFFICIENTS.md). The [physical source example](stage70/README.md) retains terms outside the holomorphic projection.
 
-[The ordered product](stage61/README.md) gives the explicit collision correction on arbitrary words through one loop and the corrected sign for unsorted odd inputs.
-
-[Ordinary BMHV curvature graphs](stage62/README.md) derive the maximal curvature symbol in Lorenz–Feynman gauge at every loop order, including the two antifield vertices, proper subtractions and arbitrary plus jets.
-
-[The odd input](stage63/README.md) gives the ghost and physical gaugino entries at every loop order. The [central vertex](stage63/JOINT.md#3-signs-and-contraction-at-the-common-vertex) evaluates the operator and action defects separately.
-
-[One scalar and any number of curvatures](stage64/README.md) gives the open matter coefficient directly from the sterile BMHV action. The [component calculation](stage64/SCALAR.md) keeps the two quadratic variations and the mixed propagator.
-
-[Matter outputs of curvature graphs](stage65/README.md) gives the fermion and auxiliary-antifield terms at every loop order, including the conversion between the two dual conventions.
-
-[A fermion input among curvatures](stage66/README.md) includes both sterile terms of the gauge variation, direct ghost transport and the auxiliary dual at every loop order.
-
-[The scalar–fermion pair](stage67/README.md) gives the open Konishi tensor with arbitrary curvature insertions, including the graphs where the two matter branches merge.
+For other theories see [nonrenormalizable interactions](stage43/EXTENSIONS.md), [ABJM](stage47/README.md), [compact sectors](stage48/README.md), [three-dimensional supergravity](stage49/README.md) and [four-dimensional supergravity](stage50/README.md).
 
 ## Historical revision: Stage 23
 
