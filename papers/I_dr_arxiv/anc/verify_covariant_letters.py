@@ -1,14 +1,14 @@
 """Exact check of Lemma lem:cov-letters (Covariant Letters Split the Jet Algebra): s_0 closes on polarized covariant letters.
 
-Adjoint letters (graded commutators) and matter letters (left multiplication). Free graded associative algebra over Q[i g] with matrix-valued jets along one polarization x (D := x.nabla_+):
+Adjoint letters (graded commutators) and matter letters (left multiplication) in geometric gauge normalization. Free graded associative algebra over Q[i] with matrix-valued jets along one polarization x (D := x.nabla_+):
   V_j = (x.d_+)^j (x.V_+)   even        c_j  = (x.d_+)^j c        odd
   L_j = (x.d_+)^j (x.lbar)  odd         Y_j  = (x.d_+)^j Y        parity py (adjoint-valued letter)
 Matrices: rho(t_A) a^A is written as the matrix a; the adjoint action is the graded commutator.
-  D F = dF - i g [V_0, F]                        (d: the jet shift X_j -> X_{j+1}, an even derivation)
-  s_0 V = -(D c) - 2 L_0,  s_0 c = -i g c c,  s_0 L = -i g [c, L]_+,  s_0 Y = -i g [c, Y]_grad
+  D F = dF - i [V_0, F]                            (d: the jet shift X_j -> X_{j+1}, an even derivation)
+  s_0 V = -(D c) - 2 L_0,  s_0 c = -i c c,  s_0 L = -i [c, L]_+,  s_0 Y = -i [c, Y]_grad
 Checked exactly for k <= 6, py in {0, 1}:
   (0) s_0^2 = 0 on V_j, c_j, L_j, Y_j  (j <= 3);
-  (1) s_0 D^k Y = -i g [c, D^k Y] + 2 i g sum_{a<k} binom(k, a+1) [D^a L, D^{k-1-a} Y]   (graded commutators);
+  (1) s_0 D^k Y = -i [c, D^k Y] + 2 i sum_{a<k} binom(k, a+1) [D^a L, D^{k-1-a} Y]   (graded commutators);
   (4) D^k c + 2 D^{k-1} L lies in the two-sided ideal of {V_j, (s_0 V)_j}, i.e. vanishes at V_j = 0, (s_0V)_j = 0.
 """
 import json, sys

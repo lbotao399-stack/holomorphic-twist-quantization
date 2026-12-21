@@ -160,19 +160,20 @@ def check_all_channel_physical_charges() -> None:
         rk = mat.rank() if (v3_basis and v2_basis) else 0
         assert len(v2_basis) - rk == k_in + 1, (k_in, len(v2_basis) - rk)
 
-    # 3. Verify two-sector Konishi-Shizuya MS witness at n = 2 loops (r = 2 -> j = 2 nonzero at chain level, zero in BPS_2):
+    # 3. Verify two-sector Konishi-Shizuya MS witness at n = 2 loops in geometric gauge normalization
+    #    (r = 2 -> j = 2 nonzero at chain level, zero in BPS_2):
     T1, T2, C1, C2, kap1, kapG, alp, g = [Symbol(s) for s in ("T1", "T2", "C1", "C2", "kap1", "kapG", "alp", "g")]
-    # Basis: (K_1, K_2, G) with s_1^twist(K_f) = alp * g^2 * T_f * G, s_2^twist|_{r=2} = 0,
+    # Basis: (K_1, K_2, G) with s_1^twist(K_f) = alp * T_f * G, s_2^twist|_{r=2} = 0,
     # R_1 = diag(kap1 * g^2 * C1, kap1 * g^2 * C2, kapG * g^2).
-    S1_tw = Matrix([[0, 0, 0], [0, 0, 0], [alp * g**2 * T1, alp * g**2 * T2, 0]])
+    S1_tw = Matrix([[0, 0, 0], [0, 0, 0], [alp * T1, alp * T2, 0]])
     R1 = diag(kap1 * g**2 * C1, kap1 * g**2 * C2, kapG * g**2)
     S1_ms = S1_tw
     S2_ms = S1_tw * R1 - R1 * S1_tw  # [hbar^2] of (I - hbar R1)(hbar S1_tw)(I + hbar R1)
     O12 = Matrix([T2, -T1, 0])
     assert S1_ms * O12 == Matrix([0, 0, 0])
     s2_O12 = expand((S2_ms * O12)[2])
-    assert s2_O12 == expand(alp * kap1 * g**4 * T1 * T2 * (C1 - C2))
-    # Yet G = (1 / (alp * g^2 * T1)) * S1_ms * e_1 lies in im(d_1), so [s2_O12] == 0 in BPS_2 = ker(d_1)/im(d_1).
+    assert s2_O12 == expand(alp * kap1 * g**2 * T1 * T2 * (C1 - C2))
+    # Yet G = (1 / (alp * T1)) * S1_ms * e_1 lies in im(d_1), so [s2_O12] == 0 in BPS_2 = ker(d_1)/im(d_1).
     print(
         "[PASS] All-channel physical-charge selection rules: tau_GH = 1 uniformly, j in {0,1} & r=1 (j>=3) excluded, "
         "pure-SYM ker(Q_-) = k_in+1 total derivatives (k_in=0..8), and 2-loop 2->2 MS witness verified."
@@ -254,16 +255,17 @@ def spinors_and_colour():
     C = diag(I * msigma(2), -I * msigma(2))
     pl = diag(1, 1, 0, 0)
     pr = eye(4) - pl
-    xi = Matrix([-1, 0, 0, 0])
-    zeta = Matrix([0, -1, 0, 0])
+    xi = Matrix([I, 0, 0, 0])
+    zeta = Matrix([0, I, 0, 0])
     xb = xi.T * C
-    assert xb == Matrix([[0, -1, 0, 0]]) and zeta.T * C == Matrix([[1, 0, 0, 0]])
+    assert xb == Matrix([[0, I, 0, 0]]) and zeta.T * C == Matrix([[-I, 0, 0, 0]])
     for a, b, c in product(range(4), repeat=3):
         first = -sum((xb * g)[a] * ((C * g * pl)[c, b] + (C * g * pr)[b, c]) for g in gamma) / 2
         second = -2 * (xb * pl)[b] * (C * pr)[a, c]
         assert first + second == 0
-    print("[PASS] 4D spinor projections and 64 Konishi contact coefficients.")
+    print("[PASS] 4D Weinberg-Srednicki spinor projections and 64 Konishi contact coefficients.")
 
+    g_sym = Symbol("g")
     t = [Matrix(4, 4, lambda i, j: -I * LeviCivita(a, i, j) if i < 3 and j < 3 else 0) for a in range(3)]
 
     def y(i, j, k):
@@ -275,35 +277,37 @@ def spinors_and_colour():
     w = range(10, 14)
     ar = range(14)
     par = [int(i in c or i in w) for i in ar]
-    S = [zeros(14) for _ in ar]
-    M = zeros(14)
+    S_g = [zeros(14) for _ in ar]
+    M_g = zeros(14)
 
-    def setpair(x, left, r, v):
-        S[x][left, r] = v
-        S[x][r, left] = (-1) ** (par[left] * par[r]) * v
+    def setpair_g(x, left, r, v):
+        S_g[x][left, r] = v
+        S_g[x][r, left] = (-1) ** (par[left] * par[r]) * v
 
     for a in c:
-        M[c[a], f[a]] = 4
-        M[f[a], c[a]] = -4
+        M_g[c[a], f[a]] = 4 * g_sym**2
+        M_g[f[a], c[a]] = -4 * g_sym**2
         for i, j in product(c, repeat=2):
-            setpair(c[a], c[i], c[j], LeviCivita(a, i, j))
-            setpair(f[a], c[i], f[j], LeviCivita(j, a, i))
+            setpair_g(c[a], c[i], c[j], LeviCivita(a, i, j))
+            setpair_g(f[a], c[i], f[j], LeviCivita(j, a, i))
         for i, j in product(range(4), repeat=2):
-            setpair(f[a], b[i], w[j], -2 * sqrt(2) * t[a][i, j])
-            setpair(b[i], c[a], b[j], I * t[a][j, i])
-            setpair(w[i], c[a], w[j], -I * t[a][i, j])
+            setpair_g(f[a], b[i], w[j], -2 * sqrt(2) * g_sym**2 * t[a][i, j])
+            setpair_g(b[i], c[a], b[j], I * t[a][j, i])
+            setpair_g(w[i], c[a], w[j], -I * t[a][i, j])
     for i in range(4):
-        M[b[i], w[i]] = -I * sqrt(2)
-        M[w[i], b[i]] = I * sqrt(2)
+        M_g[b[i], w[i]] = -I * sqrt(2)
+        M_g[w[i], b[i]] = I * sqrt(2)
         for j, k in product(range(4), repeat=2):
-            setpair(w[i], b[j], b[k], -I * sqrt(2) * y(i, j, k))
+            setpair_g(w[i], b[j], b[k], -I * sqrt(2) * y(i, j, k))
     for x, z in product(ar, repeat=2):
         sign = (-1) ** (par[x] * par[z])
-        coeff = (M * S[z])[x, :]
-        assert coeff == (-1) ** par[x] * (S[x] * M)[:, z].T
-        assert coeff == -sign * (M * S[x])[z, :]
-        assert sum((coeff[o] * S[o] for o in ar if coeff[o]), zeros(14)) == S[x] * M * S[z] - sign * S[z] * M * S[x]
-    print("[PASS] SU(2) triplet + singlet: 196 ordered colour/Yukawa commutators and all 16 BPS pair supports.")
+        coeff = (M_g * S_g[z])[x, :]
+        assert coeff == (-1) ** par[x] * (S_g[x] * M_g)[:, z].T
+        assert coeff == -sign * (M_g * S_g[x])[z, :]
+        assert sum((coeff[o] * S_g[o] for o in ar if coeff[o]), zeros(14)) == S_g[x] * M_g * S_g[z] - sign * S_g[z] * M_g * S_g[x]
+    print("[PASS] SU(2) triplet + singlet (geometric g): 196 ordered colour/Yukawa commutators and all 16 BPS pair supports.")
+    S = [m.subs(g_sym, 1) for m in S_g]
+    M = M_g.subs(g_sym, 1)
     return S, M, par
 
 

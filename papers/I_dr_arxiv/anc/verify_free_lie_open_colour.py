@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Exact free-Lie-algebra rational (Q[C_adj]) verification of the one-loop off-shell
 open-colour identities for s_1(tilde{f}_A tilde{f}_B) and s_1'(tilde{f}_A tilde{f}_B)
-across all 712 Feynman graphs (14 at g^2, 110 at g^3, 588 at g^4).
+across all 712 Feynman graphs (14 two-field LV, 110 three-field LVV, 588 four-field LVVV,
+all at uniform one-loop order g^2 in geometric gauge normalization).
 
 Rather than contracting colour networks numerically on su(3), this script reduces every
 symbolic Lie-algebra colour network (Fs, ds) over Q[C_adj] onto the canonical

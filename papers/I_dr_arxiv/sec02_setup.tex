@@ -26,6 +26,7 @@ Evanescent spinors & $\hat{\alpha},\hat{\beta},\hat{\gamma}$ & Auxiliary module 
 Full $d$-spinors & $\mathcal{A},\mathcal{B},\mathcal{C} = (\alpha,\hat{\alpha})$ & $\CC^4 \otimes \widehat{\mathcal{S}}$ & $C_d^{\mathcal{A}\mathcal{B}} = C^{\alpha\beta}\hat{C}^{\hat{\alpha}\hat{\beta}}$ \\
 Adjoint Lie algebra & $A,B,C,E,F,G,H$ & Complexified $\fg$ of compact $G$ & $\kappa_{AB}$, $\kappa^{BC}\kappa_{CA} = \delta^B{}_A$ \\
 Chiral matter & $I,J,K,L$ & Unitary $\fg$-module $\cR$ & $\delta_{IJ}$ (Hermitian pairing) \\
+BV phase space & $\mathsf{A},\mathsf{B},\mathsf{C}$;\ $\mathcal{I},\mathcal{J}$ & Bosonic point $r^{\mathsf{A}} = (e_{\mathcal{I}})^{\mathsf{A}}r^{\mathcal{I}}$ & $\omega^{\mathsf{A}\mathsf{C}}\omega_{\mathsf{C}\mathsf{B}} = \delta^{\mathsf{A}}{}_{\mathsf{B}}$ \\
 \bottomrule
 \end{tabular}
 \caption{Typed index-variance ledger and canonical pairing tensors. Every spinor bilinear carries explicit charge-conjugation indices $C^{\alpha\beta}$ or $C_d^{\mathcal{A}\mathcal{B}}$ without matrix transposes.}
@@ -37,29 +38,47 @@ Weyl indices are raised and lowered by $\psi^a = \varepsilon^{ab}\psi_b$, $\psi_
   (\sigma^\mu)_{a\dot{c}}(\bar{\sigma}^\nu)^{\dot{c}b} + (\sigma^\nu)_{a\dot{c}}(\bar{\sigma}^\mu)^{\dot{c}b} \;=\; -2\,\bar{g}^{\mu\nu}\delta_a{}^b, \qquad
   (\sigma^\mu)_{a\dot{a}}(\sigma_\mu)_{b\dot{b}} \;=\; -2\,\varepsilon_{ab}\varepsilon_{\dot{a}\dot{b}}.
 \end{equation}
-Four-component Majorana spinors carry lower indices $\lambda_\alpha = (\lambda_a, -\bar{\lambda}^{\dot{a}})_\alpha$, with Majorana conjugate $\bar{\lambda}^\alpha := \lambda_\beta C^{\beta\alpha}$ and inverse $C_{\alpha\beta} = -C^{\alpha\beta}$. The four-dimensional gamma matrices $(\bar{\gamma}^\mu)_\alpha{}^\beta$, chirality matrix $(\gamma_5)_\alpha{}^\beta := -(\bar{\gamma}^0\bar{\gamma}^1\bar{\gamma}^2\bar{\gamma}^3)_\alpha{}^\beta = \diag(\mathbf{1}_2, -\mathbf{1}_2)$, and Lorentz generators $(S^{\mu\nu})_\alpha{}^\beta := -\frac{\ii}{4}[\bar{\gamma}^\mu,\bar{\gamma}^\nu]_\alpha{}^\beta = \diag\big((S_L^{\mu\nu})_a{}^b, (S_R^{\mu\nu})^{\dot{a}}{}_{\dot{b}}\big)$ obey $\{\bar{\gamma}^\mu,\bar{\gamma}^\nu\} = 2\bar{g}^{\mu\nu}\mathbf{1}_4$ and $\{\gamma_5,\bar{\gamma}^\mu\} = 0$. Passing to bispinor coordinates $x^{a\dot{a}} := x^\mu(\bar{\sigma}_\mu)^{\dot{a}a}$ and derivatives $\partial_{a\dot{a}} := (\sigma^\mu)_{a\dot{a}}\partial_\mu$, every four-vector $v_\mu$ maps to $v_{a\dot{a}} := (\sigma^\mu)_{a\dot{a}}v_\mu$, with holomorphic coordinate $z^{\dot{a}} := x^{+\dot{a}}$.
+Four-component Majorana spinors carry lower indices $\lambda_\alpha = -\ii(\lambda_a, \bar{\lambda}^{\dot{a}})_\alpha$, with Majorana conjugate $\bar{\lambda}^\alpha := \lambda_\beta C^{\beta\alpha} = \ii(\lambda^a, \bar{\lambda}_{\dot{a}})^\alpha$, inverse $C_{\alpha\beta} = -C^{\alpha\beta}$ ($C^{\alpha\delta}C_{\delta\beta} = \delta^\alpha{}_\beta$), and canonically paired Weyl antifields $\lambda^{\ddagger\alpha} = \ii(\lambda^{\ddagger a}, \bar{\lambda}^\ddagger_{\dot{a}})^\alpha$ ($\lambda_\alpha\lambda^{\ddagger\alpha} = \lambda_a\lambda^{\ddagger a} + \bar{\lambda}^{\dot{a}}\bar{\lambda}^\ddagger_{\dot{a}}$). The four-dimensional gamma matrices and chirality matrix take the explicit chiral-basis block forms
+\begin{equation}\label{eq:gamma-chiral-explicit}
+  (\bar{\gamma}^\mu)_\alpha{}^\beta \;:=\; -\ii\begin{pmatrix} 0 & (\sigma^\mu)_{a\dot{b}} \\ (\bar{\sigma}^\mu)^{\dot{a}b} & 0 \end{pmatrix}_{\!\alpha}{}^{\!\beta}, \qquad
+  (\gamma_5)_\alpha{}^\beta \;:=\; -(\bar{\gamma}^0\bar{\gamma}^1\bar{\gamma}^2\bar{\gamma}^3)_\alpha{}^\beta \;=\; \diag(\mathbf{1}_2, -\mathbf{1}_2)_\alpha{}^\beta,
+\end{equation}
+where Euclidean $(\sigma^0)_{a\dot{b}} = \ii\delta_{a\dot{b}}$ gives $\bar{\gamma}^0 = \ii\gamma^0_{\mathrm{Lor}} = \begin{psmallmatrix}0 & \mathbf{1}_2\\ \mathbf{1}_2 & 0\end{psmallmatrix}$ while $\bar{\gamma}^j = \gamma^j_{\mathrm{Lor}}$, absorbing the Lorentzian factor $-\ii$ of $\gamma_5 = -\ii\gamma^0_{\mathrm{Lor}}\gamma^1_{\mathrm{Lor}}\gamma^2_{\mathrm{Lor}}\gamma^3_{\mathrm{Lor}}$ into $\bar{\gamma}^0$; together with Lorentz generators $(S^{\mu\nu})_\alpha{}^\beta := -\frac{\ii}{4}[\bar{\gamma}^\mu,\bar{\gamma}^\nu]_\alpha{}^\beta = \diag\big((S_L^{\mu\nu})_a{}^b, (S_R^{\mu\nu})^{\dot{a}}{}_{\dot{b}}\big)$, they obey $\{\bar{\gamma}^\mu,\bar{\gamma}^\nu\} = 2\bar{g}^{\mu\nu}\mathbf{1}_4$ and $\{\gamma_5,\bar{\gamma}^\mu\} = 0$. Passing to bispinor coordinates $x^{a\dot{a}} := x^\mu(\bar{\sigma}_\mu)^{\dot{a}a}$ and derivatives $\partial_{a\dot{a}} := (\sigma^\mu)_{a\dot{a}}\partial_\mu$, every four-vector $v_\mu$ maps to $v_{a\dot{a}} := (\sigma^\mu)_{a\dot{a}}v_\mu$, with holomorphic coordinate $z^{\dot{a}} := x^{+\dot{a}}$.
 
-Let $G$ be a compact Lie group with Lie algebra $\fg$, structure constants $[t_B, t_C] = \ii C^A{}_{BC} t_A$, and positive-definite invariant bilinear form $\kappa_{AB}$ (normalized so that $C_{AEF}\kappa^{EG}\kappa^{FH}C_{BGH} = C_2(\fg)\kappa_{AB}$, where $C_2(\fg) = h^\vee$ on each simple factor and $C_2(\mathfrak{su}_N) = N$ for $\kappa_{AB} = \delta_{AB}$). With completely antisymmetric $C_{ABC} := \kappa_{AE}C^E{}_{BC}$, the Yang--Mills field strength and covariant derivatives read
+Let $G$ be a compact Lie group with Lie algebra $\fg$, structure constants $[t_B, t_C] = \ii C^A{}_{BC} t_A$, and positive-definite invariant bilinear form $\kappa_{AB}$ (normalized so that $C_{AEF}\kappa^{EG}\kappa^{FH}C_{BGH} = C_2(\fg)\kappa_{AB}$, where $C_2(\fg) = h^\vee$ on each simple factor and $C_2(\mathfrak{su}_N) = N$ for $\kappa_{AB} = \delta_{AB}$). Throughout the manuscript we work in \emph{geometric gauge normalization}, where the gauge coupling $g$ enters the action solely through the $\frac{1}{g^2}$ prefactor of the vector-multiplet kinetic terms. With completely antisymmetric $C_{ABC} := \kappa_{AE}C^E{}_{BC}$, the Yang--Mills field strength and covariant derivatives are independent of $g$:
 \begin{equation}\label{eq:ym-curvature}
-  f_{\mu\nu}{}^A \;=\; \partial_\mu V_\nu{}^A - \partial_\nu V_\mu{}^A + g\,C^A{}_{BC}V_\mu{}^B V_\nu{}^C, \qquad
-  (\nabla_\mu X)^A \;=\; \partial_\mu X^A + g\,C^A{}_{BC}V_\mu{}^B X^C.
+  f_{\mu\nu}{}^A \;=\; \partial_\mu V_\nu{}^A - \partial_\nu V_\mu{}^A + C^A{}_{BC}V_\mu{}^B V_\nu{}^C, \qquad
+  (\nabla_\mu X)^A \;=\; \partial_\mu X^A + C^A{}_{BC}V_\mu{}^B X^C.
 \end{equation}
 Projecting $f_{\mu\nu}{}^A$ onto self-dual chiral components $f_{ab}{}^A := -\ii (S_L^{\mu\nu})_a{}^c\varepsilon_{bc} f_{\mu\nu}{}^A$ isolates the holomorphic curvature component
 \begin{equation}\label{eq:fpp-def}
-  f_{++}{}^A \;=\; \ii\,(S_L^{\mu\nu})_+{}^- f_{\mu\nu}{}^A \;=\; \partial_{+\dot{a}}V_+{}^{\dot{a}A} + \frac{g}{2}\,C^A{}_{BC}V_{+\dot{a}}{}^B V_+{}^{\dot{a}C}.
+  f_{++}{}^A \;=\; \ii\,(S_L^{\mu\nu})_+{}^- f_{\mu\nu}{}^A \;=\; \partial_{+\dot{a}}V_+{}^{\dot{a}A} + \frac{1}{2}\,C^A{}_{BC}V_{+\dot{a}}{}^B V_+{}^{\dot{a}C}.
 \end{equation}
 
-\begin{zkmodule}{Batalin--Vilkovisky Antibracket and Physics Grading}{bv-linfty-physics-grading}
-In Batalin--Vilkovisky quantization with Euclidean weight $\ee^{-S/\hbar}$, every dynamical or ghost field $\Phi^\Lambda$ of ghost number $\mathrm{gh}(\Phi^\Lambda) \in \ZZ$ and Grassmann parity $|\Phi^\Lambda| \in \ZZ/2\ZZ$ is paired with an antifield $\Phi^\ddagger_\Lambda$ of ghost number $\mathrm{gh}(\Phi^\ddagger_\Lambda) = -1 - \mathrm{gh}(\Phi^\Lambda)$ and opposite parity $|\Phi^\ddagger_\Lambda| = |\Phi^\Lambda| + 1$. On functionals of $d$-dimensional fields, the antibracket and BV Laplacian are defined by left and right functional derivatives as
+\begin{zkmodule}{Batalin--Vilkovisky Symplectic Geometry in Abstract Indices}{bv-linfty-physics-grading}
+In Batalin--Vilkovisky quantization with Euclidean weight $\ee^{-S/\hbar}$, we index the graded phase space by abstract tangent/cotangent slots $\mathsf{A},\mathsf{B},\mathsf{C}$ and Darboux coordinate labels $\mathcal{I},\mathcal{J}$ running over fields $\Phi^\Lambda(x)$ ($\mathrm{gh}(\Phi^\Lambda) \in \ZZ$, Grassmann parity $|\Phi^\Lambda| \in \ZZ/2\ZZ$) and paired antifields $\Phi^\ddagger_\Lambda(x)$ ($\mathrm{gh}(\Phi^\ddagger_\Lambda) = -1 - \mathrm{gh}(\Phi^\Lambda)$, $|\Phi^\ddagger_\Lambda| = |\Phi^\Lambda| + 1$). Equipping basis vectors $(e_{\mathcal{I}})^{\mathsf{A}}$ and dual covectors $(e^{\mathcal{I}})_{\mathsf{A}} = (\dd r^{\mathcal{I}})_{\mathsf{A}}$ with the coordinate parity $|(e_{\mathcal{I}})^{\mathsf{A}}| = |(e^{\mathcal{I}})_{\mathsf{A}}| = |r^{\mathcal{I}}| =: |\mathcal{I}|$ and opposite ghost number $\mathrm{gh}((e_{\mathcal{I}})^{\mathsf{A}}) = -\mathrm{gh}(r^{\mathcal{I}})$, every summand of the phase-space point
+\begin{equation*}
+  r^{\mathsf{A}} \;=\; (e_{\mathcal{I}})^{\mathsf{A}}\,r^{\mathcal{I}} \;=\; (-1)^{|\mathcal{I}|}\,r^{\mathcal{I}}\,(e_{\mathcal{I}})^{\mathsf{A}}
+\end{equation*}
+has parity $|\mathcal{I}| + |\mathcal{I}| \equiv 0 \pmod{2}$ and ghost number $0$: \emph{$r^{\mathsf{A}}$ itself is strictly bosonic} ($|r^{\mathsf{A}}| = 0$), whereas its coordinate components $r^{\mathcal{I}}$ may be bosonic ($|\mathcal{I}| = 0$) or fermionic ($|\mathcal{I}| = 1$). Under the canonical pairing $(e^{\mathcal{I}})_{\mathsf{A}}(e_{\mathcal{J}})^{\mathsf{A}} = \delta^{\mathcal{I}}{}_{\mathcal{J}} = (-1)^{|\mathcal{I}|}(e_{\mathcal{J}})^{\mathsf{A}}(e^{\mathcal{I}})_{\mathsf{A}}$, completeness defines the bosonic identity tensor
+\begin{equation*}
+  \delta^{\mathsf{A}}{}_{\mathsf{B}} \;:=\; (e_{\mathcal{I}})^{\mathsf{A}}\,(e^{\mathcal{I}})_{\mathsf{B}} \;=\; (-1)^{|\mathcal{I}|}\,(e^{\mathcal{I}})_{\mathsf{B}}\,(e_{\mathcal{I}})^{\mathsf{A}} \;=:\; \delta_{\mathsf{B}}{}^{\mathsf{A}},
+\end{equation*}
+obeying $\delta^{\mathsf{A}}{}_{\mathsf{B}}v^{\mathsf{B}} = v^{\mathsf{A}}$ and $\alpha_{\mathsf{A}}\delta^{\mathsf{A}}{}_{\mathsf{B}} = \alpha_{\mathsf{B}}$. The odd symplectic $2$-form $\omega_{\mathsf{A}\mathsf{B}} = (e^{\mathcal{I}})_{\mathsf{A}}\omega_{\mathcal{I}\mathcal{J}}(e^{\mathcal{J}})_{\mathsf{B}}$ ($|\omega_{\mathsf{A}\mathsf{B}}| = 1$, $\mathrm{gh} = -1$) is abstractly \emph{antisymmetric}, $\omega_{\mathsf{A}\mathsf{B}} = -\omega_{\mathsf{B}\mathsf{A}}$ ($\omega_{\mathcal{J}\mathcal{I}} = -(-1)^{|\mathcal{I}||\mathcal{J}|}\omega_{\mathcal{I}\mathcal{J}}$). Its two-sided inverse $\omega^{\mathsf{A}\mathsf{B}} = (e_{\mathcal{I}})^{\mathsf{A}}\omega^{\mathcal{I}\mathcal{J}}(e_{\mathcal{J}})^{\mathsf{B}}$ ($|\omega^{\mathsf{A}\mathsf{B}}| = 1$, $\mathrm{gh} = +1$), defined by $\omega^{\mathsf{A}\mathsf{C}}\omega_{\mathsf{C}\mathsf{B}} = \delta^{\mathsf{A}}{}_{\mathsf{B}}$ and $\omega_{\mathsf{A}\mathsf{C}}\omega^{\mathsf{C}\mathsf{B}} = \delta_{\mathsf{A}}{}^{\mathsf{B}}$, is abstractly \emph{symmetric} because commuting two odd tensors produces $(-1)^{1\cdot 1} = -1$: $\delta_{\mathsf{C}}{}^{\mathsf{D}} = \delta^{\mathsf{D}}{}_{\mathsf{C}} = \omega^{\mathsf{D}\mathsf{A}}\omega_{\mathsf{A}\mathsf{C}} = -\omega_{\mathsf{A}\mathsf{C}}\omega^{\mathsf{D}\mathsf{A}} = +\omega_{\mathsf{C}\mathsf{A}}\omega^{\mathsf{D}\mathsf{A}}$, forcing $\omega^{\mathsf{A}\mathsf{B}} = +\omega^{\mathsf{B}\mathsf{A}}$ ($\omega^{\mathcal{J}\mathcal{I}} = (-1)^{|\mathcal{I}||\mathcal{J}|}\omega^{\mathcal{I}\mathcal{J}}$). In Darboux ordering $r^{\mathcal{I}} = (\Phi^\Lambda(x), \Phi^\ddagger_\Lambda(x))$ (where $\omega^{\mathcal{I}\mathcal{K}}(-1)^{|\mathcal{K}|}\omega_{\mathcal{K}\mathcal{J}} = \delta^{\mathcal{I}}{}_{\mathcal{J}}$),
+\begin{equation*}
+  \omega_{\mathcal{I}\mathcal{J}}(x,y) \;=\; \begin{psmallmatrix} 0 & +\delta^\Lambda{}_{\Lambda'} \\[2pt] -\delta_{\Lambda'}{}^\Lambda & 0 \end{psmallmatrix}\delta^{(d)}(x-y), \quad
+  \omega^{\mathcal{I}\mathcal{J}}(x,y) \;=\; \begin{psmallmatrix} 0 & (-1)^{|\Phi^\Lambda|}\delta^\Lambda{}_{\Lambda'} \\[2pt] (-1)^{|\Phi^\Lambda|}\delta_{\Lambda'}{}^\Lambda & 0 \end{psmallmatrix}\delta^{(d)}(x-y).
+\end{equation*}
+Writing right and left exterior gradients as $(\nabla_{\mathsf{A}}^R F) := (\delta_r F/\delta r^{\mathcal{I}})(e^{\mathcal{I}})_{\mathsf{A}}$ and $(\nabla_{\mathsf{B}}^L G) := (e^{\mathcal{J}})_{\mathsf{B}}(\delta_l G/\delta r^{\mathcal{J}})$, the antibracket and BV Laplacian take the coordinate-free and Darboux forms
 \begin{align}
-  \{F, G\}_d &\;:=\; \sum_{\substack{\Lambda\\\mathrm{fields}}}\int\dd^dx\,\left(
+  \{F, G\}_d &\;:=\; (\nabla_{\mathsf{A}}^R F)\,\omega^{\mathsf{A}\mathsf{B}}\,(\nabla_{\mathsf{B}}^L G) \;=\; \sum_{\substack{\Lambda\\\mathrm{fields}}}\int\dd^dx\,\left(
     \frac{\delta_r F}{\delta\Phi^\ddagger_\Lambda(x)}\frac{\delta_l G}{\delta\Phi^\Lambda(x)}
     - \frac{\delta_r F}{\delta\Phi^\Lambda(x)}\frac{\delta_l G}{\delta\Phi^\ddagger_\Lambda(x)}
   \right), \label{eq:bv-bracket}\\
-  \Delta_d &\;:=\; \sum_{\substack{\Lambda\\\mathrm{fields}}}(-1)^{|\Phi^\Lambda|+1}\int\dd^dx\,
-    \frac{\delta_l}{\delta\Phi^\Lambda(x)}\frac{\delta_l}{\delta\Phi^\ddagger_\Lambda(x)}, \label{eq:bv-laplacian}
+  \Delta_d F &\;:=\; \frac{1}{2}\,\omega^{\mathsf{A}\mathsf{B}}\,\nabla_{\mathsf{A}}^L\nabla_{\mathsf{B}}^L F \;=\; \sum_{\substack{\Lambda\\\mathrm{fields}}}(-1)^{|\Phi^\Lambda|+1}\int\dd^dx\,
+    \frac{\delta_l}{\delta\Phi^\Lambda(x)}\frac{\delta_l F}{\delta\Phi^\ddagger_\Lambda(x)}, \label{eq:bv-laplacian}
 \end{align}
-satisfying $\Delta_d^2 = 0$, $\Delta_d(FG) = (\Delta_d F)G + (-1)^{|F|}F(\Delta_d G) + (-1)^{|F|}\{F,G\}_d$, and graded Jacobi $\{E,\{F,G\}_d\}_d = \{\{E,F\}_d,G\}_d + (-1)^{(|E|+1)(|F|+1)}\{F,\{E,G\}_d\}_d$. Gauge fixing along a fermion $\Psi_{\mathrm{GF}}(\Phi)$ of ghost number $-1$ shifts antifields by $\Phi^\ddagger_\Lambda \mapsto \Phi^\ddagger_\Lambda + \delta_l\Psi_{\mathrm{GF}}/\delta\Phi^\Lambda$, which preserves both~\eqref{eq:bv-bracket} and~\eqref{eq:bv-laplacian}. Under dimensional regularization, scaleless power integrals $\partial_{M_1}\cdots\partial_{M_r}\delta^{(d)}(0) = \int\frac{\dd^dk}{(2\pi)^d}\prod_{j=1}^r(\ii k_{M_j}) = 0$ vanish identically, so $\Delta_d F = 0$ on every local functional $F$.
+satisfying $\Delta_d^2 = 0$, $\Delta_d(FG) = (\Delta_d F)G + (-1)^{|F|}F(\Delta_d G) + (-1)^{|F|}\{F,G\}_d$, and graded Jacobi $\{E,\{F,G\}_d\}_d = \{\{E,F\}_d,G\}_d + (-1)^{(|E|+1)(|F|+1)}\{F,\{E,G\}_d\}_d$. Gauge fixing along a fermion $\Psi_{\mathrm{GF}}(\Phi)$ of ghost number $-1$ is the canonical symplectomorphism $\Phi^\ddagger_\Lambda \mapsto \Phi^\ddagger_\Lambda + \delta_l\Psi_{\mathrm{GF}}/\delta\Phi^\Lambda$, preserving $\omega_{\mathsf{A}\mathsf{B}}$,~\eqref{eq:bv-bracket}, and~\eqref{eq:bv-laplacian}. Under dimensional regularization, scaleless power integrals $\partial_{M_1}\cdots\partial_{M_r}\delta^{(d)}(0) = \int\frac{\dd^dk}{(2\pi)^d}\prod_{j=1}^r(\ii k_{M_j}) = 0$ vanish identically, so $\Delta_d F = 0$ on every local functional $F$.
 \end{zkmodule}
 
 \subsection{BMHV Dimensional Regularization and the Off-Shell Pure SYM BV Action}\label{subsec:bmhv-action}
@@ -120,21 +139,21 @@ ensures $\{\gamma^M,\gamma^N\} = 2g^{MN}\mathbf{1}$, $\{\gamma_5,\gamma^\mu\} = 
 \label{fig:bmhv-split}
 \end{figure}
 
-For pure $\mathcal{N}=1$ super Yang--Mills theory in Wess--Zumino gauge, the field multiplet $\Phi^\Lambda$ comprises the $d$-dimensional gluon $V_M{}^A$ ($\mathrm{gh}=0$, even), Majorana gaugino $\lambda_{\mathcal{A}}{}^A$ ($\mathrm{gh}=0$, odd), real auxiliary scalar $D^A$ ($\mathrm{gh}=0$, even), Faddeev--Popov ghost $\ghc^A$ ($\mathrm{gh}=1$, odd), antighost $\ghc'_A$ ($\mathrm{gh}=-1$, odd), Nakanishi--Lautrup multiplier $B'^A$ ($\mathrm{gh}=0$, even), and constant global supersymmetry and translation ghosts $\xi_{\mathcal{A}}$ ($\mathrm{gh}=1$, even) and $a^M$ ($\mathrm{gh}=1$, odd), which carry no propagators and satisfy $\{a^\ddagger_M, a^N\}_d = \delta_M{}^N$. Applying Lorenz--Feynman gauge fixing $\Psi_{\mathrm{LF}} = -\int\dd^dx\,\ghc'_A(\partial^M V_M{}^A + \frac{1}{2}B'^A)$ shifts $V^{M\ddagger}{}_A$ to $\tilde{V}^{M\ddagger}{}_A := V^{M\ddagger}{}_A + \partial^M\ghc'_A$ and eliminates $B'^A = -\partial^M V_M{}^A + \ghc'^{\ddagger A}$ algebraically. The resulting $d$-dimensional off-shell BV action is
+For pure $\mathcal{N}=1$ super Yang--Mills theory in Wess--Zumino gauge, the field multiplet $\Phi^\Lambda$ comprises the $d$-dimensional gluon $V_M{}^A$ ($\mathrm{gh}=0$, even), Majorana gaugino $\lambda_{\mathcal{A}}{}^A$ ($\mathrm{gh}=0$, odd), real auxiliary scalar $D^A$ ($\mathrm{gh}=0$, even), Faddeev--Popov ghost $\ghc^A$ ($\mathrm{gh}=1$, odd), antighost $\ghc'_A$ ($\mathrm{gh}=-1$, odd), Nakanishi--Lautrup multiplier $B'^A$ ($\mathrm{gh}=0$, even), and constant global supersymmetry and translation ghosts $\xi_{\mathcal{A}}$ ($\mathrm{gh}=1$, even) and $a^M$ ($\mathrm{gh}=1$, odd), which carry no propagators and satisfy $\{a^\ddagger_M, a^N\}_d = \delta_M{}^N$. Applying Lorenz--Feynman gauge fixing $\Psi_{\mathrm{LF}} = -\int\dd^dx\,\ghc'_A(\partial^M V_M{}^A + \frac{g^2}{2}B'^A)$ shifts $V^{M\ddagger}{}_A$ to $\tilde{V}^{M\ddagger}{}_A := V^{M\ddagger}{}_A + \partial^M\ghc'_A$ and eliminates $B'^A = -\frac{1}{g^2}(\partial^M V_M{}^A - \ghc'^{\ddagger A})$ algebraically. In geometric normalization, $g$ enters $S_0$ exclusively through the $\frac{1}{g^2}$ prefactor of the vector-multiplet kinetic and gauge-fixing integral:
 \begin{equation}\label{eq:S0}
 \begin{aligned}
-  S_0 \;=\;& \int\dd^dx\,\Big[
+  S_0 \;=\;& \frac{1}{g^2}\int\dd^dx\,\Big[
     \frac{1}{4}\kappa_{AB}F_{MN}{}^A F^{MN B}
     + \frac{1}{2}\kappa_{AB}\bar{\lambda}^{\mathcal{A}A}(\gamma^M)_{\mathcal{A}}{}^{\mathcal{B}}(\nabla_M\lambda_{\mathcal{B}})^B
     - \frac{1}{2}\kappa_{AB}D^A D^B\\
-  &\hspace{3.6em}
+  &\hspace{4.8em}
     + \frac{1}{2}\kappa_{AB}\big(\partial^M V_M{}^A - \ghc'^{\ddagger A}\big)\big(\partial^N V_N{}^B - \ghc'^{\ddagger B}\big)
   \Big]\\
   &+ \int\dd^dx\,\Big[
     -(\nabla_M\ghc)^A\tilde{V}^{M\ddagger}{}_A
-    + \frac{g}{2}C^A{}_{BC}\ghc^B\ghc^C\ghc^\ddagger_A
-    + g\,C^A{}_{BC}\ghc^B\lambda_{\mathcal{A}}{}^C\lambda^{\ddagger\mathcal{A}}{}_A
-    + g\,C^A{}_{BC}\ghc^B D^C D^\ddagger_A
+    + \frac{1}{2}C^A{}_{BC}\ghc^B\ghc^C\ghc^\ddagger_A
+    + C^A{}_{BC}\ghc^B\lambda_{\mathcal{A}}{}^C\lambda^{\ddagger\mathcal{A}}{}_A
+    + C^A{}_{BC}\ghc^B D^C D^\ddagger_A
   \Big]\\
   &+ \int\dd^dx\,\Big[
     -\ii\,\bar{\xi}^{\mathcal{A}}(\gamma_M)_{\mathcal{A}}{}^{\mathcal{B}}\lambda_{\mathcal{B}}{}^A\tilde{V}^{M\ddagger}{}_A
@@ -156,9 +175,9 @@ For pure $\mathcal{N}=1$ super Yang--Mills theory in Wess--Zumino gauge, the fie
 Notice that eliminating $B'^A$ creates inside $-\ii(\bar{\xi}\gamma_M\lambda^A)\tilde{V}^{M\ddagger}{}_A$ the mixed ghost--gaugino vertex $S_{\lambda\ghc'} := -\ii\int\dd^dx\,(\bar{\xi}^{\mathcal{A}}(\gamma_M)_{\mathcal{A}}{}^{\mathcal{B}}\lambda_{\mathcal{B}}{}^A)(\partial^M\ghc'_A)$. Under Fourier conventions $\Phi(x) = \int\frac{\dd^dp}{(2\pi)^d}\ee^{\ii p\cdot x}\Phi(p)$, the quadratic terms of $\ee^{-S_0/\hbar}$ determine the free propagators
 \begin{equation}\label{eq:propagators}
 \begin{aligned}
-  \big\langle V_M{}^A(p)\,V_N{}^B(-p)\big\rangle_{0,d} &\;=\; \frac{\hbar\,\kappa^{AB}g_{MN}}{p^2}, \qquad
+  \big\langle V_M{}^A(p)\,V_N{}^B(-p)\big\rangle_{0,d} &\;=\; \frac{\hbar\,g^2\kappa^{AB}g_{MN}}{p^2}, \qquad
   \big\langle \ghc^A(p)\,\ghc'_B(-p)\big\rangle_{0,d} \;=\; \frac{\hbar\,\delta^A{}_B}{p^2},\\
-  \big\langle \lambda_{\mathcal{A}}{}^A(p)\,\lambda_{\mathcal{B}}{}^B(-p)\big\rangle_{0,d} &\;=\; -\frac{\ii\hbar\,\kappa^{AB}\slashed{p}_{\mathcal{A}}{}^{\mathcal{C}}C_{d,\mathcal{C}\mathcal{B}}}{p^2}.
+  \big\langle \lambda_{\mathcal{A}}{}^A(p)\,\lambda_{\mathcal{B}}{}^B(-p)\big\rangle_{0,d} &\;=\; -\frac{\ii\hbar\,g^2\kappa^{AB}\slashed{p}_{\mathcal{A}}{}^{\mathcal{C}}C_{d,\mathcal{C}\mathcal{B}}}{p^2}.
 \end{aligned}
 \end{equation}
 
@@ -242,7 +261,7 @@ Since a nonzero local operator in $\mathcal{F}[[\hbar]]$ would produce a nonvani
 
 \subsection{BPS Letters, Spectral Sequence Pages, and Scheme Equivalence}\label{subsec:bps-pages}
 
-Fixing the constant supersymmetry parameter to negative chirality $\xi_\alpha = (-1,0,0,0)_\alpha$ (so $\bar{\xi}^\alpha = (0,-1,0,0)^\alpha$ and $\bar{\xi}^\alpha(\bar{\gamma}^\mu)_\alpha{}^\beta\xi_\beta = 0$) selects the chiral supercharge $Q_-$ at $a^M = 0$. In this specialization, $s_0 = s_{\mathrm{KT}} + s_{\mathrm{BRST}} + Q_-$ acts on pure-SYM elementary fields by
+Fixing the constant supersymmetry parameter to negative chirality $\xi_a = (-1,0)_a$, $\bar{\xi}^{\dot{a}} = 0$ (so $\xi_\alpha = (\ii,0,0,0)_\alpha$, $\bar{\xi}^\alpha = (0,\ii,0,0)^\alpha$, and $\bar{\xi}^\alpha(\bar{\gamma}^\mu)_\alpha{}^\beta\xi_\beta = 0$) selects the chiral supercharge $Q_-$ at $a^M = 0$. In this specialization, $s_0 = s_{\mathrm{KT}} + s_{\mathrm{BRST}} + Q_-$ acts on pure-SYM elementary fields by
 \begin{equation}\label{eq:Qminus-pure}
 \begin{aligned}
   Q_-\lambda_+{}^A &\;=\; -D^A + \ii f_{+-}{}^A, &
@@ -252,13 +271,13 @@ Fixing the constant supersymmetry parameter to negative chirality $\xi_\alpha = 
   Q_- f_{++}{}^A &\;=\; -2(\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}})^A. & &
 \end{aligned}
 \end{equation}
-Because the Koszul--Tate differential sends $\lambda^{\ddagger-}{}_A$ to the $\lambda_-{}^A$ equation of motion via $s_{\mathrm{KT}}\lambda^{\ddagger-}{}_A = -\ii(\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}})_A$, combining $f_{++}{}^A$ with $\lambda^{\ddagger-}{}_A$ cancels $Q_- f_{++}{}^A$ off shell and defines the antifield-completed BPS curvature letter:
+Because the Koszul--Tate differential sends the Weyl antifield $\lambda^{\ddagger-}{}_A = -\ii\lambda^{\ddagger(\alpha=2)}{}_A$ to the $\lambda_-{}^A$ equation of motion via $s_{\mathrm{KT}}\lambda^{\ddagger-}{}_A = -\frac{\ii}{g^2}(\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}})_A$, combining $f_{++}{}^A$ with $2\ii g^2\lambda^{\ddagger-}{}_A$ cancels $Q_- f_{++}{}^A$ off shell and defines the antifield-completed BPS curvature letter:
 \begin{equation}\label{eq:ft-def}
 \begin{aligned}
-  \ft{}^A &\;:=\; f_{++}{}^A + 2\ii\kappa^{AB}\lambda^{\ddagger-}{}_B, &
+  \ft{}^A &\;:=\; f_{++}{}^A + 2\ii g^2\kappa^{AB}\lambda^{\ddagger-}{}_B, &
   \ft{}_A &\;:=\; \kappa_{AB}\ft{}^B,\\
-  s_0\ghc^A &\;=\; \frac{g}{2}C^A{}_{BC}\ghc^B\ghc^C, &
-  s_0\ft{}_A &\;=\; g\,C^C{}_{AB}\ghc^B\ft{}_C.
+  s_0\ghc^A &\;=\; \frac{1}{2}C^A{}_{BC}\ghc^B\ghc^C, &
+  s_0\ft{}_A &\;=\; C^C{}_{AB}\ghc^B\ft{}_C.
 \end{aligned}
 \end{equation}
 
@@ -329,7 +348,7 @@ Every term of $\mathcal{E} = S'_0 - S_0$ carries at least one evanescent index, 
 To evaluate $s_1\mathcal{O}$ diagrammatically, we first compute the $u$-lift defects~\eqref{eq:Esharp-def} of the pure-SYM letters and then extract the $\hbar^1$ coefficient of~\eqref{eq:shbar-def}.
 
 \begin{lemma}{Lift Defects of Pure Super Yang--Mills Letters}{pp}
-Under the $u$-lift~\eqref{eq:u-lift}, with $\xi_{\mathcal{A}} = \xi_\alpha u_{\hat{\alpha}}$, $\zeta_{\mathcal{A}} = \zeta_\alpha u_{\hat{\alpha}}$, and $\Gamma^m(\hat{\nabla}_m\lambda_+)_A := u_{\hat{\alpha}}\hat{C}^{\hat{\alpha}\hat{\gamma}}(\Gamma^m)_{\hat{\gamma}}{}^{\hat{\beta}}(\hat{\nabla}_m\lambda)_{(+,\hat{\beta})A}$:
+Under the $u$-lift~\eqref{eq:u-lift}, with $\xi_{\mathcal{A}} = \xi_\alpha u_{\hat{\alpha}}$, $\zeta_{\mathcal{A}} = \zeta_\alpha u_{\hat{\alpha}}$, and chiral evanescent derivative $\Gamma^m(\hat{\nabla}_m\lambda_+)_A := \ii\,u_{\hat{\alpha}}\hat{C}^{\hat{\alpha}\hat{\gamma}}(\Gamma^m)_{\hat{\gamma}}{}^{\hat{\beta}}(\hat{\nabla}_m\lambda)_{(1,\hat{\beta})A}$ (where $\lambda_{(1,\hat{\beta})}|_{d=4} = -\ii\lambda_+ u_{\hat{\beta}}$):
 \begin{enumerate}
   \item[\textup{(i)}] Evanescent spinor bilinears along $u$ satisfy $\bar{\zeta}^{\mathcal{A}}(\hat{\gamma}^m)_{\mathcal{A}}{}^{\mathcal{B}}\xi_{\mathcal{B}} = 0$ and $\bar{\zeta}^{\mathcal{A}}(\hat{\gamma}^{[m}\hat{\gamma}^{n]})_{\mathcal{A}}{}^{\mathcal{B}}\xi_{\mathcal{B}} = 0$, so $\bar{\zeta}^{\mathcal{A}}(S^{MN})_{\mathcal{A}}{}^{\mathcal{B}}\xi_{\mathcal{B}}F_{MN}{}^A = \bar{\zeta}^{\mathcal{A}}(S^{\mu\nu})_{\mathcal{A}}{}^{\mathcal{B}}\xi_{\mathcal{B}}F_{\mu\nu}{}^A$.
   \item[\textup{(ii)}] On elementary non-curvature letters, $\Esharp(X) = 0$ for all $X \in \{\bar{\lambda}_{\dot{a}}{}^A, \lambda_a{}^A, \ghc^A, V_{-\dot{a}}{}^A\}$, whereas
@@ -337,9 +356,9 @@ Under the $u$-lift~\eqref{eq:u-lift}, with $\xi_{\mathcal{A}} = \xi_\alpha u_{\h
     \Esharp(D^A) \;=\; \xi_\alpha C^{\alpha\beta}u_{\hat{\alpha}}\hat{C}^{\hat{\alpha}\hat{\gamma}}(\Gamma^m)_{\hat{\gamma}}{}^{\hat{\beta}}(\hat{\nabla}_m\lambda)_{(\beta,\hat{\beta})}{}^A
   \end{equation*}
   vanishes in every tree limit.
-  \item[\textup{(iii)}] On the completed BPS curvature letter $\ft{}_A{}^\sharp = \kappa_{AB}f_{++}{}^{B\sharp} + 2\ii\lambda^{\ddagger-}{}_A{}^\sharp$, the lift defect is
+  \item[\textup{(iii)}] On the completed BPS curvature letter $\ft{}_A{}^\sharp = \kappa_{AB}f_{++}{}^{B\sharp} + 2\ii g^2\lambda^{\ddagger-}{}_A{}^\sharp$, the lift defect is independent of $g$:
   \begin{equation}\label{eq:Esharp-ft}
-    \Esharp(\ft{}_A) \;=\; \{S_0, \ft{}_A{}^\sharp\}_d - (s_0\ft{}_A)^\sharp \;=\; -2\ii\,\Gamma^m(\hat{\nabla}_m\lambda_+)_A.
+    \Esharp(\ft{}_A) \;=\; \{S_0, \ft{}_A{}^\sharp\}_d - (s_0\ft{}_A)^\sharp \;=\; +2\ii\,\Gamma^m(\hat{\nabla}_m\lambda_+)_A \;=\; -2\,u_{\hat{\alpha}}\hat{C}^{\hat{\alpha}\hat{\gamma}}(\Gamma^m)_{\hat{\gamma}}{}^{\hat{\beta}}(\hat{\nabla}_m\lambda)_{(1,\hat{\beta})A}.
   \end{equation}
 \end{enumerate}
 \end{lemma}
@@ -349,11 +368,11 @@ Under the $u$-lift~\eqref{eq:u-lift}, with $\xi_{\mathcal{A}} = \xi_\alpha u_{\h
 From $\hat{C}^{\hat{\alpha}\hat{\beta}} = \hat{C}^{\hat{\beta}\hat{\alpha}}$ and $\hat{C}^{\hat{\alpha}\hat{\gamma}}(\Gamma^m)_{\hat{\gamma}}{}^{\hat{\beta}} = -\hat{C}^{\hat{\beta}\hat{\gamma}}(\Gamma^m)_{\hat{\gamma}}{}^{\hat{\alpha}}$, both $\hat{C}^{\hat{\alpha}\hat{\gamma}}(\Gamma^m)_{\hat{\gamma}}{}^{\hat{\beta}}$ and $\hat{C}^{\hat{\alpha}\hat{\gamma}}(\Gamma^{[m}\Gamma^{n]})_{\hat{\gamma}}{}^{\hat{\beta}}$ are antisymmetric in $(\hat{\alpha},\hat{\beta})$ and annihilate $u_{\hat{\alpha}}u_{\hat{\beta}}$. Consequently $S^{\mu m}$ and $S^{mn}$ drop out of $\{S_0, \lambda_a{}^{A\sharp}\}_d$ and $\{S_0, \bar{\lambda}_{\dot{a}}{}^{A\sharp}\}_d$, while $\{S_0,\ghc^{A\sharp}\}_d$ and $\{S_0,V_{-\dot{a}}{}^{A\sharp}\}_d$ carry solely barred indices, giving $\Esharp(X) = 0$. Varying $D^\ddagger_A$ in~\eqref{eq:S0} produces $\Esharp(D^A)$ via $\gamma_5\hat{\gamma}^m = \mathbf{1}_4\otimes\Gamma^m$.
 \end{proofpart}
 \begin{proofpart}{Proof of (iii): Cancellation of barred equations of motion in $\{S_0,\ft{}_A{}^\sharp\}_d$}
-Varying the gaugino kinetic term of~\eqref{eq:S0} with respect to $\lambda_-{}^A$ splits into its four-dimensional part $C^{-\beta}(\bar{\gamma}^\mu)_\beta{}^\delta(\nabla_\mu\lambda)_{\delta A} = -\ii(\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}})_A$ and its evanescent part via $C^{-\beta}(\gamma_5)_\beta{}^\delta = -\delta_+{}^\delta$:
+Bracketing the $\frac{1}{2g^2}$ gaugino kinetic term of~\eqref{eq:S0} with $2\ii g^2\lambda^{\ddagger-}{}_A{}^\sharp = 2g^2\lambda^{\ddagger(2,\hat{\alpha})}{}_A u_{\hat{\alpha}}$ cancels $g^2$ and splits into its four-dimensional part $2 C^{2\beta}(\bar{\gamma}^\mu)_\beta{}^\delta(\nabla_\mu\lambda)_{\delta A} = 2(\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}})_A$ and its evanescent part via $C^{2\beta}(\gamma_5)_\beta{}^\delta = -\delta_1{}^\delta$:
 \begin{equation*}
 \begin{aligned}
-  \{S_0, \ft{}_A{}^\sharp\}_d &\;=\; g\,C^C{}_{AB}\ghc^B\ft{}_C{}^\sharp - 2(\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}})_A^\sharp + 2(\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}})_A^\sharp - 2\ii\,\Gamma^m(\hat{\nabla}_m\lambda_+)_A\\
-  &\;=\; (s_0\ft{}_A)^\sharp - 2\ii\,\Gamma^m(\hat{\nabla}_m\lambda_+)_A,
+  \{S_0, \ft{}_A{}^\sharp\}_d &\;=\; C^C{}_{AB}\ghc^B\ft{}_C{}^\sharp - 2(\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}})_A^\sharp + 2(\nabla_{+\dot{a}}\bar{\lambda}^{\dot{a}})_A^\sharp + 2\ii\,\Gamma^m(\hat{\nabla}_m\lambda_+)_A\\
+  &\;=\; (s_0\ft{}_A)^\sharp + 2\ii\,\Gamma^m(\hat{\nabla}_m\lambda_+)_A,
 \end{aligned}
 \end{equation*}
 establishing~\eqref{eq:Esharp-ft}. \qedhere
@@ -490,18 +509,18 @@ We close this section by recording the explicit decomposition of the classical B
 Decomposing $\Delta_0 = \frac{1}{2}\{S_0,S_0\}_d = \Delta_{\mathrm{BRST}} + \Delta_{\mathrm{SUSY}} + \Delta_0|_{\xi^2}$ by homogeneity in $\xi$ (with corresponding defect-cut parts $\Cdef = \CdefB + \CdefS + \Cdef|_{\xi^2}$), the pure-SYM BV action~\eqref{eq:S0} satisfies
 \begin{align}
   \Delta_{\mathrm{BRST}} &\;=\; 0, \qquad
-  \Delta_{\mathrm{SUSY}} \;=\; -\frac{\ii g}{2}\int\dd^dx\,C_{ABC}\big(\bar{\lambda}^{\mathcal{A}A}(\gamma^M)_{\mathcal{A}}{}^{\mathcal{B}}\lambda_{\mathcal{B}}{}^C\big)\big(\bar{\xi}^{\mathcal{C}}(\gamma_M)_{\mathcal{C}}{}^{\mathcal{D}}\lambda_{\mathcal{D}}{}^B\big), \label{eq:dsusy-pure}\\
+  \Delta_{\mathrm{SUSY}} \;=\; -\frac{\ii}{2g^2}\int\dd^dx\,C_{ABC}\big(\bar{\lambda}^{\mathcal{A}A}(\gamma^M)_{\mathcal{A}}{}^{\mathcal{B}}\lambda_{\mathcal{B}}{}^C\big)\big(\bar{\xi}^{\mathcal{C}}(\gamma_M)_{\mathcal{C}}{}^{\mathcal{D}}\lambda_{\mathcal{D}}{}^B\big), \label{eq:dsusy-pure}\\
   \Delta_0\big|_{\xi^2} &\;=\; \int\dd^dx\,\Big\{
     \Big[(\gamma^M\gamma^N)_{\mathcal{A}}{}^{\mathcal{B}}\xi_{\mathcal{B}}\,\bar{\xi}^{\mathcal{C}}(\gamma_N)_{\mathcal{C}}{}^{\mathcal{D}}(\nabla_M\lambda_{\mathcal{D}})^A
     - \xi_{\mathcal{A}}\,\bar{\xi}^{\mathcal{C}}(\gamma^M)_{\mathcal{C}}{}^{\mathcal{D}}(\nabla_M\lambda_{\mathcal{D}})^A \notag\\
     &\hspace{5.3em} + (\gamma_5)_{\mathcal{A}}{}^{\mathcal{B}}\xi_{\mathcal{B}}\,\bar{\xi}^{\mathcal{C}}(\gamma_5\gamma^M)_{\mathcal{C}}{}^{\mathcal{D}}(\nabla_M\lambda_{\mathcal{D}})^A
     + \big(\bar{\xi}^{\mathcal{C}}(\gamma^M)_{\mathcal{C}}{}^{\mathcal{D}}\xi_{\mathcal{D}}\big)(\nabla_M\lambda_{\mathcal{A}})^A\Big]\lambda^{\ddagger\mathcal{A}}{}_A \notag\\
-    &\hspace{4.3em} - \ii g\,C^A{}_{BC}\big(\bar{\xi}^{\mathcal{A}}(\gamma_M)_{\mathcal{A}}{}^{\mathcal{B}}\lambda_{\mathcal{B}}{}^B\big)\big(\bar{\xi}^{\mathcal{C}}(\gamma_5\gamma^M)_{\mathcal{C}}{}^{\mathcal{D}}\lambda_{\mathcal{D}}{}^C\big)D^\ddagger_A
+    &\hspace{4.3em} - \ii\,C^A{}_{BC}\big(\bar{\xi}^{\mathcal{A}}(\gamma_M)_{\mathcal{A}}{}^{\mathcal{B}}\lambda_{\mathcal{B}}{}^B\big)\big(\bar{\xi}^{\mathcal{C}}(\gamma_5\gamma^M)_{\mathcal{C}}{}^{\mathcal{D}}\lambda_{\mathcal{D}}{}^C\big)D^\ddagger_A
   \Big\}, \label{eq:dxi2-pure}
 \end{align}
 and every term in~\eqref{eq:dsusy-pure}--\eqref{eq:dxi2-pure} vanishes identically at $d = 4$.
 \end{proposition}
 
 \begin{proof}
-Because both chiralities of the real adjoint gaugino $\lambda_{\mathcal{A}}{}^A$ transform under the single real structure-constant representation $C^A{}_{BC}$, the $d$-dimensional kinetic term $\frac{1}{2}\kappa_{AB}\bar{\lambda}^A\gamma^M(\nabla_M\lambda)^B$ is exact BRST invariant at all $d$, giving $\Delta_{\mathrm{BRST}} = 0$. At order $\xi^1$, gauge invariance of $F_{MN}{}^A$ and $D^A$ cancels all $F\lambda$ and $D\lambda$ terms, leaving the cubic gaugino variation of $\frac{1}{2}\kappa_{AB}\bar{\lambda}^A\gamma^M(\nabla_M\lambda)^B$ under $Q_\xi V_M{}^B = -\ii\bar{\xi}\gamma_M\lambda^B$, which gives $\Delta_{\mathrm{SUSY}}$ in~\eqref{eq:dsusy-pure}. At order $\xi^2$, the $V^\ddagger, \ghc^\ddagger, \ghc'^\ddagger, a^\ddagger$ variations cancel algebraically in every dimension $d$, while $Q_\xi^2\lambda_{\mathcal{A}}{}^A$ (using $2\ii S^{MN} = \gamma^M\gamma^N - g^{MN}\mathbf{1}$) and the non-abelian $V_M{}^B$ variation inside $\bar{\xi}\gamma_5\gamma^M(\nabla_M\lambda)^C D^\ddagger_A$ produce the two antifield lines of~\eqref{eq:dxi2-pure}. At $d = 4$, the three four-dimensional Fierz identities $(C\bar{\gamma}^\mu)^{(\alpha\beta}(C\bar{\gamma}_\mu)^{\delta)\sigma} = 0$, $2\ii(S^{\mu\nu})_\alpha{}^\beta\xi_\beta\bar{\xi}^\delta(\bar{\gamma}_\nu)_\delta{}^\sigma + (\gamma_5)_\alpha{}^\beta\xi_\beta\bar{\xi}^\delta(\gamma_5\bar{\gamma}^\mu)_\delta{}^\sigma = -(\bar{\xi}\bar{\gamma}^\mu\xi)\delta_\alpha{}^\sigma$, and $(\bar{\xi}\bar{\gamma}_\mu)^{(\alpha}(\bar{\xi}\gamma_5\bar{\gamma}^\mu)^{\beta)} = 0$ annihilate~\eqref{eq:dsusy-pure} and both lines of~\eqref{eq:dxi2-pure} (verified independently in \texttt{anc/verify\_bmhv\_defects.py}).
+Because both chiralities of the real adjoint gaugino $\lambda_{\mathcal{A}}{}^A$ transform under the single real structure-constant representation $C^A{}_{BC}$, the $d$-dimensional kinetic term $\frac{1}{2g^2}\kappa_{AB}\bar{\lambda}^A\gamma^M(\nabla_M\lambda)^B$ is exact BRST invariant at all $d$, giving $\Delta_{\mathrm{BRST}} = 0$. At order $\xi^1$, gauge invariance of $F_{MN}{}^A$ and $D^A$ cancels all $F\lambda$ and $D\lambda$ terms, leaving the cubic gaugino variation of $\frac{1}{2g^2}\kappa_{AB}\bar{\lambda}^A\gamma^M(\nabla_M\lambda)^B$ under $Q_\xi V_M{}^B = -\ii\bar{\xi}\gamma_M\lambda^B$, which gives $\Delta_{\mathrm{SUSY}}$ in~\eqref{eq:dsusy-pure}. At order $\xi^2$, the $V^\ddagger, \ghc^\ddagger, \ghc'^\ddagger, a^\ddagger$ variations cancel algebraically in every dimension $d$, while $Q_\xi^2\lambda_{\mathcal{A}}{}^A$ (using $2\ii S^{MN} = \gamma^M\gamma^N - g^{MN}\mathbf{1}$) and the non-abelian $V_M{}^B$ variation inside $\bar{\xi}\gamma_5\gamma^M(\nabla_M\lambda)^C D^\ddagger_A$ produce the two antifield lines of~\eqref{eq:dxi2-pure}. At $d = 4$, the three four-dimensional Fierz identities $(C\bar{\gamma}^\mu)^{(\alpha\beta}(C\bar{\gamma}_\mu)^{\delta)\sigma} = 0$, $2\ii(S^{\mu\nu})_\alpha{}^\beta\xi_\beta\bar{\xi}^\delta(\bar{\gamma}_\nu)_\delta{}^\sigma + (\gamma_5)_\alpha{}^\beta\xi_\beta\bar{\xi}^\delta(\gamma_5\bar{\gamma}^\mu)_\delta{}^\sigma = -(\bar{\xi}\bar{\gamma}^\mu\xi)\delta_\alpha{}^\sigma$, and $(\bar{\xi}\bar{\gamma}_\mu)^{(\alpha}(\bar{\xi}\gamma_5\bar{\gamma}^\mu)^{\beta)} = 0$ annihilate~\eqref{eq:dsusy-pure} and both lines of~\eqref{eq:dxi2-pure} (verified independently in \texttt{anc/verify\_bmhv\_defects.py}).
 \end{proof}

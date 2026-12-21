@@ -222,29 +222,30 @@ def check_single_majorana_chiral_matter() -> None:
     assert P_L == sp.diag(1, 1, 0, 0) and P_R == sp.diag(0, 0, 1, 1)
     C = sp.diag(I_s * msigma(2), -I_s * msigma(2))
 
-    # Spinor parameters: xi = (-1, 0, 0, 0)^T => xibar = (0, -1, 0, 0); zeta = (0, -1, 0, 0)^T => zetabar = (1, 0, 0, 0)
-    xi = sp.Matrix([-1, 0, 0, 0])
-    zeta = sp.Matrix([0, -1, 0, 0])
+    # Weinberg-Srednicki spinor parameters: xi = (i, 0, 0, 0)^T => xibar = (0, i, 0, 0); zeta = (0, i, 0, 0)^T => zetabar = (-i, 0, 0, 0)
+    xi = sp.Matrix([I_s, 0, 0, 0])
+    zeta = sp.Matrix([0, I_s, 0, 0])
     xibar = xi.T * C
     zetabar = zeta.T * C
-    assert xibar == sp.Matrix([[0, -1, 0, 0]]) and zetabar == sp.Matrix([[1, 0, 0, 0]])
+    assert xibar == sp.Matrix([[0, I_s, 0, 0]]) and zetabar == sp.Matrix([[-I_s, 0, 0, 0]])
 
-    # Single-Majorana packaging Psi^I = (i psi_+^I, i psi_-^I, -i bpsi^{\dot{0}}, -i bpsi^{\dot{1}})
+    # Single-Majorana packaging Psi^I = -i (psi_+^I, psi_-^I, bpsi^{\dot{0}}, bpsi^{\dot{1}})
     psi_p, psi_m, bpsi_0, bpsi_1 = sp.symbols("psi_p psi_m bpsi_0 bpsi_1")
-    Psi = sp.Matrix([I_s * psi_p, I_s * psi_m, -I_s * bpsi_0, -I_s * bpsi_1])
+    Psi = -I_s * sp.Matrix([psi_p, psi_m, bpsi_0, bpsi_1])
     F_aux = sp.Symbol("F_aux")
     d_bphi = sp.symbols("db0 db1 db2 db3")  # (nabla_mu bar{phi})_I
 
-    # Q_- phi^I = +sqrt(2) xibar P_L Psi^I = -i sqrt(2) psi_-^I; Q_- bar{phi}_I = 0
-    Q_phi = (sp.sqrt(2) * (xibar * P_L * Psi))[0]
+    # Q_- phi^I = -i sqrt(2) xibar P_L Psi^I = -i sqrt(2) psi_-^I; Q_- bar{phi}_I = 0
+    Q_phi = (-I_s * sp.sqrt(2) * (xibar * P_L * Psi))[0]
     assert sp.simplify(Q_phi - (-I_s * sp.sqrt(2) * psi_m)) == 0
+    assert sp.simplify(-(zetabar * Psi)[0] - psi_p) == 0
 
-    # Q_- Psi^I = sqrt(2) P_L xi F^I - sqrt(2) gamma^mu P_L xi (nabla_mu bar{phi})_I
+    # Q_- Psi^I = -i sqrt(2) P_L xi F^I - i sqrt(2) gamma^mu P_L xi (nabla_mu bar{phi})_I
     slashed_dbphi = sum((d_bphi[m] * gamma[m] for m in range(4)), sp.zeros(4, 4))
-    Q_Psi = sp.sqrt(2) * P_L * xi * F_aux - sp.sqrt(2) * slashed_dbphi * P_L * xi
-    # Component 0 is i Q_- psi_+^I => Q_- psi_+^I = -i Q_Psi[0] = i sqrt(2) F^I
-    assert sp.simplify(-I_s * Q_Psi[0] - I_s * sp.sqrt(2) * F_aux) == 0
-    assert sp.simplify(-I_s * Q_Psi[1]) == 0
+    Q_Psi = -I_s * sp.sqrt(2) * P_L * xi * F_aux - I_s * sp.sqrt(2) * slashed_dbphi * P_L * xi
+    # Component 0 is -i Q_- psi_+^I => Q_- psi_+^I = +i Q_Psi[0] = +i sqrt(2) F^I
+    assert sp.simplify(I_s * Q_Psi[0] - I_s * sp.sqrt(2) * F_aux) == 0
+    assert sp.simplify(I_s * Q_Psi[1]) == 0
 
     # Evanescent kinetic BRST defect in d = 6 Clifford model:
     sx, sy, sz = msigma(1), msigma(2), msigma(3)
