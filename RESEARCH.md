@@ -58,7 +58,7 @@ python3 -B research.py check 47 49 50 53
 python3 -B research.py check --all
 ```
 
-The default checks are 43, 69 and 70. The full command runs 42–59, 61–70 and 72–77, including the uncached Stage 46 graphs. [Historical recomputation](stage51/README.md) and the [optional build check](stage71/README.md) have their own commands. The check runner stops on the first failing comparison.
+The default checks are 43, 69 and 70. The full command runs 42–59, 61–70 and 72–78, including the uncached Stage 46 graphs. [Historical recomputation](stage51/README.md) and the [optional build check](stage71/README.md) have their own commands. The check runner stops on the first failing comparison.
 
 | Evaluator | Meaning of inputs | Factors |
 |---|---|---|
@@ -71,6 +71,7 @@ The default checks are 43, 69 and 70. The full command runs 42–59, 61–70 and
 | Sector | Read |
 |---|---|
 | Flat four-dimensional theories with gauge multiplets | [Anomalies and two chiralities](stage43/FULL.md), [finite matching](stage43/MATCHING.md), [gauge interpolation](stage45/README.md). Test gauge-anomaly cancellation before interpreting a matrix as a differential. |
+| General scalar superspace integrands with covariant derivatives | [Projector inverse](stage78/PROJECTOR.md), [density relations](stage78/RELATIONS.md), [all-loop change on composite operators](stage78/TRANSPORT.md) and [code](stage78/flow.py). |
 | Nonrenormalizable local interactions | [Full superspace and field strengths](stage43/EXTENSIONS.md), [fixed-charge deformations](stage43/NORMAL.md), [split proof](stage42/split/README.md), [polynomial Wess–Zumino transport](stage59/TRANSFER.md). Work coefficientwise in formal interactions. |
 | Ordinary BMHV before projection | [All ordered pairs](stage52/README.md), [Majorana convention](stage55/README.md), [hatted gluon](stage56/README.md), [varied-source subtraction](stage57/README.md), [Konishi Wilson line](stage58/README.md), [auxiliary terms](stage59/README.md). |
 | Extended supersymmetry | [Four-dimensional superconformal algebra and radial action at one loop](stage46/README.md). |
