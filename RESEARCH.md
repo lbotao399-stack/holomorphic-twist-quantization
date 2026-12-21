@@ -6,6 +6,7 @@
 
 | Input | Output | Start here |
 |---|---|---|
+| Heat evolution versus gauge transport, including the gauge shift | [Intertwining homotopy](stage84/README.md), [polynomial family](stage84/GAUGES.md), [shifted Ward identity](stage84/SHIFT.md) |
 | Covariant matter jets in the heat map | [All derivative orders and arbitrary colour](stage83/README.md), [open connection cut](stage83/CUTS.md), [ordered-pair code](stage83/kernel.py) |
 | Heat kernel, one-loop forward map on every operator | [Formula](stage82/README.md), [dressed cut](stage82/CUT.md), [subtracted projection](stage82/PUSH.md), [radial evaluation](stage82/RADIAL.md) |
 | Heat kernel, general physical action and sources | [Quadratic dressing](stage81/DRESS.md), [exact collapse with all counterterms](stage81/README.md), [inverse and homotopy for every contact](stage81/HOMOTOPY.md) |
@@ -63,7 +64,7 @@ python3 -B research.py check 47 49 50 53
 python3 -B research.py check --all
 ```
 
-The default checks are 43, 69 and 70. The full command runs 42–59, 61–70 and 72–83, including the uncached Stage 46 graphs. [Historical recomputation](stage51/README.md) and the [optional build check](stage71/README.md) have their own commands. The check runner stops on the first failing comparison.
+The default checks are 43, 69 and 70. The full command runs 42–59, 61–70 and 72–84, including the uncached Stage 46 graphs. [Historical recomputation](stage51/README.md) and the [optional build check](stage71/README.md) have their own commands. The check runner stops on the first failing comparison.
 
 | Evaluator | Meaning of inputs | Factors |
 |---|---|---|
