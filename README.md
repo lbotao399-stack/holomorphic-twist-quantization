@@ -18,6 +18,8 @@ Start at [the physical charge and BMHV map](stage43/README.md), [exact graph coe
 
 [Matter outputs of curvature graphs](stage65/README.md) gives the fermion and auxiliary-antifield terms at every loop order, including the conversion between the two dual conventions.
 
+[A fermion input among curvatures](stage66/README.md) includes both sterile terms of the gauge variation, direct ghost transport and the auxiliary dual at every loop order.
+
 ## Historical revision: Stage 23
 
 The [Stage 23 guide](stage23/README.md) strengthens the comparison into a constructive calculation of the **original physical supercharge**. Ordinary source graphs determine the quantum operator matching; the local current Ward identity and quantum BRST reduction identify the resulting action with the normalized physical `Q_-`. The source now gives exact matching formulas through three loops and an independent component certificate in the author's action conventions. The [Stage 22 guide](stage22/README.md) records the preceding existence, locality and comparison repairs. Earlier broad claims must be read with these corrections.
