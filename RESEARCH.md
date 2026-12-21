@@ -13,7 +13,7 @@
 | Matched holomorphic jets | All loop orders in the matched coordinates | [Ordered slot rule](stage42/eft/COEFFICIENTS.md), [rational periods](stage42/eft/PERIOD.md), [one specified hatted line](stage54/README.md) |
 | Ordinary Lorenz–Feynman gauge, canonical kinetic terms, polynomial potentials | Lowest possible interaction degree of the projected Ward coefficient at every loop order | [Exhaustion and degree bounds](stage69/COUNT.md), [seven rows and code](stage69/README.md), [direct two-loop check](stage44/README.md) |
 | Class surviving lower orders | Differential on the next spectral page | [Recursive lifts](stage43/OPERATORS.md#5-pages-and-the-scope-of-the-comparison), [nonzero second obstruction](stage53/README.md) |
-| Ordinary curvature derivatives in open colour | One-loop physical projection, exact surviving connection and compensating pair | [Momentum test](stage72/README.md), [the seven graphs](stage72/CONNECTION.md) |
+| Ordinary curvature derivatives in open colour | One-loop physical projection, exact surviving connection and compensating pair | [Momentum test](stage72/README.md), [the seven graphs](stage72/CONNECTION.md), [all powers through $g^5$ for one derivative](stage73/README.md) |
 | Two local insertions | Contact correction to the ordered product | [One-loop primitive and signed code](stage61/README.md) |
 
 ## 2. Order of operations
@@ -55,7 +55,7 @@ python3 -B research.py check 47 49 50 53
 python3 -B research.py check --all
 ```
 
-The default checks are 43, 69 and 70. The full command runs 42–59, 61–70 and 72, including the uncached Stage 46 graphs. [Historical recomputation](stage51/README.md) and the [optional build check](stage71/README.md) have their own commands. The check runner stops on the first failing comparison.
+The default checks are 43, 69 and 70. The full command runs 42–59, 61–70 and 72–73, including the uncached Stage 46 graphs. [Historical recomputation](stage51/README.md) and the [optional build check](stage71/README.md) have their own commands. The check runner stops on the first failing comparison.
 
 | Evaluator | Meaning of inputs | Factors |
 |---|---|---|
