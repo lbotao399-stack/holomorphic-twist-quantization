@@ -1,6 +1,6 @@
 # Score of this repository
 
-**Current score: 92 / 100** (research branch, Stage 48, self-assessment against the original rubric).
+**Current score: 93.5 / 100** (research branch, Stage 71, self-assessment against the original rubric).
 
 ## What 100 means
 
@@ -75,11 +75,11 @@
 | F2 $\mathcal N=4$: full $\mathfrak{psl}(4\vert4)$ at one loop | 3 | 3 | [Stage 46](stage46/README.md), [one-loop action](stage46/ACTION.md), [closure](stage46/ALGEBRA.md), [radial adjoints](stage46/RADIAL.md), [W2 replay and Gram equations](stage46/MATRICES.md) | Flat interacting theory, rigid ghosts. Separated Gram coefficients through relative $g^2$. W2 uses $Q^\dagger=-S$ for its unbarred component. |
 | F3 Beyond flat, perturbative, non-abelian scope | 3 | 3 | [Stage 48](stage48/README.md), [interacting Kähler correlators](stage48/KAHLER.md), [K3 and torus](stage48/CY.md), [compact Maxwell](stage48/MAXWELL.md), [ABJM magnetic lift](stage48/COMPACT.md) and [curved comparison](stage48/SEIFERT.md). | Protected ratios at all spectral cutoffs, saturated fluxes and compact rank-one ABJM. Non-Abelian ABJM in Stage 47 is local and perturbative. |
 
-## G. Write-up and use of the results — 5.5 / 13
+## G. Write-up and use of the results — 7 / 13
 
 | item | weight | score | evidence | missing |
 |---|---|---|---|---|
-| G1 One current manuscript with every result (Stages 22–25), compiled PDF equal to source | 5 | 1.5 | Monograph source is at Stage 23; stage24 report and the stage25 drop-in are separate. | Compiled PDFs are still Stage 22. Stages 24–25 are not merged, and the latest article is outside the repository. |
+| G1 One current manuscript with every result (Stages 22–25), compiled PDF equal to source | 5 | 3 | [Stage 71 build and coverage audit](stage71/README.md), [archived source](article_current/main.tex), [119-page PDF](article_current/main.pdf), [rebuild result](stage71/build.log). Central Stage 22–25 statements are integrated. | Detailed historical component and path certificates remain separate. The build checks document identity. |
 | G2 The assumption of arXiv:2611.24160 (twisting commutes with quantization for composite operators) discharged by a cited theorem | 4 | 4 | [Joint theorem for Appendix B](stage43/APPENDIX_B.md), [superfield signs and differentiated rows](stage43/tests/appendix.log) | Applies in the stated matched scope. The separate preprint is unchanged. |
 | G3 External check: posted preprint, referee, or independent reproduction | 4 | 0 | — | — |
 
@@ -100,9 +100,9 @@
 | D All $Q_n$, original theory | 15 | 15 |
 | E Second scheme | 10 | 10 |
 | F Generality | 10 | 10 |
-| G Write-up and use | 13 | 5.5 |
+| G Write-up and use | 13 | 7 |
 | H Reproducibility | 5 | 4.5 |
-| **total** | **100** | **92** |
+| **total** | **100** | **93.5** |
 
 **History.** Stage 25 added E1 and E2 (5 points), and its EOM refinement completes the evidence for C4. Stage 26 added C3 (+1), E2 (+1), E3 (+1.5) and E4 (+1.5): every derivative pattern, all orders in $g$ for the two-letter class, the adjoint chiral multiplet in DR, and $Q_2$ on ${\rm tr}(\mathfrak f\mathfrak f\mathfrak f)$ at two loops. Stage 26/chiral added E3 (+0.5) and F1 (+0.5): $Q_1$ of the general $\mathcal N=1$ theory in DR for any $(\mathfrak g,\mathcal R,W,\bar W)$.
 
@@ -124,3 +124,5 @@
 3. E4: ghost-letter words and derivatives at two loops in DR (+0.5).
 4. F1: rerun the $W\neq0$ charge argument in the manuscript normalization (+2).
 5. G3: post the preprint (+4).
+
+**[Stage 71](stage71/README.md).** The December 2 unified source and archived PDF postdate the November baseline. The rebuild reproduces all content objects. The partial G1 assessment rises from 1.5 to 3. G3 remains zero. No manuscript or publication change is involved.
