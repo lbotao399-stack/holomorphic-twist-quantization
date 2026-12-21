@@ -8,7 +8,10 @@ from vertices import INVERSE, MD, cring
 # Check the total degree before every closed product to rule out carries.
 STEP = tuple(1 << (2 + 4*j) for j in range(11))
 GEN = STEP[8]
-POL = STEP[9:]
+# Additional external legs use new digits, preserving every two-leg key.
+EXTRA = tuple(1 << (2 + 4*j) for j in range(11,17))
+MOM = (STEP[4:6], STEP[6:8], EXTRA[:2], EXTRA[3:5])
+POL = (*STEP[9:], EXTRA[2], EXTRA[5])
 UNIT = {1: (0,1), -1: (0,-1), 1j: (1,1), -1j: (1,-1)}
 BRIDGE = tuple(tuple(UNIT.get(complex(2*INVERSE[mu, j])) for j in range(4)) for mu in range(4))
 assert all(row.count(None) == 2 for row in BRIDGE)
@@ -27,7 +30,8 @@ def add(d, k, v):
 
 @cache
 def component(mu, momentum):
-    sk, (b,c) = momentum
+    sk, ext = momentum
+    assert len(ext) <= len(MOM)
     d = []
     for j, elt in enumerate(BRIDGE[mu]):
         if elt is None:
@@ -36,10 +40,9 @@ def component(mu, momentum):
         if sk:
             d.append((STEP[j] + phase, coeff * sk))
         if j < 2:
-            if b:
-                d.append((STEP[j+4] + phase, coeff * b))
-            if c:
-                d.append((STEP[j+6] + phase, coeff * c))
+            for slot,mult in enumerate(ext):
+                if mult:
+                    d.append((MOM[slot][j] + phase, coeff * mult))
     return tuple(d)
 
 

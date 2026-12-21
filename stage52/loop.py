@@ -94,14 +94,14 @@ def branches(a,b):
     return (0,1) if m=='G' else (int(m!=n),)
 
 
-def raw(terms,legs,assign,code,stats,branch_rule=branches):
-    pairs,sign,mom,sig = routing(terms,legs,assign)
+def raw(terms,legs,assign,code,stats,branch_rule=branches,*,routed=None,externals=None):
+    pairs,sign,mom,sig = routing(terms,legs,assign) if routed is None else routed
     if sig[0]<2:
         return
     stats['routed n_max'] = max(stats['routed n_max'],sig[0])
     if sig[0]>=5:
         stats['five or more denominators'] += 1
-    col = ENGINE.colour(terms,pairs,assign,CR.parse_channel(code))
+    col = ENGINE.colour(terms,pairs,assign,CR.parse_channel(code) if externals is None else externals)
     if not col:
         return
     csign, ckey = col

@@ -117,7 +117,8 @@ def project(key, n, r, den, arity):
     return tuple(out)
 
 
-def diagrams(seq, fields, order):
+def diagrams(seq, fields, order, can_line=None):
+    can_line = MM.can_line if can_line is None else can_line
     target = Counter(fields)
     terms, legs, ext = [], [], []
 
@@ -125,7 +126,7 @@ def diagrams(seq, fields, order):
         if i == len(seq):
             if remaining or need:
                 return
-            if not MM.can_line(previous, terms[0].slots[legs[0][1]]):
+            if not can_line(previous, terms[0].slots[legs[0][1]]):
                 return
             for perm in permutations(range(len(fields))):
                 if all(fields[j] == k for j, (_, _, k) in zip(perm, ext, strict=True)):
@@ -137,7 +138,7 @@ def diagrams(seq, fields, order):
             return
         for t, pair, slots, names in loop.variants(seq[i]):
             if t.order > remaining or (
-                i and not MM.can_line(previous, t.slots[pair[0]])
+                i and not can_line(previous, t.slots[pair[0]])
             ):
                 continue
             if any(k not in need for k in names):
