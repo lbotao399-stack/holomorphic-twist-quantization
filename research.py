@@ -74,6 +74,7 @@ def check(number):
         88,
         89,
         90,
+        91,
     ):
         command(f"stage{number}/check.py", expected="check.log")
     elif number == 71:
@@ -151,6 +152,7 @@ def main():
         88,
         89,
         90,
+        91,
     ]
     c.add_argument(
         "stages",

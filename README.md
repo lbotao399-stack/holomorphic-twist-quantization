@@ -4,7 +4,7 @@ Four-dimensional supersymmetric gauge theory on flat space, perturbation theory,
 
 ## Research branch
 
-[Research index and commands](RESEARCH.md) · [Scientific score](SCORE.md) · [Physical charge and composite map](stage43/OPERATORS.md)
+[Conclusion and calculation order](RESULT.md) · [Research index and commands](RESEARCH.md) · [Scientific score](SCORE.md) · [Physical charge and composite map](stage43/OPERATORS.md)
 
 Run `python3 -B research.py examples` for an ordinary BMHV gauge coefficient and an untwisted two-loop Wess–Zumino operator. The [degree proof and seven leading rows](stage69/README.md) link the individual gauge and matter calculations to the [matched holomorphic differential](stage42/eft/COEFFICIENTS.md). The [physical source example](stage70/README.md) retains terms outside the holomorphic projection.
 
