@@ -117,7 +117,9 @@ class Setup:
         G = {}
         for m in md.modes:
             G.update(cols(m, sol[0]))
-        return G
+        direct = dolbeault_adjoint(self.Qcols)
+        assert G == direct
+        return direct
 
     def edge_ops(self, e, pairs=None):
         """(marked-edge contraction, propagator contraction) on the edge e"""

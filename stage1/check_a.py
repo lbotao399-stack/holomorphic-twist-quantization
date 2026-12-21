@@ -53,12 +53,12 @@ def report(label, d):
 
 
 t0 = time.time()
-ch = chiral()
+ch = chiral(audit_cme=True)
 print("chiral multiplet coefficients solved from CME:", ch.coeffs)
 dch = gauge_data(ch)
 report("chiral multiplet, G = q^2 H^-1", dch)
 
-vs = vector(kappa=sp.I, bg=0)
+vs = vector(kappa=sp.I, bg=0, audit_cme=True)
 print("\nvector multiplet coefficients solved from CME:", vs.coeffs)
 dvs = gauge_data(vs)
 report("vector, half-susy gauge  Psi = c'(d.V + i D)", dvs)

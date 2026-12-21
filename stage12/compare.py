@@ -1,6 +1,6 @@
 """Stage 12: the table of Theorem 23 against the direct physical computation.
 
-1. The classical supercharge on the letters, from the solved physical interaction:
+1. The classical supercharge on the letters, from the physical action:
    Q_0(letter) = rho rho {I, sigma(letter)}.  This fixes the normalisations (Q_0 c = c^2 for the ghost
    of the article) and the value of lambda in  Q_0 psi_1 = [c, psi_1] - lambda phib^2.
 2. The coefficients n of entries_class.json (physical side) are converted to the on-shell letters

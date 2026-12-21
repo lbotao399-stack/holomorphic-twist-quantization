@@ -87,7 +87,7 @@
 
 | item | weight | score | evidence | missing |
 |---|---|---|---|---|
-| H1 Every stage reruns from its folder with documented commands and recorded outputs | 3 | 2.5 | per-stage scripts and JSON logs; stage25 rerun from scratch | Historical engines (Stages 12–21) fix some coefficients by the master equation rather than reading the action. |
+| H1 Every stage reruns from its folder with documented commands and recorded outputs | 3 | 2.5 | [Stage 51](stage51/README.md), [action expansion](stage51/uncollected.py), [106 historical matches](stage51/history.log), [903 component matches](stage51/source.log) | Stage 51 covers 1–25. Check the subsequent rerun instructions and outputs separately. |
 | H2 Key numbers confirmed by two independent engines or regulators | 2 | 2 | n4 "2E" rows; heat kernel versus DR–BMHV (stage25); stage12 versus stage24 | — |
 
 ## Totals

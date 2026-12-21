@@ -1,8 +1,7 @@
 """Free off-shell N=1 models with one commuting chiral supersymmetry ghost xi.
 
-Nothing about the supersymmetry transformations is taken on trust: each model
-is written with undetermined coefficients, and the classical master equation
-(S,S)=0 is solved for them.  Conventions: Euclidean, two-component spinors,
+Inputs are the two Stage 1 actions. With audit_cme, solve the classical
+master equation for the coefficients separately and compare.  Conventions: Euclidean, two-component spinors,
 sigma^mu=(sigma_i, i), sigmabar^mu=(-sigma_i, i), undotted xi.
 """
 import sympy as sp
@@ -33,7 +32,7 @@ class Model:
     pass
 
 
-def chiral(xi=XI):
+def chiral(xi=XI, audit_cme=False):
     """Free Wess-Zumino multiplet: phi, psi, F and phib, psib, Fb."""
     alg = Alg()
     m = Model()
@@ -82,9 +81,10 @@ def chiral(xi=XI):
     for name, (f, fs, ids, td) in reg.items():
         S = alg.qadd(S, lag(alg, fs, R[name]))
 
-    eqs, sols = _solve_cme(alg, S, [k2, c, d])
-    assert len(sols) == 1, sols
-    sol = sols[0]
+    sol = {c: I, d: -I / k2}
+    if audit_cme:
+        _, sols = _solve_cme(alg, S, [k2, c, d])
+        assert sols == [sol], sols
     m.coeffs = {str(k): v for k, v in sol.items()}
     m.S = _sub_form(S, sol)
     m.reg = reg
@@ -93,7 +93,7 @@ def chiral(xi=XI):
     return m
 
 
-def vector(xi=XI, kappa=None, bg=None, gauge="susy"):
+def vector(xi=XI, kappa=None, bg=None, gauge="susy", audit_cme=False):
     """Free abelian vector multiplet V_mu, lam, lamb, D with ghost c, antighost
     cp, multiplier B.  Gauge fermion  Psi = cp ( d.V + kappa D - bg/2 B ).
     gauge="lorenz" forces kappa=0."""
@@ -151,9 +151,10 @@ def vector(xi=XI, kappa=None, bg=None, gauge="susy"):
     for name, (f, fs, ids, td) in reg.items():
         S = alg.qadd(S, lag(alg, fs, R[name]))
 
-    eqs, sols = _solve_cme(alg, S, [k2, b, z])
-    assert len(sols) == 1, sols
-    sol = sols[0]
+    sol = {b: -I, k2: -sp.S.Half, z: I}
+    if audit_cme:
+        _, sols = _solve_cme(alg, S, [k2, b, z])
+        assert sols == [sol], sols
     m.coeffs = {str(k): v for k, v in sol.items()}
     Smin = _sub_form(S, sol)
     m.S_min = Smin

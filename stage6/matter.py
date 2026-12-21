@@ -1,5 +1,5 @@
 """A charged chiral multiplet in a background Abelian gauge field (c, V_mu):
-cubic couplings with unknown coefficients, solved from the master equation."""
+unit-charge action and an independent master-equation check."""
 from ring import *
 import setup2
 from setup2 import symbolic, free_action, neg
@@ -39,6 +39,26 @@ def structures():
     T["D phib phi"] = [(1, [m(PHIB), bg(7), m(PHI)])]
     T["phi lamb psib"] = [(EPS[a][b], [m(PHI), bg(8 + a), m(PSIB + b)]) for a in range(2) for b in range(2) if EPS[a][b]]
     return T
+
+
+def charged_action():
+    """Unit-charge restriction of the covariant kinetic and source terms."""
+    from historical_action import coefficients
+    adj = coefficients(1)["matter"]
+    out = {
+        "V (dphib phi - phib dphi)": adj["dphib [V,phi]"],
+        "psib sigb V psi": adj["psib sigb [V,psi]"],
+        "psib+ (sigb xi) V phib": -adj["psib+ (sigb xi) [V,phib]"],
+        "Fb+ (sigb xi) eps V psib": -adj["Fb+ (sigb xi) eps [V,psib]"],
+        "Fb+ (xi lam) phib": -adj["Fb+ [xi lam, phib]"],
+        "phib lam psi": adj["phib [lam,psi]"],
+        "D phib phi": -adj["D [phib,phi]"],
+        "phi lamb psib": -adj["phi [lamb,psib]"],
+    }
+    for name, charge, parity in (("phi", 1, 0), ("psi", 1, 1), ("F", 1, 0),
+                                 ("phib", -1, 0), ("psib", -1, 1), ("Fb", -1, 0)):
+        out[f"{name}+ c {name}"] = gq(-charge * (-1)**parity)
+    return {k: out[k] for k in structures()}
 
 
 def vertex(S, terms, out_base, in_base, k_out, k_in, bg_gen, p_bg, one):
@@ -136,5 +156,6 @@ if __name__ == "__main__":
     print("solution space dimension:", len(ns))
     for x in ns:
         nrm = gq(1) / x[1] if x[1] else gq(1)
+        assert charged_action() == {k: v * nrm for k, v in zip(names, x)}
         for k, v in zip(names, x):
             print(f"   {k:28s} {v * nrm!r}")

@@ -114,6 +114,8 @@ def run(X, Y, dX="", dY="", keys=("G0", "GS")):
     S = md.S
     edges = {e: MC.edge_space(md, e) for e in (1, 2, 3)}
     DG = {key: {e: S.derivation(md.lifted(DATA, key, [f"k{e}", f"-k{e}"])[0], 1) for e in (1, 2, 3)} for key in keys}
+    for key in keys:
+        DG[key]['gauge'] = key
     O = md.operator_pair(X, dX, Y, dY)
     odd = S.parity(O) == 1
     if odd:

@@ -13,10 +13,10 @@ N = int(sys.argv[1]) if len(sys.argv) > 1 else 2
 PREFIX = "q2fan" if N == 2 else f"q2fan{N}"
 
 
-def job(word):
+def job(word, fans=None):
     import q2_fan as F
     t0 = time.time()
-    r = F.run_word(N, word)
+    r = F.run_word(N, word, fans=fans)
     rec = {"word": r["word"], "odd_source_eta": r["odd_source_eta"], "seconds": None, "per_config": []}
     for pc in r["per_config"]:
         rec["per_config"].append({f"{key} {marked}": {" ".join(k): str(v) for k, v in C.items()} for (key, marked), C in pc.items()})

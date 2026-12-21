@@ -17,6 +17,8 @@ if __name__ == "__main__":
     w1 = vertex(md, S, [e1, a, c], cp, 0, Fr(1))
     w2 = vertex(md, S, [e2, neg4(a), b], cp, 0, Fr(1))
     w3 = vertex(md, S, [e3, neg4(b), neg4(c)], cp, 0, Fr(1))
+    from wick_join import by_mode
+    contraction = by_mode(md, (a, b, c))
     ext = {md.idx[q] for q in (e1, e2, e3)}
 
     def std(q):
@@ -30,9 +32,9 @@ if __name__ == "__main__":
         for K_on in (a, b, c):
             line = (lambda q: split_line(md, S, ds, q)) if gauge == "split" else std
             ops = {q: (heat_line(md, S, q) if q == K_on else line(q)) for q in (a, b, c)}
-            F = ops[a](S.mul(w1, w2))
+            F = contraction.join(w1, w2, [(a, ops[a])])
             F = {mo: cf for mo, cf in F.items() if cf and not any(md.modes[g // NP] in (a, neg4(a)) for g in mo)}
-            F = ops[c](ops[b](S.mul(F, w3)))
+            F = contraction.join(F, w3, [(b, ops[b]), (c, ops[c])])
             F = {mo: cf for mo, cf in F.items() if cf and all(g // NP in ext for g in mo)}
             lab = f"{gauge} gauge, K on {'abc'[[a, b, c].index(K_on)]}"
             log[lab] = len(F)

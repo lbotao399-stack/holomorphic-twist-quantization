@@ -7,12 +7,13 @@ Fields per mode (matrix valued, colour-ordered):
   matter  gamma_i = (g0, g_1, g_2, g3)  g0 = gamma^{0,0}, g3 = gamma^{0,2}
           beta_i  = (b22, b21^1, b21^2, b20)   partners of (g0, g_1, g_2, g3)
 Momenta: w_k = m_{2k} + i m_{2k+1} (antiholomorphic), v_k = m_{2k} - i m_{2k+1}.
-All interaction coefficients are solved from the classical master equation.
+Read the interaction from form products and compare with the master equation.
 """
 import sys, os
 HERE9 = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE9, "..", "stage4"))
 from color import *                      # CF, trace, Modes, II, Fr, gq, GQ
+from form_action import form_products, dolbeault_adjoint
 from sym import bracket
 from check_sym import only
 
@@ -169,14 +170,17 @@ class Theory:
         self.log["gauge cubic: dimension of the solution space"] = len(kg)
         xg = kg[0]
         xg = [x / xg[0] for x in xg]                        # coefficient of tr(B22 c c) set to 1
-        self.xg = dict(zip(gnames, xg))
+        gauge, matter_rows, signs = form_products()
+        assert xg == gauge
+        self.xg = dict(zip(gnames, gauge))
         sols = {}
         for side in "LR":
             pols = [h.add(*[h.matter_cubic(i, i, side)[n] for i in range(nf)]) for n in mnames] if nf else []
             km = solve_linear(h, S2, pols) if nf else []
             self.log[f"matter cubic ({side}): dimension of the solution space"] = len(km)
             if km:
-                sols[side] = [x / km[0][0] for x in km[0]]
+                assert [x / km[0][0] for x in km[0]] == matter_rows[side]
+                sols[side] = matter_rows[side]
         self.xm = {s_: dict(zip(mnames, v)) for s_, v in sols.items()}
         # quartic master equation fixes the normalisation of each action relative to the gauge vertex
         self.norm = {}
@@ -194,7 +198,8 @@ class Theory:
             u = gq(-2) * a_[key] / b_[key]
             chk = h4.S.add(h4.S.scale(gq(2) * u, a_), h4.S.scale(u * u, b_))
             self.log[f"matter quartic ({side}): normalisation fixed, equation holds"] = not chk
-            self.norm[side] = u
+            assert signs[side] == u
+            self.norm[side] = signs[side]
         sides = {"adjoint": "LR", "left": "L", "none": ""}[matter]
         self.sides = sides
 

@@ -45,10 +45,7 @@ def setup():
         pairs_e.append(pe)
     S = Space(par, [p for pe in pairs_e for p in pe])
     Se = [Space(par, pe) for pe in pairs_e]
-    names, ns = solve_couplings()
-    x = ns[0]
-    nrm = gq(1) / x[names.index("psib sigb V psi")]
-    coup = {k: v * nrm for k, v in zip(names, x)}
+    coup = charged_action()
     return S, Se, coup, split_data("chiral")
 
 

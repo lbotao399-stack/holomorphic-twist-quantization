@@ -145,6 +145,12 @@ class Fan:
         return O, odd
 
     def amplitude(self, O, marked, key):
+        if not hasattr(self, '_evaluate'):
+            from edge_product import evaluator
+            self._evaluate = evaluator(self.md,self.V,self.E,lambda k,e:self.DG[k][e])
+        return self._evaluate(O,marked,key)
+
+    def amplitude_expanded(self, O, marked, key):
         md, S = self.md, self.md.S
         F = O
         for j in range(self.n + 1):

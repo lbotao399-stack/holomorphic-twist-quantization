@@ -148,6 +148,10 @@ class FanOriginal:
         return O
 
     def amplitude(self, O, marked, key):
+        from wick_join import fan_sum
+        return fan_sum(self, O, marked, lambda lab: self.ops(key, lab), NP)
+
+    def amplitude_expanded(self, O, marked, key):
         S, n = self.S, self.n
         F, done = O, set()
         for j in range(n + 1):

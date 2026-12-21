@@ -5,7 +5,7 @@ numerators equal those with the propagator restricted to the cohomology componen
   (i)   W_c = C * N_c with the same C for every position c of the heat kernel, N_c the products of
         eps(holomorphic momenta) of stage 16, at general (off-cone) momenta;
   (ii)  C does not depend on the momenta (two configurations);
-  (iii) C = g_n * B_n after a rescaling of the four letters, the rescaling being fixed at n = 1.
+  (iii) C = g_n * B_n after a rescaling of the four letters, the rescaling fixed by the tree action and BV pairing.
 """
 import sys, os, json, time, itertools
 from fan_original import *
@@ -75,6 +75,13 @@ if __name__ == "__main__":
     cp, ok = solve_couplings()
     ds = {"vector": split_data("vector"), "chiral": split_data("chiral")}
     tosym = lambda z: sp.Rational(z.re.numerator, z.re.denominator) + sp.I * sp.Rational(z.im.numerator, z.im.denominator)
+    # (iii) Tree prediction, without using the fan outputs:  C = g1 * prod x_in / (x_E x_E') * B_1, with lam free
+    lam = sp.Symbol("lam")
+    xs = {L: sp.Symbol("x_" + L) for L in LETTERS_}
+    g1, g2 = sp.symbols("g1 g2")
+    from tree_pairs import comparison
+    direct, predicted_ratio = comparison(S_, BR, xs, g1, lam)
+    sol = [direct]
     data = {}
     for n in (1, 2):
         A, sameA = coefficients(n, MOM, cp, ds)
@@ -84,17 +91,12 @@ if __name__ == "__main__":
         log[f"n = {n}: the coefficients do not depend on the momenta"] = A == B
         log[f"n = {n}: number of input words with a non-zero result"] = len(A)
         print(f"n = {n} done [{time.time() - t0:.0f}s]", flush=True)
-    # (iii) fit a rescaling of the letters at n = 1:  C = g1 * prod x_in / (x_E x_E') * B_1, with lam free
-    lam = sp.Symbol("lam")
-    xs = {L: sp.Symbol("x_" + L) for L in LETTERS_}
-    g1, g2 = sp.symbols("g1 g2")
-    eqs = []
     for word, ref in data[1].items():
         want = chain(word)
+        assert set(ref) == set(want)
         for out, cf in ref.items():
             pred = g1 * sp.Mul(*[xs[L] for L in word]) / (xs[out[0]] * xs[out[1]]) * want.get(out, 0)
-            eqs.append(sp.Eq(pred, tosym(cf)))
-    sol = sp.solve(eqs + [sp.Eq(xs["g"], 1), sp.Eq(xs["b"], 1)], [g1, lam, xs["c"], xs["be"], xs["g"], xs["b"]], dict=True)
+            assert sp.cancel(pred.subs(sol[0]) - tosym(cf)) == 0
     log["n = 1: support equals that of B_1"] = set(data[1]) == {w for w in itertools.product(LETTERS_, repeat=2) if chain(w)}
     log["n = 1: solutions for (g1, lam, x_c, x_be) with x_g = x_b = 1"] = [{str(k): str(v) for k, v in s.items()} for s in sol]
     ok2 = []
@@ -108,6 +110,7 @@ if __name__ == "__main__":
             for out, cf in ref.items():
                 pred = sp.Mul(*[xs[L] for L in word]) / (xs[out[0]] * xs[out[1]]) * want[out]
                 ratios.add(sp.nsimplify(sp.simplify(tosym(cf) / pred.subs(s))))
+        assert not bad and ratios == {predicted_ratio}
         ok2.append({"words with a different support": bad, "ratio C / (rescaled B_2), all entries": [str(r) for r in ratios]})
     log["n = 2: words computed"] = [" ".join(w) for w in WORDS[2]]
     log["n = 2: support equals that of B_2 on these words"] = set(data[2]) == {w for w in WORDS[2] if chain(w)}

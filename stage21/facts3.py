@@ -17,7 +17,9 @@ if __name__ == "__main__":
     t0, log = time.time(), {}
     cp, ok = solve_couplings()
     log["(0) cubic master equation {S2, S3} = 0"] = ok
-    log["(0) superpotential solution spaces"] = solve_couplings.info
+    fitted, fitted_ok = cme_couplings()
+    assert fitted_ok and fitted == cp
+    log["(0) superpotential solution spaces"] = cme_couplings.info
     ds = split3()
     add_typed_projectors(ds)
     p, k = MOM[0], MOM[1]

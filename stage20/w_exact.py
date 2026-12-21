@@ -1,5 +1,5 @@
 """Stage 20: the chiral superpotential terms are exact for the linear twisted differential:
-   (F phi phi + phi psi psi terms with the couplings solved from the master equation) = - Q_lin tr(psi_1 phi phi),
+   (F phi phi + phi psi psi terms with the couplings from the action) = - Q_lin tr(psi_1 phi phi),
 checked on the numeric colour-ordered modes of Stage 12's coupling solver."""
 import sys, os, json
 HERE20 = os.path.dirname(os.path.abspath(__file__))

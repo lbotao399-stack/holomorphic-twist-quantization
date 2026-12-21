@@ -427,7 +427,7 @@ if __name__ == "__main__":
     worst = IN.check_closed_forms()
     print(f"closed forms of J and H confirmed numerically, largest deviation {worst:.1e}", flush=True)
     fn = {"class": class_entry, "raw": raw_entry, "deriv": deriv_entry}[mode]
-    with mp.Pool(min(8, len(pairs))) as pool:
+    with mp.Pool(min(int(os.environ.get("TWIST_WORKERS", 2)), len(pairs))) as pool:
         results = []
         for r in pool.imap_unordered(fn, pairs):
             results.append(r)

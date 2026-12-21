@@ -3,8 +3,8 @@
 N=1 super Yang-Mills with one adjoint chiral multiplet and cubic superpotentials
 W = (g/3) tr phi^3, Wbar = (gb/3) tr phib^3, twisted at xi0 = (1,0), in BV form on
 colour-ordered momentum modes, in the gauge Psi = tr c'(d.V + iD).  Per mode: 12 vector
-and 8 chiral fields and their antifields (40 coordinates).  Every interaction coefficient
-is solved from the master equation (solve_couplings); the loop momentum and the external
+and 8 chiral fields and their antifields (40 coordinates).  The cubic action comes from Stages 1, 4 and 7
+(historical_action.py); the loop momentum and the external
 momenta are symbolic (polynomial coefficients).
 
 Layout of a triangle through an operator  O = Y(-k3) R(p0) X(k1):
@@ -107,6 +107,20 @@ def build(md):
 
 
 def solve_couplings():
+    """Historical API: read action coefficients, then test the cubic identity."""
+    from historical_action import coefficients
+    cp = coefficients(1)
+    P, K = (Fr(1, 2), Fr(1, 3), Fr(-1, 5), Fr(2, 7)), (Fr(2, 3), Fr(-1, 4), Fr(3, 5), Fr(1, 7))
+    Lm = tuple(a + b for a, b in zip(P, K))
+    col3 = {P: (1, 2), K: (2, 3), neg(Lm): (3, 1), neg(P): (2, 1), neg(K): (3, 2), Lm: (1, 3)}
+    md = Modes(col3, NP, PARP, NFP); S = md.S
+    dat = build(md)
+    S2 = dat["S2"]
+    S3 = total_cubic(S, dat, cp, Fr(2, 3), Fr(5, 7))
+    return cp, not bracket(S, S2, S3)
+
+
+def cme_couplings():
     """all cubic coefficients from the master equation, on a numeric colour-ordered mode set"""
     P, K = (Fr(1, 2), Fr(1, 3), Fr(-1, 5), Fr(2, 7)), (Fr(2, 3), Fr(-1, 4), Fr(3, 5), Fr(1, 7))
     Lm = tuple(a + b for a, b in zip(P, K))

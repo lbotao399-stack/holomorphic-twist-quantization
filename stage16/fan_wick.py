@@ -34,7 +34,6 @@ SPECT = 8
 
 
 class Fan:
-    _Gsol = None
     def __init__(self, n, a, p1, T):
         self.n, self.a, self.p1 = n, a, p1
         c, acc = [], neg(p1)
@@ -86,50 +85,18 @@ class Fan:
         return {m: cf for m, cf in self.I.items() if sorted(self.cls[g // nn] for g in m) == want}
 
     def solve_G(self, test_modes):
-        """dbar^* on coordinates (as in stage10/wheel.py): the operator with [Q, G] = q^2"""
-        md, N = self.h.md, self.N
-        xs = sp.symbols("x1:4 y1:5 X1:4 Y1:5")
-        gx, gy, mx, my = xs[0:3], xs[3:7], xs[7:10], xs[10:14]
-
-        def cols(m, sub=None):
-            v1, v2 = sym(vv(m, 0)), sym(vv(m, 1))
-            base = md.idx[m] * md.n
-            out = {}
-            for off, x, y in [(0, gx, gy)] + [(4 + 4 * i, mx, my) for i in range(NF_)]:
-                f0, f1, f2, f3 = (base + off + j for j in range(4))
-                a0, a1, a2, a3 = (base + N + off + j for j in range(4))
-                out[f0] = {f1: x[0] * v1, f2: x[0] * v2}
-                out[f1] = {f3: x[1] * v2}
-                out[f2] = {f3: x[2] * v1}
-                out[a3] = {a1: y[0] * v2, a2: y[1] * v1}
-                out[a1] = {a0: y[2] * v1}
-                out[a2] = {a0: y[3] * v2}
-            if sub:
-                out = {g: {j: gq(sp.nsimplify(sp.expand(c_.subs(sub)))) for j, c_ in col.items()} for g, col in out.items()}
-            return out
-        eqs = []
-        for m0 in (test_modes if Fan._Gsol is None else []):      # the coefficients are universal: solved once
-            Gs = cols(m0)
-            q2 = sum(x * x for x in m0)
-            base = md.idx[m0] * md.n
-            for g in range(base, base + md.n):
-                acc = {}
-                for j, c_ in Gs.get(g, {}).items():
-                    for l, c2 in self.Qcols.get(j, {}).items():
-                        acc[l] = acc.get(l, 0) + c_ * sym(c2)
-                for j, c_ in self.Qcols.get(g, {}).items():
-                    for l, c2 in Gs.get(j, {}).items():
-                        acc[l] = acc.get(l, 0) + sym(c_) * c2
-                acc[g] = acc.get(g, 0) - sp.Rational(q2.numerator, q2.denominator)
-                eqs += [sp.expand(e) for e in acc.values()]
-        if Fan._Gsol is None:
-            sol = sp.solve([e for e in eqs if e != 0], xs, dict=True)
-            assert len(sol) == 1 and len(sol[0]) == len(xs), sol
-            Fan._Gsol = sol[0]
-        sol = [Fan._Gsol]
-        G = {}
-        for m in md.modes:
-            G.update(cols(m, sol[0]))
+        """The free adjoint, checked by the Laplacian in each test mode."""
+        G = dolbeault_adjoint(self.Qcols)
+        md = self.h.md
+        for m in test_modes:
+            for k in range(md.n):
+                g = md.idx[m] * md.n + k
+                acc = {g: gq(-sum(x * x for x in m))}
+                for first, second in ((G, self.Qcols), (self.Qcols, G)):
+                    for j, c in first.get(g, {}).items():
+                        for dest, v in second.get(j, {}).items():
+                            acc[dest] = acc.get(dest, gq(0)) + c * v
+                assert not any(acc.values())
         return G
 
     def edge_ops(self, m):
@@ -167,6 +134,11 @@ class Fan:
         return {mono: gq(sgn)}
 
     def amplitude(self, O, marked):
+        from wick_join import fan_sum
+        self.S = self.h.S
+        return fan_sum(self, O, marked, self.ops.__getitem__, self.h.md.n)
+
+    def amplitude_expanded(self, O, marked):
         S, nn, n = self.h.S, self.h.md.n, self.n
         F, done = O, set()
         for j in range(n + 1):

@@ -3,9 +3,8 @@
 Copy of the Stage 12 engine (stage12/phys.py) with THREE adjoint chiral multiplets and the N=4 superpotentials
     W = tr Phi_1 [Phi_2, Phi_3],   Wbar = tr Phibar_1 [Phibar_2, Phibar_3],
 twisted at xi0 = (1,0), in BV form on colour-ordered momentum modes, gauge Psi = tr c'(d.V + iD).
-Per mode: 12 vector and 3 x 8 chiral fields and their antifields (72 coordinates).  Relative interaction coefficients
-are constrained by the cubic master equation (solve_couplings): the gauge and gauge-matter structures as in Stage 12
-(flavour symmetric), the superpotential as the nullspace combination whose F-terms are those of W (resp. Wbar).
+Per mode: 12 vector and 3 x 8 chiral fields and their antifields (72 coordinates).  Cubic terms are read from
+the action (historical_action.py). The old nullspace calculation is available as cme_couplings().
 The overall superpotential couplings y, ybar are free (total_cubic(..., y, ybar)).
 Enhanced N=4 supersymmetry imposes additional coupling relations after conventions
 are matched. Neither the cubic nor the quartic N=1 master equation fixes them.
@@ -151,6 +150,20 @@ def _match(basis, names, target):
 
 
 def solve_couplings():
+    """Historical API: read action coefficients, then test the cubic identity."""
+    from historical_action import coefficients
+    cp = coefficients(3)
+    P, K = (Fr(1, 2), Fr(1, 3), Fr(-1, 5), Fr(2, 7)), (Fr(2, 3), Fr(-1, 4), Fr(3, 5), Fr(1, 7))
+    Lm = tuple(a + b for a, b in zip(P, K))
+    col3 = {P: (1, 2), K: (2, 3), neg(Lm): (3, 1), neg(P): (2, 1), neg(K): (3, 2), Lm: (1, 3)}
+    md = Modes(col3, NP, PARP, NFP); S = md.S
+    dat = build(md)
+    S2 = dat["S2"]
+    S3 = total_cubic(S, dat, cp, Fr(2, 3), Fr(5, 7))
+    return cp, not bracket(S, S2, S3)
+
+
+def cme_couplings():
     """all cubic coefficients from the master equation, on a numeric colour-ordered mode set"""
     P, K = (Fr(1, 2), Fr(1, 3), Fr(-1, 5), Fr(2, 7)), (Fr(2, 3), Fr(-1, 4), Fr(3, 5), Fr(1, 7))
     Lm = tuple(a + b for a, b in zip(P, K))
@@ -179,7 +192,7 @@ def solve_couplings():
         cps[tag] = {k: v for k, v in zip(names, sol) if v}
     S3 = total_cubic(S, dat, dict(gauge=cv, matter=cg, **cps), Fr(2, 3), Fr(5, 7))
     ok = not bracket(S, S2, S3)
-    solve_couplings.info = info
+    cme_couplings.info = info
     return dict(gauge=cv, matter=cg, **cps), ok
 
 

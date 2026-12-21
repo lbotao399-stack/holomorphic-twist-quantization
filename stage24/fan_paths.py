@@ -128,7 +128,7 @@ def main():
     if odd:
         O = S.mul({(md.eta,): Exact.const(1)}, O)
 
-    def amplitude(marked, ps):
+    def amplitude_expanded(marked, ps):
         F = O
         for j in range(n + 1):
             F = S.mul(F, V[j])
@@ -140,6 +140,15 @@ def main():
                 if not F:
                     return {}
         return S.clean(F)
+
+    from edge_product import evaluator
+    contracted = evaluator(md, V, E, lambda ps, e: DG[ps, e])
+
+    def amplitude(marked, ps):
+        result = contracted(O,marked,ps)
+        if "--expanded-check" in sys.argv:
+            assert not S.sub(result,amplitude_expanded(marked,ps))
+        return result
 
     tsym, tp = sp.Symbol("t"), sp.Symbol("tp")
     res = {"n": n, "word": " ".join(word), "fquad letter": fq, "odd_source_eta": odd, "marked": {}}

@@ -1,7 +1,7 @@
 """Stage 20: the one-loop graphs of the ORIGINAL theory for  Q_1 tr( psi_+  D_{+(a} D_{+b)} phib ),  resolved by
 which physical cubic vertex sits at each of the two interaction vertices and where the marked (heat-kernel) edge is.
 
-Engine of Stage 12 (full physical theory, 40 coordinates per mode, couplings from the master equation), symbolic
+Engine of Stage 12 (full physical theory, 40 coordinates per mode, couplings from the action), symbolic
 momenta, external legs restricted to the letters (class mode), split gauge G_split = iota dbar^* p + q^2 h'
 (Stage 17).  Operator O = Y(-k3) R(p0) X(k1) with X = be (closed representative of psi_+), Y = g (phib) carrying
 the holomorphic derivatives d_a d_b (a, b in {1, 2}).

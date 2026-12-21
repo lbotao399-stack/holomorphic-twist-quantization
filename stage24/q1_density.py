@@ -27,6 +27,8 @@ def run(X, Y, dX="", dY="", Z="g", keys=("G0", "GS")):
     S = md.S
     edges = {e: MC.edge_space(md, e) for e in (1, 2, 3)}
     DG = {key: {e: S.derivation(md.lifted(QP.DATA, key, [f"k{e}", f"-k{e}"])[0], 1) for e in (1, 2, 3)} for key in keys}
+    for key in keys:
+        DG[key]['gauge'] = key
     O = S.mul(S.mul(md.letter(X, "k1", dX), md.letter(Y, "-k3", dY)), md.letter(Z, "p0", ""))
     odd = S.parity(O) == 1
     if odd:
