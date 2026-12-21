@@ -9,6 +9,7 @@
 | Untwisted local action, regulator, source and subtraction prescription | Loop coefficient of the extended Ward variation on that insertion | [Regulated insertion](stage43/SOURCES.md#3-what-to-insert-in-bmhv), [subtract the lower insertions](stage43/SOURCES.md#4-all-orders-and-the-remainder-at-finite-scale) |
 | Restored variation with a variable supersymmetry ghost | Physical supercharge on gauge classes | [Ghost restriction](stage43/DESCENT.md), [current and projection](stage43/OPERATORS.md#2-a-contraction-that-survives-the-quantum-correction) |
 | Invariant holomorphic word | Its representative in the untwisted physical theory | [Tree letters and quantum map](stage43/OPERATORS.md#3-which-composite-represents-a-holomorphic-word), [all contact orders](stage43/CONTACTS.md) |
+| Symmetric covariant jets, requiring that the map preserve both plus translations | The charge in a specified finite physical basis, including a two-loop term on two letters | [Charge and code](stage76/README.md), [composite map](stage76/TRANSFER.md), [central exception](stage76/TRANSFER.md#4-a-single-central-ghost) |
 | A prescribed physical word | Exact part lost by projecting to the holomorphic complex | [Complement formula](stage43/OPERATORS.md#4-exact-part-for-any-original-input), [example in ordinary BMHV](stage70/README.md) |
 | Matched holomorphic jets | All loop orders in the matched coordinates | [Ordered slot rule](stage42/eft/COEFFICIENTS.md), [rational periods](stage42/eft/PERIOD.md), [one specified hatted line](stage54/README.md) |
 | Ordinary Lorenz–Feynman gauge, canonical kinetic terms, polynomial potentials | Lowest possible interaction degree of the projected Ward coefficient at every loop order | [Exhaustion and degree bounds](stage69/COUNT.md), [seven rows and code](stage69/README.md), [direct two-loop check](stage44/README.md) |
@@ -57,7 +58,7 @@ python3 -B research.py check 47 49 50 53
 python3 -B research.py check --all
 ```
 
-The default checks are 43, 69 and 70. The full command runs 42–59, 61–70 and 72–75, including the uncached Stage 46 graphs. [Historical recomputation](stage51/README.md) and the [optional build check](stage71/README.md) have their own commands. The check runner stops on the first failing comparison.
+The default checks are 43, 69 and 70. The full command runs 42–59, 61–70 and 72–76, including the uncached Stage 46 graphs. [Historical recomputation](stage51/README.md) and the [optional build check](stage71/README.md) have their own commands. The check runner stops on the first failing comparison.
 
 | Evaluator | Meaning of inputs | Factors |
 |---|---|---|
