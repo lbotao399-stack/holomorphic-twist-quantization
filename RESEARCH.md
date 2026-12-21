@@ -6,6 +6,7 @@
 
 | Input | Output | Start here |
 |---|---|---|
+| Odd physical heat cut, arbitrary gauge and matter tensors | [All ordered jets and the split affine kernel](stage90/README.md), [one fewer heat line](stage90/PERIOD.md), [covariant scalar–spinor calculation](stage90/CONNECTION.md) |
 | Heat transport with arbitrary invariant superpotentials | [All additions to the covariant map](stage89/README.md), [degree bound](stage89/DEGREE.md), [triangle integral](stage89/TRIANGLE.md), [direct Ward identity](stage89/WARD.md) |
 | Ordered covariant derivatives, all gauge and matter bottom letters | [One-loop heat map](stage88/README.md), [termination from the physical Hessian](stage88/CUTS.md), [curvature commutator](stage88/ORDER.md), [evaluator](stage88/jets.py) |
 | Strict BV bracket in ordinary BMHV with unchanged full inverse | [Single sourced defect](stage87/README.md), [lower subtractions and fixed mean](stage87/SUBTRACTION.md), [covariant antifield contact at every derivative order](stage87/SCALAR.md) |
@@ -69,7 +70,7 @@ python3 -B research.py check 47 49 50 53
 python3 -B research.py check --all
 ```
 
-The default checks are 43, 69 and 70. The full command runs 42–59, 61–70 and 72–89, including the uncached Stage 46 graphs. [Historical recomputation](stage51/README.md) and the [optional build check](stage71/README.md) have their own commands. The check runner stops on the first failing comparison.
+The default checks are 43, 69 and 70. The full command runs 42–59, 61–70 and 72–90, including the uncached Stage 46 graphs. [Historical recomputation](stage51/README.md) and the [optional build check](stage71/README.md) have their own commands. The check runner stops on the first failing comparison.
 
 | Evaluator | Meaning of inputs | Factors |
 |---|---|---|
