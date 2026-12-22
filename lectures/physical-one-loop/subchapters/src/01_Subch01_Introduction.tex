@@ -1,0 +1,112 @@
+\PassOptionsToPackage{dvipsnames}{xcolor}
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.16cm,headheight=16pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,newpxtext,newpxmath,microtype,graphicx,booktabs,fancyhdr,titlesec,xcolor,hyperref}
+\definecolor{ink}{HTML}{123C56}
+\definecolor{sea}{HTML}{006D64}
+\definecolor{rust}{HTML}{B33B1B}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={The physical origin of the one-loop holomorphic differential}}
+\graphicspath{{figures/}{../figures/}{../../figures/}}
+
+\newcommand{\step}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\textcolor{rust}{\thesection}}{.65em}{}
+\titleformat{\subsection}{\Large\bfseries\color{ink}}{\textcolor{rust}{\thesubsection}}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\titlespacing*{\subsection}{0pt}{0pt}{10pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L] {\small\sffamily\color{ink} FOUR-DIMENSIONAL SUPERSYMMETRY}
+\fancyhead[R]{\small\sffamily\color{sea} RENORMALIZED BV THEORY}
+\fancyfoot[L]{\small\sffamily\color{ink} Physical operators and the holomorphic twist}
+\fancyfoot[R]{\sffamily\bfseries\color{rust}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\raggedbottom
+
+\usepackage{amsthm,float,caption,needspace}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\usepackage[breakable,skins]{tcolorbox}
+\newcommand{\Wb}{\bar W}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Khol}{K^{\mathrm{hol}}}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
+\tcolorboxenvironment{proof}{breakable,colback=sea!3,colframe=sea!70,leftrule=1pt,rightrule=0pt,toprule=0pt,bottomrule=0pt,sharp corners,boxsep=1pt}
+\newenvironment{summaryblock}[1]{\step{#1}}{\par}
+\captionsetup{font={small,sf},labelfont={bf,color=sea},skip=4pt}
+\setlength{\intextsep}{6pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+
+
+\renewcommand{\refname}{Sources}\widowpenalty=10000\clubpenalty=10000
+
+% --- Imported cross-subchapter master labels & synced equations ---
+\makeatletter
+\newlabel{fig:subtract}{{2}{4}{The bubble, the source subtraction at scale $\mu $ and one boundary placement at time $\varepsilon $}{}{}}
+\newlabel{fig:collapse}{{3}{5}{The numerator $q^2$ cancels the massless pole. The two endpoints carry opposite signs}{}{}}
+\newlabel{fig:contact}{{4}{6}{The possible complementary bubble contains a contact and a BV mark. A retained line pairs $b$ with $c$ or $\beta $ with $\gamma $}{}{}}
+\newlabel{fig:marks}{{5}{8}{Red fixes the heat time at $\varepsilon $. The double mark carries one extra time and the zero-time subtraction}{}{}}
+\newlabel{fig:ct-trio-locking}{{6}{8}{The cross on the output is $-(s_0\mathcal {O})_1^{\mathrm {CT}}$. Its sign follows by moving the renormalized tree variation to the input side}{}{}}
+\newlabel{fig:sites}{{7}{9}{Identifying $r$ slots creates $r-1$ independent cycles. Three slots require at least two loops}{}{}}
+\newlabel{fig:pairs}{{8}{10}{The two scalar attachments give $1/6$. The spinor-scalar pair also contains $\log (3/2)$}{}{}}
+\newlabel{fig:shift}{{9}{10}{The solid curve is the scalar weight. The dashed extension gives $u$ for $b,\beta ,w$}{}{}}
+\newlabel{fig:konishi-combined}{{10}{14}{The bottom vertex is the operator. Each single cut contributes $\alpha _j\det (p,k)$ before the heat Jacobian}{}{}}
+\newlabel{fig:simplex}{{11}{14}{Each sector has area $1/6$. Its smallest fraction $\alpha _j$ cancels the apparent pole}{}{}}
+\newlabel{fig:ward}{{12}{16}{With the common tensor and $1/(16\pi ^2)$ removed, the first coefficient equals the second minus the third}{}{}}
+\newlabel{fig:current}{{13}{17}{The three terms in $Q_1^{\rm phys}$. Crosses locate the changes of the projection and source}{}{}}
+\newlabel{fig:route}{{14}{19}{The maps $F$ and $G$ use opposite paths through the physical complex}{}{}}
+\makeatother
+
+\begin{document}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\setcounter{section}{0}
+
+\noindent{\footnotesize\sffamily\bfseries\color{NavyBlue!80!black}The physical origin of the one-loop holomorphic differential \hfill SUB-CHAPTER 1}\par\vspace{2pt}\noindent{\color{NavyBlue!35!white}\hrule height 0.6pt}\vspace{6pt}
+\section{Introduction}
+A student who has renormalized $\bar\phi_i\bar\phi_j$ knows that two scalar propagators can end on the same vertex.
+Their integral diverges logarithmically.
+Now choose a nilpotent supersymmetry generator, and identify operators which differ by its variation.
+A description using holomorphic fields has no scalar propagator of this kind.
+Where did its counterterm go?
+
+A second difficulty comes from the gauge field $A_\mu$.
+Expanding $\nabla_\mu=\partial_\mu-iA_\mu$ produces an extra field at the insertion.
+After projection that field has zero image, yet it can contract with a second field at the same point.
+Deleting it before integration changes the answer.
+Figure~\ref{fig:overview} separates the calculations.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{opening.pdf}
+\caption{The bubble of $\bar\phi_i\bar\phi_j$, its local subtraction and a Ward triangle. A cross marks a local vertex.}\label{fig:overview}
+\end{figure}
+\begin{summaryblock}{Overview of the comparison}
+Fix the physical and holomorphic action couplings by the same normalization conditions.
+On operators annihilated by the classical charge, the difference between the two one-loop answers is the classical variation of a calculable local operator.
+The two charges therefore act identically on equivalence classes.
+\end{summaryblock}
+
+Write the charge as $Q_0+\hbar Q_1$ through one loop.
+The classical classes are $\ker Q_0/\operatorname{im}Q_0$.
+The identity $Q_0Q_1+Q_1Q_0=0$ makes $Q_1$ well defined there.
+
+Readers already familiar with renormalized BV theory may skip the first calculation in Section~2.
+Section~3 follows a propagator and its counterterm through projection.
+Sections~4 and 5 compute the map on products.
+Section~6 computes the charge from a triangle.
+Section~7 proves the comparison and tests a finite coupling change.
+The appendix fixes the spinor signs.
+
+\href{https://github.com/lbotao399-stack/holomorphic-twist-quantization/blob/research/physical-bmhv-twists-20261220/lectures/physical-one-loop/notation.md}{Gauge conventions}\quad
+\href{file:///Users/libotao/.gemini/antigravity/scratch/all-loop-v3-chapter-review/chapters/ch02_summary.tex}{Antigravity notation, chapter 2, line 14}\quad
+\href{file:///Users/libotao/.gemini/antigravity/scratch/all-loop-v3-chapter-review/chapters/ch03_holomorphic_twist.tex}{Component dictionary, chapter 3}
+
+\clearpage
+\fontsize{10.35}{12.5}\selectfont
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+
+\end{document}

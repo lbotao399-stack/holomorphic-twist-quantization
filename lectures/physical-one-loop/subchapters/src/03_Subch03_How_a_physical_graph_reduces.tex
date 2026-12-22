@@ -1,0 +1,282 @@
+\PassOptionsToPackage{dvipsnames}{xcolor}
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.16cm,headheight=16pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,newpxtext,newpxmath,microtype,graphicx,booktabs,fancyhdr,titlesec,xcolor,hyperref}
+\definecolor{ink}{HTML}{123C56}
+\definecolor{sea}{HTML}{006D64}
+\definecolor{rust}{HTML}{B33B1B}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={The physical origin of the one-loop holomorphic differential}}
+\graphicspath{{figures/}{../figures/}{../../figures/}}
+
+\newcommand{\step}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\textcolor{rust}{\thesection}}{.65em}{}
+\titleformat{\subsection}{\Large\bfseries\color{ink}}{\textcolor{rust}{\thesubsection}}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\titlespacing*{\subsection}{0pt}{0pt}{10pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L] {\small\sffamily\color{ink} FOUR-DIMENSIONAL SUPERSYMMETRY}
+\fancyhead[R]{\small\sffamily\color{sea} RENORMALIZED BV THEORY}
+\fancyfoot[L]{\small\sffamily\color{ink} Physical operators and the holomorphic twist}
+\fancyfoot[R]{\sffamily\bfseries\color{rust}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\raggedbottom
+
+\usepackage{amsthm,float,caption,needspace}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\usepackage[breakable,skins]{tcolorbox}
+\newcommand{\Wb}{\bar W}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Khol}{K^{\mathrm{hol}}}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
+\tcolorboxenvironment{proof}{breakable,colback=sea!3,colframe=sea!70,leftrule=1pt,rightrule=0pt,toprule=0pt,bottomrule=0pt,sharp corners,boxsep=1pt}
+\newenvironment{summaryblock}[1]{\step{#1}}{\par}
+\captionsetup{font={small,sf},labelfont={bf,color=sea},skip=4pt}
+\setlength{\intextsep}{6pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+
+
+\renewcommand{\refname}{Sources}\widowpenalty=10000\clubpenalty=10000
+
+% --- Imported cross-subchapter master labels & synced equations ---
+\makeatletter
+\newlabel{fig:overview}{{1}{1}{The bubble of $\bar \phi _i\bar \phi _j$, its local subtraction and a Ward triangle. A cross marks a local vertex}{}{}}
+\newlabel{fig:subtract}{{2}{4}{The bubble, the source subtraction at scale $\mu $ and one boundary placement at time $\varepsilon $}{}{}}
+\newlabel{fig:marks}{{5}{8}{Red fixes the heat time at $\varepsilon $. The double mark carries one extra time and the zero-time subtraction}{}{}}
+\newlabel{fig:ct-trio-locking}{{6}{8}{The cross on the output is $-(s_0\mathcal {O})_1^{\mathrm {CT}}$. Its sign follows by moving the renormalized tree variation to the input side}{}{}}
+\newlabel{fig:sites}{{7}{9}{Identifying $r$ slots creates $r-1$ independent cycles. Three slots require at least two loops}{}{}}
+\newlabel{fig:pairs}{{8}{10}{The two scalar attachments give $1/6$. The spinor-scalar pair also contains $\log (3/2)$}{}{}}
+\newlabel{fig:shift}{{9}{10}{The solid curve is the scalar weight. The dashed extension gives $u$ for $b,\beta ,w$}{}{}}
+\newlabel{fig:konishi-combined}{{10}{14}{The bottom vertex is the operator. Each single cut contributes $\alpha _j\det (p,k)$ before the heat Jacobian}{}{}}
+\newlabel{fig:simplex}{{11}{14}{Each sector has area $1/6$. Its smallest fraction $\alpha _j$ cancels the apparent pole}{}{}}
+\newlabel{fig:ward}{{12}{16}{With the common tensor and $1/(16\pi ^2)$ removed, the first coefficient equals the second minus the third}{}{}}
+\newlabel{fig:current}{{13}{17}{The three terms in $Q_1^{\rm phys}$. Crosses locate the changes of the projection and source}{}{}}
+\newlabel{fig:route}{{14}{19}{The maps $F$ and $G$ use opposite paths through the physical complex}{}{}}
+\makeatother
+
+\begin{document}
+\setcounter{figure}{2}
+\setcounter{table}{0}
+\setcounter{section}{2}
+
+\noindent{\footnotesize\sffamily\bfseries\color{NavyBlue!80!black}The physical origin of the one-loop holomorphic differential \hfill SUB-CHAPTER 3}\par\vspace{2pt}\noindent{\color{NavyBlue!35!white}\hrule height 0.6pt}\vspace{6pt}
+\section{How a physical graph reduces}
+Choose the heat splitting in the appendix. Let $M$ be the linear part of the combined BV variation, including the equations of motion on antifields. The projector $\Pi$ keeps the free Dolbeault fields and $h$ reverses the discarded pairs.
+The free identity is $Mh+hM=1-\Pi$, with $h\Pi=\Pi h=h^2=0$.
+The standard heat gauge $G_0$ satisfies $MG_0+G_0M=q^2$.
+The split heat gauge is $\Pi G_0\Pi+q^2h$.
+Figure~\ref{fig:collapse} shows how the complementary propagator loses its massless pole.
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{collapse.pdf}
+\caption{The numerator $q^2$ cancels the massless pole. The two endpoints carry opposite signs.}\label{fig:collapse}
+\end{figure}
+On every such line
+\[
+ q^2\int_\varepsilon^L e^{-tq^2}\,dt=e^{-\varepsilon q^2}-e^{-Lq^2}.
+\]
+The Wick contraction at the output adds the long endpoint with the opposite sign.
+Expand the remaining short lines and contract each connected component to one vertex.
+Keeping a source on that component gives the corresponding operator vertex.
+An order-one action counterterm contributes on a tree, since a cycle through it has total order two.
+
+\step{Why the auxiliary coefficient is one third}
+The heat splitting uses the linear combination $\psi_+^i+i\sqrt2\,\bar{\mathcal F}^{\ddagger i}$.
+In the two free coordinates the row is $(1,i\sqrt2)$.
+The minimal-norm section is the conjugate column divided by $1+2$, namely $\binom{1}{-i\sqrt2}/3$.
+Thus the projected $\psi_+$ is $i\sqrt2\beta/3$.
+To compute the contact apply $Mh+hM=1-\Pi$ to $\psi_+$ and use $M\psi_+=i\sqrt2\mathcal F$, $h\psi_+=0$.
+\[
+ h\mathcal F^i=
+ \frac{1}{i\sqrt2}\left(\psi_+^i-
+ \frac{\psi_+^i+i\sqrt2\bar{\mathcal F}^{\ddagger i}}{3}\right)
+ =-\frac{i\sqrt2}{3}\psi_+^i-\frac13\bar{\mathcal F}^{\ddagger i}.
+\]
+The second term contracts with $\bar{\mathcal F}_j$ to give $-\delta^i{}_j/3$ in the Wick line.
+Attaching $\bar{\mathcal F}_j\bar W^j$ yields
+\[
+ \mathcal F^i\big|_{\rm split\ tree}=-\bar W^i/3,\qquad
+ \mathcal F^i\big|_{\rm on\ shell}=-\bar W^i .
+\]
+The first equality concerns an internal response.
+The second follows by varying the original action.
+Their difference is exactly why eliminating auxiliaries inside individual graphs changes this map.
+
+
+\step{Why an external Wick contraction is allowed}
+On a product of two fields the commutator of $M$ with contraction by the long complementary line replaces $h$ by $Mh+hM=1-\Pi$.
+This is exactly the difference between the full and retained heat BV pairings at time $L$.
+All these contractions have constant coefficients, so their next commutator vanishes.
+Exponentiating therefore intertwines the two heat differentials.
+The long endpoint cancels graph by graph even at a labelled insertion.
+In a connected graph, collapsing a complementary component preserves the sum of its loop number and that of the collapsed graph, by counting edges minus vertices.
+
+
+\step{The scalar numerator in Section 2}
+In the free scalar block the physical line has numerator one.
+At the split endpoint it vanishes, since $\Pi\phi=h\phi=0$.
+Its mixed block therefore carries $1-t$ along the first gauge interval.
+The short variation differentiates the other mixed line and supplies $\varepsilon$.
+For either placement the surviving heat integral is exactly $(1-t)\int_\varepsilon^L\varepsilon\,d\ell/(\ell+\varepsilon)^2$.
+
+\needspace{7\baselineskip}
+\subsection{Which counterterms survive the projection?}
+Give $\phi,\psi_-$ weight $1$, their antifields weight $-1$ and all other slots weight zero.
+Split lines and a BV mark pair opposite weights.
+External slots surviving projection have nonpositive weight.
+A chiral vertex of valence $k$ has weight $k-1$ in both $\mathcal F\phi^{k-1}$ and $\psi_+\psi_-\phi^{k-2}$.
+The remaining vertices have nonnegative weight.
+Thus
+\[
+ 0\le\sum_{\substack{v\\\text{bulk vertices}}}\mathrm{weight}(v)
+ =\sum_{\substack{j\\\text{external legs}}}\mathrm{weight}(j)\le0 .
+\]
+No chiral vertex remains in these projected split graphs.
+Several physical propagators violate this weight before the change of gauge.
+Figure~\ref{fig:contact} distinguishes a mixed cycle from a retained one.
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{contact.pdf}
+\caption{The possible complementary bubble contains a contact and a BV mark. A retained line pairs $b$ with $c$ or $\beta$ with $\gamma$.}\label{fig:contact}
+\end{figure}
+
+\step{Removing the complementary lines}
+A plus connection has zero split line and zero projection.
+Pairing $A_+$ with $A^\ddagger$ leaves another $A_+$ and the ghost.
+This excludes both gauge quartics, using the weight argument for the matter quartic.
+In the weight-zero cubics, each monomial contains at most one slot from the contact list below.
+With its other slots projected any such end comes from $\bar{\mathcal F}\bar W'$ or its antifield completion.
+It needs $\mathcal F$ opposite.
+Each remaining $\mathcal F$ occurs together with its antifield in the gauge rotation, and that antifield requires a mark against $\mathcal F$.
+
+Delete all retained lines, including those on mixed cycles.
+Every end of a complementary edge must therefore also carry the unique complementary mark.
+This leaves a two-vertex bubble.
+
+To check the bubble, open one slot at each end of its heat mark.
+Each marked pair must be a field and its own antifield.
+For the other line the contact list from $h$ in the appendix, omitting reversals and the noninteracting multiplier pair, is
+\[
+\begin{array}{c|l}
+\text{first slot}&\text{partners}\\
+\bar\lambda&A^\ddagger\\
+D&\lambda^{\ddagger+}\\
+\psi_-&\phi^\ddagger\\
+\mathcal F&\bar{\mathcal F},\ \psi^{\ddagger+}\\
+\lambda^{\ddagger+}&\lambda^{\ddagger+},\ c'^\ddagger
+\end{array}
+\]
+The $c'^\ddagger$ slot has no interaction.
+In the first row $A^\ddagger$ requires $A,c_{\rm gh}$, whereas the $\bar\lambda$ vertex has neither $A^\ddagger$ nor $c_{\rm gh}^\ddagger$ left.
+In the next two rows the antifield requires respectively $\lambda_+$ or $\phi$ together with the ghost.
+A partner containing $D$ or $\psi_-$ supplies neither required dual.
+The auxiliary row was excluded above.
+Two $\lambda^{\ddagger+}$ ends leave no compatible dual pair.
+The nonlinear rigid $\lambda^{\ddagger+}$ vertex can also leave two connections, whose duals are absent on the opposite $D$ or $\lambda^{\ddagger+}$ end.
+Thus the complementary bubble vanishes.
+The self-mark vanishes by $C^A{}_{AB}=0$ and the matter supertrace $1-2+1=0$.
+
+\step{Apply subtractions with every external slot open}
+For a divergent scalar coefficient $a(\varepsilon)$, let $T$ be its open tensor and $B$ any cutoff-independent external differential operator.
+\[
+ B\big(a(\varepsilon)T-a(\varepsilon)T\big)=0 .
+\]
+This identity applies recursively to subtractions with outside heat times held independent.
+An independent finite vertex may have two complementary ends.
+
+\needspace{7\baselineskip}
+\subsection{The subtraction degree and two power divergences}
+For a one-loop integration containing $r$ ordinary second-order denominators and loop numerator degree $m$, the superficial momentum degree is $4+m-2r$.
+Each external Taylor derivative lowers that homogeneous degree by one.
+
+An auxiliary contact has no denominator.
+For example, with symmetric $C^{kl}(\gamma)$, couple $\mathcal F^i\mathcal F^j$ to the test vertex $\bar{\mathcal F}_k\bar{\mathcal F}_l C^{kl}/2$.
+This tests a possible local term, independently of whether it is generated.
+\[
+\begin{aligned}
+ &\frac{2}{2}\left(-\frac13\right)^2 C^{ij}(p)
+ \int\frac{d^4q}{(2\pi)^4}e^{-\varepsilon(q^2+(q-p)^2)}
+ =\frac{C^{ij}(p)}{16\pi^2}\frac{e^{-\varepsilon p^2/2}}{36\varepsilon^2},\\
+ &\lim_{\varepsilon\downarrow0}
+ \left[\frac{e^{-\varepsilon p^2/2}}{36\varepsilon^2}
+ -\frac1{36\varepsilon^2}+\frac{p^2}{72\varepsilon}\right]
+ =\frac{(p^2)^2}{288}.
+\end{aligned}
+\]
+The Taylor degrees are zero, two and four.
+If the test vertex already carries one power of $\hbar$, this cycle first contributes at order $\hbar^2$.
+
+\step{Sharper counting for all holomorphic derivatives}
+Open the source on two ends.
+For $n$ background Hessians the uncut cycle has $n+1$ lines.
+Write $T$ for total heat time and $d$ for the polynomial degree in the two minus loop components.
+The plus components $x,y$ and minus components $l,m$ have centered covariances
+\[
+ \langle xm\rangle=1/T,\qquad \langle yl\rangle=-1/T,\qquad
+ \langle xx\rangle=\langle xy\rangle=\langle yy\rangle=0 .
+\]
+Consequently $l^i m^j$ acting on a plus polynomial contracts at highest degree as $(-1)^i T^{-i-j}\partial_y^i\partial_x^j$ evaluated at the Gaussian mean.
+Adding plus derivatives cannot raise $d$.
+The radial powers are
+\[
+\begin{array}{rcl}
+ \text{uncut cycle}&T^{n-2-d}\,dT&\text{logarithm at }d=n-1,\\
+ \text{ordinary Ward cut}&T^{n-3-d}\,dT&\text{can survive for }d\ge n-2,\\
+ \text{gauge transport}&T^{n-2-d}\,dT&\text{can survive for }d\ge n-1 .
+\end{array}
+\]
+Indeed $n+1$ times supply $T^n$, the Gaussian gives $T^{-2}$, fixing a time removes one power, and transport supplies one time.
+For a time fixed at $\varepsilon$ the corresponding bound uses $\varepsilon\le T$.
+Below threshold the two cut evaluations cancel by dominated convergence.
+
+
+\step{Logarithmic residues on completed ends}
+The following residues multiply $\log(1/(\varepsilon\mu^2))/(16\pi^2)$ in the physical graph.
+Add their negatives to the source.
+Keep the external auxiliary field open until subtraction.
+The entries displayed here are the bottom images after that operation.
+For zero additional derivatives the three potential residues are
+\[
+\begin{array}{c|l}
+ \text{ends, named by their tree images}&\text{residue}\\
+ \gamma_i,\gamma_j&-W_{ijk}(0)\bar W^k/3\\
+ \beta^i,\gamma_j&-\bar W^{ik}W_{kjl}(0)\beta^l/3\\
+ b_A,\gamma_j&-i(t_A)^k{}_m\beta^m W_{kjl}(0)\beta^l/3
+\end{array}
+\]
+Here $\bar W^{ik}=\partial^2\bar W/(\partial\gamma_i\partial\gamma_k)$.
+For the second row the spin numerator is $ly-mx$.
+It contracts to $-2/T$, and the three heat fractions have simplex area $1/2$.
+This gives $-1$ multiplying the remaining $1/3$ from the spinor section.
+The curvature row uses the same contraction with the indicated generator.
+
+Lower $C_{ABC}=\delta_{AD}C^D{}_{BC}$ and raise indices with $\delta^{AB}$.
+For two plus connections in dotted order $\dot+,\dot-$ the ordinary logarithmic coefficient is $8g^4 C^{AB D}b_D$.
+
+Thus the quadratic part of the completed curvature gives
+\[
+ -\frac{\delta_{AF}}{4g^2} C^F{}_{BC}
+      \,8g^4 C^{BC D} b_D
+ =-2g^2 C_{ABC}C^{DBC} b_D .
+\]
+This is an insertion residue, before bulk field renormalization.
+The connected two-letter gauge residue without active connections vanishes.
+Its numerator is alternating in the output symbol $p$ and the loop plus symbol $q$, whose mean is $up$.
+
+At the split endpoint the potential and connection rows above vanish.
+Every remaining logarithmic numerator contains $\det(p,up)=0$ even with a polynomial in plus symbols.
+A cycle with more retained propagators has no minus numerator to compensate its extra radial powers.
+The projected tadpoles vanish.
+The Ward cut loses a radial power and can remain finite and nonzero.
+
+
+\clearpage
+\fontsize{10.95}{13.6}\selectfont
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+
+\end{document}

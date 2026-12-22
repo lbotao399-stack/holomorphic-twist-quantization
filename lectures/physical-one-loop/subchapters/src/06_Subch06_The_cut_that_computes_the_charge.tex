@@ -1,0 +1,266 @@
+\PassOptionsToPackage{dvipsnames}{xcolor}
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.16cm,headheight=16pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,newpxtext,newpxmath,microtype,graphicx,booktabs,fancyhdr,titlesec,xcolor,hyperref}
+\definecolor{ink}{HTML}{123C56}
+\definecolor{sea}{HTML}{006D64}
+\definecolor{rust}{HTML}{B33B1B}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={The physical origin of the one-loop holomorphic differential}}
+\graphicspath{{figures/}{../figures/}{../../figures/}}
+
+\newcommand{\step}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\textcolor{rust}{\thesection}}{.65em}{}
+\titleformat{\subsection}{\Large\bfseries\color{ink}}{\textcolor{rust}{\thesubsection}}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\titlespacing*{\subsection}{0pt}{0pt}{10pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L] {\small\sffamily\color{ink} FOUR-DIMENSIONAL SUPERSYMMETRY}
+\fancyhead[R]{\small\sffamily\color{sea} RENORMALIZED BV THEORY}
+\fancyfoot[L]{\small\sffamily\color{ink} Physical operators and the holomorphic twist}
+\fancyfoot[R]{\sffamily\bfseries\color{rust}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\raggedbottom
+
+\usepackage{amsthm,float,caption,needspace}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\usepackage[breakable,skins]{tcolorbox}
+\newcommand{\Wb}{\bar W}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Khol}{K^{\mathrm{hol}}}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
+\tcolorboxenvironment{proof}{breakable,colback=sea!3,colframe=sea!70,leftrule=1pt,rightrule=0pt,toprule=0pt,bottomrule=0pt,sharp corners,boxsep=1pt}
+\newenvironment{summaryblock}[1]{\step{#1}}{\par}
+\captionsetup{font={small,sf},labelfont={bf,color=sea},skip=4pt}
+\setlength{\intextsep}{6pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+
+
+\renewcommand{\refname}{Sources}\widowpenalty=10000\clubpenalty=10000
+
+% --- Imported cross-subchapter master labels & synced equations ---
+\makeatletter
+\newlabel{fig:overview}{{1}{1}{The bubble of $\bar \phi _i\bar \phi _j$, its local subtraction and a Ward triangle. A cross marks a local vertex}{}{}}
+\newlabel{fig:subtract}{{2}{4}{The bubble, the source subtraction at scale $\mu $ and one boundary placement at time $\varepsilon $}{}{}}
+\newlabel{fig:collapse}{{3}{5}{The numerator $q^2$ cancels the massless pole. The two endpoints carry opposite signs}{}{}}
+\newlabel{fig:contact}{{4}{6}{The possible complementary bubble contains a contact and a BV mark. A retained line pairs $b$ with $c$ or $\beta $ with $\gamma $}{}{}}
+\newlabel{fig:marks}{{5}{8}{Red fixes the heat time at $\varepsilon $. The double mark carries one extra time and the zero-time subtraction}{}{}}
+\newlabel{fig:ct-trio-locking}{{6}{8}{The cross on the output is $-(s_0\mathcal {O})_1^{\mathrm {CT}}$. Its sign follows by moving the renormalized tree variation to the input side}{}{}}
+\newlabel{fig:sites}{{7}{9}{Identifying $r$ slots creates $r-1$ independent cycles. Three slots require at least two loops}{}{}}
+\newlabel{fig:pairs}{{8}{10}{The two scalar attachments give $1/6$. The spinor-scalar pair also contains $\log (3/2)$}{}{}}
+\newlabel{fig:shift}{{9}{10}{The solid curve is the scalar weight. The dashed extension gives $u$ for $b,\beta ,w$}{}{}}
+\newlabel{fig:current}{{13}{17}{The three terms in $Q_1^{\rm phys}$. Crosses locate the changes of the projection and source}{}{}}
+\newlabel{fig:route}{{14}{19}{The maps $F$ and $G$ use opposite paths through the physical complex}{}{}}
+\makeatother
+
+\begin{document}
+\setcounter{figure}{9}
+\setcounter{table}{0}
+\setcounter{section}{5}
+
+\noindent{\footnotesize\sffamily\bfseries\color{NavyBlue!80!black}The physical origin of the one-loop holomorphic differential \hfill SUB-CHAPTER 6}\par\vspace{2pt}\noindent{\color{NavyBlue!35!white}\hrule height 0.6pt}\vspace{6pt}
+\section{The cut that computes the charge}
+Apply the ordinary BV variation to the physical graph before changing gauge.
+In the Konishi insertion the completed spinor and scalar couple to two gauge vertices.
+The three surviving split placements have two propagators and one heat kernel.
+Assign shifts $s_0=0,s_1=p,s_2=p+k$ in cyclic order.
+Set $\det(p,k)=p_{\dot+}k_{\dot-}-p_{\dot-}k_{\dot+}$.
+Figure~\ref{fig:konishi-combined} shows the three cuts of the Konishi triangle.
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{cuts.pdf}
+\caption{The bottom vertex is the operator. Each single cut contributes $\alpha_j\det(p,k)$ before the heat Jacobian.}\label{fig:konishi-combined}
+\end{figure}
+Write $\alpha_i$ for the three heat times divided by their sum $T$.
+Completing the square fixes the mean $\bar q=\alpha_1p+\alpha_2(p+k)$.
+Two plus components have zero covariance.
+For cyclic $(j,l,m)$ the oriented numerator becomes
+\[
+ \det(\bar q-s_l,\bar q-s_m)=\alpha_j\det(p,k).
+\]
+For example $\det(\bar q-p,\bar q-p-k)=(1-\alpha_1-\alpha_2)\det(p,k)$.
+At zero time on line $j$ this vanishes.
+Write $+\Khol_\eps$ for the surviving term, the retained heat pairing at time $\eps$.
+For the physical triangle before projection a constant numerator can survive at zero time, as in Section~6.2.
+At time $\varepsilon$ the other times are at least $\varepsilon$ and
+\[
+ T=\frac{\varepsilon}{\alpha_j},\qquad
+ \frac{dt_l\,dt_m}{T^2}
+ =\frac{\varepsilon^2}{\alpha_j^3}\frac{\alpha_j^2}{\varepsilon^2}
+ \,d\alpha_1\,d\alpha_2 .
+\]
+The three integration domains in Figure~\ref{fig:simplex} cover the full simplex.
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{simplex.pdf}
+\caption{Each sector has area $1/6$. Its smallest fraction $\alpha_j$ cancels the apparent pole.}\label{fig:simplex}
+\end{figure}
+The common momentum kernel, before attaching the ordered vertex tensors, is therefore
+\[
+ \boxed{\frac{\det(p,k)}{16\pi^2}
+ \int_{\Delta}J\big(\alpha_1p+\alpha_2(p+k)\big)\,d\alpha_1d\alpha_2 .}
+\]
+At fixed $L$, $(t_l/\eps,t_m/\eps)$ runs through $[1,\,L/\eps]^2$, tending to $[1,\infty)^2$ as $\eps$ decreases to zero. The finite upper time truncates a shrinking strip of the simplex.
+After cancellation the integrand is bounded there at fixed external momenta, so that strip contributes zero in the limit.
+
+\clearpage
+\fontsize{10.95}{13.6}\selectfont
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+
+\needspace{7\baselineskip}
+\subsection{Attaching the two vertices}
+The action left by the projected contractions uses $\Omega=2dx^{+\dot+}\wedge dx^{+\dot-}$ and selects exterior degree two in $dx^{-\dot a}$.
+With $\bar\partial$ the antiholomorphic differential, it is
+\[
+ -\int\Omega\wedge\left[
+ b_A\left(\bar\partial c^A+\tfrac12 C^A{}_{BC}c^Bc^C\right)
+ +\left(\bar\partial\gamma_i+i\gamma_j(t_A)^j{}_i c^A\right)\beta^i
+ +\bar W(\gamma)\right]_{(0,2)} .
+\]
+Use the following four polynomials for the two opened vertices.
+\[
+\begin{aligned}
+ Q_0c^A&=\tfrac12 C^A{}_{BC}c^Bc^C,&
+ Q_0 b_A&=C^C{}_{AB}c^B b_C+i\gamma_j(t_A)^j{}_i\beta^i,\\
+ Q_0\gamma_i&=i\gamma_j(t_A)^j{}_i c^A,&
+ Q_0\beta^i&=-ic^A(t_A)^i{}_j\beta^j-\bar W^i .
+\end{aligned}
+\]
+For each selected pair take the ordered Hessian of each gauge polynomial, a left derivative of a right derivative.
+Join the second index of the first Hessian to the first of the next.
+The ordered pairings $(c^A,b_B)$ and $(\gamma_i,\beta^j)$ are $-\delta^A{}_B$ and $-\delta_i{}^j$.
+Their reversals are positive.
+Keep the free letters in path order, average the two orientations with the graded permutation sign and apply the triangle kernel.
+For a potential take $-\bar W^i$ at a selected $\beta^i$, open one scalar occurrence against the next Hessian and leave the others at the first vertex.
+Count that distinguished orientation once.
+
+\step{One explicit physical matrix element}
+For arbitrary $W,\bar W$ keep the two indices of the Konishi operator open.
+With $I,J$ labelling matter components, $\mathcal{O}_{\mathrm{Kon},I}{}^J=\beta^J\gamma_I$.
+The tree output modulo rotations is $-\bar W^J\gamma_I$.
+The potential cannot supply the second Hessian in its one-loop triangle, since the scalar variation contains no $\beta$ to pair with an opened scalar.
+For $\beta^i,\gamma_j$ the two matter vertices leave $(t_A t_B)^i{}_j$ and two ghosts.
+The area is $1/2$.
+The antisymmetric derivative and the odd ordering give
+\[
+\begin{aligned}
+ Q_1^{\rm hol}(\beta^i\gamma_j)
+ &=\frac{(t_A t_B)^i{}_j}{64\pi^2}
+ \left(\partial_{+\dot+}c^A\partial_{+\dot-}c^B-
+ \partial_{+\dot-}c^A\partial_{+\dot+}c^B\right)\\
+ &=\frac{(t_A t_B)^i{}_j}{16\pi^2}w_{\dot a}^A w^{B\dot a}.
+\end{aligned}
+\]
+For $\bar W=0$, multiply the spinor by $i\sqrt2$ and contract its matter index.
+The physical matrix element on the resulting class is
+\[
+ [Q_1^{\rm phys}(\psi_+^i\bar\phi_i)]
+ \longleftrightarrow
+ \frac{i\sqrt2}{16\pi^2}\operatorname{tr}(t_A t_B)[w_{\dot a}^Aw^{B\dot a}].
+\]
+There is no explicit $g^2$ in this coefficient with the geometric gauge field.
+
+
+\step{Worked exercise}
+Replace the scalar of the invariant insertion by an equivariant polynomial $u_i(\gamma)$.
+The spinor can pair with each scalar occurrence.
+By differentiating the polynomial, find the sum of all these diagrams.
+
+\textit{Solution.}
+Move $\beta^i$ to the first slot, select $\gamma_j$ and leave every spectator in place.
+The product rule gives
+\[
+ Q_1^{\rm hol}\big(\beta^i u_i(\gamma)\big)
+ =\frac{(t_A t_B)^i{}_j}{16\pi^2}
+ \frac{\partial u_i}{\partial\gamma_j}\, w_{\dot a}^A w^{B\dot a}.
+\]
+The tree term is $-u_i\bar W^i$.
+The relative ghost terms cancel by equivariance.
+
+\step{One derivative before projection}
+At zero potentials, the physical insertion $(\nabla_{+\dot{a}}\beta)^i\gamma_i$ contains $-iA_{+\dot a}^C(t_C)^i{}_j\beta^j\gamma_i$.
+The difference of the physical and split cuts on this connection, before the external corrections of Section~7, is
+\[
+ -\frac{ig^2}{16\pi^2}\partial_{+\dot a}c^C\,\gamma_i\,\delta^{AB}
+ \left[(1-4\log(3/2))t_A t_C t_B
+ -(\tfrac12-\log(3/2))t_A t_B t_C\right]^i{}_j\beta^j .
+\]
+The two spinor orders each contribute $1/2-\log(3/2)$ to the first product, and the scalar contributes $-2\log(3/2)$.
+The second product comes from the commutator at the adjoint vertex.
+Moving the derivative to the dual scalar reverses this contact, as required for the derivative of the singlet.
+
+\clearpage
+\fontsize{10.95}{13.6}\selectfont
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+
+\needspace{7\baselineskip}
+\subsection{An independent nonlinear Ward calculation}
+Isolate the physical triangle $\Gamma^{\mathrm{std}}_{\mathcal{O},W\Wb}$ with one vertex of each potential and no gauge vertex.
+Open $\beta^i,\gamma_j$ at the coefficient of $\bar W^{ik}W_{kjl}(0)\bar W^l$.
+The $\bar{\mathcal F}^{\ddagger i}$ term in the first source pairs with $\bar{\mathcal F}_i$ at the barred vertex.
+Two scalar propagators then meet the chiral Hessian.
+The outgoing auxiliary contributes $-\bar W^l/3$.
+Figure~\ref{fig:ward} compares the two calculations with the same external tensor.
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{ward.pdf}
+\caption{With the common tensor and $1/(16\pi^2)$ removed, the first coefficient equals the second minus the third.}\label{fig:ward}
+\end{figure}
+On the sector with line zero shortest put $r=1-\alpha_0$ and $v=\alpha_2/r$.
+Then $r\ge r_0=1/(1+\min(v,1-v))$.
+The two scalar propagators give $r\,dr\,dv/(1-r)$.
+For the zero-time subtraction the total heat time changes by a factor $r$, so $r$ in the numerator becomes $r^{-1}$.
+With the common tensor removed, the spinor contribution is
+\[
+\begin{aligned}
+ \mathcal{A}(\Gamma^{\mathrm{std}}_{\mathcal{O},\psi_+})=\frac13\int_0^1dv\int_{r_0}^1\frac{r-r^{-1}}{1-r}\,dr
+ &=\frac23\int_0^{1/2}\left(\frac1{1+v}-1-\log(1+v)\right)dv\\
+ &=-\frac13\log(3/2).
+\end{aligned}
+\]
+The split cut at this coefficient vanishes.
+Now vary the two even replacements independently.
+The tree variation of the spinor is $-\bar W^i$.
+It follows that
+\[
+\begin{aligned}
+ 16\pi^2 Q_0 F^{(1)}(\beta^i\gamma_j)
+ &=-\tfrac13(1/2+\log(3/2))\bar W^{ik}W_{kjl}(0)\bar W^l,\\
+ 16\pi^2 F^{(1)} Q_0(\beta^i\gamma_j)\big|_{\rm connected}
+ &=-\tfrac16\bar W^{ik}W_{kjl}(0)\bar W^l .
+\end{aligned}
+\]
+The difference agrees with the direct cut.
+For arbitrary $J$ the same subtraction has numerator
+$rJ(r(p+vk))-r^{-1}J(p+vk)$.
+The result is
+\[
+ \frac16\left(\operatorname{face}_0(J)+\int_0^1J(p+vk)\,dv\right).
+\]
+The first term varies the spinor in the transported pair.
+The second opens one scalar of $-\bar W^i$ in the bubble.
+This tests all derivatives and every degree of $\bar W$ in this channel.
+
+\begin{example}[The logarithm in dimensional regularization]
+Use an infrared mass $m>0$ in the scalar bubble at zero momentum.
+In dimension $4-2\epsilon$ the Schwinger integral gives
+\[
+ \mu^{2\epsilon}\int\frac{d^{4-2\epsilon}q}{(2\pi)^{4-2\epsilon}}
+ \frac1{(q^2+m^2)^2}
+ =\frac{\Gamma(\epsilon)}{16\pi^2}
+ \left(\frac{4\pi\mu^2}{m^2}\right)^\epsilon .
+\]
+Since $\epsilon\Gamma(\epsilon)=\Gamma(1+\epsilon)$, the residue reproduces the heat logarithm $1/(16\pi^2)$.
+This scalar test involves no chiral spin algebra.
+\end{example}
+
+\clearpage
+\fontsize{10.35}{12.5}\selectfont
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+
+\end{document}

@@ -1,0 +1,351 @@
+\PassOptionsToPackage{dvipsnames}{xcolor}
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.16cm,headheight=16pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,newpxtext,newpxmath,microtype,graphicx,booktabs,fancyhdr,titlesec,xcolor,hyperref}
+\definecolor{ink}{HTML}{123C56}
+\definecolor{sea}{HTML}{006D64}
+\definecolor{rust}{HTML}{B33B1B}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={The physical origin of the one-loop holomorphic differential}}
+\graphicspath{{figures/}{../figures/}{../../figures/}}
+
+\newcommand{\step}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\textcolor{rust}{\thesection}}{.65em}{}
+\titleformat{\subsection}{\Large\bfseries\color{ink}}{\textcolor{rust}{\thesubsection}}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\titlespacing*{\subsection}{0pt}{0pt}{10pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L] {\small\sffamily\color{ink} FOUR-DIMENSIONAL SUPERSYMMETRY}
+\fancyhead[R]{\small\sffamily\color{sea} RENORMALIZED BV THEORY}
+\fancyfoot[L]{\small\sffamily\color{ink} Physical operators and the holomorphic twist}
+\fancyfoot[R]{\sffamily\bfseries\color{rust}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\raggedbottom
+
+\usepackage{amsthm,float,caption,needspace}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\usepackage[breakable,skins]{tcolorbox}
+\newcommand{\Wb}{\bar W}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Khol}{K^{\mathrm{hol}}}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
+\tcolorboxenvironment{proof}{breakable,colback=sea!3,colframe=sea!70,leftrule=1pt,rightrule=0pt,toprule=0pt,bottomrule=0pt,sharp corners,boxsep=1pt}
+\newenvironment{summaryblock}[1]{\step{#1}}{\par}
+\captionsetup{font={small,sf},labelfont={bf,color=sea},skip=4pt}
+\setlength{\intextsep}{6pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+
+
+\renewcommand{\refname}{Sources}\widowpenalty=10000\clubpenalty=10000
+
+% --- Imported cross-subchapter master labels & synced equations ---
+\makeatletter
+\newlabel{fig:overview}{{1}{1}{The bubble of $\bar \phi _i\bar \phi _j$, its local subtraction and a Ward triangle. A cross marks a local vertex}{}{}}
+\newlabel{fig:subtract}{{2}{4}{The bubble, the source subtraction at scale $\mu $ and one boundary placement at time $\varepsilon $}{}{}}
+\newlabel{fig:collapse}{{3}{5}{The numerator $q^2$ cancels the massless pole. The two endpoints carry opposite signs}{}{}}
+\newlabel{fig:contact}{{4}{6}{The possible complementary bubble contains a contact and a BV mark. A retained line pairs $b$ with $c$ or $\beta $ with $\gamma $}{}{}}
+\newlabel{fig:marks}{{5}{8}{Red fixes the heat time at $\varepsilon $. The double mark carries one extra time and the zero-time subtraction}{}{}}
+\newlabel{fig:ct-trio-locking}{{6}{8}{The cross on the output is $-(s_0\mathcal {O})_1^{\mathrm {CT}}$. Its sign follows by moving the renormalized tree variation to the input side}{}{}}
+\newlabel{fig:sites}{{7}{9}{Identifying $r$ slots creates $r-1$ independent cycles. Three slots require at least two loops}{}{}}
+\newlabel{fig:konishi-combined}{{10}{14}{The bottom vertex is the operator. Each single cut contributes $\alpha _j\det (p,k)$ before the heat Jacobian}{}{}}
+\newlabel{fig:simplex}{{11}{14}{Each sector has area $1/6$. Its smallest fraction $\alpha _j$ cancels the apparent pole}{}{}}
+\newlabel{fig:ward}{{12}{16}{With the common tensor and $1/(16\pi ^2)$ removed, the first coefficient equals the second minus the third}{}{}}
+\newlabel{fig:current}{{13}{17}{The three terms in $Q_1^{\rm phys}$. Crosses locate the changes of the projection and source}{}{}}
+\newlabel{fig:route}{{14}{19}{The maps $F$ and $G$ use opposite paths through the physical complex}{}{}}
+\makeatother
+
+\begin{document}
+\setcounter{figure}{7}
+\setcounter{table}{0}
+\setcounter{section}{4}
+
+\noindent{\footnotesize\sffamily\bfseries\color{NavyBlue!80!black}The physical origin of the one-loop holomorphic differential \hfill SUB-CHAPTER 5}\par\vspace{2pt}\noindent{\color{NavyBlue!35!white}\hrule height 0.6pt}\vspace{6pt}
+\section{The one-loop replacement rules}
+Take the completed physical sources of Section~2, minimal local heat subtraction and the induced output prescription. Each input is named by its tree image.
+Each output denotes a retained zero form.
+All entries give $16\pi^2$ times the coefficient of $\hbar$.
+Multiply the outputs by the original invariant tensor after the replacements.
+
+\step{Individual letters}
+\[
+ \gamma_i\mapsto0,\qquad\beta^i\mapsto0,\qquad
+ w_{\dot a}^A\mapsto0,\qquad b_A\mapsto g^2 C_{ABC}C^{DBC}b_D .
+\]
+The first three sources are linear and so have no second derivative.
+For $b_A$ the two-connection contraction of the forward map in dotted order $\dot+,\dot-$ is $-4g^4 C^{BC D}b_D$.
+The two boundary placements each give $-8g^4(1-t)C^{BCD}b_D$ on one half of the heat interval. Integrating $1-t$ gives $1/2$. The factor $-1/(4g^2)$ in the curvature times $C_{ABC}$ gives the stated single-letter correction.
+Figure~\ref{fig:pairs} shows the contractions determining the coefficients.
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{pairs.pdf}
+\caption{The two scalar attachments give $1/6$. The spinor-scalar pair also contains $\log(3/2)$.}\label{fig:pairs}
+\end{figure}
+
+\step{All ten connected pairs without extra derivatives}
+The three nonzero rows are
+\[
+\begin{aligned}
+ (\gamma_i,\gamma_j)&\mapsto \tfrac16 W_{ijk}(0)\bar W^k,\\
+ (\beta^i,\gamma_j)&\mapsto
+ \frac{1/2+\log(3/2)}{3}\,\bar W^{ik}W_{kjl}(0)\beta^l,\\
+ (b_A,\gamma_j)&\mapsto
+ \frac{i(1/2+\log(3/2))}{3}
+ (t_A)^k{}_m\beta^m W_{kjl}(0)\beta^l .
+\end{aligned}
+\]
+The seven zeros are
+\[
+ (b,b),\quad(b,\beta),\quad(b,w),\quad
+ (\beta,\beta),\quad(\beta,w),\quad(w,w),\quad(w,\gamma).
+\]
+Retain the written order of the odd factors.
+For example the full correction to $b_A\gamma_j$ adds $g^2 C_{ABC}C^{DBC}b_D\gamma_j$ to its connected row.
+For $\delta^{AB}b_A b_B$ the two single terms give $2g^2\delta^{AB}b_A C_{BEF}C^{DEF}b_D$.
+For two scalars the single terms vanish.
+These are entries of the even change of representatives.
+
+The pair $(\beta,\gamma)$ also has an odd charge correction when both potentials vanish.
+
+
+\needspace{7\baselineskip}
+\subsection{One connection, then two}
+Use $z_i^{\dot a}$ as a commuting displacement at site $i$.
+Expand $\exp(z_i^{\dot a}\nabla_{+\dot{a}})$ on its physical letter.
+On a lower matter slot $t_A$ acts by the negative transpose, and on adjoint slots by $(t_A)^B{}_C=iC^B{}_{AC}$.
+A generator with site label acts before the invariant contraction.
+The shift in Figure~\ref{fig:shift} comes from choosing where the connection occurs.
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{shift.pdf}
+\caption{The solid curve is the scalar weight. The dashed extension gives $u$ for $b,\beta,w$.}\label{fig:shift}
+\end{figure}
+For each ordered pair of different sites apply $2g^2\delta^{AB}t_{i,A}t_{j,B}$ to
+\[
+ \int_0^1\frac{du}{1-u}
+ \begin{cases}u& j=b,\beta,w\ \text{or }u<1/2,\\1&j=\gamma,\ u>1/2\end{cases}
+ \left[\mathcal O\big|_{z_j\to uz_j+(1-u)z_i}-\mathcal O\right].
+\]
+Here $\mathcal O$ inside the integral is already the tree word.
+To see the endpoint subtraction, vary the connection at fraction $v$ of the first exponential.
+The output argument is $uz_j+(1-u)vz_i$.
+Its $v$ derivative supplies $(1-u)z_i^{\dot a}\partial_{+\dot a}$.
+The lower endpoint is independent of $i$ and cancels by invariance including the diagonal site.
+The upper endpoint minus the original word vanishes on the diagonal.
+
+\step{Two connection variations}
+For $i<j$ insert a new $b_D$ with the following multiplier, leaving the tree word in place.
+\[
+\begin{aligned}
+ &4g^4 C^{AB D} t_{i,A}t_{j,B}
+ (z_i^{\dot+}z_j^{\dot-}-z_i^{\dot-}z_j^{\dot+})\\
+ &\qquad{}\times\int_0^1du\int_0^1dv\int_0^1dr\,
+ b_D\big(uvz_i+(1-u)rz_j\big).
+\end{aligned}
+\]
+The two factors $-i$ in the covariant derivatives reverse the sign of the two-connection contraction.
+For $m,n$ derivatives transferred from the two sites the integral of $(uv)^m((1-u)r)^n$ is
+\[
+ \frac{m!\,n!}{(m+1)(n+1)(m+n+1)!}.
+\]
+Collinear displacements annihilate this entire term.
+
+\step{A single derivative}
+On $\beta^i\nabla_{+\dot{a}}\bar\phi_i$ at zero potentials use the scalar weight with integral $1/8+1/2=5/8$.
+The coefficient multiplied by $16\pi^2$ is
+\[
+ g^2\delta^{AB}(t_A t_B)^i{}_j
+ \big(\tfrac54\beta^j\partial_{+\dot a}\gamma_i-
+             (\partial_{+\dot a}\beta^j)\gamma_i\big).
+\]
+The shifted spinor contributes the second term since its weight integrates to $1/2$.
+Moving the input derivative to the spinor negates both terms.
+Their sum vanishes as required by translation invariance.
+
+\needspace{7\baselineskip}
+\subsection{Ordered derivatives and the first nonlinear example}
+For a connection in a derivative on one slot and a letter on the other, put $q=up$ on the letter.
+The connection carries $(1-u)p$.
+After removing the generator and derivative, the short-boundary and double-mark contributions give
+\[
+\begin{array}{c|cc|cc}
+ &\multicolumn{2}{c|}{0<u<1/2}&\multicolumn{2}{c}{1/2<u<1}\\
+ \text{linear end}&\text{short}&\text{double}&\text{short}&\text{double}\\
+ c &u&1-u&1-u&u\\
+ \gamma&u&0&1-u&u\\
+ b,\beta&u&0&0&u
+\end{array}
+\]
+For example on the lower interval $u=\varepsilon/(\varepsilon+\ell)$.
+The double mark supplies $\ell\,d\ell/(\varepsilon+\ell)^2$, giving $(1-u)du/u$ after reversal.
+A numerator $q=up$ cancels $1/u$.
+The derivative in $w$ gives an additional $u$ on the ghost row.
+
+\step{Ordered rule before symmetrization}
+For a derivative selected at site $i$, move its direction and any $m$ earlier derivatives to $j$.
+If $j$ has $n$ additional derivatives, multiply $2g^2\delta^{AB}t_{i,A}t_{j,B}$ by the integral of $u^n(1-u)^m$ times the weight of $j$.
+For $i=j$ leave all derivatives in place and integrate $u^n$ times the same weight, with $n$ counting strictly later derivatives.
+
+For two selected connections the directions $\dot+,\dot-$ give sign $+1$, the reverse gives $-1$, and equal directions give zero.
+Delete the two positions and insert $b_D$.
+For $m,n$ earlier derivatives hitting it on distinct sites integrate $u^m(1-u)^n$.
+On one site, derivatives before both see the total momentum and $n$ between them give $1/(n+1)$.
+Keep the outer generator on the left.
+
+\needspace{12\baselineskip}
+
+\step{Checking the nonlinear commutator}
+Apply the rule on a single slot $X$ with two different directions and subtract the reverse order.
+The difference of the two double variations is
+\[
+ 8g^4 C^{ABD}t_A t_B X\,b_D
+ =4ig^4 C^{ABD}C^E{}_{AB}t_E X\,b_D .
+\]
+Here antisymmetry selected half the matrix commutator.
+On the other hand
+\[
+ [\nabla_{+\dot+},\nabla_{+\dot-}]X=-if_{++}^Et_E X .
+\]
+The completed $f_{++}^E$ projects to $-4g^2\delta^{EF}b_F$.
+Its single-letter correction gives the same $4ig^4$ term.
+The one-connection variations of the curl give the corresponding contraction with $X$.
+This check is sensitive to the order of the two generators.
+
+\needspace{7\baselineskip}
+\subsection{Potential vertices with any number of derivatives}
+Treat $p,k$ as the plus derivative symbols on the two output factors in order.
+Write $J(q)$ for the polynomial prescribed by the input derivatives with momenta $q,p+k-q$.
+For a single output replace $p+k$ by $p$.
+The scalar bubble row is exactly
+\[
+ \frac16 W_{ijk}(0)\int_0^1 J(up)\,du\ \bar W^k(p).
+\]
+For the triangles the momentum shifts are $s_0=0,s_1=p,s_2=p+k$.
+On the face opposite $s_j$ let $x_*=(1-v)s_l+vs_m$ with $l<m$ the other two labels.
+The heat integral needed in place of a constant is
+\[
+\begin{aligned}
+ \operatorname{face}_j(J)={}&\int_0^1dv\left[-J(x_*)+
+ 2\int_{1/(1+\min(v,1-v))}^1
+ \frac{rJ(s_j+r(x_*-s_j))-r^{-1}J(x_*)}{1-r}\,dr\right].
+\end{aligned}
+\]
+The left side denotes the contribution associated to the face opposite $s_j$.
+The $r^{-1}$ term evaluates the same graph at zero time on line $j$.
+For $J=1$, integrating $-(1+1/r)$ inside the brackets gives
+\[
+ \operatorname{face}_j(1)=-1-2\log(3/2),\qquad
+ \operatorname{face}_1(q_{\dot a})-\operatorname{face}_0(q_{\dot a})=(1+\log(3/2))p_{\dot a}.
+\]
+
+\step{The remaining replacements}
+For $(\beta^i,\gamma_j)$ and $(b_A,\gamma_j)$ replace the common $1/2+\log(3/2)$ in the table by $-\operatorname{face}_0(J)/2$.
+Differentiate the whole barred Hessian in the first row and keep the two spinors in their stated order in the second.
+For both orders of a scalar pair add
+\[
+ \frac{i}{6}(t_A)^k{}_i\,c^A(p)\,W_{kjl}(0)\beta^l(k)
+   [\operatorname{face}_1(J)-\operatorname{face}_0(J)] .
+\]
+Differentiated ghosts remain, since the two faces agree at $p=0$.
+For an actual $A^A_{+\dot a}$ end followed by $\bar\phi_j$ add
+\[
+ \frac{4ig^2}{9}\delta^{AB}(t_B)^k{}_m\beta^m(p)W_{kjl}(0)\beta^l(k)
+ \int_{\Delta}
+ \left.\begin{cases}\partial_{q_{\dot-}}J(q)&\dot a=\dot+,\\-\partial_{q_{\dot+}}J(q)&\dot a=\dot- \end{cases}
+ \right|_{q=\alpha_1p+\alpha_2(p+k)}d\alpha_1d\alpha_2 .
+\]
+The derivative acts on both input momenta through $J$.
+The triangle $\Delta$ has $\alpha_1,\alpha_2\ge0$, $\alpha_1+\alpha_2\le1$.
+Include $-it_A$ from the selected derivative.
+The curl inside $b$ is already included in its own row.
+
+
+\step{Obtaining the face formula}
+Set $r=1-\alpha_j$.
+The other fractions are $r(1-v),rv$, both at least $1-r$ when the marked time is smallest.
+Their Jacobian is $r$.
+The two transverse contractions of the numerator give
+$2J+(q-s_j)\cdot\partial_q J$ at $q=s_j+r(x_*-s_j)$.
+Multiplication by $r$ gives $\partial_r(r^2J)$.
+Integrating over the full triangle gives the first boundary term with its minus sign.
+The two remaining placements on the smallest-time sector give the difference in the inner integral.
+
+\needspace{7\baselineskip}
+\subsection{Why this list stops at arbitrary coupling degree}
+Expand the physical interaction to second order in the two fluctuations running around the opened cycle.
+The tree background has $\phi=\psi_-=\bar{\mathcal F}=A_+=0$, $\bar\phi=\gamma$, $\mathcal F=-\bar W'/3$ and $\psi_+=i\sqrt2\beta/3$.
+The chiral Hessian therefore has these entries
+\[
+\begin{array}{c|l}
+ \text{fluctuations}&\text{background coefficient in the exponent}\\
+ \phi^i,\mathcal F^j\ \text{or }\psi_+^i,\psi_-^j&W_{ij}(0)\\
+ \phi^i,\psi_-^j&-i\sqrt2\,W_{ijk}(0)\beta^k/3\\
+ \phi^i,\phi^j&-W_{ijk}(0)\bar W^k/3 .
+\end{array}
+\]
+A fourth derivative requires at least one additional $\phi$ or $\psi_-$.
+The barred Hessian leaves $\bar W^{ij}(\gamma)$ unexpanded.
+Gauge vertices can also see the induced auxiliary field and the $\phi$ antifield from a mass.
+Merely bounding the valence would leave arbitrarily many mass insertions.
+
+\step{A finite check independent of jet order}
+Follow an open component through a Hessian and the next line.
+Record the field species and whether the Ward and one-form marks have been used.
+Increase the bound on $d-n$ by the transverse degree of that product minus one.
+For each state bound all remaining paths by starting with zero at an admissible terminal state and $-\infty$ elsewhere, repeatedly taking the larger of the old bound and every outgoing weight plus its successor bound.
+At a fixed point each edge inequality bounds every finite suffix by induction.
+Discard a prefix if even that bound misses the radial threshold.
+\[
+\begin{array}{c|rrrrr}
+ n&1&2&3&4&5\\
+ \text{transport prefixes before vertex }n&39&118&48&0&0\\
+ \text{surviving potential numerators}&2&42&0&0&0\\
+ \text{ordinary physical cut, all channels}&0&176&90&0&0\\
+ \text{ordinary split cut, all channels}&0&60&0&0&0
+\end{array}
+\]
+These counts refer to ordered ends $c,b,\gamma,\beta,A_{+\dot+},A_{+\dot-}$ before attaching extra derivatives.
+
+
+
+A fixed sequence of backgrounds fixes the matter or dual orientation, so this sum at each step has the same ordered colour tensor.
+
+
+\step{How to reproduce the contraction}
+Take two derivatives of the exponent numerator in the path order, leaving the background on the right.
+Start at the first source end with momentum $q$.
+Multiply its line matrix by this Hessian, subtract the background momentum, and multiply the next line matrix.
+Repeat until the second source end.
+Use once either the short boundary or the two distinct marks for transport, and one Ward difference for the ordinary cut.
+An already used mark cannot be used again.
+For $N$ odd backgrounds and second end of parity $e$, moving the backgrounds to the right contributes
+\[
+ (-1)^{eN+N(N-1)/2}.
+\]
+Indeed each internal pair has the parity of its background.
+Crossing the second end costs $eN$ and crossing subsequent pairs costs $N(N-1)/2$.
+An earlier one-form line also crosses the odd Ward mark once.
+Keeping the highest allowed transverse degree now gives the stated finite sums.
+
+
+\step{A check of the spinor row}
+Write $q=(x,y)$ and use the two minus components $l,m$ of Section~3.
+For each shift $s_j$ the numerator $m(x-s_{j,\dot+})-l(y-s_{j,\dot-})$ against $J$ contracts to
+\[
+ \frac1T\big(2J+(\bar q-s_j)\cdot\partial_q J\big)(\bar q),
+ \qquad \bar q=\alpha_1p+\alpha_2(p+k).
+\]
+Each derivative hitting the numerator contributes one copy of $J$.
+In the spinor-scalar triangle the two short placements carry minus half the numerator with $j=0$.
+The double placements carry half with $j=1,2$ respectively.
+Summing with the time weights gives the face integral of Section~5.3 multiplied by $1/2$, before reversing the sign for the forward map.
+
+\clearpage
+\fontsize{10.95}{13.6}\selectfont
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+
+\end{document}

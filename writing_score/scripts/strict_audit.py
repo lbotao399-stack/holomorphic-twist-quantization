@@ -229,6 +229,7 @@ PROVENANCE = [
     (r"\b(?:quantum\s+)?action[- ]principle\b", "misapplied 'action principle' label for BV Ward identities; use sourced BV master equation / Ward identity language directly (C129)"),
     (r"\bat\s+zero\s+external\s+antifields\b", "premature 'at zero external antifields' truncation; keep external antifields nonzero until final physical Q_n readout (C129)"),
     (r"\\(?:emph|textbf|textit)\{(?:Reader's\s+note|Comment\b[^}]*):", "inline 'Comment:' / 'Reader's note:' label in body text; use LaTeX page footnotes \\footnote{...} (^1 at page bottom) (C132)"),
+    (r"\bwe\s+(?:multiply|rescale|divide)\b[^.!?]{0,95}?\bof\s+(?:Section|Chapter|Appendix)\b|\b(?:field|potential|ghost|action|superpotential|variable)s?\s+of\s+(?:Section|Chapter|Appendix)[^.!?]{0,35}?\bevaluated\s+at\b|\bIn\s+(?:Section|Chapter|Appendix)\b[^.!?]{0,35}?,\s*rescaling\b|\bpreserves\s+the\s+normalization\s+of\b[^.!?]{0,95}?\bunder\s+(?:the\s+|this\s+)?(?:rescaling|change\s+of\s+(?:fields|variables))\b", "cross-section convention-patch / rescaling bridge leak; adopt one field/coupling/symbol convention natively across the entire manuscript (C138)"),
 ]
 HEDGES = [r"\bwe (?:stress|emphasize|emphasise|remark|caution|warn)\b", r"\bit (?:is|should be) (?:important|worth) (?:to )?(?:note|stress|emphasi[sz]e)",
           r"\bnote that\b", r"\bof course\b", r"\bclearly\b", r"\bobviously\b", r"\btrivially\b", r"\bit should be noted\b",

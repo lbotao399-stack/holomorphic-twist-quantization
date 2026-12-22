@@ -1,0 +1,260 @@
+\PassOptionsToPackage{dvipsnames}{xcolor}
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.16cm,headheight=16pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,newpxtext,newpxmath,microtype,graphicx,booktabs,fancyhdr,titlesec,xcolor,hyperref}
+\definecolor{ink}{HTML}{123C56}
+\definecolor{sea}{HTML}{006D64}
+\definecolor{rust}{HTML}{B33B1B}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={The physical origin of the one-loop holomorphic differential}}
+\graphicspath{{figures/}{../figures/}{../../figures/}}
+
+\newcommand{\step}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\textcolor{rust}{\thesection}}{.65em}{}
+\titleformat{\subsection}{\Large\bfseries\color{ink}}{\textcolor{rust}{\thesubsection}}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\titlespacing*{\subsection}{0pt}{0pt}{10pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L] {\small\sffamily\color{ink} FOUR-DIMENSIONAL SUPERSYMMETRY}
+\fancyhead[R]{\small\sffamily\color{sea} RENORMALIZED BV THEORY}
+\fancyfoot[L]{\small\sffamily\color{ink} Physical operators and the holomorphic twist}
+\fancyfoot[R]{\sffamily\bfseries\color{rust}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\raggedbottom
+
+\usepackage{amsthm,float,caption,needspace}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\usepackage[breakable,skins]{tcolorbox}
+\newcommand{\Wb}{\bar W}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Khol}{K^{\mathrm{hol}}}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
+\tcolorboxenvironment{proof}{breakable,colback=sea!3,colframe=sea!70,leftrule=1pt,rightrule=0pt,toprule=0pt,bottomrule=0pt,sharp corners,boxsep=1pt}
+\newenvironment{summaryblock}[1]{\step{#1}}{\par}
+\captionsetup{font={small,sf},labelfont={bf,color=sea},skip=4pt}
+\setlength{\intextsep}{6pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+
+
+\renewcommand{\refname}{Sources}\widowpenalty=10000\clubpenalty=10000
+
+% --- Imported cross-subchapter master labels & synced equations ---
+\makeatletter
+\newlabel{fig:overview}{{1}{1}{The bubble of $\bar \phi _i\bar \phi _j$, its local subtraction and a Ward triangle. A cross marks a local vertex}{}{}}
+\newlabel{fig:subtract}{{2}{4}{The bubble, the source subtraction at scale $\mu $ and one boundary placement at time $\varepsilon $}{}{}}
+\newlabel{fig:collapse}{{3}{5}{The numerator $q^2$ cancels the massless pole. The two endpoints carry opposite signs}{}{}}
+\newlabel{fig:contact}{{4}{6}{The possible complementary bubble contains a contact and a BV mark. A retained line pairs $b$ with $c$ or $\beta $ with $\gamma $}{}{}}
+\newlabel{fig:marks}{{5}{8}{Red fixes the heat time at $\varepsilon $. The double mark carries one extra time and the zero-time subtraction}{}{}}
+\newlabel{fig:ct-trio-locking}{{6}{8}{The cross on the output is $-(s_0\mathcal {O})_1^{\mathrm {CT}}$. Its sign follows by moving the renormalized tree variation to the input side}{}{}}
+\newlabel{fig:sites}{{7}{9}{Identifying $r$ slots creates $r-1$ independent cycles. Three slots require at least two loops}{}{}}
+\newlabel{fig:pairs}{{8}{10}{The two scalar attachments give $1/6$. The spinor-scalar pair also contains $\log (3/2)$}{}{}}
+\newlabel{fig:shift}{{9}{10}{The solid curve is the scalar weight. The dashed extension gives $u$ for $b,\beta ,w$}{}{}}
+\newlabel{fig:konishi-combined}{{10}{14}{The bottom vertex is the operator. Each single cut contributes $\alpha _j\det (p,k)$ before the heat Jacobian}{}{}}
+\newlabel{fig:simplex}{{11}{14}{Each sector has area $1/6$. Its smallest fraction $\alpha _j$ cancels the apparent pole}{}{}}
+\newlabel{fig:ward}{{12}{16}{With the common tensor and $1/(16\pi ^2)$ removed, the first coefficient equals the second minus the third}{}{}}
+\makeatother
+
+\begin{document}
+\setcounter{figure}{12}
+\setcounter{table}{0}
+\setcounter{section}{6}
+
+\noindent{\footnotesize\sffamily\bfseries\color{NavyBlue!80!black}The physical origin of the one-loop holomorphic differential \hfill SUB-CHAPTER 7}\par\vspace{2pt}\noindent{\color{NavyBlue!35!white}\hrule height 0.6pt}\vspace{6pt}
+\section{Recovering the physical supercharge}
+First keep the commuting supersymmetry ghost $\xi^-$ variable.
+Write $D_k^{(n)}$ for the coefficient of $(\xi^-)^k\hbar^n$ in the restored physical BV variation.
+At zero rigid ghost use the tree gauge projection $\pi$, section $\iota$ and homotopy $h$.
+At the free level pair the equations of motion with their antifields, longitudinal connection jets with positive ghost jets, and the nonminimal pair with its differential.
+On invariants pair the constant ghost with an even variable of ghost number two by adding the operation that replaces the ghost by that variable. Its anticommutator with gauge variation acts by a constant rotation, hence vanishes here.
+The survivors are the independent on-shell covariant jets.
+
+\step{Deriving the physical charge}
+For a free pair $u\mapsto v\mapsto0$ reverse $v\mapsto u$ by the graded Leibniz rule and divide by the number of paired letters.
+Set this operation to zero at count zero.
+Its anticommutator with the free differential is $1-\iota\pi$.
+For a perturbation $\delta$ replace the inclusion and projection by
+\[
+ (1+h\delta)^{-1}\iota,\qquad
+ \pi(1+\delta h)^{-1},\qquad
+ h\ \longmapsto\ h(1+\delta h)^{-1}.
+\]
+Expand in the interaction coefficients first to obtain the interacting tree gauge contraction.
+Between physical ghost-number-zero states, $m$ positive rigid powers $k_j$ and $m-1$ homotopies have net gauge ghost number
+\[
+ \sum_{\substack{j=1,\ldots,m\\\text{rigid insertions}}}(1-k_j)-(m-1)
+ =1-\sum_{\substack{j=1,\ldots,m\\\text{rigid insertions}}}k_j .
+\]
+Hence precisely one rigid insertion of degree one survives.
+Expanding the gauge ends to one loop gives
+\[
+\boxed{\begin{aligned}
+ Q_0^{\rm phys}&=\pi D_1^{(0)}\iota,\\
+ Q_1^{\rm phys}&=\pi\left(D_1^{(1)}
+ -D_0^{(1)}hD_1^{(0)}
+ -D_1^{(0)}hD_0^{(1)}\right)\iota .
+\end{aligned}}
+\]
+The second and third terms vary the projection and the lift.
+For a physical composite they are as necessary as the cut through the current vertex.
+Every occurrence of $\pi,\iota,h$ here includes its full tree expansion.
+No bound on the coupling degree was imposed.
+
+Figure~\ref{fig:current} locates the three terms on the current and its ends.
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{current.pdf}
+\caption{The three terms in $Q_1^{\rm phys}$. Crosses locate the changes of the projection and source.}\label{fig:current}
+\end{figure}
+
+\step{The map on a specified source}
+Set $\xi^-=1$ and denote the combined physical differential by $D$.
+Use $P_{\rm phys},J_{\rm phys},H_{\rm phys}$ for the previous projection, section and homotopy after also perturbing by the rigid terms.
+The physical lift of $\mathcal O+\hbar\mathcal O^{(1)}$ has tree part $J_{\rm phys}^{(0)}\mathcal O$ and one-loop part
+\[
+ J_{\rm phys}^{(0)}\mathcal O^{(1)}
+ -H_{\rm phys}^{(0)}D^{(1)}J_{\rm phys}^{(0)}\mathcal O .
+\]
+For the specified completed sources the tables give the gauge and split contribution on the tree word.
+Add the tree projection of any difference in this physical lift.
+The tables give a numerical map once the finite source prescription is fixed.
+
+\needspace{14\baselineskip}
+\step{Example of a bare end}
+The plus connection has vanishing projection even at one loop.
+Write $P_{\rm hol}$ for projection through the heat path onto the retained jets. Apply the physical Ward identity to the connection.
+With $S^{(1)}_{\rm BV}$ the prescribed local action correction, the result before an independent source change is
+\[
+\begin{aligned}
+ 2P_{\rm hol}^{(1)}\bar\lambda_{\dot a}^A
+ &=P_{\rm hol}^{(0)}(S_{\rm BV}^{(1)},A_{+\dot a}^A)
+ -C^A{}_{BC}P_{\rm hol}^{(1)}(A_{+\dot a}^B c^C),\\
+ P_{\rm hol}^{(1)}\bar\lambda_{\dot a}^A
+ &=\tfrac12 P_{\rm hol}^{(0)}(S_{\rm BV}^{(1)},A_{+\dot a}^A)
+ -\frac{g^2}{16\pi^2}\delta^{AF}C_{FBC}C^{DBC}\delta_{DE}\partial_{+\dot a}c^E .
+\end{aligned}
+\]
+The ghost weight on each half interval is $u+(1-u)=1$.
+Thus the open $A,c$ contraction has coefficient $2g^2$ times the raised structure tensor and differentiated ghost in loop units.
+The bracket reads the actual connection antifield coefficient.
+
+\step{Keeping the other discarded ends}
+For general raw sources expand the source to first and second order about the split tree.
+Attach its first derivative by a complementary tree to the one-loop action vertex.
+Open its second derivative on a single full cycle, and also vary a bulk Hessian on that cycle by the tree sourced by the first derivative.
+Subtract the same two cycles built entirely from retained lines with tree-dressed ends.
+Use the identical singular subtraction for each open graph.
+This is differentiation of the connected one-loop expansion, with the two orders of an opened pair cancelling the factor $1/2$.
+For completed ends the complementary tree at the source is zero and the two ordinary cycles cancel.
+For bare products one must open the actual ends before projection.
+
+
+\needspace{7\baselineskip}
+\subsection{Both homotopies and the equality on cohomology}
+The projection $P_{\rm hol}$ applies gauge transport, split projection, finite action and source matching, then zero-form projection in that order.
+For the last step pair each antiholomorphic derivative with its Dolbeault partner by the same count homotopy.
+On the completed tree words the point homotopy vanishes.
+
+\step{Why the graph projection intertwines}
+The long-line commutator of Section~3 intertwines the scale-$L$ differentials.
+The short-line identity in Section~3 gives exactly the same operation after heat evolution.
+Subtract on open graphs, take the local limit and differentiate in one independent source.
+The result is $P_{\rm hol}D=Q^{\rm hol}P_{\rm hol}$.
+
+For clarity, at the split step let $p$ be this graph projection, $\iota$ the free inclusion and $D_{\rm split}$ the split differential.
+The operator $\iota p+Mh+hD_{\rm split}$ has identity leading term.
+It intertwines $D_{\rm split}$ with the direct sum of the retained differential and the free differential on the complement, by $pD_{\rm split}=Q^{\rm ret}p$ and $D_{\rm split}^2=0$.
+Apply its formal inverse to $\iota$ and $h$ to obtain the section and homotopy.
+For two consecutive contractions use $H_1+J_1 H_2P_1$.
+
+\step{The two composites}
+Let $J_{\rm hol},H_{\rm hol}$ be the resulting section and homotopy.
+On either side $PJ=1$ and $1-JP=DH+HD$ on the common complex.
+Thus
+\[
+\begin{aligned}
+ F&=P_{\rm hol}J_{\rm phys}, &G&=P_{\rm phys}J_{\rm hol},\\
+ 1-GF&=P_{\rm phys}(DH_{\rm hol}+H_{\rm hol}D)J_{\rm phys},\\
+ 1-FG&=P_{\rm hol}(DH_{\rm phys}+H_{\rm phys}D)J_{\rm hol}.
+\end{aligned}
+\]
+
+The last two lines show that the tree maps are mutually inverse on cohomology.
+Expand $FQ^{\rm phys}=Q^{\rm hol}F$ to order $\hbar$ to obtain
+\[
+ \boxed{F^{(0)}Q_1^{\rm phys}-Q_1^{\rm hol}F^{(0)}
+ =Q_0^{\rm hol}F^{(1)}-F^{(1)}Q_0^{\rm phys}.}
+\]
+It follows coefficient by coefficient that the two induced one-loop charges agree, including the nonlinear connection and potential terms.
+
+\needspace{13\baselineskip}
+Figure~\ref{fig:route} shows the maps used in this identity.
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{route.pdf}
+\caption{The maps $F$ and $G$ use opposite paths through the physical complex.}\label{fig:route}
+\end{figure}
+For $Q_0^{\rm phys}\mathcal O=0$ the right side of the boxed equation reduces to $Q_0^{\rm hol} F^{(1)}\mathcal O$.
+In particular the induced maps agree on the quotient by tree boundaries even when the representatives differ.
+
+\needspace{7\baselineskip}
+\subsection{Can a counterterm change the holomorphic coupling?}
+A constant vector kinetic shift multiplies a total derivative.
+For $w_{\dot a}^A=-\partial_{+\dot a}c^A/2$,
+\[
+ -\frac{\delta_{AB}}{4g^2} w_{\dot a}^A w^{B\dot a}
+ =-\frac{\delta_{AB}}{16g^2}
+ \partial_{+\dot a}\left(c^A\partial_+{}^{\dot a}c^B\right),
+ \qquad \partial_{+\dot a}\partial_+{}^{\dot a}=0 .
+\]
+This removes an integrated term on flat space with vanishing boundary contribution.
+The local operator $w_{\dot a}^A w^{B\dot a}$ still enters the charge.
+The factor $1/g^2$ in $b_A$ still changes the representative.
+For a field-dependent coefficient integration by parts leaves the derivative of that coefficient.
+
+\step{A finite counterterm which really changes the answer}
+Consider three neutral chiral multiplets with vanishing tree potential.
+Add the invariant antichiral coupling $\hbar\,\delta y\,\gamma_1\gamma_2\gamma_3$ in the retained potential.
+The one-loop variation on the first spinor changes by
+\[
+ \delta Q_1\beta^1
+ =-\frac{\partial}{\partial\gamma_1}
+       (\delta y\,\gamma_1\gamma_2\gamma_3)
+ =-\delta y\,\gamma_2\gamma_3 .
+\]
+At this free point $Q_0=0$ on the relative algebra.
+Every commutator with $Q_0$ is zero, so no change of representative removes this term.
+It is an independent finite deformation.
+A loop computation which predicts no such generated term and a normalization condition which forbids adding it are different statements.
+
+\step{What must be fixed}
+Match the surviving integrated antichiral potential modulo total derivatives and allowed field and flavour changes.
+A source change $\mathcal O\to\mathcal O+\hbar\mathcal O^{(1)}$ adds $F^{(0)}\mathcal O^{(1)}$.
+
+
+After action matching the induced charge is independent of these homotopies.
+
+The explicit coefficient tables cover canonical kinetic terms, constant gauge kinetic coefficient and polynomial matter potentials.
+Separate calculations are required for higher derivative kinetic terms, a field-dependent gauge kinetic function or a different regulator.
+
+
+\step{Computing the answer for a new operator}
+\textbf{Step~1.} Expand covariant derivatives and complete the physical fields, retaining the original order of odd letters.
+
+\textbf{Step~2.} Subtract divergent subgraphs, including those meeting the operator, and transport the prescribed action.
+
+\textbf{Step~3.} Replace one slot or one pair using Section~5.
+Include the chosen finite lift and contract the colour tensor.
+
+\textbf{Step~4.} Compute the triangle of Section~6 on the tree image.
+For a tree cycle the variation of the one-loop image supplies the difference from the physical representative.
+
+\clearpage
+\fontsize{10.35}{12.5}\selectfont
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+
+\end{document}
