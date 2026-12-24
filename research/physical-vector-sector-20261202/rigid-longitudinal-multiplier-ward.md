@@ -1,0 +1,23 @@
+# Longitudinal and multiplier rigid Ward projections
+
+Pure SYM, order \(\xi g^2\), common full-\(d\) standard gauge \(\sigma=1\), chiral \(\bar\xi\gamma_5=\bar\xi\), nonzero four-dimensional exterior momentum \(p\), \(L=\infty\). Use the subtractions and fixed BV coordinates of the [transverse calculation](rigid-transverse-ward-b0-correction.md); \(B'\) is not eliminated. Write \(K=\gamma_E+1+\log2\), \(\mathfrak c=g^2 C_A/(4\pi)^2\), \(P=\not p\), and \(B=\bar\gamma_\mu\) for a fixed vector index. All coefficients below are differences (heat minus BMHV), not individual regulator identities. Antifields written on the left give minus the Hamiltonian variation for \(V^\ddagger,D^\ddagger\) and plus for the even \(\Lambda^\ddagger\).
+
+## Longitudinal \(V(-p)\Lambda(p)\)
+
+1. The tree gauge Hessian \(p^2\mathsf P_T\) annihilates the longitudinal vector, hence its product with the one-loop \(s_\xi V\) contributes zero. The classical \(V\)-dependent \(s_\xi\Lambda\) is linear curvature and also annihilates this projection, so its product with the one-loop gaugino kinetic term is zero.
+2. The residual ordinary \(VV\) Hessian is \(\mathfrak c a_Lp^2\mathsf P_L\), \(a_L=9/8\). Acting by \(s_\xi V=-i\bar\xi\bar\gamma\Lambda\) yields \(-i\mathfrak c a_L(p\cdot V(-p))\bar\xi P\Lambda(p)\). The [finite longitudinal BRST counterterm](linear-brst-finite-restoration.md#2-explicit-linear-ward-sum) has the opposite Hessian and cancels this term in the same coordinates.
+3. The ordinary mixed \(VD\) kernel is \(+\mathfrak c Kp^\mu/2\) in \(V_\mu(-p)D(p)\). The tree \(s_\xi D(p)=i\bar\xi P\Lambda(p)\) gives \(+i\mathfrak c(K/2)(p\cdot V(-p))\bar\xi P\Lambda(p)\).
+4. The curvature bubble A0 is a commutator and vanishes here. The [corrected B0](rigid-transverse-ward-b0-correction.md#recompute-b0-before-taking-the-bracket-with-the-scalar-source) in action ordering gives the finite transformation \(+\mathfrak c(K/2)\not k\,B\,\xi V_\mu(k)\) at momentum \(k\). For the variation of \(\frac12\int\Lambda(-p)^TC\,iP\,\Lambda(p)\), the two odd Leibniz placements add: \(C^T=-C\), \((C\gamma_\mu)^T=C\gamma_\mu\), and changing the second placement by \(p\mapsto-p\) accounts for its explicit minus. This gives \(\int (\delta s_\xi\Lambda(-p))^TC\,iP\,\Lambda(p)\). Use \((PB\xi)^TC=\bar\xi BP\) and \(k=-p\); the result is \(-i\mathfrak c(K/2)p^2 V_\mu(-p)\bar\xi B\Lambda(p)\). For \(V\) parallel to \(p\), \(p^2 V_\mu B=(p\cdot V)P\), so this cancels item 3. The transverse restoring term has linear curvature and does not alter this sum.
+
+Thus no independent finite longitudinal **rigid** counterterm is needed for this projection once the longitudinal gauge-BRST term is installed. The mixed auxiliary field must be retained to see the cancellation without its equation of motion.
+
+## Multiplier \(B'(-p)\Lambda(p)\)
+
+No interaction has an exterior \(B'\) in the retained-multiplier action, so the only ordinary one-loop field coefficient with a multiplier in its rigid variation comes from the antighost row. The classical chiral variation of \(\partial V+iD\) is zero: \(ip^\mu s_\xi V_\mu+i s_\xi D=\bar\xi P\Lambda-\bar\xi P\Lambda=0\). At one loop the two left-ordered antifield kernels are \(-i\mathfrak c K V^\ddagger(-p)\bar\xi\bar\gamma\Lambda(p)\) and \(-i\mathfrak c(1-3K/2)D^\ddagger(-p)\bar\xi P\Lambda(p)\), from the [vector](rigid-vector-antifield-bubble.md) and [auxiliary](rigid-auxiliary-antifield-ward.md) graphs. The nonlinear exterior antighost vertices come exactly from the shifts \(V^\ddagger(-p)\mapsto-ip\,c'(-p)\), \(D^\ddagger(-p)\mapsto-i c'(-p)\). The sum of the shifted graphs is therefore
+\[
+ \mathfrak c[-K-(1-3K/2)]\,c'(-p)\bar\xi P\Lambda(p)
+ =\mathfrak c(K/2-1)c'(-p)\bar\xi P\Lambda(p).
+\]
+There is no additional rigid antighost graph: the canceled tree quadratic \(c'\xi\Lambda\) term is not an interaction in this gauge, and all nonlinear \(c'\) couplings arise by the stated shifts. Applying \(s_0 c'=B'\) gives the same coefficient on \(B'(-p)\bar\xi P\Lambda(p)\). Independently the antifield corrections vary the tree multiplier coupling \(-B'(\partial V+iD)\), yielding \(-\mathfrak c[-K-(1-3K/2)]B'(-p)\bar\xi P\Lambda(p)\). The coefficients cancel before eliminating \(B'\), without any use of the source \(O\).
+
+Together with the prior auxiliary and transverse rows, this closes the specified chiral one-ghost quadratic field-only projections of the regulator difference in the pure vector multiplet. It does not check the opposite-chirality translation algebra, nonlinear vertices, or an operator insertion. In particular it does not give the renormalized scalar-source \(s_1 O\).

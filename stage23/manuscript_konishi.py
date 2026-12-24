@@ -14,6 +14,7 @@ induced after the displayed BRST representative correction.
 """
 from pathlib import Path
 import itertools
+import os
 import json
 import sys
 
@@ -24,8 +25,11 @@ sys.path.insert(0, str(ROOT / "stage6"))
 import ring
 # The original ring's twelve slots now all carry momenta.  Add independent
 # coupling slots, retaining the exact coefficient class unchanged.
-ring.NV = 16
-ring.BASE = sp.symbols("q0:4 b0:4 c0:4 g y ybar unused")
+# Append the optional spectator momentum after the original coupling slots.
+# Configure before any nonzero polynomials (including GAUGE) are built.
+_EXTRA_MOMENTUM = os.environ.get("PHYSICAL_BV_THREE_EXTERNAL_MOMENTA") == "1"
+ring.BASE = sp.symbols("q0:4 b0:4 c0:4 g y ybar unused" + (" r0:4" if _EXTRA_MOMENTUM else ""))
+ring.NV = len(ring.BASE)
 import manuscript_cubic as MC
 MC.GAUGE, MC.W, MC.WBAR = (MC.Exact.var(j) for j in (12, 13, 14))
 from manuscript_exact import Exact, Poly, BASE, matrix_at
