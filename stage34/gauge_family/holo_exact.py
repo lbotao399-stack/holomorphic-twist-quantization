@@ -93,15 +93,14 @@ def _auto(md, key, modes):
 
 
 def _variables(md, modes):
-    """independent momentum vectors among the modes: returns {v: [(mode, alpha)]} with v in ('b','c'),
-    requiring every mode to depend on exactly one of b, c (true for p1, -p1, p2, -p2)"""
-    out = {}
-    for m in modes:
-        a, b, c = md.coef[m]
-        assert a == 0 and (b == 0) != (c == 0), (m, md.coef[m])
-        v, al = ("b", b) if b else ("c", c)
-        out.setdefault(v, []).append((m, al))
-    return out
+    """Right-inverse weights for differentiation in the independent momenta b,c."""
+    coefficients = [md.coef[m] for m in modes]
+    assert all(a == 0 for a, _, _ in coefficients)
+    columns = [i for i in (1, 2) if any(row[i] for row in coefficients)]
+    matrix = sp.Matrix([[row[i] for i in columns] for row in coefficients])
+    dual = matrix * (matrix.T * matrix).inv()
+    return {('b', 'c')[i-1]: [(m, dual[j, k]) for j, m in enumerate(modes) if dual[j, k]]
+            for k, i in enumerate(columns)}
 
 
 def _dz(poly, v, i):
@@ -133,20 +132,19 @@ class HoloSolver:
         self.vars = _variables(md, self.modes)
         self.B = {}
         for v, lst in self.vars.items():
-            norm = sum(al * al for _, al in lst)
             for i, key in enumerate(("B1_40", "B2_40")):
                 ders = [(al, _deriv(md, key, [m])) for m, al in lst]
-                self.B[(v, i)] = (norm, ders)
+                self.B[(v, i)] = ders
 
     def h(self, t):
         S = self.S
         out = {}
-        for (v, i), (norm, ders) in self.B.items():
+        for (v, i), ders in self.B.items():
             dt = _dz(t, v, i)
             if not dt:
                 continue
             for al, Bd in ders:
-                out = S.add(out, S.scale(Exact.const(sp.Rational(al, norm)), Bd(dt)))
+                out = S.add(out, S.scale(Exact.const(al), Bd(dt)))
         return S.clean(out)
 
     def L(self, t):

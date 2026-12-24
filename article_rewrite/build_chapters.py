@@ -32,6 +32,7 @@ CHAPTERS: list[tuple[str, str, bool, int]] = [
     ("appA_conventions", "appendix_a_conventions", True, 0),
     ("appB_two_loop", "appendix_b_two_loop", True, 1),
     ("appC_enumeration", "appendix_c_enumeration", True, 2),
+    ("appD_graphs", "appendix_d_graphs", True, 3),
 ]
 
 
@@ -173,7 +174,7 @@ def main() -> int:
 
         ch_tex = (
             preamble
-            + f"\\externaldocument{{{slug}_ext}}[../main.pdf]\n"
+            + f"\\externaldocument{{{slug}_ext}}[../article_rewrite.pdf]\n"
             + "\\begin{document}\n"
             + header_body
             + counter_setup

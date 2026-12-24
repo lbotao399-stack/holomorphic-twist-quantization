@@ -36,7 +36,7 @@ LOOP = {"spec2": ("k2", "p1", "p2"), "spec1": ("k4", "p2", "p1")}     # (second 
 CUT = False
 
 
-def run(X, dX, Y, dY, theory, ncol=2, ext_colours=None, modes_cls=None, open_op=None, tag_suffix=""):
+def run(X, dX, Y, dY, theory, ncol=2, ext_colours=None, modes_cls=None, open_op=None, tag_suffix="", visit_graph=None):
     t0 = time.time()
     sectors = {"gauge": ("pure_gauge", "gauge_matter"), "matter": E.SECTORS_ALL}[theory]
     md = (modes_cls or OpModes)(MODES)
@@ -120,6 +120,9 @@ def run(X, dX, Y, dY, theory, ncol=2, ext_colours=None, modes_cls=None, open_op=
                 if any(not v for v in verts):
                     continue
                 nE = len(edges)
+                if visit_graph is not None:
+                    visit_graph(md, spec, ins, verts, edges, W)
+                    continue
                 cuts = [None] + (list(range(nE)) if CUT else [])
                 for cut_at in cuts:
                     tag = "un" if cut_at is None else cut_at + 1
@@ -140,6 +143,9 @@ def run(X, dX, Y, dY, theory, ncol=2, ext_colours=None, modes_cls=None, open_op=
             SE._DG_CACHE.clear(); SE._ES_CACHE.clear()
         print(spec, Psize, {f"{k[0]}{k[1]}{sorted(k[2])}{k[3]}": len(v) for k, v in num.items()},
               round(time.time() - t0, 1), flush=True)
+
+    if visit_graph is not None:
+        return
 
     out = {}
     integ = {}
